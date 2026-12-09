@@ -15,7 +15,8 @@ export const tools: Tool[] = [
 	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: '#' },
 	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: '🎫' },
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
-	{ slug: 'uuid', name: 'UUID 생성기', desc: 'UUID v4 / v7 대량 생성', category: '인코딩', icon: '🆔' },
+	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
+	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' }
 ];
