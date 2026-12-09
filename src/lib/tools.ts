@@ -19,6 +19,7 @@ export const tools: Tool[] = [
 	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
 	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
 	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: '🔢' },
+	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: '{}' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: '🔎' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: '↔️' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
