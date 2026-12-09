@@ -1,0 +1,35 @@
+{
+  "name": "toolmini",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "prepare": "svelte-kit sync || echo \"\""
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.11",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dompurify": "^3.5.1",
+    "hash-wasm": "^4.13.0",
+    "highlight.js": "^11.12.0",
+    "marked": "^18.4.1",
+    "marked-highlight": "^2.2.4"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  }
+}
