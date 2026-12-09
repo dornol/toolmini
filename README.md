@@ -20,6 +20,7 @@
 | `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
+| `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장 | marked, highlight.js, DOMPurify |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 
