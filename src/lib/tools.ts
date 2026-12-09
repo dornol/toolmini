@@ -17,6 +17,7 @@ export const tools: Tool[] = [
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
 	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
 	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
+	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: '🔎' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' }
 ];
