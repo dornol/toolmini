@@ -8,7 +8,7 @@ export type Tool = {
 
 /** 새 도구를 추가하면 src/routes/<slug>/+page.svelte 를 만들고 여기에 등록한다. */
 export const tools: Tool[] = [
-	{ slug: 'bcrypt', name: 'Bcrypt', desc: 'bcrypt 해시 생성 / 비밀번호 매치 검증', category: '암호화', icon: '🔐' },
+	{ slug: 'password-hash', name: '패스워드 해시', desc: 'bcrypt · Argon2 · scrypt · PBKDF2 · crypt($1$ $5$ $6$ $apr1$) 생성/검증', category: '암호화', icon: '🔐' },
 	{ slug: 'password', name: '비밀번호 생성기', desc: '길이·문자 종류 지정, 강도(엔트로피) 표시, 대량 생성', category: '암호화', icon: '🔑' },
 	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: '🗝️' },
 	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: '⚛️' },
