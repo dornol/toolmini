@@ -38,49 +38,56 @@
 	}
 </script>
 
-<h1>Base64</h1>
-<p class="lead">UTF-8 텍스트 ↔ Base64, 파일 → Base64 / Data URL</p>
+<h1 class="page-title">Base64</h1>
+<p class="page-lead">UTF-8 텍스트 ↔ Base64, 파일 → Base64 / Data URL</p>
 
 <section class="panel">
-	<div class="row">
-		<div class="tabs" style="margin:0">
-			<button class:active={mode === 'encode'} onclick={() => (mode = 'encode')}>인코딩</button>
-			<button class:active={mode === 'decode'} onclick={() => (mode = 'decode')}>디코딩</button>
-		</div>
-		{#if mode === 'encode'}
-			<label class="inline"><input type="checkbox" bind:checked={urlSafe} /> URL-safe (-_ , 패딩 제거)</label>
-		{:else}
-			<span class="hint" style="margin:0">URL-safe 형식도 자동 인식</span>
-		{/if}
-	</div>
-	<div class="grid2" style="margin-top:.75rem">
-		<div>
-			<label for="in">입력</label>
-			<textarea id="in" bind:value={input} rows="8"></textarea>
-		</div>
-		<div>
-			<div class="row" style="margin:.75rem 0 .3rem">
-				<label for="o" style="margin:0">출력</label>
-				<span class="spacer"></span>
-				<button class="small" onclick={swap} disabled={!output.text}>⇄ 바꾸기</button>
-				<CopyButton text={output.text} />
+	<div class="card-body">
+		<div class="flex flex-wrap items-center gap-4">
+			<div role="tablist" class="tabs tabs-box tabs-sm">
+				<button role="tab" class="tab" class:tab-active={mode === 'encode'} onclick={() => (mode = 'encode')}>인코딩</button>
+				<button role="tab" class="tab" class:tab-active={mode === 'decode'} onclick={() => (mode = 'decode')}>디코딩</button>
 			</div>
-			<textarea id="o" readonly rows="8" value={output.text}></textarea>
-			{#if output.error}<p class="error">{output.error}</p>{/if}
+			{#if mode === 'encode'}
+				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={urlSafe} /> URL-safe (-_ , 패딩 제거)</label>
+			{:else}
+				<span class="text-base-content/60 text-sm">URL-safe 형식도 자동 인식</span>
+			{/if}
+		</div>
+		<div class="grid gap-4 lg:grid-cols-2">
+			<fieldset class="fieldset">
+				<legend class="fieldset-legend">입력</legend>
+				<textarea id="in" class="textarea w-full font-mono" bind:value={input} rows="8"></textarea>
+			</fieldset>
+			<fieldset class="fieldset">
+				<legend class="fieldset-legend flex w-full items-center gap-2">
+					<span class="flex-1">출력</span>
+					<button class="btn btn-xs btn-ghost border-base-300" onclick={swap} disabled={!output.text}>⇄ 바꾸기</button>
+					<CopyButton text={output.text} />
+				</legend>
+				<textarea id="o" class="textarea w-full font-mono {output.error ? 'textarea-error' : ''}" readonly rows="8" value={output.text}></textarea>
+				{#if output.error}<p class="label text-error">{output.error}</p>{/if}
+			</fieldset>
 		</div>
 	</div>
 </section>
 
 <section class="panel">
-	<h2>파일 → Base64</h2>
-	<DropZone {onfiles} />
-	{#if fileInfo}
-		<div class="row" style="margin:.75rem 0 .3rem">
-			<span class="hint" style="margin:0">{fileInfo.name} · {formatBytes(fileInfo.size)} → {formatBytes(fileOut.length)}</span>
-			<span class="spacer"></span>
-			<label class="inline"><input type="checkbox" bind:checked={asDataUrl} /> Data URL 형식</label>
-			<CopyButton text={fileOut} />
-		</div>
-		<textarea readonly rows="6" value={fileOut.length > 200_000 ? fileOut.slice(0, 200_000) + '\n… (미리보기 생략, 복사 버튼은 전체 복사)' : fileOut}></textarea>
-	{/if}
+	<div class="card-body">
+		<h2 class="card-title">파일 → Base64</h2>
+		<DropZone {onfiles} />
+		{#if fileInfo}
+			<div class="flex flex-wrap items-center gap-3">
+				<span class="text-base-content/60 flex-1 text-sm">{fileInfo.name} · {formatBytes(fileInfo.size)} → {formatBytes(fileOut.length)}</span>
+				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={asDataUrl} /> Data URL 형식</label>
+				<CopyButton text={fileOut} />
+			</div>
+			<textarea
+				class="textarea w-full font-mono"
+				readonly
+				rows="6"
+				value={fileOut.length > 200_000 ? fileOut.slice(0, 200_000) + '\n… (미리보기 생략, 복사 버튼은 전체 복사)' : fileOut}
+			></textarea>
+		{/if}
+	</div>
 </section>

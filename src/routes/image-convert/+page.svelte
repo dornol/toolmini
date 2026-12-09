@@ -143,137 +143,95 @@
 	}
 </script>
 
-<h1>이미지 변환</h1>
-<p class="lead">
+<h1 class="page-title">이미지 변환</h1>
+<p class="page-lead">
 	브라우저가 열 수 있는 이미지(GIF, PNG, JPG, WebP, AVIF, SVG, BMP, ICO…)를 PNG/JPG/WebP로 변환하고 크기를
 	조정합니다. 움직이는 GIF는 첫 프레임만 변환됩니다.
 </p>
 
 <section class="panel">
-	<div class="row options">
-		<div>
-			<label for="fmt">출력 포맷</label>
-			<div class="tabs" style="margin:0" id="fmt">
-				{#each FORMATS.filter((f) => supported.includes(f.mime)) as f (f.mime)}
-					<button class:active={format === f.mime} onclick={() => (format = f.mime)}>{f.label}</button>
-				{/each}
-			</div>
+	<div class="card-body">
+		<div class="flex flex-wrap items-end gap-6">
+			<fieldset class="fieldset py-0">
+				<legend class="fieldset-legend">출력 포맷</legend>
+				<div role="tablist" class="tabs tabs-box tabs-sm">
+					{#each FORMATS.filter((f) => supported.includes(f.mime)) as f (f.mime)}
+						<button role="tab" class="tab" class:tab-active={format === f.mime} onclick={() => (format = f.mime)}>{f.label}</button>
+					{/each}
+				</div>
+			</fieldset>
+			{#if lossy}
+				<fieldset class="fieldset py-0">
+					<legend class="fieldset-legend">품질 {Math.round(quality * 100)}</legend>
+					<input id="q" type="range" min="0.1" max="1" step="0.01" class="range range-primary range-xs w-40" bind:value={quality} />
+				</fieldset>
+			{/if}
+			{#if format === 'image/jpeg'}
+				<fieldset class="fieldset py-0">
+					<legend class="fieldset-legend">투명 영역 배경</legend>
+					<input id="bg" type="color" class="rounded-field border-base-300 h-8 w-14 cursor-pointer border" bind:value={bg} />
+				</fieldset>
+			{/if}
+			<fieldset class="fieldset py-0">
+				<legend class="fieldset-legend">크기</legend>
+				<div class="flex items-center gap-2">
+					<select id="rs" class="select select-sm w-auto" bind:value={resize}>
+						<option value="none">원본 크기</option>
+						<option value="scale">비율(%)</option>
+						<option value="width">너비 지정</option>
+						<option value="height">높이 지정</option>
+					</select>
+					{#if resize === 'scale'}
+						<label class="input input-sm w-28"><input type="number" min="1" max="1000" bind:value={scale} aria-label="비율" /><span class="label">%</span></label>
+					{:else if resize !== 'none'}
+						<label class="input input-sm w-28"><input type="number" min="1" max="16384" bind:value={target} aria-label="픽셀" /><span class="label">px</span></label>
+					{/if}
+				</div>
+			</fieldset>
 		</div>
-		{#if lossy}
-			<div>
-				<label for="q">품질 {Math.round(quality * 100)}</label>
-				<input id="q" type="range" min="0.1" max="1" step="0.01" bind:value={quality} />
+		<div class="mt-2">
+			<DropZone {onfiles} multiple accept="image/*,.svg,.ico,.bmp" label="이미지 파일들을 끌어다 놓거나 클릭해서 선택 (여러 개 가능)" />
+		</div>
+		{#if items.length}
+			<div class="card-actions mt-2 justify-end">
+				<button class="btn btn-sm btn-ghost" onclick={clear}>모두 지우기</button>
+				<button class="btn btn-sm" onclick={downloadAll} disabled={!items.some((i) => i.out)}>전체 다운로드</button>
+				<button class="btn btn-sm btn-primary" onclick={convertAll} disabled={items.some((i) => i.busy)}>전체 변환 → {fmt.label}</button>
 			</div>
 		{/if}
-		{#if format === 'image/jpeg'}
-			<div>
-				<label for="bg">투명 영역 배경</label>
-				<input id="bg" type="color" bind:value={bg} />
-			</div>
-		{/if}
-		<div>
-			<label for="rs">크기</label>
-			<div class="row">
-				<select id="rs" bind:value={resize} style="width:auto">
-					<option value="none">원본 크기</option>
-					<option value="scale">비율(%)</option>
-					<option value="width">너비 지정</option>
-					<option value="height">높이 지정</option>
-				</select>
-				{#if resize === 'scale'}
-					<input type="number" min="1" max="1000" bind:value={scale} aria-label="비율" /> %
-				{:else if resize !== 'none'}
-					<input type="number" min="1" max="16384" bind:value={target} aria-label="픽셀" /> px
-				{/if}
-			</div>
-		</div>
 	</div>
-	<div style="margin-top:1rem">
-		<DropZone {onfiles} multiple accept="image/*,.svg,.ico,.bmp" label="이미지 파일들을 끌어다 놓거나 클릭해서 선택 (여러 개 가능)" />
-	</div>
-	{#if items.length}
-		<div class="row end" style="margin-top:1rem">
-			<button class="secondary" onclick={clear}>모두 지우기</button>
-			<button class="secondary" onclick={downloadAll} disabled={!items.some((i) => i.out)}>전체 다운로드</button>
-			<button onclick={convertAll} disabled={items.some((i) => i.busy)}>전체 변환 → {fmt.label}</button>
-		</div>
-	{/if}
 </section>
 
-{#each items as it (it.id)}
-	<div class="panel item">
-		<img src={it.out?.url ?? it.src} alt={it.file.name} />
-		<div class="meta">
-			<div class="name">{it.file.name}</div>
-			<div class="hint">
-				{it.file.type || '알 수 없음'} · {it.w}×{it.h} · {formatBytes(it.file.size)}
+<ul class="list bg-base-100 rounded-box border-base-300 border empty:hidden">
+	{#each items as it (it.id)}
+		<li class="item list-row items-center">
+			<img
+				src={it.out?.url ?? it.src}
+				alt={it.file.name}
+				class="rounded-field size-16 object-contain bg-[repeating-conic-gradient(#8882_0%_25%,transparent_0%_50%)] bg-size-[14px_14px]"
+			/>
+			<div class="min-w-0">
+				<div class="truncate font-semibold">{it.file.name}</div>
+				<div class="hint text-base-content/60 text-xs">
+					{it.file.type || '알 수 없음'} · {it.w}×{it.h} · {formatBytes(it.file.size)}
+					{#if it.out}
+						<br />→ <strong class="text-base-content">{it.out.name}</strong> · {it.out.w}×{it.out.h} · {formatBytes(it.out.size)}
+						<span class={it.out.size < it.file.size ? 'text-success' : 'text-warning'}>
+							({it.out.size < it.file.size ? '−' : '+'}{Math.abs(Math.round((1 - it.out.size / it.file.size) * 100))}%)
+						</span>
+					{/if}
+				</div>
+				{#if it.error}<p class="text-error text-sm">{it.error}</p>{/if}
+			</div>
+			<div class="flex flex-wrap items-center justify-end gap-2">
+				<button class="btn btn-xs btn-ghost" onclick={() => remove(it)}>삭제</button>
+				<button class="btn btn-sm" onclick={() => convert(it)} disabled={it.busy || (!!it.error && !it.w)}>
+					{#if it.busy}<span class="loading loading-spinner loading-xs"></span>{/if}변환
+				</button>
 				{#if it.out}
-					<br />→ <strong>{it.out.name}</strong> · {it.out.w}×{it.out.h} · {formatBytes(it.out.size)}
-					<span class:smaller={it.out.size < it.file.size}>
-						({it.out.size < it.file.size ? '−' : '+'}{Math.abs(Math.round((1 - it.out.size / it.file.size) * 100))}%)
-					</span>
+					<a class="btn btn-sm btn-primary" href={it.out.url} download={it.out.name}>다운로드</a>
 				{/if}
 			</div>
-			{#if it.error}<p class="error">{it.error}</p>{/if}
-		</div>
-		<div class="row actions">
-			<button class="small" onclick={() => remove(it)}>삭제</button>
-			<button class="secondary" onclick={() => convert(it)} disabled={it.busy || (!!it.error && !it.w)}>
-				{it.busy ? '변환 중…' : '변환'}
-			</button>
-			{#if it.out}
-				<a href={it.out.url} download={it.out.name}><button>다운로드</button></a>
-			{/if}
-		</div>
-	</div>
-{/each}
-
-<style>
-	.options {
-		align-items: flex-end;
-		gap: 1.25rem;
-	}
-	.options label {
-		margin: 0 0 0.3rem;
-	}
-	.item {
-		display: flex;
-		gap: 1rem;
-		align-items: center;
-		padding: 0.75rem;
-		margin-bottom: 0.6rem;
-	}
-	.item img {
-		width: 72px;
-		height: 72px;
-		object-fit: contain;
-		border-radius: 6px;
-		background:
-			repeating-conic-gradient(#8882 0% 25%, transparent 0% 50%) 50% / 14px 14px;
-	}
-	.meta {
-		flex: 1;
-		min-width: 0;
-	}
-	.name {
-		font-weight: 600;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.hint {
-		margin: 0.15rem 0 0;
-	}
-	.smaller {
-		color: var(--ok);
-	}
-	@media (max-width: 640px) {
-		.item {
-			flex-wrap: wrap;
-		}
-		.actions {
-			width: 100%;
-			justify-content: flex-end;
-		}
-	}
-</style>
+		</li>
+	{/each}
+</ul>

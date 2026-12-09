@@ -5,6 +5,13 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
 		<meta name="description" content="서버 없이 브라우저에서 동작하는 개발자 도구 모음" />
+		<script>
+			// 저장된 테마를 렌더 전에 적용 (깜빡임 방지)
+			try {
+				const t = localStorage.getItem('theme');
+				if (t) document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

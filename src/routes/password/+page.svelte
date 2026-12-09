@@ -36,12 +36,12 @@
 	let entropy = $derived(pool.length > 1 ? len * Math.log2(pool.length) : 0);
 	let strength = $derived(
 		entropy < 40
-			? { label: '약함', cls: 'weak', pct: 25 }
+			? { label: '약함', cls: 'progress-error', pct: 25 }
 			: entropy < 60
-				? { label: '보통', cls: 'fair', pct: 50 }
+				? { label: '보통', cls: 'progress-warning', pct: 50 }
 				: entropy < 100
-					? { label: '강함', cls: 'strong', pct: 75 }
-					: { label: '매우 강함', cls: 'strong', pct: 100 }
+					? { label: '강함', cls: 'progress-success', pct: 75 }
+					: { label: '매우 강함', cls: 'progress-success', pct: 100 }
 	);
 
 	/** 0 ≤ n < max 균등 난수 (rejection sampling으로 modulo bias 제거) */
@@ -80,111 +80,79 @@
 	});
 </script>
 
-<h1>비밀번호 생성기</h1>
-<p class="lead">crypto.getRandomValues 기반의 안전한 난수로 생성합니다. 생성된 비밀번호는 어디에도 저장·전송되지 않습니다.</p>
+<h1 class="page-title">비밀번호 생성기</h1>
+<p class="page-lead">crypto.getRandomValues 기반의 안전한 난수로 생성합니다. 생성된 비밀번호는 어디에도 저장·전송되지 않습니다.</p>
 
 <section class="panel">
-	<div class="grid2">
-		<div>
-			<label for="len">길이: <strong>{len}</strong></label>
-			<div class="row" style="flex-wrap:nowrap">
-				<input id="len" type="range" min="4" max="64" bind:value={length} style="flex:1" />
-				<input type="number" min="4" max="256" bind:value={length} aria-label="길이" />
+	<div class="card-body">
+		<div class="grid gap-6 lg:grid-cols-2">
+			<div>
+				<fieldset class="fieldset">
+					<legend class="fieldset-legend">길이: {len}</legend>
+					<div class="flex items-center gap-3">
+						<input id="len" type="range" min="4" max="64" class="range range-primary range-sm flex-1" bind:value={length} />
+						<input type="number" min="4" max="256" class="input input-sm w-20" bind:value={length} aria-label="길이" />
+					</div>
+				</fieldset>
+				<fieldset class="fieldset">
+					<legend class="fieldset-legend">개수</legend>
+					<input id="cnt" type="number" min="1" max="100" class="input input-sm w-24" bind:value={count} />
+				</fieldset>
 			</div>
-
-			<label for="cnt">개수</label>
-			<input id="cnt" type="number" min="1" max="100" bind:value={count} />
-		</div>
-		<div>
-			<span class="label">문자 종류</span>
-			<div class="checks">
-				<label class="inline"><input type="checkbox" bind:checked={useUpper} /> 대문자 A-Z</label>
-				<label class="inline"><input type="checkbox" bind:checked={useLower} /> 소문자 a-z</label>
-				<label class="inline"><input type="checkbox" bind:checked={useDigits} /> 숫자 0-9</label>
-				<label class="inline"><input type="checkbox" bind:checked={useSymbols} /> 특수문자</label>
-				<label class="inline"><input type="checkbox" bind:checked={noAmbiguous} /> 헷갈리는 문자 제외 <span class="mono hint" style="margin:0">0 O 1 l I |</span></label>
+			<div>
+				<fieldset class="fieldset">
+					<legend class="fieldset-legend">문자 종류</legend>
+					<label class="label text-base-content"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={useUpper} /> 대문자 A-Z</label>
+					<label class="label text-base-content"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={useLower} /> 소문자 a-z</label>
+					<label class="label text-base-content"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={useDigits} /> 숫자 0-9</label>
+					<label class="label text-base-content"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={useSymbols} /> 특수문자</label>
+					<label class="label text-base-content">
+						<input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={noAmbiguous} /> 헷갈리는 문자 제외
+						<span class="text-base-content/50 font-mono text-xs">0 O 1 l I |</span>
+					</label>
+				</fieldset>
+				{#if useSymbols}
+					<fieldset class="fieldset">
+						<legend class="fieldset-legend">사용할 특수문자</legend>
+						<div class="join w-full">
+							<input id="sym" type="text" class="input join-item flex-1 font-mono" bind:value={symbols} />
+							<button class="btn join-item" onclick={() => (symbols = DEFAULT_SYMBOLS)}>기본값</button>
+						</div>
+					</fieldset>
+				{/if}
 			</div>
-			{#if useSymbols}
-				<label for="sym">사용할 특수문자</label>
-				<div class="row" style="flex-wrap:nowrap">
-					<input id="sym" type="text" class="mono" bind:value={symbols} />
-					<button class="small" onclick={() => (symbols = DEFAULT_SYMBOLS)}>기본값</button>
-				</div>
-			{/if}
 		</div>
-	</div>
 
-	<div class="strength">
-		<div class="bar"><div class="fill {strength.cls}" style="width:{pool.length > 1 ? strength.pct : 0}%"></div></div>
-		<span class="hint" style="margin:0">
-			{#if pool.length > 1}
-				<strong>{strength.label}</strong> · 엔트로피 약 {entropy.toFixed(0)}비트 · 문자 풀 {pool.length}자
-			{:else}
-				문자 종류를 하나 이상 선택하세요.
-			{/if}
-		</span>
+		<div class="mt-2 flex items-center gap-3">
+			<progress class="progress w-48 {strength.cls}" value={pool.length > 1 ? strength.pct : 0} max="100"></progress>
+			<span class="text-base-content/60 text-sm">
+				{#if pool.length > 1}
+					<strong class="text-base-content">{strength.label}</strong> · 엔트로피 약 {entropy.toFixed(0)}비트 · 문자 풀 {pool.length}자
+				{:else}
+					문자 종류를 하나 이상 선택하세요.
+				{/if}
+			</span>
+		</div>
 	</div>
 </section>
 
 <section class="panel">
-	<div class="row" style="margin-bottom:.5rem">
-		<h2 style="margin:0">결과</h2>
-		<span class="spacer"></span>
-		<CopyButton text={list.join('\n')} label="전체 복사" />
-		<button onclick={generate} disabled={pool.length < 2}>다시 생성</button>
+	<div class="card-body">
+		<div class="flex items-center gap-2">
+			<h2 class="card-title">결과</h2>
+			<span class="flex-1"></span>
+			<CopyButton text={list.join('\n')} label="전체 복사" />
+			<button class="btn btn-primary btn-sm" onclick={generate} disabled={pool.length < 2}>다시 생성</button>
+		</div>
+		<table class="table">
+			<tbody>
+				{#each list as pw, i (i)}
+					<tr class="hover:bg-base-200">
+						<td class="pw font-mono text-base tracking-wide break-all">{pw}</td>
+						<td class="w-px"><CopyButton text={pw} /></td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
 	</div>
-	<table>
-		<tbody>
-			{#each list as pw, i (i)}
-				<tr>
-					<td class="mono pw">{pw}</td>
-					<td style="width:1%"><CopyButton text={pw} /></td>
-				</tr>
-			{/each}
-		</tbody>
-	</table>
 </section>
-
-<style>
-	.label {
-		display: block;
-		font-size: 0.85rem;
-		color: var(--muted);
-		margin-bottom: 0.4rem;
-	}
-	.checks {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-	}
-	.pw {
-		font-size: 0.95rem;
-		letter-spacing: 0.02em;
-	}
-	.strength {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-top: 1.25rem;
-	}
-	.bar {
-		width: 180px;
-		height: 6px;
-		border-radius: 3px;
-		background: var(--border);
-		overflow: hidden;
-	}
-	.fill {
-		height: 100%;
-		transition: width 0.2s;
-	}
-	.fill.weak {
-		background: var(--err);
-	}
-	.fill.fair {
-		background: #e0a100;
-	}
-	.fill.strong {
-		background: var(--ok);
-	}
-</style>

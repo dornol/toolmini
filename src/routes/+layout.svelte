@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
+	import ThemeSelect from '#lib/ThemeSelect.svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { tools, categories } from '#lib/tools.js';
@@ -19,125 +20,44 @@
 	<title>{current_tool ? `${current_tool.name} · toolmini` : 'toolmini · 브라우저 개발 도구'}</title>
 </svelte:head>
 
-<div class="app">
-	<aside class:open={menuOpen}>
-		<div class="brand">
-			<a class="logo" href={home}>toolmini</a>
-			<button class="small menu" onclick={() => (menuOpen = !menuOpen)}>메뉴</button>
+<div class="drawer lg:drawer-open bg-base-200 min-h-screen">
+	<input id="nav-drawer" type="checkbox" class="drawer-toggle" bind:checked={menuOpen} />
+
+	<div class="drawer-content flex min-w-0 flex-col">
+		<!-- 모바일 상단 바 -->
+		<div class="navbar bg-base-100 border-base-300 sticky top-0 z-10 border-b lg:hidden">
+			<label for="nav-drawer" class="btn btn-square btn-ghost" aria-label="메뉴 열기">☰</label>
+			<a href={home} class="px-2 text-lg font-extrabold">toolmini</a>
 		</div>
-		<p class="tagline">서버 없이, 브라우저 안에서만</p>
-		<nav>
-			{#each categories as cat (cat)}
-				<div class="cat">{cat}</div>
-				{#each tools.filter((t) => t.category === cat) as t (t.slug)}
-					<a
-						href="{home}{t.slug}/"
-						class:active={current === t.slug}
-						onclick={() => (menuOpen = false)}
-					>
-						<span class="icon">{t.icon}</span>{t.name}
-					</a>
+		<main class="w-full max-w-6xl p-4 lg:p-8">
+			{@render children()}
+		</main>
+	</div>
+
+	<div class="drawer-side z-20">
+		<label for="nav-drawer" aria-label="메뉴 닫기" class="drawer-overlay"></label>
+		<aside class="bg-base-100 border-base-300 flex min-h-full w-60 flex-col border-r p-3">
+			<a href={home} class="px-3 pt-2 text-xl font-extrabold tracking-tight">toolmini</a>
+			<p class="text-base-content/60 mb-2 px-3 text-xs">서버 없이, 브라우저 안에서만</p>
+			<ul class="menu w-full p-0">
+				{#each categories as cat (cat)}
+					<li class="menu-title mt-2">{cat}</li>
+					{#each tools.filter((t) => t.category === cat) as t (t.slug)}
+						<li>
+							<a
+								href="{home}{t.slug}/"
+								class={current === t.slug ? 'menu-active bg-primary/10! text-primary! font-semibold' : ''}
+								onclick={() => (menuOpen = false)}
+							>
+								<span class="w-5 text-center">{t.icon}</span>{t.name}
+							</a>
+						</li>
+					{/each}
 				{/each}
-			{/each}
-		</nav>
-	</aside>
-	<main>
-		{@render children()}
-	</main>
+			</ul>
+			<div class="mt-auto pt-4">
+				<ThemeSelect />
+			</div>
+		</aside>
+	</div>
 </div>
-
-<style>
-	.app {
-		display: grid;
-		grid-template-columns: 230px 1fr;
-		min-height: 100vh;
-	}
-	aside {
-		border-right: 1px solid var(--border);
-		background: var(--panel);
-		padding: 1.25rem 0.75rem;
-		position: sticky;
-		top: 0;
-		height: 100vh;
-		overflow-y: auto;
-	}
-	.brand {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 0 0.5rem;
-	}
-	.logo {
-		font-weight: 800;
-		font-size: 1.25rem;
-		color: var(--fg);
-		letter-spacing: -0.02em;
-	}
-	.menu {
-		display: none;
-	}
-	.tagline {
-		font-size: 0.78rem;
-		color: var(--muted);
-		margin: 0.1rem 0.5rem 1.25rem;
-	}
-	.cat {
-		font-size: 0.72rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		color: var(--muted);
-		margin: 1rem 0.5rem 0.3rem;
-	}
-	nav a {
-		display: flex;
-		gap: 0.5rem;
-		align-items: center;
-		padding: 0.4rem 0.5rem;
-		border-radius: 6px;
-		color: var(--fg);
-		font-size: 0.92rem;
-	}
-	nav a:hover {
-		background: var(--bg);
-	}
-	nav a.active {
-		background: var(--accent-soft);
-		color: var(--accent);
-		font-weight: 600;
-	}
-	.icon {
-		width: 1.3rem;
-		text-align: center;
-	}
-	main {
-		padding: 2rem 2.5rem;
-		max-width: 1200px;
-		width: 100%;
-		min-width: 0;
-	}
-
-	@media (max-width: 760px) {
-		.app {
-			grid-template-columns: 1fr;
-		}
-		aside {
-			position: static;
-			height: auto;
-			border-right: 0;
-			border-bottom: 1px solid var(--border);
-			padding: 0.75rem;
-		}
-		.menu {
-			display: inline-block;
-		}
-		.tagline {
-			display: none;
-		}
-		aside:not(.open) nav {
-			display: none;
-		}
-		main {
-			padding: 1.25rem 1rem;
-		}
-	}
-</style>

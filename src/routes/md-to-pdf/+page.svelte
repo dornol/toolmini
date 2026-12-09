@@ -116,77 +116,57 @@ function hello(name: string) {
 	}
 </script>
 
-<h1>Markdown → PDF</h1>
-<p class="lead">
+<h1 class="page-title">Markdown → PDF</h1>
+<p class="page-lead">
 	작성하거나 .md 파일을 올린 뒤 <strong>PDF로 저장</strong>을 누르면 인쇄 대화상자가 열립니다. 대상을
 	<strong>「PDF로 저장」</strong>으로 고르세요. (텍스트 선택·검색이 되는 진짜 PDF)
 </p>
-<p class="hint" style="margin:-1rem 0 1.25rem">
-	인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.
-</p>
 
 <section class="panel">
-	<div class="row">
-		<input type="text" bind:value={filename} placeholder="파일명" style="width:14rem" aria-label="파일명" />
-		<select bind:value={pageSize} style="width:auto" aria-label="용지">
-			<option value="A4">A4</option>
-			<option value="A5">A5</option>
-			<option value="letter">Letter</option>
-			<option value="A4 landscape">A4 가로</option>
-		</select>
-		<select bind:value={margin} style="width:auto" aria-label="여백">
-			<option value="10mm">여백 좁게</option>
-			<option value="18mm">여백 보통</option>
-			<option value="25mm">여백 넓게</option>
-		</select>
-		<select bind:value={fontSize} style="width:auto" aria-label="글자 크기">
-			{#each [12, 13, 14, 15, 16] as s (s)}<option value={s}>{s}px</option>{/each}
-		</select>
-		<label class="inline"><input type="checkbox" bind:checked={pageNumbers} /> 페이지 번호</label>
-		<span class="spacer"></span>
-		<button class="secondary" onclick={downloadHtml}>HTML 저장</button>
-		<button onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
-	</div>
-	<div style="margin-top:.75rem">
+	<div class="card-body gap-3">
+		<div class="flex flex-wrap items-center gap-2">
+			<label class="input input-sm w-56">
+				<span class="label">파일명</span>
+				<input type="text" bind:value={filename} placeholder="document" aria-label="파일명" />
+			</label>
+			<select class="select select-sm w-auto" bind:value={pageSize} aria-label="용지">
+				<option value="A4">A4</option>
+				<option value="A5">A5</option>
+				<option value="letter">Letter</option>
+				<option value="A4 landscape">A4 가로</option>
+			</select>
+			<select class="select select-sm w-auto" bind:value={margin} aria-label="여백">
+				<option value="10mm">여백 좁게</option>
+				<option value="18mm">여백 보통</option>
+				<option value="25mm">여백 넓게</option>
+			</select>
+			<select class="select select-sm w-auto" bind:value={fontSize} aria-label="글자 크기">
+				{#each [12, 13, 14, 15, 16] as s (s)}<option value={s}>{s}px</option>{/each}
+			</select>
+			<label class="label ml-1 text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={pageNumbers} /> 페이지 번호</label>
+			<span class="flex-1"></span>
+			<button class="btn btn-sm" onclick={downloadHtml}>HTML 저장</button>
+			<button class="btn btn-sm btn-primary" onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
+		</div>
 		<DropZone {onfiles} accept=".md,.markdown,.txt,text/markdown,text/plain" label=".md 파일을 끌어다 놓거나 클릭해서 열기" />
+		<p class="text-base-content/60 text-xs">
+			인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.
+		</p>
 	</div>
 </section>
 
-<div class="editor">
-	<textarea bind:value={source} spellcheck="false" aria-label="Markdown"></textarea>
-	<iframe bind:this={frame} srcdoc={shell} title="미리보기" onload={() => (frameReady = true)}></iframe>
+<div class="grid h-auto gap-4 lg:h-[calc(100vh-330px)] lg:min-h-[480px] lg:grid-cols-2">
+	<textarea
+		class="editor textarea bg-base-100 h-[60vh] w-full resize-none p-4 font-mono leading-relaxed lg:h-full"
+		bind:value={source}
+		spellcheck="false"
+		aria-label="Markdown"
+	></textarea>
+	<iframe
+		bind:this={frame}
+		srcdoc={shell}
+		title="미리보기"
+		onload={() => (frameReady = true)}
+		class="border-base-300 rounded-box h-[60vh] w-full border bg-white lg:h-full"
+	></iframe>
 </div>
-
-<style>
-	.editor {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1rem;
-		height: calc(100vh - 290px);
-		min-height: 480px;
-	}
-	.editor textarea {
-		height: 100%;
-		resize: none;
-		background: var(--panel);
-		line-height: 1.6;
-		padding: 1rem;
-	}
-	iframe {
-		width: 100%;
-		height: 100%;
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		background: #fff;
-	}
-	@media (max-width: 900px) {
-		.editor {
-			grid-template-columns: 1fr;
-			height: auto;
-		}
-		.editor textarea,
-		iframe {
-			height: 60vh;
-		}
-	}
-</style>

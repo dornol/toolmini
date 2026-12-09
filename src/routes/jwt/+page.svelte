@@ -74,68 +74,78 @@
 	});
 </script>
 
-<h1>JWT 디코더</h1>
-<p class="lead">토큰은 브라우저 밖으로 나가지 않습니다. 운영 토큰도 안심하고 붙여넣으세요.</p>
+<h1 class="page-title">JWT 디코더</h1>
+<p class="page-lead">토큰은 브라우저 밖으로 나가지 않습니다. 운영 토큰도 안심하고 붙여넣으세요.</p>
 
 <section class="panel">
-	<label for="tok">JWT</label>
-	<textarea id="tok" bind:value={token} rows="4" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
-	{#if decoded && 'error' in decoded}<p class="error">{decoded.error}</p>{/if}
+	<div class="card-body">
+		<fieldset class="fieldset">
+			<legend class="fieldset-legend">JWT</legend>
+			<textarea
+				id="tok"
+				class="textarea w-full font-mono {decoded && 'error' in decoded ? 'textarea-error' : ''}"
+				bind:value={token}
+				rows="4"
+				placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+			></textarea>
+			{#if decoded && 'error' in decoded}<p class="label text-error">{decoded.error}</p>{/if}
+		</fieldset>
+	</div>
 </section>
 
 {#if decoded && !('error' in decoded)}
 	{@const exp = typeof decoded.payload.exp === 'number' ? decoded.payload.exp : null}
-	<div class="row" style="margin-bottom:1rem">
-		<span class="badge ok">alg: {String(decoded.header.alg)}</span>
+	{@const times = timeClaims.filter((c) => typeof decoded.payload[c] === 'number')}
+	<div class="mb-4 flex flex-wrap gap-2">
+		<span class="badge badge-neutral">alg: {String(decoded.header.alg)}</span>
 		{#if exp !== null}
 			{#if exp * 1000 < now}
-				<span class="badge err">만료됨 · {relative(exp)}</span>
+				<span class="badge badge-error badge-soft">만료됨 · {relative(exp)}</span>
 			{:else}
-				<span class="badge ok">유효 · {relative(exp)} 만료</span>
+				<span class="badge badge-success badge-soft">유효 · {relative(exp)} 만료</span>
 			{/if}
 		{:else}
-			<span class="badge err">exp 없음</span>
+			<span class="badge badge-warning badge-soft">exp 없음</span>
 		{/if}
 	</div>
 
-	<div class="grid2">
-		<section class="panel">
-			<div class="row"><h2 style="margin:0">Header</h2><span class="spacer"></span><CopyButton text={JSON.stringify(decoded.header, null, 2)} /></div>
-			<pre class="output">{JSON.stringify(decoded.header, null, 2)}</pre>
-		</section>
-		<section class="panel">
-			<div class="row"><h2 style="margin:0">Payload</h2><span class="spacer"></span><CopyButton text={JSON.stringify(decoded.payload, null, 2)} /></div>
-			<pre class="output">{JSON.stringify(decoded.payload, null, 2)}</pre>
-		</section>
+	<div class="grid gap-4 lg:grid-cols-2">
+		{#each [['Header', decoded.header], ['Payload', decoded.payload]] as const as [title, obj] (title)}
+			<section class="panel">
+				<div class="card-body">
+					<div class="flex items-center">
+						<h2 class="card-title flex-1">{title}</h2>
+						<CopyButton text={JSON.stringify(obj, null, 2)} />
+					</div>
+					<pre class="output overflow-x-auto">{JSON.stringify(obj, null, 2)}</pre>
+				</div>
+			</section>
+		{/each}
 	</div>
 
-	{@const times = timeClaims.filter((c) => typeof decoded.payload[c] === 'number')}
 	{#if times.length}
 		<section class="panel">
-			<h2>시간 클레임</h2>
-			<table>
-				<tbody>
-					{#each times as c (c)}
-						{@const v = decoded.payload[c] as number}
-						<tr><th style="width:90px">{c}</th><td>{fmtTime(v)}</td><td class="hint">{relative(v)}</td></tr>
-					{/each}
-				</tbody>
-			</table>
+			<div class="card-body">
+				<h2 class="card-title">시간 클레임</h2>
+				<table class="table table-sm">
+					<tbody>
+						{#each times as c (c)}
+							{@const v = decoded.payload[c] as number}
+							<tr><th class="w-24">{c}</th><td>{fmtTime(v)}</td><td class="text-base-content/60">{relative(v)}</td></tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
 		</section>
 	{/if}
 
 	<section class="panel">
-		<h2>서명 검증 (HMAC)</h2>
-		<input type="text" bind:value={secret} placeholder="HS256/384/512 시크릿" />
-		{#if verify === true}<p class="hint"><span class="badge ok">✓ 서명 일치</span></p>
-		{:else if verify === false}<p class="hint"><span class="badge err">✗ 서명 불일치</span></p>{/if}
-		{#if verifyNote}<p class="hint">{verifyNote}</p>{/if}
+		<div class="card-body">
+			<h2 class="card-title">서명 검증 (HMAC)</h2>
+			<input type="text" class="input w-full" bind:value={secret} placeholder="HS256/384/512 시크릿" />
+			{#if verify === true}<div><span class="badge badge-success badge-soft">✓ 서명 일치</span></div>
+			{:else if verify === false}<div><span class="badge badge-error badge-soft">✗ 서명 불일치</span></div>{/if}
+			{#if verifyNote}<p class="text-base-content/60 text-sm">{verifyNote}</p>{/if}
+		</div>
 	</section>
 {/if}
-
-<style>
-	pre {
-		margin: 0.6rem 0 0;
-		overflow-x: auto;
-	}
-</style>

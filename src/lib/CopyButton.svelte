@@ -23,6 +23,11 @@
 	}
 </script>
 
-<button type="button" class="small" onclick={copy} disabled={!text}>
+<button
+	type="button"
+	class="btn btn-xs whitespace-nowrap {copied ? 'btn-success btn-soft' : 'btn-ghost border-base-300'}"
+	onclick={copy}
+	disabled={!text}
+>
 	{copied ? '복사됨 ✓' : label}
 </button>
