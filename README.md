@@ -6,11 +6,19 @@
 
 | 경로 | 설명 | 라이브러리 |
 |------|------|-----------|
-| `/bcrypt` | bcrypt 해시 생성 / 매치 검증 | bcryptjs |
+| `/password-hash` | bcrypt · Argon2id/i/d · scrypt · PBKDF2(Django) · crypt `$1$` `$5$` `$6$` `$apr1$` · `{SHA}` 생성 / 형식 자동 감지 검증 | bcryptjs, hash-wasm |
+| `/password` | 비밀번호 생성기 (길이·문자 종류, 엔트로피 표시, 대량 생성) | - |
+| `/keypair` | RSA · ECDSA · Ed25519 · X25519 → PEM / OpenSSH / JWK | WebCrypto |
+| `/pq-keypair` | ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트 | @noble/post-quantum |
 | `/hash` | MD5, SHA-1/2/3, Keccak, BLAKE2/3, RIPEMD, SM3, Whirlpool, CRC32, xxHash64 + HMAC, 파일 해시, 해시 비교 | hash-wasm |
+| `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
 | `/jwt` | JWT 디코딩, 만료 확인, HS256/384/512 서명 검증 | WebCrypto |
 | `/base64` | 텍스트/파일 Base64, URL-safe | - |
-| `/uuid` | UUID v4 / v7 | - |
+| `/uuid` | UUID v4 / v7, ULID(단조 증가) 생성 · ID에서 생성 시각 추출 | - |
+| `/timestamp` | Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환 (DST 처리) | Intl |
+| `/bytes` | 문자열·정수·실수·타임스탬프 ↔ 바이트, 엔디안, hex/Base64/Java `byte[]`, 역해석, hex dump | - |
+| `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
+| `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장 | marked, highlight.js, DOMPurify |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 
