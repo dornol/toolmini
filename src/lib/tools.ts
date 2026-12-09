@@ -11,6 +11,7 @@ export const tools: Tool[] = [
 	{ slug: 'bcrypt', name: 'Bcrypt', desc: 'bcrypt 해시 생성 / 비밀번호 매치 검증', category: '암호화', icon: '🔐' },
 	{ slug: 'password', name: '비밀번호 생성기', desc: '길이·문자 종류 지정, 강도(엔트로피) 표시, 대량 생성', category: '암호화', icon: '🔑' },
 	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: '🗝️' },
+	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: '⚛️' },
 	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: '#' },
 	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: '🎫' },
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
