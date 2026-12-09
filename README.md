@@ -25,6 +25,7 @@
 | `/image-edit` | 모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전·반전, 밝기 보정, 되돌리기 | Canvas |
 | `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
+| `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
 
 ## 개발
 

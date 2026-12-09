@@ -26,7 +26,8 @@ export const tools: Tool[] = [
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
 	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: '✂️' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: '🪄' },
-	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' }
+	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' },
+	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: '🌐' }
 ];
 
 export const categories = [...new Set(tools.map((t) => t.category))];
