@@ -38,6 +38,10 @@ tr:nth-child(2n) td { background: #fafbfc; }
 li + li { margin-top: .25em; }
 li > input[type=checkbox] { margin-right: .4em; }
 .pagebreak { break-after: page; height: 0; }
+.mermaid-diagram { break-inside: avoid; text-align: center; margin: 1.2em 0; }
+.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-src { text-align: left; }
+.mermaid-message { color: #cf222e; font-size: 0.85em; text-align: left; margin-bottom: 0.4em; }
 @media screen { .pagebreak { border-top: 2px dashed #c0c7cf; margin: 2em 0; } .pagebreak::after { content: '— 페이지 나눔 —'; display:block; text-align:center; color:#8c959f; font-size:12px; } }
 `;
 }

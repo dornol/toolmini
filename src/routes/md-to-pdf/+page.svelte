@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { browser } from '$app/env';
 	import { Marked } from 'marked';
 	import { markedHighlight } from 'marked-highlight';
@@ -14,11 +15,23 @@
 			emptyLangClass: 'hljs',
 			langPrefix: 'hljs language-',
 			highlight(code, lang) {
+				// mermaid는 아래 렌더러가 원문을 직접 이스케이프하므로 손대지 않는다
+				if (lang?.trim().toLowerCase() === 'mermaid') return code;
 				const language = hljs.getLanguage(lang) ? lang : 'plaintext';
 				return hljs.highlight(code, { language }).value;
 			}
 		})
 	);
+	// ```mermaid 블록은 나중에 SVG로 바꾸기 위해 원본만 담아 둔다 (false면 기본 코드 렌더러로)
+	const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	marked.use({
+		renderer: {
+			code(token) {
+				if (token.lang?.trim().toLowerCase() !== 'mermaid') return false;
+				return `<div class="mermaid-diagram"><pre class="mermaid-src">${escapeHtml(token.text)}</pre></div>\n`;
+			}
+		}
+	});
 
 	const SAMPLE = `# 문서 제목
 
@@ -26,7 +39,7 @@ Markdown을 작성하면 오른쪽에 바로 미리보기가 나오고, **PDF로
 
 ## 기능
 - GFM 지원: 표, 체크리스트, ~~취소선~~
-- 코드 하이라이팅
+- 코드 하이라이팅, mermaid 다이어그램
 - 한 줄에 \`\\pagebreak\` 를 쓰면 페이지 나눔
 
 - [x] 작성
@@ -41,6 +54,13 @@ Markdown을 작성하면 오른쪽에 바로 미리보기가 나오고, **PDF로
 function hello(name: string) {
   return \`Hello, \${name}!\`;
 }
+\`\`\`
+
+\`\`\`mermaid
+flowchart LR
+  A[Markdown 작성] --> B{미리보기 확인}
+  B -->|수정| A
+  B -->|완료| C[PDF로 저장]
 \`\`\`
 
 > 모든 변환은 브라우저 안에서만 처리됩니다.
@@ -81,9 +101,82 @@ function hello(name: string) {
 		if (!doc || !style) return;
 		style.textContent = css;
 		doc.body.innerHTML = html;
+		// 렌더 상태(diagramStatus)를 읽고 쓰므로 이 effect의 의존성이 되지 않게 한다
+		pending = untrack(() => renderMermaid(doc));
 	});
 
-	function printPdf() {
+	// ── mermaid: 다이어그램이 있을 때만 라이브러리를 불러온다 ──
+	type Mermaid = typeof import('mermaid').default;
+	let mermaidLib: Promise<Mermaid> | null = null;
+	const svgCache = new Map<string, { svg: string } | { error: string }>();
+	let generation = 0;
+	let pending: Promise<void> = Promise.resolve();
+	let diagramStatus = $state<{ total: number; errors: number; loading: boolean }>({ total: 0, errors: 0, loading: false });
+
+	function loadMermaid() {
+		mermaidLib ??= import('mermaid').then(({ default: m }) => {
+			m.initialize({
+				startOnLoad: false,
+				securityLevel: 'strict',
+				theme: 'default',
+				fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"
+			});
+			return m;
+		});
+		return mermaidLib;
+	}
+
+	async function renderMermaid(doc: Document) {
+		const blocks = [...doc.querySelectorAll<HTMLElement>('.mermaid-diagram')];
+		const gen = ++generation;
+		diagramStatus = { total: blocks.length, errors: 0, loading: false };
+		if (!blocks.length) return;
+		// 캐시에 있으면 바로 채워서 타이핑 중 깜빡임을 줄인다
+		const todo: [HTMLElement, string][] = [];
+		for (const el of blocks) {
+			const code = el.querySelector('.mermaid-src')?.textContent ?? '';
+			const hit = svgCache.get(code);
+			if (hit) fill(el, hit);
+			else todo.push([el, code]);
+		}
+		if (todo.length) {
+			diagramStatus.loading = true;
+			const m = await loadMermaid();
+			for (const [el, code] of todo) {
+				if (gen !== generation) return; // 더 새로운 내용이 들어왔다
+				let result: { svg: string } | { error: string };
+				const id = `mmd-${gen}-${Math.random().toString(36).slice(2, 8)}`;
+				try {
+					const { svg } = await m.render(id, code);
+					result = { svg };
+				} catch (e) {
+					result = { error: e instanceof Error ? e.message : String(e) };
+				} finally {
+					// 오류가 나면 mermaid가 측정용 임시 요소를 이 페이지 body에 남긴다
+					document.getElementById('d' + id)?.remove();
+					document.getElementById(id)?.remove();
+				}
+				if (svgCache.size > 200) svgCache.clear();
+				svgCache.set(code, result);
+				if (gen === generation) fill(el, result);
+			}
+		}
+		if (gen === generation) diagramStatus = { total: blocks.length, errors: blocks.filter((b) => b.classList.contains('mermaid-error')).length, loading: false };
+	}
+
+	function fill(el: HTMLElement, r: { svg: string } | { error: string }) {
+		if ('svg' in r) {
+			el.innerHTML = r.svg;
+			el.classList.remove('mermaid-error');
+		} else {
+			const src = el.querySelector('.mermaid-src')?.outerHTML ?? '';
+			el.innerHTML = `<div class="mermaid-message">⚠ mermaid 문법 오류: ${r.error.replace(/[<>&]/g, '').split('\n').slice(0, 3).join(' ')}</div>${src}`;
+			el.classList.add('mermaid-error');
+		}
+	}
+
+	async function printPdf() {
+		await pending;
 		const win = frame?.contentWindow;
 		if (!win) return;
 		const name = filename.trim() || 'document';
@@ -100,9 +193,12 @@ function hello(name: string) {
 		win.print();
 	}
 
-	function downloadHtml() {
+	async function downloadHtml() {
+		await pending;
 		const title = filename.replace(/[<>&]/g, '');
-		const doc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${html}</body></html>`;
+		// iframe 본문에는 mermaid가 SVG로 그려져 있다
+		const body = frame?.contentDocument?.body.innerHTML ?? html;
+		const doc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${body}</body></html>`;
 		const a = document.createElement('a');
 		a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
 		a.download = `${filename || 'document'}.html`;
@@ -145,6 +241,13 @@ function hello(name: string) {
 			</select>
 			<label class="label ml-1 text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={pageNumbers} /> 페이지 번호</label>
 			<span class="flex-1"></span>
+			{#if diagramStatus.loading}
+				<span class="text-base-content/60 flex items-center gap-1 text-xs"><span class="loading loading-spinner loading-xs"></span> 다이어그램 그리는 중</span>
+			{:else if diagramStatus.errors}
+				<span class="badge badge-warning badge-soft badge-sm mermaid-status">다이어그램 오류 {diagramStatus.errors}개</span>
+			{:else if diagramStatus.total}
+				<span class="badge badge-ghost badge-sm mermaid-status">다이어그램 {diagramStatus.total}개</span>
+			{/if}
 			<button class="btn btn-sm" onclick={downloadHtml}>HTML 저장</button>
 			<button class="btn btn-sm btn-primary" onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
 		</div>
