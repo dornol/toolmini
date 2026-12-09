@@ -13,6 +13,7 @@ export const tools: Tool[] = [
 	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: '🗝️' },
 	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: '⚛️' },
 	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: '#' },
+	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: '🔒' },
 	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: '🎫' },
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
 	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
