@@ -24,6 +24,7 @@ export const tools: Tool[] = [
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: '↔️' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: '▦' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
+	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: '✂️' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' }
 ];
 

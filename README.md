@@ -22,6 +22,7 @@
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
+| `/image-edit` | 모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전·반전, 밝기 보정, 되돌리기 | Canvas |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 
 ## 개발
