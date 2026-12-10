@@ -1,0 +1,39 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.066888728
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 6.443394667,
+    "r_loops": 1,
+    "r_total_time_ms": 1.045308496,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "orders",
+          "access_type": "range",
+          "possible_keys": ["idx_created"],
+          "key": "idx_created",
+          "key_length": "6",
+          "used_key_parts": ["created_at"],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 3595,
+          "r_index_rows": 3595,
+          "r_rows": 3595,
+          "cost": 4.07274664,
+          "r_table_time_ms": 0.945079723,
+          "r_other_time_ms": 0.095597053,
+          "r_engine_stats": {
+            "pages_accessed": 7200
+          },
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "index_condition": "orders.created_at > '2026-12-10 13:05:06'",
+          "r_icp_filtered": 100,
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

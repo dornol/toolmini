@@ -1,0 +1,10 @@
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Hash Join  (cost=611.89..7420.00 rows=111110 width=51)
+   Hash Cond: (o.customer_id = c.id)
+   ->  Seq Scan on orders o  (cost=0.00..3471.00 rows=200000 width=26)
+   ->  Hash  (cost=397.00..397.00 rows=11111 width=25)
+         ->  Seq Scan on customer c  (cost=0.00..397.00 rows=11111 width=25)
+               Filter: (name ~~ 'c1%'::text)
+(6 rows)
+

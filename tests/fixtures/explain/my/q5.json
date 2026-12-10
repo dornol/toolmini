@@ -1,0 +1,40 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "1612.16"
+    },
+    "ordering_operation": {
+      "using_filesort": false,
+      "table": {
+        "table_name": "orders",
+        "access_type": "range",
+        "possible_keys": [
+          "idx_created"
+        ],
+        "key": "idx_created",
+        "used_key_parts": [
+          "created_at"
+        ],
+        "key_length": "6",
+        "rows_examined_per_scan": 3582,
+        "rows_produced_per_join": 3582,
+        "filtered": "100.00",
+        "index_condition": "(`shop`.`orders`.`created_at` > <cache>((now() - interval 1 hour)))",
+        "cost_info": {
+          "read_cost": "1253.96",
+          "eval_cost": "358.20",
+          "prefix_cost": "1612.16",
+          "data_read_per_join": "223K"
+        },
+        "used_columns": [
+          "id",
+          "customer_id",
+          "status",
+          "created_at",
+          "total"
+        ]
+      }
+    }
+  }
+}

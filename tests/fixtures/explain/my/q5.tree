@@ -1,0 +1,2 @@
+-> Index range scan on orders using idx_created over ('2026-12-10 13:05:06' < created_at), with index condition: (orders.created_at > <cache>((now() - interval 1 hour)))  (cost=1612 rows=3582)
+

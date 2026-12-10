@@ -1,0 +1,43 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 3.3118396,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "ALL",
+          "loops": 1,
+          "rows": 19748,
+          "cost": 3.3118396,
+          "filtered": 100,
+          "attached_condition": "c.city = '서울'"
+        }
+      }
+    ],
+    "subqueries": [
+      {
+        "subquery_cache": {
+          "state": "uninitialized",
+          "query_block": {
+            "select_id": 2,
+            "cost": 33.1085682,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "o",
+                  "access_type": "ALL",
+                  "loops": 1,
+                  "rows": 199865,
+                  "cost": 33.1085682,
+                  "filtered": 100,
+                  "attached_condition": "o.customer_id = c.`id`"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.037554495
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 33.1085682,
+    "r_loops": 1,
+    "r_total_time_ms": 12.90685392,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "orders",
+          "access_type": "ALL",
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 199865,
+          "r_rows": 200000,
+          "cost": 33.1085682,
+          "r_table_time_ms": 10.67661766,
+          "r_other_time_ms": 2.2263139,
+          "r_engine_stats": {
+            "pages_accessed": 564
+          },
+          "filtered": 100,
+          "r_total_filtered": 0.001,
+          "attached_condition": "orders.total = 4242",
+          "r_filtered": 0.001
+        }
+      }
+    ]
+  }
+}

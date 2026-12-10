@@ -1,0 +1,19 @@
+                                                         QUERY PLAN                                                         
+----------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..198556.71 rows=50 width=14) (actual time=6.803..215.878 rows=50 loops=1)
+   ->  Seq Scan on customer c  (cost=0.00..15884537.00 rows=4000 width=14) (actual time=4.375..213.446 rows=50 loops=1)
+         Filter: (city = '서울'::text)
+         Rows Removed by Filter: 200
+         SubPlan 1
+           ->  Aggregate  (cost=3971.03..3971.04 rows=1 width=8) (actual time=4.268..4.268 rows=1 loops=50)
+                 ->  Seq Scan on orders o  (cost=0.00..3971.00 rows=10 width=0) (actual time=0.003..4.266 rows=10 loops=50)
+                       Filter: (customer_id = c.id)
+                       Rows Removed by Filter: 199990
+ Planning Time: 0.029 ms
+ JIT:
+   Functions: 11
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.200 ms, Inlining 0.000 ms, Optimization 0.095 ms, Emission 2.338 ms, Total 2.634 ms
+ Execution Time: 216.111 ms
+(15 rows)
+

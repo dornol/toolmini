@@ -1,0 +1,101 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "269962.85"
+    },
+    "ordering_operation": {
+      "using_temporary_table": true,
+      "using_filesort": true,
+      "cost_info": {
+        "sort_cost": "29975.40"
+      },
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "i",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 299754,
+            "rows_produced_per_join": 299754,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "184.25",
+              "eval_cost": "29975.40",
+              "prefix_cost": "30159.65",
+              "data_read_per_join": "6M"
+            },
+            "used_columns": [
+              "id",
+              "order_id",
+              "product_id",
+              "qty"
+            ],
+            "attached_condition": "((`shop`.`i`.`product_id` is not null) and (`shop`.`i`.`order_id` is not null))"
+          }
+        },
+        {
+          "table": {
+            "table_name": "p",
+            "access_type": "eq_ref",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "id"
+            ],
+            "key_length": "4",
+            "ref": [
+              "shop.i.product_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 299754,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "74938.50",
+              "eval_cost": "29975.40",
+              "prefix_cost": "135073.55",
+              "data_read_per_join": "84M"
+            },
+            "used_columns": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "o",
+            "access_type": "eq_ref",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "id"
+            ],
+            "key_length": "4",
+            "ref": [
+              "shop.i.order_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 29975,
+            "filtered": "10.00",
+            "cost_info": {
+              "read_cost": "74938.50",
+              "eval_cost": "2997.54",
+              "prefix_cost": "239987.45",
+              "data_read_per_join": "1M"
+            },
+            "used_columns": [
+              "id",
+              "status",
+              "total"
+            ],
+            "attached_condition": "(`shop`.`o`.`status` = 'PAID')"
+          }
+        }
+      ]
+    }
+  }
+}

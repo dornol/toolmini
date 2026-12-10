@@ -1,0 +1,116 @@
+{
+  "limit": 20,
+  "query": "/* select#1 */ select `o`.`id` AS `id`,`p`.`name` AS `name`,`i`.`qty` AS `qty` from `shop`.`order_item` `i` join `shop`.`orders` `o` join `shop`.`product` `p` where ((`o`.`id` = `i`.`order_id`) and (`p`.`id` = `i`.`product_id`) and (`o`.`status` = 'PAID')) order by `o`.`total` desc limit 20",
+  "inputs": [
+    {
+      "inputs": [
+        {
+          "inputs": [
+            {
+              "inputs": [
+                {
+                  "inputs": [
+                    {
+                      "inputs": [
+                        {
+                          "alias": "i",
+                          "operation": "Table scan on i",
+                          "table_name": "order_item",
+                          "access_type": "table",
+                          "schema_name": "shop",
+                          "used_columns": [
+                            "id",
+                            "order_id",
+                            "product_id",
+                            "qty"
+                          ],
+                          "estimated_rows": 299754.0,
+                          "estimated_total_cost": 30159.65
+                        }
+                      ],
+                      "condition": "((i.product_id is not null) and (i.order_id is not null))",
+                      "operation": "Filter: ((i.product_id is not null) and (i.order_id is not null))",
+                      "access_type": "filter",
+                      "estimated_rows": 299754.0,
+                      "estimated_total_cost": 30159.65
+                    },
+                    {
+                      "alias": "p",
+                      "covering": false,
+                      "operation": "Single-row index lookup on p using PRIMARY (id=i.product_id)",
+                      "index_name": "PRIMARY",
+                      "table_name": "product",
+                      "access_type": "index",
+                      "schema_name": "shop",
+                      "used_columns": [
+                        "id",
+                        "name"
+                      ],
+                      "estimated_rows": 1.0,
+                      "lookup_condition": "id=i.product_id",
+                      "index_access_type": "index_lookup",
+                      "estimated_total_cost": 0.250000333606891
+                    }
+                  ],
+                  "join_type": "inner join",
+                  "operation": "Nested loop inner join",
+                  "access_type": "join",
+                  "estimated_rows": 299754.0,
+                  "join_algorithm": "nested_loop",
+                  "estimated_total_cost": 135073.55
+                },
+                {
+                  "inputs": [
+                    {
+                      "alias": "o",
+                      "covering": false,
+                      "operation": "Single-row index lookup on o using PRIMARY (id=i.order_id)",
+                      "index_name": "PRIMARY",
+                      "table_name": "orders",
+                      "access_type": "index",
+                      "schema_name": "shop",
+                      "used_columns": [
+                        "id",
+                        "status",
+                        "total"
+                      ],
+                      "estimated_rows": 1.0,
+                      "lookup_condition": "id=i.order_id",
+                      "index_access_type": "index_lookup",
+                      "estimated_total_cost": 0.2500000333606896
+                    }
+                  ],
+                  "condition": "(o.`status` = 'PAID')",
+                  "operation": "Filter: (o.`status` = 'PAID')",
+                  "access_type": "filter",
+                  "estimated_rows": 0.10000000149011612,
+                  "estimated_total_cost": 0.2500000333606896
+                }
+              ],
+              "join_type": "inner join",
+              "operation": "Nested loop inner join",
+              "access_type": "join",
+              "estimated_rows": 29975.400446668267,
+              "join_algorithm": "nested_loop",
+              "estimated_total_cost": 239987.44999999998
+            }
+          ],
+          "operation": "Stream results",
+          "access_type": "stream",
+          "estimated_rows": 29975.400446668267,
+          "estimated_total_cost": 239987.44999999998
+        }
+      ],
+      "operation": "Sort: o.total DESC, limit input to 20 row(s) per chunk",
+      "access_type": "sort",
+      "sort_fields": [
+        "o.total DESC"
+      ],
+      "per_chunk_limit": 20
+    }
+  ],
+  "operation": "Limit: 20 row(s)",
+  "query_type": "select",
+  "access_type": "limit",
+  "limit_offset": 0
+}

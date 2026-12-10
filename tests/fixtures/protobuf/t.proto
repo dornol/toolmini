@@ -1,0 +1,12 @@
+syntax = "proto3";
+package t;
+message Address { string city = 1; int32 zip = 2; }
+message Order {
+  int64 id = 1; string name = 2; double price = 3; float rate = 4; bool paid = 5;
+  sint32 delta = 6; sint64 big_delta = 7; fixed32 f32 = 8; fixed64 f64 = 9; sfixed32 sf32 = 10; sfixed64 sf64 = 11;
+  bytes blob = 12; repeated int32 nums = 13; repeated string tags = 14; Address addr = 15; repeated Address hist = 16;
+  map<string, int32> counts = 17; uint64 u = 18; int32 neg = 19;
+  enum S { A = 0; B = 1; C = 2; } S status = 20;
+  oneof contact { string email = 21; int32 phone = 22; }
+  repeated float fs = 23; uint32 maxfield = 536870911; repeated sint64 zz = 24; string empty = 25; bytes ab = 26;
+}

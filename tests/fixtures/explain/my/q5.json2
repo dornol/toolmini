@@ -1,0 +1,24 @@
+{
+  "query": "/* select#1 */ select `shop`.`orders`.`id` AS `id`,`shop`.`orders`.`customer_id` AS `customer_id`,`shop`.`orders`.`status` AS `status`,`shop`.`orders`.`created_at` AS `created_at`,`shop`.`orders`.`total` AS `total` from `shop`.`orders` where (`shop`.`orders`.`created_at` > <cache>((now() - interval 1 hour))) order by `shop`.`orders`.`created_at`",
+  "ranges": [
+    "('2026-12-10 13:05:06' < created_at)"
+  ],
+  "covering": false,
+  "operation": "Index range scan on orders using idx_created over ('2026-12-10 13:05:06' < created_at), with index condition: (orders.created_at > <cache>((now() - interval 1 hour)))",
+  "index_name": "idx_created",
+  "query_type": "select",
+  "table_name": "orders",
+  "access_type": "index",
+  "schema_name": "shop",
+  "used_columns": [
+    "id",
+    "customer_id",
+    "status",
+    "created_at",
+    "total"
+  ],
+  "estimated_rows": 3582.0,
+  "index_access_type": "index_range_scan",
+  "estimated_total_cost": 1612.16,
+  "pushed_index_condition": "(orders.created_at > <cache>((now() - interval 1 hour)))"
+}

@@ -1,0 +1,8 @@
+-> Sort: `count(*)` DESC  (actual time=70..70 rows=5 loops=1)
+    -> Table scan on <temporary>  (actual time=70..70 rows=5 loops=1)
+        -> Aggregate using temporary table  (actual time=70..70 rows=5 loops=1)
+            -> Nested loop inner join  (cost=55115 rows=99932) (actual time=0.0917..54.8 rows=86384 loops=1)
+                -> Filter: ((o.created_at > <cache>((now() - interval 1 day))) and (o.customer_id is not null))  (cost=20139 rows=99932) (actual time=0.0868..21.5 rows=86384 loops=1)
+                    -> Table scan on o  (cost=20139 rows=199865) (actual time=0.0851..14.5 rows=200000 loops=1)
+                -> Single-row index lookup on c using PRIMARY (id=o.customer_id)  (cost=0.25 rows=1) (actual time=295e-6..309e-6 rows=1 loops=86384)
+

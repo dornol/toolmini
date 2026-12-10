@@ -1,0 +1,8 @@
+-> Limit: 50 row(s)  (cost=1985 rows=50)
+    -> Filter: (c.city = '서울')  (cost=1985 rows=1961)
+        -> Table scan on c  (cost=1985 rows=19610)
+-> Select #2 (subquery in projection; dependent)
+    -> Aggregate: count(0)  (cost=4150 rows=1)
+        -> Filter: (o.customer_id = c.id)  (cost=2151 rows=19987)
+            -> Table scan on o  (cost=2151 rows=199865)
+

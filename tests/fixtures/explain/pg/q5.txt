@@ -1,0 +1,9 @@
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Seq Scan on event_log  (cost=0.00..1934.89 rows=1 width=18) (actual time=0.004..8.397 rows=30000 loops=1)
+   Filter: (kind = 'k1'::text)
+   Rows Removed by Filter: 270001
+ Planning Time: 0.018 ms
+ Execution Time: 8.919 ms
+(5 rows)
+

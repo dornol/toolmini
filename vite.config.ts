@@ -1,7 +1,8 @@
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, loadEnv } from 'vite';
+import { loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 import { licenses } from './licenses';
 
 // GitHub Pages 프로젝트 페이지(https://<user>.github.io/<repo>/)는 하위 경로에서 서빙되므로
@@ -20,6 +21,12 @@ export default defineConfig(({ mode }) => ({
 			.filter(Boolean)
 	},
 	worker: { plugins: () => [notice.worker()] },
+	// npm test: tests/unit (Node 만, 몇 초). npm run test:docker: tests/docker (keytool·nginx·jasypt 를 Docker 로 실제로 돌림, 몇 분)
+	test: {
+		include: process.env.DOCKER_TESTS ? ['tests/docker/**/*.test.mjs'] : ['tests/unit/**/*.test.mjs'],
+		testTimeout: 30000,
+		fileParallelism: !process.env.DOCKER_TESTS
+	},
 	plugins: [
 		tailwindcss(),
 		notice.plugin,

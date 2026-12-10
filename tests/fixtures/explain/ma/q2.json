@@ -1,0 +1,40 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 202.3373679,
+    "filesort": {
+      "sort_key": "count(0) desc",
+      "temporary_table": {
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "o",
+              "access_type": "ALL",
+              "possible_keys": ["idx_created"],
+              "loops": 1,
+              "rows": 199865,
+              "cost": 33.1085682,
+              "filtered": 94.61986542,
+              "attached_condition": "o.created_at > <cache>(current_timestamp() - interval 1 day) and o.customer_id is not null"
+            }
+          },
+          {
+            "table": {
+              "table_name": "c",
+              "access_type": "eq_ref",
+              "possible_keys": ["PRIMARY"],
+              "key": "PRIMARY",
+              "key_length": "4",
+              "used_key_parts": ["id"],
+              "ref": ["shop.o.customer_id"],
+              "loops": 189112,
+              "rows": 1,
+              "cost": 169.2287997,
+              "filtered": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+}

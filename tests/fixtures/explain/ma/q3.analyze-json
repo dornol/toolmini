@@ -1,0 +1,93 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.072730538
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 789.0683677,
+    "r_loops": 1,
+    "r_total_time_ms": 132.3712067,
+    "filesort": {
+      "sort_key": "o.total desc",
+      "r_loops": 1,
+      "r_total_time_ms": 2.71034961,
+      "r_limit": 20,
+      "r_used_priority_queue": true,
+      "r_output_rows": 21,
+      "r_sort_mode": "sort_key,rowid",
+      "temporary_table": {
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "i",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 299754,
+              "r_rows": 300000,
+              "cost": 49.4998896,
+              "r_table_time_ms": 14.61358052,
+              "r_other_time_ms": 7.945112353,
+              "r_engine_stats": {
+                "pages_accessed": 703
+              },
+              "filtered": 100,
+              "r_total_filtered": 100,
+              "attached_condition": "i.order_id is not null and i.product_id is not null",
+              "r_filtered": 100
+            }
+          },
+          {
+            "table": {
+              "table_name": "o",
+              "access_type": "eq_ref",
+              "possible_keys": ["PRIMARY"],
+              "key": "PRIMARY",
+              "key_length": "4",
+              "used_key_parts": ["id"],
+              "ref": ["shop.i.order_id"],
+              "loops": 299754,
+              "r_loops": 300000,
+              "rows": 1,
+              "r_rows": 1,
+              "cost": 268.6108606,
+              "r_table_time_ms": 77.58600042,
+              "r_other_time_ms": 7.742735354,
+              "r_engine_stats": {
+                "pages_accessed": 601686
+              },
+              "filtered": 100,
+              "r_total_filtered": 25,
+              "attached_condition": "o.`status` = 'PAID'",
+              "r_filtered": 25
+            }
+          },
+          {
+            "table": {
+              "table_name": "p",
+              "access_type": "eq_ref",
+              "possible_keys": ["PRIMARY"],
+              "key": "PRIMARY",
+              "key_length": "4",
+              "used_key_parts": ["id"],
+              "ref": ["shop.i.product_id"],
+              "loops": 299754,
+              "r_loops": 75000,
+              "rows": 1,
+              "r_rows": 1,
+              "cost": 268.1177022,
+              "r_table_time_ms": 17.39686931,
+              "r_other_time_ms": 4.360327198,
+              "r_engine_stats": {
+                "pages_accessed": 150300
+              },
+              "filtered": 100,
+              "r_total_filtered": 100,
+              "r_filtered": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+}

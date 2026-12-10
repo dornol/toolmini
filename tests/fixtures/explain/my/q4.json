@@ -1,0 +1,56 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "1985.25"
+    },
+    "table": {
+      "table_name": "c",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 19610,
+      "rows_produced_per_join": 1961,
+      "filtered": "10.00",
+      "cost_info": {
+        "read_cost": "1789.15",
+        "eval_cost": "196.10",
+        "prefix_cost": "1985.25",
+        "data_read_per_join": "566K"
+      },
+      "used_columns": [
+        "id",
+        "name",
+        "city"
+      ],
+      "attached_condition": "(`shop`.`c`.`city` = '서울')"
+    },
+    "select_list_subqueries": [
+      {
+        "dependent": true,
+        "cacheable": false,
+        "query_block": {
+          "select_id": 2,
+          "cost_info": {
+            "query_cost": "20138.75"
+          },
+          "table": {
+            "table_name": "o",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 199865,
+            "rows_produced_per_join": 19986,
+            "filtered": "10.00",
+            "cost_info": {
+              "read_cost": "152.25",
+              "eval_cost": "1998.65",
+              "prefix_cost": "20138.75",
+              "data_read_per_join": "1M"
+            },
+            "used_columns": [
+              "customer_id"
+            ],
+            "attached_condition": "(`shop`.`o`.`customer_id` = `shop`.`c`.`id`)"
+          }
+        }
+      }
+    ]
+  }
+}

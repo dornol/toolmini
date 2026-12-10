@@ -1,0 +1,11 @@
+-> Limit: 20 row(s)  (actual time=300..300 rows=20 loops=1)
+    -> Sort: o.total DESC, limit input to 20 row(s) per chunk  (actual time=300..300 rows=20 loops=1)
+        -> Stream results  (cost=239987 rows=29975) (actual time=0.285..297 rows=75000 loops=1)
+            -> Nested loop inner join  (cost=239987 rows=29975) (actual time=0.284..292 rows=75000 loops=1)
+                -> Nested loop inner join  (cost=135074 rows=299754) (actual time=0.277..145 rows=300000 loops=1)
+                    -> Filter: ((i.product_id is not null) and (i.order_id is not null))  (cost=30160 rows=299754) (actual time=0.268..31.9 rows=300000 loops=1)
+                        -> Table scan on i  (cost=30160 rows=299754) (actual time=0.268..20.7 rows=300000 loops=1)
+                    -> Single-row index lookup on p using PRIMARY (id=i.product_id)  (cost=0.25 rows=1) (actual time=286e-6..299e-6 rows=1 loops=300000)
+                -> Filter: (o.`status` = 'PAID')  (cost=0.25 rows=0.1) (actual time=426e-6..437e-6 rows=0.25 loops=300000)
+                    -> Single-row index lookup on o using PRIMARY (id=i.order_id)  (cost=0.25 rows=1) (actual time=323e-6..337e-6 rows=1 loops=300000)
+

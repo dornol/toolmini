@@ -1,0 +1,3 @@
+-> Filter: (orders.total = 4242)  (cost=20139 rows=19987)
+    -> Table scan on orders  (cost=20139 rows=199865)
+

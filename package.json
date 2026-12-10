@@ -9,7 +9,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "prepare": "svelte-kit sync || echo \"\""
+    "prepare": "svelte-kit sync || echo \"\"",
+    "test": "vitest run",
+    "test:docker": "DOCKER_TESTS=1 vitest run"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",
@@ -23,7 +25,8 @@
     "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@lucide/svelte": "^1.89.0",

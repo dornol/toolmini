@@ -1,0 +1,329 @@
+                             QUERY PLAN                             
+--------------------------------------------------------------------
+ [                                                                 +
+   {                                                               +
+     "Plan": {                                                     +
+       "Node Type": "Limit",                                       +
+       "Parallel Aware": false,                                    +
+       "Async Capable": false,                                     +
+       "Startup Cost": 16054.97,                                   +
+       "Total Cost": 16057.27,                                     +
+       "Plan Rows": 20,                                            +
+       "Plan Width": 17,                                           +
+       "Actual Startup Time": 56.740,                              +
+       "Actual Total Time": 58.735,                                +
+       "Actual Rows": 20,                                          +
+       "Actual Loops": 1,                                          +
+       "Shared Hit Blocks": 4283,                                  +
+       "Shared Read Blocks": 0,                                    +
+       "Shared Dirtied Blocks": 0,                                 +
+       "Shared Written Blocks": 0,                                 +
+       "Local Hit Blocks": 0,                                      +
+       "Local Read Blocks": 0,                                     +
+       "Local Dirtied Blocks": 0,                                  +
+       "Local Written Blocks": 0,                                  +
+       "Temp Read Blocks": 2202,                                   +
+       "Temp Written Blocks": 2304,                                +
+       "Plans": [                                                  +
+         {                                                         +
+           "Node Type": "Gather Merge",                            +
+           "Parent Relationship": "Outer",                         +
+           "Parallel Aware": false,                                +
+           "Async Capable": false,                                 +
+           "Startup Cost": 16054.97,                               +
+           "Total Cost": 24562.78,                                 +
+           "Plan Rows": 73981,                                     +
+           "Plan Width": 17,                                       +
+           "Actual Startup Time": 56.739,                          +
+           "Actual Total Time": 58.733,                            +
+           "Actual Rows": 20,                                      +
+           "Actual Loops": 1,                                      +
+           "Workers Planned": 1,                                   +
+           "Workers Launched": 1,                                  +
+           "Shared Hit Blocks": 4283,                              +
+           "Shared Read Blocks": 0,                                +
+           "Shared Dirtied Blocks": 0,                             +
+           "Shared Written Blocks": 0,                             +
+           "Local Hit Blocks": 0,                                  +
+           "Local Read Blocks": 0,                                 +
+           "Local Dirtied Blocks": 0,                              +
+           "Local Written Blocks": 0,                              +
+           "Temp Read Blocks": 2202,                               +
+           "Temp Written Blocks": 2304,                            +
+           "Plans": [                                              +
+             {                                                     +
+               "Node Type": "Sort",                                +
+               "Parent Relationship": "Outer",                     +
+               "Parallel Aware": false,                            +
+               "Async Capable": false,                             +
+               "Startup Cost": 15054.96,                           +
+               "Total Cost": 15239.91,                             +
+               "Plan Rows": 73981,                                 +
+               "Plan Width": 17,                                   +
+               "Actual Startup Time": 55.935,                      +
+               "Actual Total Time": 55.938,                        +
+               "Actual Rows": 14,                                  +
+               "Actual Loops": 2,                                  +
+               "Sort Key": ["o.total DESC"],                       +
+               "Sort Method": "top-N heapsort",                    +
+               "Sort Space Used": 27,                              +
+               "Sort Space Type": "Memory",                        +
+               "Shared Hit Blocks": 4283,                          +
+               "Shared Read Blocks": 0,                            +
+               "Shared Dirtied Blocks": 0,                         +
+               "Shared Written Blocks": 0,                         +
+               "Local Hit Blocks": 0,                              +
+               "Local Read Blocks": 0,                             +
+               "Local Dirtied Blocks": 0,                          +
+               "Local Written Blocks": 0,                          +
+               "Temp Read Blocks": 2202,                           +
+               "Temp Written Blocks": 2304,                        +
+               "Workers": [                                        +
+                 {                                                 +
+                   "Worker Number": 0,                             +
+                   "Sort Method": "top-N heapsort",                +
+                   "Sort Space Used": 27,                          +
+                   "Sort Space Type": "Memory"                     +
+                 }                                                 +
+               ],                                                  +
+               "Plans": [                                          +
+                 {                                                 +
+                   "Node Type": "Hash Join",                       +
+                   "Parent Relationship": "Outer",                 +
+                   "Parallel Aware": false,                        +
+                   "Async Capable": false,                         +
+                   "Join Type": "Inner",                           +
+                   "Startup Cost": 3485.49,                        +
+                   "Total Cost": 13086.35,                         +
+                   "Plan Rows": 73981,                             +
+                   "Plan Width": 17,                               +
+                   "Actual Startup Time": 34.592,                  +
+                   "Actual Total Time": 52.107,                    +
+                   "Actual Rows": 62500,                           +
+                   "Actual Loops": 2,                              +
+                   "Inner Unique": true,                           +
+                   "Hash Cond": "(i.product_id = p.id)",           +
+                   "Shared Hit Blocks": 4247,                      +
+                   "Shared Read Blocks": 0,                        +
+                   "Shared Dirtied Blocks": 0,                     +
+                   "Shared Written Blocks": 0,                     +
+                   "Local Hit Blocks": 0,                          +
+                   "Local Read Blocks": 0,                         +
+                   "Local Dirtied Blocks": 0,                      +
+                   "Local Written Blocks": 0,                      +
+                   "Temp Read Blocks": 2202,                       +
+                   "Temp Written Blocks": 2304,                    +
+                   "Workers": [                                    +
+                   ],                                              +
+                   "Plans": [                                      +
+                     {                                             +
+                       "Node Type": "Hash Join",                   +
+                       "Parent Relationship": "Outer",             +
+                       "Parallel Aware": true,                     +
+                       "Async Capable": false,                     +
+                       "Join Type": "Inner",                       +
+                       "Startup Cost": 3427.49,                    +
+                       "Total Cost": 12833.74,                     +
+                       "Plan Rows": 73981,                         +
+                       "Plan Width": 16,                           +
+                       "Actual Startup Time": 34.348,              +
+                       "Actual Total Time": 46.899,                +
+                       "Actual Rows": 62500,                       +
+                       "Actual Loops": 2,                          +
+                       "Inner Unique": true,                       +
+                       "Hash Cond": "(i.order_id = o.id)",         +
+                       "Shared Hit Blocks": 4174,                  +
+                       "Shared Read Blocks": 0,                    +
+                       "Shared Dirtied Blocks": 0,                 +
+                       "Shared Written Blocks": 0,                 +
+                       "Local Hit Blocks": 0,                      +
+                       "Local Read Blocks": 0,                     +
+                       "Local Dirtied Blocks": 0,                  +
+                       "Local Written Blocks": 0,                  +
+                       "Temp Read Blocks": 2202,                   +
+                       "Temp Written Blocks": 2304,                +
+                       "Workers": [                                +
+                       ],                                          +
+                       "Plans": [                                  +
+                         {                                         +
+                           "Node Type": "Seq Scan",                +
+                           "Parent Relationship": "Outer",         +
+                           "Parallel Aware": true,                 +
+                           "Async Capable": false,                 +
+                           "Relation Name": "order_item",          +
+                           "Alias": "i",                           +
+                           "Startup Cost": 0.00,                   +
+                           "Total Cost": 5644.18,                  +
+                           "Plan Rows": 294118,                    +
+                           "Plan Width": 12,                       +
+                           "Actual Startup Time": 0.005,           +
+                           "Actual Total Time": 11.022,            +
+                           "Actual Rows": 250000,                  +
+                           "Actual Loops": 2,                      +
+                           "Shared Hit Blocks": 2703,              +
+                           "Shared Read Blocks": 0,                +
+                           "Shared Dirtied Blocks": 0,             +
+                           "Shared Written Blocks": 0,             +
+                           "Local Hit Blocks": 0,                  +
+                           "Local Read Blocks": 0,                 +
+                           "Local Dirtied Blocks": 0,              +
+                           "Local Written Blocks": 0,              +
+                           "Temp Read Blocks": 0,                  +
+                           "Temp Written Blocks": 0,               +
+                           "Workers": [                            +
+                           ]                                       +
+                         },                                        +
+                         {                                         +
+                           "Node Type": "Hash",                    +
+                           "Parent Relationship": "Inner",         +
+                           "Parallel Aware": true,                 +
+                           "Async Capable": false,                 +
+                           "Startup Cost": 2941.59,                +
+                           "Total Cost": 2941.59,                  +
+                           "Plan Rows": 29592,                     +
+                           "Plan Width": 8,                        +
+                           "Actual Startup Time": 6.093,           +
+                           "Actual Total Time": 6.093,             +
+                           "Actual Rows": 25000,                   +
+                           "Actual Loops": 2,                      +
+                           "Hash Buckets": 4096,                   +
+                           "Original Hash Buckets": 4096,          +
+                           "Hash Batches": 32,                     +
+                           "Original Hash Batches": 32,            +
+                           "Peak Memory Usage": 128,               +
+                           "Shared Hit Blocks": 1471,              +
+                           "Shared Read Blocks": 0,                +
+                           "Shared Dirtied Blocks": 0,             +
+                           "Shared Written Blocks": 0,             +
+                           "Local Hit Blocks": 0,                  +
+                           "Local Read Blocks": 0,                 +
+                           "Local Dirtied Blocks": 0,              +
+                           "Local Written Blocks": 0,              +
+                           "Temp Read Blocks": 0,                  +
+                           "Temp Written Blocks": 248,             +
+                           "Workers": [                            +
+                           ],                                      +
+                           "Plans": [                              +
+                             {                                     +
+                               "Node Type": "Seq Scan",            +
+                               "Parent Relationship": "Outer",     +
+                               "Parallel Aware": true,             +
+                               "Async Capable": false,             +
+                               "Relation Name": "orders",          +
+                               "Alias": "o",                       +
+                               "Startup Cost": 0.00,               +
+                               "Total Cost": 2941.59,              +
+                               "Plan Rows": 29592,                 +
+                               "Plan Width": 8,                    +
+                               "Actual Startup Time": 0.003,       +
+                               "Actual Total Time": 3.804,         +
+                               "Actual Rows": 25000,               +
+                               "Actual Loops": 2,                  +
+                               "Filter": "(status = 'PAID'::text)",+
+                               "Rows Removed by Filter": 75000,    +
+                               "Shared Hit Blocks": 1471,          +
+                               "Shared Read Blocks": 0,            +
+                               "Shared Dirtied Blocks": 0,         +
+                               "Shared Written Blocks": 0,         +
+                               "Local Hit Blocks": 0,              +
+                               "Local Read Blocks": 0,             +
+                               "Local Dirtied Blocks": 0,          +
+                               "Local Written Blocks": 0,          +
+                               "Temp Read Blocks": 0,              +
+                               "Temp Written Blocks": 0,           +
+                               "Workers": [                        +
+                               ]                                   +
+                             }                                     +
+                           ]                                       +
+                         }                                         +
+                       ]                                           +
+                     },                                            +
+                     {                                             +
+                       "Node Type": "Hash",                        +
+                       "Parent Relationship": "Inner",             +
+                       "Parallel Aware": false,                    +
+                       "Async Capable": false,                     +
+                       "Startup Cost": 33.00,                      +
+                       "Total Cost": 33.00,                        +
+                       "Plan Rows": 2000,                          +
+                       "Plan Width": 9,                            +
+                       "Actual Startup Time": 0.197,               +
+                       "Actual Total Time": 0.198,                 +
+                       "Actual Rows": 2000,                        +
+                       "Actual Loops": 2,                          +
+                       "Hash Buckets": 2048,                       +
+                       "Original Hash Buckets": 2048,              +
+                       "Hash Batches": 1,                          +
+                       "Original Hash Batches": 1,                 +
+                       "Peak Memory Usage": 102,                   +
+                       "Shared Hit Blocks": 26,                    +
+                       "Shared Read Blocks": 0,                    +
+                       "Shared Dirtied Blocks": 0,                 +
+                       "Shared Written Blocks": 0,                 +
+                       "Local Hit Blocks": 0,                      +
+                       "Local Read Blocks": 0,                     +
+                       "Local Dirtied Blocks": 0,                  +
+                       "Local Written Blocks": 0,                  +
+                       "Temp Read Blocks": 0,                      +
+                       "Temp Written Blocks": 0,                   +
+                       "Workers": [                                +
+                       ],                                          +
+                       "Plans": [                                  +
+                         {                                         +
+                           "Node Type": "Seq Scan",                +
+                           "Parent Relationship": "Outer",         +
+                           "Parallel Aware": false,                +
+                           "Async Capable": false,                 +
+                           "Relation Name": "product",             +
+                           "Alias": "p",                           +
+                           "Startup Cost": 0.00,                   +
+                           "Total Cost": 33.00,                    +
+                           "Plan Rows": 2000,                      +
+                           "Plan Width": 9,                        +
+                           "Actual Startup Time": 0.003,           +
+                           "Actual Total Time": 0.085,             +
+                           "Actual Rows": 2000,                    +
+                           "Actual Loops": 2,                      +
+                           "Shared Hit Blocks": 26,                +
+                           "Shared Read Blocks": 0,                +
+                           "Shared Dirtied Blocks": 0,             +
+                           "Shared Written Blocks": 0,             +
+                           "Local Hit Blocks": 0,                  +
+                           "Local Read Blocks": 0,                 +
+                           "Local Dirtied Blocks": 0,              +
+                           "Local Written Blocks": 0,              +
+                           "Temp Read Blocks": 0,                  +
+                           "Temp Written Blocks": 0,               +
+                           "Workers": [                            +
+                           ]                                       +
+                         }                                         +
+                       ]                                           +
+                     }                                             +
+                   ]                                               +
+                 }                                                 +
+               ]                                                   +
+             }                                                     +
+           ]                                                       +
+         }                                                         +
+       ]                                                           +
+     },                                                            +
+     "Planning": {                                                 +
+       "Shared Hit Blocks": 65,                                    +
+       "Shared Read Blocks": 0,                                    +
+       "Shared Dirtied Blocks": 0,                                 +
+       "Shared Written Blocks": 0,                                 +
+       "Local Hit Blocks": 0,                                      +
+       "Local Read Blocks": 0,                                     +
+       "Local Dirtied Blocks": 0,                                  +
+       "Local Written Blocks": 0,                                  +
+       "Temp Read Blocks": 0,                                      +
+       "Temp Written Blocks": 0                                    +
+     },                                                            +
+     "Planning Time": 0.246,                                       +
+     "Triggers": [                                                 +
+     ],                                                            +
+     "Execution Time": 58.783                                      +
+   }                                                               +
+ ]
+(1 row)
+

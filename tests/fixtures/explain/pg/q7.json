@@ -1,0 +1,59 @@
+                   QUERY PLAN                    
+-------------------------------------------------
+ [                                              +
+   {                                            +
+     "Plan": {                                  +
+       "Node Type": "Hash Join",                +
+       "Parallel Aware": false,                 +
+       "Async Capable": false,                  +
+       "Join Type": "Inner",                    +
+       "Startup Cost": 611.89,                  +
+       "Total Cost": 7420.00,                   +
+       "Plan Rows": 111110,                     +
+       "Plan Width": 51,                        +
+       "Inner Unique": true,                    +
+       "Hash Cond": "(o.customer_id = c.id)",   +
+       "Plans": [                               +
+         {                                      +
+           "Node Type": "Seq Scan",             +
+           "Parent Relationship": "Outer",      +
+           "Parallel Aware": false,             +
+           "Async Capable": false,              +
+           "Relation Name": "orders",           +
+           "Alias": "o",                        +
+           "Startup Cost": 0.00,                +
+           "Total Cost": 3471.00,               +
+           "Plan Rows": 200000,                 +
+           "Plan Width": 26                     +
+         },                                     +
+         {                                      +
+           "Node Type": "Hash",                 +
+           "Parent Relationship": "Inner",      +
+           "Parallel Aware": false,             +
+           "Async Capable": false,              +
+           "Startup Cost": 397.00,              +
+           "Total Cost": 397.00,                +
+           "Plan Rows": 11111,                  +
+           "Plan Width": 25,                    +
+           "Plans": [                           +
+             {                                  +
+               "Node Type": "Seq Scan",         +
+               "Parent Relationship": "Outer",  +
+               "Parallel Aware": false,         +
+               "Async Capable": false,          +
+               "Relation Name": "customer",     +
+               "Alias": "c",                    +
+               "Startup Cost": 0.00,            +
+               "Total Cost": 397.00,            +
+               "Plan Rows": 11111,              +
+               "Plan Width": 25,                +
+               "Filter": "(name ~~ 'c1%'::text)"+
+             }                                  +
+           ]                                    +
+         }                                      +
+       ]                                        +
+     }                                          +
+   }                                            +
+ ]
+(1 row)
+

@@ -1,0 +1,23 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 6.443394667,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "orders",
+          "access_type": "range",
+          "possible_keys": ["idx_created"],
+          "key": "idx_created",
+          "key_length": "6",
+          "used_key_parts": ["created_at"],
+          "loops": 1,
+          "rows": 3595,
+          "cost": 4.07274664,
+          "filtered": 100,
+          "index_condition": "orders.created_at > <cache>(current_timestamp() - interval 1 hour)"
+        }
+      }
+    ]
+  }
+}

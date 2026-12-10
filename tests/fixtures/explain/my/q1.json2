@@ -1,0 +1,26 @@
+{
+  "query": "/* select#1 */ select `shop`.`orders`.`id` AS `id`,`shop`.`orders`.`customer_id` AS `customer_id`,`shop`.`orders`.`status` AS `status`,`shop`.`orders`.`created_at` AS `created_at`,`shop`.`orders`.`total` AS `total` from `shop`.`orders` where (`shop`.`orders`.`total` = 4242)",
+  "inputs": [
+    {
+      "operation": "Table scan on orders",
+      "table_name": "orders",
+      "access_type": "table",
+      "schema_name": "shop",
+      "used_columns": [
+        "id",
+        "customer_id",
+        "status",
+        "created_at",
+        "total"
+      ],
+      "estimated_rows": 199865.0,
+      "estimated_total_cost": 20138.75
+    }
+  ],
+  "condition": "(orders.total = 4242)",
+  "operation": "Filter: (orders.total = 4242)",
+  "query_type": "select",
+  "access_type": "filter",
+  "estimated_rows": 19986.50029782206,
+  "estimated_total_cost": 20138.75
+}

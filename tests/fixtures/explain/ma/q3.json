@@ -1,0 +1,55 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 789.0683677,
+    "filesort": {
+      "sort_key": "o.total desc",
+      "temporary_table": {
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "i",
+              "access_type": "ALL",
+              "loops": 1,
+              "rows": 299754,
+              "cost": 49.4998896,
+              "filtered": 100,
+              "attached_condition": "i.order_id is not null and i.product_id is not null"
+            }
+          },
+          {
+            "table": {
+              "table_name": "o",
+              "access_type": "eq_ref",
+              "possible_keys": ["PRIMARY"],
+              "key": "PRIMARY",
+              "key_length": "4",
+              "used_key_parts": ["id"],
+              "ref": ["shop.i.order_id"],
+              "loops": 299754,
+              "rows": 1,
+              "cost": 268.6108606,
+              "filtered": 100,
+              "attached_condition": "o.`status` = 'PAID'"
+            }
+          },
+          {
+            "table": {
+              "table_name": "p",
+              "access_type": "eq_ref",
+              "possible_keys": ["PRIMARY"],
+              "key": "PRIMARY",
+              "key_length": "4",
+              "used_key_parts": ["id"],
+              "ref": ["shop.i.product_id"],
+              "loops": 299754,
+              "rows": 1,
+              "cost": 268.1177022,
+              "filtered": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+}

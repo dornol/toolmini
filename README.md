@@ -56,11 +56,18 @@
 npm install
 npm run dev       # http://localhost:5173
 npm run check     # 타입 체크
+npm test          # 단위 시험 (vitest, tests/unit)
 npm run build     # build/ 에 정적 파일 생성
 npm run preview
 ```
 
 개발 서버를 localhost 가 아닌 호스트 이름(VPN 등)으로 열려면 `.env.local` 에 `DEV_ALLOWED_HOSTS=.example.vpn,.example.vpn.` 처럼 쉼표로 적습니다 (앞의 `.` 은 하위 도메인 전체, `.env.local` 은 커밋되지 않음).
+
+## 시험
+
+- `npm test` — `tests/unit/*.test.mjs`. 실제 도구가 만든 고정 자료(`tests/fixtures`)와 결과를 맞춘다: keytool·OpenSSL 이 만든 키스토어, jasypt(Java) 암호문, JDK 8~25 GC 로그(앞뒤만 잘라 둠), PostgreSQL·MySQL·MariaDB EXPLAIN 출력, protoc --decode_raw 결과, JSONPath 공식 적합성 시험(BSD-2, `tests/fixtures/jsonpath/LICENSE`) 등. 일부 시험은 `openssl`·`python3` 을 부른다. CI 에서도 빌드 전에 돈다.
+- `npm run test:docker` — `tests/docker`. Docker 로 실제 프로그램에 넣어 본다: 저장한 키스토어를 keytool(Java 8·17·21·25)로 열기, 만든 nginx 설정을 nginx -t 와 curl 로 확인, 암호화한 값을 jasypt 1.9.3(Java 8·21)으로 풀기. 필요한 이미지: `eclipse-temurin:{8,17,21,25}-jre`, `nginx:alpine`, `nginx:1.24-alpine`, `jmalloc/echo-server`, `curlimages/curl`. 몇 분 걸린다.
+- 고정 자료를 다시 만드는 스크립트: `tests/fixtures/keystore/make.sh`, `tests/fixtures/jasypt/vectors.sh`, `tests/fixtures/protobuf/fuzz.py`, `tests/fixtures/explain/*-schema.sql`, `tests/fixtures/gc/*.java`.
 
 ## 배포 (GitHub Pages)
 
@@ -75,6 +82,7 @@ npm run preview
 
 1. `src/routes/<slug>/+page.svelte` 작성
 2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영)
+3. 로직은 `src/lib/` 에 두고 `tests/unit/<이름>.test.mjs` 에 시험 추가
 
 ## 라이선스
 

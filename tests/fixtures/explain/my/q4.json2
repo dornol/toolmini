@@ -1,0 +1,73 @@
+{
+  "limit": 50,
+  "query": "/* select#1 */ select `c`.`name` AS `name`,(/* select#2 */ select count(0) from `shop`.`orders` `o` where (`o`.`customer_id` = `c`.`id`)) AS `n` from `shop`.`customer` `c` where (`c`.`city` = '서울') limit 50",
+  "inputs": [
+    {
+      "inputs": [
+        {
+          "alias": "c",
+          "operation": "Table scan on c",
+          "table_name": "customer",
+          "access_type": "table",
+          "schema_name": "shop",
+          "used_columns": [
+            "id",
+            "name",
+            "city"
+          ],
+          "estimated_rows": 19610.0,
+          "estimated_total_cost": 1985.25
+        }
+      ],
+      "condition": "(c.city = '서울')",
+      "operation": "Filter: (c.city = '서울')",
+      "access_type": "filter",
+      "estimated_rows": 1961.000029221177,
+      "estimated_total_cost": 1985.25
+    }
+  ],
+  "operation": "Limit: 50 row(s)",
+  "query_type": "select",
+  "access_type": "limit",
+  "limit_offset": 0,
+  "estimated_rows": 50.0,
+  "estimated_total_cost": 1985.25,
+  "inputs_from_select_list": [
+    {
+      "inputs": [
+        {
+          "inputs": [
+            {
+              "alias": "o",
+              "operation": "Table scan on o",
+              "table_name": "orders",
+              "access_type": "table",
+              "schema_name": "shop",
+              "used_columns": [
+                "customer_id"
+              ],
+              "estimated_rows": 199865.0,
+              "estimated_total_cost": 2150.900029782206
+            }
+          ],
+          "condition": "(o.customer_id = c.id)",
+          "operation": "Filter: (o.customer_id = c.id)",
+          "access_type": "filter",
+          "estimated_rows": 19986.50029782206,
+          "estimated_total_cost": 2150.900029782206
+        }
+      ],
+      "heading": "Select #2 (subquery in projection; dependent)",
+      "subquery": true,
+      "dependent": true,
+      "functions": [
+        "count(0)"
+      ],
+      "operation": "Aggregate: count(0)",
+      "access_type": "aggregate",
+      "estimated_rows": 1.0,
+      "subquery_location": "projection",
+      "estimated_total_cost": 4149.550059564412
+    }
+  ]
+}

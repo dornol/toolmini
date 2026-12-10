@@ -24,6 +24,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run build
         env:
           # https://<user>.github.io/<repo>/ 하위 경로. 커스텀 도메인 / <user>.github.io 저장소라면 '' 로 바꾸기

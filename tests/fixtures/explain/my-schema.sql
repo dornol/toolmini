@@ -1,0 +1,10 @@
+SET SESSION cte_max_recursion_depth = 1000000;
+CREATE TABLE customer (id int AUTO_INCREMENT PRIMARY KEY, name varchar(50), city varchar(20), created_at datetime);
+CREATE TABLE product (id int AUTO_INCREMENT PRIMARY KEY, name varchar(50), category varchar(20), price int);
+CREATE TABLE orders (id int AUTO_INCREMENT PRIMARY KEY, customer_id int, status varchar(10), created_at datetime, total int, KEY idx_created (created_at));
+CREATE TABLE order_item (id int AUTO_INCREMENT PRIMARY KEY, order_id int, product_id int, qty int);
+INSERT INTO customer (name, city, created_at) WITH RECURSIVE g(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM g WHERE n < 20000) SELECT CONCAT('c',n), ELT(1+n%5,'서울','부산','대구','인천','광주'), NOW() - INTERVAL n MINUTE FROM g;
+INSERT INTO product (name, category, price) WITH RECURSIVE g(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM g WHERE n < 2000) SELECT CONCAT('p',n), CONCAT('cat',n%50), 1000+n%9000 FROM g;
+INSERT INTO orders (customer_id, status, created_at, total) WITH RECURSIVE g(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM g WHERE n < 200000) SELECT 1+n%20000, ELT(1+n%4,'PAID','SHIPPED','DONE','CANCEL'), NOW() - INTERVAL n SECOND, n%100000 FROM g;
+INSERT INTO order_item (order_id, product_id, qty) WITH RECURSIVE g(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM g WHERE n < 300000) SELECT 1+n%200000, 1+n%2000, 1+n%5 FROM g;
+ANALYZE TABLE customer, product, orders, order_item;

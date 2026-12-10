@@ -1,0 +1,14 @@
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Gather Merge  (cost=22008.27..35537.68 rows=117647 width=26) (actual time=23.152..43.471 rows=200000 loops=1)
+   Workers Planned: 1
+   Workers Launched: 1
+   ->  Sort  (cost=21008.26..21302.38 rows=117647 width=26) (actual time=16.146..21.366 rows=100000 loops=2)
+         Sort Key: total, status
+         Sort Method: external merge  Disk: 5480kB
+         Worker 0:  Sort Method: external merge  Disk: 2064kB
+         ->  Parallel Seq Scan on orders  (cost=0.00..2647.47 rows=117647 width=26) (actual time=0.006..3.404 rows=100000 loops=2)
+ Planning Time: 0.032 ms
+ Execution Time: 47.348 ms
+(10 rows)
+

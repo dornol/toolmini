@@ -1,0 +1,69 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.050197841
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 3.3118396,
+    "r_loops": 1,
+    "r_total_time_ms": 454.3636111,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "ALL",
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 19748,
+          "r_rows": 250,
+          "cost": 3.3118396,
+          "r_table_time_ms": 0.03463359,
+          "r_other_time_ms": 0.059294374,
+          "r_engine_stats": {
+            "pages_accessed": 3
+          },
+          "filtered": 100,
+          "r_total_filtered": 20,
+          "attached_condition": "c.city = '서울'",
+          "r_filtered": 20
+        }
+      }
+    ],
+    "subqueries": [
+      {
+        "subquery_cache": {
+          "r_loops": 50,
+          "r_hit_ratio": 0,
+          "query_block": {
+            "select_id": 2,
+            "cost": 33.1085682,
+            "r_loops": 50,
+            "r_total_time_ms": 454.2242005,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "o",
+                  "access_type": "ALL",
+                  "loops": 1,
+                  "r_loops": 50,
+                  "rows": 199865,
+                  "r_rows": 200000,
+                  "cost": 33.1085682,
+                  "r_table_time_ms": 322.3403677,
+                  "r_other_time_ms": 131.8616756,
+                  "r_engine_stats": {
+                    "pages_accessed": 28200
+                  },
+                  "filtered": 100,
+                  "r_total_filtered": 0.005,
+                  "attached_condition": "o.customer_id = c.`id`",
+                  "r_filtered": 0.005
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+id: 1234567890123
+name: "김민준 Kim"
+price: 12345.67
+rate: 0.0625
+paid: true
+delta: -5
+big_delta: -1234567890123
+f32: 4000000000
+f64: 18446744073709551615
+sf32: -42
+sf64: -9000000000
+blob: "\x00\x01\x02\xff\xfehello"
+nums: [1, 2, 300, 70000, -1]
+tags: ["a", "bb", "한글"]
+addr { city: "서울" zip: 12345 }
+hist { city: "부산" } hist { zip: 1 }
+counts { key: "x" value: 1 } counts { key: "y" value: -2 }
+u: 18446744073709551615
+neg: -1
+status: C
+email: "a@example.com"
+fs: [1.5, -2.25]
+maxfield: 7
+zz: [-1, 1, -9223372036854775808]
+ab: "\x0a\x03abc"
