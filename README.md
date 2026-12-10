@@ -12,6 +12,7 @@
 | `/pq-keypair` | ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트 | @noble/post-quantum |
 | `/hash` | MD5, SHA-1/2/3, Keccak, BLAKE2/3, RIPEMD, SM3, Whirlpool, CRC32, xxHash64 + HMAC, 파일 해시, 해시 비교 | hash-wasm |
 | `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
+| `/x509` | X.509 인증서·체인·CSR·PKCS#7 해석, 만료·SAN·지문·공개 키 핀, 서명 검증(RSA·PSS·ECDSA·EdDSA·ML-DSA)·체인 순서·도메인 확인 | @noble/curves, @noble/post-quantum |
 | `/jwt` | JWT 디코딩, 만료 확인, HS256/384/512 서명 검증 | WebCrypto |
 | `/base64` | 텍스트/파일 Base64, URL-safe | - |
 | `/url` | 퍼센트 인코딩(UTF-8·EUC-KR·CP949, encodeURIComponent·RFC 3986·Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집 | - |
