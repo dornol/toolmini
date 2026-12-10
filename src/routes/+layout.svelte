@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import ThemeSelect from '#lib/ThemeSelect.svelte';
 	import CommandPalette from '#lib/CommandPalette.svelte';
 	import { page } from '$app/state';
@@ -51,7 +50,6 @@
 <svelte:window {onkeydown} />
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
 	<title>{current_tool ? `${current_tool.name} · toolmini` : 'toolmini · 브라우저 개발 도구'}</title>
 </svelte:head>
 
