@@ -120,6 +120,7 @@
 			</ul>
 			<div class="mt-auto pt-4">
 				<ThemeSelect />
+				<a href="{home}licenses.txt" data-sveltekit-reload class="link link-hover text-base-content/70 mt-2 block px-3 text-xs">오픈소스 라이선스</a>
 			</div>
 		</nav>
 	</div>
