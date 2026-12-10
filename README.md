@@ -14,6 +14,7 @@
 | `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
 | `/jwt` | JWT 디코딩, 만료 확인, HS256/384/512 서명 검증 | WebCrypto |
 | `/base64` | 텍스트/파일 Base64, URL-safe | - |
+| `/url` | 퍼센트 인코딩(UTF-8·EUC-KR·CP949, encodeURIComponent·RFC 3986·Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집 | - |
 | `/uuid` | UUID v4 / v7, ULID(단조 증가) 생성 · ID에서 생성 시각 추출 | - |
 | `/timestamp` | Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환 (DST 처리) | Intl |
 | `/bytes` | 문자열·정수·실수·타임스탬프 ↔ 바이트, 엔디안, hex/Base64/Java `byte[]`, 역해석, hex dump | - |

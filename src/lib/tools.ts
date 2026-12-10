@@ -16,6 +16,7 @@ export const tools: Tool[] = [
 	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: '🔒' },
 	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: '🎫' },
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
+	{ slug: 'url', name: 'URL 인코딩 · 파서', desc: '퍼센트 인코딩(UTF-8·EUC-KR, Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집', category: '인코딩', icon: '🔗' },
 	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
 	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
 	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: '🔢' },
