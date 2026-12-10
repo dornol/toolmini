@@ -12,6 +12,7 @@ import Ticket from '@lucide/svelte/icons/ticket';
 import FileCode from '@lucide/svelte/icons/file-code';
 import FileCog from '@lucide/svelte/icons/file-cog';
 import Database from '@lucide/svelte/icons/database';
+import ListTree from '@lucide/svelte/icons/list-tree';
 import TableProperties from '@lucide/svelte/icons/table-properties';
 import SquareTerminal from '@lucide/svelte/icons/square-terminal';
 import Link from '@lucide/svelte/icons/link';
@@ -71,6 +72,7 @@ export const tools: Tool[] = [
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
 	{ slug: 'sql', name: 'SQL 포맷 · 바인딩', desc: 'MyBatis·Hibernate 로그의 ? 에 파라미터를 채워 실행 가능한 SQL로, SQL 정렬·한 줄 압축 (MySQL·PostgreSQL·Oracle 등)', category: '텍스트', icon: Database, keywords: 'sql format formatter beautify mybatis hibernate jpa bind parameter 바인딩 파라미터 로그 쿼리 prepared statement' },
+	{ slug: 'explain', name: '실행 계획 (EXPLAIN)', desc: 'PostgreSQL·MySQL·MariaDB EXPLAIN (ANALYZE·JSON·TREE·표) → 트리, 단계별 시간·행 수 추정 오차, 전체 스캔·디스크 정렬·상관 서브쿼리 짚기', category: '텍스트', icon: ListTree, keywords: 'explain analyze query plan 실행 계획 쿼리 느림 slow query index 인덱스 seq scan full scan filesort postgresql mysql mariadb 튜닝 옵티마이저' },
 	{ slug: 'fakedata', name: '테스트 데이터', desc: '한글 이름·주소·휴대폰·사업자번호 등 가짜 데이터 → JSON·CSV·SQL INSERT, CREATE TABLE 에서 컬럼 추론', category: '텍스트', icon: TableProperties, keywords: 'fake data mock dummy faker seed generator test 더미 가짜 테스트 데이터 샘플 insert csv 목업 사업자등록번호' },
 	{ slug: 'yaml', name: 'YAML · properties 변환', desc: 'Spring 설정 YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, 0123→83·off→false 같은 YAML 1.1 함정 표시', category: '텍스트', icon: FileCog, keywords: 'yaml yml properties spring boot application env 환경변수 kubernetes k8s json 설정 config' },
 	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
