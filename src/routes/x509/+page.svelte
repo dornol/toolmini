@@ -115,7 +115,7 @@
 {#snippet extValue(e: Extension)}
 	{@const v = e.parsed}
 	{#if v.kind === 'san'}
-		<div class="flex flex-wrap gap-1">{#each v.names as n, i (i)}<span class="badge badge-ghost badge-sm h-auto font-mono break-all"><span class="text-base-content/50 mr-1">{n.type}</span>{n.value}</span>{/each}</div>
+		<div class="flex flex-wrap gap-1">{#each v.names as n, i (i)}<span class="badge badge-ghost badge-sm h-auto font-mono break-all"><span class="text-base-content/70 mr-1">{n.type}</span>{n.value}</span>{/each}</div>
 	{:else if v.kind === 'keyUsage'}
 		{v.usages.join(', ') || '없음'}
 	{:else if v.kind === 'eku'}
@@ -123,21 +123,21 @@
 	{:else if v.kind === 'basic'}
 		{v.ca ? 'CA (인증서 발급 가능)' : 'CA 아님'}{v.pathLen !== null ? ` · 하위 CA 단계 최대 ${v.pathLen}` : ''}
 	{:else if v.kind === 'keyId'}
-		<span class="font-mono break-all">{v.id}</span>{#if v.serial}<span class="text-base-content/50"> · 발급자 일련번호 {v.serial}</span>{/if}
+		<span class="font-mono break-all">{v.id}</span>{#if v.serial}<span class="text-base-content/70"> · 발급자 일련번호 {v.serial}</span>{/if}
 	{:else if v.kind === 'uris'}
-		{#each v.items as u, i (i)}<div><span class="text-base-content/50">{u.label}</span> <span class="font-mono break-all">{u.uri}</span></div>{/each}
+		{#each v.items as u, i (i)}<div><span class="text-base-content/70">{u.label}</span> <span class="font-mono break-all">{u.uri}</span></div>{/each}
 	{:else if v.kind === 'policies'}
-		{#each v.items as p, i (i)}<div><span class="font-mono">{p.oid}</span>{#if p.name} <span class="badge badge-ghost badge-sm">{p.name}</span>{/if}{#each p.cps as c (c)}{' '}<span class="text-base-content/50 break-all">{c}</span>{/each}</div>{/each}
+		{#each v.items as p, i (i)}<div><span class="font-mono">{p.oid}</span>{#if p.name} <span class="badge badge-ghost badge-sm">{p.name}</span>{/if}{#each p.cps as c (c)}{' '}<span class="text-base-content/70 break-all">{c}</span>{/each}</div>{/each}
 	{:else if v.kind === 'sct'}
 		{v.scts.length}개 CT 로그에 기록됨
-		<div class="text-base-content/50 text-xs">{v.scts.map((s) => fmtDate(s.time)).join(' · ')}</div>
+		<div class="text-base-content/70 text-xs">{v.scts.map((s) => fmtDate(s.time)).join(' · ')}</div>
 	{:else if v.kind === 'nameConstraints'}
 		{#if v.permitted.length}<div>허용: {v.permitted.map((n) => `${n.type}:${n.value}`).join(', ')}</div>{/if}
 		{#if v.excluded.length}<div>제외: {v.excluded.map((n) => `${n.type}:${n.value}`).join(', ')}</div>{/if}
 	{:else if v.kind === 'flag'}
 		{v.text}
 	{:else}
-		<span class="text-base-content/50 font-mono text-xs break-all">{[...e.value.subarray(0, 48)].map((x) => x.toString(16).padStart(2, '0')).join('')}{e.value.length > 48 ? '…' : ''}</span>
+		<span class="text-base-content/70 font-mono text-xs break-all">{[...e.value.subarray(0, 48)].map((x) => x.toString(16).padStart(2, '0')).join('')}{e.value.length > 48 ? '…' : ''}</span>
 	{/if}
 {/snippet}
 
@@ -153,7 +153,7 @@
 	<div class="card-body gap-3">
 		<textarea id="x509-input" class="textarea h-40 w-full font-mono text-xs" bind:value={text} placeholder={'-----BEGIN CERTIFICATE-----\nMIIF...\n-----END CERTIFICATE-----\n\n여러 개(체인)를 한꺼번에 붙여넣어도 됩니다'} spellcheck="false"></textarea>
 		<DropZone onfiles={onFiles} accept=".pem,.crt,.cer,.der,.p7b,.p7c,.csr,.req,.txt,.key,.p12,.pfx" label="또는 파일을 끌어다 놓기 (.pem .crt .cer .der .p7b .csr)" />
-		{#if fileName}<p class="text-base-content/60 text-xs">파일: {fileName}</p>{/if}
+		{#if fileName}<p class="text-base-content/70 text-xs">파일: {fileName}</p>{/if}
 		<details class="text-base-content/70 text-xs">
 			<summary class="cursor-pointer">사이트 인증서를 가져오려면</summary>
 			<p class="mt-1">브라우저는 다른 사이트의 TLS 인증서를 직접 읽을 수 없습니다. 터미널에서 아래 명령의 출력을 통째로 붙여넣으세요 (PEM만 골라 읽습니다).</p>
@@ -189,18 +189,18 @@
 					{@const r = role(c, link)}
 					{@const st = status(c)}
 					<li class="flex flex-wrap items-center gap-2 text-sm" style="padding-left: {pos * 16}px" data-chain-pos={pos}>
-						{#if pos > 0}<span class="text-base-content/40">└</span>{/if}
+						{#if pos > 0}<span class="text-base-content/40" aria-hidden="true">└</span>{/if}
 						<span class="badge badge-sm {r.cls}">{r.text}</span>
 						<button class="link font-medium" onclick={() => (expanded[idx] = true)}>{nameAttr(c.subject, 'CN')[0] ?? nameToString(c.subject)}</button>
 						<span class="badge badge-sm badge-soft {st.cls}">{st.text}</span>
 						{#if link.issuerIndex === null}
-							<span class="text-base-content/50 text-xs chain-sig">{isSelfIssued(c) ? '' : '발급자 인증서가 입력에 없음'}{!isSelfIssued(c) && isCA(c) ? ' (루트는 보통 서버가 보내지 않습니다)' : ''}</span>
+							<span class="text-base-content/70 text-xs chain-sig">{isSelfIssued(c) ? '' : '발급자 인증서가 입력에 없음'}{!isSelfIssued(c) && isCA(c) ? ' (루트는 보통 서버가 보내지 않습니다)' : ''}</span>
 						{:else if link.verify?.ok === true}
 							<span class="text-success text-xs chain-sig">✓ {link.issuerIndex === idx ? '자체 서명 확인' : `서명 확인 (발급: #${link.issuerIndex + 1})`}</span>
 						{:else if link.verify?.ok === false}
 							<span class="text-error text-xs chain-sig">✗ 서명이 맞지 않습니다{link.verify.reason ? ` (${link.verify.reason})` : ''}</span>
 						{:else}
-							<span class="text-base-content/50 text-xs chain-sig">서명 검증 생략: {link.verify?.reason}</span>
+							<span class="text-base-content/70 text-xs chain-sig">서명 검증 생략: {link.verify?.reason}</span>
 						{/if}
 					</li>
 				{/each}
@@ -217,7 +217,7 @@
 		<section class="panel cert-card" data-index={idx}>
 			<div class="card-body gap-3 p-4">
 				<button class="flex flex-wrap items-center gap-2 text-left" onclick={() => (expanded[idx] = !isOpen(idx))}>
-					<span class="text-base-content/40">{isOpen(idx) ? '▾' : '▸'}</span>
+					<span class="text-base-content/50" aria-hidden="true">{isOpen(idx) ? '▾' : '▸'}</span>
 					<span class="badge badge-ghost badge-sm">#{idx + 1}</span>
 					<span class="badge badge-sm {r.cls}">{r.text}</span>
 					<span class="font-semibold break-all">{nameAttr(c.subject, 'CN')[0] ?? nameToString(c.subject)}</span>
@@ -226,21 +226,21 @@
 				{#if isOpen(idx)}
 					{#each ws as w (w)}<p class="text-warning text-sm cert-warning">⚠ {w}</p>{/each}
 					<div class="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-1.5 text-sm">
-						<span class="text-base-content/60">주체</span><span class="break-all" data-k="subject">{nameToString(c.subject)}</span>
-						<span class="text-base-content/60">발급자</span><span class="break-all" data-k="issuer">{nameToString(c.issuer)}</span>
-						<span class="text-base-content/60">유효기간</span>
-						<span>{fmtDate(c.notBefore)} ~ {fmtDate(c.notAfter)} <span class="text-base-content/50">({Math.round((c.notAfter.getTime() - c.notBefore.getTime()) / DAY)}일)</span></span>
-						<span class="text-base-content/60">공개 키</span><span data-k="key">{@render keyRow(c)}</span>
-						<span class="text-base-content/60">서명 알고리즘</span><span data-k="sigalg">{c.sigAlg.name}</span>
-						<span class="text-base-content/60">일련번호</span>
-						<span class="font-mono text-xs break-all">{c.serial} <span class="text-base-content/50">(10진수 {c.serialDec})</span></span>
-						<span class="text-base-content/60">버전</span><span>v{c.version}</span>
-						<span class="text-base-content/60">SHA-256 지문</span>
+						<span class="text-base-content/70">주체</span><span class="break-all" data-k="subject">{nameToString(c.subject)}</span>
+						<span class="text-base-content/70">발급자</span><span class="break-all" data-k="issuer">{nameToString(c.issuer)}</span>
+						<span class="text-base-content/70">유효기간</span>
+						<span>{fmtDate(c.notBefore)} ~ {fmtDate(c.notAfter)} <span class="text-base-content/70">({Math.round((c.notAfter.getTime() - c.notBefore.getTime()) / DAY)}일)</span></span>
+						<span class="text-base-content/70">공개 키</span><span data-k="key">{@render keyRow(c)}</span>
+						<span class="text-base-content/70">서명 알고리즘</span><span data-k="sigalg">{c.sigAlg.name}</span>
+						<span class="text-base-content/70">일련번호</span>
+						<span class="font-mono text-xs break-all">{c.serial} <span class="text-base-content/70">(10진수 {c.serialDec})</span></span>
+						<span class="text-base-content/70">버전</span><span>v{c.version}</span>
+						<span class="text-base-content/70">SHA-256 지문</span>
 						<span class="flex items-start gap-2"><span class="font-mono text-xs break-all" data-k="sha256">{c.fingerprints.sha256}</span><CopyButton text={c.fingerprints.sha256} /></span>
-						<span class="text-base-content/60">SHA-1 지문</span>
+						<span class="text-base-content/70">SHA-1 지문</span>
 						<span class="flex items-start gap-2"><span class="font-mono text-xs break-all">{c.fingerprints.sha1}</span><CopyButton text={c.fingerprints.sha1} /></span>
-						<span class="text-base-content/60">공개 키 핀</span>
-						<span class="flex items-start gap-2"><span class="font-mono text-xs break-all" data-k="pin">sha256/{c.spkiSha256}</span><CopyButton text={'sha256/' + c.spkiSha256} /><span class="text-base-content/50 text-xs">OkHttp CertificatePinner · Android 네트워크 보안 설정</span></span>
+						<span class="text-base-content/70">공개 키 핀</span>
+						<span class="flex items-start gap-2"><span class="font-mono text-xs break-all" data-k="pin">sha256/{c.spkiSha256}</span><CopyButton text={'sha256/' + c.spkiSha256} /><span class="text-base-content/70 text-xs">OkHttp CertificatePinner · Android 네트워크 보안 설정</span></span>
 					</div>
 					{#if c.extensions.length}
 						<div>
@@ -277,7 +277,7 @@
 				<span class="text-sm">체인 전체</span>
 				<CopyButton text={chain.order.map((i) => toPem(certs[i].der)).join('')} label="순서대로 PEM 복사" />
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => downloadBlob(chain!.order.map((i) => toPem(certs[i].der)).join(''), 'fullchain.pem', 'application/x-pem-file')}>fullchain.pem 저장</button>
-				<span class="text-base-content/50 text-xs">말단 → 중간 → 루트 순서. nginx ssl_certificate, Apache SSLCertificateFile에 그대로 쓸 수 있습니다.</span>
+				<span class="text-base-content/70 text-xs">말단 → 중간 → 루트 순서. nginx ssl_certificate, Apache SSLCertificateFile에 그대로 쓸 수 있습니다.</span>
 			</div>
 		</section>
 	{/if}
@@ -293,15 +293,15 @@
 				<span class="font-semibold">{nameAttr(c.subject, 'CN')[0] ?? nameToString(c.subject)}</span>
 				{#if v.ok === true}<span class="text-success text-xs csr-sig">✓ 자체 서명 확인 (요청자가 개인 키를 가지고 있음)</span>
 				{:else if v.ok === false}<span class="text-error text-xs csr-sig">✗ 서명이 맞지 않습니다</span>
-				{:else}<span class="text-base-content/50 text-xs csr-sig">{v.reason}</span>{/if}
+				{:else}<span class="text-base-content/70 text-xs csr-sig">{v.reason}</span>{/if}
 			</div>
 			{#each ws as w (w)}<p class="text-warning text-sm">⚠ {w}</p>{/each}
 			<div class="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-1.5 text-sm">
-				<span class="text-base-content/60">주체</span><span class="break-all">{nameToString(c.subject)}</span>
-				<span class="text-base-content/60">공개 키</span><span>{@render keyRow(c)}</span>
-				<span class="text-base-content/60">서명 알고리즘</span><span>{c.sigAlg.name}</span>
-				<span class="text-base-content/60">공개 키 핀</span><span class="font-mono text-xs break-all">sha256/{c.spkiSha256}</span>
-				{#each c.attributes as a (a.oid)}<span class="text-base-content/60">{a.name}</span><span class="break-all">{a.name === 'challengePassword' ? '(설정됨)' : a.value}</span>{/each}
+				<span class="text-base-content/70">주체</span><span class="break-all">{nameToString(c.subject)}</span>
+				<span class="text-base-content/70">공개 키</span><span>{@render keyRow(c)}</span>
+				<span class="text-base-content/70">서명 알고리즘</span><span>{c.sigAlg.name}</span>
+				<span class="text-base-content/70">공개 키 핀</span><span class="font-mono text-xs break-all">sha256/{c.spkiSha256}</span>
+				{#each c.attributes as a (a.oid)}<span class="text-base-content/70">{a.name}</span><span class="break-all">{a.name === 'challengePassword' ? '(설정됨)' : a.value}</span>{/each}
 			</div>
 			{#if c.extensions.length}
 				<table class="table table-xs">
@@ -310,7 +310,7 @@
 					</tbody>
 				</table>
 			{:else}
-				<p class="text-base-content/60 text-sm">요청한 확장이 없습니다 (SAN이 없으면 대부분의 CA가 CN을 SAN으로 넣어 줍니다).</p>
+				<p class="text-base-content/70 text-sm">요청한 확장이 없습니다 (SAN이 없으면 대부분의 CA가 CN을 SAN으로 넣어 줍니다).</p>
 			{/if}
 		</div>
 	</section>

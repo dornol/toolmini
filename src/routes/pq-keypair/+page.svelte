@@ -139,7 +139,7 @@
 							{f.title}
 							<span class="badge badge-ghost badge-xs font-normal">{f.std}</span>
 						</span>
-						<span class="text-base-content/60 text-xs">{f.desc}</span>
+						<span class="text-base-content/70 text-xs">{f.desc}</span>
 					</label>
 				{/each}
 			</div>
@@ -158,7 +158,7 @@
 			{:else if family === 'ML-DSA'}
 				<fieldset class="fieldset py-0">
 					<legend class="fieldset-legend">파라미터</legend>
-					<select id="mldsa" class="select select-sm w-auto" bind:value={mldsa}>
+					<select id="mldsa" aria-label="ML-DSA 파라미터" class="select select-sm w-auto" bind:value={mldsa}>
 						<option value="ML-DSA-44">ML-DSA-44</option>
 						<option value="ML-DSA-65">ML-DSA-65 (권장)</option>
 						<option value="ML-DSA-87">ML-DSA-87</option>
@@ -183,15 +183,15 @@
 				<fieldset class="fieldset py-0">
 					<legend class="fieldset-legend">변형</legend>
 					<div role="tablist" class="tabs tabs-box tabs-sm">
-						<button role="tab" class="tab" class:tab-active={slhVariant === 'f'} onclick={() => (slhVariant = 'f')}>f · 빠른 서명</button>
-						<button role="tab" class="tab" class:tab-active={slhVariant === 's'} onclick={() => (slhVariant = 's')}>s · 작은 서명</button>
+						<button role="tab" aria-selected={slhVariant === 'f'} class="tab" class:tab-active={slhVariant === 'f'} onclick={() => (slhVariant = 'f')}>f · 빠른 서명</button>
+						<button role="tab" aria-selected={slhVariant === 's'} class="tab" class:tab-active={slhVariant === 's'} onclick={() => (slhVariant = 's')}>s · 작은 서명</button>
 					</div>
 				</fieldset>
 			{/if}
 			<button class="btn btn-primary" onclick={generate} disabled={busy}>
 				{#if busy}<span class="loading loading-spinner loading-sm"></span> 생성 중…{:else}키 쌍 생성{/if}
 			</button>
-			{#if key && !busy}<span class="text-base-content/60 pb-2 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
+			{#if key && !busy}<span class="text-base-content/70 pb-2 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
 		</div>
 
 		<div class="stats stats-vertical sm:stats-horizontal bg-base-200 mt-2 w-full">
@@ -222,19 +222,19 @@
 		<div class="card-body">
 			<div class="flex flex-wrap items-center gap-3">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
-					<button role="tab" class="tab" class:tab-active={format === 'raw'} onclick={() => (format = 'raw')}>Raw</button>
+					<button role="tab" aria-selected={format === 'pem'} class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
+					<button role="tab" aria-selected={format === 'raw'} class="tab" class:tab-active={format === 'raw'} onclick={() => (format = 'raw')}>Raw</button>
 					{#if key.jwk}
-						<button role="tab" class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
+						<button role="tab" aria-selected={format === 'jwk'} class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
 					{/if}
 				</div>
 				{#if format === 'raw'}
 					<div role="tablist" class="tabs tabs-box tabs-xs">
-						<button role="tab" class="tab" class:tab-active={rawEnc === 'hex'} onclick={() => (rawEnc = 'hex')}>hex</button>
-						<button role="tab" class="tab" class:tab-active={rawEnc === 'base64'} onclick={() => (rawEnc = 'base64')}>base64</button>
+						<button role="tab" aria-selected={rawEnc === 'hex'} class="tab" class:tab-active={rawEnc === 'hex'} onclick={() => (rawEnc = 'hex')}>hex</button>
+						<button role="tab" aria-selected={rawEnc === 'base64'} class="tab" class:tab-active={rawEnc === 'base64'} onclick={() => (rawEnc = 'base64')}>base64</button>
 					</div>
 				{:else if format === 'jwk'}
-					<span class="text-base-content/60 text-sm">kty "AKP" — <span class="badge badge-warning badge-soft badge-xs">IETF draft</span> draft-ietf-cose-dilithium</span>
+					<span class="text-base-content/70 text-sm">kty "AKP" — <span class="badge badge-warning badge-soft badge-xs">IETF draft</span> draft-ietf-cose-dilithium</span>
 				{/if}
 			</div>
 
@@ -261,7 +261,7 @@
 		<div class="card-body">
 			<h2 class="card-title">{key.family === 'ML-KEM' ? '캡슐화 테스트' : '서명 테스트'}</h2>
 			{#if key.family === 'ML-KEM'}
-				<p class="text-base-content/60 text-sm">공개키로 무작위 공유 비밀을 캡슐화하고, 개인키로 디캡슐화해서 같은 비밀이 나오는지 확인합니다.</p>
+				<p class="text-base-content/70 text-sm">공개키로 무작위 공유 비밀을 캡슐화하고, 개인키로 디캡슐화해서 같은 비밀이 나오는지 확인합니다.</p>
 				<div>
 					<button class="btn btn-sm" onclick={runTest} disabled={testing}>
 						{#if testing}<span class="loading loading-spinner loading-xs"></span>{/if}캡슐화 → 디캡슐화
@@ -280,7 +280,7 @@
 					</div>
 					<div class="flex items-center gap-2">
 						{#if kemResult.match}<span class="badge badge-success badge-soft">✓ 일치</span>{:else}<span class="badge badge-error badge-soft">✗ 불일치</span>{/if}
-						<span class="text-base-content/60 text-sm">암호문 {formatBytes(kemResult.cipherText.length)}</span>
+						<span class="text-base-content/70 text-sm">암호문 {formatBytes(kemResult.cipherText.length)}</span>
 					</div>
 				{/if}
 			{:else}
@@ -291,12 +291,12 @@
 					</button>
 				</div>
 				{#if key.family === 'SLH-DSA' && slhVariant === 's'}
-					<p class="text-base-content/60 text-xs">s 변형은 서명이 작은 대신 느립니다 (수 초 걸릴 수 있음).</p>
+					<p class="text-base-content/70 text-xs">s 변형은 서명이 작은 대신 느립니다 (수 초 걸릴 수 있음).</p>
 				{/if}
 				{#if sigResult}
 					<div class="flex items-center gap-2">
 						{#if sigResult.valid}<span class="badge badge-success badge-soft">✓ 서명 검증 성공</span>{:else}<span class="badge badge-error badge-soft">✗ 검증 실패</span>{/if}
-						<span class="text-base-content/60 text-sm">서명 {formatBytes(sigResult.signature.length)} · {sigResult.ms.toFixed(0)} ms</span>
+						<span class="text-base-content/70 text-sm">서명 {formatBytes(sigResult.signature.length)} · {sigResult.ms.toFixed(0)} ms</span>
 						<span class="flex-1"></span>
 						<CopyButton text={bytesToBase64(sigResult.signature)} label="서명 복사 (base64)" />
 					</div>

@@ -192,7 +192,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each KINDS as k (k.id)}
-		<button role="tab" class="tab" class:tab-active={kind === k.id} onclick={() => (kind = k.id)}>{k.label}</button>
+		<button role="tab" aria-selected={kind === k.id} class="tab" class:tab-active={kind === k.id} onclick={() => (kind = k.id)}>{k.label}</button>
 	{/each}
 </div>
 
@@ -202,11 +202,11 @@
 			<div class="grid gap-3 md:grid-cols-[1fr_16rem]">
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">문자열</legend>
-					<textarea id="in-text" class="textarea h-24 w-full" bind:value={text}></textarea>
+					<textarea id="in-text" aria-label="문자열" class="textarea h-24 w-full" bind:value={text}></textarea>
 				</fieldset>
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">인코딩</legend>
-					<select id="charset" class="select w-full" bind:value={charset}>
+					<select id="charset" aria-label="인코딩" class="select w-full" bind:value={charset}>
 						{#each CHARSETS as c (c.id)}<option value={c.id}>{c.label}</option>{/each}
 					</select>
 					<p class="label whitespace-normal">Java <code>getBytes(StandardCharsets.{charset.replace(/-/g, '_').toUpperCase()})</code></p>
@@ -215,7 +215,7 @@
 		{:else if kind === 'int'}
 			<div class="grid gap-3 md:grid-cols-[1fr_16rem]">
 				<fieldset class="fieldset">
-					<legend class="fieldset-legend">정수 <span class="text-base-content/50 font-normal">10진 · 0x16진 · 0b2진, 음수 가능</span></legend>
+					<legend class="fieldset-legend">정수 <span class="text-base-content/70 font-normal">10진 · 0x16진 · 0b2진, 음수 가능</span></legend>
 					<input id="in-int" type="text" class="input w-full font-mono" bind:value={intValue} />
 				</fieldset>
 				<fieldset class="fieldset">
@@ -228,7 +228,7 @@
 		{:else if kind === 'float'}
 			<div class="grid gap-3 md:grid-cols-[1fr_16rem]">
 				<fieldset class="fieldset">
-					<legend class="fieldset-legend">실수 <span class="text-base-content/50 font-normal">1.5e-3, NaN, Infinity 가능</span></legend>
+					<legend class="fieldset-legend">실수 <span class="text-base-content/70 font-normal">1.5e-3, NaN, Infinity 가능</span></legend>
 					<input id="in-float" type="text" class="input w-full font-mono" bind:value={floatValue} />
 				</fieldset>
 				<fieldset class="fieldset">
@@ -242,7 +242,7 @@
 		{:else if kind === 'time'}
 			<div class="grid gap-3 md:grid-cols-[1fr_24rem]">
 				<fieldset class="fieldset">
-					<legend class="fieldset-legend">시각 <span class="text-base-content/50 font-normal">epoch 숫자 또는 날짜 (오프셋 없으면 KST)</span></legend>
+					<legend class="fieldset-legend">시각 <span class="text-base-content/70 font-normal">epoch 숫자 또는 날짜 (오프셋 없으면 KST)</span></legend>
 					<input id="in-time" type="text" class="input w-full font-mono" bind:value={timeValue} />
 					<a class="link link-hover text-xs" href="{resolve('/')}timestamp/?q={encodeURIComponent(timeValue)}">타임스탬프 변환에서 자세히 보기 →</a>
 				</fieldset>
@@ -279,7 +279,7 @@
 					<button class="btn btn-sm join-item {endian === 'BE' ? 'btn-primary' : ''}" onclick={() => (endian = 'BE')}>Big-endian</button>
 					<button class="btn btn-sm join-item {endian === 'LE' ? 'btn-primary' : ''}" onclick={() => (endian = 'LE')}>Little-endian</button>
 				</div>
-				<span class="text-base-content/60 text-xs">{endian === 'BE' ? 'Java ByteBuffer 기본, 네트워크 순서' : 'x86 메모리, C#/BinaryWriter'}</span>
+				<span class="text-base-content/70 text-xs">{endian === 'BE' ? 'Java ByteBuffer 기본, 네트워크 순서' : 'x86 메모리, C#/BinaryWriter'}</span>
 			</div>
 		{/if}
 
@@ -318,13 +318,13 @@
 		<div class="card-body">
 			<h2 class="card-title">해석</h2>
 			<table class="table table-sm">
-				<thead><tr><th class="w-44">문자열로</th><th></th></tr></thead>
+				<thead><tr><th class="w-44">문자열로</th><th>결과</th></tr></thead>
 				<tbody>
 					{#each textViews as t (t.id)}
 						<tr>
 							<th class="whitespace-nowrap">{t.label}</th>
 							<td class="text-{t.id} font-mono text-sm break-all whitespace-pre-wrap">
-								{#if t.value === null}<span class="text-base-content/40 italic">유효하지 않은 바이트열</span>{:else}{t.value}{/if}
+								{#if t.value === null}<span class="text-base-content/70 italic">유효하지 않은 바이트열</span>{:else}{t.value}{/if}
 							</td>
 						</tr>
 					{/each}
@@ -344,14 +344,14 @@
 					</tbody>
 				</table>
 			{:else if bytes.length}
-				<p class="text-base-content/60 text-sm">길이가 1·2·4·8바이트일 때 정수·실수·타임스탬프 해석을 보여줍니다.</p>
+				<p class="text-base-content/70 text-sm">길이가 1·2·4·8바이트일 때 정수·실수·타임스탬프 해석을 보여줍니다.</p>
 			{/if}
 			{#if bytes.length}
 				<details class="collapse collapse-arrow bg-base-200" open={bytes.length > 16}>
 					<summary class="collapse-title text-sm font-medium">Hex dump</summary>
 					<div class="collapse-content">
-						<pre class="hexdump overflow-x-auto font-mono text-xs leading-5">{#each dump as l (l.off)}<span class="text-base-content/40">{l.off}</span>  {l.hex}  <span class="text-base-content/60">|{l.ascii}|</span>
-{/each}{#if bytes.length > 4096}<span class="text-base-content/50">… (처음 4 KiB만 표시)</span>{/if}</pre>
+						<pre class="hexdump overflow-x-auto font-mono text-xs leading-5">{#each dump as l (l.off)}<span class="text-base-content/70">{l.off}</span>  {l.hex}  <span class="text-base-content/70">|{l.ascii}|</span>
+{/each}{#if bytes.length > 4096}<span class="text-base-content/70">… (처음 4 KiB만 표시)</span>{/if}</pre>
 					</div>
 				</details>
 			{/if}

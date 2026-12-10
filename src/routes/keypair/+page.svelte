@@ -105,7 +105,7 @@
 							<input type="radio" class="radio radio-primary radio-xs" name="alg" value={a.value} bind:group={alg} />
 							{a.label}
 						</span>
-						<span class="text-base-content/60 text-xs">{a.desc}</span>
+						<span class="text-base-content/70 text-xs">{a.desc}</span>
 					</label>
 				{/each}
 			</div>
@@ -140,10 +140,10 @@
 			<button class="btn btn-primary" onclick={generate} disabled={busy || !supported}>
 				{#if busy}<span class="loading loading-spinner loading-sm"></span> 생성 중…{:else}키 쌍 생성{/if}
 			</button>
-			{#if key && !busy}<span class="text-base-content/60 pb-2 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
+			{#if key && !busy}<span class="text-base-content/70 pb-2 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
 		</div>
 		{#if alg === 'RSA' && rsaBits === 4096}
-			<p class="text-base-content/60 text-xs">RSA 4096은 몇 초 걸릴 수 있습니다.</p>
+			<p class="text-base-content/70 text-xs">RSA 4096은 몇 초 걸릴 수 있습니다.</p>
 		{/if}
 		{#if error}<div role="alert" class="alert alert-error alert-soft text-sm">{error}</div>{/if}
 	</div>
@@ -155,15 +155,15 @@
 			<div class="flex flex-wrap items-center gap-3">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
 					{#if key.ssh}
-						<button role="tab" class="tab" class:tab-active={format === 'ssh'} onclick={() => (format = 'ssh')}>OpenSSH</button>
+						<button role="tab" aria-selected={format === 'ssh'} class="tab" class:tab-active={format === 'ssh'} onclick={() => (format = 'ssh')}>OpenSSH</button>
 					{/if}
-					<button role="tab" class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
-					<button role="tab" class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
+					<button role="tab" aria-selected={format === 'pem'} class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
+					<button role="tab" aria-selected={format === 'jwk'} class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
 				</div>
 				{#if format === 'ssh' && key.ssh}
-					<span class="text-base-content/60 text-sm">지문 <code class="font-mono text-base-content">{key.ssh.fingerprint}</code></span>
+					<span class="text-base-content/70 text-sm">지문 <code class="font-mono text-base-content">{key.ssh.fingerprint}</code></span>
 				{:else if format === 'jwk'}
-					<span class="text-base-content/60 text-sm">kid = RFC 7638 thumbprint</span>
+					<span class="text-base-content/70 text-sm">kid = RFC 7638 thumbprint</span>
 				{/if}
 			</div>
 
@@ -182,7 +182,7 @@
 			{/each}
 
 			{#if format === 'ssh'}
-				<p class="text-base-content/60 text-xs">
+				<p class="text-base-content/70 text-xs">
 					개인키 파일 권한은 <code>chmod 600 {key.sshName}</code> 로 설정하세요. 개인키는 암호(passphrase) 없이 저장됩니다 —
 					필요하면 <code>ssh-keygen -p -f {key.sshName}</code> 로 추가할 수 있습니다.
 				</p>

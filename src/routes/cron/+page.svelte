@@ -147,7 +147,7 @@
 	<div class="card-body gap-3">
 		<div class="flex flex-wrap items-center gap-2">
 			<input id="cron-input" class="input input-lg min-w-0 flex-1 font-mono {parsed.ok ? '' : 'input-error'}" bind:value={expr} spellcheck="false" autocomplete="off" placeholder="0 0 9 * * MON-FRI" />
-			<select id="dialect" class="select select-lg w-auto" bind:value={dialectSel}>
+			<select id="dialect" aria-label="cron 형식" class="select select-lg w-auto" bind:value={dialectSel}>
 				<option value="auto">자동 ({DIALECTS.find((d) => d.id === detectDialect(expr))?.label})</option>
 				{#each DIALECTS as d (d.id)}<option value={d.id}>{d.label}</option>{/each}
 			</select>
@@ -156,14 +156,14 @@
 			{#each fieldKeys as k, i (k)}
 				{@const raw = expr.trim().split(/\s+/)[i] ?? ''}
 				<span class="badge {parsed.ok === false && parsed.field === k ? 'badge-error' : 'badge-ghost'} gap-1" data-field={k}>
-					<span class="text-base-content/50">{FIELD_LABEL[k as keyof typeof FIELD_LABEL]}</span>{expr.trim().startsWith('@') ? '' : raw}
+					<span class="text-base-content/70">{FIELD_LABEL[k as keyof typeof FIELD_LABEL]}</span>{expr.trim().startsWith('@') ? '' : raw}
 				</span>
 			{/each}
-			<span class="text-base-content/50 ml-1 self-center font-sans">{DIALECTS.find((d) => d.id === dialect)?.fields}</span>
+			<span class="text-base-content/70 ml-1 self-center font-sans">{DIALECTS.find((d) => d.id === dialect)?.fields}</span>
 		</div>
 		{#if parsed.ok}
 			<p id="cron-desc" class="text-primary text-xl font-semibold">{description}</p>
-			{#if parsed.cron.expanded !== parsed.cron.source}<p class="text-base-content/60 text-sm">= <code>{parsed.cron.expanded}</code></p>{/if}
+			{#if parsed.cron.expanded !== parsed.cron.source}<p class="text-base-content/70 text-sm">= <code>{parsed.cron.expanded}</code></p>{/if}
 		{:else}
 			<p id="cron-error" class="text-error text-sm">{parsed.error}</p>
 		{/if}
@@ -188,21 +188,21 @@
 					{#if tz !== 'Asia/Seoul'}<button class="btn btn-xs btn-ghost" onclick={() => (tz = 'Asia/Seoul')}>KST</button>{/if}
 					{#if tz !== 'UTC'}<button class="btn btn-xs btn-ghost" onclick={() => (tz = 'UTC')}>UTC</button>{/if}
 					{#if localTz !== tz && localTz !== 'Asia/Seoul' && localTz !== 'UTC'}<button class="btn btn-xs btn-ghost" onclick={() => (tz = localTz)}>내 시간대</button>{/if}
-					<select class="select select-xs ml-auto w-auto" bind:value={count}>
+					<select class="select select-xs ml-auto w-auto" bind:value={count} aria-label="표시할 개수">
 						{#each [5, 10, 20, 50] as n (n)}<option value={n}>{n}개</option>{/each}
 					</select>
 				</div>
-				{#if dst}<p class="text-base-content/60 text-xs">이 시간대는 서머타임이 있습니다. 없는 시각은 건너뛰고, 두 번 오는 시각은 {dialect === 'spring' ? 'Spring처럼 두 번' : dialect === 'quartz' ? 'Quartz처럼 나중 한 번' : '처음 한 번'} 실행하는 것으로 계산했습니다.</p>{/if}
+				{#if dst}<p class="text-base-content/70 text-xs">이 시간대는 서머타임이 있습니다. 없는 시각은 건너뛰고, 두 번 오는 시각은 {dialect === 'spring' ? 'Spring처럼 두 번' : dialect === 'quartz' ? 'Quartz처럼 나중 한 번' : '처음 한 번'} 실행하는 것으로 계산했습니다.</p>{/if}
 				{#if runs && runs.times.length}
 					<table class="table table-xs" id="runs">
 						<tbody>
 							{#each runs.times as t, i (t)}
 								{@const r = fmtRun(t)}
 								<tr>
-									<td class="text-base-content/40 w-6 text-right">{i + 1}</td>
-									<td class="font-mono whitespace-nowrap">{r.date} <span class={r.dow === '토' || r.dow === '일' ? 'text-error' : 'text-base-content/60'}>({r.dow})</span> {r.time}</td>
-									<td class="text-base-content/60 text-xs whitespace-nowrap">{rel(t)}</td>
-									<td class="text-base-content/40 text-right text-xs whitespace-nowrap">{i > 0 ? '+' + gap(runs.times[i - 1], t) : ''}</td>
+									<td class="text-base-content/70 w-6 text-right">{i + 1}</td>
+									<td class="font-mono whitespace-nowrap">{r.date} <span class={r.dow === '토' || r.dow === '일' ? 'text-error' : 'text-base-content/70'}>({r.dow})</span> {r.time}</td>
+									<td class="text-base-content/70 text-xs whitespace-nowrap">{rel(t)}</td>
+									<td class="text-base-content/70 text-right text-xs whitespace-nowrap">{i > 0 ? '+' + gap(runs.times[i - 1], t) : ''}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -221,7 +221,7 @@
 					<table class="table table-xs" id="fields">
 						<tbody>
 							{#each meanings as m (m.label)}
-								<tr><td class="text-base-content/60 w-10">{m.label}</td><td class="w-28 font-mono">{m.raw}</td><td>{m.meaning}</td></tr>
+								<tr><td class="text-base-content/70 w-10">{m.label}</td><td class="w-28 font-mono">{m.raw}</td><td>{m.meaning}</td></tr>
 							{/each}
 						</tbody>
 					</table>
@@ -234,9 +234,9 @@
 					<div class="space-y-2" id="conversions">
 						{#each conversions as c (c.id)}
 							<div class="flex items-start gap-2 text-sm" data-conv={c.id}>
-								<span class="w-28 shrink-0 {c.id === dialect ? 'font-semibold' : 'text-base-content/60'}">{c.label}</span>
+								<span class="w-28 shrink-0 {c.id === dialect ? 'font-semibold' : 'text-base-content/70'}">{c.label}</span>
 								{#if c.error}
-									<span class="text-base-content/50 text-xs">{c.error}</span>
+									<span class="text-base-content/70 text-xs">{c.error}</span>
 								{:else}
 									<div class="min-w-0 flex-1 space-y-1">
 										{#each c.exprs as e (e)}
@@ -256,13 +256,13 @@
 	{#if snippets.length}
 		<section class="panel mt-4">
 			<div class="card-body gap-3 p-4">
-				<h2 class="text-sm font-semibold">코드에 넣기 <span class="text-base-content/50 font-normal">· 시간대 {tz}</span></h2>
+				<h2 class="text-sm font-semibold">코드에 넣기 <span class="text-base-content/70 font-normal">· 시간대 {tz}</span></h2>
 				<div class="grid gap-3 lg:grid-cols-2">
 					{#each snippets as s (s.title)}
 						<div>
 							<div class="mb-1 flex items-center justify-between"><span class="text-xs font-medium">{s.title}</span><CopyButton text={s.code} /></div>
 							<pre class="output text-xs">{s.code}</pre>
-							{#if s.note}<p class="text-base-content/50 mt-1 text-xs">{s.note}</p>{/if}
+							{#if s.note}<p class="text-base-content/70 mt-1 text-xs">{s.note}</p>{/if}
 						</div>
 					{/each}
 				</div>
@@ -289,6 +289,6 @@
 				<tr><td>@매크로</td><td colspan="2"><code>@daily @hourly @weekly @monthly @yearly</code></td><td>✓</td><td>✓</td><td>-</td></tr>
 			</tbody>
 		</table>
-		<p class="text-base-content/60 mt-2 text-xs">일과 요일을 둘 다 지정하면 Unix는 "또는", Spring은 "그리고"로 동작합니다. 요일 숫자가 방언마다 다르므로 MON, FRI 같은 이름을 쓰는 편이 안전합니다.</p>
+		<p class="text-base-content/70 mt-2 text-xs">일과 요일을 둘 다 지정하면 Unix는 "또는", Spring은 "그리고"로 동작합니다. 요일 숫자가 방언마다 다르므로 MON, FRI 같은 이름을 쓰는 편이 안전합니다.</p>
 	</div>
 </details>

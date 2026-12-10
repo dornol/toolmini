@@ -45,19 +45,19 @@
 	<div class="card-body">
 		<div class="flex flex-wrap items-center gap-4">
 			<div role="tablist" class="tabs tabs-box tabs-sm">
-				<button role="tab" class="tab" class:tab-active={mode === 'encode'} onclick={() => (mode = 'encode')}>인코딩</button>
-				<button role="tab" class="tab" class:tab-active={mode === 'decode'} onclick={() => (mode = 'decode')}>디코딩</button>
+				<button role="tab" aria-selected={mode === 'encode'} class="tab" class:tab-active={mode === 'encode'} onclick={() => (mode = 'encode')}>인코딩</button>
+				<button role="tab" aria-selected={mode === 'decode'} class="tab" class:tab-active={mode === 'decode'} onclick={() => (mode = 'decode')}>디코딩</button>
 			</div>
 			{#if mode === 'encode'}
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={urlSafe} /> URL-safe (-_ , 패딩 제거)</label>
 			{:else}
-				<span class="text-base-content/60 text-sm">URL-safe 형식도 자동 인식</span>
+				<span class="text-base-content/70 text-sm">URL-safe 형식도 자동 인식</span>
 			{/if}
 		</div>
 		<div class="grid gap-4 lg:grid-cols-2">
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">입력</legend>
-				<textarea id="in" class="textarea w-full font-mono" bind:value={input} rows="8"></textarea>
+				<textarea id="in" aria-label="입력" class="textarea w-full font-mono" bind:value={input} rows="8"></textarea>
 			</fieldset>
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend flex w-full items-center gap-2">
@@ -65,7 +65,7 @@
 					<button class="btn btn-xs btn-ghost border-base-300" onclick={swap} disabled={!output.text}>⇄ 바꾸기</button>
 					<CopyButton text={output.text} />
 				</legend>
-				<textarea id="o" class="textarea w-full font-mono {output.error ? 'textarea-error' : ''}" readonly rows="8" value={output.text}></textarea>
+				<textarea id="o" aria-label="출력" class="textarea w-full font-mono {output.error ? 'textarea-error' : ''}" readonly rows="8" value={output.text}></textarea>
 				{#if output.error}<p class="label text-error">{output.error}</p>{/if}
 			</fieldset>
 		</div>
@@ -78,7 +78,7 @@
 		<DropZone {onfiles} />
 		{#if fileInfo}
 			<div class="flex flex-wrap items-center gap-3">
-				<span class="text-base-content/60 flex-1 text-sm">{fileInfo.name} · {formatBytes(fileInfo.size)} → {formatBytes(fileOut.length)}</span>
+				<span class="text-base-content/70 flex-1 text-sm">{fileInfo.name} · {formatBytes(fileInfo.size)} → {formatBytes(fileOut.length)}</span>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={asDataUrl} /> Data URL 형식</label>
 				<CopyButton text={fileOut} />
 			</div>

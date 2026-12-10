@@ -131,7 +131,7 @@
 					<tbody>
 						{#each times as c (c)}
 							{@const v = decoded.payload[c] as number}
-							<tr><th class="w-24">{c}</th><td>{fmtTime(v)}</td><td class="text-base-content/60">{relative(v)}</td></tr>
+							<tr><th class="w-24">{c}</th><td>{fmtTime(v)}</td><td class="text-base-content/70">{relative(v)}</td></tr>
 						{/each}
 					</tbody>
 				</table>
@@ -145,7 +145,7 @@
 			<input type="text" class="input w-full" bind:value={secret} placeholder="HS256/384/512 시크릿" />
 			{#if verify === true}<div><span class="badge badge-success badge-soft">✓ 서명 일치</span></div>
 			{:else if verify === false}<div><span class="badge badge-error badge-soft">✗ 서명 불일치</span></div>{/if}
-			{#if verifyNote}<p class="text-base-content/60 text-sm">{verifyNote}</p>{/if}
+			{#if verifyNote}<p class="text-base-content/70 text-sm">{verifyNote}</p>{/if}
 		</div>
 	</section>
 {/if}

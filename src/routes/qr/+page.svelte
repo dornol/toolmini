@@ -273,9 +273,9 @@
 <p class="page-lead">QR 코드와 1D/2D 바코드를 만들고, 이미지 속 코드를 읽습니다. 모두 브라우저 안에서 처리됩니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'qr'} onclick={() => (tab = 'qr')}>QR 코드</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'barcode'} onclick={() => (tab = 'barcode')}>바코드</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'read'} onclick={() => (tab = 'read')}>읽기</button>
+	<button role="tab" aria-selected={tab === 'qr'} class="tab" class:tab-active={tab === 'qr'} onclick={() => (tab = 'qr')}>QR 코드</button>
+	<button role="tab" aria-selected={tab === 'barcode'} class="tab" class:tab-active={tab === 'barcode'} onclick={() => (tab = 'barcode')}>바코드</button>
+	<button role="tab" aria-selected={tab === 'read'} class="tab" class:tab-active={tab === 'read'} onclick={() => (tab = 'read')}>읽기</button>
 </div>
 
 {#if tab === 'qr'}
@@ -292,7 +292,7 @@
 					{#if kind === 'text'}
 						<fieldset class="fieldset">
 							<legend class="fieldset-legend">내용</legend>
-							<textarea id="qr-text" class="textarea h-28 w-full" bind:value={text}></textarea>
+							<textarea id="qr-text" aria-label="내용" class="textarea h-28 w-full" bind:value={text}></textarea>
 						</fieldset>
 					{:else if kind === 'wifi'}
 						<div class="grid gap-x-3 sm:grid-cols-2">
@@ -306,7 +306,7 @@
 							{/if}
 							<label class="label mt-6 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={wifi.hidden} /> 숨겨진 네트워크</label>
 						</div>
-						<p class="text-base-content/60 text-xs">휴대폰 카메라로 찍으면 바로 연결 화면이 뜹니다.</p>
+						<p class="text-base-content/70 text-xs">휴대폰 카메라로 찍으면 바로 연결 화면이 뜹니다.</p>
 					{:else if kind === 'vcard'}
 						<div class="grid gap-x-3 sm:grid-cols-2">
 							<fieldset class="fieldset"><legend class="fieldset-legend">이름 *</legend><input id="vc-name" class="input w-full" bind:value={contact.name} /></fieldset>
@@ -345,7 +345,7 @@
 						</fieldset>
 						<fieldset class="fieldset">
 							<legend class="fieldset-legend">크기 {pixelSize ? `· ${pixelSize}px` : ''}</legend>
-							<input type="range" min="128" max="2048" step="32" class="range range-sm w-full" bind:value={size} />
+							<input type="range" min="128" max="2048" step="32" class="range range-sm w-full" bind:value={size} aria-label="크기" />
 							<label class="label text-xs">여백 <input type="number" min="0" max="10" class="input input-xs w-16" bind:value={margin} /> 모듈 (표준 권장 4)</label>
 						</fieldset>
 						<fieldset class="fieldset">
@@ -380,7 +380,7 @@
 						<div class="rounded-box border-base-300 bg-[repeating-conic-gradient(#e5e7eb_0_25%,#fff_0_50%)] border bg-[length:16px_16px] p-2">
 							<canvas id="qr-canvas" bind:this={canvas} class="block h-auto w-full max-w-72" style="image-rendering: pixelated"></canvas>
 						</div>
-						<p class="text-base-content/60 qr-info text-xs">버전 {qr.m.version} · {qr.m.size}×{qr.m.size} 모듈 · {qr.m.mode} · {new TextEncoder().encode(payload).length}바이트</p>
+						<p class="text-base-content/70 qr-info text-xs">버전 {qr.m.version} · {qr.m.size}×{qr.m.size} 모듈 · {qr.m.mode} · {new TextEncoder().encode(payload).length}바이트</p>
 						<div class="flex flex-wrap justify-center gap-2">
 							<button class="btn btn-sm btn-primary" onclick={downloadPng}>PNG</button>
 							<button class="btn btn-sm" onclick={downloadSvg}>SVG</button>
@@ -389,7 +389,7 @@
 					{:else if qr && !qr.ok}
 						<div role="alert" class="alert alert-error alert-soft text-sm" id="qr-error">{qr.error}</div>
 					{:else}
-						<p class="text-base-content/50 text-sm">내용을 입력하면 QR 코드가 나타납니다</p>
+						<p class="text-base-content/70 text-sm">내용을 입력하면 QR 코드가 나타납니다</p>
 					{/if}
 				</div>
 			</div>
@@ -435,7 +435,7 @@
 	<section class="panel rounded-tl-none">
 		<div class="card-body">
 			<DropZone onfiles={(f) => readFile(f[0])} accept="image/*" label="이미지를 끌어다 놓거나 클릭해서 선택 · Ctrl/⌘+V로 붙여넣기" />
-			<p class="text-base-content/60 text-xs">QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128/39/93, ITF, Codabar 등을 읽습니다. 한 이미지에 여러 개가 있어도 됩니다. (카메라 스캔은 HTTPS에서만 가능해 지원하지 않습니다)</p>
+			<p class="text-base-content/70 text-xs">QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128/39/93, ITF, Codabar 등을 읽습니다. 한 이미지에 여러 개가 있어도 됩니다. (카메라 스캔은 HTTPS에서만 가능해 지원하지 않습니다)</p>
 			{#if reading}<div class="flex items-center gap-2 text-sm"><span class="loading loading-spinner loading-sm"></span> 읽는 중…</div>{/if}
 			{#if readError}<div role="alert" class="alert alert-warning alert-soft text-sm" id="read-error">{readError}</div>{/if}
 			{#if imgUrl}
@@ -481,7 +481,7 @@
 									</table>
 								{/if}
 								<details class="mt-1 text-xs">
-									<summary class="text-base-content/60 cursor-pointer">원시 바이트 ({r.bytes.length})</summary>
+									<summary class="text-base-content/70 cursor-pointer">원시 바이트 ({r.bytes.length})</summary>
 									<div class="font-mono break-all">{toHex(r.bytes)}</div>
 								</details>
 							</div>

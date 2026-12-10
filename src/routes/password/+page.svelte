@@ -90,13 +90,13 @@
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">길이: {len}</legend>
 					<div class="flex items-center gap-3">
-						<input id="len" type="range" min="4" max="64" class="range range-primary range-sm flex-1" bind:value={length} />
+						<input id="len" type="range" aria-label="길이" min="4" max="64" class="range range-primary range-sm flex-1" bind:value={length} />
 						<input type="number" min="4" max="256" class="input input-sm w-20" bind:value={length} aria-label="길이" />
 					</div>
 				</fieldset>
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">개수</legend>
-					<input id="cnt" type="number" min="1" max="100" class="input input-sm w-24" bind:value={count} />
+					<input id="cnt" type="number" aria-label="개수" min="1" max="100" class="input input-sm w-24" bind:value={count} />
 				</fieldset>
 			</div>
 			<div>
@@ -108,14 +108,14 @@
 					<label class="label text-base-content"><input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={useSymbols} /> 특수문자</label>
 					<label class="label text-base-content">
 						<input type="checkbox" class="checkbox checkbox-sm checkbox-primary" bind:checked={noAmbiguous} /> 헷갈리는 문자 제외
-						<span class="text-base-content/50 font-mono text-xs">0 O 1 l I |</span>
+						<span class="text-base-content/70 font-mono text-xs">0 O 1 l I |</span>
 					</label>
 				</fieldset>
 				{#if useSymbols}
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">사용할 특수문자</legend>
 						<div class="join w-full">
-							<input id="sym" type="text" class="input join-item flex-1 font-mono" bind:value={symbols} />
+							<input id="sym" type="text" aria-label="사용할 특수문자" class="input join-item flex-1 font-mono" bind:value={symbols} />
 							<button class="btn join-item" onclick={() => (symbols = DEFAULT_SYMBOLS)}>기본값</button>
 						</div>
 					</fieldset>
@@ -125,7 +125,7 @@
 
 		<div class="mt-2 flex items-center gap-3">
 			<progress class="progress w-48 {strength.cls}" value={pool.length > 1 ? strength.pct : 0} max="100"></progress>
-			<span class="text-base-content/60 text-sm">
+			<span class="text-base-content/70 text-sm">
 				{#if pool.length > 1}
 					<strong class="text-base-content">{strength.label}</strong> · 엔트로피 약 {entropy.toFixed(0)}비트 · 문자 풀 {pool.length}자
 				{:else}

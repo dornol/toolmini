@@ -120,8 +120,8 @@
 <p class="page-lead">퍼센트 인코딩 변환(UTF-8·EUC-KR), URL을 조각내 쿼리 파라미터를 표로 보고 고쳐서 다시 조립합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'codec'} onclick={() => (tab = 'codec')}>인코딩 · 디코딩</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'parse'} onclick={() => (tab = 'parse')}>URL 분석</button>
+	<button role="tab" aria-selected={tab === 'codec'} class="tab" class:tab-active={tab === 'codec'} onclick={() => (tab = 'codec')}>인코딩 · 디코딩</button>
+	<button role="tab" aria-selected={tab === 'parse'} class="tab" class:tab-active={tab === 'parse'} onclick={() => (tab = 'parse')}>URL 분석</button>
 </div>
 
 {#if tab === 'codec'}
@@ -150,7 +150,7 @@
 						<button class="btn btn-xs {mode === m.id ? 'btn-neutral' : 'btn-ghost border-base-300'}" data-mode={m.id} onclick={() => (mode = m.id)} title={m.desc}>{m.label}</button>
 					{/each}
 				</div>
-				<p class="text-base-content/60 -mt-1 text-xs">{ENCODE_MODES.find((m) => m.id === mode)?.desc}</p>
+				<p class="text-base-content/70 -mt-1 text-xs">{ENCODE_MODES.find((m) => m.id === mode)?.desc}</p>
 			{/if}
 			<textarea id="url-in" class="textarea h-32 w-full font-mono text-sm" bind:value={input} placeholder={dir === 'encode' ? '인코딩할 텍스트' : '%ED%95%9C%EA%B8%80 처럼 인코딩된 문자열'} spellcheck="false"></textarea>
 			<div class="flex items-center justify-between">
@@ -201,7 +201,7 @@
 								<tr class={m.id === mode ? 'bg-base-200' : ''} data-mode-row={m.id}>
 									<td class="w-72 align-top">
 										<button class="font-medium hover:underline" onclick={() => (mode = m.id)}>{m.label}</button>
-										{#each SAME_AS[m.id] as s (s)}<div class="text-base-content/50 font-mono text-[11px] whitespace-nowrap">{s}</div>{/each}
+										{#each SAME_AS[m.id] as s (s)}<div class="text-base-content/70 font-mono text-[11px] whitespace-nowrap">{s}</div>{/each}
 									</td>
 									<td class="font-mono text-sm break-all">{m.text}</td>
 									<td class="w-px align-top"><CopyButton text={m.text} /></td>
@@ -234,26 +234,26 @@
 		<div class="grid gap-4 xl:grid-cols-2">
 			<section class="panel mb-0">
 				<div class="card-body gap-2 p-4">
-					<h2 class="text-sm font-semibold">구성 요소 <span class="text-base-content/50 font-normal">· 고치면 아래 URL이 다시 만들어집니다</span></h2>
+					<h2 class="text-sm font-semibold">구성 요소 <span class="text-base-content/70 font-normal">· 고치면 아래 URL이 다시 만들어집니다</span></h2>
 					<div class="grid grid-cols-[6rem_1fr] items-center gap-x-3 gap-y-2 text-sm" id="parts">
-						<span class="text-base-content/60">스킴</span><input class="input input-sm font-mono" bind:value={f.scheme} data-part="scheme" />
-						<span class="text-base-content/60">호스트</span>
+						<span class="text-base-content/70">스킴</span><input class="input input-sm font-mono" bind:value={f.scheme} data-part="scheme" />
+						<span class="text-base-content/70">호스트</span>
 						<div>
 							<input class="input input-sm w-full font-mono" bind:value={f.host} data-part="host" />
-							{#if p.hostUnicode !== p.host}<p class="text-base-content/50 mt-0.5 font-mono text-xs" data-part="punycode">{p.host}</p>{/if}
+							{#if p.hostUnicode !== p.host}<p class="text-base-content/70 mt-0.5 font-mono text-xs" data-part="punycode">{p.host}</p>{/if}
 						</div>
-						<span class="text-base-content/60">포트</span><input class="input input-sm font-mono" bind:value={f.port} placeholder={p.defaultPort ? `${p.port} (기본값)` : ''} data-part="port" />
+						<span class="text-base-content/70">포트</span><input class="input input-sm font-mono" bind:value={f.port} placeholder={p.defaultPort ? `${p.port} (기본값)` : ''} data-part="port" />
 						{#if p.username || f.username}
-							<span class="text-base-content/60">사용자</span><input class="input input-sm font-mono" bind:value={f.username} />
-							<span class="text-base-content/60">비밀번호</span><input class="input input-sm font-mono" bind:value={f.password} />
+							<span class="text-base-content/70">사용자</span><input class="input input-sm font-mono" bind:value={f.username} />
+							<span class="text-base-content/70">비밀번호</span><input class="input input-sm font-mono" bind:value={f.password} />
 						{/if}
-						<span class="text-base-content/60">경로</span><input class="input input-sm font-mono" bind:value={f.path} data-part="path" />
-						<span class="text-base-content/60">프래그먼트</span><input class="input input-sm font-mono" bind:value={f.fragment} placeholder="# 뒤" data-part="fragment" />
-						<span class="text-base-content/60">origin</span><code class="text-xs">{p.origin}</code>
+						<span class="text-base-content/70">경로</span><input class="input input-sm font-mono" bind:value={f.path} data-part="path" />
+						<span class="text-base-content/70">프래그먼트</span><input class="input input-sm font-mono" bind:value={f.fragment} placeholder="# 뒤" data-part="fragment" />
+						<span class="text-base-content/70">origin</span><code class="text-xs">{p.origin}</code>
 					</div>
 					{#if p.segments.length > 1 || (p.segments[0] ?? '') !== ''}
 						<div class="flex flex-wrap items-center gap-1 text-xs">
-							<span class="text-base-content/60 mr-1">경로 조각</span>
+							<span class="text-base-content/70 mr-1">경로 조각</span>
 							{#each p.segments as s, i (i)}<span class="badge badge-ghost badge-sm font-mono">{s || '(빈 조각)'}</span>{/each}
 						</div>
 					{/if}
@@ -285,7 +285,7 @@
 						</table>
 						{#if dupKeys.size}<p class="text-warning text-xs">같은 키가 여러 번 나옵니다: {[...dupKeys].join(', ')} — 서버마다 처음 값·마지막 값·배열로 다르게 읽습니다.</p>{/if}
 					{:else}
-						<p class="text-base-content/50 text-sm">쿼리가 없습니다.</p>
+						<p class="text-base-content/70 text-sm">쿼리가 없습니다.</p>
 					{/if}
 					<button class="btn btn-xs btn-ghost border-base-300 self-start" onclick={addRow}>+ 파라미터 추가</button>
 				</div>
@@ -303,7 +303,7 @@
 				</div>
 				<div class="output" id="built-url">{built}</div>
 				{#if readable && readable !== built}
-					<p class="text-base-content/60 text-xs break-all">읽기용: <span class="font-mono">{readable}</span></p>
+					<p class="text-base-content/70 text-xs break-all">읽기용: <span class="font-mono">{readable}</span></p>
 				{/if}
 			</div>
 		</section>

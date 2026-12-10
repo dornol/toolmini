@@ -71,15 +71,15 @@
 	<div class="card-body py-4">
 		<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
 			<div>
-				<div class="text-base-content/60 text-xs">현재 시각 (KST)</div>
-				<div class="font-mono text-lg font-semibold tabular-nums">{nowKst.date} {nowKst.time.slice(0, 8)} <span class="text-base-content/60 text-sm">({nowKst.weekday})</span></div>
+				<div class="text-base-content/70 text-xs">현재 시각 (KST)</div>
+				<div class="font-mono text-lg font-semibold tabular-nums">{nowKst.date} {nowKst.time.slice(0, 8)} <span class="text-base-content/70 text-sm">({nowKst.weekday})</span></div>
 			</div>
 			<div>
-				<div class="text-base-content/60 text-xs">Unix 초</div>
+				<div class="text-base-content/70 text-xs">Unix 초</div>
 				<div class="flex items-center gap-1 font-mono text-lg tabular-nums">{Math.floor(now / 1000)} <CopyButton text={String(Math.floor(now / 1000))} /></div>
 			</div>
 			<div>
-				<div class="text-base-content/60 text-xs">Unix 밀리초</div>
+				<div class="text-base-content/70 text-xs">Unix 밀리초</div>
 				<div class="flex items-center gap-1 font-mono text-lg tabular-nums">{now} <CopyButton text={String(now)} /></div>
 			</div>
 			<span class="flex-1"></span>
@@ -109,14 +109,14 @@
 		<div class="flex flex-wrap items-end gap-4">
 			<fieldset class="fieldset py-0">
 				<legend class="fieldset-legend">숫자 단위</legend>
-				<select id="unit" class="select select-sm w-auto" bind:value={unit}>
+				<select id="unit" aria-label="숫자 단위" class="select select-sm w-auto" bind:value={unit}>
 					<option value="auto">자동 감지</option>
 					{#each Object.entries(UNIT_LABEL) as [u, l] (u)}<option value={u}>{l}</option>{/each}
 				</select>
 			</fieldset>
 			<fieldset class="fieldset py-0">
 				<legend class="fieldset-legend">오프셋 없는 날짜의 기준 시간대</legend>
-				<select id="input-zone" class="select select-sm w-56" bind:value={inputZone}>
+				<select id="input-zone" aria-label="오프셋 없는 날짜의 기준 시간대" class="select select-sm w-56" bind:value={inputZone}>
 					{#each zones as z (z)}<option value={z}>{z}</option>{/each}
 				</select>
 			</fieldset>
@@ -136,7 +136,7 @@
 				<h2 class="card-title">날짜</h2>
 				<span class="badge badge-ghost">{relativeKo(result.ms, now)}</span>
 				<span class="flex-1"></span>
-				<label class="text-base-content/60 flex items-center gap-2 text-sm">
+				<label class="text-base-content/70 flex items-center gap-2 text-sm">
 					시간대 추가
 					<select id="extra-zone" class="select select-xs w-52" bind:value={extraZone}>
 						{#each zones as z (z)}<option value={z}>{z}</option>{/each}
@@ -150,7 +150,7 @@
 						{#each rows as r (r.zone)}
 							<tr class="hover:bg-base-200">
 								<th class="whitespace-nowrap">{r.label}</th>
-								<td class="font-mono whitespace-nowrap">{r.z.date} {r.z.time} <span class="text-base-content/60">({r.z.weekday})</span></td>
+								<td class="font-mono whitespace-nowrap">{r.z.date} {r.z.time} <span class="text-base-content/70">({r.z.weekday})</span></td>
 								<td class="font-mono whitespace-nowrap"><span class="mr-1">{r.z.iso}</span><CopyButton text={r.z.iso} /></td>
 								<td class="font-mono text-xs whitespace-nowrap">{r.z.rfc2822}</td>
 							</tr>
@@ -167,7 +167,7 @@
 			<div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
 				{#each epochs as e (e.unit)}
 					<div class="bg-base-200 rounded-box p-3">
-						<div class="text-base-content/60 flex items-center text-xs">
+						<div class="text-base-content/70 flex items-center text-xs">
 							<span class="flex-1">{UNIT_LABEL[e.unit]} ({e.unit})</span>
 							<CopyButton text={e.value} />
 						</div>

@@ -216,15 +216,15 @@
 </div>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'records'} onclick={() => (tab = 'records')}>레코드 조회</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'email'} onclick={() => ((tab = 'email'), mode === 'both' && (mode = 'cloudflare'))}>이메일 설정 점검</button>
+	<button role="tab" aria-selected={tab === 'records'} class="tab" class:tab-active={tab === 'records'} onclick={() => (tab = 'records')}>레코드 조회</button>
+	<button role="tab" aria-selected={tab === 'email'} class="tab" class:tab-active={tab === 'email'} onclick={() => ((tab = 'email'), mode === 'both' && (mode = 'cloudflare'))}>이메일 설정 점검</button>
 </div>
 
 <section class="panel rounded-tl-none">
 	<div class="card-body gap-3">
 		<form class="join w-full" onsubmit={(e) => (e.preventDefault(), submit())}>
 			<input id="dns-input" class="input join-item flex-1 font-mono" bind:value={input} placeholder={tab === 'records' ? 'example.com · https://… · 8.8.8.8 (역방향)' : 'example.com'} spellcheck="false" autocomplete="off" />
-			<select id="resolver" class="select join-item w-auto" bind:value={mode}>
+			<select id="resolver" aria-label="DNS 서버" class="select join-item w-auto" bind:value={mode}>
 				<option value="cloudflare">Cloudflare</option>
 				<option value="google">Google</option>
 				{#if tab === 'records'}<option value="both">둘 다 비교</option>{/if}
@@ -252,8 +252,8 @@
 
 {#if tab === 'records' && rows.length}
 	<div class="mb-2 flex flex-wrap items-center gap-2 text-sm">
-		<span class="text-base-content/60">질의:</span><code class="queried">{queriedLabel}</code>
-		{#if queried !== queriedLabel}<code class="text-base-content/50 text-xs">{queried}</code>{/if}
+		<span class="text-base-content/70">질의:</span><code class="queried">{queriedLabel}</code>
+		{#if queried !== queriedLabel}<code class="text-base-content/70 text-xs">{queried}</code>{/if}
 	</div>
 	<div class="space-y-3">
 		{#each visibleRows as row (row.type)}
@@ -267,7 +267,7 @@
 						{#each resolvers as r (r)}
 							{@const res = row.results[r]}
 							<div class="min-w-0" data-resolver={r}>
-								{#if mode === 'both'}<p class="text-base-content/50 mb-1 text-xs">{RESOLVERS[r].label}</p>{/if}
+								{#if mode === 'both'}<p class="text-base-content/70 mb-1 text-xs">{RESOLVERS[r].label}</p>{/if}
 								{#if !res}
 									<span class="loading loading-dots loading-sm"></span>
 								{:else if isErr(res)}
@@ -277,12 +277,12 @@
 									<div class="mb-1 flex flex-wrap items-center gap-2 text-xs">
 										<span class="badge badge-sm {res.status === 0 ? 'badge-ghost' : 'badge-error badge-soft'} rcode" title={RCODE[res.status]?.desc}>{RCODE[res.status]?.name ?? res.status}</span>
 										{#if res.ad}<span class="badge badge-success badge-soft badge-sm dnssec" title="리졸버가 DNSSEC 서명을 검증했습니다">🔒 DNSSEC</span>{/if}
-										<span class="text-base-content/40">{res.ms.toFixed(0)}ms</span>
-										{#if res.status !== 0}<span class="text-base-content/60">{RCODE[res.status]?.desc}</span>{/if}
-										{#if res.comment}<span class="{res.comment.includes('실패 →') ? 'text-warning' : 'text-base-content/50'} truncate fallback-note" title={res.comment}>{res.comment}</span>{/if}
+										<span class="text-base-content/70">{res.ms.toFixed(0)}ms</span>
+										{#if res.status !== 0}<span class="text-base-content/70">{RCODE[res.status]?.desc}</span>{/if}
+										{#if res.comment}<span class="{res.comment.includes('실패 →') ? 'text-warning' : 'text-base-content/70'} truncate fallback-note" title={res.comment}>{res.comment}</span>{/if}
 									</div>
 									{#if a.chain.length}
-										<p class="text-base-content/60 mb-1 text-xs">CNAME 경유: {a.chain.map((c) => c.data).join(' → ')}</p>
+										<p class="text-base-content/70 mb-1 text-xs">CNAME 경유: {a.chain.map((c) => c.data).join(' → ')}</p>
 									{/if}
 									{#if a.own.length}
 										<table class="table table-xs">
@@ -295,17 +295,17 @@
 																{rr.data.slice(0, rr.data.lastIndexOf(host))}<button class="link link-primary" onclick={() => lookup(host)}>{host}</button>
 															{:else}{rr.data}{/if}
 															{#if rr.type === 'A' || rr.type === 'AAAA'}
-																<button class="link text-base-content/50 ml-2 text-xs" onclick={() => lookup(rr.data)}>역방향</button>
+																<button class="link text-base-content/70 ml-2 text-xs" onclick={() => lookup(rr.data)}>역방향</button>
 															{/if}
 														</td>
-														<td class="text-base-content/50 w-16 text-right text-xs whitespace-nowrap" title="TTL {rr.ttl}초">{ttl(rr.ttl)}</td>
+														<td class="text-base-content/70 w-16 text-right text-xs whitespace-nowrap" title="TTL {rr.ttl}초">{ttl(rr.ttl)}</td>
 														<td class="w-px"><CopyButton text={rr.data} /></td>
 													</tr>
 												{/each}
 											</tbody>
 										</table>
 									{:else if res.status === 0}
-										<p class="text-base-content/50 text-sm">레코드 없음</p>
+										<p class="text-base-content/70 text-sm">레코드 없음</p>
 									{/if}
 								{/if}
 							</div>
@@ -315,7 +315,7 @@
 			</section>
 		{/each}
 		{#if emptyTypes.length && !loading}
-			<p class="text-base-content/50 empty-types text-xs">레코드 없음: {emptyTypes.join(', ')}</p>
+			<p class="text-base-content/70 empty-types text-xs">레코드 없음: {emptyTypes.join(', ')}</p>
 		{/if}
 	</div>
 {/if}
@@ -325,7 +325,7 @@
 	<div class="grid gap-3 lg:grid-cols-2" id="email-report">
 		<section class="panel mb-0" data-check="mx">
 			<div class="card-body gap-2 p-4">
-				<h2 class="flex items-center gap-2 font-semibold">{r.mx.length ? '✅' : '❌'} MX <span class="text-base-content/50 text-xs font-normal">메일을 받을 서버</span></h2>
+				<h2 class="flex items-center gap-2 font-semibold">{r.mx.length ? '✅' : '❌'} MX <span class="text-base-content/70 text-xs font-normal">메일을 받을 서버</span></h2>
 				{#if r.mx.length}
 					<ul class="font-mono text-sm">{#each r.mx as m, i (i)}<li>{m.data}</li>{/each}</ul>
 				{:else}<p class="text-sm">MX 레코드가 없어 이 도메인으로 메일을 받을 수 없습니다.</p>{/if}
@@ -334,7 +334,7 @@
 
 		<section class="panel mb-0" data-check="spf">
 			<div class="card-body gap-2 p-4">
-				<h2 class="flex items-center gap-2 font-semibold">{!r.spf ? '❌' : r.spf.warnings.length ? '⚠️' : '✅'} SPF <span class="text-base-content/50 text-xs font-normal">보낼 수 있는 서버 목록</span></h2>
+				<h2 class="flex items-center gap-2 font-semibold">{!r.spf ? '❌' : r.spf.warnings.length ? '⚠️' : '✅'} SPF <span class="text-base-content/70 text-xs font-normal">보낼 수 있는 서버 목록</span></h2>
 				{#if r.spf}
 					<code class="bg-base-200 rounded p-2 text-xs break-all">{r.spf.record}</code>
 					<p class="text-sm">
@@ -350,7 +350,7 @@
 
 		<section class="panel mb-0" data-check="dmarc">
 			<div class="card-body gap-2 p-4">
-				<h2 class="flex items-center gap-2 font-semibold">{!r.dmarc ? '❌' : r.dmarc.warnings.length ? '⚠️' : '✅'} DMARC <span class="text-base-content/50 text-xs font-normal">SPF·DKIM 실패 시 처리 정책</span></h2>
+				<h2 class="flex items-center gap-2 font-semibold">{!r.dmarc ? '❌' : r.dmarc.warnings.length ? '⚠️' : '✅'} DMARC <span class="text-base-content/70 text-xs font-normal">SPF·DKIM 실패 시 처리 정책</span></h2>
 				{#if r.dmarc}
 					<code class="bg-base-200 rounded p-2 text-xs break-all">{r.dmarc.record}</code>
 					{#if r.dmarc.tags.p}<p class="text-sm">정책 <code>p={r.dmarc.tags.p}</code> — {DMARC_POLICY[r.dmarc.tags.p] ?? ''}{r.dmarc.tags.sp ? ` · 하위 도메인 sp=${r.dmarc.tags.sp}` : ''}</p>{/if}
@@ -361,7 +361,7 @@
 
 		<section class="panel mb-0" data-check="dkim">
 			<div class="card-body gap-2 p-4">
-				<h2 class="flex items-center gap-2 font-semibold">{r.dkim.length ? (r.dkim.some((k) => (k.info.bits ?? 2048) < 2048 && k.info.alg === 'rsa') ? '⚠️' : '✅') : '❔'} DKIM <span class="text-base-content/50 text-xs font-normal">메일 서명 공개키</span></h2>
+				<h2 class="flex items-center gap-2 font-semibold">{r.dkim.length ? (r.dkim.some((k) => (k.info.bits ?? 2048) < 2048 && k.info.alg === 'rsa') ? '⚠️' : '✅') : '❔'} DKIM <span class="text-base-content/70 text-xs font-normal">메일 서명 공개키</span></h2>
 				{#if r.dkim.length}
 					{#each r.dkim as k (k.selector)}
 						<div class="text-sm">

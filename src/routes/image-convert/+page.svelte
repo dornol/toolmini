@@ -156,7 +156,7 @@
 				<legend class="fieldset-legend">출력 포맷</legend>
 				<div role="tablist" class="tabs tabs-box tabs-sm">
 					{#each FORMATS.filter((f) => supported.includes(f.mime)) as f (f.mime)}
-						<button role="tab" class="tab" class:tab-active={format === f.mime} onclick={() => (format = f.mime)}>{f.label}</button>
+						<button role="tab" aria-selected={format === f.mime} class="tab" class:tab-active={format === f.mime} onclick={() => (format = f.mime)}>{f.label}</button>
 					{/each}
 				</div>
 			</fieldset>
@@ -175,7 +175,7 @@
 			<fieldset class="fieldset py-0">
 				<legend class="fieldset-legend">크기</legend>
 				<div class="flex items-center gap-2">
-					<select id="rs" class="select select-sm w-auto" bind:value={resize}>
+					<select id="rs" aria-label="크기" class="select select-sm w-auto" bind:value={resize}>
 						<option value="none">원본 크기</option>
 						<option value="scale">비율(%)</option>
 						<option value="width">너비 지정</option>
@@ -212,7 +212,7 @@
 			/>
 			<div class="min-w-0">
 				<div class="truncate font-semibold">{it.file.name}</div>
-				<div class="hint text-base-content/60 text-xs">
+				<div class="hint text-base-content/70 text-xs">
 					{it.file.type || '알 수 없음'} · {it.w}×{it.h} · {formatBytes(it.file.size)}
 					{#if it.out}
 						<br />→ <strong class="text-base-content">{it.out.name}</strong> · {it.out.w}×{it.out.h} · {formatBytes(it.out.size)}

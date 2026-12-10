@@ -23,7 +23,7 @@
 <button
 	type="button"
 	class="rounded-box w-full cursor-pointer border-2 border-dashed px-4 py-6 text-sm transition
-		{over ? 'border-primary bg-primary/10 text-base-content' : 'border-base-300 text-base-content/60 hover:border-primary hover:text-base-content'}"
+		{over ? 'border-primary bg-primary/10 text-base-content' : 'border-base-300 text-base-content/70 hover:border-primary hover:text-base-content'}"
 	onclick={() => input.click()}
 	ondragover={(e) => {
 		e.preventDefault();

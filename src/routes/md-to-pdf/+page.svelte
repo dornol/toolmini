@@ -242,7 +242,7 @@ flowchart LR
 			<label class="label ml-1 text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={pageNumbers} /> 페이지 번호</label>
 			<span class="flex-1"></span>
 			{#if diagramStatus.loading}
-				<span class="text-base-content/60 flex items-center gap-1 text-xs"><span class="loading loading-spinner loading-xs"></span> 다이어그램 그리는 중</span>
+				<span class="text-base-content/70 flex items-center gap-1 text-xs"><span class="loading loading-spinner loading-xs"></span> 다이어그램 그리는 중</span>
 			{:else if diagramStatus.errors}
 				<span class="badge badge-warning badge-soft badge-sm mermaid-status">다이어그램 오류 {diagramStatus.errors}개</span>
 			{:else if diagramStatus.total}
@@ -252,7 +252,7 @@ flowchart LR
 			<button class="btn btn-sm btn-primary" onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
 		</div>
 		<DropZone {onfiles} accept=".md,.markdown,.txt,text/markdown,text/plain" label=".md 파일을 끌어다 놓거나 클릭해서 열기" />
-		<p class="text-base-content/60 text-xs">
+		<p class="text-base-content/70 text-xs">
 			인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.
 		</p>
 	</div>

@@ -135,8 +135,8 @@
 <section class="panel">
 	<div class="card-body">
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" class="tab" class:tab-active={mode === 'text'} onclick={() => (mode = 'text')}>텍스트</button>
-			<button role="tab" class="tab" class:tab-active={mode === 'file'} onclick={() => (mode = 'file')}>파일</button>
+			<button role="tab" aria-selected={mode === 'text'} class="tab" class:tab-active={mode === 'text'} onclick={() => (mode = 'text')}>텍스트</button>
+			<button role="tab" aria-selected={mode === 'file'} class="tab" class:tab-active={mode === 'file'} onclick={() => (mode = 'file')}>파일</button>
 		</div>
 
 		{#if mode === 'text'}
@@ -149,8 +149,8 @@
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">HMAC 키 (선택)</legend>
 				<div class="join w-full">
-					<input id="hk" type="text" class="input join-item flex-1" bind:value={hmacKey} placeholder="비워두면 HMAC 계산 안 함" />
-					<select class="select join-item w-auto" bind:value={hmacAlgo}>
+					<input id="hk" type="text" aria-label="HMAC 키" class="input join-item flex-1" bind:value={hmacKey} placeholder="비워두면 HMAC 계산 안 함" />
+					<select class="select join-item w-auto" bind:value={hmacAlgo} aria-label="HMAC 알고리즘">
 						{#each Object.keys(hmacAlgos) as n (n)}<option>{n}</option>{/each}
 					</select>
 				</div>
@@ -176,9 +176,9 @@
 			{#if busy}<span class="loading loading-dots loading-sm"></span>{/if}
 			<span class="flex-1"></span>
 			<div role="tablist" class="tabs tabs-box tabs-xs">
-				<button role="tab" class="tab" class:tab-active={format === 'hex'} onclick={() => (format = 'hex')}>hex</button>
-				<button role="tab" class="tab" class:tab-active={format === 'HEX'} onclick={() => (format = 'HEX')}>HEX</button>
-				<button role="tab" class="tab" class:tab-active={format === 'base64'} onclick={() => (format = 'base64')}>base64</button>
+				<button role="tab" aria-selected={format === 'hex'} class="tab" class:tab-active={format === 'hex'} onclick={() => (format = 'hex')}>hex</button>
+				<button role="tab" aria-selected={format === 'HEX'} class="tab" class:tab-active={format === 'HEX'} onclick={() => (format = 'HEX')}>HEX</button>
+				<button role="tab" aria-selected={format === 'base64'} class="tab" class:tab-active={format === 'base64'} onclick={() => (format = 'base64')}>base64</button>
 			</div>
 		</div>
 		<table class="table table-sm">
@@ -197,7 +197,7 @@
 						<td class="w-px"><CopyButton text={fmt(r.hex)} /></td>
 					</tr>
 				{:else}
-					<tr><td class="text-base-content/60">입력하면 바로 계산됩니다.</td></tr>
+					<tr><td class="text-base-content/70">입력하면 바로 계산됩니다.</td></tr>
 				{/each}
 			</tbody>
 		</table>

@@ -304,7 +304,7 @@
 							{/if}
 						</div>
 						<p class="text-base-content/70 text-sm">{m.desc} · {m.speed}</p>
-						<p class="text-base-content/50 text-xs">
+						<p class="text-base-content/70 text-xs">
 							<a class="link" href={m.source} target="_blank" rel="noopener noreferrer">{m.license}</a>
 							{#if cached.has(m.id)}
 								· <button class="link" onclick={(e) => (e.preventDefault(), removeCached(m.id))} disabled={busy}>저장된 모델 삭제</button>
@@ -325,8 +325,8 @@
 					{needsDownload ? `모델 받고 배경 제거 (${formatBytes(model.size)})` : mask && !stale ? '다시 실행' : '배경 제거'}
 				</button>
 				<button class="btn btn-ghost btn-sm" onclick={() => ((source = null), (mask = null))} disabled={busy}>다른 사진</button>
-				<span class="text-base-content/60 text-xs">{source.width}×{source.height}px</span>
-				{#if lastMs && mask && phase === 'idle'}<span class="text-base-content/60 infer-time text-xs">처리 {(lastMs / 1000).toFixed(1)}초</span>{/if}
+				<span class="text-base-content/70 text-xs">{source.width}×{source.height}px</span>
+				{#if lastMs && mask && phase === 'idle'}<span class="text-base-content/70 infer-time text-xs">처리 {(lastMs / 1000).toFixed(1)}초</span>{/if}
 			</div>
 			{#if phase === 'download'}
 				<div class="space-y-1" id="download-progress">
@@ -363,7 +363,7 @@
 				<section class="panel mb-0">
 					<div class="card-body gap-3 p-4">
 						<label class="text-xs">
-							<span class="flex justify-between"><span>원본 비교</span><span class="text-base-content/50">← 결과 · 원본 →</span></span>
+							<span class="flex justify-between"><span>원본 비교</span><span class="text-base-content/70">← 결과 · 원본 →</span></span>
 							<input type="range" min="0" max="100" class="range range-xs w-full" bind:value={compare} />
 						</label>
 						<label class="text-xs">
@@ -382,7 +382,7 @@
 						<button class="btn btn-sm" onclick={() => save('image/jpeg')}>JPG 저장 (배경색 채움)</button>
 					</div>
 				</section>
-				<p class="text-base-content/50 px-1 text-xs">머리카락·반투명 물체는 경계가 거칠 수 있습니다. 인물 사진은 "인물 전용" 모델이 더 자연스러운 경우가 많습니다.</p>
+				<p class="text-base-content/70 px-1 text-xs">머리카락·반투명 물체는 경계가 거칠 수 있습니다. 인물 사진은 "인물 전용" 모델이 더 자연스러운 경우가 많습니다.</p>
 			</div>
 		{/if}
 	</div>

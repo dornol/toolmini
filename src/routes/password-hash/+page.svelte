@@ -83,8 +83,8 @@
 <p class="page-lead">bcrypt · Argon2 · scrypt · PBKDF2 · Unix crypt($1$ $5$ $6$ $apr1$) 해시를 만들고, 붙여넣은 해시의 형식을 자동으로 알아내 검증합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'hash'} onclick={() => (tab = 'hash')}>해시 생성</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'verify'} onclick={() => (tab = 'verify')}>검증</button>
+	<button role="tab" aria-selected={tab === 'hash'} class="tab" class:tab-active={tab === 'hash'} onclick={() => (tab = 'hash')}>해시 생성</button>
+	<button role="tab" aria-selected={tab === 'verify'} class="tab" class:tab-active={tab === 'verify'} onclick={() => (tab = 'verify')}>검증</button>
 </div>
 
 {#if tab === 'hash'}
@@ -94,7 +94,7 @@
 				<div>
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">알고리즘</legend>
-						<select id="algo" class="select w-full" bind:value={algo}>
+						<select id="algo" aria-label="알고리즘" class="select w-full" bind:value={algo}>
 							{#each groups as g (g)}
 								<optgroup label={g}>
 									{#each ALGOS.filter((a) => a.group === g) as a (a.id)}
@@ -167,7 +167,7 @@
 				<button class="btn btn-primary" onclick={generate} disabled={hashing}>
 					{#if hashing}<span class="loading loading-spinner loading-sm"></span> 계산 중…{:else}해시 생성{/if}
 				</button>
-				{#if hash && !hashing}<span class="text-base-content/60 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
+				{#if hash && !hashing}<span class="text-base-content/70 text-sm">{elapsed.toFixed(0)} ms</span>{/if}
 			</div>
 			{#if genError}<div role="alert" class="alert alert-error alert-soft text-sm">{genError}</div>{/if}
 
@@ -199,7 +199,7 @@
 					<div class="mt-1 flex flex-wrap items-center gap-2">
 						<span class="badge badge-primary badge-soft">{detectedMeta.label}</span>
 						{#each Object.entries(detected.info) as [k, v] (k)}
-							<span class="text-base-content/60 text-xs">{k} <span class="text-base-content font-mono">{v}</span></span>
+							<span class="text-base-content/70 text-xs">{k} <span class="text-base-content font-mono">{v}</span></span>
 						{/each}
 					</div>
 					<p class="label whitespace-normal">{detectedMeta.where}</p>

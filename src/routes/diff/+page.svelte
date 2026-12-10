@@ -101,8 +101,8 @@ features:
 
 <div class="mb-0 flex items-end">
 	<div role="tablist" class="tabs tabs-lift">
-		<button role="tab" class="tab" class:tab-active={tab === 'text'} onclick={() => (tab = 'text')}>텍스트</button>
-		<button role="tab" class="tab" class:tab-active={tab === 'json'} onclick={() => (tab = 'json')}>JSON</button>
+		<button role="tab" aria-selected={tab === 'text'} class="tab" class:tab-active={tab === 'text'} onclick={() => (tab = 'text')}>텍스트</button>
+		<button role="tab" aria-selected={tab === 'json'} class="tab" class:tab-active={tab === 'json'} onclick={() => (tab = 'json')}>JSON</button>
 	</div>
 </div>
 
@@ -111,9 +111,9 @@ features:
 		<legend class="fieldset-legend flex w-full items-center gap-2">
 			<span class="flex-1">{label}</span>
 			{#if onFormat}<button class="btn btn-xs btn-ghost border-base-300" onclick={onFormat} disabled={!!error}>포맷</button>{/if}
-			<label class="btn btn-xs btn-ghost border-base-300">파일 열기<input type="file" hidden onchange={(e) => openFile(e, set)} /></label>
+			<label class="btn btn-xs btn-ghost border-base-300 focus-within:outline-primary focus-within:outline-2 focus-within:outline-offset-2">파일 열기<input type="file" class="sr-only" onchange={(e) => openFile(e, set)} /></label>
 		</legend>
-		<textarea {id} class="textarea h-56 w-full font-mono text-xs {error ? 'textarea-error' : ''}" {value} oninput={(e) => set(e.currentTarget.value)} spellcheck="false"></textarea>
+		<textarea {id} aria-label={label} class="textarea h-56 w-full font-mono text-xs {error ? 'textarea-error' : ''}" {value} oninput={(e) => set(e.currentTarget.value)} spellcheck="false"></textarea>
 		{#if error}<p class="label text-error whitespace-normal">{error}</p>{/if}
 	</fieldset>
 {/snippet}
@@ -127,12 +127,12 @@ features:
 			</div>
 			<div class="flex flex-wrap items-center gap-4">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" class="tab" class:tab-active={mode === 'split'} onclick={() => (mode = 'split')}>나란히</button>
-					<button role="tab" class="tab" class:tab-active={mode === 'unified'} onclick={() => (mode = 'unified')}>통합</button>
+					<button role="tab" aria-selected={mode === 'split'} class="tab" class:tab-active={mode === 'split'} onclick={() => (mode = 'split')}>나란히</button>
+					<button role="tab" aria-selected={mode === 'unified'} class="tab" class:tab-active={mode === 'unified'} onclick={() => (mode = 'unified')}>통합</button>
 				</div>
 				<div role="tablist" class="tabs tabs-box tabs-sm" title="바뀐 줄 안에서 강조할 단위">
-					<button role="tab" class="tab" class:tab-active={inline === 'word'} onclick={() => (inline = 'word')}>단어</button>
-					<button role="tab" class="tab" class:tab-active={inline === 'char'} onclick={() => (inline = 'char')}>글자</button>
+					<button role="tab" aria-selected={inline === 'word'} class="tab" class:tab-active={inline === 'word'} onclick={() => (inline = 'word')}>단어</button>
+					<button role="tab" aria-selected={inline === 'char'} class="tab" class:tab-active={inline === 'char'} onclick={() => (inline = 'char')}>글자</button>
 				</div>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreWhitespace} /> 공백 무시</label>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreCase} /> 대소문자 무시</label>
@@ -173,8 +173,8 @@ features:
 			</div>
 			<div class="flex flex-wrap items-center gap-4">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" class="tab" class:tab-active={jView === 'changes'} onclick={() => (jView = 'changes')}>변경 목록</button>
-					<button role="tab" class="tab" class:tab-active={jView === 'text'} onclick={() => (jView = 'text')}>정규화 텍스트 비교</button>
+					<button role="tab" aria-selected={jView === 'changes'} class="tab" class:tab-active={jView === 'changes'} onclick={() => (jView = 'changes')}>변경 목록</button>
+					<button role="tab" aria-selected={jView === 'text'} class="tab" class:tab-active={jView === 'text'} onclick={() => (jView = 'text')}>정규화 텍스트 비교</button>
 				</div>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreArrayOrder} /> 배열 순서 무시</label>
 				<span class="flex-1"></span>
@@ -193,7 +193,7 @@ features:
 					{:else}
 						<span class="badge badge-ghost json-stat">{changes.length}개 차이</span>
 					{/if}
-					<span class="text-base-content/60 text-xs">키 순서·공백은 무시됩니다</span>
+					<span class="text-base-content/70 text-xs">키 순서·공백은 무시됩니다</span>
 				</div>
 				{#if jView === 'changes'}
 					{#if changes.length}

@@ -265,7 +265,7 @@
 				{:else if tool === 'redact'}
 					<label class="flex items-center gap-2">색 <input type="color" bind:value={redactColor} class="h-7 w-9" /></label>
 				{:else if tool === 'crop'}
-					<span class="text-base-content/60 text-xs">남길 영역을 드래그하세요. 실행 취소로 되돌릴 수 있습니다.</span>
+					<span class="text-base-content/70 text-xs">남길 영역을 드래그하세요. 실행 취소로 되돌릴 수 있습니다.</span>
 				{/if}
 				{#if usesColor}
 					<label class="flex items-center gap-2">색 <input id="ann-color" type="color" bind:value={color} class="h-7 w-9" /></label>
@@ -346,7 +346,7 @@
 			<section class="panel mb-0">
 				<div class="card-body gap-2 p-4">
 					<h2 class="text-sm font-semibold">저장</h2>
-					<p class="text-base-content/60 text-xs" id="img-info">{result?.width}×{result?.height}px · 원본 {formatBytes(fileSize)}</p>
+					<p class="text-base-content/70 text-xs" id="img-info">{result?.width}×{result?.height}px · 원본 {formatBytes(fileSize)}</p>
 					<div class="join w-full">
 						{#each [['image/png', 'PNG'], ['image/jpeg', 'JPG'], ['image/webp', 'WebP']] as [v, l] (v)}
 							<button class="btn btn-xs join-item flex-1 {format === v ? 'btn-neutral' : ''}" onclick={() => (format = v as typeof format)}>{l}</button>
@@ -357,15 +357,15 @@
 					{/if}
 					<button class="btn btn-primary btn-sm" onclick={download}>다운로드</button>
 					{#if canCopy}<button class="btn btn-sm" onclick={copyImage}>{copied ? '✓ 복사됨' : '클립보드에 복사'}</button>{/if}
-					{#if exportInfo}<p class="text-base-content/60 export-info text-xs">저장됨: {exportInfo}</p>{/if}
-					<p class="text-base-content/50 text-xs">EXIF(촬영 위치·기기 정보)는 저장 파일에 포함되지 않습니다.</p>
+					{#if exportInfo}<p class="text-base-content/70 export-info text-xs">저장됨: {exportInfo}</p>{/if}
+					<p class="text-base-content/70 text-xs">EXIF(촬영 위치·기기 정보)는 저장 파일에 포함되지 않습니다.</p>
 				</div>
 			</section>
 
 			{#if ops.length}
 				<section class="panel mb-0">
 					<div class="card-body gap-1 p-4">
-						<h2 class="text-sm font-semibold">작업 기록 <span class="text-base-content/50 font-normal">{ops.length}</span></h2>
+						<h2 class="text-sm font-semibold">작업 기록 <span class="text-base-content/70 font-normal">{ops.length}</span></h2>
 						<ol class="text-base-content/70 op-list max-h-40 list-decimal overflow-auto pl-5 text-xs">
 							{#each ops as op, i (i)}<li>{opLabel[op.t]}</li>{/each}
 						</ol>

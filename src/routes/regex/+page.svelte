@@ -128,7 +128,7 @@ https://example.com/docs?id=42`);
 <section class="panel">
 	<div class="card-body">
 		<div class="flex flex-wrap items-center gap-1">
-			<span class="text-base-content/60 mr-1 text-xs">예제</span>
+			<span class="text-base-content/70 mr-1 text-xs">예제</span>
 			{#each PRESETS as p (p.name)}
 				<button class="btn btn-xs btn-ghost" onclick={() => ((pattern = p.pattern), (flags = p.flags))}>{p.name}</button>
 			{/each}
@@ -164,14 +164,14 @@ https://example.com/docs?id=42`);
 				<span class="badge {matches.length ? 'badge-success' : 'badge-ghost'} badge-soft match-count">
 					{matches.length}{res.truncated ? '+' : ''}개 매치
 				</span>
-				<span class="text-base-content/50 text-xs">{res.ms.toFixed(1)} ms</span>
+				<span class="text-base-content/70 text-xs">{res.ms.toFixed(1)} ms</span>
 			{/if}
 		</div>
 
 		<div class="grid gap-4 lg:grid-cols-2">
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">테스트 문자열</legend>
-				<textarea id="text" class="textarea h-56 w-full font-mono" bind:value={text} spellcheck="false"></textarea>
+				<textarea id="text" aria-label="테스트 문자열" class="textarea h-56 w-full font-mono" bind:value={text} spellcheck="false"></textarea>
 			</fieldset>
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">하이라이트</legend>
@@ -184,9 +184,9 @@ https://example.com/docs?id=42`);
 <section class="panel">
 	<div class="card-body">
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" class="tab" class:tab-active={view === 'matches'} onclick={() => (view = 'matches')}>매치 · 그룹</button>
-			<button role="tab" class="tab" class:tab-active={view === 'replace'} onclick={() => (view = 'replace')}>치환</button>
-			<button role="tab" class="tab" class:tab-active={view === 'split'} onclick={() => (view = 'split')}>split</button>
+			<button role="tab" aria-selected={view === 'matches'} class="tab" class:tab-active={view === 'matches'} onclick={() => (view = 'matches')}>매치 · 그룹</button>
+			<button role="tab" aria-selected={view === 'replace'} class="tab" class:tab-active={view === 'replace'} onclick={() => (view = 'replace')}>치환</button>
+			<button role="tab" aria-selected={view === 'split'} class="tab" class:tab-active={view === 'split'} onclick={() => (view = 'split')}>split</button>
 		</div>
 
 		{#if view === 'matches'}
@@ -202,29 +202,29 @@ https://example.com/docs?id=42`);
 								<td class="font-mono text-xs">
 									{#each m.groups as g, gi (gi)}
 										<div>
-											<span class="text-base-content/50">{g.name ?? `$${gi + 1}`}</span>
-											{#if g.value === undefined}<span class="text-base-content/40 italic">undefined</span>{:else}{g.value}{/if}
+											<span class="text-base-content/70">{g.name ?? `$${gi + 1}`}</span>
+											{#if g.value === undefined}<span class="text-base-content/70 italic">undefined</span>{:else}{g.value}{/if}
 										</div>
 									{/each}
 								</td>
 							</tr>
 						{:else}
-							<tr><td colspan="4" class="text-base-content/60">매치 없음</td></tr>
+							<tr><td colspan="4" class="text-base-content/70">매치 없음</td></tr>
 						{/each}
 					</tbody>
 				</table>
-				{#if matches.length > 500}<p class="text-base-content/60 text-xs">처음 500개만 표시</p>{/if}
+				{#if matches.length > 500}<p class="text-base-content/70 text-xs">처음 500개만 표시</p>{/if}
 			</div>
 		{:else if view === 'replace'}
 			<fieldset class="fieldset">
-				<legend class="fieldset-legend">치환 문자열 <span class="text-base-content/50 font-normal">$1 · $&lt;name&gt; · $& (전체) · $$ (문자 $)</span></legend>
+				<legend class="fieldset-legend">치환 문자열 <span class="text-base-content/70 font-normal">$1 · $&lt;name&gt; · $& (전체) · $$ (문자 $)</span></legend>
 				<input id="replacement" type="text" class="input w-full font-mono" bind:value={replacement} />
 			</fieldset>
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend flex w-full items-center"><span class="flex-1">결과</span><CopyButton text={res && res.ok ? (res.replaced ?? '') : ''} /></legend>
 				<pre class="output replaced max-h-72 overflow-auto">{res && res.ok ? res.replaced : ''}</pre>
 			</fieldset>
-			{#if !flags.includes('g')}<p class="text-base-content/60 text-xs">g 플래그가 없으면 첫 매치만 치환됩니다.</p>{/if}
+			{#if !flags.includes('g')}<p class="text-base-content/70 text-xs">g 플래그가 없으면 첫 매치만 치환됩니다.</p>{/if}
 		{:else}
 			<ol class="list-decimal space-y-1 pl-6 font-mono text-sm">
 				{#each res && res.ok ? res.split : [] as part, i (i)}

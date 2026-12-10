@@ -167,7 +167,7 @@
 				<h2 class="card-title text-base">입력</h2>
 				<span class="flex-1"></span>
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (input = SAMPLE)}>예제</button>
-				<label class="btn btn-xs btn-ghost border-base-300">파일 열기<input type="file" accept=".json,application/json,text/*" hidden onchange={openFile} /></label>
+				<label class="btn btn-xs btn-ghost border-base-300 focus-within:outline-primary focus-within:outline-2 focus-within:outline-offset-2">파일 열기<input type="file" accept=".json,application/json,text/*" class="sr-only" onchange={openFile} /></label>
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (input = '')}>지우기</button>
 			</div>
 			<textarea
@@ -197,7 +197,7 @@
 			{#if parsed.ok}
 				<div class="flex flex-wrap items-center gap-2 text-xs" id="json-stats">
 					<span class="badge badge-success badge-soft badge-sm">✓ 올바른 JSON</span>
-					<span class="text-base-content/60">{formatBytes(new TextEncoder().encode(debounced).length)} · 노드 {info?.nodes.toLocaleString()}개 · 깊이 {info?.maxDepth}</span>
+					<span class="text-base-content/70">{formatBytes(new TextEncoder().encode(debounced).length)} · 노드 {info?.nodes.toLocaleString()}개 · 깊이 {info?.maxDepth}</span>
 					{#if parsed.relaxed}
 						<span class="badge badge-warning badge-soft badge-sm relaxed-badge" title="JSON 표준이 아니라 다른 파서에서는 오류가 납니다">비표준: {parsed.r.relaxedUsed.join(', ')}</span>
 					{/if}
@@ -222,8 +222,8 @@
 		<div class="card-body">
 			<div class="flex flex-wrap items-center gap-2">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" class="tab" class:tab-active={view === 'tree'} onclick={() => (view = 'tree')}>트리</button>
-					<button role="tab" class="tab" class:tab-active={view === 'text'} onclick={() => (view = 'text')}>텍스트</button>
+					<button role="tab" aria-selected={view === 'tree'} class="tab" class:tab-active={view === 'tree'} onclick={() => (view = 'tree')}>트리</button>
+					<button role="tab" aria-selected={view === 'text'} class="tab" class:tab-active={view === 'text'} onclick={() => (view = 'text')}>텍스트</button>
 				</div>
 				<span class="flex-1"></span>
 				{#if view === 'tree'}
@@ -240,7 +240,7 @@
 
 			{#if view === 'tree'}
 				<label class="input input-sm w-full">
-					<span class="text-base-content/50">🔍</span>
+					<span class="text-base-content/70">🔍</span>
 					<input id="json-search" type="search" bind:value={query} placeholder="키 또는 값 검색" />
 					{#if query.trim()}<span class="badge badge-sm badge-ghost search-count">{matchCount >= 1000 ? '1000+' : matchCount}개</span>{/if}
 				</label>
@@ -248,7 +248,7 @@
 					{#if root}
 						<JsonNode node={root} ctx={tree} />
 					{:else}
-						<p class="text-base-content/50 p-2">왼쪽에 올바른 JSON을 입력하면 트리가 표시됩니다.</p>
+						<p class="text-base-content/70 p-2">왼쪽에 올바른 JSON을 입력하면 트리가 표시됩니다.</p>
 					{/if}
 				</div>
 				<div class="bg-base-200 rounded-field flex min-h-9 items-center gap-2 px-3 py-1 text-xs">
@@ -257,7 +257,7 @@
 						<CopyButton text={selected.path} label="경로 복사" />
 						<CopyButton text={selectedValue} label="값 복사" />
 					{:else}
-						<span class="text-base-content/50">노드를 클릭하면 경로(<code>$.items[0].sku</code>)를 복사할 수 있습니다</span>
+						<span class="text-base-content/70">노드를 클릭하면 경로(<code>$.items[0].sku</code>)를 복사할 수 있습니다</span>
 					{/if}
 				</div>
 			{:else}

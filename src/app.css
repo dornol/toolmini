@@ -24,11 +24,117 @@
 	@apply text-2xl font-bold;
 }
 @utility page-lead {
-	@apply mt-1 mb-6 text-base-content/60;
+	@apply mt-1 mb-6 text-base-content/70;
 }
 @utility panel {
 	@apply card card-border bg-base-100 mb-4;
 }
 @utility output {
 	@apply bg-base-200 rounded-field px-3 py-2 font-mono text-sm break-all whitespace-pre-wrap min-h-10;
+}
+@utility section-title {
+	@apply text-base-content/70 mb-3 text-sm font-semibold;
+}
+@utility tool-grid {
+	@apply grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3;
+}
+
+/* 키보드 사용자를 위한 본문 바로가기: 포커스를 받을 때만 보인다 */
+.skip-link {
+	position: fixed;
+	top: 0.5rem;
+	left: 0.5rem;
+	z-index: 100;
+	padding: 0.5rem 1rem;
+	border-radius: var(--radius-field);
+	background: var(--color-primary);
+	color: var(--color-primary-content);
+	font-weight: 600;
+	transform: translateY(-200%);
+}
+.skip-link:focus {
+	transform: none;
+}
+
+@layer base {
+	/* 컴포넌트가 따로 정하지 않은 요소(링크, 카드 등)의 키보드 포커스 표시 */
+	:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+	}
+}
+
+/*
+ * 대비 보정 (WCAG AA 4.5:1)
+ * 테마의 상태색(초록·하늘·노랑·빨강)과 일부 테마의 주 색상은 배경으로 쓰도록 밝게 잡혀 있어서,
+ * 글자색으로 쓰면 대비가 2:1 안팎까지 떨어진다. 글자로 쓸 때만 본문 색을 섞어 어둡게(어두운
+ * 테마에서는 밝게) 한다. 섞는 비율은 테마의 본문 색이 원래 흐린 경우(nord)나 주 색상이 밝은
+ * 경우(cupcake)에만 더 높인다.
+ */
+:root {
+	--muted-ink: 72%; /* 흐린 글자 (보조 설명, 표 머리 등) */
+	--status-ink: 55%; /* 상태색 글자에 남길 원래 색의 비율 */
+	--brand-ink: 75%; /* 주·보조 색 글자에 남길 원래 색의 비율 */
+}
+[data-theme='nord'] {
+	/* 원래 본문 색(L 32%)이 흐려서 흐린 글자가 4.5:1을 못 넘는다 */
+	--color-base-content: oklch(24% 0.022 264.182);
+	--status-ink: 45%;
+	--brand-ink: 60%;
+}
+[data-theme='cupcake'] {
+	--status-ink: 45%;
+	--brand-ink: 45%;
+}
+[data-theme='business'] {
+	--status-ink: 45%;
+	--brand-ink: 50%;
+}
+.menu-title,
+.label,
+.table :where(thead, tfoot),
+.tabs > .tab:not(.tab-active, :hover, [aria-disabled='true'], :disabled) {
+	color: color-mix(in oklab, var(--color-base-content) var(--muted-ink), transparent);
+}
+.text-success,
+.text-info,
+.text-warning,
+.text-error {
+	--_c: var(--color-success);
+	color: color-mix(in oklab, var(--_c) var(--status-ink), var(--color-base-content));
+}
+.text-info {
+	--_c: var(--color-info);
+}
+.text-warning {
+	--_c: var(--color-warning);
+}
+.text-error {
+	--_c: var(--color-error);
+}
+.text-primary,
+.text-secondary,
+.text-accent {
+	--_c: var(--color-primary);
+	color: color-mix(in oklab, var(--_c) var(--brand-ink), var(--color-base-content));
+}
+.text-secondary {
+	--_c: var(--color-secondary);
+}
+.text-accent {
+	--_c: var(--color-accent);
+}
+.badge-soft,
+.alert-soft {
+	color: color-mix(in oklab, var(--badge-color, var(--alert-color, var(--color-base-content))) var(--status-ink), var(--color-base-content));
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

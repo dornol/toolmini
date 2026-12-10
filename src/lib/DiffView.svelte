@@ -29,7 +29,7 @@
 			{#each blocks as block, bi (bi)}
 				{#if block.kind === 'fold' && !expanded.has(bi)}
 					<tr>
-						<td colspan={mode === 'split' ? 4 : 3} class="bg-base-200 text-base-content/60 py-1 text-center">
+						<td colspan={mode === 'split' ? 4 : 3} class="bg-base-200 text-base-content/70 py-1 text-center">
 							<button class="btn btn-ghost btn-xs" onclick={() => (expanded = new Set([...expanded, bi]))}>⋯ 변경 없는 {block.count}줄 펼치기</button>
 						</td>
 					</tr>
@@ -37,26 +37,26 @@
 					{#each block.rows as r, ri (ri)}
 						{#if mode === 'split'}
 							<tr class="row-{r.type}">
-								<td class="text-base-content/40 bg-base-200/50 w-px px-2 text-right select-none">{r.left?.no ?? ''}</td>
+								<td class="text-base-content/70 bg-base-200/50 w-px px-2 text-right select-none">{r.left?.no ?? ''}</td>
 								<td class="border-base-300 w-1/2 border-r px-2 whitespace-pre-wrap break-all {r.left ? (r.type === 'del' || r.type === 'mod' ? 'bg-error/10' : '') : 'bg-base-200/60'}">{@render cellText(r.left, 'left')}</td>
-								<td class="text-base-content/40 bg-base-200/50 w-px px-2 text-right select-none">{r.right?.no ?? ''}</td>
+								<td class="text-base-content/70 bg-base-200/50 w-px px-2 text-right select-none">{r.right?.no ?? ''}</td>
 								<td class="w-1/2 px-2 whitespace-pre-wrap break-all {r.right ? (r.type === 'add' || r.type === 'mod' ? 'bg-success/10' : '') : 'bg-base-200/60'}">{@render cellText(r.right, 'right')}</td>
 							</tr>
 						{:else if r.type === 'mod'}
 							<tr class="bg-error/10">
-								<td class="text-base-content/40 w-px px-2 text-right select-none">{r.left?.no}</td>
-								<td class="text-base-content/40 w-px px-2 text-right select-none"></td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.left?.no}</td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none"></td>
 								<td class="px-2 whitespace-pre-wrap break-all"><span class="text-error select-none">{'- '}</span>{@render cellText(r.left, 'left')}</td>
 							</tr>
 							<tr class="bg-success/10">
-								<td class="text-base-content/40 w-px px-2 text-right select-none"></td>
-								<td class="text-base-content/40 w-px px-2 text-right select-none">{r.right?.no}</td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none"></td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.right?.no}</td>
 								<td class="px-2 whitespace-pre-wrap break-all"><span class="text-success select-none">{'+ '}</span>{@render cellText(r.right, 'right')}</td>
 							</tr>
 						{:else}
 							<tr class={bg[r.type]}>
-								<td class="text-base-content/40 w-px px-2 text-right select-none">{r.left?.no ?? ''}</td>
-								<td class="text-base-content/40 w-px px-2 text-right select-none">{r.right?.no ?? ''}</td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.left?.no ?? ''}</td>
+								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.right?.no ?? ''}</td>
 								<!-- pre-wrap 셀이므로 태그 사이에 공백/줄바꿈을 두지 않는다 -->
 								<td class="px-2 whitespace-pre-wrap break-all"><span class="select-none {r.type === 'del' ? 'text-error' : r.type === 'add' ? 'text-success' : 'text-base-content/30'}">{r.type === 'del' ? '- ' : r.type === 'add' ? '+ ' : '  '}</span>{(r.left ?? r.right)?.text}</td>
 							</tr>

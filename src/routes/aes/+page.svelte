@@ -197,8 +197,8 @@
 
 <div class="flex flex-wrap items-end gap-4">
 	<div role="tablist" class="tabs tabs-lift">
-		<button role="tab" class="tab" class:tab-active={tab === 'raw'} onclick={() => (tab = 'raw')}>키 직접 지정</button>
-		<button role="tab" class="tab" class:tab-active={tab === 'openssl'} onclick={() => (tab = 'openssl')}>비밀번호 (OpenSSL 호환)</button>
+		<button role="tab" aria-selected={tab === 'raw'} class="tab" class:tab-active={tab === 'raw'} onclick={() => (tab = 'raw')}>키 직접 지정</button>
+		<button role="tab" aria-selected={tab === 'openssl'} class="tab" class:tab-active={tab === 'openssl'} onclick={() => (tab = 'openssl')}>비밀번호 (OpenSSL 호환)</button>
 	</div>
 	<span class="flex-1"></span>
 	<div class="join mb-1">
@@ -214,7 +214,7 @@
 				<div>
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">알고리즘</legend>
-						<select id="mode" class="select w-full" bind:value={mode}>
+						<select id="mode" aria-label="알고리즘" class="select w-full" bind:value={mode}>
 							{#each MODES as m (m.id)}<option value={m.id}>{m.label}{m.id === 'ecb' ? ' ⚠' : ''}</option>{/each}
 						</select>
 						<p class="label whitespace-normal {mode === 'ecb' ? 'text-warning' : ''}">{info.note}</p>
@@ -234,7 +234,7 @@
 							<select class="select join-item w-28" bind:value={keyFmt} aria-label="키 형식">
 								<option value="hex">Hex</option><option value="base64">Base64</option><option value="text">텍스트</option>
 							</select>
-							<input id="key" type="text" class="input join-item flex-1 font-mono text-sm" bind:value={key} spellcheck="false" />
+							<input id="key" type="text" aria-label="키" class="input join-item flex-1 font-mono text-sm" bind:value={key} spellcheck="false" />
 						</div>
 						{#if keyFmt === 'text'}<p class="label text-warning whitespace-normal">텍스트를 그대로 키로 쓰면 무작위성이 낮습니다. 비밀번호라면 "비밀번호" 탭(PBKDF2)을 쓰세요.</p>{/if}
 					</fieldset>
@@ -242,14 +242,14 @@
 					{#if info.ivLen}
 						<fieldset class="fieldset">
 							<legend class="fieldset-legend flex w-full items-center gap-2">
-								<span class="flex-1">{info.aead ? 'Nonce' : 'IV'} <span class="text-base-content/50 font-normal">{info.ivLen}바이트</span></span>
+								<span class="flex-1">{info.aead ? 'Nonce' : 'IV'} <span class="text-base-content/70 font-normal">{info.ivLen}바이트</span></span>
 								<button class="btn btn-xs btn-ghost border-base-300" onclick={newIv}>랜덤</button>
 							</legend>
 							<div class="join w-full">
 								<select class="select join-item w-28" bind:value={ivFmt} aria-label="IV 형식">
 									<option value="hex">Hex</option><option value="base64">Base64</option><option value="text">텍스트</option>
 								</select>
-								<input id="iv" type="text" class="input join-item flex-1 font-mono text-sm" bind:value={iv} spellcheck="false" disabled={dir === 'dec' && prefixIv} />
+								<input id="iv" type="text" aria-label="IV" class="input join-item flex-1 font-mono text-sm" bind:value={iv} spellcheck="false" disabled={dir === 'dec' && prefixIv} />
 							</div>
 							{#if dir === 'enc'}
 								<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-xs" bind:checked={freshIv} /> 암호화할 때마다 새 {info.aead ? 'nonce' : 'IV'} 생성</label>
@@ -263,7 +263,7 @@
 				<div>
 					{#if info.aead}
 						<fieldset class="fieldset">
-							<legend class="fieldset-legend">AAD <span class="text-base-content/50 font-normal">추가 인증 데이터 (선택, UTF-8)</span></legend>
+							<legend class="fieldset-legend">AAD <span class="text-base-content/70 font-normal">추가 인증 데이터 (선택, UTF-8)</span></legend>
 							<input id="aad" type="text" class="input w-full font-mono text-sm" bind:value={aad} placeholder="암호화되지 않지만 변조는 감지됨" />
 						</fieldset>
 					{/if}
@@ -292,11 +292,11 @@
 			{#if dir === 'enc'}
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">평문 (UTF-8)</legend>
-					<textarea id="plain" class="textarea h-24 w-full" bind:value={plaintext}></textarea>
+					<textarea id="plain" aria-label="평문" class="textarea h-24 w-full" bind:value={plaintext}></textarea>
 				</fieldset>
 			{:else}
 				<fieldset class="fieldset">
-					<legend class="fieldset-legend">암호문 <span class="text-base-content/50 font-normal">Hex 또는 Base64 (자동 감지)</span></legend>
+					<legend class="fieldset-legend">암호문 <span class="text-base-content/70 font-normal">Hex 또는 Base64 (자동 감지)</span></legend>
 					<textarea id="cipher" class="textarea h-24 w-full font-mono text-sm" bind:value={ciphertext} spellcheck="false"></textarea>
 				</fieldset>
 			{/if}
@@ -344,7 +344,7 @@
 					</fieldset>
 					{#if kdf.startsWith('pbkdf2')}
 						<fieldset class="fieldset">
-							<legend class="fieldset-legend">반복 횟수 <span class="text-base-content/50 font-normal">openssl 기본 {OPENSSL_DEFAULT_ITER.toLocaleString()}</span></legend>
+							<legend class="fieldset-legend">반복 횟수 <span class="text-base-content/70 font-normal">openssl 기본 {OPENSSL_DEFAULT_ITER.toLocaleString()}</span></legend>
 							<input id="iter" type="number" min="1" class="input w-full" bind:value={iter} />
 						</fieldset>
 					{/if}
@@ -358,7 +358,7 @@
 				</fieldset>
 			{:else}
 				<fieldset class="fieldset">
-					<legend class="fieldset-legend">암호문 <span class="text-base-content/50 font-normal">Base64 (U2FsdGVkX1… 로 시작) 또는 Hex</span></legend>
+					<legend class="fieldset-legend">암호문 <span class="text-base-content/70 font-normal">Base64 (U2FsdGVkX1… 로 시작) 또는 Hex</span></legend>
 					<textarea id="o-cipher" class="textarea h-24 w-full font-mono text-sm" bind:value={oCipher} spellcheck="false"></textarea>
 				</fieldset>
 			{/if}

@@ -62,10 +62,10 @@
 		<div class="flex flex-wrap items-center gap-4">
 			<div role="tablist" class="tabs tabs-box tabs-sm">
 				{#each KINDS as k (k.value)}
-					<button role="tab" class="tab" class:tab-active={kind === k.value} onclick={() => ((kind = k.value), generate())}>{k.label}</button>
+					<button role="tab" aria-selected={kind === k.value} class="tab" class:tab-active={kind === k.value} onclick={() => ((kind = k.value), generate())}>{k.label}</button>
 				{/each}
 			</div>
-			<span class="text-base-content/60 text-sm">{KINDS.find((k) => k.value === kind)?.desc}</span>
+			<span class="text-base-content/70 text-sm">{KINDS.find((k) => k.value === kind)?.desc}</span>
 		</div>
 		<div class="flex flex-wrap items-center gap-4">
 			<label class="input input-sm w-32">
@@ -131,8 +131,8 @@
 						<tr>
 							<th class="w-28">생성 시각</th>
 							<td class="id-time font-mono">
-								{timeInfo.kst.date} {timeInfo.kst.time} KST <span class="text-base-content/60">({timeInfo.rel})</span><br />
-								<span class="text-base-content/60">{timeInfo.utc.iso}</span>
+								{timeInfo.kst.date} {timeInfo.kst.time} KST <span class="text-base-content/70">({timeInfo.rel})</span><br />
+								<span class="text-base-content/70">{timeInfo.utc.iso}</span>
 							</td>
 							<td class="w-px">
 								<a class="btn btn-xs btn-ghost" href="{resolve('/')}timestamp/?q={inspected.timeMs}">타임스탬프 →</a>
@@ -151,7 +151,7 @@
 					</tr>
 				</tbody>
 			</table>
-			<p class="text-base-content/60 text-xs">UUID와 ULID는 둘 다 128비트라 서로 같은 값을 다른 표기로 바꿀 수 있습니다.</p>
+			<p class="text-base-content/70 text-xs">UUID와 ULID는 둘 다 128비트라 서로 같은 값을 다른 표기로 바꿀 수 있습니다.</p>
 		{/if}
 	</div>
 </section>

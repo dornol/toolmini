@@ -61,7 +61,7 @@
 		str: 'text-success',
 		num: 'text-info',
 		bool: 'text-warning',
-		null: 'text-base-content/50 italic'
+		null: 'text-base-content/70 italic'
 	};
 </script>
 
@@ -73,12 +73,12 @@
 		data-path={path}
 	>
 		{#if container}
-			<button class="text-base-content/50 w-4 shrink-0 cursor-pointer text-xs" onclick={() => (open = !isOpen)} aria-label={isOpen ? '접기' : '펼치기'}>{isOpen ? '▾' : '▸'}</button>
+			<button class="text-base-content/70 w-4 shrink-0 cursor-pointer text-xs" onclick={() => (open = !isOpen)} aria-label={isOpen ? '접기' : '펼치기'}>{isOpen ? '▾' : '▸'}</button>
 		{:else}
 			<span class="w-4 shrink-0"></span>
 		{/if}
 		<button class="min-w-0 flex-1 cursor-pointer text-left break-all" onclick={() => ctx.select(path, node)}>
-			{#if name !== null}<span class={typeof name === 'number' ? 'text-base-content/40' : 'text-primary'}>{typeof name === 'number' ? name : JSON.stringify(name)}</span><span class="text-base-content/50">{': '}</span>{/if}{#if container}<span class="text-base-content/60">{node.t === 'obj' ? '{' : '['}</span>{#if !isOpen}<span class="text-base-content/40 mx-1 text-xs">{count}{node.t === 'obj' ? '개 키' : '개'}</span><span class="text-base-content/60">{node.t === 'obj' ? '}' : ']'}</span>{#if !last},{/if}{/if}{:else}<span class={valueClass[node.t]}>{display(node)}</span>{#if !last}<span class="text-base-content/50">,</span>{/if}{/if}
+			{#if name !== null}<span class={typeof name === 'number' ? 'text-base-content/70' : 'text-primary'}>{typeof name === 'number' ? name : JSON.stringify(name)}</span><span class="text-base-content/70">{': '}</span>{/if}{#if container}<span class="text-base-content/70">{node.t === 'obj' ? '{' : '['}</span>{#if !isOpen}<span class="text-base-content/70 mx-1 text-xs">{count}{node.t === 'obj' ? '개 키' : '개'}</span><span class="text-base-content/70">{node.t === 'obj' ? '}' : ']'}</span>{#if !last},{/if}{/if}{:else}<span class={valueClass[node.t]}>{display(node)}</span>{#if !last}<span class="text-base-content/70">,</span>{/if}{/if}
 		</button>
 		{#if nested}
 			<button class="badge badge-xs badge-soft badge-secondary shrink-0 cursor-pointer" onclick={() => (showNested = !showNested)} title="문자열 안에 JSON이 들어 있습니다">{showNested ? 'JSON 닫기' : 'JSON 펼치기'}</button>
@@ -95,9 +95,9 @@
 		{/each}
 		{#if count > limit}
 			<div style="padding-left: 1.1rem">
-				<button class="btn btn-xs btn-ghost text-base-content/60" onclick={() => (limit += CHUNK * 10)}>… {count - limit}개 더 보기</button>
+				<button class="btn btn-xs btn-ghost text-base-content/70" onclick={() => (limit += CHUNK * 10)}>… {count - limit}개 더 보기</button>
 			</div>
 		{/if}
-		<div class="text-base-content/60" style="padding-left: 1.25rem">{node.t === 'obj' ? '}' : ']'}{#if !last},{/if}</div>
+		<div class="text-base-content/70" style="padding-left: 1.25rem">{node.t === 'obj' ? '}' : ']'}{#if !last},{/if}</div>
 	{/if}
 </div>
