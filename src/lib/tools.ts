@@ -62,7 +62,7 @@ export const tools: Tool[] = [
 	{ slug: 'yaml', name: 'YAML · properties 변환', desc: 'Spring 설정 YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, 0123→83·off→false 같은 YAML 1.1 함정 표시', category: '텍스트', icon: FileCog, keywords: 'yaml yml properties spring boot application env 환경변수 kubernetes k8s json 설정 config' },
 	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
-	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop 모자이크 자르기 캡처' },
+	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·가리기, 도형·화살표·텍스트·번호 주석, 자르기·크기, 단축키', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop annotate arrow highlight resize 모자이크 자르기 캡처 주석 형광펜 화살표' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: Image, keywords: 'image convert resize webp png jpg 리사이즈 변환' },
 	{ slug: 'color', name: '색상 변환 · 대비', desc: 'HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트', category: '이미지', icon: Palette, keywords: 'color colour hex rgb hsl oklch contrast wcag 색 컬러 대비 접근성 팔레트' },

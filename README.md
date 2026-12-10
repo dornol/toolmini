@@ -25,7 +25,7 @@
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
-| `/image-edit` | 모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전·반전, 밝기 보정, 되돌리기 | Canvas |
+| `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`) | Canvas |
 | `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 | `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
