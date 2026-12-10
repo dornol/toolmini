@@ -29,6 +29,7 @@ import Palette from '@lucide/svelte/icons/palette';
 import Globe from '@lucide/svelte/icons/globe';
 import Network from '@lucide/svelte/icons/network';
 import Server from '@lucide/svelte/icons/server';
+import Container from '@lucide/svelte/icons/container';
 import Keyboard from '@lucide/svelte/icons/keyboard';
 
 export type Tool = {
@@ -73,7 +74,8 @@ export const tools: Tool[] = [
 	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' },
 	{ slug: 'curl', name: 'curl 변환', desc: 'curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기', category: '네트워크', icon: SquareTerminal, keywords: 'curl fetch http request httpclient resttemplate restclient webclient python requests axios postman 변환 코드' },
 	{ slug: 'http', name: 'HTTP 상태 코드 · 헤더', desc: '상태 코드와 Spring HttpStatus·예외, 헤더 레퍼런스, CORS 오류 원인 짚기와 Spring 설정 만들기', category: '네트워크', icon: Server, keywords: 'http status code 상태 코드 404 500 header 헤더 cors preflight 사전 요청 access-control-allow-origin spring httpstatus cloudflare 52x nginx 499' },
-	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' }
+	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' },
+	{ slug: 'docker', name: 'Docker · 컨테이너', desc: 'docker run ↔ compose, Dockerfile 점검·Spring Boot Dockerfile 만들기, 컨테이너 JVM 힙 계산, compose → Kubernetes', category: '인프라', icon: Container, keywords: 'docker compose dockerfile run kubernetes k8s kompose deployment service helm container 컨테이너 도커 jvm heap 힙 메모리 maxrampercentage oomkilled spring boot jib buildpacks paketo layered jar hadolint lint' }
 ];
 
 export const categories = [...new Set(tools.map((t) => t.category))];

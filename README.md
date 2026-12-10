@@ -37,6 +37,7 @@
 | `/curl` | curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기 | - |
 | `/http` | HTTP 상태 코드(Spring 6·7 `HttpStatus` 상수, 그 코드가 되는 예외, nginx·Cloudflare·ALB 코드), 헤더 레퍼런스(`HttpHeaders` 상수), CORS 점검(사전 요청 여부·실패 원인·고치는 법·Spring 설정·재현 curl) | - |
 | `/ip` | IPv4·IPv6 CIDR 범위·넷마스크, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합 | - |
+| `/docker` | docker run ↔ compose 변환, Dockerfile 점검(BuildKit `--check` 규칙 + 모범 사례), Spring Boot Dockerfile·`.dockerignore` 만들기(Gradle·Maven, 층 나눈 jar, CDS), 컨테이너 메모리·CPU에서 JVM 힙·GC 계산과 Paketo 메모리 계산기, compose → Kubernetes 매니페스트 | yaml |
 
 ## 개발
 
