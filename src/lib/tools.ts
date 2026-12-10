@@ -9,6 +9,7 @@ import FileBadge from '@lucide/svelte/icons/file-badge';
 import Ticket from '@lucide/svelte/icons/ticket';
 import FileCode from '@lucide/svelte/icons/file-code';
 import FileCog from '@lucide/svelte/icons/file-cog';
+import Database from '@lucide/svelte/icons/database';
 import Link from '@lucide/svelte/icons/link';
 import IdCard from '@lucide/svelte/icons/id-card';
 import Clock3 from '@lucide/svelte/icons/clock-3';
@@ -56,6 +57,7 @@ export const tools: Tool[] = [
 	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
+	{ slug: 'sql', name: 'SQL 포맷 · 바인딩', desc: 'MyBatis·Hibernate 로그의 ? 에 파라미터를 채워 실행 가능한 SQL로, SQL 정렬·한 줄 압축 (MySQL·PostgreSQL·Oracle 등)', category: '텍스트', icon: Database, keywords: 'sql format formatter beautify mybatis hibernate jpa bind parameter 바인딩 파라미터 로그 쿼리 prepared statement' },
 	{ slug: 'yaml', name: 'YAML · properties 변환', desc: 'Spring 설정 YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, 0123→83·off→false 같은 YAML 1.1 함정 표시', category: '텍스트', icon: FileCog, keywords: 'yaml yml properties spring boot application env 환경변수 kubernetes k8s json 설정 config' },
 	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
