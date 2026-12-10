@@ -10,6 +10,7 @@ import Ticket from '@lucide/svelte/icons/ticket';
 import FileCode from '@lucide/svelte/icons/file-code';
 import FileCog from '@lucide/svelte/icons/file-cog';
 import Database from '@lucide/svelte/icons/database';
+import SquareTerminal from '@lucide/svelte/icons/square-terminal';
 import Link from '@lucide/svelte/icons/link';
 import IdCard from '@lucide/svelte/icons/id-card';
 import Clock3 from '@lucide/svelte/icons/clock-3';
@@ -67,6 +68,7 @@ export const tools: Tool[] = [
 	{ slug: 'color', name: '색상 변환 · 대비', desc: 'HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트', category: '이미지', icon: Palette, keywords: 'color colour hex rgb hsl oklch contrast wcag 색 컬러 대비 접근성 팔레트' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },
 	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' },
+	{ slug: 'curl', name: 'curl 변환', desc: 'curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기', category: '네트워크', icon: SquareTerminal, keywords: 'curl fetch http request httpclient resttemplate restclient webclient python requests axios postman 변환 코드' },
 	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' }
 ];
 
