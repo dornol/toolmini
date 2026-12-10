@@ -42,6 +42,7 @@
 | `/ip` | IPv4·IPv6 CIDR 범위·넷마스크, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합 | - |
 | `/docker` | docker run ↔ compose 변환, Dockerfile 점검(BuildKit `--check` 규칙 + 모범 사례), Spring Boot Dockerfile·`.dockerignore` 만들기(Gradle·Maven, 층 나눈 jar, CDS), 컨테이너 메모리·CPU에서 JVM 힙·GC 계산과 Paketo 메모리 계산기, compose → Kubernetes 매니페스트 | yaml |
 | `/stacktrace` | 스택트레이스: 로그에 섞인 예외 찾기·같은 예외 묶기, 근본 원인부터 보기(`... n more` 채움), 라이브러리 줄 접기·재귀 묶기, 흔한 예외(JPA·Spring·Jackson·커넥션 풀·TLS·OOM 등)의 원인 설명. 스레드 덤프(jstack·jcmd·kill -3·actuator 텍스트/JSON): 데드락(synchronized·ReentrantLock), 락 경합, 같은 스택 묶기, 스레드 풀, HikariCP·Tomcat·외부 응답 대기 힌트, 여러 덤프 비교(멈춘 스레드·CPU) | - |
+| `/gclog` | GC 로그 분석: JDK 9+ 통합 로깅(-Xlog:gc, gc*)·JDK 8(PrintGCDetails·-verbose:gc), G1·Parallel·Serial·CMS·ZGC(세대 포함)·Shenandoah. 힙 사용량·멈춤 시간 그래프, 처리량·p50/p95/p99·할당 속도, 종류·원인별 표, Full GC·GC 뒤 남는 메모리 증가(누수)·Evacuation Failure·Humongous·Allocation Stall·Degenerated·승격 실패·System.gc() 힌트, .gz 파일 | - |
 | `/links` | 개발 링크 모음: JDK 배포판(Temurin·Corretto·Zulu 등)·Spring·Tomcat·DB·Docker Hub·K8s 공식 링크, [endoflife.date](https://endoflife.date/) 에서 받은 지원 중인 버전·지원 종료일(12시간 캐시), 내 링크 추가·숨김·JSON 백업, ⌘K 검색에 링크 포함 | - |
 
 ## 개발

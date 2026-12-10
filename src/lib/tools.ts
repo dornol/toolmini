@@ -36,6 +36,7 @@ import Container from '@lucide/svelte/icons/container';
 import Keyboard from '@lucide/svelte/icons/keyboard';
 import Bookmark from '@lucide/svelte/icons/bookmark';
 import Bug from '@lucide/svelte/icons/bug';
+import Activity from '@lucide/svelte/icons/activity';
 
 export type Tool = {
 	slug: string;
@@ -85,6 +86,7 @@ export const tools: Tool[] = [
 	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' },
 	{ slug: 'docker', name: 'Docker · 컨테이너', desc: 'docker run ↔ compose, Dockerfile 점검·Spring Boot Dockerfile 만들기, 컨테이너 JVM 힙 계산, compose → Kubernetes', category: '인프라', icon: Container, keywords: 'docker compose dockerfile run kubernetes k8s kompose deployment service helm container 컨테이너 도커 jvm heap 힙 메모리 maxrampercentage oomkilled spring boot jib buildpacks paketo layered jar hadolint lint' },
 	{ slug: 'stacktrace', name: '스택트레이스 · 스레드 덤프', desc: '예외 로그를 근본 원인부터·프레임워크 줄 접어 보기와 흔한 원인 설명, jstack·actuator 스레드 덤프의 데드락·락 경합·몰린 스레드 풀', category: '인프라', icon: Bug, keywords: 'stacktrace stack trace exception 예외 스택 트레이스 caused by root cause 근본 원인 thread dump 스레드 덤프 jstack jcmd kill -3 deadlock 데드락 락 lock blocked hikari tomcat actuator threaddump java jvm spring 로그 log' },
+	{ slug: 'gclog', name: 'GC 로그 분석', desc: 'JDK 8·9+ GC 로그(G1·Parallel·CMS·ZGC·Shenandoah) → 멈춤 시간·힙 그래프, 처리량·p99, Full GC·누수·Humongous·할당 대기 짚기', category: '인프라', icon: Activity, keywords: 'gc log garbage collection g1 zgc shenandoah parallel cms full gc pause heap 힙 메모리 누수 leak xlog printgcdetails 가비지 jvm 튜닝' },
 	{ slug: 'links', name: '개발 링크 모음', desc: 'JDK 배포판·Spring·Tomcat·DB·Docker Hub·K8s 공식 링크, 지원 중인 버전과 지원 종료일, 내 링크 추가', category: '참고', icon: Bookmark, keywords: 'links bookmark 링크 북마크 즐겨찾기 jdk temurin corretto zulu tomcat spring docker hub github eol end of life 지원 종료 lts 버전 다운로드' }
 ];
 

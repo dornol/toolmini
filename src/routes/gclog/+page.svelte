@@ -1,0 +1,266 @@
+<script lang="ts">
+	import DropZone from '#lib/DropZone.svelte';
+	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
+	import * as G from '#lib/gclog.js';
+
+	const MAX_FILE = 200 * 1024 * 1024;
+	/** 이보다 크면 입력 칸에 넣지 않고 파일로만 다룬다 (textarea 가 느려진다) */
+	const INLINE_LIMIT = 1024 * 1024;
+
+	let text = $state('');
+	let fileText = $state<string | null>(null);
+	let fileName = $state('');
+	let loadError = $state('');
+	let loading = $state(false);
+
+	async function onFiles(files: File[]) {
+		const f = files[0];
+		loadError = '';
+		if (f.size > MAX_FILE) {
+			loadError = '200MB 보다 큰 파일은 브라우저가 감당하기 어렵습니다. 기간을 잘라 넣으세요.';
+			return;
+		}
+		loading = true;
+		try {
+			let t: string;
+			if (/\.gz$/i.test(f.name)) {
+				const stream = f.stream().pipeThrough(new DecompressionStream('gzip'));
+				t = await new Response(stream).text();
+			} else t = await f.text();
+			fileName = f.name;
+			if (t.length > INLINE_LIMIT) {
+				fileText = t;
+				text = '';
+			} else {
+				fileText = null;
+				text = t;
+			}
+		} catch (e) {
+			loadError = '파일을 읽지 못했습니다: ' + (e as Error).message;
+		} finally {
+			loading = false;
+		}
+	}
+	async function loadSample(which: 'HEALTHY' | 'LEAK' | 'JDK8') {
+		const S = await import('#lib/gclog-samples.js');
+		fileText = null;
+		fileName = '';
+		text = S[which];
+	}
+	function clearFile() {
+		fileText = null;
+		fileName = '';
+	}
+
+	const source = $derived(fileText ?? text);
+	type Parsed = { log: G.GcLog; sum: G.Summary; hints: G.Hint[]; groups: G.Group[] } | { error: string };
+	const parsed = $derived.by((): Parsed | null => {
+		if (!source.trim()) return null;
+		try {
+			const log = G.parseGcLog(source);
+			const sum = G.summarize(log);
+			return { log, sum, hints: G.hints(log, sum), groups: G.groups(log) };
+		} catch (e) {
+			return { error: (e as Error).message };
+		}
+	});
+	const ok = $derived(parsed && 'log' in parsed ? parsed : null);
+	const parseError = $derived(parsed && 'error' in parsed ? parsed.error : '');
+
+	let logScale = $state(true);
+
+	// 그래프: 점이 많으면 구간마다 대표값만
+	const BUCKETS = 600;
+	const heapSeries = $derived.by((): ChartSeries[] => {
+		if (!ok) return [];
+		const h = ok.log.heap;
+		// Remark·Cleanup 은 할당 때문에 일어난 GC 가 아니라 "직전" 값이 낮다: 직전 선에서는 뺀다
+		const before = G.downsample(h.filter((p) => p.kind !== 'remark' && p.kind !== 'other'), BUCKETS, (g) => [g.reduce((a, b) => (b.before > a.before ? b : a))]).map((p) => ({ t: p.t, v: p.before }));
+		const after = G.downsample(h, BUCKETS, (g) => [g.reduce((a, b) => (b.after < a.after ? b : a))]).map((p) => ({ t: p.t, v: p.after }));
+		return [
+			{ name: 'GC 직전', slot: 2, mark: 'line', points: before },
+			{ name: 'GC 직후', slot: 1, mark: 'line', points: after }
+		];
+	});
+	const pauseSeries = $derived.by((): ChartSeries[] => {
+		if (!ok) return [];
+		const pick = (k: (p: G.Pause) => boolean) =>
+			G.downsample(ok.log.pauses.filter(k), BUCKETS, (g) => [g.reduce((a, b) => (b.ms > a.ms ? b : a))]).map((p) => ({ t: p.t, v: p.ms, label: `${p.name}${p.cause ? ` (${p.cause})` : ''}` }));
+		const out: ChartSeries[] = [
+			{ name: 'Young·Mixed', slot: 1, mark: 'dot', points: pick((p) => p.kind === 'young' || p.kind === 'mixed') },
+			{ name: 'Full', slot: 2, mark: 'dot', points: pick((p) => p.kind === 'full') },
+			{ name: '기타 (Remark 등)', slot: 3, mark: 'dot', points: pick((p) => p.kind === 'remark' || p.kind === 'other') }
+		];
+		return out.filter((s) => s.points.length);
+	});
+	const stallSeries = $derived.by((): ChartSeries[] => {
+		if (!ok || !ok.log.stalls.length) return [];
+		return [{ name: '할당 대기', slot: 2, mark: 'dot', points: G.downsample(ok.log.stalls, BUCKETS, (g) => [g.reduce((a, b) => (b.ms > a.ms ? b : a))]).map((s) => ({ t: s.t, v: s.ms, label: s.thread })) }];
+	});
+	const longest = $derived(ok ? [...ok.log.pauses].sort((a, b) => b.ms - a.ms).slice(0, 10) : []);
+
+	const fmt = (n: number, d = 1) => n.toLocaleString('ko-KR', { maximumFractionDigits: d });
+	const fmtMs = (ms: number) => (ms >= 1000 ? `${fmt(ms / 1000, 2)}s` : ms >= 1 ? `${fmt(ms, 1)}ms` : `${fmt(ms, 3)}ms`);
+	const fmtDur = (s: number) => (s >= 3600 ? `${fmt(s / 3600, 1)}시간` : s >= 60 ? `${fmt(s / 60, 1)}분` : `${fmt(s, 2)}초`);
+	const fmtT = (t: number) => (t < 60 ? `${fmt(t, 3)}s` : t < 3600 ? `${Math.floor(t / 60)}m ${fmt(t % 60, 1)}s` : `${Math.floor(t / 3600)}h ${Math.floor((t % 3600) / 60)}m`);
+	const ALERT: Record<G.Hint['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' };
+	const KIND_LABEL: Record<G.PauseKind, string> = { young: 'Young', mixed: 'Mixed', full: 'Full', remark: 'Remark', other: '기타' };
+</script>
+
+<h1 class="page-title">GC 로그 분석</h1>
+<p class="page-lead">
+	Java GC 로그로 멈춤 시간·힙 사용량을 그래프로 보고 Full GC·메모리 누수·큰 객체·할당 대기 같은 문제를 짚습니다. JDK 9+ (<code>-Xlog:gc*</code>)와 JDK 8 (<code>-XX:+PrintGCDetails</code>), G1·Parallel·Serial·CMS·ZGC·Shenandoah 를
+	읽습니다. 로그는 브라우저 밖으로 나가지 않습니다.
+</p>
+
+<section class="panel" aria-labelledby="in-h">
+	<div class="card-body gap-3">
+		<div class="flex flex-wrap items-center gap-2">
+			<h2 id="in-h" class="font-semibold">GC 로그</h2>
+			<div class="ml-auto flex flex-wrap gap-2">
+				<button class="btn btn-xs btn-soft" onclick={() => loadSample('HEALTHY')}>예시: 정상 (G1)</button>
+				<button class="btn btn-xs btn-soft" onclick={() => loadSample('LEAK')}>예시: 메모리 누수</button>
+				<button class="btn btn-xs btn-soft" onclick={() => loadSample('JDK8')}>예시: JDK 8 Parallel</button>
+			</div>
+		</div>
+		{#if fileText !== null}
+			<div class="bg-base-200 rounded-box flex flex-wrap items-center gap-2 p-3 text-sm">
+				<span class="font-mono">{fileName}</span>
+				<span class="text-base-content/70">{fmt(fileText.length / 1048576, 1)}MB · 큰 파일이라 입력 칸에 넣지 않았습니다</span>
+				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={clearFile}>닫기</button>
+			</div>
+		{:else}
+			<textarea id="gc-input" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="GC 로그" placeholder={'[2026-12-10T10:00:00.123+0900][0.123s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(256M) 2.345ms\n...'}></textarea>
+		{/if}
+		<DropZone onfiles={onFiles} accept=".log,.txt,.gz,.current,.0,.1,.2,.3,.4,.5" label="또는 GC 로그 파일을 끌어다 놓기 (gc.log, .gz 도 됨)" />
+		{#if loading}<p class="text-sm" aria-live="polite">파일을 읽는 중…</p>{/if}
+		{#if loadError}<div role="alert" class="alert alert-error alert-soft text-sm">{loadError}</div>{/if}
+		<details class="text-base-content/70 text-xs">
+			<summary class="cursor-pointer">GC 로그 켜는 법</summary>
+			<div class="mt-2 flex flex-col gap-1">
+				<p>JDK 9+ (11·17·21·25): <code>-Xlog:gc*:file=gc.log:time,uptime,level,tags:filecount=5,filesize=20m</code></p>
+				<p>JDK 8: <code>-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20m</code></p>
+				<p>멈춘 시간 전체(세이프포인트)도 보려면 JDK 9+ 는 <code>-Xlog:gc*,safepoint:...</code>, JDK 8 은 <code>-XX:+PrintGCApplicationStoppedTime</code>.</p>
+			</div>
+		</details>
+	</div>
+</section>
+
+{#if parseError}
+	<div role="alert" class="alert alert-error alert-soft mb-4 text-sm">{parseError}</div>
+{:else if ok}
+	{@const { log, sum } = ok}
+	<section class="panel" aria-labelledby="sum-h">
+		<div class="card-body gap-3">
+			<h2 id="sum-h" class="font-semibold">요약</h2>
+			<p class="text-base-content/70 text-sm">
+				{log.collector}{log.version ? ` · ${log.format === 'jdk8' ? 'JDK ' : ''}${log.version}` : ''}{log.heapMaxMB ? ` · 최대 힙 ${fmt(log.heapMaxMB, 0)}MB` : ''}{log.regionSize ? ` · 영역 ${log.regionSize}` : ''}{log.cpus ? ` · CPU ${log.cpus}개` : ''} · {log.format === 'jdk8' ? 'JDK 8 형식' : '통합 로깅(-Xlog)'} · {fmt(log.lines, 0)}줄
+			</p>
+			<dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+				<div class="stat-tile"><dt>기간</dt><dd>{fmtDur(sum.durationS)}</dd></div>
+				<div class="stat-tile"><dt>GC 멈춤</dt><dd>{fmt(sum.pause.count, 0)}번</dd></div>
+				<div class="stat-tile"><dt>처리량</dt><dd class:text-error={sum.throughput < 90} class:text-warning={sum.throughput >= 90 && sum.throughput < 95}>{fmt(sum.throughput, 2)}%</dd></div>
+				<div class="stat-tile"><dt>멈춤 합계</dt><dd>{fmtMs(sum.pause.total)}</dd></div>
+				<div class="stat-tile"><dt>최대 멈춤</dt><dd>{fmtMs(sum.pause.max)}</dd></div>
+				<div class="stat-tile"><dt>Full GC</dt><dd class:text-error={sum.fullCount > 0}>{fmt(sum.fullCount, 0)}번</dd></div>
+				<div class="stat-tile"><dt>멈춤 p50 · p95</dt><dd>{fmtMs(sum.pause.p50)} · {fmtMs(sum.pause.p95)}</dd></div>
+				<div class="stat-tile"><dt>멈춤 p99</dt><dd>{fmtMs(sum.pause.p99)}</dd></div>
+				{#if sum.allocRate !== undefined}<div class="stat-tile"><dt>할당 속도</dt><dd>{fmt(sum.allocRate, 0)}MB/s</dd></div>{/if}
+				{#if log.stoppedMs !== undefined}<div class="stat-tile"><dt>전체 멈춘 시간 (세이프포인트)</dt><dd>{fmtMs(log.stoppedMs)}</dd></div>{/if}
+				{#if log.stalls.length}<div class="stat-tile"><dt>할당 대기</dt><dd class="text-error">{fmt(log.stalls.length, 0)}번 · {fmtMs(sum.stallTotalMs)}</dd></div>{/if}
+				{#if log.metaspaceMaxMB}<div class="stat-tile"><dt>Metaspace 최대</dt><dd>{fmt(log.metaspaceMaxMB, 1)}MB</dd></div>{/if}
+			</dl>
+			{#each ok.hints as h (h.title)}
+				<div role="note" class="alert {ALERT[h.level]} alert-soft text-sm">
+					<div class="text-left">
+						<strong class="block">{h.title}</strong>
+						<span>{h.body}</span>
+					</div>
+				</div>
+			{:else}
+				<div role="note" class="alert alert-success alert-soft text-sm">눈에 띄는 문제가 없습니다.</div>
+			{/each}
+		</div>
+	</section>
+
+	<section class="panel" aria-labelledby="chart-h">
+		<div class="card-body gap-4">
+			<h2 id="chart-h" class="sr-only">그래프</h2>
+			{#if log.heap.length}
+				<TimeChart title="힙 사용량" unit="MB" series={heapSeries} ref={log.heapMaxMB ? { v: log.heapMaxMB, label: `최대 ${fmt(log.heapMaxMB, 0)}MB` } : undefined} />
+				<p class="text-base-content/70 -mt-2 text-xs">GC 직후 선의 바닥이 시간에 따라 계속 오르면 살아 있는 데이터가 늘고 있다는 뜻입니다 (누수 의심).</p>
+			{/if}
+			{#if pauseSeries.length}
+				<div class="flex items-center gap-2">
+					<label class="label ml-auto text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={logScale} /> 로그 눈금</label>
+				</div>
+				<TimeChart title="GC 멈춤 시간" unit="ms" series={pauseSeries} log={logScale} />
+			{/if}
+			{#if stallSeries.length}
+				<TimeChart title="할당 대기 (Allocation Stall) — 애플리케이션 스레드가 기다린 시간" unit="ms" series={stallSeries} log={logScale} height={160} />
+			{/if}
+			{#if log.heap.length > 1200 || log.pauses.length > 1200}
+				<p class="text-base-content/70 text-xs">점이 많아 구간마다 대표값(멈춤은 가장 긴 것, 힙은 GC 직전 최대·직후 최소)만 그렸습니다.</p>
+			{/if}
+		</div>
+	</section>
+
+	<section class="panel" aria-labelledby="grp-h">
+		<div class="card-body gap-3">
+			<h2 id="grp-h" class="font-semibold">멈춤 종류별</h2>
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로로 스크롤되는 표는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+			<div class="overflow-x-auto" tabindex="0" role="region" aria-label="멈춤 종류별 표">
+				<table class="table-sm table">
+					<thead><tr><th>종류</th><th>원인</th><th class="text-right">횟수</th><th class="text-right">합계</th><th class="text-right">평균</th><th class="text-right">p99</th><th class="text-right">최대</th></tr></thead>
+					<tbody>
+						{#each ok.groups as g (g.key)}
+							<tr>
+								<td class="min-w-44"><span class="badge badge-sm mr-1 {g.kind === 'full' ? 'badge-error badge-soft' : 'badge-ghost'}">{KIND_LABEL[g.kind]}</span><span class="font-mono text-xs">{g.name}</span></td>
+								<td class="min-w-32 text-xs">{g.cause ?? ''}</td>
+								<td class="text-right tabular-nums">{fmt(g.stats.count, 0)}</td>
+								<td class="text-right tabular-nums">{fmtMs(g.stats.total)}</td>
+								<td class="text-right tabular-nums">{fmtMs(g.stats.mean)}</td>
+								<td class="text-right tabular-nums">{fmtMs(g.stats.p99)}</td>
+								<td class="text-right tabular-nums">{fmtMs(g.stats.max)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<h3 class="mt-2 font-medium">가장 긴 멈춤 10개</h3>
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로로 스크롤되는 표는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+			<div class="overflow-x-auto" tabindex="0" role="region" aria-label="가장 긴 멈춤 표">
+				<table class="table-sm table">
+					<thead><tr><th>시각</th><th class="text-right">시간</th><th>종류</th><th class="text-right">힙 (전 → 후 / 용량)</th></tr></thead>
+					<tbody>
+						{#each longest as p, i (i)}
+							<tr>
+								<td class="font-mono text-xs whitespace-nowrap">{fmtT(p.t)}{p.id !== undefined ? ` · GC(${p.id})` : ''}</td>
+								<td class="text-right tabular-nums">{fmtMs(p.ms)}</td>
+								<td class="min-w-56 text-xs">{p.name}{p.cause ? ` (${p.cause})` : ''}{#each p.flags as f (f)}<span class="badge badge-warning badge-soft badge-xs ml-1">{f}</span>{/each}</td>
+								<td class="text-right text-xs tabular-nums whitespace-nowrap">{p.before !== undefined ? `${fmt(p.before)} → ${fmt(p.after!)} / ${fmt(p.cap ?? 0, 0)}MB` : ''}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+{/if}
+
+<style>
+	.stat-tile {
+		border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+		border-radius: var(--radius-box);
+		padding: 0.5rem 0.75rem;
+	}
+	.stat-tile dt {
+		font-size: 0.75rem;
+		color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+	}
+	.stat-tile dd {
+		font-size: 1.05rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+</style>
