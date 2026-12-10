@@ -27,6 +27,7 @@
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
 | `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성 | - |
+| `/mojibake` | 깨진 한글 복구: UTF-8·CP949(EUC-KR)·ISO-8859-1·Windows-1252 잘못 읽기 6가지와 두 번 깨진 경우를 되돌려 후보를 한국어다움(KS X 1001 완성형 비율)으로 정렬, 원인 설명, 되돌릴 수 없는 ?·� 진단, 정상 글이 어떻게 깨지는지 미리보기 | - |
 | `/yaml` | Spring YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, YAML 1.1 함정(0123→83, off→false) 표시 | yaml |
 | `/sql` | MyBatis·Hibernate·JdbcTemplate 로그의 `?` 에 파라미터 채우기(방언별 리터럴), SQL 정렬·압축 | sql-formatter |
 | `/explain` | 실행 계획 보기: PostgreSQL EXPLAIN (텍스트·JSON, ANALYZE·BUFFERS, psql 표 출력 그대로), MySQL EXPLAIN ANALYZE·FORMAT=TREE·JSON(v1·v2)·표·\\G, MariaDB FORMAT=JSON·ANALYZE → 트리, 단계별 자기 시간·비율, 행 수 추정 오차, 전체 스캔·디스크 정렬·해시 배치·filesort·임시 테이블·join buffer·상관 서브쿼리·통계 오래됨 힌트 | - |

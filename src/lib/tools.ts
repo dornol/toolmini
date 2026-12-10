@@ -12,6 +12,7 @@ import Ticket from '@lucide/svelte/icons/ticket';
 import FileCode from '@lucide/svelte/icons/file-code';
 import FileCog from '@lucide/svelte/icons/file-cog';
 import Database from '@lucide/svelte/icons/database';
+import Languages from '@lucide/svelte/icons/languages';
 import ListTree from '@lucide/svelte/icons/list-tree';
 import TableProperties from '@lucide/svelte/icons/table-properties';
 import SquareTerminal from '@lucide/svelte/icons/square-terminal';
@@ -76,6 +77,7 @@ export const tools: Tool[] = [
 	{ slug: 'fakedata', name: '테스트 데이터', desc: '한글 이름·주소·휴대폰·사업자번호 등 가짜 데이터 → JSON·CSV·SQL INSERT, CREATE TABLE 에서 컬럼 추론', category: '텍스트', icon: TableProperties, keywords: 'fake data mock dummy faker seed generator test 더미 가짜 테스트 데이터 샘플 insert csv 목업 사업자등록번호' },
 	{ slug: 'yaml', name: 'YAML · properties 변환', desc: 'Spring 설정 YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, 0123→83·off→false 같은 YAML 1.1 함정 표시', category: '텍스트', icon: FileCog, keywords: 'yaml yml properties spring boot application env 환경변수 kubernetes k8s json 설정 config' },
 	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
+	{ slug: 'mojibake', name: '깨진 한글 복구', desc: 'ì•ˆë…•·¾È³ç·Ã¬â€¢ 같은 깨진 글을 UTF-8·EUC-KR·ISO-8859-1 조합으로 되돌리고 원인(Tomcat·MySQL·엑셀·윈도 콘솔) 짚기', category: '텍스트', icon: Languages, keywords: 'mojibake 깨짐 깨진 한글 인코딩 encoding utf-8 euc-kr cp949 ms949 iso-8859-1 latin1 charset 문자셋 복구 물음표 ??? 뷁' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
 	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·가리기, 도형·화살표·텍스트·번호 주석, 자르기·크기, 단축키', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop annotate arrow highlight resize 모자이크 자르기 캡처 주석 형광펜 화살표' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
