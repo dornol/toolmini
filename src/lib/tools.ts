@@ -22,6 +22,7 @@ import Crop from '@lucide/svelte/icons/crop';
 import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
 import Image from '@lucide/svelte/icons/image';
 import Globe from '@lucide/svelte/icons/globe';
+import Network from '@lucide/svelte/icons/network';
 
 export type Tool = {
 	slug: string;
@@ -57,7 +58,8 @@ export const tools: Tool[] = [
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: Image, keywords: 'image convert resize webp png jpg 리사이즈 변환' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },
-	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' }
+	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' },
+	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' }
 ];
 
 export const categories = [...new Set(tools.map((t) => t.category))];
