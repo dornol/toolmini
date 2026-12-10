@@ -6,6 +6,7 @@ import Atom from '@lucide/svelte/icons/atom';
 import Hash from '@lucide/svelte/icons/hash';
 import Lock from '@lucide/svelte/icons/lock';
 import FileBadge from '@lucide/svelte/icons/file-badge';
+import KeySquare from '@lucide/svelte/icons/key-square';
 import Ticket from '@lucide/svelte/icons/ticket';
 import FileCode from '@lucide/svelte/icons/file-code';
 import FileCog from '@lucide/svelte/icons/file-cog';
@@ -54,6 +55,7 @@ export const tools: Tool[] = [
 	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: Hash, keywords: 'hash md5 sha256 sha1 hmac checksum 체크섬' },
 	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: Lock, keywords: 'aes encrypt decrypt 복호화 chacha openssl cipher' },
 	{ slug: 'x509', name: 'X.509 인증서 디코더', desc: 'PEM·DER 인증서·체인·CSR·p7b 해석, 만료일·SAN·지문·핀, 서명·체인 순서·도메인 확인', category: '암호화', icon: FileBadge, keywords: 'x509 certificate ssl tls cert csr pem 인증서 만료' },
+	{ slug: 'keystore', name: '키스토어 (JKS · PKCS12)', desc: 'JKS·PKCS12·JCEKS 열기·만료일 확인, 별칭 변경·항목 삭제, PEM 키·인증서 추가, 자체 서명 인증서, PKCS12·JKS 로 저장', category: '암호화', icon: KeySquare, keywords: 'keystore truststore jks pkcs12 p12 pfx jceks keytool 키스토어 트러스트스토어 cacerts spring boot ssl https 인증서 변환 self-signed 자체 서명 importkeystore' },
 	{ slug: 'jwt', name: 'JWT 디코더 · 서명', desc: 'JWT 디코딩·만료 확인, HS·RS·PS·ES·EdDSA 서명 검증(PEM·JWK·JWKS)과 토큰 만들기', category: '암호화', icon: Ticket, keywords: 'jwt token 토큰 jws bearer jwk jwks sign 서명 rs256 es256 hs256' },
 	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: FileCode, keywords: 'base64 encode decode 인코딩 디코딩' },
 	{ slug: 'url', name: 'URL 인코딩 · 파서', desc: '퍼센트 인코딩(UTF-8·EUC-KR, Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집', category: '인코딩', icon: Link, keywords: 'url encode decode percent urlencoder query 쿼리 퍼센트' },

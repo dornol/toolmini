@@ -499,7 +499,7 @@ export function parseInputFile(bytes: Uint8Array, name: string): Input {
 	// 텍스트(PEM)인지 확인
 	const head = new TextDecoder().decode(bytes.subarray(0, Math.min(bytes.length, 4096)));
 	if (head.includes('-----BEGIN') || /^[A-Za-z0-9+/=\s]+$/.test(head)) return parseInputText(new TextDecoder().decode(bytes));
-	if (/\.(p12|pfx)$/i.test(name)) return { items: [], notices: ['PKCS#12(.p12/.pfx)는 비밀번호로 암호화되어 있어 지원하지 않습니다. openssl pkcs12 -in 파일 -nokeys 로 인증서만 꺼내 붙여넣으세요.'] };
+	if (/\.(p12|pfx)$/i.test(name)) return { items: [], notices: ['PKCS#12(.p12/.pfx)는 비밀번호로 암호화되어 있어 여기서는 열지 않습니다. 키스토어 도구(/keystore)에서 비밀번호로 열면 인증서와 만료일을 볼 수 있습니다.'] };
 	return { items: sniffDer(bytes, name), notices: [] };
 }
 
