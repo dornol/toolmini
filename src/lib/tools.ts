@@ -19,6 +19,7 @@ export const tools: Tool[] = [
 	{ slug: 'url', name: 'URL 인코딩 · 파서', desc: '퍼센트 인코딩(UTF-8·EUC-KR, Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집', category: '인코딩', icon: '🔗' },
 	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
 	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
+	{ slug: 'cron', name: 'Cron 표현식', desc: 'crontab·Spring·Quartz cron 한국어 해석, 다음 실행 시각(시간대별), 형식 변환', category: '인코딩', icon: '⏰' },
 	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: '🔢' },
 	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: '{}' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: '🔎' },
