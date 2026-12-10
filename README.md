@@ -38,6 +38,7 @@
 | `/http` | HTTP 상태 코드(Spring 6·7 `HttpStatus` 상수, 그 코드가 되는 예외, nginx·Cloudflare·ALB 코드), 헤더 레퍼런스(`HttpHeaders` 상수), CORS 점검(사전 요청 여부·실패 원인·고치는 법·Spring 설정·재현 curl) | - |
 | `/ip` | IPv4·IPv6 CIDR 범위·넷마스크, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합 | - |
 | `/docker` | docker run ↔ compose 변환, Dockerfile 점검(BuildKit `--check` 규칙 + 모범 사례), Spring Boot Dockerfile·`.dockerignore` 만들기(Gradle·Maven, 층 나눈 jar, CDS), 컨테이너 메모리·CPU에서 JVM 힙·GC 계산과 Paketo 메모리 계산기, compose → Kubernetes 매니페스트 | yaml |
+| `/links` | 개발 링크 모음: JDK 배포판(Temurin·Corretto·Zulu 등)·Spring·Tomcat·DB·Docker Hub·K8s 공식 링크, [endoflife.date](https://endoflife.date/) 에서 받은 지원 중인 버전·지원 종료일(12시간 캐시), 내 링크 추가·숨김·JSON 백업, ⌘K 검색에 링크 포함 | - |
 
 ## 개발
 
