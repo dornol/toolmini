@@ -15,6 +15,7 @@ import CalendarClock from '@lucide/svelte/icons/calendar-clock';
 import Binary from '@lucide/svelte/icons/binary';
 import Braces from '@lucide/svelte/icons/braces';
 import Regex from '@lucide/svelte/icons/regex';
+import CaseSensitive from '@lucide/svelte/icons/case-sensitive';
 import Diff from '@lucide/svelte/icons/diff';
 import QrCode from '@lucide/svelte/icons/qr-code';
 import FileText from '@lucide/svelte/icons/file-text';
@@ -54,6 +55,7 @@ export const tools: Tool[] = [
 	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
+	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
 	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop 모자이크 자르기 캡처' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
