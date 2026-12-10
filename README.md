@@ -23,6 +23,7 @@
 | `/cron` | crontab·Spring·Quartz cron 한국어 해석, 시간대별 다음 실행 시각, 방언 변환, 코드 스니펫 | - |
 | `/ascii` | ASCII 표(제어 문자 이름·이스케이프·Ctrl 키, Latin-1·Windows-1252 차이와 깨진 글자), 문자 ↔ 10진·16진·`\u`·`&#x;`·`%XX` 변환과 되돌리기, 키보드 key·code·keyCode·IME 조합 확인 | - |
 | `/bytes` | 문자열·정수·실수·타임스탬프 ↔ 바이트, 엔디안, hex/Base64/Java `byte[]`, 역해석, hex dump | - |
+| `/protobuf` | Protobuf 디코더: .proto 없이 16진수·Base64 바이트를 필드 트리로 (varint → uint·int·sint·bool, i32/i64 → fixed·sfixed·float·double, len → 문자열·중첩 메시지·packed·바이트, proto2 그룹), protoc --decode_raw 와 같은 출력(무작위 400개 비교 일치), gRPC·gRPC-Web 프레임 벗기기, 필드 바이트 위치 | - |
 | `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
 | `/jq` | jq · JSONPath: 진짜 jq(1.8.2, WebAssembly — 처음 쓸 때 0.9MB 내려받음)로 식 실행(-r·-c·-s·-S·-n·-R), 자주 쓰는 식, jq 명령줄 복사·링크 공유. JSONPath 는 RFC 9535 직접 구현(공식 적합성 시험 753/753), 값과 정규화 경로, 오류 위치 표시 | jq-wasm |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
