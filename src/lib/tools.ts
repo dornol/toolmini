@@ -28,6 +28,7 @@ import Image from '@lucide/svelte/icons/image';
 import Palette from '@lucide/svelte/icons/palette';
 import Globe from '@lucide/svelte/icons/globe';
 import Network from '@lucide/svelte/icons/network';
+import Keyboard from '@lucide/svelte/icons/keyboard';
 
 export type Tool = {
 	slug: string;
@@ -55,6 +56,7 @@ export const tools: Tool[] = [
 	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: Clock3, keywords: 'timestamp unix epoch date time 날짜 시간 시간대' },
 	{ slug: 'cron', name: 'Cron 표현식', desc: 'crontab·Spring·Quartz cron 한국어 해석, 다음 실행 시각(시간대별), 형식 변환', category: '인코딩', icon: CalendarClock, keywords: 'cron crontab quartz spring scheduled 스케줄 크론' },
 	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: Binary, keywords: 'bytes hex endian byte[] 16진수 바이트' },
+	{ slug: 'ascii', name: 'ASCII · 문자 코드', desc: 'ASCII 표(제어 문자·Ctrl 키·이스케이프), 문자 ↔ 10진·16진·\\u·&#x;·%XX, 키보드 key·code·keyCode', category: '인코딩', icon: Keyboard, keywords: 'ascii 아스키 코드표 char code unicode 유니코드 escape 이스케이프 keycode 키코드 keyboard 키보드 control character 제어문자 latin1 cp1252 html entity 엔티티' },
 	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },

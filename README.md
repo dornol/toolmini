@@ -19,6 +19,7 @@
 | `/uuid` | UUID v4 / v7, ULID(단조 증가) 생성 · ID에서 생성 시각 추출 | - |
 | `/timestamp` | Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환 (DST 처리) | Intl |
 | `/cron` | crontab·Spring·Quartz cron 한국어 해석, 시간대별 다음 실행 시각, 방언 변환, 코드 스니펫 | - |
+| `/ascii` | ASCII 표(제어 문자 이름·이스케이프·Ctrl 키, Latin-1·Windows-1252 차이와 깨진 글자), 문자 ↔ 10진·16진·`\u`·`&#x;`·`%XX` 변환과 되돌리기, 키보드 key·code·keyCode·IME 조합 확인 | - |
 | `/bytes` | 문자열·정수·실수·타임스탬프 ↔ 바이트, 엔디안, hex/Base64/Java `byte[]`, 역해석, hex dump | - |
 | `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
