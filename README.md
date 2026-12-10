@@ -13,7 +13,7 @@
 | `/hash` | MD5, SHA-1/2/3, Keccak, BLAKE2/3, RIPEMD, SM3, Whirlpool, CRC32, xxHash64 + HMAC, 파일 해시, 해시 비교 | hash-wasm |
 | `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
 | `/x509` | X.509 인증서·체인·CSR·PKCS#7 해석, 만료·SAN·지문·공개 키 핀, 서명 검증(RSA·PSS·ECDSA·EdDSA·ML-DSA)·체인 순서·도메인 확인 | @noble/curves, @noble/post-quantum |
-| `/jwt` | JWT 디코딩, 만료 확인, HS256/384/512 서명 검증 | WebCrypto |
+| `/jwt` | JWT 디코딩·만료 확인, HS·RS·PS·ES·EdDSA 서명 검증(PEM·JWK·JWKS)과 토큰 서명·생성 | WebCrypto, @noble/curves |
 | `/base64` | 텍스트/파일 Base64, URL-safe | - |
 | `/url` | 퍼센트 인코딩(UTF-8·EUC-KR·CP949, encodeURIComponent·RFC 3986·Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집 | - |
 | `/uuid` | UUID v4 / v7, ULID(단조 증가) 생성 · ID에서 생성 시각 추출 | - |
@@ -24,12 +24,19 @@
 | `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
+| `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성 | - |
+| `/yaml` | Spring YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, YAML 1.1 함정(0123→83, off→false) 표시 | yaml |
+| `/sql` | MyBatis·Hibernate·JdbcTemplate 로그의 `?` 에 파라미터 채우기(방언별 리터럴), SQL 정렬·압축 | sql-formatter |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
 | `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`) | Canvas |
 | `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
+| `/color` | HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트 | - |
 | `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
+| `/curl` | curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기 | - |
+| `/http` | HTTP 상태 코드(Spring 6·7 `HttpStatus` 상수, 그 코드가 되는 예외, nginx·Cloudflare·ALB 코드), 헤더 레퍼런스(`HttpHeaders` 상수), CORS 점검(사전 요청 여부·실패 원인·고치는 법·Spring 설정·재현 curl) | - |
+| `/ip` | IPv4·IPv6 CIDR 범위·넷마스크, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합 | - |
 
 ## 개발
 

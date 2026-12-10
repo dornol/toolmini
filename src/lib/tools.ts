@@ -28,6 +28,7 @@ import Image from '@lucide/svelte/icons/image';
 import Palette from '@lucide/svelte/icons/palette';
 import Globe from '@lucide/svelte/icons/globe';
 import Network from '@lucide/svelte/icons/network';
+import Server from '@lucide/svelte/icons/server';
 import Keyboard from '@lucide/svelte/icons/keyboard';
 
 export type Tool = {
@@ -71,6 +72,7 @@ export const tools: Tool[] = [
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },
 	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' },
 	{ slug: 'curl', name: 'curl 변환', desc: 'curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기', category: '네트워크', icon: SquareTerminal, keywords: 'curl fetch http request httpclient resttemplate restclient webclient python requests axios postman 변환 코드' },
+	{ slug: 'http', name: 'HTTP 상태 코드 · 헤더', desc: '상태 코드와 Spring HttpStatus·예외, 헤더 레퍼런스, CORS 오류 원인 짚기와 Spring 설정 만들기', category: '네트워크', icon: Server, keywords: 'http status code 상태 코드 404 500 header 헤더 cors preflight 사전 요청 access-control-allow-origin spring httpstatus cloudflare 52x nginx 499' },
 	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' }
 ];
 
