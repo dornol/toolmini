@@ -402,7 +402,7 @@ export function pbeDecrypt(alg: Ber, data: Uint8Array, password: string): { plai
 }
 
 /** Sun PBEWithMD5AndTripleDES (com.sun.crypto.provider.PBES1Core) */
-function md5TripleDesKey(password: string, saltIn: Uint8Array, iterations: number): [Uint8Array, Uint8Array] {
+export function md5TripleDesKey(password: string, saltIn: Uint8Array, iterations: number): [Uint8Array, Uint8Array] {
 	const salt = Uint8Array.from(saltIn);
 	if (salt.subarray(0, 4).every((v, i) => v === salt[i + 4])) {
 		for (let i = 0; i < 2; i++) {

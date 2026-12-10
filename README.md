@@ -12,6 +12,7 @@
 | `/pq-keypair` | ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트 | @noble/post-quantum |
 | `/hash` | MD5, SHA-1/2/3, Keccak, BLAKE2/3, RIPEMD, SM3, Whirlpool, CRC32, xxHash64 + HMAC, 파일 해시, 해시 비교 | hash-wasm |
 | `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
+| `/jasypt` | Jasypt(StandardPBEStringEncryptor) 호환 암호화·복호화: jasypt-spring-boot 6.x(AES-256, 반복 210,000)·3.x~5.x(AES-256, 반복 1,000)·2.x 이하(PBEWithMD5AndDES) 기본값 외 15개 알고리즘, IV·반복·base64/hex, ENC(...) 풀기·DEC(...) 암호화 설정 파일 일괄 변환, 알고리즘·반복 수 추정, Spring 설정·CLI 명령 | @noble/hashes, @noble/ciphers |
 | `/x509` | X.509 인증서·체인·CSR·PKCS#7 해석, 만료·SAN·지문·공개 키 핀, 서명 검증(RSA·PSS·ECDSA·EdDSA·ML-DSA)·체인 순서·도메인 확인 | @noble/curves, @noble/post-quantum |
 | `/keystore` | Java 키스토어: JKS·JCEKS·PKCS12(최신 AES·옛 3DES/RC2·PBMAC1, OpenSSL BER 포함) 열기, 항목·인증서 사슬·만료일·지문, 키 비밀번호가 다른 항목 풀기, JCEKS 비밀 키·importpass 값 보기, 별칭 변경·삭제·합치기, PEM 개인키(PKCS#8·PKCS#1·SEC1·암호화)·인증서 추가, 자체 서명 인증서(RSA·EC, SAN) → PKCS12·PKCS12 옛 형식·JKS·비밀번호 없는 truststore 로 저장, Spring Boot 설정 예시 | @noble/hashes, @noble/ciphers, @noble/curves |
 | `/jwt` | JWT 디코딩·만료 확인, HS·RS·PS·ES·EdDSA 서명 검증(PEM·JWK·JWKS)과 토큰 서명·생성 | WebCrypto, @noble/curves |
