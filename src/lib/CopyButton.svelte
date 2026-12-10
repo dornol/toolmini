@@ -25,7 +25,7 @@
 
 <button
 	type="button"
-	class="btn btn-xs whitespace-nowrap {copied ? 'btn-success btn-soft' : 'btn-ghost border-base-300'}"
+	class="btn btn-xs whitespace-nowrap {copied ? 'btn-success' : 'btn-ghost border-base-300'}"
 	onclick={copy}
 	disabled={!text}
 >
