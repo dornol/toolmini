@@ -1,36 +1,94 @@
+import type { Component } from 'svelte';
+import ShieldCheck from '@lucide/svelte/icons/shield-check';
+import RectangleEllipsis from '@lucide/svelte/icons/rectangle-ellipsis';
+import KeyRound from '@lucide/svelte/icons/key-round';
+import Atom from '@lucide/svelte/icons/atom';
+import Hash from '@lucide/svelte/icons/hash';
+import Lock from '@lucide/svelte/icons/lock';
+import FileBadge from '@lucide/svelte/icons/file-badge';
+import Ticket from '@lucide/svelte/icons/ticket';
+import FileCode from '@lucide/svelte/icons/file-code';
+import Link from '@lucide/svelte/icons/link';
+import IdCard from '@lucide/svelte/icons/id-card';
+import Clock3 from '@lucide/svelte/icons/clock-3';
+import CalendarClock from '@lucide/svelte/icons/calendar-clock';
+import Binary from '@lucide/svelte/icons/binary';
+import Braces from '@lucide/svelte/icons/braces';
+import Regex from '@lucide/svelte/icons/regex';
+import Diff from '@lucide/svelte/icons/diff';
+import QrCode from '@lucide/svelte/icons/qr-code';
+import FileText from '@lucide/svelte/icons/file-text';
+import Crop from '@lucide/svelte/icons/crop';
+import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
+import Image from '@lucide/svelte/icons/image';
+import Globe from '@lucide/svelte/icons/globe';
+
 export type Tool = {
 	slug: string;
 	name: string;
 	desc: string;
 	category: string;
-	icon: string;
+	icon: Component<{ class?: string; size?: number | string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+	/** 검색용 별칭 (영문 이름, 흔히 쓰는 다른 말) */
+	keywords?: string;
 };
 
 /** 새 도구를 추가하면 src/routes/<slug>/+page.svelte 를 만들고 여기에 등록한다. */
 export const tools: Tool[] = [
-	{ slug: 'password-hash', name: '패스워드 해시', desc: 'bcrypt · Argon2 · scrypt · PBKDF2 · crypt($1$ $5$ $6$ $apr1$) 생성/검증', category: '암호화', icon: '🔐' },
-	{ slug: 'password', name: '비밀번호 생성기', desc: '길이·문자 종류 지정, 강도(엔트로피) 표시, 대량 생성', category: '암호화', icon: '🔑' },
-	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: '🗝️' },
-	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: '⚛️' },
-	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: '#' },
-	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: '🔒' },
-	{ slug: 'x509', name: 'X.509 인증서 디코더', desc: 'PEM·DER 인증서·체인·CSR·p7b 해석, 만료일·SAN·지문·핀, 서명·체인 순서·도메인 확인', category: '암호화', icon: '📜' },
-	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: '🎫' },
-	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: '🔤' },
-	{ slug: 'url', name: 'URL 인코딩 · 파서', desc: '퍼센트 인코딩(UTF-8·EUC-KR, Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집', category: '인코딩', icon: '🔗' },
-	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: '🆔' },
-	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: '🕒' },
-	{ slug: 'cron', name: 'Cron 표현식', desc: 'crontab·Spring·Quartz cron 한국어 해석, 다음 실행 시각(시간대별), 형식 변환', category: '인코딩', icon: '⏰' },
-	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: '🔢' },
-	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: '{}' },
-	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: '🔎' },
-	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: '↔️' },
-	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: '▦' },
-	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: '📄' },
-	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: '✂️' },
-	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: '🪄' },
-	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: '🖼️' },
-	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: '🌐' }
+	{ slug: 'password-hash', name: '패스워드 해시', desc: 'bcrypt · Argon2 · scrypt · PBKDF2 · crypt($1$ $5$ $6$ $apr1$) 생성/검증', category: '암호화', icon: ShieldCheck, keywords: 'password hash bcrypt argon2 비밀번호 검증' },
+	{ slug: 'password', name: '비밀번호 생성기', desc: '길이·문자 종류 지정, 강도(엔트로피) 표시, 대량 생성', category: '암호화', icon: RectangleEllipsis, keywords: 'password generator random 랜덤 암호' },
+	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: KeyRound, keywords: 'keypair rsa ecdsa ssh-keygen 공개키 개인키 pem jwk' },
+	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: Atom, keywords: 'post-quantum pqc kyber dilithium mlkem mldsa' },
+	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: Hash, keywords: 'hash md5 sha256 sha1 hmac checksum 체크섬' },
+	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: Lock, keywords: 'aes encrypt decrypt 복호화 chacha openssl cipher' },
+	{ slug: 'x509', name: 'X.509 인증서 디코더', desc: 'PEM·DER 인증서·체인·CSR·p7b 해석, 만료일·SAN·지문·핀, 서명·체인 순서·도메인 확인', category: '암호화', icon: FileBadge, keywords: 'x509 certificate ssl tls cert csr pem 인증서 만료' },
+	{ slug: 'jwt', name: 'JWT 디코더', desc: 'JWT 헤더/페이로드 디코딩, 만료 확인, HS 서명 검증', category: '암호화', icon: Ticket, keywords: 'jwt token 토큰 jws bearer' },
+	{ slug: 'base64', name: 'Base64', desc: '텍스트/파일 Base64 인코딩 · 디코딩 (URL-safe 지원)', category: '인코딩', icon: FileCode, keywords: 'base64 encode decode 인코딩 디코딩' },
+	{ slug: 'url', name: 'URL 인코딩 · 파서', desc: '퍼센트 인코딩(UTF-8·EUC-KR, Java URLEncoder 방식), URL 분해·쿼리 파라미터 편집', category: '인코딩', icon: Link, keywords: 'url encode decode percent urlencoder query 쿼리 퍼센트' },
+	{ slug: 'uuid', name: 'UUID / ULID', desc: 'UUID v4·v7, ULID 생성 · ID에서 생성 시각 추출', category: '인코딩', icon: IdCard, keywords: 'uuid ulid guid id 생성' },
+	{ slug: 'timestamp', name: '타임스탬프 변환', desc: 'Unix 초·ms·µs·ns ↔ 날짜, KST 등 시간대 변환', category: '인코딩', icon: Clock3, keywords: 'timestamp unix epoch date time 날짜 시간 시간대' },
+	{ slug: 'cron', name: 'Cron 표현식', desc: 'crontab·Spring·Quartz cron 한국어 해석, 다음 실행 시각(시간대별), 형식 변환', category: '인코딩', icon: CalendarClock, keywords: 'cron crontab quartz spring scheduled 스케줄 크론' },
+	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: Binary, keywords: 'bytes hex endian byte[] 16진수 바이트' },
+	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
+	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
+	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
+	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
+	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·블러·가리기, 박스·화살표·텍스트, 자르기·회전, 밝기 보정', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop 모자이크 자르기 캡처' },
+	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
+	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: Image, keywords: 'image convert resize webp png jpg 리사이즈 변환' },
+	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },
+	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' }
 ];
 
 export const categories = [...new Set(tools.map((t) => t.category))];
+
+/** 이름·설명·별칭에서 찾기. 모든 단어가 들어 있어야 하고, 이름에서 맞으면 앞으로 */
+export function searchTools(query: string): Tool[] {
+	const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+	if (!words.length) return tools;
+	const scored = tools.flatMap((t) => {
+		const name = `${t.name} ${t.slug}`.toLowerCase();
+		const all = `${name} ${t.desc} ${t.keywords ?? ''} ${t.category}`.toLowerCase();
+		if (!words.every((w) => all.includes(w))) return [];
+		const score = words.reduce((s, w) => s + (name.startsWith(w) ? 3 : name.includes(w) ? 2 : 0), 0);
+		return [{ t, score }];
+	});
+	return scored.sort((a, b) => b.score - a.score).map((x) => x.t);
+}
+
+// ── 최근 사용 (이 브라우저에만 저장) ──
+const RECENT_KEY = 'recent-tools';
+export function getRecent(): string[] {
+	try {
+		return JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]').filter((s: string) => tools.some((t) => t.slug === s));
+	} catch {
+		return [];
+	}
+}
+export function pushRecent(slug: string) {
+	try {
+		localStorage.setItem(RECENT_KEY, JSON.stringify([slug, ...getRecent().filter((s) => s !== slug)].slice(0, 6)));
+	} catch {
+		/* 저장소를 못 쓰면 그냥 넘어간다 */
+	}
+}
