@@ -49,6 +49,8 @@ npm run build     # build/ 에 정적 파일 생성
 npm run preview
 ```
 
+개발 서버를 localhost 가 아닌 호스트 이름(VPN 등)으로 열려면 `.env.local` 에 `DEV_ALLOWED_HOSTS=.example.vpn,.example.vpn.` 처럼 쉼표로 적습니다 (앞의 `.` 은 하위 도메인 전체, `.env.local` 은 커밋되지 않음).
+
 ## 배포 (GitHub Pages)
 
 1. GitHub 저장소에 push
