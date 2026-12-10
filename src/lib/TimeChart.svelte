@@ -21,10 +21,13 @@
 	const pad = { l: 52, r: 12, t: 10, b: 28 };
 
 	const all = $derived(series.flatMap((s) => s.points));
-	const tMin = $derived(all.length ? Math.min(...all.map((p) => p.t)) : 0);
-	const tMax = $derived(all.length ? Math.max(...all.map((p) => p.t)) : 1);
-	const vMaxRaw = $derived(Math.max(ref?.v ?? 0, ...all.map((p) => p.v), 0));
-	const vMinPos = $derived(Math.max(1e-3, Math.min(...all.filter((p) => p.v > 0).map((p) => p.v), vMaxRaw || 1)));
+	// Math.max(...arr) 는 점이 아주 많으면 호출 스택을 넘으므로 reduce
+	// reduce 에 Math.min 을 그대로 넘기면 index·배열까지 인자로 받아 NaN 이 된다: 두 값만 넘긴다
+	const fold = (xs: number[], f: (a: number, b: number) => number, init: number) => xs.reduce((acc, x) => f(acc, x), init);
+	const tMin = $derived(all.length ? fold(all.map((p) => p.t), Math.min, Infinity) : 0);
+	const tMax = $derived(all.length ? fold(all.map((p) => p.t), Math.max, -Infinity) : 1);
+	const vMaxRaw = $derived(fold(all.map((p) => p.v), Math.max, Math.max(ref?.v ?? 0, 0)));
+	const vMinPos = $derived(Math.max(1e-3, fold(all.filter((p) => p.v > 0).map((p) => p.v), Math.min, vMaxRaw || 1)));
 
 	function niceMax(v: number) {
 		if (v <= 0) return 1;

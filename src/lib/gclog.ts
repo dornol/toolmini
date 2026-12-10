@@ -119,7 +119,7 @@ const RE = {
 	metaspace: /GC\((\d+)\) Metaspace: (\d+[KMG])(?:\(\d+[KMG]\))?->(\d+[KMG])/,
 	toSpace: /GC\((\d+)\) To-space exhausted/,
 	humongous: /GC\((\d+)\) Humongous regions: (\d+)->(\d+)/,
-	cycleHeap: /GC\((\d+)\) (?!Pause)[A-Z][\w ]*? (\d[\d.]*[KMGB])->(\d[\d.]*[KMGB])\((\d[\d.]*[KMGB])\) [\d.]+(?:ms|s)\s*$/
+	cycleHeap: /GC\((\d+)\) (?!Pause)[A-Z][\w ]*?(?: \([^)]*\))* (\d[\d.]*[KMGB])->(\d[\d.]*[KMGB])\((\d[\d.]*[KMGB])\) [\d.]+(?:ms|s)\s*$/
 };
 
 function parseUnified(lines: string[]): GcLog {
@@ -399,12 +399,16 @@ export function parseGcLog(text: string): GcLog {
 	// gc+init 이 없는 로그(-Xlog:gc 만)는 GC 기록의 최대 용량으로 대신한다
 	if (!log.heapMaxMB) {
 		const caps = log.heap.map((h) => h.cap ?? 0).filter((c) => c > 0);
-		if (caps.length) log.heapMaxMB = Math.max(...caps);
+		if (caps.length) log.heapMaxMB = maxOf(caps);
 	}
 	return log;
 }
 
 // ── 분석 ──
+
+// Math.max(...arr) 는 수십만 개에서 호출 스택을 넘는다
+const maxOf = (a: number[]) => a.reduce((m, x) => (x > m ? x : m), -Infinity);
+const minOf = (a: number[]) => a.reduce((m, x) => (x < m ? x : m), Infinity);
 
 export type Stats = { count: number; total: number; max: number; mean: number; p50: number; p95: number; p99: number };
 export function stats(ms: number[]): Stats {
@@ -454,7 +458,7 @@ export function summarize(log: GcLog): Summary {
 		for (let b = 0; b < 10; b++) {
 			const lo = t0 + ((t1 - t0) * b) / 10, hi = t0 + ((t1 - t0) * (b + 1)) / 10;
 			const pts = log.heap.filter((h) => h.t >= lo && (b === 9 ? h.t <= hi : h.t < hi));
-			if (pts.length) liveTrend.push({ t: (lo + hi) / 2, mb: Math.min(...pts.map((h) => h.after)) });
+			if (pts.length) liveTrend.push({ t: (lo + hi) / 2, mb: minOf(pts.map((h) => h.after)) });
 		}
 	}
 	return {
@@ -498,7 +502,7 @@ export function hints(log: GcLog, s: Summary): Hint[] {
 	const evac = count((p) => p.flags.some((f) => /Evacuation Failure|to-space/i.test(f)));
 	if (evac) out.push({ level: 'warning', title: `G1 옮길 공간 부족 (Evacuation Failure·to-space exhausted ${evac}번)`, body: '살아남은 객체를 옮길 빈 영역이 없어 멈춤이 길어지고 Full GC 로 이어지기 쉽습니다. 힙을 늘리거나 -XX:G1ReservePercent 를 높이고, 동시 표시를 일찍 시작(-XX:InitiatingHeapOccupancyPercent 낮추기)하세요.' });
 	const hum = causeCount(/Humongous/);
-	const humRegions = Math.max(0, ...log.pauses.flatMap((p) => p.flags.filter((f) => f.startsWith('humongous ')).map((f) => Number(f.split(' ')[1]))));
+	const humRegions = maxOf([0, ...log.pauses.flatMap((p) => p.flags.filter((f) => f.startsWith('humongous ')).map((f) => Number(f.split(' ')[1])))]);
 	if ((hum || humRegions) && is(/G1/))
 		out.push({ level: hum ? 'warning' : 'info', title: hum ? `큰 객체(Humongous) 할당으로 GC ${fmt(hum, 0)}번` : `큰 객체(Humongous)가 영역을 최대 ${humRegions}개 차지`, body: `영역 크기${log.regionSize ? `(${log.regionSize})` : ''}의 절반보다 큰 배열·객체는 old 에 바로 들어가 GC 를 자주 부르고 단편화를 만듭니다. 큰 버퍼를 재사용하거나 -XX:G1HeapRegionSize 를 키우세요 (최대 32M, 2의 거듭제곱).` });
 	if (log.stalls.length) {
