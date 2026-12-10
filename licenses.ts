@@ -260,6 +260,16 @@ SUCH DAMAGE.
 - ORMBG  https://huggingface.co/onnx-community/ormbg-ONNX  Apache-2.0
 - MODNet https://huggingface.co/Xenova/modnet             Apache-2.0
 사용자가 배경 제거 도구에서 고를 때 위 저장소에서 브라우저로 직접 내려받는다.
+
+------------------------------------------------------------------------------
+글자 인식(OCR) 모델 — PaddleOCR PP-OCRv5 (github.com/PaddlePaddle/PaddleOCR)
+라이선스: Apache-2.0, Copyright (c) 2020 PaddlePaddle Authors
+- 글자 영역 찾기 https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+- 한국어 인식     https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx
+모델 파일은 사용자가 OCR 도구에서 처음 쓸 때 위 저장소에서 브라우저로 직접 내려받는다.
+한국어 인식 모델의 글자 사전(inference.yml 의 character_dict)은 이 사이트에 함께 들어 있다
+(src/lib/ocr-dict-ko.ts). 전처리·후처리(DB 후처리, CTC 풀이)는 PaddleOCR 의 방식을 따라 다시 구현했다.
+Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
 `;
 
 type Pkg = { name: string; version: string; license: string; text: string; homepage?: string };

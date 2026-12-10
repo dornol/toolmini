@@ -40,6 +40,7 @@ import Container from '@lucide/svelte/icons/container';
 import Keyboard from '@lucide/svelte/icons/keyboard';
 import Bookmark from '@lucide/svelte/icons/bookmark';
 import Bug from '@lucide/svelte/icons/bug';
+import ScanText from '@lucide/svelte/icons/scan-text';
 import Waypoints from '@lucide/svelte/icons/waypoints';
 import Activity from '@lucide/svelte/icons/activity';
 
@@ -86,6 +87,7 @@ export const tools: Tool[] = [
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
 	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·가리기, 도형·화살표·텍스트·번호 주석, 자르기·크기, 단축키', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop annotate arrow highlight resize 모자이크 자르기 캡처 주석 형광펜 화살표' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
+	{ slug: 'ocr', name: '글자 인식 (OCR)', desc: '스크린샷·사진의 한국어·영어 글자를 텍스트로 (붙여넣기, 위치 표시, 코드 들여쓰기 유지). PaddleOCR 모델을 브라우저에서 실행', category: '이미지', icon: ScanText, keywords: 'ocr 글자 인식 텍스트 추출 문자 인식 이미지 텍스트 스크린샷 캡처 사진 paddleocr 한글 인식 복사' },
 	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: Image, keywords: 'image convert resize webp png jpg 리사이즈 변환' },
 	{ slug: 'color', name: '색상 변환 · 대비', desc: 'HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트', category: '이미지', icon: Palette, keywords: 'color colour hex rgb hsl oklch contrast wcag 색 컬러 대비 접근성 팔레트' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },

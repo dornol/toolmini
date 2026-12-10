@@ -38,6 +38,7 @@
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
 | `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`) | Canvas |
 | `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
+| `/ocr` | 글자 인식: PaddleOCR PP-OCRv5 mobile(글자 영역 찾기 + 한국어·영어 인식, 합쳐 약 17MB, Apache-2.0)을 onnxruntime-web 으로 브라우저에서 실행. 붙여넣기(⌘V)·끌어놓기, 찾은 영역 표시, 줄별 확신도, 코드·로그 들여쓰기 유지, 띄어쓰기 보정. 모델은 처음 한 번 Hugging Face(커밋 고정·SHA-256 확인)에서 받아 IndexedDB 에 저장. 시험 이미지 16장 평균 문자 오류율: 스크린샷 2.5%, 사진 흉내 3.2% (Tesseract.js 는 0.9%·21%) | onnxruntime-web |
 | `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 | `/color` | HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트 | - |
 | `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
