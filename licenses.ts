@@ -272,7 +272,7 @@ SUCH DAMAGE.
 Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0
 `;
 
-type Pkg = { name: string; version: string; license: string; text: string; homepage?: string };
+type Pkg = { name: string; version: string; license: string; text: string; homepage?: string; notices?: string[] };
 
 /** 모듈 id 에서 그 모듈이 속한 패키지 디렉터리 (가장 안쪽 node_modules 기준) */
 function packageDir(id: string): string | undefined {
@@ -299,6 +299,9 @@ function readPkg(dir: string): Pkg | undefined {
 	// Apache-2.0 은 NOTICE 파일이 있으면 그 내용도 함께 전하라고 요구한다
 	const notice = read(pick(/^notice(\b|[.-]|$)/i));
 	if (notice) text += `\n\n[NOTICE]\n${notice}`;
+	// wasm 으로 빌드된 패키지는 안에 든 다른 라이브러리(Rust crate 등)의 고지를 따로 싣는다 (예: @iyulab/unhwp)
+	const third = read(pick(/^third[-_]party[-_]notices?(\b|[.-]|$)/i));
+	if (third) text += `\n\n[THIRD-PARTY-NOTICES]\n${third}`;
 	let license = typeof meta.license === 'string' ? meta.license : meta.license?.type;
 	// package.json 에 license 가 빠진 패키지는 라이선스 파일 첫머리로 판단한다 (예: khroma)
 	if (!license) license = /^\s*(the )?mit license/i.test(text) ? 'MIT' : 'UNKNOWN';
@@ -306,7 +309,29 @@ function readPkg(dir: string): Pkg | undefined {
 		const author = typeof meta.author === 'string' ? meta.author : meta.author?.name;
 		text = `(패키지에 라이선스 파일이 없음) ${license}${author ? `, ${author}` : ''}`;
 	}
-	return { name: meta.name, version: meta.version, license, text, homepage: meta.homepage };
+	// notices/ 폴더(글꼴·안에 든 라이브러리의 고지, PDF 포함)는 원문 그대로 licenses/<패키지>/ 로 함께 배포한다 (예: @rhwp/core)
+	const notices = listFiles(path.join(dir, 'notices'));
+	if (notices.length)
+		text += `\n\n[NOTICES] 이 패키지가 함께 싣는 추가 고지 ${notices.length}개는 원문 그대로 ${NOTICE_DIR}/${meta.name}/ 에 있다:\n${notices.map((f) => `  ${NOTICE_DIR}/${meta.name}/${f}`).join('\n')}`;
+	return { name: meta.name, version: meta.version, license, text, homepage: meta.homepage, notices: notices.length ? notices.map((f) => path.join(dir, 'notices', f)) : undefined };
+}
+
+const NOTICE_DIR = 'licenses';
+
+/** 폴더 안 모든 파일의 상대 경로 (없으면 빈 배열) */
+function listFiles(dir: string): string[] {
+	if (!fs.existsSync(dir)) return [];
+	return (fs.readdirSync(dir, { recursive: true }) as string[]).filter((f) => fs.statSync(path.join(dir, f)).isFile()).sort();
+}
+
+/** licenses/<패키지>/<파일> → 원본 경로 */
+function noticeFiles(dirs: Iterable<string>): Map<string, string> {
+	const out = new Map<string, string>();
+	for (const d of dirs) {
+		const p = readPkg(d);
+		for (const abs of p?.notices ?? []) out.set(`${NOTICE_DIR}/${p!.name}/${path.relative(path.join(d, 'notices'), abs).split(path.sep).join('/')}`, abs);
+	}
+	return out;
 }
 
 function render(dirs: Iterable<string>): string {
@@ -356,7 +381,10 @@ export function licenses(): { plugin: Plugin; worker: () => Plugin } {
 			name: 'toolmini-licenses',
 			configureServer(server) {
 				server.middlewares.use((req, res, next) => {
-					if (req.url?.split('?')[0] !== `${server.config.base}${FILE}`) return next();
+					const url = decodeURIComponent(req.url?.split('?')[0] ?? '');
+					const notice = url.startsWith(`${server.config.base}${NOTICE_DIR}/`) && noticeFiles(devDirs()).get(url.slice(server.config.base.length));
+					if (notice) return res.end(fs.readFileSync(notice));
+					if (url !== `${server.config.base}${FILE}`) return next();
 					res.setHeader('Content-Type', 'text/plain; charset=utf-8');
 					res.end(render(devDirs()));
 				});
@@ -365,6 +393,7 @@ export function licenses(): { plugin: Plugin; worker: () => Plugin } {
 				if (this.environment.config.consumer !== 'client') return;
 				collect(bundle);
 				this.emitFile({ type: 'asset', fileName: FILE, source: render(dirs) });
+				for (const [fileName, abs] of noticeFiles(dirs)) this.emitFile({ type: 'asset', fileName, source: fs.readFileSync(abs) });
 			}
 		},
 		worker: () => ({

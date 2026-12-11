@@ -41,6 +41,7 @@ import Keyboard from '@lucide/svelte/icons/keyboard';
 import Bookmark from '@lucide/svelte/icons/bookmark';
 import Bug from '@lucide/svelte/icons/bug';
 import ScanText from '@lucide/svelte/icons/scan-text';
+import FileSearch from '@lucide/svelte/icons/file-search';
 import Waypoints from '@lucide/svelte/icons/waypoints';
 import Activity from '@lucide/svelte/icons/activity';
 
@@ -76,6 +77,7 @@ export const tools: Tool[] = [
 	{ slug: 'ascii', name: 'ASCII · 문자 코드', desc: 'ASCII 표(제어 문자·Ctrl 키·이스케이프), 문자 ↔ 10진·16진·\\u·&#x;·%XX, 키보드 key·code·keyCode', category: '인코딩', icon: Keyboard, keywords: 'ascii 아스키 코드표 char code unicode 유니코드 escape 이스케이프 keycode 키코드 keyboard 키보드 control character 제어문자 latin1 cp1252 html entity 엔티티' },
 	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
 	{ slug: 'jq', name: 'jq · JSONPath', desc: 'JSON 에 jq(1.8, WebAssembly)·JSONPath(RFC 9535) 식을 바로 실행, 자주 쓰는 식·명령줄 복사·링크 공유', category: '텍스트', icon: Funnel, keywords: 'jq jsonpath json query filter 질의 select map group_by rfc 9535 jayway 필터 추출' },
+	{ slug: 'hwp', name: '한글 문서 (HWP)', desc: '한글(.hwp · .hwpx) 파일을 원본 모양으로 보기(배포용 문서 포함), 글·표·그림 꺼내기: 텍스트·Markdown 복사, 표를 CSV·엑셀로', category: '텍스트', icon: FileSearch, keywords: 'hwp hwpx 한글 아래아한글 한컴 문서 뷰어 hwp viewer 보기 열기 배포용 인쇄 pdf 변환 텍스트 추출 표 csv 엑셀 markdown 마크다운 hwp to text' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
 	{ slug: 'sql', name: 'SQL 포맷 · 바인딩', desc: 'MyBatis·Hibernate 로그의 ? 에 파라미터를 채워 실행 가능한 SQL로, SQL 정렬·한 줄 압축 (MySQL·PostgreSQL·Oracle 등)', category: '텍스트', icon: Database, keywords: 'sql format formatter beautify mybatis hibernate jpa bind parameter 바인딩 파라미터 로그 쿼리 prepared statement' },

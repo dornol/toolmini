@@ -26,6 +26,7 @@
 | `/protobuf` | Protobuf 디코더: .proto 없이 16진수·Base64 바이트를 필드 트리로 (varint → uint·int·sint·bool, i32/i64 → fixed·sfixed·float·double, len → 문자열·중첩 메시지·packed·바이트, proto2 그룹), protoc --decode_raw 와 같은 출력(무작위 400개 비교 일치), gRPC·gRPC-Web 프레임 벗기기, 필드 바이트 위치 | - |
 | `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
 | `/jq` | jq · JSONPath: 진짜 jq(1.8.2, WebAssembly — 처음 쓸 때 0.9MB 내려받음)로 식 실행(-r·-c·-s·-S·-n·-R), 자주 쓰는 식, jq 명령줄 복사·링크 공유. JSONPath 는 RFC 9535 직접 구현(공식 적합성 시험 753/753), 값과 정규화 경로, 오류 위치 표시 | jq-wasm |
+| `/hwp` | 한글 문서: HWP 5.0 · HWPX(· HWP 3.0) 보기와 내용 꺼내기. **원본 보기**: rhwp(Rust → WebAssembly, MIT)로 쪽을 SVG 로 그려 원본에 가깝게(표 테두리·배경색·글꼴 크기·머리말·덧말), 화면 가까운 쪽만 그림, 폭 맞춤/실제 크기, 인쇄 · PDF로 저장. 엔진이 커서(약 29MB, gzip 11MB) 이 탭에서 버튼을 눌렀을 때만 받고 워커에서 돌린다. 배포용(복사·인쇄 제한) 문서는 원본 보기로 볼 수만 있다(선택·복사·인쇄 막음). 수식은 한컴 수식 글꼴(HyhwpEQ)이 없으면 네모로 보인다. **꺼내기**: unhwp(약 2MB)로 간단 보기(병합 셀 포함), 텍스트·Markdown 복사·받기, 표마다 CSV(엑셀용 BOM)·엑셀 붙여넣기용 TSV·Markdown 표, 병합된 칸 값 채우기, 한 칸짜리 틀 표 거르기, 그림 받기, 문서 정보. 꺼내기의 한계(unhwp 0.25): 배포용 문서 본문, 덧말이 붙은 글, HWPX 수식·꼬리말 | @iyulab/unhwp, @rhwp/core |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
 | `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성 | - |
@@ -66,9 +67,9 @@ npm run preview
 
 ## 시험
 
-- `npm test` — `tests/unit/*.test.mjs`. 실제 도구가 만든 고정 자료(`tests/fixtures`)와 결과를 맞춘다: keytool·OpenSSL 이 만든 키스토어, jasypt(Java) 암호문, JDK 8~25 GC 로그(앞뒤만 잘라 둠), PostgreSQL·MySQL·MariaDB EXPLAIN 출력, protoc --decode_raw 결과, JSONPath 공식 적합성 시험(BSD-2, `tests/fixtures/jsonpath/LICENSE`) 등. 일부 시험은 `openssl`·`python3` 을 부른다. CI 에서도 빌드 전에 돈다.
-- `npm run test:docker` — `tests/docker`. Docker 로 실제 프로그램에 넣어 본다: 저장한 키스토어를 keytool(Java 8·17·21·25)로 열기, 만든 nginx 설정을 nginx -t 와 curl 로 확인, 암호화한 값을 jasypt 1.9.3(Java 8·21)으로 풀기. 필요한 이미지: `eclipse-temurin:{8,17,21,25}-jre`, `nginx:alpine`, `nginx:1.24-alpine`, `jmalloc/echo-server`, `curlimages/curl`. 몇 분 걸린다.
-- 고정 자료를 다시 만드는 스크립트: `tests/fixtures/keystore/make.sh`, `tests/fixtures/jasypt/vectors.sh`, `tests/fixtures/protobuf/fuzz.py`, `tests/fixtures/explain/*-schema.sql`, `tests/fixtures/gc/*.java`.
+- `npm test` — `tests/unit/*.test.mjs`. 실제 도구가 만든 고정 자료(`tests/fixtures`)와 결과를 맞춘다: keytool·OpenSSL 이 만든 키스토어, jasypt(Java) 암호문, JDK 8~25 GC 로그(앞뒤만 잘라 둠), PostgreSQL·MySQL·MariaDB EXPLAIN 출력, protoc --decode_raw 결과, JSONPath 공식 적합성 시험(BSD-2, `tests/fixtures/jsonpath/LICENSE`) 등. 한글 문서는 hwplib·hwpxlib(Apache-2.0)의 시험 파일과 직접 만든 HWPX(`tests/fixtures/hwp`)로 본다. 일부 시험은 `openssl`·`python3` 을 부른다. CI 에서도 빌드 전에 돈다.
+- `npm run test:docker` — `tests/docker`. Docker 로 실제 프로그램에 넣어 본다: 저장한 키스토어를 keytool(Java 8·17·21·25)로 열기, 만든 nginx 설정을 nginx -t 와 curl 로 확인, 암호화한 값을 jasypt 1.9.3(Java 8·21)으로 풀기. hwplib·hwpxlib 의 나머지 시험 파일(다른 회사 로고·사진·실제 공고문이 들어 있어 저장소에 넣지 않음)을 커밋 고정 주소에서 받아(SHA-256 확인) 표·수식·그림·배포용 문서 처리 확인 — 이것만 Docker 없이 인터넷이 필요. 필요한 이미지: `eclipse-temurin:{8,17,21,25}-jre`, `nginx:alpine`, `nginx:1.24-alpine`, `jmalloc/echo-server`, `curlimages/curl`. 몇 분 걸린다.
+- 고정 자료를 다시 만드는 스크립트: `tests/fixtures/keystore/make.sh`, `tests/fixtures/jasypt/vectors.sh`, `tests/fixtures/protobuf/fuzz.py`, `tests/fixtures/explain/*-schema.sql`, `tests/fixtures/gc/*.java`, `tests/fixtures/hwp/make-report.mjs`.
 
 ## 배포 (GitHub Pages)
 
