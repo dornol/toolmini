@@ -1,0 +1,11 @@
+$ ssh -vvv app@nosuch.example.invalid
+OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 19: include /etc/ssh/ssh_config.d/*.conf matched no files
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts' -> '/root/.ssh/known_hosts'
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts2' -> '/root/.ssh/known_hosts2'
+debug2: resolving "nosuch.example.invalid" port 22
+debug3: resolve_host: lookup nosuch.example.invalid:22
+ssh: Could not resolve hostname nosuch.example.invalid: Name or service not known

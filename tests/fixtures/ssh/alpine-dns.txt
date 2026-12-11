@@ -1,0 +1,12 @@
+$ ssh -vvv app@nosuch.example.invalid
+debug1: OpenSSH_10.0p2, OpenSSL 3.5.9 29 Sep 2026
+debug3: Running on Linux 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64
+debug3: Started with: ssh -o BatchMode=yes -vvv app@nosuch.example.invalid
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 22: include /etc/ssh/ssh_config.d/*.conf matched no files
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts' -> '/root/.ssh/known_hosts'
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts2' -> '/root/.ssh/known_hosts2'
+debug2: resolving "nosuch.example.invalid" port 22
+debug3: resolve_host: lookup nosuch.example.invalid:22
+ssh: Could not resolve hostname nosuch.example.invalid: Name does not resolve

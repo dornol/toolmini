@@ -46,6 +46,7 @@
 | `/curl` | curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기 | - |
 | `/http` | HTTP 상태 코드(Spring 6·7 `HttpStatus` 상수, 그 코드가 되는 예외, nginx·Cloudflare·ALB 코드), 헤더 레퍼런스(`HttpHeaders` 상수), CORS 점검(사전 요청 여부·실패 원인·고치는 법·Spring 설정·재현 curl) | - |
 | `/ip` | IPv4·IPv6 CIDR 범위·넷마스크, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합 | - |
+| `/ssh` | SSH 연결 분석: `ssh -v`·`-vv`·`-vvv` 출력(OpenSSH 리눅스·macOS·Windows) → 이름 풀기·TCP 연결·버전 교환·키 교환·호스트 키 확인·인증·세션 단계별 통과/실패/로그 끝남(응답 대기 중 복사)/도달 못함 흐름도, 단계마다 근거 원본 줄 펼치기. 진단은 로그에서 확인한 사실과 추정 원인·확인 명령을 나눠 적음: DNS·거부·시간 초과, 배너 전 끊김(fail2ban·PerSourcePenalties), 알고리즘 불일치(양쪽 제안 비교), 호스트 키 바뀜·모름, 공개 키 거부·키 파일 권한·RSA SHA-1·시도 횟수 초과, 점프 호스트(-J·ProxyCommand)의 두 ssh 출력을 호스트별로 나눠 보기(-J 가 -i 를 넘기지 않음, 포워딩 꺼짐). 여러 번 실행한 출력 나누기, 호스트·IP·계정·지문 가리기와 가린 로그 복사. PuTTY 출력은 지원하지 않음 | - |
 | `/docker` | docker run ↔ compose 변환, Dockerfile 점검(BuildKit `--check` 규칙 + 모범 사례), Spring Boot Dockerfile·`.dockerignore` 만들기(Gradle·Maven, 층 나눈 jar, CDS), 컨테이너 메모리·CPU에서 JVM 힙·GC 계산과 Paketo 메모리 계산기, compose → Kubernetes 매니페스트 | yaml |
 | `/nginx` | nginx 리버스 프록시 설정 만들기: upstream(여러 대·least_conn·ip_hash·keepalive), HTTPS(인증서 파일·Let's Encrypt), HTTP→HTTPS, HTTP/2(1.25.1+ `http2 on`·이전 버전 문법), HSTS, WebSocket(경로 지정), X-Forwarded 헤더, 업로드 크기·타임아웃, 초당 요청 제한(429), gzip·보안 헤더(location 상속 문제 처리), SPA + API, 정적 파일. Spring forward-headers·multipart 설정과 주의점. nginx 1.24·1.31 에서 nginx -t 와 실제 요청으로 검증 | - |
 | `/stacktrace` | 스택트레이스: 로그에 섞인 예외 찾기·같은 예외 묶기, 근본 원인부터 보기(`... n more` 채움), 라이브러리 줄 접기·재귀 묶기, 흔한 예외(JPA·Spring·Jackson·커넥션 풀·TLS·OOM 등)의 원인 설명. 스레드 덤프(jstack·jcmd·kill -3·actuator 텍스트/JSON): 데드락(synchronized·ReentrantLock), 락 경합, 같은 스택 묶기, 스레드 풀, HikariCP·Tomcat·외부 응답 대기 힌트, 여러 덤프 비교(멈춘 스레드·CPU) | - |
@@ -69,7 +70,7 @@ npm run preview
 
 - `npm test` — `tests/unit/*.test.mjs`. 실제 도구가 만든 고정 자료(`tests/fixtures`)와 결과를 맞춘다: keytool·OpenSSL 이 만든 키스토어, jasypt(Java) 암호문, JDK 8~25 GC 로그(앞뒤만 잘라 둠), PostgreSQL·MySQL·MariaDB EXPLAIN 출력, protoc --decode_raw 결과, JSONPath 공식 적합성 시험(BSD-2, `tests/fixtures/jsonpath/LICENSE`) 등. 한글 문서는 hwplib·hwpxlib(Apache-2.0)의 시험 파일과 직접 만든 HWPX(`tests/fixtures/hwp`)로 본다. 일부 시험은 `openssl`·`python3` 을 부른다. CI 에서도 빌드 전에 돈다.
 - `npm run test:docker` — `tests/docker`. Docker 로 실제 프로그램에 넣어 본다: 저장한 키스토어를 keytool(Java 8·17·21·25)로 열기, 만든 nginx 설정을 nginx -t 와 curl 로 확인, 암호화한 값을 jasypt 1.9.3(Java 8·21)으로 풀기. hwplib·hwpxlib 의 나머지 시험 파일(다른 회사 로고·사진·실제 공고문이 들어 있어 저장소에 넣지 않음)을 커밋 고정 주소에서 받아(SHA-256 확인) 표·수식·그림·배포용 문서 처리 확인 — 이것만 Docker 없이 인터넷이 필요. 필요한 이미지: `eclipse-temurin:{8,17,21,25}-jre`, `nginx:alpine`, `nginx:1.24-alpine`, `jmalloc/echo-server`, `curlimages/curl`. 몇 분 걸린다.
-- 고정 자료를 다시 만드는 스크립트: `tests/fixtures/keystore/make.sh`, `tests/fixtures/jasypt/vectors.sh`, `tests/fixtures/protobuf/fuzz.py`, `tests/fixtures/explain/*-schema.sql`, `tests/fixtures/gc/*.java`, `tests/fixtures/hwp/make-report.mjs`.
+- 고정 자료를 다시 만드는 스크립트: `tests/fixtures/ssh/make.sh`(Docker 로 OpenSSH 8.2·9.6·alpine 클라이언트와 상황별 sshd 를 띄워 `ssh -vvv` 출력 64개, 이 컴퓨터의 ssh 출력도), `tests/fixtures/keystore/make.sh`, `tests/fixtures/jasypt/vectors.sh`, `tests/fixtures/protobuf/fuzz.py`, `tests/fixtures/explain/*-schema.sql`, `tests/fixtures/gc/*.java`, `tests/fixtures/hwp/make-report.mjs`.
 
 ## 배포 (GitHub Pages)
 

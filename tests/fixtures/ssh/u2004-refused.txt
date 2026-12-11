@@ -1,0 +1,11 @@
+$ ssh -vvv -p 2222 app@ssh.example.test
+OpenSSH_8.2p1 Ubuntu-4ubuntu0.13, OpenSSL 1.1.1f  31 Mar 2020
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 19: include /etc/ssh/ssh_config.d/*.conf matched no files
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug2: resolving "ssh.example.test" port 2222
+debug2: ssh_connect_direct
+debug1: Connecting to ssh.example.test [172.19.0.2] port 2222.
+debug1: connect to address 172.19.0.2 port 2222: Connection refused
+ssh: connect to host ssh.example.test port 2222: Connection refused

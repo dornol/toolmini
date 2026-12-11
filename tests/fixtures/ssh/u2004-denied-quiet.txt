@@ -1,0 +1,3 @@
+$ ssh -i /root/.ssh/other1 -o IdentitiesOnly=yes app@ssh.example.test true
+Warning: Permanently added the ECDSA host key for IP address '172.19.0.2' to the list of known hosts.
+app@ssh.example.test: Permission denied (publickey,password,keyboard-interactive).

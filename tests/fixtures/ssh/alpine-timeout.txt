@@ -1,0 +1,17 @@
+$ ssh -vvv -o ConnectTimeout=3 app@10.255.255.1
+debug1: OpenSSH_10.0p2, OpenSSL 3.5.9 29 Sep 2026
+debug3: Running on Linux 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64
+debug3: Started with: ssh -o BatchMode=yes -vvv -o ConnectTimeout=3 app@10.255.255.1
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 22: include /etc/ssh/ssh_config.d/*.conf matched no files
+debug2: resolve_canonicalize: hostname 10.255.255.1 is address
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts' -> '/root/.ssh/known_hosts'
+debug3: expanded UserKnownHostsFile '~/.ssh/known_hosts2' -> '/root/.ssh/known_hosts2'
+debug3: channel_clear_timeouts: clearing
+debug3: ssh_connect_direct: entering
+debug1: Connecting to 10.255.255.1 [10.255.255.1] port 22.
+debug3: set_sock_tos: set socket 3 IP_TOS 0x48
+debug2: fd 3 setting O_NONBLOCK
+debug1: connect to address 10.255.255.1 port 22: Operation timed out
+ssh: connect to host 10.255.255.1 port 22: Operation timed out

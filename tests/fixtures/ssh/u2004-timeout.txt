@@ -1,0 +1,12 @@
+$ ssh -vvv -o ConnectTimeout=3 app@10.255.255.1
+OpenSSH_8.2p1 Ubuntu-4ubuntu0.13, OpenSSL 1.1.1f  31 Mar 2020
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 19: include /etc/ssh/ssh_config.d/*.conf matched no files
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+debug2: resolve_canonicalize: hostname 10.255.255.1 is address
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug2: ssh_connect_direct
+debug1: Connecting to 10.255.255.1 [10.255.255.1] port 22.
+debug2: fd 3 setting O_NONBLOCK
+debug1: connect to address 10.255.255.1 port 22: Connection timed out
+ssh: connect to host 10.255.255.1 port 22: Connection timed out

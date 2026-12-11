@@ -1,0 +1,28 @@
+$ ssh -vvv app@nosuch.example.invalid
+debug1: OpenSSH_10.5p1, LibreSSL 3.3.6
+debug3: Running on Darwin 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041 arm64
+debug3: Started with: ssh -F /dev/null -o BatchMode=yes -o UserKnownHostsFile=/Users/app/.ssh/known_hosts -o GlobalKnownHostsFile=/dev/null -vvv app@nosuch.example.invalid
+debug1: Reading configuration data /dev/null
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug1: Authenticator provider $SSH_SK_PROVIDER did not resolve; disabling
+debug1: no pubkey loaded from /Users/app/.ssh/id_rsa
+debug1: identity file /Users/app/.ssh/id_rsa type -1
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_rsa
+debug1: no pubkey loaded from /Users/app/.ssh/id_ecdsa
+debug1: identity file /Users/app/.ssh/id_ecdsa type -1
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_ecdsa
+debug1: no pubkey loaded from /Users/app/.ssh/id_ecdsa_sk
+debug1: identity file /Users/app/.ssh/id_ecdsa_sk type -1
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_ecdsa_sk
+debug1: loaded pubkey from /Users/app/.ssh/id_ed25519: ED25519 SHA256:52e/N+WYtEarUxHNBr5iapSCgNLHA8XfgF/O2jl6FMY
+debug1: identity file /Users/app/.ssh/id_ed25519 type 2
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_ed25519
+debug1: no pubkey loaded from /Users/app/.ssh/id_ed25519_sk
+debug1: identity file /Users/app/.ssh/id_ed25519_sk type -1
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_ed25519_sk
+debug1: no pubkey loaded from /Users/app/.ssh/id_mldsa44_ed25519
+debug1: identity file /Users/app/.ssh/id_mldsa44_ed25519 type -1
+debug1: no identity pubkey loaded from /Users/app/.ssh/id_mldsa44_ed25519
+debug3: channel_clear_timeouts: clearing
+debug1: Connecting to nosuch.example.invalid port 22.
+ssh: Could not resolve hostname nosuch.example.invalid: nodename nor servname provided, or not known

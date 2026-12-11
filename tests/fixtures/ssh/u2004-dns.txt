@@ -1,0 +1,8 @@
+$ ssh -vvv app@nosuch.example.invalid
+OpenSSH_8.2p1 Ubuntu-4ubuntu0.13, OpenSSL 1.1.1f  31 Mar 2020
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 19: include /etc/ssh/ssh_config.d/*.conf matched no files
+debug1: /etc/ssh/ssh_config line 21: Applying options for *
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+debug2: resolving "nosuch.example.invalid" port 22
+ssh: Could not resolve hostname nosuch.example.invalid: Name or service not known

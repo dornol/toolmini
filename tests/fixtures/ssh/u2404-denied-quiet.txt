@@ -1,0 +1,2 @@
+$ ssh -i /root/.ssh/other1 -o IdentitiesOnly=yes app@ssh.example.test true
+app@ssh.example.test: Permission denied (publickey,password,keyboard-interactive).
