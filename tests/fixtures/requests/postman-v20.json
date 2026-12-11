@@ -1,0 +1,28 @@
+{
+	"info": {
+		"name": "Legacy v2.0",
+		"_postman_id": "7d8e2a40-6c0b-4b51-8d1a-1f0c2b3a4d5e",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Ping",
+			"request": {
+				"url": "https://legacy.example.test/ping?x=1",
+				"method": "GET",
+				"header": "Accept: text/plain\nX-Trace: abc",
+				"auth": { "type": "bearer", "bearer": { "token": "v20-token" } }
+			},
+			"response": []
+		},
+		{
+			"name": "Basic v2.0",
+			"request": {
+				"url": "https://legacy.example.test/basic",
+				"method": "GET",
+				"auth": { "type": "basic", "basic": { "username": "u", "password": "p" } }
+			},
+			"response": []
+		}
+	]
+}

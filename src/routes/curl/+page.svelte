@@ -4,12 +4,25 @@
 	import { isCurlVerbose } from '#lib/curlv.js';
 	import { onMount } from 'svelte';
 	import Verbose from './Verbose.svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 
 	let tab = $state<'convert' | 'verbose'>('convert');
 	let vtext = $state('');
 	onMount(() => {
 		if (location.hash === '#verbose') tab = 'verbose';
+		// API 요청 모음에서 "변환 도구에서 열기"
+		const inc = sessionStorage.getItem('curl-incoming');
+		if (inc) {
+			sessionStorage.removeItem('curl-incoming');
+			input = inc;
+			tab = 'convert';
+		}
 	});
+	function saveToRequests() {
+		sessionStorage.setItem('requests-incoming', parsed?.ok ? C.toCurl(parsed.req) : input);
+		goto(resolve('/requests'));
+	}
 	function setTab(t: 'convert' | 'verbose') {
 		tab = t;
 		history.replaceState(null, '', t === 'verbose' ? '#verbose' : location.pathname + location.search);
@@ -73,7 +86,10 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 class="font-semibold">입력</h2>
 				{#if parsed?.ok}<span class="badge badge-soft badge-primary" id="in-kind">{KIND_LABEL[parsed.kind]}</span>{/if}
-				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (input = '')}>지우기</button>
+				<span class="ml-auto flex gap-1">
+					{#if parsed?.ok}<button class="btn btn-xs btn-soft" onclick={saveToRequests} title="API 요청 모음에 이 요청을 저장하고 폼으로 편집">요청 모음에 저장</button>{/if}
+					<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (input = '')}>지우기</button>
+				</span>
 			</div>
 			<textarea
 				id="curl-input"

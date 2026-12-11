@@ -1,0 +1,15 @@
+{
+	"_type": "export",
+	"__export_format": 4,
+	"__export_date": "2026-12-01T00:00:00.000Z",
+	"__export_source": "insomnia.desktop.app:v2023.5.8",
+	"resources": [
+		{ "_id": "wrk_1", "parentId": null, "_type": "workspace", "name": "Insomnia Shop", "description": "" },
+		{ "_id": "env_base", "parentId": "wrk_1", "_type": "environment", "name": "Base Environment", "data": { "baseUrl": "https://api.example.test" } },
+		{ "_id": "env_dev", "parentId": "env_base", "_type": "environment", "name": "Dev", "data": { "baseUrl": "http://localhost:8080", "token": "dev-token" } },
+		{ "_id": "fld_1", "parentId": "wrk_1", "_type": "request_group", "name": "Items", "metaSortKey": 1 },
+		{ "_id": "req_1", "parentId": "fld_1", "_type": "request", "name": "List items", "method": "GET", "url": "{{ _.baseUrl }}/items", "parameters": [{ "name": "page", "value": "1" }, { "name": "debug", "value": "1", "disabled": true }], "headers": [{ "name": "Accept", "value": "application/json" }], "body": {}, "authentication": { "type": "bearer", "token": "{{ _.token }}" }, "metaSortKey": 2 },
+		{ "_id": "req_2", "parentId": "fld_1", "_type": "request", "name": "Create item", "method": "POST", "url": "{{ _.baseUrl }}/items", "parameters": [], "headers": [{ "name": "Content-Type", "value": "application/json" }], "body": { "mimeType": "application/json", "text": "{\"name\":\"키보드\"}" }, "authentication": {}, "metaSortKey": 1 },
+		{ "_id": "req_3", "parentId": "wrk_1", "_type": "request", "name": "Login", "method": "POST", "url": "{{ _.baseUrl }}/login", "parameters": [], "headers": [{ "name": "Content-Type", "value": "application/x-www-form-urlencoded" }], "body": { "mimeType": "application/x-www-form-urlencoded", "params": [{ "name": "user", "value": "demo" }, { "name": "pass", "value": "{% response 'body', 'req_x', 'b64::JC50b2tlbg==::46b' %}" }] }, "authentication": { "type": "basic", "username": "a", "password": "b" }, "metaSortKey": 3 }
+	]
+}

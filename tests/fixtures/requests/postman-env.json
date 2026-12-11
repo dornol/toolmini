@@ -1,0 +1,12 @@
+{
+	"id": "2a4b6c8d-1e2f-4a5b-9c8d-7e6f5a4b3c2d",
+	"name": "Staging",
+	"values": [
+		{ "key": "baseUrl", "value": "https://stg.example.test", "type": "default", "enabled": true },
+		{ "key": "token", "value": "stg-token", "type": "secret", "enabled": true },
+		{ "key": "unused", "value": "x", "type": "default", "enabled": false }
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-01T00:00:00.000Z",
+	"_postman_exported_using": "Postman/11.0.0"
+}

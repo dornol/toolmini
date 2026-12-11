@@ -1,0 +1,130 @@
+{
+	"info": {
+		"_postman_id": "0b7c6a54-1f3e-4f43-9a1e-2f6f1e3c9a10",
+		"name": "Shop API",
+		"description": "시험용 모음 (Postman Collection v2.1 형식으로 손으로 작성)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+	"event": [{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.environment.set('ts', Date.now());"] } }],
+	"variable": [
+		{ "key": "baseUrl", "value": "https://api.example.test" },
+		{ "key": "apiKey", "value": "k-123", "type": "string" }
+	],
+	"item": [
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "List orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "X-Debug", "value": "1", "disabled": true }
+						],
+						"url": {
+							"raw": "{{baseUrl}}/v1/orders?status=paid&page=1",
+							"host": ["{{baseUrl}}"],
+							"path": ["v1", "orders"],
+							"query": [
+								{ "key": "status", "value": "paid" },
+								{ "key": "page", "value": "1" },
+								{ "key": "sort", "value": "createdAt,desc", "disabled": true }
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get order",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/v1/orders/:orderId",
+							"host": ["{{baseUrl}}"],
+							"path": ["v1", "orders", ":orderId"],
+							"variable": [{ "key": "orderId", "value": "42" }]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create order",
+					"event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201', () => pm.response.to.have.status(201));"] } }],
+					"request": {
+						"method": "POST",
+						"header": [{ "key": "Content-Type", "value": "application/json" }],
+						"body": { "mode": "raw", "raw": "{\n  \"item\": \"키보드\",\n  \"qty\": 2\n}", "options": { "raw": { "language": "json" } } },
+						"url": { "raw": "{{baseUrl}}/v1/orders", "host": ["{{baseUrl}}"], "path": ["v1", "orders"] }
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"auth": { "type": "noauth" },
+			"item": [
+				{
+					"name": "Login (form)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": { "mode": "urlencoded", "urlencoded": [{ "key": "username", "value": "demo" }, { "key": "password", "value": "{{password}}" }, { "key": "remember", "value": "1", "disabled": true }] },
+						"url": "{{baseUrl}}/auth/login"
+					},
+					"response": []
+				},
+				{
+					"name": "Basic",
+					"request": {
+						"auth": { "type": "basic", "basic": [{ "key": "username", "value": "admin", "type": "string" }, { "key": "password", "value": "s3cret", "type": "string" }] },
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/admin/health"
+					},
+					"response": []
+				},
+				{
+					"name": "OAuth2 token",
+					"request": {
+						"auth": { "type": "oauth2", "oauth2": [{ "key": "accessToken", "value": "at-xyz", "type": "string" }, { "key": "grant_type", "value": "client_credentials", "type": "string" }] },
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/me"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Upload",
+			"request": {
+				"auth": { "type": "apikey", "apikey": [{ "key": "key", "value": "X-API-Key", "type": "string" }, { "key": "value", "value": "{{apiKey}}", "type": "string" }, { "key": "in", "value": "header", "type": "string" }] },
+				"method": "POST",
+				"header": [],
+				"body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "/tmp/report.pdf" }, { "key": "note", "value": "월간 보고서", "type": "text" }] },
+				"url": "{{baseUrl}}/v1/files"
+			},
+			"protocolProfileBehavior": { "followRedirects": false, "strictSSL": false },
+			"response": []
+		},
+		{
+			"name": "Raw file",
+			"request": { "method": "PUT", "header": [], "body": { "mode": "file", "file": { "src": "./data.bin" } }, "url": "{{baseUrl}}/v1/blobs/1" },
+			"response": []
+		},
+		{
+			"name": "GraphQL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": { "mode": "graphql", "graphql": { "query": "query { me { id } }", "variables": "{\"a\":1}" } },
+				"url": "{{baseUrl}}/graphql"
+			},
+			"response": []
+		}
+	]
+}
