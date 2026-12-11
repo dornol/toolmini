@@ -1,0 +1,30 @@
+$ curl -v http://app.example.test/old
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.3:80...
+* TCP_NODELAY set
+* Connected to app.example.test (172.19.0.3) port 80 (#0)
+> GET /old HTTP/1.1
+> Host: app.example.test
+> User-Agent: curl/7.68.0
+> Accept: */*
+> 
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 301 Moved Permanently
+< Server: nginx/1.31.11
+< Date: Fri, 11 Dec 2026 03:35:55 GMT
+< Content-Type: text/html
+< Content-Length: 170
+< Connection: keep-alive
+< Location: https://app.example.test/old
+< 
+{ [170 bytes data]
+100   170  100   170    0     0   166k      0 --:--:-- --:--:-- --:--:--  166k
+* Connection #0 to host app.example.test left intact
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>

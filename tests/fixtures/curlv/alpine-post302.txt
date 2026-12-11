@@ -1,0 +1,108 @@
+$ curl -vL --cacert /pki/root.pem -d a=1 https://app.example.test/form
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host app.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.3
+*   Trying 172.19.0.3:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1562 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+* Connected to app.example.test (172.19.0.3) port 443
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/form
+* [HTTP/2] [1] [:method: POST]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /form]
+* [HTTP/2] [1] [user-agent: curl/8.14.1]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [content-length: 3]
+* [HTTP/2] [1] [content-type: application/x-www-form-urlencoded]
+} [5 bytes data]
+> POST /form HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.14.1
+> Accept: */*
+> Content-Length: 3
+> Content-Type: application/x-www-form-urlencoded
+> 
+} [3 bytes data]
+* upload completely sent off: 3 bytes
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:06 GMT
+< content-type: text/html
+< content-length: 146
+* Need to rewind upload for next request
+< location: https://app.example.test/done
+* Ignoring the response-body
+* setting size while ignoring
+< 
+{ [5 bytes data]
+100   149  100   146  100     3  30259    621 --:--:-- --:--:-- --:--:-- 37250
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/done'
+{ [5 bytes data]
+* Re-using existing https: connection with host app.example.test
+* [HTTP/2] [3] OPENED stream for https://app.example.test/done
+* [HTTP/2] [3] [:method: GET]
+* [HTTP/2] [3] [:scheme: https]
+* [HTTP/2] [3] [:authority: app.example.test]
+* [HTTP/2] [3] [:path: /done]
+* [HTTP/2] [3] [user-agent: curl/8.14.1]
+* [HTTP/2] [3] [accept: */*]
+} [5 bytes data]
+> GET /done HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.14.1
+> Accept: */*
+> 
+* Request completely sent off
+{ [5 bytes data]
+< HTTP/2 200 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:06 GMT
+< content-type: text/plain
+< content-length: 9
+< 
+{ [9 bytes data]
+100     9  100     9    0     0   1746      0 --:--:-- --:--:-- --:--:--  1746
+* Connection #0 to host app.example.test left intact
+done GET

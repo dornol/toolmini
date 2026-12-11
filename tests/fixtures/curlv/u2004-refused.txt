@@ -1,0 +1,10 @@
+$ curl -v http://app.example.test:9999/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.3:9999...
+* TCP_NODELAY set
+* connect to 172.19.0.3 port 9999 failed: Connection refused
+* Failed to connect to app.example.test port 9999: Connection refused
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0
+curl: (7) Failed to connect to app.example.test port 9999: Connection refused

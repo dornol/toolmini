@@ -1,0 +1,63 @@
+$ curl -v --connect-to app.example.test:443:127.0.0.1:28443 --connect-to api.example.test:443:127.0.0.1:28443 --connect-to app.example.test:80:127.0.0.1:28080 --connect-to app.example.test:8080:127.0.0.1:28081 --cacert /tmp/pki/root.pem https://app.example.test/missing
+* Connecting to hostname: 127.0.0.1
+* Connecting to port: 28443
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:28443...
+* Connected to 127.0.0.1 (127.0.0.1) port 28443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [321 bytes data]
+*  CAfile: /tmp/pki/root.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [41 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [78 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/missing
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /missing]
+* [HTTP/2] [1] [user-agent: curl/8.7.1]
+* [HTTP/2] [1] [accept: */*]
+> GET /missing HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/2 404 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:15 GMT
+< content-type: text/html
+< content-length: 154
+< 
+{ [154 bytes data]
+100   154  100   154    0     0  59597      0 --:--:-- --:--:-- --:--:-- 77000
+* Connection #0 to host 127.0.0.1 left intact
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>

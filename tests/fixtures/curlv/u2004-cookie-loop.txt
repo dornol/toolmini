@@ -1,0 +1,166 @@
+$ curl -vL --max-redirs 4 --cacert /pki/root.pem https://app.example.test/login
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.3:443...
+* TCP_NODELAY set
+* Connected to app.example.test (172.19.0.3) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+* successfully set certificate verify locations:
+*   CAfile: /pki/root.pem
+  CApath: /etc/ssl/certs
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+* ALPN, server accepted to use h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+* Using HTTP2, server supports multi-use
+* Connection state changed (HTTP/2 confirmed)
+* Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+} [5 bytes data]
+* Using Stream ID: 1 (easy handle 0xaaaaf3088e80)
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> user-agent: curl/7.68.0
+> accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+* Connection state changed (MAX_CONCURRENT_STREAMS == 128)!
+} [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:56 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+{ [5 bytes data]
+* Ignoring the response-body
+{ [146 bytes data]
+100   146  100   146    0     0  73000      0 --:--:-- --:--:-- --:--:-- 73000
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/home'
+* Found bundle for host app.example.test: 0xaaaaf30818a0 [can multiplex]
+* Re-using existing connection! (#0) with host app.example.test
+* Connected to app.example.test (172.19.0.3) port 443 (#0)
+* Using Stream ID: 3 (easy handle 0xaaaaf3088e80)
+} [5 bytes data]
+> GET /home HTTP/2
+> Host: app.example.test
+> user-agent: curl/7.68.0
+> accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:56 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/login
+< 
+* Ignoring the response-body
+{ [146 bytes data]
+100   146  100   146    0     0  48666      0 --:--:-- --:--:-- --:--:-- 48666
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/login'
+* Found bundle for host app.example.test: 0xaaaaf30818a0 [can multiplex]
+* Re-using existing connection! (#0) with host app.example.test
+* Connected to app.example.test (172.19.0.3) port 443 (#0)
+* Using Stream ID: 5 (easy handle 0xaaaaf3088e80)
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> user-agent: curl/7.68.0
+> accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:56 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+* Ignoring the response-body
+{ [146 bytes data]
+100   146  100   146    0     0  48666      0 --:--:-- --:--:-- --:--:-- 48666
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/home'
+* Found bundle for host app.example.test: 0xaaaaf30818a0 [can multiplex]
+* Re-using existing connection! (#0) with host app.example.test
+* Connected to app.example.test (172.19.0.3) port 443 (#0)
+* Using Stream ID: 7 (easy handle 0xaaaaf3088e80)
+} [5 bytes data]
+> GET /home HTTP/2
+> Host: app.example.test
+> user-agent: curl/7.68.0
+> accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:56 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/login
+< 
+* Ignoring the response-body
+{ [146 bytes data]
+100   146  100   146    0     0  36500      0 --:--:-- --:--:-- --:--:-- 36500
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/login'
+* Found bundle for host app.example.test: 0xaaaaf30818a0 [can multiplex]
+* Re-using existing connection! (#0) with host app.example.test
+* Connected to app.example.test (172.19.0.3) port 443 (#0)
+* Using Stream ID: 9 (easy handle 0xaaaaf3088e80)
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> user-agent: curl/7.68.0
+> accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:56 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+* Ignoring the response-body
+{ [146 bytes data]
+100   146  100   146    0     0  36500      0 --:--:-- --:--:-- --:--:-- 36500
+* Connection #0 to host app.example.test left intact
+* Maximum (4) redirects followed
+curl: (47) Maximum (4) redirects followed

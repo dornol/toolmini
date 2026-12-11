@@ -1,0 +1,106 @@
+$ curl -vL -c cookies.txt --cacert /pki/root.pem https://app.example.test/login
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host app.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.3
+*   Trying 172.19.0.3:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1562 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+* Connected to app.example.test (172.19.0.3) port 443
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/login
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /login]
+* [HTTP/2] [1] [user-agent: curl/8.14.1]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.14.1
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:07 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+* Added cookie SESSION="s1" for domain app.example.test, path /, expire 0
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+* Ignoring the response-body
+* setting size while ignoring
+< 
+{ [5 bytes data]
+* abort upload
+100   146  100   146    0     0  35531      0 --:--:-- --:--:-- --:--:-- 48666
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/home'
+* Re-using existing https: connection with host app.example.test
+* [HTTP/2] [3] OPENED stream for https://app.example.test/home
+* [HTTP/2] [3] [:method: GET]
+* [HTTP/2] [3] [:scheme: https]
+* [HTTP/2] [3] [:authority: app.example.test]
+* [HTTP/2] [3] [:path: /home]
+* [HTTP/2] [3] [user-agent: curl/8.14.1]
+* [HTTP/2] [3] [accept: */*]
+* [HTTP/2] [3] [cookie: SESSION=s1]
+} [5 bytes data]
+> GET /home HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.14.1
+> Accept: */*
+> Cookie: SESSION=s1
+> 
+home
+{ [5 bytes data]
+< HTTP/2 200 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:07 GMT
+< content-type: text/plain
+< content-length: 5
+< 
+{ [5 bytes data]
+* abort upload
+{ [0 bytes data]
+100     5  100     5    0     0   1151      0 --:--:-- --:--:-- --:--:--  1151
+* Connection #0 to host app.example.test left intact

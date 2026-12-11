@@ -1,0 +1,151 @@
+$ curl -vL --cacert /pki/root.pem -H 'Authorization: Bearer test-token' https://app.example.test/api-move
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host app.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.3
+*   Trying 172.19.0.3:443...
+* Connected to app.example.test (172.19.0.3) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/api-move
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /api-move]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [authorization: Bearer test-token]
+} [5 bytes data]
+> GET /api-move HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Authorization: Bearer test-token
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://api.example.test/v1
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  44162      0 --:--:-- --:--:-- --:--:-- 48666
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://api.example.test/v1'
+* Host api.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.3
+*   Trying 172.19.0.3:443...
+* Connected to api.example.test (172.19.0.3) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [80 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "api.example.test" matched cert's "api.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+} [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://api.example.test/v1
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: api.example.test]
+* [HTTP/2] [1] [:path: /v1]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /v1 HTTP/2
+> Host: api.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [265 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+< HTTP/2 401 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 180
+< www-authenticate: Bearer realm="api"
+< 
+{ [180 bytes data]
+100   180  100   180    0     0  32473      0 --:--:-- --:--:-- --:--:-- 32473
+* Connection #1 to host api.example.test left intact
+<html>
+<head><title>401 Authorization Required</title></head>
+<body>
+<center><h1>401 Authorization Required</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>

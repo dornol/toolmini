@@ -1,0 +1,185 @@
+$ curl -vL --max-redirs 4 --cacert /pki/root.pem https://app.example.test/login
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host app.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.3
+*   Trying 172.19.0.3:443...
+* Connected to app.example.test (172.19.0.3) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / id-ecPublicKey
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* old SSL session ID is stale, removing
+{ [5 bytes data]
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/login
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /login]
+* [HTTP/2] [1] [user-agent: curl/8.5.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  33129      0 --:--:-- --:--:-- --:--:-- 36500
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/home'
+* Found bundle for host: 0xaaaacd703990 [can multiplex]
+* Re-using existing connection with host app.example.test
+* [HTTP/2] [3] OPENED stream for https://app.example.test/home
+* [HTTP/2] [3] [:method: GET]
+* [HTTP/2] [3] [:scheme: https]
+* [HTTP/2] [3] [:authority: app.example.test]
+* [HTTP/2] [3] [:path: /home]
+* [HTTP/2] [3] [user-agent: curl/8.5.0]
+* [HTTP/2] [3] [accept: */*]
+} [5 bytes data]
+> GET /home HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/login
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  30762      0 --:--:-- --:--:-- --:--:-- 30762
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/login'
+* Found bundle for host: 0xaaaacd703990 [can multiplex]
+* Re-using existing connection with host app.example.test
+* [HTTP/2] [5] OPENED stream for https://app.example.test/login
+* [HTTP/2] [5] [:method: GET]
+* [HTTP/2] [5] [:scheme: https]
+* [HTTP/2] [5] [:authority: app.example.test]
+* [HTTP/2] [5] [:path: /login]
+* [HTTP/2] [5] [user-agent: curl/8.5.0]
+* [HTTP/2] [5] [accept: */*]
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  29258      0 --:--:-- --:--:-- --:--:-- 29258
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/home'
+* Found bundle for host: 0xaaaacd703990 [can multiplex]
+* Re-using existing connection with host app.example.test
+* [HTTP/2] [7] OPENED stream for https://app.example.test/home
+* [HTTP/2] [7] [:method: GET]
+* [HTTP/2] [7] [:scheme: https]
+* [HTTP/2] [7] [:authority: app.example.test]
+* [HTTP/2] [7] [:path: /home]
+* [HTTP/2] [7] [user-agent: curl/8.5.0]
+* [HTTP/2] [7] [accept: */*]
+} [5 bytes data]
+> GET /home HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/login
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  27588      0 --:--:-- --:--:-- --:--:-- 27588
+* Connection #0 to host app.example.test left intact
+* Issue another request to this URL: 'https://app.example.test/login'
+* Found bundle for host: 0xaaaacd703990 [can multiplex]
+* Re-using existing connection with host app.example.test
+* [HTTP/2] [9] OPENED stream for https://app.example.test/login
+* [HTTP/2] [9] [:method: GET]
+* [HTTP/2] [9] [:scheme: https]
+* [HTTP/2] [9] [:authority: app.example.test]
+* [HTTP/2] [9] [:path: /login]
+* [HTTP/2] [9] [user-agent: curl/8.5.0]
+* [HTTP/2] [9] [accept: */*]
+} [5 bytes data]
+> GET /login HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:35:46 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://app.example.test/home
+< set-cookie: SESSION=s1; Path=/; HttpOnly; Secure
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  26118      0 --:--:-- --:--:-- --:--:-- 26118
+* Connection #0 to host app.example.test left intact
+* Maximum (4) redirects followed
+curl: (47) Maximum (4) redirects followed

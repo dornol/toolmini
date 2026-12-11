@@ -1,0 +1,121 @@
+$ curl -vL --connect-to app.example.test:443:127.0.0.1:28443 --connect-to api.example.test:443:127.0.0.1:28443 --connect-to app.example.test:80:127.0.0.1:28080 --connect-to app.example.test:8080:127.0.0.1:28081 --cacert /tmp/pki/root.pem -H 'Authorization: Bearer test-token' https://app.example.test/api-move
+* Connecting to hostname: 127.0.0.1
+* Connecting to port: 28443
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:28443...
+* Connected to 127.0.0.1 (127.0.0.1) port 28443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [321 bytes data]
+*  CAfile: /tmp/pki/root.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [41 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/api-move
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /api-move]
+* [HTTP/2] [1] [user-agent: curl/8.7.1]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [authorization: Bearer test-token]
+> GET /api-move HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.7.1
+> Accept: */*
+> Authorization: Bearer test-token
+> 
+* Request completely sent off
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:15 GMT
+< content-type: text/html
+< content-length: 146
+< location: https://api.example.test/v1
+< 
+* Ignoring the response-body
+100   146  100   146    0     0  54436      0 --:--:-- --:--:-- --:--:-- 73000
+* Connection #0 to host 127.0.0.1 left intact
+* Issue another request to this URL: 'https://api.example.test/v1'
+* Connecting to hostname: 127.0.0.1
+* Connecting to port: 28443
+* Found bundle for host: 0x7569028720 [can multiplex]
+* Hostname 127.0.0.1 was found in DNS cache
+*   Trying 127.0.0.1:28443...
+* Connected to 127.0.0.1 (127.0.0.1) port 28443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [321 bytes data]
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [41 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "api.example.test" matched cert's "api.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://api.example.test/v1
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: api.example.test]
+* [HTTP/2] [1] [:path: /v1]
+* [HTTP/2] [1] [user-agent: curl/8.7.1]
+* [HTTP/2] [1] [accept: */*]
+> GET /v1 HTTP/2
+> Host: api.example.test
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/2 401 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:15 GMT
+< content-type: text/html
+< content-length: 180
+< www-authenticate: Bearer realm="api"
+< 
+{ [180 bytes data]
+100   180  100   180    0     0  39413      0 --:--:-- --:--:-- --:--:-- 39413
+* Connection #1 to host 127.0.0.1 left intact
+<html>
+<head><title>401 Authorization Required</title></head>
+<body>
+<center><h1>401 Authorization Required</h1></center>
+<hr><center>nginx/1.31.11</center>
+</body>
+</html>

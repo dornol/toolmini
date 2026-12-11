@@ -1,0 +1,92 @@
+$ curl -vL --connect-to app.example.test:443:127.0.0.1:28443 --connect-to api.example.test:443:127.0.0.1:28443 --connect-to app.example.test:80:127.0.0.1:28080 --connect-to app.example.test:8080:127.0.0.1:28081 --cacert /tmp/pki/root.pem -d a=1 https://app.example.test/form
+* Connecting to hostname: 127.0.0.1
+* Connecting to port: 28443
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:28443...
+* Connected to 127.0.0.1 (127.0.0.1) port 28443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [321 bytes data]
+*  CAfile: /tmp/pki/root.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [41 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [553 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [80 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=app.example.test
+*  start date: Dec 11 03:35:38 2026 GMT
+*  expire date: Jan 12 03:35:38 2028 GMT
+*  subjectAltName: host "app.example.test" matched cert's "app.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Root CA
+*  SSL certificate verify ok.
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://app.example.test/form
+* [HTTP/2] [1] [:method: POST]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: app.example.test]
+* [HTTP/2] [1] [:path: /form]
+* [HTTP/2] [1] [user-agent: curl/8.7.1]
+* [HTTP/2] [1] [accept: */*]
+* [HTTP/2] [1] [content-length: 3]
+* [HTTP/2] [1] [content-type: application/x-www-form-urlencoded]
+> POST /form HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.7.1
+> Accept: */*
+> Content-Length: 3
+> Content-Type: application/x-www-form-urlencoded
+> 
+} [3 bytes data]
+* upload completely sent off: 3 bytes
+< HTTP/2 302 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:15 GMT
+< content-type: text/html
+< content-length: 146
+* Need to rewind upload for next request
+< location: https://app.example.test/done
+< 
+* Ignoring the response-body
+100   149  100   146  100     3  52707   1083 --:--:-- --:--:-- --:--:-- 74500
+* Connection #0 to host 127.0.0.1 left intact
+* Issue another request to this URL: 'https://app.example.test/done'
+* Switch from POST to GET
+* Connecting to hostname: 127.0.0.1
+* Connecting to port: 28443
+* Found bundle for host: 0x78b1028720 [can multiplex]
+* Re-using existing connection with host app.example.test
+* [HTTP/2] [3] OPENED stream for https://app.example.test/done
+* [HTTP/2] [3] [:method: GET]
+* [HTTP/2] [3] [:scheme: https]
+* [HTTP/2] [3] [:authority: app.example.test]
+* [HTTP/2] [3] [:path: /done]
+* [HTTP/2] [3] [user-agent: curl/8.7.1]
+* [HTTP/2] [3] [accept: */*]
+> GET /done HTTP/2
+> Host: app.example.test
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+< HTTP/2 200 
+< server: nginx/1.31.11
+< date: Fri, 11 Dec 2026 03:36:15 GMT
+< content-type: text/plain
+< content-length: 9
+< 
+{ [9 bytes data]
+100     9  100     9    0     0   2710      0 --:--:-- --:--:-- --:--:--  2710
+* Connection #0 to host 127.0.0.1 left intact
+done GET

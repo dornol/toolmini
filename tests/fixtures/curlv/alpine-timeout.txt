@@ -1,0 +1,19 @@
+$ curl -v -m 3 http://hang.example.test:9000/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host hang.example.test:9000 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:9000...
+* Connected to hang.example.test (172.19.0.2) port 9000
+* using HTTP/1.x
+> GET / HTTP/1.1
+> Host: hang.example.test:9000
+> User-Agent: curl/8.14.1
+> Accept: */*
+> 
+* Request completely sent off
+  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0* Operation timed out after 3012 milliseconds with 0 bytes received
+  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0
+* closing connection #0
+curl: (28) Operation timed out after 3012 milliseconds with 0 bytes received

@@ -1,0 +1,22 @@
+$ curl -v -x http://proxy.example.test:8888 --cacert /pki/root.pem https://app.example.test:8080/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.4:8888...
+* TCP_NODELAY set
+* Connected to proxy.example.test (172.19.0.4) port 8888 (#0)
+* allocate connect buffer!
+* Establish HTTP proxy tunnel to app.example.test:8080
+> CONNECT app.example.test:8080 HTTP/1.1
+> Host: app.example.test:8080
+> User-Agent: curl/7.68.0
+> Proxy-Connection: Keep-Alive
+> 
+< HTTP/1.1 403 Access violation
+< Server: tinyproxy/1.11.2
+< Content-Type: text/html
+< Connection: close
+< 
+* Received HTTP code 403 from proxy after CONNECT
+* CONNECT phase completed!
+* Closing connection 0
+curl: (56) Received HTTP code 403 from proxy after CONNECT

@@ -1,0 +1,6 @@
+$ curl -v https://nosuch.example.invalid/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Could not resolve host: nosuch.example.invalid
+* Closing connection
+curl: (6) Could not resolve host: nosuch.example.invalid

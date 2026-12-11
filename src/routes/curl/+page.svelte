@@ -1,6 +1,19 @@
 <script lang="ts">
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/curl.js';
+	import { isCurlVerbose } from '#lib/curlv.js';
+	import { onMount } from 'svelte';
+	import Verbose from './Verbose.svelte';
+
+	let tab = $state<'convert' | 'verbose'>('convert');
+	let vtext = $state('');
+	onMount(() => {
+		if (location.hash === '#verbose') tab = 'verbose';
+	});
+	function setTab(t: 'convert' | 'verbose') {
+		tab = t;
+		history.replaceState(null, '', t === 'verbose' ? '#verbose' : location.pathname + location.search);
+	}
 
 	const SAMPLE = `curl 'https://api.example.com/v1/orders?status=paid' \\
   -H 'accept: application/json' \\
@@ -16,8 +29,9 @@
 
 	const KIND_LABEL: Record<C.InputKind, string> = { curl: 'curl', fetch: 'fetch (크롬 Copy as fetch)', http: 'HTTP 요청 원문' };
 
+	let looksVerbose = $derived(isCurlVerbose(input));
 	let parsed = $derived.by(() => {
-		if (!input.trim()) return null;
+		if (!input.trim() || looksVerbose) return null;
 		try {
 			return { ok: true as const, ...C.parseAny(input) };
 		} catch (e) {
@@ -34,12 +48,25 @@
 	});
 </script>
 
-<h1 class="page-title">curl 변환</h1>
+<h1 class="page-title">curl 변환 · -v 분석</h1>
 <p class="page-lead">
 	curl 명령을 fetch·Java HttpClient·Spring RestClient·Python requests 코드로 바꿉니다. 크롬 개발자 도구의 "Copy as cURL (bash/cmd)", "Copy as fetch", HTTP 요청 원문도 읽고,
-	거꾸로 curl로도 만듭니다.
+	거꾸로 curl로도 만듭니다. <code>curl -v</code> 출력을 붙여 넣으면 리다이렉트마다 요청·응답을 이어 그리고 어디서 왜 막혔는지 짚습니다.
 </p>
 
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" class="tab" class:tab-active={tab === 'convert'} aria-selected={tab === 'convert'} onclick={() => setTab('convert')}>명령 변환</button>
+	<button role="tab" class="tab" class:tab-active={tab === 'verbose'} aria-selected={tab === 'verbose'} onclick={() => setTab('verbose')}>curl -v 출력 분석</button>
+</div>
+
+{#if tab === 'verbose'}
+	<Verbose bind:text={vtext} />
+{:else}
+{#if looksVerbose}
+	<div role="alert" class="alert alert-info alert-soft mb-3 text-sm">
+		curl -v 출력으로 보입니다. <button class="link" onclick={() => { vtext = input; setTab('verbose'); }}>curl -v 출력 분석 탭에서 보기</button>
+	</div>
+{/if}
 <div class="grid gap-4 xl:grid-cols-2">
 	<section class="panel mb-0">
 		<div class="card-body">
@@ -98,3 +125,4 @@
 		</div>
 	</section>
 </div>
+{/if}
