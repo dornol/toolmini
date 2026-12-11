@@ -1,0 +1,126 @@
+$ openssl s_client -connect nochain.example.test:443 -servername nochain.example.test -CAfile /pki/root.pem -showcerts
+Connecting to 172.19.0.2
+CONNECTED(00000003)
+depth=0 C=KR, O=Example Test, CN=ok.example.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C=KR, O=Example Test, CN=ok.example.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C=KR, O=Example Test, CN=ok.example.test
+verify return:1
+---
+Certificate chain
+ 0 s:C=KR, O=Example Test, CN=ok.example.test
+   i:C=KR, O=Example Test, CN=Example Test Intermediate CA
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIICbDCCAhOgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5YwCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMD4xCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGDAWBgNVBAMMD29rLmV4YW1wbGUudGVzdDBZMBMGByqGSM49AgEGCCqGSM49
+AwEHA0IABGRahWRVwbr36nByIyeIPASShBcVDZ9aOn/JBGBcUqdVC22etfZSg2x/
+1QIs9thMe9uVnP9+445J+3uQKtY+c4CjgeEwgd4wCQYDVR0TBAIwADAOBgNVHQ8B
+Af8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwbAYDVR0RBGUwY4IPb2suZXhh
+bXBsZS50ZXN0ghN3d3cub2suZXhhbXBsZS50ZXN0ghRub2NoYWluLmV4YW1wbGUu
+dGVzdIIRbXRscy5leGFtcGxlLnRlc3SCEnRsczEzLmV4YW1wbGUudGVzdDAfBgNV
+HSMEGDAWgBRHoBzS8qxh9wEZL7mJ5n927eHr3zAdBgNVHQ4EFgQUoTBp50M1xGU5
+BbV1oS0fznNwBgswCgYIKoZIzj0EAwIDRwAwRAIgC/OTfkF2dccYLTfjLPuzcXvO
+busZj2sIoZLhoDIb6FECIDdCG3nK8RHtY7ZMnFv36H0eE6P8KxiWp1KowMo8oj0w
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C=KR, O=Example Test, CN=ok.example.test
+issuer=C=KR, O=Example Test, CN=Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2087 bytes and written 1633 bytes
+Verification error: unable to verify the first certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 21 (unable to verify the first certificate)
+---
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 97CB66758670C42179224C08C1C0AEADE15F5EF9EDBEA7FBA84B5545418FD3C2
+    Session-ID-ctx: 
+    Resumption PSK: 895DCD2857DEB82CA32B35F6C5E4C99F1B21C2580CCA46DE657C00E55E5C7632C71883D51A08DC38DEF8D7963DC14EA9
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - c4 e4 5c 76 4f 6a f9 5f-41 7d e8 6d 65 2b 42 e7   ..\vOj._A}.me+B.
+    0010 - bd 4f ca 1b 26 41 c3 2a-15 a9 ca 9e 23 b6 f5 9f   .O..&A.*....#...
+    0020 - 9f dd 1c ba d3 9a d4 74-4d e0 75 34 3a dd 6c 7f   .......tM.u4:.l.
+    0030 - 7c 86 1b d4 22 db e8 0b-8e 9d 18 78 72 8c c2 b4   |..."......xr...
+    0040 - 2c 1c 29 71 b5 87 4f 08-62 e3 08 16 4d eb d9 e0   ,.)q..O.b...M...
+    0050 - 69 7b 23 6a 39 cb df 86-68 47 e9 6a 8d fc 45 1a   i{#j9...hG.j..E.
+    0060 - e1 f6 d7 92 fe 0b 57 c4-68 f2 02 da f5 88 0a ca   ......W.h.......
+DONE
+    0070 - 33 2b 21 2e 98 89 63 3d-36 1e 0a 48 be eb 32 60   3+!...c=6..H..2`
+    0080 - b6 41 94 6a 5b ed 24 d6-33 1b 8f 27 ec 1b aa b0   .A.j[.$.3..'....
+    0090 - ab 8b 91 b4 01 21 49 82-7b 7a 1e 6a 5b 23 70 c9   .....!I.{z.j[#p.
+    00a0 - 55 1e 04 82 a4 7d 92 e3-bb d2 f1 d3 ef a8 bf 7a   U....}.........z
+    00b0 - a5 0e 77 58 0c 9e 4a ed-55 7b a4 be 8b 42 89 2e   ..wX..J.U{...B..
+    00c0 - 1a da 1b 4b 8c e7 df 89-2d 58 c7 3e 9e c3 e3 00   ...K....-X.>....
+    00d0 - 8f 69 d7 44 c3 0f 8f 2a-f6 83 d4 a5 a9 d7 fa cc   .i.D...*........
+    00e0 - 89 52 f6 c3 da 4a 8e fa-9e 3e 9e a1 33 6d 14 a8   .R...J...>..3m..
+
+    Start Time: 1796959038
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 6C4B8D2740EBB74022234F8C1B3A3FD0750DED21C1B827117B21453720847C9E
+    Session-ID-ctx: 
+    Resumption PSK: 48EFFA848725E77043CA6ECCD3320AD99436CE987FB5122D55D916557953FB0828F7DD71834C33409CC177EDC570A9B5
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - c4 e4 5c 76 4f 6a f9 5f-41 7d e8 6d 65 2b 42 e7   ..\vOj._A}.me+B.
+    0010 - 3b 11 c6 55 90 4b 8b ff-3a 55 8b f0 f1 61 ef 03   ;..U.K..:U...a..
+    0020 - 23 27 74 2d 73 dc be 5d-54 7e ec 46 ba 36 d8 e2   #'t-s..]T~.F.6..
+    0030 - 50 74 2e e2 e5 12 2d e6-a6 ae c4 17 89 b7 9a f4   Pt....-.........
+    0040 - c6 50 14 95 77 d6 d7 f1-6f 46 bb 8f 2f a1 b2 3f   .P..w...oF../..?
+    0050 - 7b e9 0c 12 1a 24 5c 98-16 a8 2a 83 29 03 9d 40   {....$\...*.)..@
+    0060 - 9d 52 bb aa 94 84 cb 93-c5 81 a4 8b 2b 71 fd 51   .R..........+q.Q
+    0070 - ac b4 e2 4f 5f de b0 e7-20 fc bf b8 42 5e 68 f5   ...O_... ...B^h.
+    0080 - 94 96 e7 b3 23 dc 64 90-ff a4 61 e5 6d b8 15 3a   ....#.d...a.m..:
+    0090 - 51 88 c9 0d f2 bd 22 6f-54 59 ad 74 70 05 8d 4d   Q....."oTY.tp..M
+    00a0 - 65 e0 62 43 f1 f0 87 dc-47 23 44 88 d7 ca df 9d   e.bC....G#D.....
+    00b0 - ca 78 a2 06 06 73 d2 b0-35 ea 5e 79 52 fc e7 84   .x...s..5.^yR...
+    00c0 - ef ea d6 de db fe 8a ec-09 b3 73 77 06 ee 1e 7b   ..........sw...{
+    00d0 - 5a 69 42 54 77 da 5a 51-33 c5 6e ca 10 17 da 9c   ZiBTw.ZQ3.n.....
+    00e0 - 01 03 a7 10 4e 81 d6 e2-51 04 9f f4 ed d1 7f 11   ....N...Q.......
+
+    Start Time: 1796959038
+    Timeout   : 7200 (sec)
+    Verify return code: 21 (unable to verify the first certificate)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK

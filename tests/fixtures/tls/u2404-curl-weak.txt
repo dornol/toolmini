@@ -1,0 +1,32 @@
+$ curl -v --cacert /pki/root.pem https://weak.example.test/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host weak.example.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:443...
+* Connected to weak.example.test (172.19.0.2) port 443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [41 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [1142 bytes data]
+* TLSv1.3 (OUT), TLS alert, bad certificate (554):
+} [2 bytes data]
+* SSL certificate problem: EE certificate key too weak
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection
+curl: (60) SSL certificate problem: EE certificate key too weak
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.

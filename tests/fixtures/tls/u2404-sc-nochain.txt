@@ -1,0 +1,54 @@
+$ openssl s_client -connect nochain.example.test:443 -servername nochain.example.test -CAfile /pki/root.pem -showcerts
+depth=0 C = KR, O = Example Test, CN = ok.example.test
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 C = KR, O = Example Test, CN = ok.example.test
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 C = KR, O = Example Test, CN = ok.example.test
+verify return:1
+DONE
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = ok.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIICbDCCAhOgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5YwCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMD4xCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGDAWBgNVBAMMD29rLmV4YW1wbGUudGVzdDBZMBMGByqGSM49AgEGCCqGSM49
+AwEHA0IABGRahWRVwbr36nByIyeIPASShBcVDZ9aOn/JBGBcUqdVC22etfZSg2x/
+1QIs9thMe9uVnP9+445J+3uQKtY+c4CjgeEwgd4wCQYDVR0TBAIwADAOBgNVHQ8B
+Af8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwbAYDVR0RBGUwY4IPb2suZXhh
+bXBsZS50ZXN0ghN3d3cub2suZXhhbXBsZS50ZXN0ghRub2NoYWluLmV4YW1wbGUu
+dGVzdIIRbXRscy5leGFtcGxlLnRlc3SCEnRsczEzLmV4YW1wbGUudGVzdDAfBgNV
+HSMEGDAWgBRHoBzS8qxh9wEZL7mJ5n927eHr3zAdBgNVHQ4EFgQUoTBp50M1xGU5
+BbV1oS0fznNwBgswCgYIKoZIzj0EAwIDRwAwRAIgC/OTfkF2dccYLTfjLPuzcXvO
+busZj2sIoZLhoDIb6FECIDdCG3nK8RHtY7ZMnFv36H0eE6P8KxiWp1KowMo8oj0w
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C = KR, O = Example Test, CN = ok.example.test
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1021 bytes and written 402 bytes
+Verification error: unable to verify the first certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 21 (unable to verify the first certificate)
+---

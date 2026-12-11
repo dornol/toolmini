@@ -1,0 +1,86 @@
+$ openssl s_client -connect tls12.example.test:8443 -servername tls12.example.test -CAfile /pki/root.pem
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = tls12.example.test
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = tls12.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   a:PKEY: rsaEncryption, 2048 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Dec 10 03:17:01 2031 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIC7DCCApKgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5swCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEExCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGzAZBgNVBAMMEnRsczEyLmV4YW1wbGUudGVzdDCCASIwDQYJKoZIhvcNAQEB
+BQADggEPADCCAQoCggEBAMfIltHaMO+gghrHwORWwDQYRyY0CERirko7izSputer
++1cVJjDxvi0UwftjzGLJJGDCvLXHC84tFoQJUE6JmdYj3nTLc8OSvUezmxzaaGv3
+859DrKaNvCANKTHguaZuYnzXhXCU1a0DO9LfU8syY1VA7k1IdEOjjYzVjqhJgmP5
+1JJ2LKZVR3D8xgg8nkPpJfLaUkdaRiqCkpPnoTEoLh0nYWI+J/OxlQscOjnjO4Fx
+sswUP8Tvawbsh10FQ9CyrAIODFCNFiVcyjHb1URlTrmLIOMmXRpavumLx2FO3GsD
+emoUQn9+QslFnKLWOBcrRp6i1XI9tkOOxI7ZOD4UiIECAwEAAaOBkjCBjzAJBgNV
+HRMEAjAAMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNV
+HREEFjAUghJ0bHMxMi5leGFtcGxlLnRlc3QwHwYDVR0jBBgwFoAUR6Ac0vKsYfcB
+GS+5ieZ/du3h698wHQYDVR0OBBYEFBRXe16VQ4gDlyqmbgENOGqxihUcMAoGCCqG
+SM49BAMCA0gAMEUCIQCFQ8oiXprVIPsRRhDrv0IEC+j3fQf2GJytE3cxPmk4YgIg
+PHcQBKC32qfCogiOFJa+DXZvZ/Ym6OTFzhX6r/2D7II=
+-----END CERTIFICATE-----
+subject=C = KR, O = Example Test, CN = tls12.example.test
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1938 bytes and written 413 bytes
+Verification: OK
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: E24687C2A84933C52958D02870BA30E046C67227AA41EF5009DD17CC1FA85899
+    Session-ID-ctx: 
+    Master-Key: 3F48958723C92F4746B89BC688936E84D53BDA05CD0B024DA49F04807B2090A4D310922C6AAEB9EBD196C9E355A05A87
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - 4e 56 58 c3 e5 b6 fe 3d-51 34 ea 2a ce c3 a7 ed   NVX....=Q4.*....
+    0010 - ab 90 07 71 94 e6 40 12-a2 f9 c9 a1 95 9c d0 99   ...q..@.........
+    0020 - 47 9f 20 81 8f d5 f8 56-5b 1a 95 de 42 3d 36 b5   G. ....V[...B=6.
+    0030 - f9 bf 7e e2 85 0c 38 ea-ca 25 43 51 85 04 e1 4a   ..~...8..%CQ...J
+    0040 - ae 16 bd d4 d7 91 7b 75-5f ae 2d c7 f2 eb a9 65   ......{u_.-....e
+    0050 - f1 cf a1 f1 34 4e cb d2-9d 9d 07 3d 8b 6f 0f 0a   ....4N.....=.o..
+    0060 - 36 90 41 f8 41 db 68 66-e3 3f 6f de b2 ee b3 e1   6.A.A.hf.?o.....
+    0070 - e9 7d f6 8b 00 93 f3 dd-37 47 66 bf 9d d5 52 6a   .}......7Gf...Rj
+    0080 - 01 0a ea 45 a2 26 c6 e2-97 50 e7 bd 18 14 bb d7   ...E.&...P......
+    0090 - ab f6 d7 76 28 a2 c3 50-8f f8 5c 93 9a e5 77 43   ...v(..P..\...wC
+    00a0 - 2e c2 7d b3 63 5b ff 99-3b 0a e6 64 a3 fe ab 40   ..}.c[..;..d...@
+    00b0 - 97 42 e8 16 17 4c 0c 65-6e a2 3b 30 68 bf c4 a9   .B...L.en.;0h...
+    00c0 - b4 f5 21 b4 72 8e 0b fb-77 45 95 65 0a 21 54 fe   ..!.r...wE.e.!T.
+
+    Start Time: 1796959027
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---
+DONE

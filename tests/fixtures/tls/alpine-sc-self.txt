@@ -1,0 +1,47 @@
+$ openssl s_client -connect self.example.test:443 -servername self.example.test -CAfile /pki/root.pem -showcerts
+CONNECTED(00000003)
+Connecting to 172.19.0.2
+depth=0 CN=self.example.test
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=self.example.test
+verify return:1
+DONE
+---
+Certificate chain
+ 0 s:CN=self.example.test
+   i:CN=self.example.test
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+-----BEGIN CERTIFICATE-----
+MIIBqzCCAVGgAwIBAgIUDBqu5m+I1gRaYE/C6l7F/Ybywf8wCgYIKoZIzj0EAwIw
+HDEaMBgGA1UEAwwRc2VsZi5leGFtcGxlLnRlc3QwHhcNMjYxMjExMDMxNzAxWhcN
+MjgwMTEyMDMxNzAxWjAcMRowGAYDVQQDDBFzZWxmLmV4YW1wbGUudGVzdDBZMBMG
+ByqGSM49AgEGCCqGSM49AwEHA0IABMPvvJAgfXdBUQg7PxczJqbzdsqwIohBH1wB
+V2qrE3LiY4IGw6AZ2RJ95Hnco1lhFwPFxOrvb6o6zjVAoymgHzmjcTBvMB0GA1Ud
+DgQWBBQ8C/Ie0lpLucf+/yymlMJMLwUq5jAfBgNVHSMEGDAWgBQ8C/Ie0lpLucf+
+/yymlMJMLwUq5jAPBgNVHRMBAf8EBTADAQH/MBwGA1UdEQQVMBOCEXNlbGYuZXhh
+bXBsZS50ZXN0MAoGCCqGSM49BAMCA0gAMEUCIQCZrLuV3tMOYEdnTY9tYgJOjHt9
+vnmmUmK66kDeJIor/AIgR6rhkb94h3bWWnHBghjkHVqFK5e17qiEAq+lNRKML/8=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=self.example.test
+issuer=CN=self.example.test
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 1894 bytes and written 1630 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---

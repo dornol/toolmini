@@ -1,0 +1,20 @@
+$ curl -v --cacert /pki/root.pem --tlsv1.2 --tls-max 1.2 https://tls13.example.test:8444/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.2:8444...
+* TCP_NODELAY set
+* Connected to tls13.example.test (172.19.0.2) port 8444 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+* successfully set certificate verify locations:
+*   CAfile: /pki/root.pem
+  CApath: /etc/ssl/certs
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Client hello (1):
+} [228 bytes data]
+* TLSv1.2 (IN), TLS alert, protocol version (582):
+{ [2 bytes data]
+* error:1409442E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0
+curl: (35) error:1409442E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version

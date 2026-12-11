@@ -1,0 +1,11 @@
+$ openssl s_client -connect ok.example.test:443 -servername ok.example.test -CAfile /pki/root.pem -brief
+Connecting to 172.19.0.2
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: C=KR, O=Example Test, CN=ok.example.test
+Hash used: SHA256
+Signature type: ecdsa_secp256r1_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE

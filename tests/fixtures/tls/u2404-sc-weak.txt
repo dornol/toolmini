@@ -1,0 +1,59 @@
+$ openssl s_client -connect weak.example.test:443 -servername weak.example.test -CAfile /pki/root.pem
+depth=0 C = KR, O = Example Test, CN = weak.example.test
+verify error:num=66:EE certificate key too weak
+verify return:1
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = weak.example.test
+verify return:1
+DONE
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = weak.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   a:PKEY: rsaEncryption, 1024 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Dec 10 03:17:01 2031 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICZjCCAgygAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5owCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEAxCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGjAYBgNVBAMMEXdlYWsuZXhhbXBsZS50ZXN0MIGfMA0GCSqGSIb3DQEBAQUA
+A4GNADCBiQKBgQDPj3zpVX2Ll7FFpSp5Mb+gPGUvOXdBoaiQnxA7IWmDXLWfrHv8
+EcXtTpMXq18OkqUGciseNLgR4HD2B7JU0DnrFavs2/sI2XzdiAHpgZoBi3N8siEv
+e+qpLz2ZD3cuPB5Zf82Ag1RATP9m47Ek9hq8IGDEPMVK6qzPn23cz5mtJQIDAQAB
+o4GRMIGOMAkGA1UdEwQCMAAwDgYDVR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsG
+AQUFBwMBMBwGA1UdEQQVMBOCEXdlYWsuZXhhbXBsZS50ZXN0MB8GA1UdIwQYMBaA
+FEegHNLyrGH3ARkvuYnmf3bt4evfMB0GA1UdDgQWBBT4cqY5NAkngQjPQaU0uSWn
+MKpa9DAKBggqhkjOPQQDAgNIADBFAiEA2i6owjSZTt/ZplmbPo4gVV99ZmPly0Dw
+Jf+6IwT77AICIEI5cV4YKBn3hSKPHxYTjpl0DoMbiIP9kLT2WB/yT5Kj
+-----END CERTIFICATE-----
+subject=C = KR, O = Example Test, CN = weak.example.test
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1583 bytes and written 399 bytes
+Verification error: EE certificate key too weak
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 1024 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 66 (EE certificate key too weak)
+---

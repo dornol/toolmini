@@ -1,0 +1,62 @@
+$ curl -v --cacert /pki/root.pem https://tls12.example.test:8443/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host tls12.example.test:8443 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:8443...
+* Connected to tls12.example.test (172.19.0.2) port 8443
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [112 bytes data]
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+{ [1271 bytes data]
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+{ [300 bytes data]
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+{ [4 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+} [37 bytes data]
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+} [16 bytes data]
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+{ [16 bytes data]
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384 / X25519 / RSASSA-PSS
+* ALPN: server accepted http/1.1
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=tls12.example.test
+*  start date: Dec 11 03:17:01 2026 GMT
+*  expire date: Jan 12 03:17:01 2028 GMT
+*  subjectAltName: host "tls12.example.test" matched cert's "tls12.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Intermediate CA
+*  SSL certificate verify ok.
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 1: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+*   Certificate level 2: Public key type EC/prime256v1 (256/128 Bits/secBits), signed using ecdsa-with-SHA256
+* using HTTP/1.x
+} [5 bytes data]
+> GET / HTTP/1.1
+> Host: tls12.example.test:8443
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+{ [5 bytes data]
+< HTTP/1.1 200 OK
+< Server: nginx/1.31.11
+< Date: Fri, 11 Dec 2026 03:17:10 GMT
+< Content-Type: text/plain
+< Content-Length: 6
+< Connection: keep-alive
+< 
+{ [6 bytes data]
+100     6  100     6    0     0   1596      0 --:--:-- --:--:-- --:--:--  2000
+* Connection #0 to host tls12.example.test left intact
+tls12

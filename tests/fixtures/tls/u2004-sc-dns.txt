@@ -1,0 +1,3 @@
+$ openssl s_client -connect nosuch.example.invalid:443
+281472842238432:error:2008F002:BIO routines:BIO_lookup_ex:system lib:../crypto/bio/b_addr.c:726:Name or service not known
+connect:errno=0

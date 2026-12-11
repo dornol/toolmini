@@ -45,6 +45,7 @@ import FileSearch from '@lucide/svelte/icons/file-search';
 import Waypoints from '@lucide/svelte/icons/waypoints';
 import Activity from '@lucide/svelte/icons/activity';
 import Cable from '@lucide/svelte/icons/cable';
+import Handshake from '@lucide/svelte/icons/handshake';
 
 export type Tool = {
 	slug: string;
@@ -99,6 +100,7 @@ export const tools: Tool[] = [
 	{ slug: 'http', name: 'HTTP 상태 코드 · 헤더', desc: '상태 코드와 Spring HttpStatus·예외, 헤더 레퍼런스, CORS 오류 원인 짚기와 Spring 설정 만들기', category: '네트워크', icon: Server, keywords: 'http status code 상태 코드 404 500 header 헤더 cors preflight 사전 요청 access-control-allow-origin spring httpstatus cloudflare 52x nginx 499' },
 	{ slug: 'ip', name: 'IP · CIDR 계산기', desc: 'IPv4·IPv6 대역 범위·넷마스크·주소 수, 서브넷 나누기, 허용 목록 포함 확인, 대역 병합', category: '네트워크', icon: Network, keywords: 'ip cidr subnet 서브넷 netmask 넷마스크 ipv6 대역 allowlist' },
 	{ slug: 'ssh', name: 'SSH 연결 분석', desc: 'ssh -vvv 출력 → 이름 풀기·TCP·버전 교환·키 교환·호스트 키·인증·세션 단계별 판정과 원본 줄, 점프 호스트 나눠 보기, 확인된 사실과 추정 원인 구분, 호스트·IP 가리기', category: '네트워크', icon: Cable, keywords: 'ssh -vvv debug1 openssh sshd 접속 안됨 연결 실패 permission denied publickey connection refused timed out host key verification failed remote host identification has changed no matching key exchange kex_exchange_identification too many authentication failures proxyjump 점프 호스트 bastion 배스천 authorized_keys known_hosts 로그 분석' },
+	{ slug: 'tls', name: 'TLS 핸드셰이크 분석', desc: 'openssl s_client · curl -v 출력 → TCP·버전·암호 협상·인증서·체인 신뢰·호스트 이름·클라이언트 인증서 단계별 판정, 체인 그림, 중간 인증서 누락·만료·이름 불일치·사설 CA·mTLS 짚기, s_client 가 확인하지 않은 이름도 인증서로 비교', category: '네트워크', icon: Handshake, keywords: 'tls ssl https handshake 핸드셰이크 openssl s_client curl -v certificate verify failed unable to get local issuer certificate self signed certificate has expired hostname mismatch no alternative certificate subject name wrong version number protocol version handshake failure sni alpn mtls client certificate 클라이언트 인증서 중간 인증서 fullchain 인증서 체인 만료 사설 ca' },
 	{ slug: 'docker', name: 'Docker · 컨테이너', desc: 'docker run ↔ compose, Dockerfile 점검·Spring Boot Dockerfile 만들기, 컨테이너 JVM 힙 계산, compose → Kubernetes', category: '인프라', icon: Container, keywords: 'docker compose dockerfile run kubernetes k8s kompose deployment service helm container 컨테이너 도커 jvm heap 힙 메모리 maxrampercentage oomkilled spring boot jib buildpacks paketo layered jar hadolint lint' },
 	{ slug: 'nginx', name: 'nginx 설정 만들기', desc: 'Spring Boot 리버스 프록시: HTTPS·Let\'s Encrypt·HTTP/2·WebSocket·X-Forwarded·업로드 크기·타임아웃·gzip·보안 헤더·SPA+API, Spring forward-headers 설정', category: '인프라', icon: Waypoints, keywords: 'nginx reverse proxy 리버스 프록시 https ssl tls letsencrypt certbot http2 websocket stomp x-forwarded-for proxy_pass upstream 413 504 client_max_body_size spa vue react 설정' },
 	{ slug: 'stacktrace', name: '스택트레이스 · 스레드 덤프', desc: '예외 로그를 근본 원인부터·프레임워크 줄 접어 보기와 흔한 원인 설명, jstack·actuator 스레드 덤프의 데드락·락 경합·몰린 스레드 풀', category: '인프라', icon: Bug, keywords: 'stacktrace stack trace exception 예외 스택 트레이스 caused by root cause 근본 원인 thread dump 스레드 덤프 jstack jcmd kill -3 deadlock 데드락 락 lock blocked hikari tomcat actuator threaddump java jvm spring 로그 log' },

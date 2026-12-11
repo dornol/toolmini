@@ -1,0 +1,53 @@
+$ openssl s_client -connect ok.example.test:443 -noservername -CAfile /pki/root.pem
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = default.example.test
+verify return:1
+DONE
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = default.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICJTCCAcugAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5kwCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEMxCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxHTAbBgNVBAMMFGRlZmF1bHQuZXhhbXBsZS50ZXN0MFkwEwYHKoZIzj0CAQYI
+KoZIzj0DAQcDQgAEMVquhm+TebYJf9lfZDt7lbdqbGylJglC+4u9eUyOOuDqbOQX
+nc4Y5XsXJgIlDJcMe5dUv0dd6PL27/VWmJ7K06OBlDCBkTAJBgNVHRMEAjAAMA4G
+A1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAfBgNVHREEGDAWghRk
+ZWZhdWx0LmV4YW1wbGUudGVzdDAfBgNVHSMEGDAWgBRHoBzS8qxh9wEZL7mJ5n92
+7eHr3zAdBgNVHQ4EFgQUmOXVNqlhGZ4whg7NDRsfguWcF8owCgYIKoZIzj0EAwID
+SAAwRQIgHuZ+JgqsCUPHNRMfhR158t7BNlPv91tOGv5y9O0zurgCIQDVXIT9fc9e
+ayGjGXYZWl3LYQjx7Cec7d+w7XIv229DGQ==
+-----END CERTIFICATE-----
+subject=C = KR, O = Example Test, CN = default.example.test
+
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1458 bytes and written 363 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---

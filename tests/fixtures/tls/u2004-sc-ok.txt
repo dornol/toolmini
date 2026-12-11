@@ -1,0 +1,67 @@
+$ openssl s_client -connect ok.example.test:443 -servername ok.example.test -CAfile /pki/root.pem -showcerts -alpn h2,http/1.1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = ok.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+-----BEGIN CERTIFICATE-----
+MIICbDCCAhOgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5YwCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMD4xCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGDAWBgNVBAMMD29rLmV4YW1wbGUudGVzdDBZMBMGByqGSM49AgEGCCqGSM49
+AwEHA0IABGRahWRVwbr36nByIyeIPASShBcVDZ9aOn/JBGBcUqdVC22etfZSg2x/
+1QIs9thMe9uVnP9+445J+3uQKtY+c4CjgeEwgd4wCQYDVR0TBAIwADAOBgNVHQ8B
+Af8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwbAYDVR0RBGUwY4IPb2suZXhh
+bXBsZS50ZXN0ghN3d3cub2suZXhhbXBsZS50ZXN0ghRub2NoYWluLmV4YW1wbGUu
+dGVzdIIRbXRscy5leGFtcGxlLnRlc3SCEnRsczEzLmV4YW1wbGUudGVzdDAfBgNV
+HSMEGDAWgBRHoBzS8qxh9wEZL7mJ5n927eHr3zAdBgNVHQ4EFgQUoTBp50M1xGU5
+BbV1oS0fznNwBgswCgYIKoZIzj0EAwIDRwAwRAIgC/OTfkF2dccYLTfjLPuzcXvO
+busZj2sIoZLhoDIb6FECIDdCG3nK8RHtY7ZMnFv36H0eE6P8KxiWp1KowMo8oj0w
+-----END CERTIFICATE-----
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+-----BEGIN CERTIFICATE-----
+MIIB9jCCAZygAwIBAgIUFkz1YepA9JWPDIiWNPHxlrUaqJAwCgYIKoZIzj0EAwIw
+QzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDEdMBsGA1UEAwwU
+RXhhbXBsZSBUZXN0IFJvb3QgQ0EwHhcNMjYxMjExMDMxNzAxWhcNMzExMjEwMDMx
+NzAxWjBLMQswCQYDVQQGEwJLUjEVMBMGA1UECgwMRXhhbXBsZSBUZXN0MSUwIwYD
+VQQDDBxFeGFtcGxlIFRlc3QgSW50ZXJtZWRpYXRlIENBMFkwEwYHKoZIzj0CAQYI
+KoZIzj0DAQcDQgAE59n1Hq5pLxBAQd5geRD0xN6xohubPYcHEW3AcpeSLR/VIDhc
+LGU2KcIzq8BpBcS6xlV+Lp1iW4h0MKBsni1/r6NmMGQwEgYDVR0TAQH/BAgwBgEB
+/wIBADAOBgNVHQ8BAf8EBAMCAQYwHQYDVR0OBBYEFEegHNLyrGH3ARkvuYnmf3bt
+4evfMB8GA1UdIwQYMBaAFGcsUfM/q8/nFlBq8bG2Sjir4TaiMAoGCCqGSM49BAMC
+A0gAMEUCIQCFexvXT/VfRDWIeNFj4NOjnb8rZ4RFKPxqzBtVz7y/9QIgQRVAE5Jd
+JBKm06vpXl7kuChCVVP/OLZ0kbowIIsYtTw=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=C = KR, O = Example Test, CN = ok.example.test
+
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1541 bytes and written 405 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+ALPN protocol: h2
+Early data was not sent
+Verify return code: 0 (ok)
+---
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = ok.example.test
+verify return:1
+DONE

@@ -1,0 +1,3 @@
+$ openssl s_client -connect nosuch.example.invalid:443
+209DE0B0FFFF0000:error:10080002:BIO routines:BIO_lookup_ex:system lib:crypto/bio/bio_addr.c:772:Name does not resolve
+connect:errno=22

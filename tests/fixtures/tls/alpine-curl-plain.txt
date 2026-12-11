@@ -1,0 +1,18 @@
+$ curl -v https://plain.example.test:8080/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host plain.example.test:8080 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:8080...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1564 bytes data]
+*  CAfile: /etc/ssl/cert.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLS connect error: error:0A00010B:SSL routines::wrong version number
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* closing connection #0
+curl: (35) TLS connect error: error:0A00010B:SSL routines::wrong version number

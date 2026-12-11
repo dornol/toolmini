@@ -1,0 +1,21 @@
+$ curl -v --cacert /pki/root.pem --tlsv1.2 --tls-max 1.2 https://tls13.example.test:8444/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host tls13.example.test:8444 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:8444...
+* Connected to tls13.example.test (172.19.0.2) port 8444
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Client hello (1):
+} [224 bytes data]
+*  CAfile: /pki/root.pem
+*  CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS alert, protocol version (582):
+{ [2 bytes data]
+* OpenSSL/3.0.13: error:0A00042E:SSL routines::tlsv1 alert protocol version
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection
+curl: (35) OpenSSL/3.0.13: error:0A00042E:SSL routines::tlsv1 alert protocol version

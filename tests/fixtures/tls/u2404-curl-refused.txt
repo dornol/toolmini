@@ -1,0 +1,12 @@
+$ curl -v https://ok.example.test:9999/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Host ok.example.test:9999 was resolved.
+* IPv6: (none)
+* IPv4: 172.19.0.2
+*   Trying 172.19.0.2:9999...
+* connect to 172.19.0.2 port 9999 from 172.19.0.3 port 38348 failed: Connection refused
+* Failed to connect to ok.example.test port 9999 after 0 ms: Couldn't connect to server
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection
+curl: (7) Failed to connect to ok.example.test port 9999 after 0 ms: Couldn't connect to server

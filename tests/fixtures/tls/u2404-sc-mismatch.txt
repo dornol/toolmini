@@ -1,0 +1,55 @@
+$ openssl s_client -connect wrong.example.test:443 -servername wrong.example.test -CAfile /pki/root.pem
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = other.example.test
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = other.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Dec 10 03:17:01 2031 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICIDCCAcegAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5gwCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEExCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGzAZBgNVBAMMEm90aGVyLmV4YW1wbGUudGVzdDBZMBMGByqGSM49AgEGCCqG
+SM49AwEHA0IABBjS4eLAmsraMoU85N030N3XnM2MPGiPimgai/cnzUjI+W0EAtuu
+tedBfkoFsvVtI3ja9gCond6hxlrYK0A3CzGjgZIwgY8wCQYDVR0TBAIwADAOBgNV
+HQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwHQYDVR0RBBYwFIISb3Ro
+ZXIuZXhhbXBsZS50ZXN0MB8GA1UdIwQYMBaAFEegHNLyrGH3ARkvuYnmf3bt4evf
+MB0GA1UdDgQWBBQFD93IHhV2DnQ3vAnhM/c1h4YduTAKBggqhkjOPQQDAgNHADBE
+AiA1U2DS3tEjEud3+OKeDXOJKnuLb8IqB/JRNWYziPwQBAIgZDNzWHKh//QUnOHO
+rV00nI0MB25b2RWeM82r0W1KefE=
+-----END CERTIFICATE-----
+subject=C = KR, O = Example Test, CN = other.example.test
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1457 bytes and written 400 bytes
+Verification: OK
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+DONE

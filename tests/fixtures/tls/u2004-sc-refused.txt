@@ -1,0 +1,4 @@
+$ openssl s_client -connect ok.example.test:9999 -servername ok.example.test
+281473696369120:error:0200206F:system library:connect:Connection refused:../crypto/bio/b_sock2.c:110:
+281473696369120:error:2008A067:BIO routines:BIO_connect:connect error:../crypto/bio/b_sock2.c:111:
+connect:errno=111

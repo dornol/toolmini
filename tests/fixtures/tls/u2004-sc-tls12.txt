@@ -1,0 +1,84 @@
+$ openssl s_client -connect tls12.example.test:8443 -servername tls12.example.test -CAfile /pki/root.pem
+depth=2 C = KR, O = Example Test, CN = Example Test Root CA
+verify return:1
+depth=1 C = KR, O = Example Test, CN = Example Test Intermediate CA
+verify return:1
+depth=0 C = KR, O = Example Test, CN = tls12.example.test
+verify return:1
+DONE
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:C = KR, O = Example Test, CN = tls12.example.test
+   i:C = KR, O = Example Test, CN = Example Test Intermediate CA
+ 1 s:C = KR, O = Example Test, CN = Example Test Intermediate CA
+   i:C = KR, O = Example Test, CN = Example Test Root CA
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIC7DCCApKgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5swCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEExCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGzAZBgNVBAMMEnRsczEyLmV4YW1wbGUudGVzdDCCASIwDQYJKoZIhvcNAQEB
+BQADggEPADCCAQoCggEBAMfIltHaMO+gghrHwORWwDQYRyY0CERirko7izSputer
++1cVJjDxvi0UwftjzGLJJGDCvLXHC84tFoQJUE6JmdYj3nTLc8OSvUezmxzaaGv3
+859DrKaNvCANKTHguaZuYnzXhXCU1a0DO9LfU8syY1VA7k1IdEOjjYzVjqhJgmP5
+1JJ2LKZVR3D8xgg8nkPpJfLaUkdaRiqCkpPnoTEoLh0nYWI+J/OxlQscOjnjO4Fx
+sswUP8Tvawbsh10FQ9CyrAIODFCNFiVcyjHb1URlTrmLIOMmXRpavumLx2FO3GsD
+emoUQn9+QslFnKLWOBcrRp6i1XI9tkOOxI7ZOD4UiIECAwEAAaOBkjCBjzAJBgNV
+HRMEAjAAMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNV
+HREEFjAUghJ0bHMxMi5leGFtcGxlLnRlc3QwHwYDVR0jBBgwFoAUR6Ac0vKsYfcB
+GS+5ieZ/du3h698wHQYDVR0OBBYEFBRXe16VQ4gDlyqmbgENOGqxihUcMAoGCCqG
+SM49BAMCA0gAMEUCIQCFQ8oiXprVIPsRRhDrv0IEC+j3fQf2GJytE3cxPmk4YgIg
+PHcQBKC32qfCogiOFJa+DXZvZ/Ym6OTFzhX6r/2D7II=
+-----END CERTIFICATE-----
+subject=C = KR, O = Example Test, CN = tls12.example.test
+
+issuer=C = KR, O = Example Test, CN = Example Test Intermediate CA
+
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1938 bytes and written 403 bytes
+Verification: OK
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: F20E61CDE4FAEDAC8F09B59159346148127934FC5830F148828884AB3D6CFE64
+    Session-ID-ctx: 
+    Master-Key: 3437FE585C35B5D395DCC1F8EDB2B01F5E31218964C40075006C980F8E461B0E6FED1B53B6A4143DE5C8A4557D4E245F
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - 4e 56 58 c3 e5 b6 fe 3d-51 34 ea 2a ce c3 a7 ed   NVX....=Q4.*....
+    0010 - 74 73 12 b7 50 fd 08 bc-fe dd 47 a4 72 19 52 e5   ts..P.....G.r.R.
+    0020 - 4e 1d 0c 3b f5 89 55 1c-bd 03 97 db 7c 3d 32 db   N..;..U.....|=2.
+    0030 - 4d 5e 4e 9a e3 59 4b 51-cd c7 e0 d5 ea 6d 55 5e   M^N..YKQ.....mU^
+    0040 - 58 16 62 66 54 96 c3 36-50 4b 89 b2 7b ce 51 36   X.bfT..6PK..{.Q6
+    0050 - e0 70 b9 a9 f1 fc b8 9c-e0 b4 be 6d e5 86 8d 56   .p.........m...V
+    0060 - e0 6a c9 36 f0 c2 38 05-4a 6a 6d ad e9 65 23 71   .j.6..8.Jjm..e#q
+    0070 - 19 e8 8b 6f c2 00 b7 de-54 36 8e 65 72 e5 83 fd   ...o....T6.er...
+    0080 - c6 c1 cf c4 f6 fc 84 61-33 0c af c1 90 db 92 97   .......a3.......
+    0090 - 4a 6d 3b 81 0a 3a a9 13-bf 99 cf ba 2f e2 97 4f   Jm;..:....../..O
+    00a0 - 8a a9 66 0c 63 71 cf 4b-34 44 d5 90 8f 48 85 a5   ..f.cq.K4D...H..
+    00b0 - 60 8f a0 52 1f 40 fb ec-8a 0c 69 6e 55 14 28 ea   `..R.@....inU.(.
+    00c0 - 9f ea 46 eb db b2 d0 38-dc 59 7f c8 cc 42 99 c0   ..F....8.Y...B..
+
+    Start Time: 1796959033
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---

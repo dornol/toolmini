@@ -1,0 +1,86 @@
+$ openssl s_client -connect tls12.example.test:8443 -servername tls12.example.test -CAfile /pki/root.pem
+CONNECTED(00000003)
+Connecting to 172.19.0.2
+depth=2 C=KR, O=Example Test, CN=Example Test Root CA
+verify return:1
+depth=1 C=KR, O=Example Test, CN=Example Test Intermediate CA
+verify return:1
+depth=0 C=KR, O=Example Test, CN=tls12.example.test
+verify return:1
+---
+Certificate chain
+ 0 s:C=KR, O=Example Test, CN=tls12.example.test
+   i:C=KR, O=Example Test, CN=Example Test Intermediate CA
+   a:PKEY: RSA, 2048 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Jan 12 03:17:01 2028 GMT
+ 1 s:C=KR, O=Example Test, CN=Example Test Intermediate CA
+   i:C=KR, O=Example Test, CN=Example Test Root CA
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 11 03:17:01 2026 GMT; NotAfter: Dec 10 03:17:01 2031 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIC7DCCApKgAwIBAgIUR6kUtLRiiWnTdISOSyRd9Dpua5swCgYIKoZIzj0EAwIw
+SzELMAkGA1UEBhMCS1IxFTATBgNVBAoMDEV4YW1wbGUgVGVzdDElMCMGA1UEAwwc
+RXhhbXBsZSBUZXN0IEludGVybWVkaWF0ZSBDQTAeFw0yNjEyMTEwMzE3MDFaFw0y
+ODAxMTIwMzE3MDFaMEExCzAJBgNVBAYTAktSMRUwEwYDVQQKDAxFeGFtcGxlIFRl
+c3QxGzAZBgNVBAMMEnRsczEyLmV4YW1wbGUudGVzdDCCASIwDQYJKoZIhvcNAQEB
+BQADggEPADCCAQoCggEBAMfIltHaMO+gghrHwORWwDQYRyY0CERirko7izSputer
++1cVJjDxvi0UwftjzGLJJGDCvLXHC84tFoQJUE6JmdYj3nTLc8OSvUezmxzaaGv3
+859DrKaNvCANKTHguaZuYnzXhXCU1a0DO9LfU8syY1VA7k1IdEOjjYzVjqhJgmP5
+1JJ2LKZVR3D8xgg8nkPpJfLaUkdaRiqCkpPnoTEoLh0nYWI+J/OxlQscOjnjO4Fx
+sswUP8Tvawbsh10FQ9CyrAIODFCNFiVcyjHb1URlTrmLIOMmXRpavumLx2FO3GsD
+emoUQn9+QslFnKLWOBcrRp6i1XI9tkOOxI7ZOD4UiIECAwEAAaOBkjCBjzAJBgNV
+HRMEAjAAMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAdBgNV
+HREEFjAUghJ0bHMxMi5leGFtcGxlLnRlc3QwHwYDVR0jBBgwFoAUR6Ac0vKsYfcB
+GS+5ieZ/du3h698wHQYDVR0OBBYEFBRXe16VQ4gDlyqmbgENOGqxihUcMAoGCCqG
+SM49BAMCA0gAMEUCIQCFQ8oiXprVIPsRRhDrv0IEC+j3fQf2GJytE3cxPmk4YgIg
+PHcQBKC32qfCogiOFJa+DXZvZ/Ym6OTFzhX6r/2D7II=
+-----END CERTIFICATE-----
+subject=C=KR, O=Example Test, CN=tls12.example.test
+issuer=C=KR, O=Example Test, CN=Example Test Intermediate CA
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1938 bytes and written 1644 bytes
+Verification: OK
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES256-GCM-SHA384
+    Session-ID: 906B735B0532432E6DAB9C7FB7251F4A340F69C63F90D9C3585BD5E1ED814F5B
+    Session-ID-ctx: 
+    Master-Key: DEC3AADA25C34BB282495640A0658D3C158D9A56801E714E0383B6038D67DC3B9BB31CC74E7C97E857BFDC8C8861E758
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - 4e 56 58 c3 e5 b6 fe 3d-51 34 ea 2a ce c3 a7 ed   NVX....=Q4.*....
+    0010 - 51 d6 d6 01 9c 20 cd d2-1b 73 23 7e 7b 29 82 b3   Q.... ...s#~{)..
+    0020 - e6 2a 42 62 f8 02 e8 0e-32 a7 e8 02 a9 38 f9 ca   .*Bb....2....8..
+    0030 - b8 f0 42 db a2 75 58 b8-ae e9 80 46 f2 ca 13 ce   ..B..uX....F....
+    0040 - 95 91 70 8b 12 b6 e1 ad-86 63 22 ba bd 58 4e 86   ..p......c"..XN.
+    0050 - 3e 48 c3 1f d5 be 91 2a-59 82 79 e8 8c 1a 6a 44   >H.....*Y.y...jD
+    0060 - a9 a0 cb 1c c8 fb 64 b7-3f 7a 13 43 3b d2 22 8e   ......d.?z.C;.".
+    0070 - fc 56 a3 7c 51 13 7a 5d-5f 61 bc bb fb 22 1c ff   .V.|Q.z]_a..."..
+    0080 - ca bf 53 00 f1 8a ce 9b-b6 5f 0b fa 90 f1 e0 46   ..S......_.....F
+    0090 - ed 21 8b 39 0a 21 7d 83-05 c9 ff 3e 99 be b4 4f   .!.9.!}....>...O
+    00a0 - c4 00 14 f8 92 c7 f5 72-4a 36 ef 1a 41 0b 99 a2   .......rJ6..A...
+    00b0 - 48 23 9b ec af cb 2a 7b-a8 55 2e 8f 40 e3 21 17   H#....*{.U..@.!.
+    00c0 - 30 76 11 19 ab d7 71 e4-9f f4 02 31 d3 0b 6d d2   0v....q....1..m.
+
+    Start Time: 1796959039
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: yes
+---
+DONE

@@ -1,0 +1,58 @@
+$ curl -v --cacert /pki/root.pem https://tls12.example.test:8443/
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.19.0.2:8443...
+* TCP_NODELAY set
+* Connected to tls12.example.test (172.19.0.2) port 8443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+* successfully set certificate verify locations:
+*   CAfile: /pki/root.pem
+  CApath: /etc/ssl/certs
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [112 bytes data]
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+{ [1271 bytes data]
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+{ [300 bytes data]
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+{ [4 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+} [37 bytes data]
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+} [16 bytes data]
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+{ [16 bytes data]
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+* ALPN, server accepted to use http/1.1
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=tls12.example.test
+*  start date: Dec 11 03:17:01 2026 GMT
+*  expire date: Jan 12 03:17:01 2028 GMT
+*  subjectAltName: host "tls12.example.test" matched cert's "tls12.example.test"
+*  issuer: C=KR; O=Example Test; CN=Example Test Intermediate CA
+*  SSL certificate verify ok.
+} [5 bytes data]
+> GET / HTTP/1.1
+> Host: tls12.example.test:8443
+> User-Agent: curl/7.68.0
+> Accept: */*
+> 
+tls12
+{ [5 bytes data]
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Server: nginx/1.31.11
+< Date: Fri, 11 Dec 2026 03:17:15 GMT
+< Content-Type: text/plain
+< Content-Length: 6
+< Connection: keep-alive
+< 
+{ [6 bytes data]
+100     6  100     6    0     0   1500      0 --:--:-- --:--:-- --:--:--  1500
+* Connection #0 to host tls12.example.test left intact

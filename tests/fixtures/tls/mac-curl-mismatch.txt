@@ -1,0 +1,42 @@
+$ curl -v --resolve ok.example.test:24443:127.0.0.1 --resolve expired.example.test:24443:127.0.0.1 --resolve wrong.example.test:24443:127.0.0.1 --cacert /tmp/pki/root.pem https://wrong.example.test:24443/
+* Added ok.example.test:24443:127.0.0.1 to DNS cache
+* Added expired.example.test:24443:127.0.0.1 to DNS cache
+* Added wrong.example.test:24443:127.0.0.1 to DNS cache
+* Hostname wrong.example.test was found in DNS cache
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:24443...
+* Connected to wrong.example.test (127.0.0.1) port 24443
+* ALPN: curl offers h2,http/1.1
+* (304) (OUT), TLS handshake, Client hello (1):
+} [323 bytes data]
+*  CAfile: /tmp/pki/root.pem
+*  CApath: none
+* (304) (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* (304) (IN), TLS handshake, Unknown (8):
+{ [41 bytes data]
+* (304) (IN), TLS handshake, Certificate (11):
+{ [1072 bytes data]
+* (304) (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* (304) (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* (304) (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+* ALPN: server accepted h2
+* Server certificate:
+*  subject: C=KR; O=Example Test; CN=other.example.test
+*  start date: Dec 11 03:17:01 2026 GMT
+*  expire date: Jan 12 03:17:01 2028 GMT
+*  subjectAltName does not match host name wrong.example.test
+* SSL: no alternative certificate subject name matches target host name 'wrong.example.test'
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection
+curl: (60) SSL: no alternative certificate subject name matches target host name 'wrong.example.test'
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
