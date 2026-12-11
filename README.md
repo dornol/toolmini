@@ -32,7 +32,7 @@
 | `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성 | - |
 | `/mojibake` | 깨진 한글 복구: UTF-8·CP949(EUC-KR)·ISO-8859-1·Windows-1252 잘못 읽기 6가지와 두 번 깨진 경우를 되돌려 후보를 한국어다움(KS X 1001 완성형 비율)으로 정렬, 원인 설명, 되돌릴 수 없는 ?·� 진단, 정상 글이 어떻게 깨지는지 미리보기 | - |
 | `/yaml` | Spring YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, YAML 1.1 함정(0123→83, off→false) 표시 | yaml |
-| `/sql` | MyBatis·Hibernate·JdbcTemplate 로그의 `?` 에 파라미터 채우기(방언별 리터럴), SQL 정렬·압축 | sql-formatter |
+| `/sql` | MyBatis·Hibernate·JdbcTemplate·p6spy(`elapsed=…ms sql=…`) 로그의 `?` 에 파라미터 채우기(방언별 리터럴), SQL 정렬·압축, 한 줄 로그에서 `--` 주석이 뒤 SQL을 삼키지 않게 줄바꿈 복원 | sql-formatter |
 | `/explain` | 실행 계획 보기: PostgreSQL EXPLAIN (텍스트·JSON, ANALYZE·BUFFERS, psql 표 출력 그대로), MySQL EXPLAIN ANALYZE·FORMAT=TREE·JSON(v1·v2)·표·\\G, MariaDB FORMAT=JSON·ANALYZE·표(rowid filter 포함), IDE 에서 머리줄 없이 복사한 표 행 → 트리, 단계별 자기 시간·비율, 행 수 추정 오차, 전체 스캔·디스크 정렬·해시 배치·filesort·임시 테이블·join buffer·상관 서브쿼리·통계 오래됨 힌트 | - |
 | `/fakedata` | 테스트 데이터: 한글 이름·주소·휴대폰(010-0xxx)·사업자등록번호(체크섬)·이메일(example.com)·날짜·금액 등 40여 종 → 미리보기·JSON·JSON Lines·CSV(엑셀용 BOM)·SQL INSERT(MySQL·PostgreSQL·Oracle·SQL Server). CREATE TABLE 에서 컬럼 이름·타입·길이·ENUM·키를 읽어 값 종류 추론(Oracle 바이트 길이·NUMBER 정밀도 반영), NULL 비율·고유, 시드 고정, 최대 10만 행. 주민등록번호는 만들지 않음 | - |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |

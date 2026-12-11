@@ -47,12 +47,14 @@
 	let views = $derived.by((): View[] => {
 		const list: Q.Stmt[] = plain ? [{ sql: input.trim(), params: manualParams(manual), source: 'p6spy', line: 1 }] : stmts;
 		return list.map((stmt) => {
-			const bound = Q.bind(stmt.sql, stmt.params, dialect);
+			const fixed = Q.restoreLineComments(stmt.sql, dialect);
+			const bound = Q.bind(fixed.sql, stmt.params, dialect);
 			const notes: string[] = [];
+			if (fixed.restored) notes.push(`한 줄로 찍힌 로그라 -- 주석 ${fixed.restored}개는 뒤의 긴 공백을 줄바꿈으로 보고 끝을 나눴습니다`);
 			if (bound.missing) notes.push(`값이 없는 자리표시자 ${bound.missing}개를 그대로 두었습니다`);
 			if (bound.unknown) notes.push(`로그에 값이 찍히지 않은 파라미터 ${bound.unknown}개는 ?로 남겼습니다 (MyBatis는 byte[]를 [B@… 로만 찍습니다)`);
 			if (bound.extra) notes.push(`자리표시자보다 값이 ${bound.extra}개 많습니다`);
-			if (stmt.source === 'mybatis' && Q.lex(stmt.sql, dialect).some((t) => t.kind === 'comment' && !t.text.startsWith('/*')))
+			if (stmt.source === 'mybatis' && !fixed.restored && Q.lex(fixed.sql, dialect).some((t) => t.kind === 'comment' && !t.text.startsWith('/*')))
 				notes.push('MyBatis 로그는 줄바꿈을 공백으로 바꿔 찍어서, -- 주석 뒤의 SQL까지 한 줄로 붙어 주석이 되었습니다. 매퍼의 -- 주석을 /* */로 바꾸면 정확히 복원됩니다');
 			if (stmt.source === 'hibernate' && stmt.params.some((p) => p.value === null && !p.unknown))
 				notes.push('Hibernate는 문자열 "null"도 [null]로 찍어서 NULL로 채웠습니다');
@@ -66,7 +68,7 @@
 
 <h1 class="page-title">SQL 포맷 · 바인딩</h1>
 <p class="page-lead">
-	MyBatis·Hibernate·JdbcTemplate 로그를 붙여 넣으면 <code>?</code> 자리에 파라미터 값을 넣어 바로 실행할 수 있는 SQL로 만듭니다. 문자열·주석 안의
+	MyBatis·Hibernate·JdbcTemplate·p6spy 로그를 붙여 넣으면 <code>?</code> 자리에 파라미터 값을 넣어 바로 실행할 수 있는 SQL로 만듭니다. 문자열·주석 안의
 	<code>?</code>는 건드리지 않습니다. SQL만 넣으면 정렬하거나 값을 직접 채울 수 있습니다.
 </p>
 

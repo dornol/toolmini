@@ -313,6 +313,10 @@ export function parseLog(text: string): Stmt[] {
 		} else if ((m = /Executing prepared SQL statement \[([\s\S]*)\]$/.exec(t))) {
 			lastOrm = { sql: m[1], params: [], source: 'jdbc', line: r.line };
 			out.push(lastOrm);
+		} else if ((m = /\belapsed=\d+ms\b.*?\bsql=([\s\S]*)$/.exec(t))) {
+			// p6spy 사용자 형식: "... elapsed=13606ms sql=SELECT ..."
+			lastOrm = { sql: m[1].trim(), params: [], source: 'p6spy', line: r.line };
+			out.push(lastOrm);
 		} else if ((m = /(?:\bHibernate:|\bSQL\s+-|\bSQL\s*:)[ \t]?([\s\S]*)$/.exec(t))) {
 			lastOrm = { sql: dedent(m[1]), params: [], source: 'hibernate', line: r.line };
 			out.push(lastOrm);
@@ -333,6 +337,25 @@ function dedent(s: string): string {
 	const rest = lines.slice(1).filter((l) => l.trim());
 	const ind = rest.length ? Math.min(...rest.map((l) => /^\s*/.exec(l)![0].length)) : 0;
 	return [lines[0].trim(), ...lines.slice(1).map((l) => l.slice(ind))].filter((l, k) => k > 0 || l).join('\n').trim();
+}
+
+// ── 한 줄 로그의 -- 주석 ──
+
+/**
+ * 로그가 줄바꿈을 공백으로 바꿔 한 줄이 되면 -- 주석이 뒤의 SQL까지 삼킨다.
+ * 줄바꿈이 하나도 없는 SQL에서, 줄 주석 뒤 공백 2칸 이상(원래 줄바꿈+들여쓰기) 자리를 줄 끝으로 보고 줄바꿈을 되살린다.
+ * 주석 안에 공백이 2칸 이상 있으면 그 뒤를 SQL로 잘못 볼 수 있다.
+ */
+export function restoreLineComments(sql: string, dialect: Dialect): { sql: string; restored: number } {
+	if (sql.includes('\n')) return { sql, restored: 0 };
+	let restored = 0;
+	for (;;) {
+		const c = lex(sql, dialect).find((t) => t.kind === 'comment' && !t.text.startsWith('/*') && /\s{2,}\S/.test(t.text));
+		if (!c) return { sql, restored };
+		const at = c.start + /\s{2,}\S/.exec(c.text)!.index;
+		sql = `${sql.slice(0, at).trimEnd()}\n${sql.slice(at).replace(/^\s+/, '')}`;
+		restored++;
+	}
 }
 
 // ── 한 줄로 압축 ──
