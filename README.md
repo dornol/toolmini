@@ -77,8 +77,10 @@ npm run preview
 2. 저장소 **Settings → Pages → Build and deployment → Source** 를 **GitHub Actions** 로 변경
 3. `main` 브랜치에 push 하면 `.github/workflows/deploy.yml` 이 빌드 후 배포
 
-`https://<user>.github.io/<repo>/` 하위 경로에 맞춰 `BASE_PATH=/<repo>` 로 빌드합니다.
-커스텀 도메인이나 `<user>.github.io` 저장소라면 워크플로의 `BASE_PATH` 를 `''` 로 바꾸세요.
+주소는 **https://tools.dornol.dev** 입니다 (커스텀 도메인, 루트에서 서빙하므로 `BASE_PATH=''`).
+- DNS: `tools.dornol.dev` → `CNAME dornol.github.io`
+- 저장소 Settings → Pages → Custom domain 에 `tools.dornol.dev`
+- `https://<user>.github.io/<repo>/` 하위 경로로 되돌리려면 워크플로의 `BASE_PATH` 를 `'/<repo>'` 로 바꾼다.
 
 ## 도구 추가하기
 

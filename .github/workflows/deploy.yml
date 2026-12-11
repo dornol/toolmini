@@ -27,8 +27,8 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # https://<user>.github.io/<repo>/ 하위 경로. 커스텀 도메인 / <user>.github.io 저장소라면 '' 로 바꾸기
-          BASE_PATH: '/${{ github.event.repository.name }}'
+          # 커스텀 도메인(tools.dornol.dev)의 루트에서 서빙. <user>.github.io/<repo>/ 로 되돌리려면 '/${{ github.event.repository.name }}'
+          BASE_PATH: ''
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

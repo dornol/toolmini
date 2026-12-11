@@ -11,8 +11,8 @@ const vectors = (f) => fs.readFileSync(D + f, 'utf8').trim().split('\n').map((l)
 	const [algorithm, iv, output, it, value] = l.split('|');
 	return { algorithm, iv: iv === 'RandomIvGenerator' ? 'random' : 'none', output, iterations: Number(it), value };
 });
-// 추정 시험은 6.x 반복(210,000·600,000)까지 시도해 오래 걸린다
-const t = (name, fn) => it(name, fn, 180000);
+// 추정 시험은 6.x 반복(210,000·600,000)까지 시도해 오래 걸린다. CI(느린 러너)에서도 넉넉하게
+const t = (name, fn) => it(name, fn, 600000);
 
 t('Java 8·21 jasypt 가 만든 120개 값을 모두 푼다 (알고리즘 15종 중 10종 × IV × 출력 × 반복)', async () => {
 	for (const f of ['java8.txt', 'java21.txt']) {
@@ -57,7 +57,16 @@ t('틀린 비밀번호·설정은 오류, 비 ASCII 비밀번호·AES+NoIv 거�
 });
 
 t('알고리즘 추정: 2.x·3.x·3.x 에 PBEWithMD5AndDES+RandomIv 같은 흔한 실수', async () => {
-	const v = vectors('java21.txt').filter((x) => x.iterations === 1000);
+	// 추정은 조합마다 키를 다시 만들어 느리다 (로컬 약 3초/값, CI 는 2배쯤). 알고리즘·IV 조합마다 하나씩, 출력 형식은 번갈아
+	const seen = new Map();
+	for (const x of vectors('java21.txt').filter((x) => x.iterations === 1000)) {
+		const k = `${x.algorithm}|${x.iv}`;
+		const want = seen.size % 2 ? 'hexadecimal' : 'base64';
+		if (!seen.has(k) || (seen.get(k).output !== want && x.output === want)) seen.set(k, x);
+	}
+	const v = [...seen.values()];
+	assert.equal(v.length, 15);
+	assert.ok(v.some((x) => x.output === 'hexadecimal') && v.some((x) => x.output === 'base64'));
 	for (const x of v) {
 		const g = await J.guess(x.value, PW);
 		assert.ok(g.length >= 1, `${x.algorithm} ${x.iv} ${x.output}: 못 찾음`);
