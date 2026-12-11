@@ -87,6 +87,25 @@ t('MySQL·MariaDB 표 형식: 테두리·탭·\\G 모두 같은 행', () => {
 	assert.equal(P('ma/q3.box').dialect, 'mariadb');
 });
 
+t('머리줄 없이 데이터 행만 복사한 표 (IDE 결과 복사): 탭·공백 4칸, rowid filter', () => {
+	const sig = (p) => E.allNodes(p).map((n) => `${n.relation}|${E.prop(n, 'type')}|${n.estRows}`);
+	assert.deepEqual(sig(P('my/q3.table-noheader')), sig(P('my/q3.table')));
+	assert.equal(P('my/q3.table-noheader').dialect, 'mysql');
+	const sp = P('ma/q6.ide-spaces'), tb = P('ma/q6.ide-tabs');
+	assert.deepEqual(sig(sp), sig(tb));
+	assert.equal(sp.dialect, 'mariadb');
+	assert.deepEqual(sp.table.columns, ['id', 'select_type', 'table', 'type', 'possible_keys', 'key', 'key_len', 'ref', 'rows', 'Extra']);
+	assert.equal(sp.table.rows[3].select_type, 'DEPENDENT SUBQUERY');
+	assert.equal(sp.table.rows[2].Extra, '');
+	const h = E.allNodes(sp)[0];
+	assert.equal(h.op, '인덱스 조회 (ref) + rowid filter');
+	assert.equal(h.index, 'idx_user|idx_returned');
+	assert.equal(h.estRows, 1);
+	assert.equal(E.prop(h, 'rowid filter 선택도'), '0%');
+	assert.ok(titles(sp).some((x) => /임시 테이블 \+ filesort/.test(x)));
+	assert.throws(() => E.parseExplain('1    hello    world'), E.ExplainError);
+});
+
 t('MySQL JSON v1·MariaDB JSON: 래퍼·중첩 루프·서브쿼리, MariaDB ANALYZE 시간', () => {
 	const j = P('my/q3.json');
 	assert.deepEqual(ops(j), ['쿼리', '정렬 (ORDER BY)', 'Nested loop join', '전체 테이블 스캔', '고유 인덱스 조회 (eq_ref)', '고유 인덱스 조회 (eq_ref)']);

@@ -3,6 +3,7 @@
  * - PostgreSQL: FORMAT JSON (psql 표 출력의 + 이어짐 포함)·TEXT, ANALYZE·BUFFERS
  * - MySQL: FORMAT=TREE·EXPLAIN ANALYZE (mysql 표 테두리 포함), FORMAT=JSON (v1 query_block·v2 operation/inputs), 표 형식·\G
  * - MariaDB: FORMAT=JSON·ANALYZE FORMAT=JSON, 표 형식
+ * - 머리줄 없이 데이터 행만 복사한 표 (IDE 결과 복사, 탭 또는 공백 4칸)
  * 실제 PostgreSQL 16·MySQL 8.4·MariaDB 11.8 출력으로 만든 규칙이다.
  */
 
@@ -445,11 +446,41 @@ function parseMysqlJson2(data: J): Plan {
 
 const TABLE_COLS = ['id', 'select_type', 'table', 'partitions', 'type', 'possible_keys', 'key', 'key_len', 'ref', 'rows', 'r_rows', 'filtered', 'r_filtered', 'Extra'];
 
+const SELECT_TYPE = /^(SIMPLE|PRIMARY|UNION RESULT|(DEPENDENT |UNCACHEABLE )?(SUBQUERY|UNION)|(LATERAL )?DERIVED|MATERIALIZED)$/i;
+const accessBase = (t: string | undefined) => (t ?? '').split('|')[0];
+
+/** 머리줄 없이 데이터 행만 복사한 표(IDE 결과 복사): 탭 또는 탭이 바뀐 공백 4칸으로 나눈다 */
+function headerlessRows(text: string): { columns: string[]; cells: string[][] } | undefined {
+	const lines = text.split('\n').filter((l) => l.trim());
+	if (!lines.length || /select_type/.test(lines[0])) return undefined;
+	const tab = /\t/.test(text);
+	const cells = lines.map((l) => {
+		if (tab) return l.split('\t').map((c) => c.trim());
+		const s = l.replace(/^\s+/, '');
+		const by4 = s.split(/ {4}/).map((c) => c.trim());
+		return by4.length >= 9 ? by4 : s.split(/\s{2,}/).map((c) => c.trim());
+	});
+	if (!cells.every((c) => c.length >= 9 && /^(\d+|NULL)$/i.test(c[0]) && SELECT_TYPE.test(c[1]))) return undefined;
+	const partitions = cells.every((c) => Object.hasOwn(ACCESS, accessBase(c[4]))) && !cells.every((c) => Object.hasOwn(ACCESS, accessBase(c[3])));
+	if (!partitions && !cells.every((c) => Object.hasOwn(ACCESS, accessBase(c[3])))) return undefined;
+	const width = Math.max(...cells.map((c) => c.length));
+	const base = ['id', 'select_type', 'table', ...(partitions ? ['partitions'] : []), 'type', 'possible_keys', 'key', 'key_len', 'ref', 'rows'];
+	const tail: Record<number, string[]> = partitions ? { 12: ['filtered', 'Extra'], 11: ['Extra'] } : { 10: ['Extra'], 11: ['filtered', 'Extra'], 13: ['r_rows', 'filtered', 'r_filtered', 'Extra'] };
+	const rest = tail[width];
+	if (!rest) return undefined;
+	const columns = [...base, ...rest];
+	return { columns, cells: cells.map((c) => columns.map((_, i) => c[i] ?? '')) };
+}
+
 function parseTable(text: string): Plan {
 	const lines = text.split('\n').filter((l) => l.trim() && !/^\+[-+]+\+$/.test(l.trim()));
 	let rows: Record<string, string>[] = [];
 	let columns: string[] = [];
-	if (/^\*+ \d+\. row \*+/m.test(text)) {
+	const bare = headerlessRows(text);
+	if (bare) {
+		columns = bare.columns;
+		rows = bare.cells.map((c) => Object.fromEntries(c.map((v, i) => [columns[i], v])));
+	} else if (/^\*+ \d+\. row \*+/m.test(text)) {
 		// \G 세로
 		let cur: Record<string, string> | null = null;
 		for (const l of text.split('\n')) {
@@ -470,9 +501,13 @@ function parseTable(text: string): Plan {
 	if (!columns.includes('select_type') || !columns.includes('type')) throw new ExplainError('EXPLAIN 표의 머리줄(id, select_type, table, type ...)을 찾지 못했습니다');
 	const maria = !columns.includes('partitions') && !columns.includes('filtered');
 	const roots = rows.map((r) => {
-		const n = node(ACCESS[r.type] ?? r.type, { relation: r.table, index: r.key && r.key !== 'NULL' ? r.key : undefined, estRows: num(r.rows), actRows: r.r_rows ? num(r.r_rows) : undefined });
+		// MariaDB rowid filter: type "ref|filter", key "idx|filter_idx", rows "1 (0%)"
+		const op = ACCESS[r.type] ?? (r.type?.includes('|') && ACCESS[accessBase(r.type)] ? `${ACCESS[accessBase(r.type)]} + rowid filter` : r.type);
+		const n = node(op, { relation: r.table, index: r.key && r.key !== 'NULL' ? r.key : undefined, estRows: num(r.rows), actRows: r.r_rows ? num(r.r_rows) : undefined });
 		n.target = `${r.table}${n.index ? ` · ${n.index}` : ''}`;
 		for (const c of columns) if (!['table', 'rows', 'r_rows'].includes(c) && r[c] && r[c] !== 'NULL') n.props.push([c, r[c]]);
+		const sel = /\(([\d.]+)%\)/.exec(r.rows ?? '')?.[1];
+		if (sel) n.props.push(['rowid filter 선택도', `${sel}%`]);
 		return n;
 	});
 	return { dialect: maria ? 'mariadb' : 'mysql', format: 'table', roots, analyzed: false, table: { columns: columns.filter((c) => TABLE_COLS.includes(c) || true), rows }, notes: [] };
@@ -489,7 +524,7 @@ export function parseExplain(input: string): Plan {
 		else plan = parseMysqlJson(text);
 	} else if (/^\s*->/m.test(text) && !/\(cost=[\d.]+\.\.[\d.]+ rows=\d+ width=/.test(text)) plan = parseMysqlTree(text);
 	else if (/\(cost=[\d.]+\.\.[\d.]+ rows=\d+ width=\d+\)|\(actual time=[\d.]+\.\.[\d.]+ rows=[\d.]+ loops=\d+\)/.test(text)) plan = parsePgText(text);
-	else if (/select_type/.test(text)) plan = parseTable(text);
+	else if (/select_type/.test(text) || headerlessRows(text)) plan = parseTable(text);
 	else throw new ExplainError('형식을 알아보지 못했습니다. PostgreSQL EXPLAIN (텍스트·JSON), MySQL EXPLAIN (FORMAT=TREE·JSON·표, EXPLAIN ANALYZE), MariaDB (FORMAT=JSON·ANALYZE) 를 넣으세요.');
 	finish(plan);
 	return plan;

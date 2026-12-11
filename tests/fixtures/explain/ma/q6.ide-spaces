@@ -1,0 +1,4 @@
+1    PRIMARY    h    ref|filter    idx_user,idx_returned,idx_user_date    idx_user|idx_returned    104|6    const,const    1 (0%)    Using index condition; Using where; Using temporary; Using filesort; Using rowid filter
+1    PRIMARY    c    eq_ref    PRIMARY    PRIMARY    122    shop.h.goods_id    1    Using where
+1    PRIMARY    p    eq_ref    PRIMARY    PRIMARY    122    shop.h.goods_id    1    
+2    DEPENDENT SUBQUERY    s    ref    idx_returned,idx_user_date    idx_returned    6    const    1    Using index condition; Using where
