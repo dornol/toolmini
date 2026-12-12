@@ -28,3 +28,4 @@ tests/.cache/
 tests/.nginx-work/
 tests/fixtures/spring/app/build/
 tests/fixtures/spring/app/.gradle/
+tests/fixtures/deps/maven/target/

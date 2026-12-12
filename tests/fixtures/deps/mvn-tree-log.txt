@@ -1,0 +1,169 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------------< test:demo >------------------------------
+[INFO] Building demo 0.0.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ demo ---
+[INFO] test:demo:jar:0.0.1
+[INFO] +- org.springframework.boot:spring-boot-starter-web:jar:3.5.16:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter:jar:3.5.16:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot:jar:3.5.16:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-autoconfigure:jar:3.5.16:compile
+[INFO] |  |  +- org.springframework.boot:spring-boot-starter-logging:jar:3.5.16:compile
+[INFO] |  |  |  +- ch.qos.logback:logback-classic:jar:1.5.34:compile
+[INFO] |  |  |  |  \- ch.qos.logback:logback-core:jar:1.5.34:compile
+[INFO] |  |  |  +- org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3:compile
+[INFO] |  |  |  |  \- org.apache.logging.log4j:log4j-api:jar:2.24.3:compile
+[INFO] |  |  |  \- org.slf4j:jul-to-slf4j:jar:2.0.18:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile
+[INFO] |  |  \- org.yaml:snakeyaml:jar:2.4:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-json:jar:3.5.16:compile
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.4:compile
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.4:compile
+[INFO] |  |  \- com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.4:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.16:compile
+[INFO] |  |  +- org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.55:compile
+[INFO] |  |  +- org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.55:compile
+[INFO] |  |  \- org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.55:compile
+[INFO] |  +- org.springframework:spring-web:jar:6.2.19:compile
+[INFO] |  |  +- org.springframework:spring-beans:jar:6.2.19:compile
+[INFO] |  |  \- io.micrometer:micrometer-observation:jar:1.15.12:compile
+[INFO] |  |     \- io.micrometer:micrometer-commons:jar:1.15.12:compile
+[INFO] |  \- org.springframework:spring-webmvc:jar:6.2.19:compile
+[INFO] |     +- org.springframework:spring-aop:jar:6.2.19:compile
+[INFO] |     +- org.springframework:spring-context:jar:6.2.19:compile
+[INFO] |     \- org.springframework:spring-expression:jar:6.2.19:compile
+[INFO] +- org.springframework.boot:spring-boot-starter-data-jpa:jar:3.5.16:compile
+[INFO] |  +- org.springframework.boot:spring-boot-starter-jdbc:jar:3.5.16:compile
+[INFO] |  |  +- com.zaxxer:HikariCP:jar:6.3.3:compile
+[INFO] |  |  \- org.springframework:spring-jdbc:jar:6.2.19:compile
+[INFO] |  +- org.hibernate.orm:hibernate-core:jar:6.6.53.Final:compile
+[INFO] |  |  +- jakarta.persistence:jakarta.persistence-api:jar:3.1.0:compile
+[INFO] |  |  +- jakarta.transaction:jakarta.transaction-api:jar:2.0.1:compile
+[INFO] |  |  +- org.jboss.logging:jboss-logging:jar:3.6.3.Final:runtime
+[INFO] |  |  +- org.hibernate.common:hibernate-commons-annotations:jar:7.0.3.Final:runtime
+[INFO] |  |  +- io.smallrye:jandex:jar:3.2.0:runtime
+[INFO] |  |  +- com.fasterxml:classmate:jar:1.7.3:runtime
+[INFO] |  |  +- net.bytebuddy:byte-buddy:jar:1.17.8:runtime
+[INFO] |  |  +- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime
+[INFO] |  |  |  \- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime
+[INFO] |  |  |     +- org.eclipse.angus:angus-activation:jar:2.0.3:runtime
+[INFO] |  |  |     +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime
+[INFO] |  |  |     \- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime
+[INFO] |  |  +- jakarta.inject:jakarta.inject-api:jar:2.0.1:runtime
+[INFO] |  |  \- org.antlr:antlr4-runtime:jar:4.13.2:compile
+[INFO] |  +- org.springframework.data:spring-data-jpa:jar:3.5.13:compile
+[INFO] |  |  +- org.springframework.data:spring-data-commons:jar:3.5.13:compile
+[INFO] |  |  +- org.springframework:spring-orm:jar:6.2.19:compile
+[INFO] |  |  \- org.springframework:spring-tx:jar:6.2.19:compile
+[INFO] |  \- org.springframework:spring-aspects:jar:6.2.19:compile
+[INFO] |     \- org.aspectj:aspectjweaver:jar:1.9.25.1:compile
+[INFO] +- com.h2database:h2:jar:2.3.232:runtime
+[INFO] +- com.google.guava:guava:jar:31.1-jre:compile
+[INFO] |  +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO] |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO] |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+[INFO] |  +- org.checkerframework:checker-qual:jar:3.12.0:compile
+[INFO] |  +- com.google.errorprone:error_prone_annotations:jar:2.11.0:compile
+[INFO] |  \- com.google.j2objc:j2objc-annotations:jar:1.3:compile
+[INFO] +- com.google.cloud:google-cloud-storage:jar:2.40.0:compile
+[INFO] |  +- com.google.http-client:google-http-client:jar:1.44.2:compile
+[INFO] |  +- io.grpc:grpc-context:jar:1.62.2:compile
+[INFO] |  +- io.opencensus:opencensus-contrib-http-util:jar:0.31.1:compile
+[INFO] |  +- com.google.http-client:google-http-client-jackson2:jar:1.44.2:compile
+[INFO] |  +- com.google.http-client:google-http-client-gson:jar:1.44.2:compile
+[INFO] |  +- com.google.api-client:google-api-client:jar:2.6.0:compile
+[INFO] |  +- commons-codec:commons-codec:jar:1.18.0:compile
+[INFO] |  +- com.google.oauth-client:google-oauth-client:jar:1.36.0:compile
+[INFO] |  +- com.google.http-client:google-http-client-apache-v2:jar:1.44.2:compile
+[INFO] |  +- com.google.apis:google-api-services-storage:jar:v1-rev20240319-2.0.0:compile
+[INFO] |  +- com.google.code.gson:gson:jar:2.13.2:compile
+[INFO] |  +- com.google.cloud:google-cloud-core:jar:2.39.0:compile
+[INFO] |  +- com.google.auto.value:auto-value-annotations:jar:1.10.4:compile
+[INFO] |  +- com.google.cloud:google-cloud-core-http:jar:2.39.0:compile
+[INFO] |  +- com.google.http-client:google-http-client-appengine:jar:1.44.2:compile
+[INFO] |  +- com.google.api:gax-httpjson:jar:2.49.0:compile
+[INFO] |  +- com.google.cloud:google-cloud-core-grpc:jar:2.39.0:compile
+[INFO] |  +- com.google.api:gax:jar:2.49.0:compile
+[INFO] |  +- com.google.api:gax-grpc:jar:2.49.0:compile
+[INFO] |  +- io.grpc:grpc-inprocess:jar:1.62.2:compile
+[INFO] |  +- io.grpc:grpc-alts:jar:1.62.2:compile
+[INFO] |  +- io.grpc:grpc-grpclb:jar:1.62.2:compile
+[INFO] |  +- org.conscrypt:conscrypt-openjdk-uber:jar:2.5.2:compile
+[INFO] |  +- io.grpc:grpc-auth:jar:1.62.2:compile
+[INFO] |  +- com.google.auth:google-auth-library-credentials:jar:1.23.0:compile
+[INFO] |  +- com.google.auth:google-auth-library-oauth2-http:jar:1.23.0:compile
+[INFO] |  +- com.google.api:api-common:jar:2.32.0:compile
+[INFO] |  +- javax.annotation:javax.annotation-api:jar:1.3.2:compile
+[INFO] |  +- io.opencensus:opencensus-api:jar:0.31.1:compile
+[INFO] |  +- com.google.api.grpc:proto-google-iam-v1:jar:1.35.0:compile
+[INFO] |  +- com.google.protobuf:protobuf-java:jar:3.25.3:compile
+[INFO] |  +- com.google.protobuf:protobuf-java-util:jar:3.25.3:compile
+[INFO] |  +- io.grpc:grpc-core:jar:1.62.2:compile
+[INFO] |  +- com.google.android:annotations:jar:4.1.1.4:runtime
+[INFO] |  +- org.codehaus.mojo:animal-sniffer-annotations:jar:1.23:runtime
+[INFO] |  +- io.perfmark:perfmark-api:jar:0.27.0:runtime
+[INFO] |  +- io.grpc:grpc-protobuf:jar:1.62.2:compile
+[INFO] |  +- io.grpc:grpc-protobuf-lite:jar:1.62.2:runtime
+[INFO] |  +- com.google.api.grpc:proto-google-common-protos:jar:2.40.0:compile
+[INFO] |  +- org.threeten:threetenbp:jar:1.6.9:compile
+[INFO] |  +- com.google.api.grpc:proto-google-cloud-storage-v2:jar:2.40.0-alpha:compile
+[INFO] |  +- com.google.api.grpc:grpc-google-cloud-storage-v2:jar:2.40.0-alpha:compile
+[INFO] |  +- com.google.api.grpc:gapic-google-cloud-storage-v2:jar:2.40.0-alpha:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-core:jar:2.21.4:compile
+[INFO] |  +- io.grpc:grpc-api:jar:1.62.2:compile
+[INFO] |  +- io.grpc:grpc-netty-shaded:jar:1.62.2:runtime
+[INFO] |  +- io.grpc:grpc-util:jar:1.62.2:runtime
+[INFO] |  +- io.grpc:grpc-stub:jar:1.62.2:compile
+[INFO] |  +- io.grpc:grpc-googleapis:jar:1.62.2:runtime
+[INFO] |  +- io.grpc:grpc-xds:jar:1.62.2:runtime
+[INFO] |  +- io.opencensus:opencensus-proto:jar:0.2.0:runtime
+[INFO] |  +- io.grpc:grpc-services:jar:1.62.2:runtime
+[INFO] |  +- com.google.re2j:re2j:jar:1.7:runtime
+[INFO] |  \- io.grpc:grpc-rls:jar:1.62.2:runtime
+[INFO] +- org.apache.httpcomponents:httpclient:jar:4.5.13:compile
+[INFO] |  +- org.apache.httpcomponents:httpcore:jar:4.4.16:compile
+[INFO] |  \- commons-logging:commons-logging:jar:1.2:compile
+[INFO] +- javax.servlet:javax.servlet-api:jar:4.0.1:compile
+[INFO] +- org.slf4j:slf4j-simple:jar:2.0.18:compile
+[INFO] |  \- org.slf4j:slf4j-api:jar:2.0.18:compile
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.15.0:compile
+[INFO] |  \- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[INFO] \- org.springframework.boot:spring-boot-starter-test:jar:3.5.16:test
+[INFO]    +- org.springframework.boot:spring-boot-test:jar:3.5.16:test
+[INFO]    +- org.springframework.boot:spring-boot-test-autoconfigure:jar:3.5.16:test
+[INFO]    +- com.jayway.jsonpath:json-path:jar:2.9.0:test
+[INFO]    +- jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:runtime
+[INFO]    |  \- jakarta.activation:jakarta.activation-api:jar:2.1.4:runtime
+[INFO]    +- net.minidev:json-smart:jar:2.5.2:test
+[INFO]    |  \- net.minidev:accessors-smart:jar:2.5.2:test
+[INFO]    |     \- org.ow2.asm:asm:jar:9.7.1:test
+[INFO]    +- org.assertj:assertj-core:jar:3.27.7:test
+[INFO]    +- org.awaitility:awaitility:jar:4.2.2:test
+[INFO]    +- org.hamcrest:hamcrest:jar:3.0:test
+[INFO]    +- org.junit.jupiter:junit-jupiter:jar:5.12.2:test
+[INFO]    |  +- org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test
+[INFO]    |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  |  +- org.junit.platform:junit-platform-commons:jar:1.12.2:test
+[INFO]    |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    |  +- org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test
+[INFO]    |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test
+[INFO]    |     \- org.junit.platform:junit-platform-engine:jar:1.12.2:test
+[INFO]    +- org.mockito:mockito-core:jar:5.17.0:test
+[INFO]    |  +- net.bytebuddy:byte-buddy-agent:jar:1.17.8:test
+[INFO]    |  \- org.objenesis:objenesis:jar:3.3:test
+[INFO]    +- org.mockito:mockito-junit-jupiter:jar:5.17.0:test
+[INFO]    +- org.skyscreamer:jsonassert:jar:1.5.3:test
+[INFO]    |  \- com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[INFO]    +- org.springframework:spring-core:jar:6.2.19:compile
+[INFO]    |  \- org.springframework:spring-jcl:jar:6.2.19:compile
+[INFO]    +- org.springframework:spring-test:jar:6.2.19:test
+[INFO]    \- org.xmlunit:xmlunit-core:jar:2.10.4:test
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.435 s
+[INFO] Finished at: 2026-12-12T09:18:43Z
+[INFO] ------------------------------------------------------------------------

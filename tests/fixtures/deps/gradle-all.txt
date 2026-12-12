@@ -1,0 +1,1448 @@
+
+------------------------------------------------------------
+Root project 'demo'
+------------------------------------------------------------
+
+annotationProcessor - Annotation processors and their dependencies for source set 'main'.
+No dependencies
+
+bootArchives - Configuration for Spring Boot archive artifacts. (n)
+No dependencies
+
+compileClasspath - Compile classpath for source set 'main'.
++--- org.springframework.boot:spring-boot-starter-web -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16
+|    |    |    +--- org.springframework:spring-core:6.2.19
+|    |    |    |    \--- org.springframework:spring-jcl:6.2.19
+|    |    |    \--- org.springframework:spring-context:6.2.19
+|    |    |         +--- org.springframework:spring-aop:6.2.19
+|    |    |         |    +--- org.springframework:spring-beans:6.2.19
+|    |    |         |    |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-expression:6.2.19
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         \--- io.micrometer:micrometer-observation:1.15.12
+|    |    |              \--- io.micrometer:micrometer-commons:1.15.12
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:3.5.16
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.34
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.34
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.24.3
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.16 -> 2.0.18
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.18
+|    |    |         \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    \--- org.yaml:snakeyaml:2.4
+|    +--- org.springframework.boot:spring-boot-starter-json:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- org.springframework:spring-web:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.15.0 -> 2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.15.0 -> 2.21.4
+|    |    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4 (c)
+|    |    |    |         \--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.4 (c)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.15.0 -> 2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    \--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4
+|    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |         \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:3.5.16
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55
+|    |         \--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    +--- org.springframework:spring-web:6.2.19 (*)
+|    \--- org.springframework:spring-webmvc:6.2.19
+|         +--- org.springframework:spring-aop:6.2.19 (*)
+|         +--- org.springframework:spring-beans:6.2.19 (*)
+|         +--- org.springframework:spring-context:6.2.19 (*)
+|         +--- org.springframework:spring-core:6.2.19 (*)
+|         +--- org.springframework:spring-expression:6.2.19 (*)
+|         \--- org.springframework:spring-web:6.2.19 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- com.zaxxer:HikariCP:6.3.3
+|    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    \--- org.springframework:spring-jdbc:6.2.19
+|    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |         \--- org.springframework:spring-tx:6.2.19
+|    |              +--- org.springframework:spring-beans:6.2.19 (*)
+|    |              \--- org.springframework:spring-core:6.2.19 (*)
+|    +--- org.hibernate.orm:hibernate-core:6.6.53.Final
+|    |    +--- jakarta.persistence:jakarta.persistence-api:3.1.0
+|    |    \--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    +--- org.springframework.data:spring-data-jpa:3.5.13
+|    |    +--- org.springframework.data:spring-data-commons:3.5.13
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- org.springframework:spring-orm:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-jdbc:6.2.19 (*)
+|    |    |    \--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-context:6.2.19 (*)
+|    |    +--- org.springframework:spring-aop:6.2.19 (*)
+|    |    +--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.0.0 -> 2.1.1
+|    |    \--- org.slf4j:slf4j-api:2.0.18
+|    \--- org.springframework:spring-aspects:6.2.19
+|         \--- org.aspectj:aspectjweaver:1.9.22.1 -> 1.9.25.1
++--- org.springframework.boot:spring-boot-starter-validation -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    \--- org.hibernate.validator:hibernate-validator:8.0.3.Final
+|         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|         +--- org.jboss.logging:jboss-logging:3.4.3.Final -> 3.6.3.Final
+|         \--- com.fasterxml:classmate:1.5.1 -> 1.7.3
++--- org.springframework.boot:spring-boot-starter-actuator -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-actuator:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    \--- org.springframework.boot:spring-boot-autoconfigure:3.5.16 (*)
+|    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.15.12
+|         +--- io.micrometer:micrometer-core:1.15.12
+|         |    +--- io.micrometer:micrometer-commons:1.15.12
+|         |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|         +--- io.micrometer:micrometer-commons:1.15.12
+|         \--- io.micrometer:micrometer-observation:1.15.12 (*)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13
+|    +--- org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.13
+|    |    +--- org.springdoc:springdoc-openapi-starter-common:2.8.13
+|    |    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.5 -> 3.5.16 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-starter-validation:3.5.5 -> 3.5.16 (*)
+|    |    |    \--- io.swagger.core.v3:swagger-core-jakarta:2.2.36
+|    |    |         +--- org.apache.commons:commons-lang3:3.18.0 -> 3.17.0
+|    |    |         +--- org.slf4j:slf4j-api:2.0.9 -> 2.0.18
+|    |    |         +--- io.swagger.core.v3:swagger-annotations-jakarta:2.2.36
+|    |    |         +--- io.swagger.core.v3:swagger-models-jakarta:2.2.36
+|    |    |         |    \--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- org.yaml:snakeyaml:2.3 -> 2.4
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:3.0.1 -> 4.0.5
+|    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.19.2 -> 2.15.0 (*)
+|    |    |         +--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.2 -> 2.21.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |         |    +--- org.yaml:snakeyaml:2.5 -> 2.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |         |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    |         \--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2 -> 2.21.4 (*)
+|    |    \--- org.springframework:spring-webmvc:6.2.10 -> 6.2.19 (*)
+|    +--- org.webjars:swagger-ui:5.28.1
+|    \--- org.webjars:webjars-locator-lite:1.1.0 -> 1.1.3
+|         \--- org.jspecify:jspecify:1.0.0
++--- com.google.guava:guava:31.1-jre
+|    +--- com.google.guava:failureaccess:1.0.1 -> 1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- org.checkerframework:checker-qual:3.12.0 -> 3.43.0
+|    +--- com.google.errorprone:error_prone_annotations:2.11.0 -> 2.28.0
+|    \--- com.google.j2objc:j2objc-annotations:1.3 -> 3.0.0
++--- com.google.cloud:google-cloud-storage:2.40.0
+|    +--- com.google.guava:guava:33.1.0-jre -> 31.1-jre (*)
+|    +--- com.google.guava:failureaccess:1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.errorprone:error_prone_annotations:2.28.0
+|    +--- com.google.j2objc:j2objc-annotations:3.0.0
+|    +--- com.google.http-client:google-http-client:1.44.2
+|    +--- io.grpc:grpc-context:1.62.2
+|    +--- io.opencensus:opencensus-contrib-http-util:0.31.1
+|    +--- com.google.http-client:google-http-client-jackson2:1.44.2
+|    +--- com.google.http-client:google-http-client-gson:1.44.2
+|    +--- com.google.api-client:google-api-client:2.6.0
+|    +--- commons-codec:commons-codec:1.17.0 -> 1.18.0
+|    +--- com.google.oauth-client:google-oauth-client:1.36.0
+|    +--- com.google.http-client:google-http-client-apache-v2:1.44.2
+|    +--- com.google.apis:google-api-services-storage:v1-rev20240319-2.0.0
+|    +--- com.google.code.gson:gson:2.11.0 -> 2.13.2
+|    +--- com.google.cloud:google-cloud-core:2.39.0
+|    +--- com.google.auto.value:auto-value-annotations:1.10.4
+|    +--- com.google.cloud:google-cloud-core-http:2.39.0
+|    +--- com.google.http-client:google-http-client-appengine:1.44.2
+|    +--- com.google.api:gax-httpjson:2.49.0
+|    +--- com.google.cloud:google-cloud-core-grpc:2.39.0
+|    +--- com.google.api:gax:2.49.0
+|    +--- com.google.api:gax-grpc:2.49.0
+|    +--- io.grpc:grpc-inprocess:1.62.2
+|    +--- io.grpc:grpc-alts:1.62.2
+|    +--- io.grpc:grpc-grpclb:1.62.2
+|    +--- org.conscrypt:conscrypt-openjdk-uber:2.5.2
+|    +--- io.grpc:grpc-auth:1.62.2
+|    +--- com.google.auth:google-auth-library-credentials:1.23.0
+|    +--- com.google.auth:google-auth-library-oauth2-http:1.23.0
+|    +--- com.google.api:api-common:2.32.0
+|    +--- javax.annotation:javax.annotation-api:1.3.2
+|    +--- io.opencensus:opencensus-api:0.31.1
+|    +--- com.google.api.grpc:proto-google-iam-v1:1.35.0
+|    +--- com.google.protobuf:protobuf-java:3.25.3
+|    +--- com.google.protobuf:protobuf-java-util:3.25.3
+|    +--- io.grpc:grpc-core:1.62.2
+|    +--- io.grpc:grpc-protobuf:1.62.2
+|    +--- com.google.api.grpc:proto-google-common-protos:2.40.0
+|    +--- org.threeten:threetenbp:1.6.9
+|    +--- com.google.api.grpc:proto-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:grpc-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:gapic-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.fasterxml.jackson.core:jackson-core:2.17.1 -> 2.21.4 (*)
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- io.grpc:grpc-api:1.62.2
+|    +--- io.grpc:grpc-stub:1.62.2
+|    \--- org.checkerframework:checker-qual:3.43.0
++--- commons-logging:commons-logging:1.2
++--- org.apache.httpcomponents:httpclient:4.5.13
+|    +--- org.apache.httpcomponents:httpcore:4.4.13 -> 4.4.16
+|    +--- commons-logging:commons-logging:1.2
+|    \--- commons-codec:commons-codec:1.11 -> 1.18.0
++--- javax.servlet:javax.servlet-api:4.0.1
++--- org.slf4j:slf4j-simple:2.0.13
+|    \--- org.slf4j:slf4j-api:2.0.13 -> 2.0.18
+\--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (*)
+
+compileOnly - Compile-only dependencies for the 'main' feature. (n)
+No dependencies
+
+default - Configuration for default artifacts. (n)
+No dependencies
+
+developmentOnly - Configuration for development-only dependencies such as Spring Boot's DevTools.
+No dependencies
+
+implementation - Implementation dependencies for the 'main' feature. (n)
++--- org.springframework.boot:spring-boot-starter-web (n)
++--- org.springframework.boot:spring-boot-starter-data-jpa (n)
++--- org.springframework.boot:spring-boot-starter-validation (n)
++--- org.springframework.boot:spring-boot-starter-actuator (n)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13 (n)
++--- com.google.guava:guava:31.1-jre (n)
++--- com.google.cloud:google-cloud-storage:2.40.0 (n)
++--- commons-logging:commons-logging:1.2 (n)
++--- org.apache.httpcomponents:httpclient:4.5.13 (n)
++--- javax.servlet:javax.servlet-api:4.0.1 (n)
++--- org.slf4j:slf4j-simple:2.0.13 (n)
+\--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (n)
+
+mainSourceElements - List of source directories contained in the Main SourceSet. (n)
+No dependencies
+
+productionRuntimeClasspath
++--- org.springframework.boot:spring-boot-starter-web -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16
+|    |    |    +--- org.springframework:spring-core:6.2.19
+|    |    |    |    \--- org.springframework:spring-jcl:6.2.19
+|    |    |    \--- org.springframework:spring-context:6.2.19
+|    |    |         +--- org.springframework:spring-aop:6.2.19
+|    |    |         |    +--- org.springframework:spring-beans:6.2.19
+|    |    |         |    |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-expression:6.2.19
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         \--- io.micrometer:micrometer-observation:1.15.12
+|    |    |              \--- io.micrometer:micrometer-commons:1.15.12
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:3.5.16
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.34
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.34
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.24.3
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.16 -> 2.0.18
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.18
+|    |    |         \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    \--- org.yaml:snakeyaml:2.4
+|    +--- org.springframework.boot:spring-boot-starter-json:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- org.springframework:spring-web:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.15.0 -> 2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.15.0 -> 2.21.4
+|    |    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4 (c)
+|    |    |    |         \--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.4 (c)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.15.0 -> 2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    \--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4
+|    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |         \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:3.5.16
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55
+|    |         \--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    +--- org.springframework:spring-web:6.2.19 (*)
+|    \--- org.springframework:spring-webmvc:6.2.19
+|         +--- org.springframework:spring-aop:6.2.19 (*)
+|         +--- org.springframework:spring-beans:6.2.19 (*)
+|         +--- org.springframework:spring-context:6.2.19 (*)
+|         +--- org.springframework:spring-core:6.2.19 (*)
+|         +--- org.springframework:spring-expression:6.2.19 (*)
+|         \--- org.springframework:spring-web:6.2.19 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- com.zaxxer:HikariCP:6.3.3
+|    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    \--- org.springframework:spring-jdbc:6.2.19
+|    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |         \--- org.springframework:spring-tx:6.2.19
+|    |              +--- org.springframework:spring-beans:6.2.19 (*)
+|    |              \--- org.springframework:spring-core:6.2.19 (*)
+|    +--- org.hibernate.orm:hibernate-core:6.6.53.Final
+|    |    +--- jakarta.persistence:jakarta.persistence-api:3.1.0
+|    |    +--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    |    +--- org.jboss.logging:jboss-logging:3.5.0.Final -> 3.6.3.Final
+|    |    +--- org.hibernate.common:hibernate-commons-annotations:7.0.3.Final
+|    |    +--- io.smallrye:jandex:3.2.0
+|    |    +--- com.fasterxml:classmate:1.5.1 -> 1.7.3
+|    |    +--- net.bytebuddy:byte-buddy:1.17.8
+|    |    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.0 -> 4.0.5
+|    |    |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    +--- org.glassfish.jaxb:jaxb-runtime:4.0.2 -> 4.0.9
+|    |    |    \--- org.glassfish.jaxb:jaxb-core:4.0.9
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 (*)
+|    |    |         +--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.eclipse.angus:angus-activation:2.0.3
+|    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.glassfish.jaxb:txw2:4.0.9
+|    |    |         \--- com.sun.istack:istack-commons-runtime:4.1.2
+|    |    +--- jakarta.inject:jakarta.inject-api:2.0.1
+|    |    \--- org.antlr:antlr4-runtime:4.13.2
+|    +--- org.springframework.data:spring-data-jpa:3.5.13
+|    |    +--- org.springframework.data:spring-data-commons:3.5.13
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- org.springframework:spring-orm:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-jdbc:6.2.19 (*)
+|    |    |    \--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-context:6.2.19 (*)
+|    |    +--- org.springframework:spring-aop:6.2.19 (*)
+|    |    +--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.0.0 -> 2.1.1
+|    |    \--- org.slf4j:slf4j-api:2.0.18
+|    \--- org.springframework:spring-aspects:6.2.19
+|         \--- org.aspectj:aspectjweaver:1.9.22.1 -> 1.9.25.1
++--- org.springframework.boot:spring-boot-starter-validation -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    \--- org.hibernate.validator:hibernate-validator:8.0.3.Final
+|         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|         +--- org.jboss.logging:jboss-logging:3.4.3.Final -> 3.6.3.Final
+|         \--- com.fasterxml:classmate:1.5.1 -> 1.7.3
++--- org.springframework.boot:spring-boot-starter-actuator -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (*)
+|    |    +--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-actuator:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    \--- org.springframework.boot:spring-boot-autoconfigure:3.5.16 (*)
+|    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.15.12
+|         +--- io.micrometer:micrometer-core:1.15.12
+|         |    +--- io.micrometer:micrometer-commons:1.15.12
+|         |    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|         |    +--- org.hdrhistogram:HdrHistogram:2.2.2
+|         |    \--- org.latencyutils:LatencyUtils:2.0.3
+|         +--- io.micrometer:micrometer-commons:1.15.12
+|         \--- io.micrometer:micrometer-observation:1.15.12 (*)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13
+|    +--- org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.13
+|    |    +--- org.springdoc:springdoc-openapi-starter-common:2.8.13
+|    |    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.5 -> 3.5.16 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-starter-validation:3.5.5 -> 3.5.16 (*)
+|    |    |    \--- io.swagger.core.v3:swagger-core-jakarta:2.2.36
+|    |    |         +--- org.apache.commons:commons-lang3:3.18.0 -> 3.17.0
+|    |    |         +--- org.slf4j:slf4j-api:2.0.9 -> 2.0.18
+|    |    |         +--- io.swagger.core.v3:swagger-annotations-jakarta:2.2.36
+|    |    |         +--- io.swagger.core.v3:swagger-models-jakarta:2.2.36
+|    |    |         |    \--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- org.yaml:snakeyaml:2.3 -> 2.4
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:3.0.1 -> 4.0.5 (*)
+|    |    |         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.19.2 -> 2.15.0 (*)
+|    |    |         +--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.2 -> 2.21.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |         |    +--- org.yaml:snakeyaml:2.5 -> 2.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |         |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    |         \--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2 -> 2.21.4 (*)
+|    |    \--- org.springframework:spring-webmvc:6.2.10 -> 6.2.19 (*)
+|    +--- org.webjars:swagger-ui:5.28.1
+|    \--- org.webjars:webjars-locator-lite:1.1.0 -> 1.1.3
+|         \--- org.jspecify:jspecify:1.0.0
++--- com.google.guava:guava:31.1-jre
+|    +--- com.google.guava:failureaccess:1.0.1 -> 1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- org.checkerframework:checker-qual:3.12.0 -> 3.43.0
+|    +--- com.google.errorprone:error_prone_annotations:2.11.0 -> 2.28.0
+|    \--- com.google.j2objc:j2objc-annotations:1.3 -> 3.0.0
++--- com.google.cloud:google-cloud-storage:2.40.0
+|    +--- com.google.guava:guava:33.1.0-jre -> 31.1-jre (*)
+|    +--- com.google.guava:failureaccess:1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.errorprone:error_prone_annotations:2.28.0
+|    +--- com.google.j2objc:j2objc-annotations:3.0.0
+|    +--- com.google.http-client:google-http-client:1.44.2
+|    +--- io.grpc:grpc-context:1.62.2
+|    +--- io.opencensus:opencensus-contrib-http-util:0.31.1
+|    +--- com.google.http-client:google-http-client-jackson2:1.44.2
+|    +--- com.google.http-client:google-http-client-gson:1.44.2
+|    +--- com.google.api-client:google-api-client:2.6.0
+|    +--- commons-codec:commons-codec:1.17.0 -> 1.18.0
+|    +--- com.google.oauth-client:google-oauth-client:1.36.0
+|    +--- com.google.http-client:google-http-client-apache-v2:1.44.2
+|    +--- com.google.apis:google-api-services-storage:v1-rev20240319-2.0.0
+|    +--- com.google.code.gson:gson:2.11.0 -> 2.13.2
+|    +--- com.google.cloud:google-cloud-core:2.39.0
+|    +--- com.google.auto.value:auto-value-annotations:1.10.4
+|    +--- com.google.cloud:google-cloud-core-http:2.39.0
+|    +--- com.google.http-client:google-http-client-appengine:1.44.2
+|    +--- com.google.api:gax-httpjson:2.49.0
+|    +--- com.google.cloud:google-cloud-core-grpc:2.39.0
+|    +--- com.google.api:gax:2.49.0
+|    +--- com.google.api:gax-grpc:2.49.0
+|    +--- io.grpc:grpc-inprocess:1.62.2
+|    +--- io.grpc:grpc-alts:1.62.2
+|    +--- io.grpc:grpc-grpclb:1.62.2
+|    +--- org.conscrypt:conscrypt-openjdk-uber:2.5.2
+|    +--- io.grpc:grpc-auth:1.62.2
+|    +--- com.google.auth:google-auth-library-credentials:1.23.0
+|    +--- com.google.auth:google-auth-library-oauth2-http:1.23.0
+|    +--- com.google.api:api-common:2.32.0
+|    +--- javax.annotation:javax.annotation-api:1.3.2
+|    +--- io.opencensus:opencensus-api:0.31.1
+|    +--- com.google.api.grpc:proto-google-iam-v1:1.35.0
+|    +--- com.google.protobuf:protobuf-java:3.25.3
+|    +--- com.google.protobuf:protobuf-java-util:3.25.3
+|    +--- io.grpc:grpc-core:1.62.2
+|    +--- com.google.android:annotations:4.1.1.4
+|    +--- org.codehaus.mojo:animal-sniffer-annotations:1.23
+|    +--- io.perfmark:perfmark-api:0.27.0
+|    +--- io.grpc:grpc-protobuf:1.62.2
+|    +--- io.grpc:grpc-protobuf-lite:1.62.2
+|    +--- com.google.api.grpc:proto-google-common-protos:2.40.0
+|    +--- org.threeten:threetenbp:1.6.9
+|    +--- com.google.api.grpc:proto-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:grpc-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:gapic-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.fasterxml.jackson.core:jackson-core:2.17.1 -> 2.21.4 (*)
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- io.grpc:grpc-api:1.62.2
+|    +--- io.grpc:grpc-netty-shaded:1.62.2
+|    +--- io.grpc:grpc-util:1.62.2
+|    +--- io.grpc:grpc-stub:1.62.2
+|    +--- io.grpc:grpc-googleapis:1.62.2
+|    +--- org.checkerframework:checker-qual:3.43.0
+|    +--- io.grpc:grpc-xds:1.62.2
+|    +--- io.opencensus:opencensus-proto:0.2.0
+|    +--- io.grpc:grpc-services:1.62.2
+|    +--- com.google.re2j:re2j:1.7
+|    \--- io.grpc:grpc-rls:1.62.2
++--- commons-logging:commons-logging:1.2
++--- org.apache.httpcomponents:httpclient:4.5.13
+|    +--- org.apache.httpcomponents:httpcore:4.4.13 -> 4.4.16
+|    +--- commons-logging:commons-logging:1.2
+|    \--- commons-codec:commons-codec:1.11 -> 1.18.0
++--- javax.servlet:javax.servlet-api:4.0.1
++--- org.slf4j:slf4j-simple:2.0.13
+|    \--- org.slf4j:slf4j-api:2.0.13 -> 2.0.18
++--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (*)
++--- com.h2database:h2 -> 2.3.232
++--- org.postgresql:postgresql -> 42.7.11
++--- org.springframework.boot:spring-boot-starter-web:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-starter-data-jpa:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:{strictly 2.8.13} -> 2.8.13 (c)
++--- org.springframework.boot:spring-boot-starter-validation:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-starter-actuator:{strictly 3.5.16} -> 3.5.16 (c)
++--- com.google.cloud:google-cloud-storage:{strictly 2.40.0} -> 2.40.0 (c)
++--- com.google.guava:guava:{strictly 31.1-jre} -> 31.1-jre (c)
++--- org.apache.httpcomponents:httpclient:{strictly 4.5.13} -> 4.5.13 (c)
++--- commons-logging:commons-logging:{strictly 1.2} -> 1.2 (c)
++--- javax.servlet:javax.servlet-api:{strictly 4.0.1} -> 4.0.1 (c)
++--- org.slf4j:slf4j-simple:{strictly 2.0.13} -> 2.0.13 (c)
++--- com.fasterxml.jackson.core:jackson-databind:{strictly 2.15.0} -> 2.15.0 (c)
++--- com.h2database:h2:{strictly 2.3.232} -> 2.3.232 (c)
++--- org.postgresql:postgresql:{strictly 42.7.11} -> 42.7.11 (c)
++--- org.springframework.boot:spring-boot-starter:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-starter-json:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-starter-tomcat:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework:spring-web:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework:spring-webmvc:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework.boot:spring-boot-starter-jdbc:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.hibernate.orm:hibernate-core:{strictly 6.6.53.Final} -> 6.6.53.Final (c)
++--- org.springframework.data:spring-data-jpa:{strictly 3.5.13} -> 3.5.13 (c)
++--- org.springframework:spring-aspects:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.apache.tomcat.embed:tomcat-embed-el:{strictly 10.1.55} -> 10.1.55 (c)
++--- org.hibernate.validator:hibernate-validator:{strictly 8.0.3.Final} -> 8.0.3.Final (c)
++--- org.springframework.boot:spring-boot-actuator-autoconfigure:{strictly 3.5.16} -> 3.5.16 (c)
++--- io.micrometer:micrometer-observation:{strictly 1.15.12} -> 1.15.12 (c)
++--- io.micrometer:micrometer-jakarta9:{strictly 1.15.12} -> 1.15.12 (c)
++--- org.springdoc:springdoc-openapi-starter-webmvc-api:{strictly 2.8.13} -> 2.8.13 (c)
++--- org.webjars:swagger-ui:{strictly 5.28.1} -> 5.28.1 (c)
++--- org.webjars:webjars-locator-lite:{strictly 1.1.3} -> 1.1.3 (c)
++--- com.google.guava:failureaccess:{strictly 1.0.2} -> 1.0.2 (c)
++--- com.google.guava:listenablefuture:{strictly 9999.0-empty-to-avoid-conflict-with-guava} -> 9999.0-empty-to-avoid-conflict-with-guava (c)
++--- com.google.code.findbugs:jsr305:{strictly 3.0.2} -> 3.0.2 (c)
++--- org.checkerframework:checker-qual:{strictly 3.43.0} -> 3.43.0 (c)
++--- com.google.errorprone:error_prone_annotations:{strictly 2.28.0} -> 2.28.0 (c)
++--- com.google.j2objc:j2objc-annotations:{strictly 3.0.0} -> 3.0.0 (c)
++--- com.google.http-client:google-http-client:{strictly 1.44.2} -> 1.44.2 (c)
++--- io.grpc:grpc-context:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.opencensus:opencensus-contrib-http-util:{strictly 0.31.1} -> 0.31.1 (c)
++--- com.google.http-client:google-http-client-jackson2:{strictly 1.44.2} -> 1.44.2 (c)
++--- com.google.http-client:google-http-client-gson:{strictly 1.44.2} -> 1.44.2 (c)
++--- com.google.api-client:google-api-client:{strictly 2.6.0} -> 2.6.0 (c)
++--- commons-codec:commons-codec:{strictly 1.18.0} -> 1.18.0 (c)
++--- com.google.oauth-client:google-oauth-client:{strictly 1.36.0} -> 1.36.0 (c)
++--- com.google.http-client:google-http-client-apache-v2:{strictly 1.44.2} -> 1.44.2 (c)
++--- com.google.apis:google-api-services-storage:{strictly v1-rev20240319-2.0.0} -> v1-rev20240319-2.0.0 (c)
++--- com.google.code.gson:gson:{strictly 2.13.2} -> 2.13.2 (c)
++--- com.google.cloud:google-cloud-core:{strictly 2.39.0} -> 2.39.0 (c)
++--- com.google.auto.value:auto-value-annotations:{strictly 1.10.4} -> 1.10.4 (c)
++--- com.google.cloud:google-cloud-core-http:{strictly 2.39.0} -> 2.39.0 (c)
++--- com.google.http-client:google-http-client-appengine:{strictly 1.44.2} -> 1.44.2 (c)
++--- com.google.api:gax-httpjson:{strictly 2.49.0} -> 2.49.0 (c)
++--- com.google.cloud:google-cloud-core-grpc:{strictly 2.39.0} -> 2.39.0 (c)
++--- com.google.api:gax:{strictly 2.49.0} -> 2.49.0 (c)
++--- com.google.api:gax-grpc:{strictly 2.49.0} -> 2.49.0 (c)
++--- io.grpc:grpc-inprocess:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-alts:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-grpclb:{strictly 1.62.2} -> 1.62.2 (c)
++--- org.conscrypt:conscrypt-openjdk-uber:{strictly 2.5.2} -> 2.5.2 (c)
++--- io.grpc:grpc-auth:{strictly 1.62.2} -> 1.62.2 (c)
++--- com.google.auth:google-auth-library-credentials:{strictly 1.23.0} -> 1.23.0 (c)
++--- com.google.auth:google-auth-library-oauth2-http:{strictly 1.23.0} -> 1.23.0 (c)
++--- com.google.api:api-common:{strictly 2.32.0} -> 2.32.0 (c)
++--- javax.annotation:javax.annotation-api:{strictly 1.3.2} -> 1.3.2 (c)
++--- io.opencensus:opencensus-api:{strictly 0.31.1} -> 0.31.1 (c)
++--- com.google.api.grpc:proto-google-iam-v1:{strictly 1.35.0} -> 1.35.0 (c)
++--- com.google.protobuf:protobuf-java:{strictly 3.25.3} -> 3.25.3 (c)
++--- com.google.protobuf:protobuf-java-util:{strictly 3.25.3} -> 3.25.3 (c)
++--- io.grpc:grpc-core:{strictly 1.62.2} -> 1.62.2 (c)
++--- com.google.android:annotations:{strictly 4.1.1.4} -> 4.1.1.4 (c)
++--- org.codehaus.mojo:animal-sniffer-annotations:{strictly 1.23} -> 1.23 (c)
++--- io.perfmark:perfmark-api:{strictly 0.27.0} -> 0.27.0 (c)
++--- io.grpc:grpc-protobuf:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-protobuf-lite:{strictly 1.62.2} -> 1.62.2 (c)
++--- com.google.api.grpc:proto-google-common-protos:{strictly 2.40.0} -> 2.40.0 (c)
++--- org.threeten:threetenbp:{strictly 1.6.9} -> 1.6.9 (c)
++--- com.google.api.grpc:proto-google-cloud-storage-v2:{strictly 2.40.0-alpha} -> 2.40.0-alpha (c)
++--- com.google.api.grpc:grpc-google-cloud-storage-v2:{strictly 2.40.0-alpha} -> 2.40.0-alpha (c)
++--- com.google.api.grpc:gapic-google-cloud-storage-v2:{strictly 2.40.0-alpha} -> 2.40.0-alpha (c)
++--- com.fasterxml.jackson.core:jackson-core:{strictly 2.21.4} -> 2.21.4 (c)
++--- io.grpc:grpc-api:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-netty-shaded:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-util:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-stub:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-googleapis:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.grpc:grpc-xds:{strictly 1.62.2} -> 1.62.2 (c)
++--- io.opencensus:opencensus-proto:{strictly 0.2.0} -> 0.2.0 (c)
++--- io.grpc:grpc-services:{strictly 1.62.2} -> 1.62.2 (c)
++--- com.google.re2j:re2j:{strictly 1.7} -> 1.7 (c)
++--- io.grpc:grpc-rls:{strictly 1.62.2} -> 1.62.2 (c)
++--- org.apache.httpcomponents:httpcore:{strictly 4.4.16} -> 4.4.16 (c)
++--- org.slf4j:slf4j-api:{strictly 2.0.18} -> 2.0.18 (c)
++--- com.fasterxml.jackson.core:jackson-annotations:{strictly 2.21} -> 2.21 (c)
++--- com.fasterxml.jackson:jackson-bom:{strictly 2.21.4} -> 2.21.4 (c)
++--- org.springframework.boot:spring-boot:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-autoconfigure:{strictly 3.5.16} -> 3.5.16 (c)
++--- org.springframework.boot:spring-boot-starter-logging:{strictly 3.5.16} -> 3.5.16 (c)
++--- jakarta.annotation:jakarta.annotation-api:{strictly 2.1.1} -> 2.1.1 (c)
++--- org.springframework:spring-core:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.yaml:snakeyaml:{strictly 2.4} -> 2.4 (c)
++--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:{strictly 2.21.4} -> 2.21.4 (c)
++--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:{strictly 2.21.4} -> 2.21.4 (c)
++--- com.fasterxml.jackson.module:jackson-module-parameter-names:{strictly 2.21.4} -> 2.21.4 (c)
++--- org.apache.tomcat.embed:tomcat-embed-core:{strictly 10.1.55} -> 10.1.55 (c)
++--- org.apache.tomcat.embed:tomcat-embed-websocket:{strictly 10.1.55} -> 10.1.55 (c)
++--- org.springframework:spring-beans:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework:spring-aop:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework:spring-context:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework:spring-expression:{strictly 6.2.19} -> 6.2.19 (c)
++--- com.zaxxer:HikariCP:{strictly 6.3.3} -> 6.3.3 (c)
++--- org.springframework:spring-jdbc:{strictly 6.2.19} -> 6.2.19 (c)
++--- jakarta.persistence:jakarta.persistence-api:{strictly 3.1.0} -> 3.1.0 (c)
++--- jakarta.transaction:jakarta.transaction-api:{strictly 2.0.1} -> 2.0.1 (c)
++--- org.jboss.logging:jboss-logging:{strictly 3.6.3.Final} -> 3.6.3.Final (c)
++--- org.hibernate.common:hibernate-commons-annotations:{strictly 7.0.3.Final} -> 7.0.3.Final (c)
++--- io.smallrye:jandex:{strictly 3.2.0} -> 3.2.0 (c)
++--- com.fasterxml:classmate:{strictly 1.7.3} -> 1.7.3 (c)
++--- net.bytebuddy:byte-buddy:{strictly 1.17.8} -> 1.17.8 (c)
++--- jakarta.xml.bind:jakarta.xml.bind-api:{strictly 4.0.5} -> 4.0.5 (c)
++--- org.glassfish.jaxb:jaxb-runtime:{strictly 4.0.9} -> 4.0.9 (c)
++--- jakarta.inject:jakarta.inject-api:{strictly 2.0.1} -> 2.0.1 (c)
++--- org.antlr:antlr4-runtime:{strictly 4.13.2} -> 4.13.2 (c)
++--- org.springframework.data:spring-data-commons:{strictly 3.5.13} -> 3.5.13 (c)
++--- org.springframework:spring-orm:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.springframework:spring-tx:{strictly 6.2.19} -> 6.2.19 (c)
++--- org.aspectj:aspectjweaver:{strictly 1.9.25.1} -> 1.9.25.1 (c)
++--- jakarta.validation:jakarta.validation-api:{strictly 3.0.2} -> 3.0.2 (c)
++--- org.springframework.boot:spring-boot-actuator:{strictly 3.5.16} -> 3.5.16 (c)
++--- io.micrometer:micrometer-commons:{strictly 1.15.12} -> 1.15.12 (c)
++--- io.micrometer:micrometer-core:{strictly 1.15.12} -> 1.15.12 (c)
++--- org.springdoc:springdoc-openapi-starter-common:{strictly 2.8.13} -> 2.8.13 (c)
++--- org.jspecify:jspecify:{strictly 1.0.0} -> 1.0.0 (c)
++--- ch.qos.logback:logback-classic:{strictly 1.5.34} -> 1.5.34 (c)
++--- org.apache.logging.log4j:log4j-to-slf4j:{strictly 2.24.3} -> 2.24.3 (c)
++--- org.slf4j:jul-to-slf4j:{strictly 2.0.18} -> 2.0.18 (c)
++--- org.springframework:spring-jcl:{strictly 6.2.19} -> 6.2.19 (c)
++--- jakarta.activation:jakarta.activation-api:{strictly 2.1.4} -> 2.1.4 (c)
++--- org.glassfish.jaxb:jaxb-core:{strictly 4.0.9} -> 4.0.9 (c)
++--- org.hdrhistogram:HdrHistogram:{strictly 2.2.2} -> 2.2.2 (c)
++--- org.latencyutils:LatencyUtils:{strictly 2.0.3} -> 2.0.3 (c)
++--- io.swagger.core.v3:swagger-core-jakarta:{strictly 2.2.36} -> 2.2.36 (c)
++--- ch.qos.logback:logback-core:{strictly 1.5.34} -> 1.5.34 (c)
++--- org.apache.logging.log4j:log4j-api:{strictly 2.24.3} -> 2.24.3 (c)
++--- org.eclipse.angus:angus-activation:{strictly 2.0.3} -> 2.0.3 (c)
++--- org.glassfish.jaxb:txw2:{strictly 4.0.9} -> 4.0.9 (c)
++--- com.sun.istack:istack-commons-runtime:{strictly 4.1.2} -> 4.1.2 (c)
++--- org.apache.commons:commons-lang3:{strictly 3.17.0} -> 3.17.0 (c)
++--- io.swagger.core.v3:swagger-annotations-jakarta:{strictly 2.2.36} -> 2.2.36 (c)
++--- io.swagger.core.v3:swagger-models-jakarta:{strictly 2.2.36} -> 2.2.36 (c)
+\--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:{strictly 2.21.4} -> 2.21.4 (c)
+
+runtimeClasspath - Runtime classpath of source set 'main'.
++--- org.springframework.boot:spring-boot-starter-web -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16
+|    |    |    +--- org.springframework:spring-core:6.2.19
+|    |    |    |    \--- org.springframework:spring-jcl:6.2.19
+|    |    |    \--- org.springframework:spring-context:6.2.19
+|    |    |         +--- org.springframework:spring-aop:6.2.19
+|    |    |         |    +--- org.springframework:spring-beans:6.2.19
+|    |    |         |    |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-expression:6.2.19
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         \--- io.micrometer:micrometer-observation:1.15.12
+|    |    |              \--- io.micrometer:micrometer-commons:1.15.12
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:3.5.16
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.34
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.34
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.24.3
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.16 -> 2.0.18
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.18
+|    |    |         \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    \--- org.yaml:snakeyaml:2.4
+|    +--- org.springframework.boot:spring-boot-starter-json:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- org.springframework:spring-web:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.15.0 -> 2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.15.0 -> 2.21.4
+|    |    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4 (c)
+|    |    |    |         \--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.4 (c)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.15.0 -> 2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    \--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4
+|    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |         \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:3.5.16
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55
+|    |         \--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    +--- org.springframework:spring-web:6.2.19 (*)
+|    \--- org.springframework:spring-webmvc:6.2.19
+|         +--- org.springframework:spring-aop:6.2.19 (*)
+|         +--- org.springframework:spring-beans:6.2.19 (*)
+|         +--- org.springframework:spring-context:6.2.19 (*)
+|         +--- org.springframework:spring-core:6.2.19 (*)
+|         +--- org.springframework:spring-expression:6.2.19 (*)
+|         \--- org.springframework:spring-web:6.2.19 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- com.zaxxer:HikariCP:6.3.3
+|    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    \--- org.springframework:spring-jdbc:6.2.19
+|    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |         \--- org.springframework:spring-tx:6.2.19
+|    |              +--- org.springframework:spring-beans:6.2.19 (*)
+|    |              \--- org.springframework:spring-core:6.2.19 (*)
+|    +--- org.hibernate.orm:hibernate-core:6.6.53.Final
+|    |    +--- jakarta.persistence:jakarta.persistence-api:3.1.0
+|    |    +--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    |    +--- org.jboss.logging:jboss-logging:3.5.0.Final -> 3.6.3.Final
+|    |    +--- org.hibernate.common:hibernate-commons-annotations:7.0.3.Final
+|    |    +--- io.smallrye:jandex:3.2.0
+|    |    +--- com.fasterxml:classmate:1.5.1 -> 1.7.3
+|    |    +--- net.bytebuddy:byte-buddy:1.17.8
+|    |    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.0 -> 4.0.5
+|    |    |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    +--- org.glassfish.jaxb:jaxb-runtime:4.0.2 -> 4.0.9
+|    |    |    \--- org.glassfish.jaxb:jaxb-core:4.0.9
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 (*)
+|    |    |         +--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.eclipse.angus:angus-activation:2.0.3
+|    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.glassfish.jaxb:txw2:4.0.9
+|    |    |         \--- com.sun.istack:istack-commons-runtime:4.1.2
+|    |    +--- jakarta.inject:jakarta.inject-api:2.0.1
+|    |    \--- org.antlr:antlr4-runtime:4.13.2
+|    +--- org.springframework.data:spring-data-jpa:3.5.13
+|    |    +--- org.springframework.data:spring-data-commons:3.5.13
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- org.springframework:spring-orm:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-jdbc:6.2.19 (*)
+|    |    |    \--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-context:6.2.19 (*)
+|    |    +--- org.springframework:spring-aop:6.2.19 (*)
+|    |    +--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.0.0 -> 2.1.1
+|    |    \--- org.slf4j:slf4j-api:2.0.18
+|    \--- org.springframework:spring-aspects:6.2.19
+|         \--- org.aspectj:aspectjweaver:1.9.22.1 -> 1.9.25.1
++--- org.springframework.boot:spring-boot-starter-validation -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    \--- org.hibernate.validator:hibernate-validator:8.0.3.Final
+|         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|         +--- org.jboss.logging:jboss-logging:3.4.3.Final -> 3.6.3.Final
+|         \--- com.fasterxml:classmate:1.5.1 -> 1.7.3
++--- org.springframework.boot:spring-boot-starter-actuator -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (*)
+|    |    +--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-actuator:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    \--- org.springframework.boot:spring-boot-autoconfigure:3.5.16 (*)
+|    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.15.12
+|         +--- io.micrometer:micrometer-core:1.15.12
+|         |    +--- io.micrometer:micrometer-commons:1.15.12
+|         |    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|         |    +--- org.hdrhistogram:HdrHistogram:2.2.2
+|         |    \--- org.latencyutils:LatencyUtils:2.0.3
+|         +--- io.micrometer:micrometer-commons:1.15.12
+|         \--- io.micrometer:micrometer-observation:1.15.12 (*)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13
+|    +--- org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.13
+|    |    +--- org.springdoc:springdoc-openapi-starter-common:2.8.13
+|    |    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.5 -> 3.5.16 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-starter-validation:3.5.5 -> 3.5.16 (*)
+|    |    |    \--- io.swagger.core.v3:swagger-core-jakarta:2.2.36
+|    |    |         +--- org.apache.commons:commons-lang3:3.18.0 -> 3.17.0
+|    |    |         +--- org.slf4j:slf4j-api:2.0.9 -> 2.0.18
+|    |    |         +--- io.swagger.core.v3:swagger-annotations-jakarta:2.2.36
+|    |    |         +--- io.swagger.core.v3:swagger-models-jakarta:2.2.36
+|    |    |         |    \--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- org.yaml:snakeyaml:2.3 -> 2.4
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:3.0.1 -> 4.0.5 (*)
+|    |    |         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.19.2 -> 2.15.0 (*)
+|    |    |         +--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.2 -> 2.21.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |         |    +--- org.yaml:snakeyaml:2.5 -> 2.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |         |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    |         \--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2 -> 2.21.4 (*)
+|    |    \--- org.springframework:spring-webmvc:6.2.10 -> 6.2.19 (*)
+|    +--- org.webjars:swagger-ui:5.28.1
+|    \--- org.webjars:webjars-locator-lite:1.1.0 -> 1.1.3
+|         \--- org.jspecify:jspecify:1.0.0
++--- com.google.guava:guava:31.1-jre
+|    +--- com.google.guava:failureaccess:1.0.1 -> 1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- org.checkerframework:checker-qual:3.12.0 -> 3.43.0
+|    +--- com.google.errorprone:error_prone_annotations:2.11.0 -> 2.28.0
+|    \--- com.google.j2objc:j2objc-annotations:1.3 -> 3.0.0
++--- com.google.cloud:google-cloud-storage:2.40.0
+|    +--- com.google.guava:guava:33.1.0-jre -> 31.1-jre (*)
+|    +--- com.google.guava:failureaccess:1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.errorprone:error_prone_annotations:2.28.0
+|    +--- com.google.j2objc:j2objc-annotations:3.0.0
+|    +--- com.google.http-client:google-http-client:1.44.2
+|    +--- io.grpc:grpc-context:1.62.2
+|    +--- io.opencensus:opencensus-contrib-http-util:0.31.1
+|    +--- com.google.http-client:google-http-client-jackson2:1.44.2
+|    +--- com.google.http-client:google-http-client-gson:1.44.2
+|    +--- com.google.api-client:google-api-client:2.6.0
+|    +--- commons-codec:commons-codec:1.17.0 -> 1.18.0
+|    +--- com.google.oauth-client:google-oauth-client:1.36.0
+|    +--- com.google.http-client:google-http-client-apache-v2:1.44.2
+|    +--- com.google.apis:google-api-services-storage:v1-rev20240319-2.0.0
+|    +--- com.google.code.gson:gson:2.11.0 -> 2.13.2
+|    +--- com.google.cloud:google-cloud-core:2.39.0
+|    +--- com.google.auto.value:auto-value-annotations:1.10.4
+|    +--- com.google.cloud:google-cloud-core-http:2.39.0
+|    +--- com.google.http-client:google-http-client-appengine:1.44.2
+|    +--- com.google.api:gax-httpjson:2.49.0
+|    +--- com.google.cloud:google-cloud-core-grpc:2.39.0
+|    +--- com.google.api:gax:2.49.0
+|    +--- com.google.api:gax-grpc:2.49.0
+|    +--- io.grpc:grpc-inprocess:1.62.2
+|    +--- io.grpc:grpc-alts:1.62.2
+|    +--- io.grpc:grpc-grpclb:1.62.2
+|    +--- org.conscrypt:conscrypt-openjdk-uber:2.5.2
+|    +--- io.grpc:grpc-auth:1.62.2
+|    +--- com.google.auth:google-auth-library-credentials:1.23.0
+|    +--- com.google.auth:google-auth-library-oauth2-http:1.23.0
+|    +--- com.google.api:api-common:2.32.0
+|    +--- javax.annotation:javax.annotation-api:1.3.2
+|    +--- io.opencensus:opencensus-api:0.31.1
+|    +--- com.google.api.grpc:proto-google-iam-v1:1.35.0
+|    +--- com.google.protobuf:protobuf-java:3.25.3
+|    +--- com.google.protobuf:protobuf-java-util:3.25.3
+|    +--- io.grpc:grpc-core:1.62.2
+|    +--- com.google.android:annotations:4.1.1.4
+|    +--- org.codehaus.mojo:animal-sniffer-annotations:1.23
+|    +--- io.perfmark:perfmark-api:0.27.0
+|    +--- io.grpc:grpc-protobuf:1.62.2
+|    +--- io.grpc:grpc-protobuf-lite:1.62.2
+|    +--- com.google.api.grpc:proto-google-common-protos:2.40.0
+|    +--- org.threeten:threetenbp:1.6.9
+|    +--- com.google.api.grpc:proto-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:grpc-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:gapic-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.fasterxml.jackson.core:jackson-core:2.17.1 -> 2.21.4 (*)
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- io.grpc:grpc-api:1.62.2
+|    +--- io.grpc:grpc-netty-shaded:1.62.2
+|    +--- io.grpc:grpc-util:1.62.2
+|    +--- io.grpc:grpc-stub:1.62.2
+|    +--- io.grpc:grpc-googleapis:1.62.2
+|    +--- org.checkerframework:checker-qual:3.43.0
+|    +--- io.grpc:grpc-xds:1.62.2
+|    +--- io.opencensus:opencensus-proto:0.2.0
+|    +--- io.grpc:grpc-services:1.62.2
+|    +--- com.google.re2j:re2j:1.7
+|    \--- io.grpc:grpc-rls:1.62.2
++--- commons-logging:commons-logging:1.2
++--- org.apache.httpcomponents:httpclient:4.5.13
+|    +--- org.apache.httpcomponents:httpcore:4.4.13 -> 4.4.16
+|    +--- commons-logging:commons-logging:1.2
+|    \--- commons-codec:commons-codec:1.11 -> 1.18.0
++--- javax.servlet:javax.servlet-api:4.0.1
++--- org.slf4j:slf4j-simple:2.0.13
+|    \--- org.slf4j:slf4j-api:2.0.13 -> 2.0.18
++--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (*)
++--- com.h2database:h2 -> 2.3.232
+\--- org.postgresql:postgresql -> 42.7.11
+
+runtimeElements - Runtime elements for the 'main' feature. (n)
+No dependencies
+
+runtimeOnly - Runtime-only dependencies for the 'main' feature. (n)
++--- com.h2database:h2 (n)
+\--- org.postgresql:postgresql (n)
+
+testAndDevelopmentOnly - Configuration for test and development-only dependencies such as Spring Boot's DevTools.
+No dependencies
+
+testAnnotationProcessor - Annotation processors and their dependencies for source set 'test'.
+No dependencies
+
+testCompileClasspath - Compile classpath for source set 'test'.
++--- org.springframework.boot:spring-boot-starter-web -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16
+|    |    |    +--- org.springframework:spring-core:6.2.19
+|    |    |    |    \--- org.springframework:spring-jcl:6.2.19
+|    |    |    \--- org.springframework:spring-context:6.2.19
+|    |    |         +--- org.springframework:spring-aop:6.2.19
+|    |    |         |    +--- org.springframework:spring-beans:6.2.19
+|    |    |         |    |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-expression:6.2.19
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         \--- io.micrometer:micrometer-observation:1.15.12
+|    |    |              \--- io.micrometer:micrometer-commons:1.15.12
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:3.5.16
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.34
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.34
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.24.3
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.16 -> 2.0.18
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.18
+|    |    |         \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    \--- org.yaml:snakeyaml:2.4
+|    +--- org.springframework.boot:spring-boot-starter-json:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- org.springframework:spring-web:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.15.0 -> 2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.15.0 -> 2.21.4
+|    |    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4 (c)
+|    |    |    |         \--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.4 (c)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.15.0 -> 2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    \--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4
+|    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |         \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:3.5.16
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55
+|    |         \--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    +--- org.springframework:spring-web:6.2.19 (*)
+|    \--- org.springframework:spring-webmvc:6.2.19
+|         +--- org.springframework:spring-aop:6.2.19 (*)
+|         +--- org.springframework:spring-beans:6.2.19 (*)
+|         +--- org.springframework:spring-context:6.2.19 (*)
+|         +--- org.springframework:spring-core:6.2.19 (*)
+|         +--- org.springframework:spring-expression:6.2.19 (*)
+|         \--- org.springframework:spring-web:6.2.19 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- com.zaxxer:HikariCP:6.3.3
+|    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    \--- org.springframework:spring-jdbc:6.2.19
+|    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |         \--- org.springframework:spring-tx:6.2.19
+|    |              +--- org.springframework:spring-beans:6.2.19 (*)
+|    |              \--- org.springframework:spring-core:6.2.19 (*)
+|    +--- org.hibernate.orm:hibernate-core:6.6.53.Final
+|    |    +--- jakarta.persistence:jakarta.persistence-api:3.1.0
+|    |    \--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    +--- org.springframework.data:spring-data-jpa:3.5.13
+|    |    +--- org.springframework.data:spring-data-commons:3.5.13
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- org.springframework:spring-orm:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-jdbc:6.2.19 (*)
+|    |    |    \--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-context:6.2.19 (*)
+|    |    +--- org.springframework:spring-aop:6.2.19 (*)
+|    |    +--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.0.0 -> 2.1.1
+|    |    \--- org.slf4j:slf4j-api:2.0.18
+|    \--- org.springframework:spring-aspects:6.2.19
+|         \--- org.aspectj:aspectjweaver:1.9.22.1 -> 1.9.25.1
++--- org.springframework.boot:spring-boot-starter-validation -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    \--- org.hibernate.validator:hibernate-validator:8.0.3.Final
+|         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|         +--- org.jboss.logging:jboss-logging:3.4.3.Final -> 3.6.3.Final
+|         \--- com.fasterxml:classmate:1.5.1 -> 1.7.3
++--- org.springframework.boot:spring-boot-starter-actuator -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-actuator:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    \--- org.springframework.boot:spring-boot-autoconfigure:3.5.16 (*)
+|    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.15.12
+|         +--- io.micrometer:micrometer-core:1.15.12
+|         |    +--- io.micrometer:micrometer-commons:1.15.12
+|         |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|         +--- io.micrometer:micrometer-commons:1.15.12
+|         \--- io.micrometer:micrometer-observation:1.15.12 (*)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13
+|    +--- org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.13
+|    |    +--- org.springdoc:springdoc-openapi-starter-common:2.8.13
+|    |    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.5 -> 3.5.16 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-starter-validation:3.5.5 -> 3.5.16 (*)
+|    |    |    \--- io.swagger.core.v3:swagger-core-jakarta:2.2.36
+|    |    |         +--- org.apache.commons:commons-lang3:3.18.0 -> 3.17.0
+|    |    |         +--- org.slf4j:slf4j-api:2.0.9 -> 2.0.18
+|    |    |         +--- io.swagger.core.v3:swagger-annotations-jakarta:2.2.36
+|    |    |         +--- io.swagger.core.v3:swagger-models-jakarta:2.2.36
+|    |    |         |    \--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- org.yaml:snakeyaml:2.3 -> 2.4
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:3.0.1 -> 4.0.5
+|    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.19.2 -> 2.15.0 (*)
+|    |    |         +--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.2 -> 2.21.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |         |    +--- org.yaml:snakeyaml:2.5 -> 2.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |         |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    |         \--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2 -> 2.21.4 (*)
+|    |    \--- org.springframework:spring-webmvc:6.2.10 -> 6.2.19 (*)
+|    +--- org.webjars:swagger-ui:5.28.1
+|    \--- org.webjars:webjars-locator-lite:1.1.0 -> 1.1.3
+|         \--- org.jspecify:jspecify:1.0.0
++--- com.google.guava:guava:31.1-jre
+|    +--- com.google.guava:failureaccess:1.0.1 -> 1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- org.checkerframework:checker-qual:3.12.0 -> 3.43.0
+|    +--- com.google.errorprone:error_prone_annotations:2.11.0 -> 2.28.0
+|    \--- com.google.j2objc:j2objc-annotations:1.3 -> 3.0.0
++--- com.google.cloud:google-cloud-storage:2.40.0
+|    +--- com.google.guava:guava:33.1.0-jre -> 31.1-jre (*)
+|    +--- com.google.guava:failureaccess:1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.errorprone:error_prone_annotations:2.28.0
+|    +--- com.google.j2objc:j2objc-annotations:3.0.0
+|    +--- com.google.http-client:google-http-client:1.44.2
+|    +--- io.grpc:grpc-context:1.62.2
+|    +--- io.opencensus:opencensus-contrib-http-util:0.31.1
+|    +--- com.google.http-client:google-http-client-jackson2:1.44.2
+|    +--- com.google.http-client:google-http-client-gson:1.44.2
+|    +--- com.google.api-client:google-api-client:2.6.0
+|    +--- commons-codec:commons-codec:1.17.0 -> 1.18.0
+|    +--- com.google.oauth-client:google-oauth-client:1.36.0
+|    +--- com.google.http-client:google-http-client-apache-v2:1.44.2
+|    +--- com.google.apis:google-api-services-storage:v1-rev20240319-2.0.0
+|    +--- com.google.code.gson:gson:2.11.0 -> 2.13.2
+|    +--- com.google.cloud:google-cloud-core:2.39.0
+|    +--- com.google.auto.value:auto-value-annotations:1.10.4
+|    +--- com.google.cloud:google-cloud-core-http:2.39.0
+|    +--- com.google.http-client:google-http-client-appengine:1.44.2
+|    +--- com.google.api:gax-httpjson:2.49.0
+|    +--- com.google.cloud:google-cloud-core-grpc:2.39.0
+|    +--- com.google.api:gax:2.49.0
+|    +--- com.google.api:gax-grpc:2.49.0
+|    +--- io.grpc:grpc-inprocess:1.62.2
+|    +--- io.grpc:grpc-alts:1.62.2
+|    +--- io.grpc:grpc-grpclb:1.62.2
+|    +--- org.conscrypt:conscrypt-openjdk-uber:2.5.2
+|    +--- io.grpc:grpc-auth:1.62.2
+|    +--- com.google.auth:google-auth-library-credentials:1.23.0
+|    +--- com.google.auth:google-auth-library-oauth2-http:1.23.0
+|    +--- com.google.api:api-common:2.32.0
+|    +--- javax.annotation:javax.annotation-api:1.3.2
+|    +--- io.opencensus:opencensus-api:0.31.1
+|    +--- com.google.api.grpc:proto-google-iam-v1:1.35.0
+|    +--- com.google.protobuf:protobuf-java:3.25.3
+|    +--- com.google.protobuf:protobuf-java-util:3.25.3
+|    +--- io.grpc:grpc-core:1.62.2
+|    +--- io.grpc:grpc-protobuf:1.62.2
+|    +--- com.google.api.grpc:proto-google-common-protos:2.40.0
+|    +--- org.threeten:threetenbp:1.6.9
+|    +--- com.google.api.grpc:proto-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:grpc-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:gapic-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.fasterxml.jackson.core:jackson-core:2.17.1 -> 2.21.4 (*)
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- io.grpc:grpc-api:1.62.2
+|    +--- io.grpc:grpc-stub:1.62.2
+|    \--- org.checkerframework:checker-qual:3.43.0
++--- commons-logging:commons-logging:1.2
++--- org.apache.httpcomponents:httpclient:4.5.13
+|    +--- org.apache.httpcomponents:httpcore:4.4.13 -> 4.4.16
+|    +--- commons-logging:commons-logging:1.2
+|    \--- commons-codec:commons-codec:1.11 -> 1.18.0
++--- javax.servlet:javax.servlet-api:4.0.1
++--- org.slf4j:slf4j-simple:2.0.13
+|    \--- org.slf4j:slf4j-api:2.0.13 -> 2.0.18
+\--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (*)
+
+testCompileOnly - Compile only dependencies for source set 'test'. (n)
+No dependencies
+
+testImplementation - Implementation only dependencies for source set 'test'. (n)
+No dependencies
+
+testRuntimeClasspath - Runtime classpath of source set 'test'.
++--- org.springframework.boot:spring-boot-starter-web -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16
+|    |    +--- org.springframework.boot:spring-boot:3.5.16
+|    |    |    +--- org.springframework:spring-core:6.2.19
+|    |    |    |    \--- org.springframework:spring-jcl:6.2.19
+|    |    |    \--- org.springframework:spring-context:6.2.19
+|    |    |         +--- org.springframework:spring-aop:6.2.19
+|    |    |         |    +--- org.springframework:spring-beans:6.2.19
+|    |    |         |    |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         +--- org.springframework:spring-expression:6.2.19
+|    |    |         |    \--- org.springframework:spring-core:6.2.19 (*)
+|    |    |         \--- io.micrometer:micrometer-observation:1.15.12
+|    |    |              \--- io.micrometer:micrometer-commons:1.15.12
+|    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-starter-logging:3.5.16
+|    |    |    +--- ch.qos.logback:logback-classic:1.5.34
+|    |    |    |    +--- ch.qos.logback:logback-core:1.5.34
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    |    +--- org.apache.logging.log4j:log4j-to-slf4j:2.24.3
+|    |    |    |    +--- org.apache.logging.log4j:log4j-api:2.24.3
+|    |    |    |    \--- org.slf4j:slf4j-api:2.0.16 -> 2.0.18
+|    |    |    \--- org.slf4j:jul-to-slf4j:2.0.18
+|    |    |         \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    \--- org.yaml:snakeyaml:2.4
+|    +--- org.springframework.boot:spring-boot-starter-json:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- org.springframework:spring-web:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    \--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.15.0 -> 2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.15.0 -> 2.21.4
+|    |    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.21 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (c)
+|    |    |    |         +--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4 (c)
+|    |    |    |         \--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.21.4 (c)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.15.0 -> 2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4
+|    |    |    +--- com.fasterxml.jackson.core:jackson-annotations:2.21
+|    |    |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    \--- com.fasterxml.jackson.module:jackson-module-parameter-names:2.21.4
+|    |         +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |         +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |         \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    +--- org.springframework.boot:spring-boot-starter-tomcat:3.5.16
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.1.1
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    |    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    |    \--- org.apache.tomcat.embed:tomcat-embed-websocket:10.1.55
+|    |         \--- org.apache.tomcat.embed:tomcat-embed-core:10.1.55
+|    +--- org.springframework:spring-web:6.2.19 (*)
+|    \--- org.springframework:spring-webmvc:6.2.19
+|         +--- org.springframework:spring-aop:6.2.19 (*)
+|         +--- org.springframework:spring-beans:6.2.19 (*)
+|         +--- org.springframework:spring-context:6.2.19 (*)
+|         +--- org.springframework:spring-core:6.2.19 (*)
+|         +--- org.springframework:spring-expression:6.2.19 (*)
+|         \--- org.springframework:spring-web:6.2.19 (*)
++--- org.springframework.boot:spring-boot-starter-data-jpa -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-starter-jdbc:3.5.16
+|    |    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    |    +--- com.zaxxer:HikariCP:6.3.3
+|    |    |    \--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
+|    |    \--- org.springframework:spring-jdbc:6.2.19
+|    |         +--- org.springframework:spring-beans:6.2.19 (*)
+|    |         +--- org.springframework:spring-core:6.2.19 (*)
+|    |         \--- org.springframework:spring-tx:6.2.19
+|    |              +--- org.springframework:spring-beans:6.2.19 (*)
+|    |              \--- org.springframework:spring-core:6.2.19 (*)
+|    +--- org.hibernate.orm:hibernate-core:6.6.53.Final
+|    |    +--- jakarta.persistence:jakarta.persistence-api:3.1.0
+|    |    +--- jakarta.transaction:jakarta.transaction-api:2.0.1
+|    |    +--- org.jboss.logging:jboss-logging:3.5.0.Final -> 3.6.3.Final
+|    |    +--- org.hibernate.common:hibernate-commons-annotations:7.0.3.Final
+|    |    +--- io.smallrye:jandex:3.2.0
+|    |    +--- com.fasterxml:classmate:1.5.1 -> 1.7.3
+|    |    +--- net.bytebuddy:byte-buddy:1.17.8
+|    |    +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.0 -> 4.0.5
+|    |    |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    +--- org.glassfish.jaxb:jaxb-runtime:4.0.2 -> 4.0.9
+|    |    |    \--- org.glassfish.jaxb:jaxb-core:4.0.9
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:4.0.5 (*)
+|    |    |         +--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.eclipse.angus:angus-activation:2.0.3
+|    |    |         |    \--- jakarta.activation:jakarta.activation-api:2.1.4
+|    |    |         +--- org.glassfish.jaxb:txw2:4.0.9
+|    |    |         \--- com.sun.istack:istack-commons-runtime:4.1.2
+|    |    +--- jakarta.inject:jakarta.inject-api:2.0.1
+|    |    \--- org.antlr:antlr4-runtime:4.13.2
+|    +--- org.springframework.data:spring-data-jpa:3.5.13
+|    |    +--- org.springframework.data:spring-data-commons:3.5.13
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    \--- org.slf4j:slf4j-api:2.0.18
+|    |    +--- org.springframework:spring-orm:6.2.19
+|    |    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    |    +--- org.springframework:spring-jdbc:6.2.19 (*)
+|    |    |    \--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-context:6.2.19 (*)
+|    |    +--- org.springframework:spring-aop:6.2.19 (*)
+|    |    +--- org.springframework:spring-tx:6.2.19 (*)
+|    |    +--- org.springframework:spring-beans:6.2.19 (*)
+|    |    +--- org.springframework:spring-core:6.2.19 (*)
+|    |    +--- org.antlr:antlr4-runtime:4.13.2
+|    |    +--- jakarta.annotation:jakarta.annotation-api:2.0.0 -> 2.1.1
+|    |    \--- org.slf4j:slf4j-api:2.0.18
+|    \--- org.springframework:spring-aspects:6.2.19
+|         \--- org.aspectj:aspectjweaver:1.9.22.1 -> 1.9.25.1
++--- org.springframework.boot:spring-boot-starter-validation -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.apache.tomcat.embed:tomcat-embed-el:10.1.55
+|    \--- org.hibernate.validator:hibernate-validator:8.0.3.Final
+|         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|         +--- org.jboss.logging:jboss-logging:3.4.3.Final -> 3.6.3.Final
+|         \--- com.fasterxml:classmate:1.5.1 -> 1.7.3
++--- org.springframework.boot:spring-boot-starter-actuator -> 3.5.16
+|    +--- org.springframework.boot:spring-boot-starter:3.5.16 (*)
+|    +--- org.springframework.boot:spring-boot-actuator-autoconfigure:3.5.16
+|    |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    +--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.21.4 (*)
+|    |    +--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    +--- org.springframework.boot:spring-boot-actuator:3.5.16
+|    |    |    \--- org.springframework.boot:spring-boot:3.5.16 (*)
+|    |    \--- org.springframework.boot:spring-boot-autoconfigure:3.5.16 (*)
+|    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|    \--- io.micrometer:micrometer-jakarta9:1.15.12
+|         +--- io.micrometer:micrometer-core:1.15.12
+|         |    +--- io.micrometer:micrometer-commons:1.15.12
+|         |    +--- io.micrometer:micrometer-observation:1.15.12 (*)
+|         |    +--- org.hdrhistogram:HdrHistogram:2.2.2
+|         |    \--- org.latencyutils:LatencyUtils:2.0.3
+|         +--- io.micrometer:micrometer-commons:1.15.12
+|         \--- io.micrometer:micrometer-observation:1.15.12 (*)
++--- org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13
+|    +--- org.springdoc:springdoc-openapi-starter-webmvc-api:2.8.13
+|    |    +--- org.springdoc:springdoc-openapi-starter-common:2.8.13
+|    |    |    +--- org.springframework.boot:spring-boot-autoconfigure:3.5.5 -> 3.5.16 (*)
+|    |    |    +--- org.springframework.boot:spring-boot-starter-validation:3.5.5 -> 3.5.16 (*)
+|    |    |    \--- io.swagger.core.v3:swagger-core-jakarta:2.2.36
+|    |    |         +--- org.apache.commons:commons-lang3:3.18.0 -> 3.17.0
+|    |    |         +--- org.slf4j:slf4j-api:2.0.9 -> 2.0.18
+|    |    |         +--- io.swagger.core.v3:swagger-annotations-jakarta:2.2.36
+|    |    |         +--- io.swagger.core.v3:swagger-models-jakarta:2.2.36
+|    |    |         |    \--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- org.yaml:snakeyaml:2.3 -> 2.4
+|    |    |         +--- jakarta.xml.bind:jakarta.xml.bind-api:3.0.1 -> 4.0.5 (*)
+|    |    |         +--- jakarta.validation:jakarta.validation-api:3.0.2
+|    |    |         +--- com.fasterxml.jackson.core:jackson-annotations:2.19.2 -> 2.21
+|    |    |         +--- com.fasterxml.jackson.core:jackson-databind:2.19.2 -> 2.15.0 (*)
+|    |    |         +--- com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.2 -> 2.21.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-databind:2.21.4 -> 2.15.0 (*)
+|    |    |         |    +--- org.yaml:snakeyaml:2.5 -> 2.4
+|    |    |         |    +--- com.fasterxml.jackson.core:jackson-core:2.21.4 (*)
+|    |    |         |    \--- com.fasterxml.jackson:jackson-bom:2.21.4 (*)
+|    |    |         \--- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2 -> 2.21.4 (*)
+|    |    \--- org.springframework:spring-webmvc:6.2.10 -> 6.2.19 (*)
+|    +--- org.webjars:swagger-ui:5.28.1
+|    \--- org.webjars:webjars-locator-lite:1.1.0 -> 1.1.3
+|         \--- org.jspecify:jspecify:1.0.0
++--- com.google.guava:guava:31.1-jre
+|    +--- com.google.guava:failureaccess:1.0.1 -> 1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- org.checkerframework:checker-qual:3.12.0 -> 3.43.0
+|    +--- com.google.errorprone:error_prone_annotations:2.11.0 -> 2.28.0
+|    \--- com.google.j2objc:j2objc-annotations:1.3 -> 3.0.0
++--- com.google.cloud:google-cloud-storage:2.40.0
+|    +--- com.google.guava:guava:33.1.0-jre -> 31.1-jre (*)
+|    +--- com.google.guava:failureaccess:1.0.2
+|    +--- com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+|    +--- com.google.errorprone:error_prone_annotations:2.28.0
+|    +--- com.google.j2objc:j2objc-annotations:3.0.0
+|    +--- com.google.http-client:google-http-client:1.44.2
+|    +--- io.grpc:grpc-context:1.62.2
+|    +--- io.opencensus:opencensus-contrib-http-util:0.31.1
+|    +--- com.google.http-client:google-http-client-jackson2:1.44.2
+|    +--- com.google.http-client:google-http-client-gson:1.44.2
+|    +--- com.google.api-client:google-api-client:2.6.0
+|    +--- commons-codec:commons-codec:1.17.0 -> 1.18.0
+|    +--- com.google.oauth-client:google-oauth-client:1.36.0
+|    +--- com.google.http-client:google-http-client-apache-v2:1.44.2
+|    +--- com.google.apis:google-api-services-storage:v1-rev20240319-2.0.0
+|    +--- com.google.code.gson:gson:2.11.0 -> 2.13.2
+|    +--- com.google.cloud:google-cloud-core:2.39.0
+|    +--- com.google.auto.value:auto-value-annotations:1.10.4
+|    +--- com.google.cloud:google-cloud-core-http:2.39.0
+|    +--- com.google.http-client:google-http-client-appengine:1.44.2
+|    +--- com.google.api:gax-httpjson:2.49.0
+|    +--- com.google.cloud:google-cloud-core-grpc:2.39.0
+|    +--- com.google.api:gax:2.49.0
+|    +--- com.google.api:gax-grpc:2.49.0
+|    +--- io.grpc:grpc-inprocess:1.62.2
+|    +--- io.grpc:grpc-alts:1.62.2
+|    +--- io.grpc:grpc-grpclb:1.62.2
+|    +--- org.conscrypt:conscrypt-openjdk-uber:2.5.2
+|    +--- io.grpc:grpc-auth:1.62.2
+|    +--- com.google.auth:google-auth-library-credentials:1.23.0
+|    +--- com.google.auth:google-auth-library-oauth2-http:1.23.0
+|    +--- com.google.api:api-common:2.32.0
+|    +--- javax.annotation:javax.annotation-api:1.3.2
+|    +--- io.opencensus:opencensus-api:0.31.1
+|    +--- com.google.api.grpc:proto-google-iam-v1:1.35.0
+|    +--- com.google.protobuf:protobuf-java:3.25.3
+|    +--- com.google.protobuf:protobuf-java-util:3.25.3
+|    +--- io.grpc:grpc-core:1.62.2
+|    +--- com.google.android:annotations:4.1.1.4
+|    +--- org.codehaus.mojo:animal-sniffer-annotations:1.23
+|    +--- io.perfmark:perfmark-api:0.27.0
+|    +--- io.grpc:grpc-protobuf:1.62.2
+|    +--- io.grpc:grpc-protobuf-lite:1.62.2
+|    +--- com.google.api.grpc:proto-google-common-protos:2.40.0
+|    +--- org.threeten:threetenbp:1.6.9
+|    +--- com.google.api.grpc:proto-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:grpc-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.google.api.grpc:gapic-google-cloud-storage-v2:2.40.0-alpha
+|    +--- com.fasterxml.jackson.core:jackson-core:2.17.1 -> 2.21.4 (*)
+|    +--- com.google.code.findbugs:jsr305:3.0.2
+|    +--- io.grpc:grpc-api:1.62.2
+|    +--- io.grpc:grpc-netty-shaded:1.62.2
+|    +--- io.grpc:grpc-util:1.62.2
+|    +--- io.grpc:grpc-stub:1.62.2
+|    +--- io.grpc:grpc-googleapis:1.62.2
+|    +--- org.checkerframework:checker-qual:3.43.0
+|    +--- io.grpc:grpc-xds:1.62.2
+|    +--- io.opencensus:opencensus-proto:0.2.0
+|    +--- io.grpc:grpc-services:1.62.2
+|    +--- com.google.re2j:re2j:1.7
+|    \--- io.grpc:grpc-rls:1.62.2
++--- commons-logging:commons-logging:1.2
++--- org.apache.httpcomponents:httpclient:4.5.13
+|    +--- org.apache.httpcomponents:httpcore:4.4.13 -> 4.4.16
+|    +--- commons-logging:commons-logging:1.2
+|    \--- commons-codec:commons-codec:1.11 -> 1.18.0
++--- javax.servlet:javax.servlet-api:4.0.1
++--- org.slf4j:slf4j-simple:2.0.13
+|    \--- org.slf4j:slf4j-api:2.0.13 -> 2.0.18
++--- com.fasterxml.jackson.core:jackson-databind:2.15.0 (*)
++--- com.h2database:h2 -> 2.3.232
+\--- org.postgresql:postgresql -> 42.7.11
+
+testRuntimeOnly - Runtime only dependencies for source set 'test'. (n)
+No dependencies
+
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+(n) - A dependency or dependency configuration that cannot be resolved.
+
+A web-based, searchable dependency report is available by adding the --scan option.
