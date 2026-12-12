@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jwt.js';
 
@@ -121,6 +122,11 @@
 			tab = 'decode';
 		}
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('jwt', (h) => {
+		if (h.target === 'sign') { tab = 'sign'; sKey = h.text; } else token = h.text.trim().replace(/^Bearer\s+/i, '');
+	});
 </script>
 
 <h1 class="page-title">JWT 디코더 · 서명</h1>

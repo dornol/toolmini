@@ -4,6 +4,8 @@
 
 ## 도구
 
+홈 화면의 **아무거나 붙여 넣기** 칸에 로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣으면 맞는 도구를 근거와 함께 추천하고(`src/lib/detect.ts`), 고른 도구를 내용이 채워진 채로 엽니다(`src/lib/handoff.ts`, sessionStorage 로만 넘기고 받는 즉시 지움). curl -v·스레드 덤프·Dockerfile·compose 처럼 도구 안의 탭이 따로 있으면 그 탭으로 엽니다.
+
 | 경로 | 설명 | 라이브러리 |
 |------|------|-----------|
 | `/password-hash` | bcrypt · Argon2id/i/d · scrypt · PBKDF2(Django) · crypt `$1$` `$5$` `$6$` `$apr1$` · `{SHA}` 생성 / 형식 자동 감지 검증 | bcryptjs, hash-wasm |
@@ -94,6 +96,7 @@ npm run preview
 1. `src/routes/<slug>/+page.svelte` 작성
 2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영)
 3. 로직은 `src/lib/` 에 두고 `tests/unit/<이름>.test.mjs` 에 시험 추가
+4. 붙여 넣은 글을 받는 도구면 `src/lib/detect.ts` 에 알아보는 규칙을, 페이지에 `onHandoff('<slug>', (h) => …)` 를 넣고 `tests/unit/detect.test.mjs` 에 고정 자료를 정답으로 추가
 
 ## 라이선스
 

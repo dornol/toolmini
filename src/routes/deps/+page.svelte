@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as P from '#lib/deps.js';
 	import type { Analysis, Dep, Lib, Tree, Finding } from '#lib/deps.js';
@@ -96,6 +97,11 @@
 	const DIFF: Record<string, [string, string]> = { down: ['낮아짐', 'badge-warning'], removed: ['빠짐', 'badge-error badge-soft'], added: ['새로 들어옴', 'badge-info badge-soft'], up: ['올라감', 'badge-success badge-soft'] };
 	const occLabel = (d: Dep) => (d.project ? `project ${d.project}` : `${d.group}:${d.artifact}`);
 	const snippetsFor = (l: Lib) => (tree && parsed ? P.snippets(l, tree, parsed.tool) : []);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('deps', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">의존성 트리 분석</h1>

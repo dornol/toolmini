@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as S from '#lib/springlog.js';
@@ -134,6 +135,11 @@
 		'spring.boot.webserver.create': '웹 서버 만들기'
 	};
 	const shortType = (t?: string) => t?.replace(/^(?:[a-z]\w*\.)+/, '') ?? '';
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('spring-startup', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">Spring Boot 시작 로그 분석</h1>

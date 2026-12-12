@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -62,6 +63,11 @@
 
 	let nowKst = $derived(formatZoned(now, KST));
 	const set = (v: string) => (input = v);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('timestamp', (h) => {
+		input = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">타임스탬프 변환기</h1>

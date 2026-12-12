@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
 	import * as G from '#lib/gclog.js';
@@ -105,6 +106,11 @@
 	const fmtT = (t: number) => (t < 60 ? `${fmt(t, 3)}s` : t < 3600 ? `${Math.floor(t / 60)}m ${fmt(t % 60, 1)}s` : `${Math.floor(t / 3600)}h ${Math.floor((t % 3600) / 60)}m`);
 	const ALERT: Record<G.Hint['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' };
 	const KIND_LABEL: Record<G.PauseKind, string> = { young: 'Young', mixed: 'Mixed', full: 'Full', remark: 'Remark', other: '기타' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('gclog', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">GC 로그 분석</h1>

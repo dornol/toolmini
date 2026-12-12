@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -109,6 +110,11 @@
 	onMount(() => {
 		const id = setInterval(() => (now = Date.now()), 60_000);
 		return () => clearInterval(id);
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('x509', (h) => {
+		text = h.text;
 	});
 </script>
 

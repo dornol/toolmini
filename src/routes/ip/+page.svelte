@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as I from '#lib/ip.js';
@@ -109,6 +110,11 @@
 	onMount(() => {
 		const q = new URLSearchParams(location.search).get('q');
 		if (q) input = q;
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('ip', (h) => {
+		if (h.text.trim().includes('\n')) { tab = 'merge'; mergeText = h.text.trim(); } else { tab = 'calc'; input = h.text.trim(); }
 	});
 </script>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { parseCron, nextRuns, describe, fieldMeanings, convert, detectDialect, hasDst, toWall, CronError, DIALECTS, DOW_KO, FIELD_LABEL, type Dialect, type Cron } from '#lib/cron.js';
@@ -138,6 +139,11 @@
 	});
 
 	const fieldKeys = $derived(dialect === 'unix' ? ['minute', 'hour', 'dom', 'month', 'dow'] : dialect === 'spring' ? ['second', 'minute', 'hour', 'dom', 'month', 'dow'] : ['second', 'minute', 'hour', 'dom', 'month', 'dow', 'year']);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('cron', (h) => {
+		expr = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">Cron 표현식 해석</h1>

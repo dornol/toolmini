@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { detect, type Candidate } from '#lib/detect.js';
+	import { sendTo } from '#lib/handoff.js';
+	import ClipboardPaste from '@lucide/svelte/icons/clipboard-paste';
 	import { tools, categories, searchTools, getRecent, type Tool } from '#lib/tools.js';
 	import Search from '@lucide/svelte/icons/search';
 	import X from '@lucide/svelte/icons/x';
@@ -11,6 +15,21 @@
 	let recent = $state<Tool[]>([]);
 	let results = $derived(searchTools(q));
 	let searching = $derived(q.trim() !== '');
+
+	// ── 아무거나 붙여 넣기 → 도구 추천 ──
+	let pasted = $state('');
+	let sendError = $state('');
+	const cands = $derived(detect(pasted));
+	const bySlug = (s: string) => tools.find((t) => t.slug === s);
+	const sure = (c: Candidate) => (c.score >= 90 ? '확실' : c.score >= 60 ? '아마' : '그럴 수도');
+	function open(c: Candidate) {
+		sendError = '';
+		if (!sendTo(c.slug, pasted, c.target)) {
+			sendError = '내용이 너무 커서 넘기지 못했습니다. 도구를 연 뒤 직접 붙여 넣거나 파일로 여세요.';
+			return;
+		}
+		goto(`${home}${c.slug}/`);
+	}
 
 	onMount(() => {
 		recent = getRecent()
@@ -48,6 +67,50 @@
 		<span class="text-base-content/70">(DNS 조회는 질의할 도메인만 DoH 서버로 보냅니다.)</span>
 	</span>
 </p>
+
+<section class="panel mb-6" aria-labelledby="paste-h">
+	<div class="card-body gap-3">
+		<h2 id="paste-h" class="flex items-center gap-2 font-semibold"><ClipboardPaste class="text-primary size-4" aria-hidden="true" />아무거나 붙여 넣기</h2>
+		<textarea
+			id="home-paste"
+			class="textarea h-24 w-full font-mono text-xs"
+			bind:value={pasted}
+			oninput={() => (sendError = '')}
+			spellcheck="false"
+			aria-label="붙여 넣을 내용"
+			aria-describedby="paste-hint"
+			placeholder={'로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣으면 맞는 도구를 골라 드립니다.\n예) eyJhbGciOi… · curl -v 출력 · GC 로그 · APPLICATION FAILED TO START · 1765529400'}
+		></textarea>
+		{#if pasted.trim()}
+			{#if cands.length}
+				<ul class="grid gap-2 md:grid-cols-2" aria-label="추천 도구">
+					{#each cands as c, i (c.slug)}
+						{@const t = bySlug(c.slug)}
+						{#if t}
+							<li>
+								<button class="rounded-box border-base-300 hover:border-primary/60 flex w-full items-start gap-3 border p-3 text-left transition-colors {i === 0 ? 'border-primary/50 bg-primary/5' : ''}" onclick={() => open(c)}>
+									<span class="rounded-field bg-primary/10 text-primary grid size-8 shrink-0 place-items-center"><t.icon class="size-4" aria-hidden="true" /></span>
+									<span class="min-w-0 flex-1">
+										<span class="flex flex-wrap items-baseline gap-x-2">
+											<span class="font-semibold">{t.name}</span>
+											{#if c.note}<span class="text-base-content/70 text-xs">{c.note}</span>{/if}
+											<span class="badge badge-xs {c.score >= 90 ? 'badge-success' : c.score >= 60 ? 'badge-info' : 'badge-ghost'} badge-soft ml-auto">{sure(c)}</span>
+										</span>
+										<span class="text-base-content/70 mt-0.5 block text-xs break-words">{c.reason}</span>
+									</span>
+								</button>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{:else}
+				<p class="text-base-content/70 text-sm" role="status">어느 도구에 맞는지 알아보지 못했습니다. 아래에서 이름이나 하는 일로 찾아보세요.</p>
+			{/if}
+			{#if sendError}<div role="alert" class="alert alert-warning alert-soft text-sm">{sendError}</div>{/if}
+		{/if}
+		<p id="paste-hint" class="text-base-content/60 text-xs">고른 도구로 내용을 넘겨 바로 열어 줍니다. 내용은 이 브라우저 안에서만 오가고 어디에도 보내지 않습니다.</p>
+	</div>
+</section>
 
 <div class="mb-6 flex flex-wrap items-center gap-3">
 	<label class="input w-full sm:w-96">

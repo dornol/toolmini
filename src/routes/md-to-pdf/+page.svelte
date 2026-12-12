@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { untrack } from 'svelte';
 	import { browser } from '$app/env';
 	import { Marked } from 'marked';
@@ -210,6 +211,11 @@ flowchart LR
 		source = await f.text();
 		filename = f.name.replace(/\.(md|markdown|txt)$/i, '');
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('md-to-pdf', (h) => {
+		source = h.text;
+	});
 </script>
 
 <h1 class="page-title">Markdown → PDF</h1>

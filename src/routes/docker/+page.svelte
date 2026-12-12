@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as D from '#lib/docker.js';
 	import * as F from '#lib/dockerfile.js';
@@ -176,6 +177,11 @@ CMD java -Xmx512m -jar app.jar`;
 		}
 	});
 	let kinds = $derived(k8s?.ok ? k8s.docs.map((d) => `${d.kind}/${(d.metadata as { name: string }).name}`) : []);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('docker', (h) => {
+		if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+	});
 </script>
 
 <h1 class="page-title">Docker 도구</h1>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as Q from '#lib/jqrun.js';
@@ -82,6 +83,11 @@
 		['nullInput', '-n', '입력 없이'],
 		['rawInput', '-R', '입력을 줄 단위 문자열로']
 	];
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('jq', (h) => {
+		input = h.text;
+	});
 </script>
 
 <h1 class="page-title">jq · JSONPath</h1>

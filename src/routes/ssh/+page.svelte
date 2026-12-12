@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as S from '#lib/sshlog.js';
 	import type { Analysis, Hop, StageId, Status, Finding } from '#lib/sshlog.js';
@@ -87,6 +88,11 @@
 		'not-offered': ['보내지 않음', 'badge-ghost']
 	};
 	const KNOWN: Record<string, string> = { match: 'known_hosts 와 일치', added: '처음 접속: known_hosts 에 새로 등록', changed: 'known_hosts 와 다름', unknown: 'known_hosts 에 없음' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('ssh', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">SSH 연결 분석</h1>

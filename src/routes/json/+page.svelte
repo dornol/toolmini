@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import JsonNode, { type TreeCtx } from '#lib/JsonNode.svelte';
 	import { parseJson, formatJson, stats, pathKey, nestedJson, tryUnescape, JsonError, type JNode, type ParseResult } from '#lib/json.js';
@@ -155,6 +156,11 @@
 		URL.revokeObjectURL(a.href);
 	}
 	let escaped = $derived(text ? JSON.stringify(formatJson(root!, { indent: '', sortKeys, asciiOnly })) : '');
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('json', (h) => {
+		input = h.text;
+	});
 </script>
 
 <h1 class="page-title">JSON 포매터</h1>

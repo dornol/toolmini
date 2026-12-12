@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as Q from '#lib/sql.js';
 	import { format } from 'sql-formatter';
@@ -64,6 +65,11 @@
 	let allText = $derived(views.map((v) => v.out.text.replace(/;?\s*$/, ';')).join('\n\n'));
 
 	const SOURCE_LABEL: Record<Q.Source, string> = { mybatis: 'MyBatis', hibernate: 'Hibernate', jdbc: 'JdbcTemplate', p6spy: 'SQL' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('sql', (h) => {
+		input = h.text;
+	});
 </script>
 
 <h1 class="page-title">SQL 포맷 · 바인딩</h1>

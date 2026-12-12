@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import {
@@ -205,6 +206,11 @@
 			input = q;
 			lookup();
 		}
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('dns', (h) => {
+		tab = 'records'; input = h.text.trim();
 	});
 </script>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { bytesToBase64, base64ToBytes, toUrlSafe, formatBytes } from '#lib/utils.js';
@@ -36,6 +37,11 @@
 		const b64 = bytesToBase64(new Uint8Array(await f.arrayBuffer()));
 		fileInfo = { name: f.name, size: f.size, type: f.type, b64 };
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('base64', (h) => {
+		mode = 'decode'; input = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">Base64</h1>

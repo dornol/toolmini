@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import {
 		md5,
 		sha1,
@@ -127,6 +128,11 @@
 	async function onfiles([f]: File[]) {
 		file = { name: f.name, data: new Uint8Array(await f.arrayBuffer()) };
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('hash', (h) => {
+		compareTo = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">해시 생성기</h1>

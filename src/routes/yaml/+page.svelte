@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/config.js';
 
@@ -103,6 +104,11 @@ server:
 		a.click();
 		URL.revokeObjectURL(a.href);
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('yaml', (h) => {
+		input = h.text;
+	});
 </script>
 
 <h1 class="page-title">YAML · properties 변환</h1>

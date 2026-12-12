@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jvmtrace.js';
@@ -139,6 +140,11 @@
 	const hintClass = (h: Hint) => (h.level === 'error' ? 'alert-error' : h.level === 'warning' ? 'alert-warning' : 'alert-info');
 	const ms = (v?: number) => (v == null ? '' : v >= 1000 ? `${(v / 1000).toFixed(1)}s` : `${v.toFixed(v < 10 ? 2 : 0)}ms`);
 	const topFrame = (t: JThread, app: string[]) => firstApp(t.frames, app) ?? t.frames[0];
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('stacktrace', (h) => {
+		if (h.target === 'dump') { tab = 'dump'; dumpText = h.text; } else { tab = 'trace'; traceText = h.text; }
+	});
 </script>
 
 <h1 class="page-title">스택트레이스 · 스레드 덤프</h1>

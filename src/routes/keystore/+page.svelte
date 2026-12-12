@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -275,6 +276,13 @@
 			.filter(Boolean)
 			.join('')
 	);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('keystore', (h) => {
+		addTab = 'pem';
+		pemText = h.text;
+		requestAnimationFrame(() => document.getElementById('add-h')?.scrollIntoView({ block: 'start' }));
+	});
 </script>
 
 <h1 class="page-title">키스토어 (JKS · PKCS12)</h1>

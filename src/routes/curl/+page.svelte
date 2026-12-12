@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/curl.js';
 	import { isCurlVerbose } from '#lib/curlv.js';
@@ -58,6 +59,11 @@
 		if (b.kind === 'multipart') return b.parts.map((p) => `${p.name} = ${p.file ? '파일 ' + p.value : p.value}${p.type ? ` (${p.type})` : ''}`).join('\n');
 		if (b.file) return `파일 ${b.file}`;
 		return b.text;
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('curl', (h) => {
+		if (h.target === 'verbose') { vtext = h.text; setTab('verbose'); } else { input = h.text; setTab('convert'); }
 	});
 </script>
 

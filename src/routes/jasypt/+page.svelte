@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jasypt.js';
@@ -140,6 +141,11 @@
 	const snippet = $derived(J.springSnippet(settings));
 	const cli = $derived(J.cliCommand(settings, 'decrypt', cipherIn.trim() || encrypted.value || 'ENC(...)'));
 	const ivLabel = (v: IvMode) => (v === 'random' ? 'RandomIvGenerator' : 'NoIvGenerator');
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('jasypt', (h) => {
+		if (h.text.trim().includes('\n')) { tab = 'file'; config = h.text; } else { tab = 'one'; cipherIn = (h.text.match(/ENC\(([^)]*)\)/)?.[1] ?? h.text).trim(); }
+	});
 </script>
 
 <h1 class="page-title">Jasypt 암호화 · 복호화</h1>

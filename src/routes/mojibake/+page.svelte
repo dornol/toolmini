@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as M from '#lib/mojibake.js';
 
@@ -23,6 +24,11 @@
 	);
 	const stepText = (steps: M.Step[]) => steps.map((s) => `${M.ENC_LABEL[s.wrote]} → ${M.ENC_LABEL[s.read]}`).join(' → 다시 ');
 	const showCtl = (s: string) => s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/g, (c) => `\\x${c.charCodeAt(0).toString(16).padStart(2, '0')}`);
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('mojibake', (h) => {
+		input = h.text;
+	});
 </script>
 
 <h1 class="page-title">깨진 한글 복구</h1>

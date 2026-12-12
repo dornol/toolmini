@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
@@ -83,6 +84,11 @@
 		['Tomcat', '%h %l %u %t "%r" %s %b %D']
 	];
 	const UNIT_LABEL: Record<TimeUnit, string> = { s: '초', ms: 'ms', us: 'µs' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('accesslog', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">Access log 분석</h1>

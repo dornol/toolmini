@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import * as E from '#lib/explain.js';
 	import type { PlanNode } from '#lib/explain.js';
 
@@ -60,6 +61,11 @@
 	}
 	const ALERT: Record<E.Hint['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' };
 	const DOT: Record<E.Hint['level'], string> = { error: 'bg-error', warning: 'bg-warning', info: 'bg-info' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('explain', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">실행 계획 (EXPLAIN) 보기</h1>

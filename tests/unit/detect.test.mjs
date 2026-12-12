@@ -1,0 +1,105 @@
+import { it } from 'vitest';
+// detect.ts 단위 테스트. 다른 도구들의 고정 자료(tests/fixtures, 실제 프로그램 출력)를 정답표로 쓴다:
+// 그 자료를 붙여 넣으면 그 도구가 첫째(일부는 둘째 안)로 나와야 한다.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { detect } from '../../src/lib/detect.ts';
+const F = new URL('../fixtures/', import.meta.url).pathname;
+const files = (dir, re = /./) => fs.readdirSync(F + dir).filter((f) => re.test(f) && fs.statSync(F + dir + '/' + f).isFile()).map((f) => path.join(dir, f));
+const read = (f) => fs.readFileSync(F + f, 'utf8');
+const slugs = (text) => detect(text).map((c) => c.slug);
+const t = (name, fn) => it(name, fn);
+
+function expectTop(list, slug, within = 1) {
+	assert.ok(list.length, 'no files');
+	const bad = [];
+	for (const f of list) {
+		const s = slugs(read(f));
+		if (!s.slice(0, within).includes(slug)) bad.push(`${f} → ${s.join(',') || '(없음)'}`);
+	}
+	assert.deepEqual(bad, [], `${slug} 가 ${within}위 안에 없음`);
+}
+
+t('로그·출력 고정 자료가 제 도구로 감', () => {
+	expectTop(files('gc', /\.log$/), 'gclog');
+	expectTop(files('ssh', /\.txt$/), 'ssh');
+	expectTop(files('curlv', /\.txt$/), 'curl', 2);
+	expectTop(files('tls', /-sc-/), 'tls');
+	expectTop(files('tls', /-curl-/), 'tls', 2);
+	expectTop(files('spring', /\.txt$/).filter((f) => !/classversion/.test(f)), 'spring-startup');
+	expectTop(['spring/boot3-startup.json'], 'spring-startup');
+	expectTop(files('deps', /\.txt$/), 'deps');
+	expectTop(files('accesslog', /\.log$/), 'accesslog');
+	expectTop(files('openapi'), 'requests');
+	expectTop(files('requests', /\.(har|json)$/), 'requests');
+	expectTop(['sql/p6spy-line-comments.log'], 'sql');
+	expectTop([...files('explain/pg'), ...files('explain/my'), ...files('explain/ma')], 'explain');
+	expectTop(files('keystore', /\.(crt|csr)$|cert\.pem$/), 'x509');
+});
+
+t('Java 버전 오류는 스택트레이스와 JAR 검사', () => {
+	const s = slugs(read('spring/boot3-classversion.txt'));
+	assert.equal(s[0], 'stacktrace');
+	assert.ok(s.includes('jar'));
+});
+
+t('curl -v 출력의 탭과 TLS 오류', () => {
+	const c = detect(read('curlv/alpine-404.txt'))[0];
+	assert.deepEqual([c.slug, c.target], ['curl', 'verbose']);
+	assert.equal(slugs(read('tls/alpine-curl-expired.txt'))[0], 'tls');
+	assert.equal(detect("curl -X POST https://api.example.com/v1 -H 'Content-Type: application/json' -d '{}'")[0].target, 'convert');
+});
+
+t('한 줄 값', () => {
+	const top = (x) => detect(x)[0];
+	assert.equal(top('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl').slug, 'jwt');
+	assert.equal(top('db.password=ENC(G6N718UuyPE5bHyWKyuLQSm02auQPUtm)').slug, 'jasypt');
+	assert.deepEqual([top('$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy').slug, top('{bcrypt}$2a$10$x').target], ['password-hash', 'verify']);
+	assert.equal(top('3fa85f64-5717-4562-b3fc-2c963f66afa6').slug, 'uuid');
+	assert.equal(top('01ARZ3NDEKTSV4RRFFQ69G5FAV').slug, 'uuid');
+	assert.equal(top('1765529400').slug, 'timestamp');
+	assert.equal(top('1765529400123').slug, 'timestamp');
+	assert.equal(top('2026-12-12T09:30:00+09:00').slug, 'timestamp');
+	assert.equal(top('0 0 9 * * MON-FRI').slug, 'cron');
+	assert.equal(top('*/5 * * * *').slug, 'cron');
+	assert.equal(top('10.0.0.0/8').slug, 'ip');
+	assert.equal(top('192.0.2.10').slug, 'ip');
+	assert.equal(top('api.example.com').slug, 'dns');
+	assert.equal(top('https://example.com/search?q=%ED%95%9C%EA%B8%80&page=2').slug, 'url');
+	assert.equal(top('%ED%95%9C%EA%B8%80%20%ED%85%8C%EC%8A%A4%ED%8A%B8').target, 'codec');
+	assert.equal(top('#6d28d9').slug, 'color');
+	assert.equal(top('rgb(109, 40, 217)').slug, 'color');
+	assert.equal(top('SGVsbG8sIHdvcmxkISDslYjrhZXtlZjshLjsmpQ=').slug, 'base64');
+	assert.equal(top('08 96 01 12 07 74 65 73 74 69 6e 67').slug, 'protobuf');
+	assert.equal(top('5d41402abc4b2a76b9719d911017c592').slug, 'hash');
+	assert.equal(top('ì•ˆë…•í•˜ì„¸ìš”').slug, 'mojibake');
+	assert.equal(top('주문 내역').slug, 'text');
+	assert.deepEqual(detect('   \n '), []);
+});
+
+t('설정·문서', () => {
+	const top = (x) => detect(x)[0];
+	assert.deepEqual([top('FROM eclipse-temurin:21-jre\nWORKDIR /app\nCOPY app.jar .\nENTRYPOINT ["java","-jar","app.jar"]').slug, top('FROM a\nRUN x').target], ['docker', 'dockerfile']);
+	assert.equal(top('docker run -d --name db -p 5432:5432 postgres:16').target, 'run');
+	assert.equal(top('services:\n  db:\n    image: postgres:16\n    ports:\n      - "5432:5432"\n').target, 'compose');
+	assert.equal(top('spring.datasource.url=jdbc:postgresql://localhost/db\nspring.datasource.username=app\nserver.port=8080').slug, 'yaml');
+	assert.equal(top('spring:\n  datasource:\n    url: jdbc:h2:mem:db\nserver:\n  port: 8080\n').slug, 'yaml');
+	assert.equal(top('SELECT id, name FROM users WHERE id = 1').slug, 'sql');
+	assert.equal(top('==>  Preparing: SELECT * FROM t WHERE id = ?\n==> Parameters: 1(Long)').slug, 'sql');
+	const j = slugs('{"user":{"id":1,"name":"kim"},"tags":["a","b"]}');
+	assert.deepEqual(j.slice(0, 2), ['json', 'jq']);
+	assert.equal(top('{"a": 1,, }').slug, 'json');
+	assert.equal(top('# 제목\n\n본문\n\n## 소제목\n\n- 하나\n- 둘').slug, 'md-to-pdf');
+	assert.equal(top('Exception in thread "main" java.lang.IllegalStateException: boom\n\tat demo.Main.run(Main.java:10)\n\tat demo.Main.main(Main.java:5)').slug, 'stacktrace');
+	const dump = detect('Full thread dump OpenJDK 64-Bit Server VM (21.0.5+11-LTS mixed mode):\n\n"main" #1 [1234] prio=5 os_prio=0 cpu=50ms elapsed=10s tid=0x1 nid=1234 waiting on condition\n   java.lang.Thread.State: TIMED_WAITING (sleeping)\n')[0];
+	assert.deepEqual([dump.slug, dump.target], ['stacktrace', 'dump']);
+	assert.equal(top('-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----').slug, 'keystore');
+});
+
+t('아주 긴 글도 앞부분만 본다', () => {
+	const big = read('accesslog/nginx-combined.log').repeat(40);
+	const t0 = Date.now();
+	assert.equal(slugs(big)[0], 'accesslog');
+	assert.ok(Date.now() - t0 < 500);
+});

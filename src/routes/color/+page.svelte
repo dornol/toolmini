@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/color.js';
@@ -53,6 +54,11 @@
 		if (q.get('c')) input = q.get('c')!;
 		if (q.get('fg')) fgText = q.get('fg')!;
 		if (q.get('bg')) bgText = q.get('bg')!;
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('color', (h) => {
+		input = h.text.trim();
 	});
 </script>
 

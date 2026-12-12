@@ -1,0 +1,273 @@
+// 붙여 넣은 글 → 어느 도구로 열지 추천. 홈 화면의 "아무거나 붙여 넣기" 칸이 쓴다.
+// 도구 모듈을 불러오지 않는 가벼운 정규식만 쓴다 (홈 화면 번들을 키우지 않으려고). 앞부분 MAX_SCAN 글자만 본다.
+// 점수: 90 이상 = 그 형식만의 표식, 60~80 = 꽤 확실, 30~50 = 그럴 수도.
+
+export type Candidate = {
+	slug: string;
+	/** 같은 도구 안의 탭·입력 칸 (handoff.ts 가 페이지에 넘긴다) */
+	target?: string;
+	score: number;
+	/** 왜 이 도구인지 (근거) */
+	reason: string;
+	/** 도구 이름 뒤에 붙일 말 (예: "-v 분석 탭") */
+	note?: string;
+};
+
+const MAX_SCAN = 64 * 1024;
+
+type Ctx = { t: string; lines: string[]; one: string; json: unknown | undefined; jsonOk: boolean };
+
+const count = (lines: string[], re: RegExp, limit = 400) => {
+	let n = 0;
+	for (let i = 0; i < lines.length && i < limit; i++) if (re.test(lines[i])) n++;
+	return n;
+};
+
+function tryJson(t: string): { ok: boolean; v?: unknown } {
+	const s = t.trim();
+	if (!/^[[{]/.test(s)) return { ok: false };
+	try {
+		return { ok: true, v: JSON.parse(s) };
+	} catch {
+		return { ok: false };
+	}
+}
+
+type Rule = (c: Ctx, add: (x: Candidate) => void) => void;
+
+const RULES: Rule[] = [
+	// ── 한 줄 값 ──
+	({ one }, add) => {
+		if (/^eyJ[\w-]{5,}\.eyJ[\w-]*\.[\w-]*$/.test(one) || /^(Bearer\s+)?eyJ[\w-]{5,}\.[\w-]+\.[\w-]*$/i.test(one)) add({ slug: 'jwt', score: 95, reason: 'eyJ 로 시작하는 점 세 조각 (JWT)' });
+	},
+	({ t }, add) => {
+		if (/ENC\([A-Za-z0-9+/=_-]{8,}\)/.test(t)) add({ slug: 'jasypt', score: 92, reason: 'ENC(...) 로 감싼 값 (jasypt 암호문)' });
+	},
+	({ one }, add) => {
+		if (/^\$2[abxy]?\$\d\d\$[./A-Za-z0-9]{53}$/.test(one) || /^\{(bcrypt|argon2|pbkdf2|scrypt|noop|sha256)\}/.test(one) || /^\$argon2(id|i|d)\$/.test(one) || /^\$(scrypt|pbkdf2)/.test(one)) add({ slug: 'password-hash', target: 'verify', score: 93, reason: 'bcrypt·Argon2·Spring {id} 형식의 비밀번호 해시', note: '확인 탭' });
+	},
+	({ one }, add) => {
+		if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(one)) add({ slug: 'uuid', score: 90, reason: 'UUID 형식 (버전·시각 확인)' });
+		else if (/^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(one)) add({ slug: 'uuid', score: 80, reason: 'ULID 형식 (26자 Crockford Base32)' });
+	},
+	({ one }, add) => {
+		if (/^\d{10}(\d{3})?(\d{3})?(\d{3})?$/.test(one)) {
+			const n = +one.slice(0, 10);
+			if (n > 0 && n < 4102444800) add({ slug: 'timestamp', score: 85, reason: `${one.length}자리 숫자 (Unix 시각 ${one.length === 10 ? '초' : one.length === 13 ? '밀리초' : '마이크로·나노초'})` });
+		} else if (/^\d{4}-\d\d-\d\d([T ]\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)?)?$/.test(one)) add({ slug: 'timestamp', score: 75, reason: '날짜·시각 (시간대 바꾸기·Unix 시각)' });
+	},
+	({ one }, add) => {
+		const f = one.split(/\s+/);
+		if (f.length >= 5 && f.length <= 7 && f.every((x) => /^([*?LW#\d,/-]|[A-Z]{3}|L-\d+)+$/i.test(x)) && f.some((x) => /[*?]/.test(x)) && !/^\d+$/.test(one.replace(/\s/g, ''))) add({ slug: 'cron', score: 88, reason: `칸 ${f.length}개의 cron 식 (${f.length === 5 ? 'Unix' : f.length === 6 ? 'Spring' : 'Quartz'})` });
+		else if (/^@(yearly|annually|monthly|weekly|daily|midnight|hourly|reboot)$/.test(one)) add({ slug: 'cron', score: 88, reason: 'cron 단축 표현' });
+	},
+	({ one }, add) => {
+		if (/^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$/.test(one) || /^[0-9a-f:]+:[0-9a-f:]*(\/\d{1,3})?$/i.test(one) && one.includes('::')) add({ slug: 'ip', score: 85, reason: one.includes('/') ? 'CIDR 대역' : 'IP 주소 (대역 계산·포함 확인)' });
+	},
+	({ lines }, add) => {
+		const ips = lines.filter((l) => l.trim()).slice(0, 50);
+		if (ips.length >= 2 && ips.every((l) => /^\s*((\d{1,3}\.){3}\d{1,3}|[0-9a-f:]+::?[0-9a-f:]*)(\/\d{1,3})?\s*$/i.test(l))) add({ slug: 'ip', score: 80, reason: `IP·CIDR ${ips.length}줄 (대역 병합·포함 확인)` });
+	},
+	({ one }, add) => {
+		if (/^(?=.{4,253}$)(?!-)([a-z0-9-]{1,63}\.)+[a-z]{2,24}\.?$/i.test(one) && !/^\d+(\.\d+)+$/.test(one) && !/\.(js|ts|json|java|class|jar|log|txt|png|jpg|html|css|md|yml|yaml|xml|sql|sh|py|kt)$/i.test(one)) add({ slug: 'dns', score: 70, reason: '도메인 이름 (DNS 레코드 조회)' });
+	},
+	({ one }, add) => {
+		if (/^https?:\/\/\S+$/i.test(one)) add({ slug: 'url', target: 'parse', score: /[?#%]/.test(one) ? 80 : 55, reason: 'URL (조각내기·쿼리 표)', note: '파서 탭' });
+		else if (/%[0-9A-F]{2}/i.test(one) && !/\s/.test(one) && (one.match(/%[0-9A-F]{2}/gi)?.length ?? 0) >= 2) add({ slug: 'url', target: 'codec', score: 82, reason: '%XX 퍼센트 인코딩 (풀기)' });
+		else if (/^[?]?[\w.%-]+=[^\s&]*(&[\w.%-]+=[^\s&]*)+$/.test(one)) add({ slug: 'url', target: 'parse', score: 70, reason: 'a=1&b=2 쿼리 문자열', note: '파서 탭' });
+	},
+	({ one }, add) => {
+		if (/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(one) || /^(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|hwb)\(.*\)$/i.test(one)) add({ slug: 'color', score: 92, reason: '색상 값' });
+	},
+	({ one, t }, add) => {
+		const s = one.replace(/\s+/g, '');
+		if (s.length < 16 || /^[0-9]+$/.test(s)) return;
+		if (/^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length % 4 === 0 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /\d|[+/]/.test(s)) {
+			add({ slug: 'base64', score: 65, reason: 'Base64 글자만 있고 길이가 4의 배수' });
+			add({ slug: 'protobuf', score: 35, reason: 'Base64 로 된 바이너리라면 Protobuf 일 수도' });
+		} else if (/^[A-Za-z0-9_-]+$/.test(s) && /[_-]/.test(s) && s.length >= 20 && /[A-Z]/.test(s) && /[a-z]/.test(s)) add({ slug: 'base64', score: 50, reason: 'URL-safe Base64 로 보임' });
+		else if (/^(0x)?([0-9a-f]{2}[\s:]?){8,}$/i.test(t.trim().replace(/\n/g, ' ')) && !/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$|^[0-9a-f]{128}$/i.test(s)) add({ slug: 'protobuf', score: 55, reason: '16진수 바이트 (Protobuf 메시지 풀기)' });
+		if (/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$|^[0-9a-f]{128}$/i.test(s)) add({ slug: 'hash', score: 55, reason: `16진수 ${s.length}자 (${s.length === 32 ? 'MD5' : s.length === 40 ? 'SHA-1' : s.length === 64 ? 'SHA-256' : 'SHA-512'} 해시와 비교)` });
+	},
+	({ t }, add) => {
+		const m = t.slice(0, 4000).match(/[ÃÂìíëêä][\u0080-\u00ff€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]/g);
+		const k = t.slice(0, 4000).match(/[¾¿À-ÞÇ][À-þ¡-¿]/g);
+		if ((m?.length ?? 0) >= 3) add({ slug: 'mojibake', score: 85, reason: 'ì•ˆë…• 처럼 UTF-8 을 다른 인코딩으로 읽은 흔적' });
+		else if ((k?.length ?? 0) >= 4 && !/[가-힣]/.test(t.slice(0, 4000))) add({ slug: 'mojibake', score: 60, reason: '¾È³ç 처럼 EUC-KR 을 잘못 읽은 흔적' });
+	},
+
+	// ── 인증서·키 ──
+	({ t }, add) => {
+		if (/-----BEGIN (CERTIFICATE|TRUSTED CERTIFICATE|CERTIFICATE REQUEST|NEW CERTIFICATE REQUEST|PKCS7)-----/.test(t)) add({ slug: 'x509', score: 96, reason: 'PEM 인증서·CSR' });
+		else if (/-----BEGIN ((RSA |EC |ENCRYPTED |OPENSSH )?PRIVATE KEY|PUBLIC KEY)-----/.test(t)) {
+			add({ slug: 'keystore', score: 60, reason: 'PEM 키 (키스토어에 넣기)' });
+			add({ slug: 'jwt', target: 'sign', score: 40, reason: 'PEM 키 (JWT 서명·검증)', note: '서명 탭' });
+		}
+	},
+
+	// ── 명령·설정 ──
+	({ t }, add) => {
+		if (/^\s*(\$\s*)?curl\s+/m.test(t.slice(0, 2000)) && !/^\* |\d\* [A-Z]|^curl: \(\d+\)/m.test(t) && !/^[<>] /m.test(t)) add({ slug: 'curl', target: 'convert', score: 93, reason: 'curl 명령 (fetch·Java·Python 코드로 바꾸기)' });
+		else if (/^\s*fetch\(\s*["'`]https?:/m.test(t)) add({ slug: 'curl', target: 'convert', score: 85, reason: 'fetch(...) 호출 (curl 로 바꾸기)' });
+		else if (/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) \S+ HTTP\/[\d.]+\r?\n([\w-]+: .*\r?\n?)+/.test(t.trimStart())) add({ slug: 'curl', target: 'convert', score: 80, reason: 'HTTP 요청 원문' });
+	},
+	({ t, lines }, add) => {
+		const star = count(lines, /^\* |[\d-]\* [A-Z]/), gt = count(lines, /^> /), lt = count(lines, /^< /), data = count(lines, /^[{}] \[\d+ bytes data\]/);
+		const cmdV = /^(\$ )?curl\b.*(\s-[a-zA-Z]*v|--verbose)\b/m.test(t.slice(0, 3000)) && /^curl: \(\d+\)|\* (Trying|Connected|Could not resolve|Host )/m.test(t);
+		if (!cmdV && (star + gt + lt + data < 4 || !(gt || lt || /\* (Trying|Connected|connect to|Could not resolve|Host )/.test(t)))) return;
+		const tlsish = /SSL certificate problem|SSL: no alternative|certificate (has )?expired|unable to get local issuer|TLS alert|SSL_connect|schannel|handshake failure|wrong version number|SSL routines/i.test(t);
+		add({ slug: 'curl', target: 'verbose', score: tlsish ? 78 : 92, reason: `curl -v 출력 (* ${star}줄, > ${gt}줄, < ${lt}줄)`, note: '-v 분석 탭' });
+		if (tlsish) add({ slug: 'tls', score: 90, reason: 'curl -v 출력에 TLS·인증서 오류' });
+		else if (/^\* (SSL connection using|TLSv1\.[0-3] \()/m.test(t)) add({ slug: 'tls', score: 40, reason: 'curl -v 출력에 TLS 핸드셰이크' });
+		else if (/curl\b.*https:\/\//.test(t.slice(0, 3000))) add({ slug: 'tls', score: 35, reason: 'https 주소로 보낸 curl -v (TLS 단계 보기)' });
+	},
+	({ t }, add) => {
+		if (/^CONNECTED\(0/m.test(t) || /^(\$ )?openssl s_client/m.test(t) || (/^Certificate chain$/m.test(t) && /^SSL handshake has read/m.test(t))) add({ slug: 'tls', score: 96, reason: 'openssl s_client 출력' });
+	},
+	({ t, lines }, add) => {
+		const d = count(lines, /^debug[123]: /);
+		if (d >= 3 || /^OpenSSH_[\d.]+p?\d*,/m.test(t)) add({ slug: 'ssh', score: d >= 3 ? 96 : 70, reason: `ssh -v 출력 (debug 줄 ${d}개)` });
+		else if (/Permission denied \((publickey|password|keyboard-interactive)|Host key verification failed|REMOTE HOST IDENTIFICATION HAS CHANGED|^ssh: connect to host|^ssh: Could not resolve hostname|kex_exchange_identification/m.test(t)) add({ slug: 'ssh', score: 80, reason: 'ssh 오류 메시지 (ssh -vvv 로 다시 실행하면 단계별로 봄)' });
+	},
+	({ t }, add) => {
+		const s = t.slice(0, 8000);
+		if (/^\s*FROM\s+[\w./:@${}-]+(\s+AS\s+\w+)?\s*$/im.test(s) && /^\s*(RUN|COPY|CMD|ENTRYPOINT|WORKDIR|ADD|ENV|EXPOSE|ARG)\s/im.test(s)) add({ slug: 'docker', target: 'dockerfile', score: 94, reason: 'Dockerfile (FROM·RUN·COPY)', note: 'Dockerfile 점검' });
+		else if (/^\s*(\$\s*)?(sudo\s+)?docker\s+(container\s+)?(run|create)\s/m.test(s)) add({ slug: 'docker', target: 'run', score: 93, reason: 'docker run 명령 (compose 로 바꾸기)' });
+		else if (/^services:\s*$/m.test(s) && /^\s{2,}image:|^\s{2,}build:/m.test(s)) add({ slug: 'docker', target: 'compose', score: 90, reason: 'docker compose 파일 (services:)', note: 'compose → run' });
+		else if (/^apiVersion:\s*\S+/m.test(s) && /^kind:\s*\S+/m.test(s)) add({ slug: 'yaml', score: 55, reason: 'Kubernetes 매니페스트 (YAML 변환)' });
+	},
+	({ t }, add) => {
+		if (/^\s*(server|upstream|location\s+\S+|http)\s*\{/m.test(t) && /;\s*$/m.test(t) && /\b(listen|proxy_pass|server_name|root)\b/.test(t)) add({ slug: 'nginx', score: 50, reason: 'nginx 설정 (새로 만들기 도구, 붙여 넣은 설정을 읽지는 않음)' });
+	},
+
+	// ── 로그 ──
+	({ t, lines }, add) => {
+		const banner = /:: Spring Boot ::/.test(t);
+		const failed = /APPLICATION FAILED TO START/.test(t);
+		const started = /Started \S+ in [\d.]+ seconds/.test(t);
+		const starting = /Starting \S+ (v[\w.-]+ )?using Java/.test(t);
+		const springLines = count(lines, /\s(INFO|WARN|ERROR|DEBUG)\s+\d+\s+---\s+\[/, 2000);
+		const runFailed = /SpringApplication\s*(--|:)\s*Application run failed/.test(t);
+		if (/UnsupportedClassVersionError/.test(t)) add({ slug: 'jar', score: 70, reason: 'UnsupportedClassVersionError (class 버전 ↔ Java 버전 풀이)' });
+		if (runFailed && !(banner || failed)) add({ slug: 'spring-startup', score: 93, reason: 'SpringApplication: Application run failed' });
+		else if (banner || failed || started || starting) add({ slug: 'spring-startup', score: failed ? 97 : 92, reason: failed ? 'APPLICATION FAILED TO START 보고' : banner ? 'Spring Boot 배너' : started ? 'Started … in N seconds' : 'Starting … using Java' });
+		else if (springLines >= 3) add({ slug: 'spring-startup', score: 55, reason: `Spring Boot 형식 로그 ${springLines}줄` });
+	},
+	({ t }, add) => {
+		if (/^\s*\{\s*"springBootVersion"\s*:/.test(t) || (/"timeline"\s*:/.test(t) && /"startupStep"\s*:/.test(t))) add({ slug: 'spring-startup', score: 96, reason: '/actuator/startup JSON' });
+	},
+	({ t, lines }, add) => {
+		const at = count(lines, /^\s+at [\w$.<>/]+\(.*\)\s*$/, 3000);
+		const dump = /^Full thread dump/m.test(t) || count(lines, /^"[^"]+" #?\d*.*(prio|tid|nid)=/, 3000) >= 2;
+		if (dump) add({ slug: 'stacktrace', target: 'dump', score: 95, reason: '스레드 덤프 (jstack·jcmd Thread.print)', note: '스레드 덤프 탭' });
+		else if (at >= 2) {
+			const spring = /APPLICATION FAILED TO START|:: Spring Boot ::/.test(t);
+			add({ slug: 'stacktrace', target: 'trace', score: spring ? 70 : 92, reason: `Java 예외 스택 (at … 줄 ${at}개${/^Caused by: /m.test(t) ? ', Caused by' : ''})` });
+		} else if (/^Traceback \(most recent call last\):/m.test(t)) add({ slug: 'stacktrace', target: 'trace', score: 50, reason: 'Python Traceback (Java 중심 도구)' });
+	},
+	({ lines }, add) => {
+		const ul = count(lines, /^\[[^\]]+\](\[[^\]]+\])*\[(info|debug|trace|warning)\s*\]\[gc[\w,]*\s*\]/, 500);
+		const j8 = count(lines, /\[(GC|Full GC) \(|\[GC pause|\[ParNew|\[PSYoungGen|\[CMS-|^\d+\.\d+: \[GC/, 500);
+		const ul2 = count(lines, /\bGC\(\d+\) (Pause|Concurrent|Garbage Collection)/, 500);
+		if (ul + j8 + ul2 >= 2) add({ slug: 'gclog', score: 95, reason: ul ? '-Xlog:gc 통합 로그' : j8 ? 'JDK 8 GC 로그' : 'GC(n) Pause 줄' });
+	},
+	({ t, lines }, add) => {
+		const g = count(lines, /^([|+\\ ] {4})*[+\\]--- [\w.-]+:[\w.-]+/, 2000);
+		const m = count(lines, /^(\[INFO\] )?([|+\\ ] {2})*[+\\]- [\w.-]+:[\w.-]+:[\w-]+:/, 2000);
+		if (g >= 2) add({ slug: 'deps', score: 95, reason: `gradle dependencies 트리 (${g}줄)` });
+		else if (m >= 2) add({ slug: 'deps', score: 95, reason: `mvn dependency:tree (${m}줄)` });
+		else if (/^\s*(\w+Classpath|compileClasspath|runtimeClasspath) - /m.test(t)) add({ slug: 'deps', score: 70, reason: 'Gradle 구성 이름' });
+	},
+	({ lines }, add) => {
+		const ne = lines.filter((l) => l.trim()).slice(0, 100);
+		if (!ne.length) return;
+		const clf = ne.filter((l) => /^\S+ \S+ \S+ \[\d{1,2}\/\w{3}\/\d{4}:\d\d:\d\d:\d\d [+-]\d{4}\] "[^"]*" \d{3} /.test(l)).length;
+		const alb = ne.filter((l) => /^(http|https|h2|grpcs|ws|wss) \d{4}-\d\d-\d\dT\S+ \S+ [\d.:a-f]+:\d+ \S+ (-1|[\d.]+) /.test(l)).length;
+		const json = ne.filter((l) => /^\{.*"(status|status_code)"\s*:\s*"?\d{3}.*"(request|uri|path|request_uri|url)"/.test(l) || /^\{.*"(request|uri|path|request_uri)"\s*:.*"(status|status_code)"\s*:\s*"?\d{3}/.test(l)).length;
+		const best = Math.max(clf, alb, json);
+		if (best >= Math.min(2, ne.length) && best / ne.length >= 0.5) add({ slug: 'accesslog', score: 94, reason: alb >= best ? 'AWS ALB access log' : clf >= best ? `access log (combined·common, ${clf}줄)` : 'JSON access log' });
+	},
+
+	// ── DB ──
+	({ t }, add) => {
+		const s = t.slice(0, 20000);
+		if (/^\s*QUERY PLAN\s*$/m.test(s) || /(Seq Scan|Index Scan|Index Only Scan|Bitmap Heap Scan|Hash Join|Nested Loop|Merge Join) on |\(cost=[\d.]+\.\.[\d.]+ rows=\d+/.test(s) || /"Node Type"\s*:/.test(s)) add({ slug: 'explain', score: 95, reason: 'PostgreSQL 실행 계획' });
+		else if (/\|\s*id\s*\|\s*select_type\s*\|\s*table\s*\|/.test(s) || /^\s*(\|\s*)?-> .*\((cost=[\d.e+-]+ rows=|actual time=)/m.test(s) || /"query_block"\s*:|"access_type"\s*:\s*"/.test(s) || /^\d+\s+(SIMPLE|PRIMARY|SUBQUERY|DEPENDENT SUBQUERY|DERIVED|UNION|MATERIALIZED|UNCACHEABLE \w+)\s/m.test(s) || /^\s*id\s+select_type\s+table\s/m.test(s) || /^\s*\*+ 1\. row \*+\s*$/m.test(s) && /select_type:/.test(s)) add({ slug: 'explain', score: 95, reason: 'MySQL·MariaDB 실행 계획' });
+	},
+	({ t }, add) => {
+		const s = t.slice(0, 20000);
+		const p6 = /\bp6spy\b|\belapsed=\d+ms\b.*\bsql=|\|statement\|/.test(s);
+		const mb = /==>\s+Preparing: /.test(s) && /==>\s+Parameters: /.test(s);
+		const hb = /binding parameter \[\d+\]|binding parameter \(\d+:/.test(s);
+		if (mb || hb || p6) add({ slug: 'sql', score: 94, reason: mb ? 'MyBatis Preparing·Parameters 로그' : hb ? 'Hibernate binding parameter 로그' : 'p6spy 로그' });
+		else if (/^\s*(\/\*[\s\S]*?\*\/\s*)?(select|insert\s+into|update\s+\w|delete\s+from|with\s+\w+\s+as\s*\(|merge\s+into|create\s+(table|index|view)|alter\s+table)\b/i.test(s)) add({ slug: 'sql', score: 85, reason: 'SQL 문 (정렬·한 줄로)' });
+	},
+
+	// ── 문서 형식 ──
+	({ t }, add) => {
+		const s = t.trimStart().slice(0, 3000);
+		if (/^\{[\s\S]{0,400}"(openapi|swagger)"\s*:/.test(s) || /^(#[^\n]*\n|\s*\n)*(openapi|swagger)\s*:\s*["']?\d/.test(s)) add({ slug: 'requests', score: 93, reason: 'OpenAPI·Swagger 문서 (요청 모음으로 가져오기)' });
+		else if (/"_postman_id"|"schema"\s*:\s*"https:\/\/schema\.getpostman\.com/.test(s) || /"_type"\s*:\s*"export"[\s\S]*"__export_format"|"__export_format"\s*:\s*4/.test(s)) add({ slug: 'requests', score: 95, reason: 'Postman·Insomnia 내보내기' });
+		else if (/^\{\s*"log"\s*:\s*\{[\s\S]{0,300}"(version|creator)"/.test(s)) add({ slug: 'requests', score: 92, reason: 'HAR (브라우저 네트워크 기록)' });
+		else if (/"_postman_variable_scope"\s*:\s*"environment"/.test(t)) add({ slug: 'requests', score: 92, reason: 'Postman 환경' });
+	},
+	({ jsonOk, json, t }, add) => {
+		if (!jsonOk) {
+			// JSON 줄 여러 개 (NDJSON)
+			const ls = t.trim().split('\n').slice(0, 20);
+			if (ls.length >= 2 && ls.every((l) => /^\{.*\}\s*$/.test(l))) add({ slug: 'jq', score: 45, reason: 'JSON 줄 여러 개 (NDJSON)' });
+			else if (/^\s*[[{]/.test(t) && /"\s*:/.test(t.slice(0, 500))) add({ slug: 'json', score: 60, reason: 'JSON 처럼 보이지만 문법 오류 (위치 표시·고치기)' });
+			return;
+		}
+		const big = t.length > 300 || (typeof json === 'object' && json !== null && Object.keys(json).length > 5);
+		add({ slug: 'json', score: 62, reason: '올바른 JSON (정렬·접기·검증)' });
+		add({ slug: 'jq', score: big ? 50 : 40, reason: 'JSON 에서 값 뽑기 (jq·JSONPath)' });
+		add({ slug: 'yaml', score: 30, reason: 'JSON → YAML·properties' });
+	},
+	({ t, jsonOk, lines }, add) => {
+		if (jsonOk) return;
+		const ne = lines.filter((l) => l.trim() && !/^\s*#/.test(l)).slice(0, 200);
+		if (ne.length < 2) return;
+		const props = ne.filter((l) => /^[\w.[\]-]+\s*[=:]\s*\S?/.test(l) && !/^\w+:\s*$/.test(l) && /^[\w-]+\.[\w.[\]-]+\s*=/.test(l)).length;
+		const yaml = ne.filter((l) => /^\s*[\w.-]+:(\s|$)/.test(l) || /^\s*- /.test(l)).length;
+		if (props / ne.length >= 0.6) add({ slug: 'yaml', score: 80, reason: 'properties 파일 (YAML 로 바꾸기)' });
+		else if (yaml / ne.length >= 0.7 && /^\S[\w.-]*:\s*$/m.test(t)) add({ slug: 'yaml', score: 72, reason: 'YAML (properties·JSON 으로 바꾸기)' });
+	},
+	({ t, lines }, add) => {
+		const h = count(lines, /^#{1,6} \S/, 400), code = (t.match(/^```/gm)?.length ?? 0), list = count(lines, /^\s*[-*] \S|^\s*\d+\. \S/, 400);
+		if (h >= 2 || (h >= 1 && (code >= 2 || list >= 3))) add({ slug: 'md-to-pdf', score: 55, reason: 'Markdown 문서 (PDF 로)' });
+	}
+];
+
+/** 붙여 넣은 글 → 도구 후보 (점수 높은 순, 같은 도구는 한 번) */
+export function detect(text: string, max = 4): Candidate[] {
+	const t = text.length > MAX_SCAN ? text.slice(0, MAX_SCAN) : text;
+	if (!t.trim()) return [];
+	const lines = t.replace(/\r\n?/g, '\n').split('\n');
+	const nonEmpty = lines.filter((l) => l.trim());
+	const one = nonEmpty.length === 1 ? nonEmpty[0].trim() : '';
+	const j = text.length <= 2 * 1024 * 1024 ? tryJson(text) : { ok: false };
+	const ctx: Ctx = { t, lines, one, json: j.v, jsonOk: j.ok };
+	const out: Candidate[] = [];
+	for (const r of RULES) {
+		try {
+			r(ctx, (c) => out.push(c));
+		} catch {
+			/* 규칙 하나가 실패해도 나머지는 본다 */
+		}
+	}
+	// 강한 표식이 있으면 일반 JSON·YAML 후보는 내린다 (예: OpenAPI JSON 을 JSON 포매터보다 먼저)
+	const top = Math.max(0, ...out.map((c) => c.score));
+	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'jq' || c.slug === 'yaml' || c.slug === 'md-to-pdf') && c.score < 80) c.score = Math.min(c.score, 45);
+	const tls = out.find((c) => c.slug === 'tls');
+	const x509 = out.find((c) => c.slug === 'x509');
+	if (tls && x509 && tls.score >= 90) {
+		x509.score = 60;
+		x509.reason = 's_client 출력 안의 인증서 (따로 자세히 보기)';
+	}
+	out.sort((a, b) => b.score - a.score);
+	const seen = new Set<string>();
+	const uniq = out.filter((c) => !seen.has(c.slug) && seen.add(c.slug));
+	if (!uniq.length && one && one.length <= 200) uniq.push({ slug: 'text', score: 25, reason: '짧은 글 (대소문자·바이트 수·보이지 않는 문자)' });
+	return uniq.slice(0, max);
+}

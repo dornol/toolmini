@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { ALGOS, DEFAULT_PARAMS, hashPassword, verifyPassword, detect, type Algo, type Params } from '#lib/crypt.js';
 
@@ -77,6 +78,11 @@
 		vPassword = password;
 		tab = 'verify';
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('password-hash', (h) => {
+		tab = 'verify'; vHash = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">패스워드 해시</h1>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as P from '#lib/protobuf.js';
 	import type { Field } from '#lib/protobuf.js';
@@ -73,6 +74,11 @@
 		return `[${vals.map((v) => fmtFloat(size === 4 ? parseFloat(v.toPrecision(7)) : v)).join(', ')}]`;
 	}
 	const KIND_LABEL: Record<P.Kind, string> = { message: '메시지', string: '문자열', packed: 'packed 숫자', bytes: '바이트' };
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('protobuf', (h) => {
+		input = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">Protobuf 디코더</h1>

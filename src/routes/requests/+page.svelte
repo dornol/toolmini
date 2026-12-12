@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { takeHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import * as B from '#lib/reqbook.js';
@@ -38,6 +39,12 @@
 		if (inc) {
 			sessionStorage.removeItem('requests-incoming');
 			importText = inc;
+			view = { kind: 'import' };
+		}
+		// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+		const h = takeHandoff('requests');
+		if (h) {
+			importText = h.text;
 			view = { kind: 'import' };
 		}
 		loaded = true;

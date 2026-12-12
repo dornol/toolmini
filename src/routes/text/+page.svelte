@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as T from '#lib/text.js';
 	import { toBytes } from '#lib/url.js';
@@ -86,6 +87,11 @@
 	let typoDir = $state<'e2k' | 'k2e'>('e2k');
 	let typoOut = $derived(typoDir === 'e2k' ? T.engToKor(typoInput) : T.korToEng(typoInput));
 	let jamoInput = $state('ㄷㅏㄹㄱㄱㅏㄹㅂㅣ ㅁㅏㄴㅎㅇㅣ');
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('text', (h) => {
+		tab = 'length'; lenInput = h.text;
+	});
 </script>
 
 <h1 class="page-title">문자열 · 한글 도구</h1>

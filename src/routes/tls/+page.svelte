@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as T from '#lib/tlslog.js';
 	import * as X from '#lib/x509.js';
@@ -108,6 +109,11 @@
 		if (r.stages[3].status === 'ok' || r.stages[3].status === 'warn' || v === 0) return { label: `신뢰 저장소의 루트: ${cn(top.issuer)}${r.command?.caFile ? ` (${r.command.caFile})` : ''}`, cls: 'border-success text-success', dashed: true };
 		return { label: `발급자: ${cn(top.issuer)}`, cls: 'border-base-300 text-base-content/70', dashed: true };
 	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('tls', (h) => {
+		text = h.text;
+	});
 </script>
 
 <h1 class="page-title">TLS 핸드셰이크 분석</h1>

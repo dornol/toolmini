@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { encode, decode, decodeLayers, parseUrl, parseQuery, buildQuery, buildUrl, ENCODE_MODES, CHARSETS, type Charset, type EncodeMode } from '#lib/url.js';
@@ -113,6 +114,11 @@
 			tab = 'parse';
 			urlInput = sp.get('url')!;
 		}
+	});
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	onHandoff('url', (h) => {
+		if (h.target === 'codec') { tab = 'codec'; dir = 'decode'; input = h.text.trim(); } else { tab = 'parse'; urlInput = h.text.trim(); }
 	});
 </script>
 
