@@ -1,0 +1,30 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-12T09:16:57.354Z  INFO 7 --- [demo] [           main] test.app.DemoApplication                 : Starting DemoApplication v0.0.1 using Java 21.0.13.1 with PID 7 (/w/boot3.jar started by root in /)
+2026-12-12T09:16:57.356Z  INFO 7 --- [demo] [           main] test.app.DemoApplication                 : The following 1 profile is active: "override"
+2026-12-12T09:16:57.711Z  WARN 7 --- [demo] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'appClock' defined in class path resource [test/app/Scenarios$ClockConfigB.class]: Cannot register bean definition [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=scenarios.ClockConfigB; factoryMethodName=appClock; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [test/app/Scenarios$ClockConfigB.class]] for bean 'appClock' since there is already [Root bean: class=null; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; fallback=false; factoryBeanName=scenarios.ClockConfigA; factoryMethodName=appClock; initMethodNames=null; destroyMethodNames=[(inferred)]; defined in class path resource [test/app/Scenarios$ClockConfigA.class]] bound.
+2026-12-12T09:16:57.716Z  INFO 7 --- [demo] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-12T09:16:57.723Z ERROR 7 --- [demo] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'appClock', defined in class path resource [test/app/Scenarios$ClockConfigB.class], could not be registered. A bean with that name has already been defined in class path resource [test/app/Scenarios$ClockConfigA.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+

@@ -1,0 +1,14 @@
+09:17:16.722 [main] ERROR org.springframework.boot.diagnostics.LoggingFailureAnalysisReporter -- 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Config data resource 'file [/config/secret.yml]' via location 'file:/config/secret.yml' does not exist
+
+Action:
+
+Check that the value 'file:/config/secret.yml' is correct, or prefix it with 'optional:'
+

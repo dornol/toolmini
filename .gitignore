@@ -26,3 +26,5 @@ vite.config.ts.timestamp-*
 # 시험 중 받는 파일·작업 폴더
 tests/.cache/
 tests/.nginx-work/
+tests/fixtures/spring/app/build/
+tests/fixtures/spring/app/.gradle/
