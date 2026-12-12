@@ -1,8 +1,9 @@
 // API 요청 모음: 요청을 폼으로 편집하고 환경 변수({{name}})를 바꿔 끼우며, 모음(폴더)으로 저장한다.
 // 보내기는 하지 않는다 — curl·fetch·Java·Python 코드로 뽑아 사용자가 실행한다.
-// 가져오기: Postman Collection v2.0/v2.1·Postman 환경·Insomnia v4 내보내기·HAR·curl 명령·이 도구의 내보내기 파일.
+// 가져오기: Postman Collection v2.0/v2.1·Postman 환경·Insomnia v4 내보내기·HAR·OpenAPI 3.x·Swagger 2.0(openapi.ts)·curl 명령·이 도구의 내보내기 파일.
 // 내보내기: 이 도구 형식, Postman Collection v2.1·Postman 환경.
 import * as C from './curl';
+import { looksLikeOpenApi, parseDoc, importOpenApi } from './openapi';
 
 export type KV = { key: string; value: string; on: boolean; desc?: string; secret?: boolean };
 export type FormField = KV & { file?: boolean };
@@ -542,8 +543,14 @@ export function importAny(text: string, opts: { harAll?: boolean } = {}): Import
 		if (!col.items.length) throw new Error(warnings[0] ?? 'curl 명령을 읽지 못했습니다');
 		return { collections: [col], envs: [], warnings, kind: 'curl' };
 	}
+	// OpenAPI 는 YAML 일 수도 있다
+	if (looksLikeOpenApi(t)) {
+		let doc: J;
+		try { doc = parseDoc(t); } catch (e) { throw new Error(`OpenAPI 문서를 읽지 못했습니다: ${(e as Error).message}`); }
+		return importOpenApi(doc);
+	}
 	let j: J;
-	try { j = JSON.parse(t); } catch { throw new Error('JSON 이 아니고 curl 명령도 아닙니다. Postman·Insomnia 내보내기 파일, HAR, curl 명령을 넣어 주세요.'); }
+	try { j = JSON.parse(t); } catch { throw new Error('JSON 이 아니고 curl 명령도 아닙니다. Postman·Insomnia 내보내기 파일, HAR, OpenAPI(JSON·YAML), curl 명령을 넣어 주세요.'); }
 	if (j.format === BOOK_FORMAT) {
 		const re = <T extends Node>(n: T): T => cloneNode(n);
 		return { collections: (j.collections ?? []).map((c: Collection) => re(c)), envs: (j.envs ?? []).map((e: Env) => ({ ...e, id: newId() })), warnings: [], kind: '이 도구의 내보내기' };
@@ -553,8 +560,8 @@ export function importAny(text: string, opts: { harAll?: boolean } = {}): Import
 	if (Array.isArray(j.values) && (j._postman_variable_scope || j.name !== undefined)) return importPostmanEnv(j);
 	if (j._type === 'export' && Array.isArray(j.resources)) return importInsomnia(j);
 	if (j.log && Array.isArray(j.log.entries)) return importHar(j, { all: opts.harAll });
-	if (j.openapi || j.swagger) throw new Error('OpenAPI(Swagger) 문서는 아직 지원하지 않습니다.');
-	throw new Error('알 수 있는 형식이 아닙니다 (Postman Collection v2.x·Postman 환경·Insomnia v4·HAR·이 도구의 내보내기).');
+	if (j.openapi || j.swagger) return importOpenApi(j);
+	throw new Error('알 수 있는 형식이 아닙니다 (Postman Collection v2.x·Postman 환경·Insomnia v4·HAR·OpenAPI·이 도구의 내보내기).');
 }
 
 // ── Postman 으로 내보내기 ──

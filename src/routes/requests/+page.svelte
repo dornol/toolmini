@@ -211,6 +211,28 @@
 	async function readFile(f: File) {
 		importText = await f.text();
 	}
+	// OpenAPI 문서를 주소에서 받기 (서버가 CORS 를 허용해야 한다)
+	let docUrl = $state('');
+	let fetching = $state(false);
+	let fetchError = $state('');
+	async function fetchDoc() {
+		fetchError = '';
+		const u = docUrl.trim();
+		if (!u) return;
+		fetching = true;
+		try {
+			const res = await fetch(u, { headers: { Accept: 'application/json, application/yaml;q=0.9, */*;q=0.5' } });
+			if (!res.ok) throw new Error(`HTTP ${res.status}`);
+			importText = await res.text();
+		} catch (e) {
+			const m = (e as Error).message;
+			fetchError = /HTTP \d/.test(m)
+				? `서버가 ${m} 로 응답했습니다. 주소(springdoc 기본은 /v3/api-docs)를 확인하세요.`
+				: `받지 못했습니다 (${m}). 대개 서버가 이 사이트의 요청을 CORS 로 막은 것입니다. 브라우저에서 그 주소를 열어 나온 내용을 아래에 붙여 넣거나, 파일로 저장해 올리세요. https 페이지에서 http 주소는 localhost 만 받을 수 있습니다.`;
+		} finally {
+			fetching = false;
+		}
+	}
 	function doImport() {
 		if (!preview?.ok) return;
 		const r = B.importAny(importText, { harAll });
@@ -269,7 +291,7 @@
 <h1 class="page-title">API 요청 모음</h1>
 <p class="page-lead">
 	Postman 처럼 요청을 폼으로 편집하고 <code>{'{{변수}}'}</code> 를 환경(로컬·운영 등)별로 바꿔 끼우며 폴더로 모아 둡니다. 보내지는 않고 curl·fetch·Java·Python 코드로 뽑아 줍니다 — 터미널에서 <code>curl -v</code> 로 실행한 결과는
-	<a class="link" href="{resolve('/curl')}#verbose">curl -v 분석</a>에 붙여 넣으세요. Postman·Insomnia 내보내기 파일과 브라우저 HAR 을 가져오고, Postman 형식으로 내보냅니다. 모든 내용은 이 브라우저(localStorage)에만 저장됩니다.
+	<a class="link" href="{resolve('/curl')}#verbose">curl -v 분석</a>에 붙여 넣으세요. Postman·Insomnia 내보내기 파일, 브라우저 HAR, OpenAPI(Swagger) 문서를 가져오고, Postman 형식으로 내보냅니다. 모든 내용은 이 브라우저(localStorage)에만 저장됩니다.
 </p>
 
 <div class="grid items-start gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
@@ -333,8 +355,13 @@
 			<section class="panel" aria-labelledby="imp-h">
 				<div class="card-body gap-3">
 					<h2 id="imp-h" class="font-semibold">가져오기</h2>
-					<p class="text-base-content/70 text-sm">Postman Collection v2.0·v2.1, Postman 환경, Insomnia v4 내보내기, 브라우저 HAR(개발자 도구 Network → 모두 HAR 로 저장), curl 명령(빈 줄로 여러 개), 이 도구의 내보내기 파일을 읽습니다. 파일은 브라우저 밖으로 나가지 않습니다.</p>
-					<DropZone onfiles={(f) => readFile(f[0])} accept=".json,.har,.txt,.postman_collection,.postman_environment" label="파일을 끌어다 놓거나 클릭해서 선택 (.json · .har)" />
+					<p class="text-base-content/70 text-sm">Postman Collection v2.0·v2.1, Postman 환경, Insomnia v4 내보내기, 브라우저 HAR(개발자 도구 Network → 모두 HAR 로 저장), OpenAPI 3.x·Swagger 2.0(JSON·YAML), curl 명령(빈 줄로 여러 개), 이 도구의 내보내기 파일을 읽습니다. 파일은 브라우저 밖으로 나가지 않습니다.</p>
+					<DropZone onfiles={(f) => readFile(f[0])} accept=".json,.har,.txt,.yaml,.yml,.postman_collection,.postman_environment" label="파일을 끌어다 놓거나 클릭해서 선택 (.json · .har · .yaml)" />
+					<div class="flex flex-wrap items-center gap-2">
+						<input class="input input-sm min-w-0 flex-1 font-mono" bind:value={docUrl} placeholder="OpenAPI 문서 주소 (예: http://localhost:8080/v3/api-docs)" aria-label="OpenAPI 문서 주소" onkeydown={(e) => e.key === 'Enter' && fetchDoc()} />
+						<button class="btn btn-sm" onclick={fetchDoc} disabled={fetching || !docUrl.trim()}>{#if fetching}<span class="loading loading-spinner loading-xs"></span>{/if}주소에서 받기</button>
+					</div>
+					{#if fetchError}<div role="alert" class="alert alert-warning alert-soft text-sm">{fetchError}</div>{/if}
 					<textarea class="textarea h-48 w-full font-mono text-xs" bind:value={importText} spellcheck="false" aria-label="가져올 내용" placeholder={'또는 여기에 붙여 넣기\n\ncurl -H \'Accept: application/json\' https://api.example.com/v1/users'}></textarea>
 					{#if preview && !preview.ok}
 						<div role="alert" class="alert alert-error alert-soft text-sm">{preview.error}</div>

@@ -188,7 +188,7 @@ t('이 도구 형식 백업·복원, curl 명령 가져오기, 트리 편집', (
 
 t('읽지 못하는 형식은 알기 쉬운 오류', () => {
 	assert.throws(() => B.importAny('{"requests":[],"order":[]}'), /Postman v1/);
-	assert.throws(() => B.importAny('{"openapi":"3.0.0"}'), /OpenAPI/);
+	assert.throws(() => B.importAny('{"openapi":"3.0.0"}'), /요청이 없습니다/);
 	assert.throws(() => B.importAny('hello'), /JSON 이 아니고 curl 명령도 아닙니다/);
 	assert.throws(() => B.importAny('{"a":1}'), /알 수 있는 형식이 아닙니다/);
 	assert.equal(B.parseMultipart('--x\r\nContent-Disposition: form-data; name="a"\r\n\r\n1\r\n--x--\r\n', 'x')[0].value, '1');
