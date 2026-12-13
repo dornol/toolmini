@@ -5,15 +5,26 @@
 	import * as F from '#lib/dockerfile.js';
 	import * as J from '#lib/jvm.js';
 	import * as K from '#lib/k8s.js';
+	import TopologyPanel from '#lib/TopologyPanel.svelte';
 
-	type Tab = 'run' | 'dockerfile' | 'jvm' | 'k8s';
+	type Tab = 'run' | 'dockerfile' | 'jvm' | 'k8s' | 'topology';
 	const TABS: [Tab, string][] = [
 		['run', 'run ↔ compose'],
 		['dockerfile', 'Dockerfile'],
 		['jvm', 'JVM 메모리'],
-		['k8s', 'compose → K8s']
+		['k8s', 'compose → K8s'],
+		['topology', '구조 그림 · 점검']
 	];
 	let tab = $state<Tab>('run');
+
+	// ── 구조 그림 (compose·K8s 매니페스트) ──
+	let topoText = $state('');
+	/** 다른 탭의 compose·매니페스트를 그림 탭에서 열기 */
+	function showTopo(t: string) {
+		topoText = t;
+		tab = 'topology';
+		scrollTo({ top: 0 });
+	}
 
 	// ── run ↔ compose ──
 	const RUN_SAMPLE = `docker network create backend
@@ -180,14 +191,14 @@ CMD java -Xmx512m -jar app.jar`;
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('docker', (h) => {
-		if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+		if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
 	});
 </script>
 
 <h1 class="page-title">Docker 도구</h1>
 <p class="page-lead">
 	docker run 과 compose 를 서로 바꾸고, Dockerfile 을 점검하거나 Spring Boot 용으로 새로 만들고, 컨테이너 메모리에서 JVM 힙이 얼마로 잡히는지 계산하고, compose 를 Kubernetes
-	매니페스트로 옮깁니다.
+	매니페스트로 옮깁니다. <strong>구조 그림</strong> 탭은 compose·Kubernetes 매니페스트를 그림으로 그리고 끊긴 연결(없는 네트워크·볼륨, selector·targetPort 불일치 등)을 찾습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
@@ -207,6 +218,7 @@ CMD java -Xmx512m -jar app.jar`;
 					</div>
 					<button class="btn btn-xs btn-ghost border-base-300" onclick={swapDir} disabled={!conv?.ok}>결과를 입력으로 ⇄</button>
 					<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (dir === 'toCompose' ? (runIn = RUN_SAMPLE) : (composeIn = COMPOSE_SAMPLE))}>예시</button>
+					{#if dir === 'toRun' && composeIn.trim()}<button class="btn btn-xs btn-ghost border-base-300" onclick={() => showTopo(composeIn)}>그림으로 보기</button>{/if}
 					<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (dir === 'toCompose' ? (runIn = '') : (composeIn = ''))}>지우기</button>
 				</div>
 				{#if dir === 'toCompose'}
@@ -229,7 +241,8 @@ CMD java -Xmx512m -jar app.jar`;
 				{:else if conv?.ok}
 					<div class="flex items-center gap-2">
 						<h2 class="font-semibold">{dir === 'toCompose' ? 'compose.yaml' : 'docker 명령'}</h2>
-						<span class="ml-auto"><CopyButton text={conv.out} /></span>
+						{#if dir === 'toCompose'}<button class="btn btn-xs btn-ghost border-base-300 ml-auto" id="run-topo" onclick={() => showTopo(conv.out)}>그림으로 보기</button>{/if}
+						<span class:ml-auto={dir !== 'toCompose'}><CopyButton text={conv.out} /></span>
 					</div>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로 스크롤되는 코드 영역을 키보드로도 스크롤하려면 포커스가 필요하다 -->
 					<pre class="output overflow-x-auto break-normal! whitespace-pre!" id="run-out" tabindex="0" aria-label="변환 결과">{conv.out}</pre>
@@ -539,7 +552,7 @@ CMD java -Xmx512m -jar app.jar`;
 			{/if}
 		</div>
 	</section>
-{:else}
+{:else if tab === 'k8s'}
 	<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
 		<section class="panel mb-0 rounded-tl-none">
 			<div class="card-body gap-3">
@@ -547,6 +560,7 @@ CMD java -Xmx512m -jar app.jar`;
 					<label class="text-sm font-semibold" for="k8s-in">compose.yaml</label>
 					<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (kIn = COMPOSE_SAMPLE)}>예시</button>
 					<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (kIn = '')}>지우기</button>
+					{#if kIn.trim()}<button class="btn btn-xs btn-ghost border-base-300" onclick={() => showTopo(kIn)}>그림으로 보기</button>{/if}
 				</div>
 				<textarea id="k8s-in" class="textarea h-72 w-full font-mono text-sm {k8s && !k8s.ok ? 'textarea-error' : ''}" spellcheck="false" bind:value={kIn}></textarea>
 				<div class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2" id="k8s-form">
@@ -579,7 +593,8 @@ CMD java -Xmx512m -jar app.jar`;
 					</div>
 					<div class="flex items-center gap-2">
 						<h2 class="font-semibold">매니페스트</h2>
-						<span class="ml-auto"><CopyButton text={k8s.yaml} /></span>
+						<button class="btn btn-xs btn-ghost border-base-300 ml-auto" id="k8s-topo" onclick={() => showTopo(k8s.yaml)} title="Service selector·targetPort·ConfigMap 참조가 맞게 이어졌는지 확인">그림으로 보기</button>
+						<CopyButton text={k8s.yaml} />
 					</div>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로 스크롤되는 코드 영역을 키보드로도 스크롤하려면 포커스가 필요하다 -->
 					<pre class="output max-h-[36rem] overflow-auto break-normal! whitespace-pre!" id="k8s-out" tabindex="0" aria-label="Kubernetes 매니페스트">{k8s.yaml}</pre>
@@ -597,4 +612,6 @@ CMD java -Xmx512m -jar app.jar`;
 			</div>
 		</section>
 	</div>
+{:else}
+	<TopologyPanel bind:text={topoText} />
 {/if}

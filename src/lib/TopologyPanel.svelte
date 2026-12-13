@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
 	import * as T from '#lib/topology.js';
 	import type { GNode, GEdge, Placed, NodeKind } from '#lib/topology.js';
 
-	let text = $state('');
+	/** docker 페이지의 다른 탭(run → compose, compose → K8s)에서도 채운다 */
+	let { text = $bindable('') }: { text?: string } = $props();
 	let selected = $state<string | null>(null);
 	let netFocus = $state<string | null>(null);
 	let svgEl = $state<SVGSVGElement>();
@@ -124,21 +124,14 @@
 		a.click();
 		URL.revokeObjectURL(a.href);
 	}
-
-	onHandoff('topology', (h) => {
-		text = h.text;
-		selected = null;
-	});
 </script>
 
-<h1 class="page-title">compose · K8s 구조 그림</h1>
-<p class="page-lead">
-	<code>docker-compose.yml</code> 이나 Kubernetes 매니페스트를 붙여 넣으면 무엇이 무엇에 이어지는지 그림으로 보여 주고, <strong>이어져야 하는데 끊긴 곳</strong>을 찾습니다. compose 는 포트 → 서비스 → (depends_on) → 볼륨·시크릿,
-	K8s 는 Ingress → Service → (selector) 파드 → ConfigMap·Secret·PVC 순서로 왼쪽에서 오른쪽으로 놓습니다. Helm 차트는 <code>helm template . </code> 결과를, kustomize 는 <code>kubectl kustomize</code> 결과를 넣으세요.
-</p>
 
-<section class="panel" aria-labelledby="in-h">
+<section class="panel rounded-tl-none" aria-labelledby="in-h">
 	<div class="card-body gap-3">
+		<p class="text-base-content/70 text-sm">
+			<code>docker-compose.yml</code> 이나 Kubernetes 매니페스트를 붙여 넣으면 무엇이 무엇에 이어지는지 그림으로 보여 주고, <strong>이어져야 하는데 끊긴 곳</strong>을 찾습니다. compose 는 포트 → 서비스 → (depends_on) → 볼륨·시크릿, K8s 는 Ingress → Service → (selector) 파드 → ConfigMap·Secret·PVC 순서로 왼쪽에서 오른쪽으로 놓습니다. Helm 차트는 <code>helm template . </code> 결과를, kustomize 는 <code>kubectl kustomize</code> 결과를 넣으세요.
+		</p>
 		<div class="flex flex-wrap items-center gap-2">
 			<h2 id="in-h" class="font-semibold">YAML</h2>
 			<div class="ml-auto flex flex-wrap gap-1.5">

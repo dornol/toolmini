@@ -151,10 +151,10 @@ const RULES: Rule[] = [
 		const s = t.slice(0, 20000);
 		if (/^services:\s*$/m.test(s) && /^\s{2,}(image|build):/m.test(s)) {
 			const n = (s.match(/^\s{2,}(image|build):/gm) ?? []).length;
-			add({ slug: 'topology', score: n > 1 ? 91 : 75, reason: `compose 서비스 ${n}개 구조·끊긴 연결` });
+			add({ slug: 'docker', target: 'topology', score: n > 1 ? 91 : 75, reason: `compose 서비스 ${n}개 구조 그림·끊긴 연결`, note: '구조 그림 탭' });
 		} else if (/^apiVersion:\s*\S+/m.test(s) && /^kind:\s*(Deployment|StatefulSet|DaemonSet|Service|Ingress|ConfigMap|Secret|PersistentVolumeClaim|HorizontalPodAutoscaler|Pod|CronJob|Job)\s*$/m.test(s)) {
 			const n = (s.match(/^kind:/gm) ?? []).length;
-			add({ slug: 'topology', score: n > 1 ? 92 : 70, reason: `Kubernetes 리소스 ${n}개 (Ingress → Service → 파드 연결 확인)` });
+			add({ slug: 'docker', target: 'topology', score: n > 1 ? 92 : 70, reason: `Kubernetes 리소스 ${n}개 (Ingress → Service → 파드 연결 확인)`, note: '구조 그림 탭' });
 		}
 	},
 	({ t }, add) => {
