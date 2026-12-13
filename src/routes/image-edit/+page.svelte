@@ -3,6 +3,7 @@
 	import type { Component } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import ImageConvertPanel from '#lib/ImageConvertPanel.svelte';
+	import BgRemovePanel from '#lib/BgRemovePanel.svelte';
 	import { formatBytes } from '#lib/utils.js';
 	import { finalize, cssFilter, NO_ADJUST, FONT, type Adjust } from '#lib/image-ops.js';
 	import * as D from '#lib/image-doc.js';
@@ -690,23 +691,33 @@
 	let canCopy = $state(false);
 	onMount(() => (canCopy = window.isSecureContext && 'ClipboardItem' in window));
 
-	/** 편집 / 여러 장 변환 (예전 /image-convert) */
-	let tab = $state<'edit' | 'convert'>('edit');
+	/** 편집 / 여러 장 변환 (예전 /image-convert) / 배경 제거 (예전 /bg-remove) */
+	type Tab = 'edit' | 'convert' | 'bg';
+	let tab = $state<Tab>('edit');
+	let bgPanel = $state<ReturnType<typeof BgRemovePanel>>();
 	onMount(() => {
-		if (new URLSearchParams(location.search).get('tab') === 'convert') tab = 'convert';
+		const t = new URLSearchParams(location.search).get('tab');
+		if (t === 'convert' || t === 'bg') tab = t;
 	});
-	function setTab(t: 'edit' | 'convert') {
+	function setTab(t: Tab) {
 		tab = t;
 		const u = new URL(location.href);
-		if (t === 'convert') u.searchParams.set('tab', 'convert');
+		if (t !== 'edit') u.searchParams.set('tab', t);
 		else u.searchParams.delete('tab');
 		history.replaceState(history.state, '', u);
 	}
-	function editFromConvert(f: File) {
+	function editFrom(f: Blob, name: string) {
 		if (!base || !doc.objs.length || confirm('지금 편집 중인 이미지를 이 이미지로 바꿀까요?')) {
-			load(f, f.name);
+			load(f, name);
 			setTab('edit');
 		}
+	}
+	/** 지금 모습(자르기·주석 포함) 그대로 배경 제거 탭으로 */
+	async function sendToBg() {
+		const blob = await new Promise<Blob | null>((res) => output(null).toBlob(res, 'image/png'));
+		if (!blob || !bgPanel) return;
+		await bgPanel.load(blob, fileName);
+		setTab('bg');
 	}
 	let copied = $state(false);
 	async function copyImage() {
@@ -746,19 +757,23 @@
 	const sizeOf = (r: Rect) => `${Math.round(r.w)}×${Math.round(r.h)}`;
 </script>
 
-<h1 class="page-title">이미지 편집 · 변환</h1>
+<h1 class="page-title">이미지 편집 · 변환 · 배경 제거</h1>
 <p class="page-lead">
-	스크린샷의 민감 정보를 모자이크·블러·가리기로 처리하고, 도형·화살표·텍스트·번호로 표시합니다. 그린 뒤에도 골라서 옮기고 고칠 수 있습니다. <strong>여러 장 변환</strong> 탭에서는 여러 이미지를 PNG·JPG·WebP 로 바꾸고 크기를 맞춥니다. <kbd class="kbd kbd-sm">?</kbd> 로 단축키를 볼 수 있습니다.
+	스크린샷의 민감 정보를 모자이크·블러·가리기로 처리하고, 도형·화살표·텍스트·번호로 표시합니다. 그린 뒤에도 골라서 옮기고 고칠 수 있습니다. <strong>여러 장 변환</strong> 탭에서는 여러 이미지를 PNG·JPG·WebP 로 바꾸고 크기를 맞추고, <strong>배경 제거</strong> 탭에서는 AI 모델로 배경을 지웁니다. <kbd class="kbd kbd-sm">?</kbd> 로 단축키를 볼 수 있습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
 	<button role="tab" id="tab-edit" aria-selected={tab === 'edit'} class="tab" class:tab-active={tab === 'edit'} onclick={() => setTab('edit')}>편집 · 가리기</button>
 	<button role="tab" id="tab-convert" aria-selected={tab === 'convert'} class="tab" class:tab-active={tab === 'convert'} onclick={() => setTab('convert')}>여러 장 변환 · 크기</button>
+	<button role="tab" id="tab-bg" aria-selected={tab === 'bg'} class="tab" class:tab-active={tab === 'bg'} onclick={() => setTab('bg')}>배경 제거</button>
 </div>
 
 <!-- 탭을 바꿔도 편집 중인 그림·변환 목록을 잃지 않도록 숨기기만 한다 -->
 <div class:hidden={tab !== 'convert'}>
-	<ImageConvertPanel onedit={editFromConvert} />
+	<ImageConvertPanel onedit={(f) => editFrom(f, f.name)} />
+</div>
+<div class:hidden={tab !== 'bg'}>
+	<BgRemovePanel bind:this={bgPanel} active={tab === 'bg'} onedit={editFrom} />
 </div>
 <div class:hidden={tab !== 'edit'}>
 
@@ -802,6 +817,7 @@
 					<button class="btn btn-sm btn-square btn-ghost" onclick={undo} disabled={!past.length} title="실행 취소 ({MOD}+Z)" aria-label="실행 취소"><Undo2 size={18} aria-hidden="true" /></button>
 					<button class="btn btn-sm btn-square btn-ghost" onclick={redo} disabled={!future.length} title="다시 실행 ({MOD}+Shift+Z)" aria-label="다시 실행"><Redo2 size={18} aria-hidden="true" /></button>
 					<button class="btn btn-sm btn-square btn-ghost" onclick={() => (showKeys = true)} title="단축키 (?)" aria-label="단축키 보기"><Keyboard size={18} aria-hidden="true" /></button>
+					<button class="btn btn-sm btn-ghost" id="edit-to-bg" onclick={sendToBg} title="지금 모습 그대로 배경 제거 탭으로">배경 제거</button>
 					<button class="btn btn-sm btn-ghost" onclick={() => (base = null)}>다른 이미지</button>
 				</div>
 			</div>

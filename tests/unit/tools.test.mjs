@@ -16,7 +16,8 @@ it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮�
 	const moved = {
 		'pq-keypair': '../keypair/?type=pq',
 		'image-convert': '../image-edit/?tab=convert',
-		jq: '../json/?tab=jq'
+		jq: '../json/?tab=jq',
+		'bg-remove': '../image-edit/?tab=bg'
 	};
 	for (const [old, to] of Object.entries(moved)) {
 		assert.ok(!slugs.includes(old), old);
@@ -28,6 +29,6 @@ it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮�
 	}
 	// 새 페이지가 그 쿼리를 읽는다
 	assert.match(fs.readFileSync(root + 'src/routes/keypair/+page.svelte', 'utf8'), /get\('type'\) === 'pq'/);
-	assert.match(fs.readFileSync(root + 'src/routes/image-edit/+page.svelte', 'utf8'), /get\('tab'\) === 'convert'/);
+	assert.match(fs.readFileSync(root + 'src/routes/image-edit/+page.svelte', 'utf8'), /t === 'convert' \|\| t === 'bg'/);
 	assert.match(fs.readFileSync(root + 'src/routes/json/+page.svelte', 'utf8'), /get\('tab'\) === 'jq' \|\| h\.has\('jq'\)/);
 });

@@ -37,8 +37,7 @@
 | `/fakedata` | 테스트 데이터: 한글 이름·주소·휴대폰(010-0xxx)·사업자등록번호(체크섬)·이메일(example.com)·날짜·금액 등 40여 종 → 미리보기·JSON·JSON Lines·CSV(엑셀용 BOM)·SQL INSERT(MySQL·PostgreSQL·Oracle·SQL Server). CREATE TABLE 에서 컬럼 이름·타입·길이·ENUM·키를 읽어 값 종류 추론(Oracle 바이트 길이·NUMBER 정밀도 반영), NULL 비율·고유, 시드 고정, 최대 10만 행. 주민등록번호는 만들지 않음 | - |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
-| `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`). **여러 장 변환** 탭: 여러 이미지를 PNG·JPG·WebP·AVIF 로 바꾸고 크기 맞추기, 하나를 골라 편집 탭에서 열기 (예전 `/image-convert` 는 이 탭으로 이동) | Canvas |
-| `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
+| `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`). **여러 장 변환** 탭: 여러 이미지를 PNG·JPG·WebP·AVIF 로 바꾸고 크기 맞추기, 하나를 골라 편집 탭에서 열기 (예전 `/image-convert` 는 이 탭으로 이동). **배경 제거** 탭: AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG, 결과를 편집 탭에서 열기·편집 중인 이미지를 배경 제거로 보내기 (예전 `/bg-remove` 는 이 탭으로 이동) | Canvas, onnxruntime-web (ORMBG, MODNet) |
 | `/ocr` | 글자 인식: PaddleOCR PP-OCRv5 mobile(글자 영역 찾기 + 한국어·영어 인식, 합쳐 약 17MB, Apache-2.0)을 onnxruntime-web 으로 브라우저에서 실행. 붙여넣기(⌘V)·끌어놓기, 찾은 영역 표시, 줄별 확신도, 코드·로그 들여쓰기 유지, 띄어쓰기 보정. 모델은 처음 한 번 Hugging Face(커밋 고정·SHA-256 확인)에서 받아 IndexedDB 에 저장. 시험 이미지 16장 평균 문자 오류율: 스크린샷 2.5%, 사진 흉내 3.2% (Tesseract.js 는 0.9%·21%) | onnxruntime-web |
 | `/color` | HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트 | - |
 | `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
