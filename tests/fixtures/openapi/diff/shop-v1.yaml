@@ -1,0 +1,102 @@
+# OpenAPI 비교(openapi-diff.ts) 시험 자료: 주문 API v1 (합성). shop-v2.yaml 과 바뀐 점은 tests/unit/openapi-diff.test.mjs 참고
+openapi: 3.0.3
+info: { title: Shop API, version: 1.4.0 }
+servers: [{ url: 'https://api.example.com' }]
+paths:
+  /orders:
+    get:
+      operationId: listOrders
+      parameters:
+        - { name: page, in: query, schema: { type: integer, format: int32, default: 0 } }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/OrderStatus' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Order' } }
+    post:
+      operationId: createOrder
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrder' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { description: Bad Request }
+  /orders/{orderId}:
+    parameters:
+      - { name: orderId, in: path, required: true, schema: { type: integer, format: int64 } }
+    get:
+      operationId: getOrder
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { description: Not Found }
+    delete:
+      operationId: deleteOrder
+      responses:
+        '204': { description: No Content }
+  /legacy/report:
+    get:
+      deprecated: true
+      operationId: legacyReport
+      responses:
+        '200': { description: OK, content: { text/csv: { schema: { type: string } } } }
+  /users/{id}:
+    get:
+      operationId: getUser
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer, format: int64 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    OrderStatus: { type: string, enum: [PENDING, PAID, SHIPPED, CANCELLED] }
+    Order:
+      type: object
+      required: [id, status, total, items]
+      properties:
+        id: { type: integer, format: int64 }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        total: { type: number }
+        items: { type: array, items: { $ref: '#/components/schemas/OrderItem' } }
+        createdAt: { type: string, format: date-time }
+        memo: { type: string }
+    OrderItem:
+      type: object
+      required: [sku, qty]
+      properties:
+        sku: { type: string }
+        qty: { type: integer, format: int32 }
+        price: { type: number }
+    CreateOrder:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, minItems: 1, items: { $ref: '#/components/schemas/OrderItem' } }
+        couponCode: { type: string, maxLength: 20 }
+        memo: { type: string }
+    User:
+      type: object
+      required: [id, name, email]
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        email: { type: string, format: email }

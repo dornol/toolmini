@@ -1,0 +1,23 @@
+# servertools.ts 의 .gitignore 검사기 시험 자료: 결과는 git check-ignore 와 같아야 한다 (expected.tsv: git 2.54 check-ignore 결과, 디렉터리는 끝에 /)
+*.log
+!keep.log
+build/
+!gradle/wrapper/gradle-wrapper.jar
+/root-only.txt
+docs/*.pdf
+**/tmp
+logs/**
+!logs/important/
+secret[0-9].txt
+a/**/z.txt
+*.py[cod]
+\#hash.txt
+\!bang.txt
+.env*
+!.env.example
+out/
+!**/src/main/**/out/
+node_modules
+foo/bar/
+*.tmp   
+**/cache/**/data

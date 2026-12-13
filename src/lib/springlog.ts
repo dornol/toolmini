@@ -103,7 +103,7 @@ const LOGBACK_RE = new RegExp(`^(\\d{4}-\\d\\d-\\d\\d[T ])?(\\d\\d:\\d\\d:\\d\\d
 // 흔한 사용자 패턴: 2026-12-12 09:16:28.218 INFO [main] logger - msg  /  ... [main] INFO logger - msg
 const CUSTOM_RE = new RegExp(`^(\\d{4}-\\d\\d-\\d\\d[T ]\\d\\d:\\d\\d:\\d\\d[.,]\\d{3}(?:Z|[+-]\\d\\d:?\\d\\d)?)\\s+(?:${LV}\\s+\\[([^\\]]+)\\]|\\[([^\\]]+)\\]\\s+${LV})\\s+(\\S+)\\s+[-:]\\s(.*)$`);
 
-function parseTime(s: string): number | undefined {
+export function parseTime(s: string): number | undefined {
 	const iso = s.replace(' ', 'T').replace(',', '.');
 	const withDate = /^\d{4}-/.test(iso);
 	if (!withDate) {
@@ -117,7 +117,7 @@ function parseTime(s: string): number | undefined {
 }
 
 /** 줄 앞에 붙는 docker compose(app-1  | ) · kubectl logs --timestamps 접두어 */
-function stripPrefix(lines: string[]): string[] {
+export function stripPrefix(lines: string[]): string[] {
 	const compose = /^[\w.-]+\s+\| ?/;
 	const kubeTs = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z (?=\S|\s)/;
 	const nonEmpty = lines.filter((l) => l.trim());

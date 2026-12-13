@@ -1,0 +1,23 @@
+{
+  "orderId": 9007199254740993,
+  "order_no": "ORD-2026-0001",
+  "status": "PAID",
+  "createdAt": "2026-03-10T09:15:30+09:00",
+  "deliveryDate": "2026-03-12",
+  "trackingId": "3f2b8c1e-5d4a-4b7e-9c2f-1a2b3c4d5e6f",
+  "totalAmount": 45900.5,
+  "itemCount": 2,
+  "gift": false,
+  "memo": null,
+  "customer": { "id": 42, "name": "홍길동", "email": "user1@example.com", "phone-number": "010-0000-0000" },
+  "items": [
+    { "sku": "A-100", "name": "키보드", "price": 39000, "qty": 1, "options": ["red", "us-layout"] },
+    { "sku": "B-200", "name": "마우스패드", "price": 6900.5, "qty": 1, "options": [], "discount": { "code": "WELCOME", "rate": 0.1 } }
+  ],
+  "shipping": { "address": { "zip": "04524", "line1": "서울시 중구 예시로 1", "line2": null }, "fee": 0 },
+  "billing": { "address": { "zip": "04524", "line1": "서울시 중구 예시로 1", "line2": null }, "fee": 3000 },
+  "tags": [],
+  "class": "standard",
+  "2fa": true,
+  "extra": [1, "two", true]
+}

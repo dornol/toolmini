@@ -125,3 +125,38 @@ t('아주 긴 글도 앞부분만 본다', () => {
 	assert.equal(slugs(big)[0], 'accesslog');
 	assert.ok(Date.now() - t0 < 500);
 });
+
+t('새 도구: 앱 로그·빌드 파일·DDL·OpenAPI 비교·OAuth·서버', () => {
+	const top = (x) => detect(x)[0] ?? {};
+	expectTop(files('applog', /\.txt$/), 'applog');
+	expectTop(['buildconv/java-boot/pom.xml', 'buildconv/kotlin-boot/build.gradle.kts'], 'buildconv');
+	expectTop(files('ddl', /\.sql$/), 'codegen');
+	expect2(files('ddl', /\.sql$/), 'codegen', 'ddl');
+	expectTop(files('openapi/diff', /\.yaml$/), 'requests');
+	expectTop([...files('openapi'), ...files('openapi/diff', /\.yaml$/)], 'openapi-diff', 2);
+	expectTop(['codegen/order.json'], 'codegen', 3);
+	// Keycloak 26 에서 실제로 받은 값 (tests/fixtures/oauth/make.sh)
+	const K = 'oauth/keycloak/';
+	expectTop([K + 'discovery.json'], 'oauth');
+	const flow = JSON.parse(read(K + 'flow.json'));
+	for (const u of [flow.authorizeUrl, flow.callbackUrl, flow.loginRequiredUrl]) assert.equal(top(u).slug, 'oauth', u);
+	const idt = detect(JSON.parse(read(K + 'token-response.json')).id_token);
+	assert.deepEqual(idt.slice(0, 2).map((c) => c.slug), ['jwt', 'oauth']);
+	// 평범한 URL·access token 이 아닌 JWT 는 OAuth 로 보내지 않음
+	assert.ok(!slugs('https://example.com/search?q=code&state=1').includes('oauth'));
+	assert.ok(!slugs('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2ln').includes('oauth'));
+	// 서버 도구
+	assert.equal(top('-rw-r--r--  1 app app  1024 Mar 10 09:15 application.yml\ndrwxr-xr-x  3 app app  4096 Mar 10 09:15 logs').slug, 'server-tools');
+	assert.equal(top('drwxrwsr-x').slug, 'server-tools');
+	assert.equal(top('chmod -R g+w /srv/shared').slug, 'server-tools');
+	const gi = detect(read('server/gitignore-cases/.gitignore'))[0];
+	assert.deepEqual([gi.slug, gi.target], ['server-tools', 'gitignore']);
+	assert.ok(!slugs('alpha\nbeta\ngamma\ndelta').includes('server-tools'));
+});
+
+function expect2(list, slug, target) {
+	for (const f of list) {
+		const c = detect(read(f)).find((x) => x.slug === slug);
+		assert.equal(c?.target, target, f);
+	}
+}

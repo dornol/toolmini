@@ -43,7 +43,17 @@ type Rule = (c: Ctx, add: (x: Candidate) => void) => void;
 const RULES: Rule[] = [
 	// ── 한 줄 값 ──
 	({ one }, add) => {
-		if (/^eyJ[\w-]{5,}\.eyJ[\w-]*\.[\w-]*$/.test(one) || /^(Bearer\s+)?eyJ[\w-]{5,}\.[\w-]+\.[\w-]*$/i.test(one)) add({ slug: 'jwt', score: 95, reason: 'eyJ 로 시작하는 점 세 조각 (JWT)' });
+		if (/^eyJ[\w-]{5,}\.eyJ[\w-]*\.[\w-]*$/.test(one) || /^(Bearer\s+)?eyJ[\w-]{5,}\.[\w-]+\.[\w-]*$/i.test(one)) {
+			add({ slug: 'jwt', score: 95, reason: 'eyJ 로 시작하는 점 세 조각 (JWT)' });
+			// OIDC id_token 이면 iss·aud·nonce·at_hash 검사로
+			try {
+				const b = one.replace(/^Bearer\s+/i, '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+				const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b + '='.repeat((4 - (b.length % 4)) % 4)), (c) => c.charCodeAt(0))));
+				if (p && typeof p === 'object' && ('nonce' in p || 'at_hash' in p || 'auth_time' in p || p.typ === 'ID')) add({ slug: 'oauth', target: 'idt', score: 80, reason: 'OIDC id_token (nonce·at_hash·auth_time 클레임) 검사' });
+			} catch {
+				/* 페이로드가 JSON 이 아니면 넘어감 */
+			}
+		}
 	},
 	({ t }, add) => {
 		if (/ENC\([A-Za-z0-9+/=_-]{8,}\)/.test(t)) add({ slug: 'jasypt', score: 92, reason: 'ENC(...) 로 감싼 값 (jasypt 암호문)' });
@@ -77,6 +87,12 @@ const RULES: Rule[] = [
 		if (/^(?=.{4,253}$)(?!-)([a-z0-9-]{1,63}\.)+[a-z]{2,24}\.?$/i.test(one) && !/^\d+(\.\d+)+$/.test(one) && !/\.(js|ts|json|java|class|jar|log|txt|png|jpg|html|css|md|yml|yaml|xml|sql|sh|py|kt)$/i.test(one)) add({ slug: 'dns', score: 70, reason: '도메인 이름 (DNS 레코드 조회)' });
 	},
 	({ one }, add) => {
+		if (/^https?:\/\/\S+$/i.test(one) || /^[\w.+-]+:\/\/?\S+[?#]\S*(code|error)=/.test(one)) {
+			const q = one.replace(/^[^?#]*/, '');
+			if (/[?&]response_type=/.test(q) && /[?&]client_id=/.test(q)) add({ slug: 'oauth', score: 94, reason: 'OAuth 인가 요청 URL (파라미터 풀이·PKCE 확인)' });
+			else if (/[?#&]error=[a-z_]+/.test(q) && /[?#&](state|error_description|iss)=/.test(q)) add({ slug: 'oauth', score: 94, reason: 'OAuth 콜백 오류 (error 코드 풀이)' });
+			else if (/[?#&]code=[^&]{8,}/.test(q) && /[?#&]state=/.test(q)) add({ slug: 'oauth', score: 92, reason: 'OAuth 콜백 (code·state 확인, 토큰 요청 curl)' });
+		}
 		if (/^https?:\/\/\S+$/i.test(one)) add({ slug: 'url', target: 'parse', score: /[?#%]/.test(one) ? 80 : 55, reason: 'URL (조각내기·쿼리 표)', note: '파서 탭' });
 		else if (/%[0-9A-F]{2}/i.test(one) && !/\s/.test(one) && (one.match(/%[0-9A-F]{2}/gi)?.length ?? 0) >= 2) add({ slug: 'url', target: 'codec', score: 82, reason: '%XX 퍼센트 인코딩 (풀기)' });
 		else if (/^[?]?[\w.%-]+=[^\s&]*(&[\w.%-]+=[^\s&]*)+$/.test(one)) add({ slug: 'url', target: 'parse', score: 70, reason: 'a=1&b=2 쿼리 문자열', note: '파서 탭' });
@@ -167,6 +183,22 @@ const RULES: Rule[] = [
 	},
 
 	// ── 로그 ──
+	// 애플리케이션 로그: 시각 + 레벨 줄이 여럿 (logback·log4j2 패턴, JSON 로그). 무거운 applog.ts 는 부르지 않는다
+	({ t, lines }, add) => {
+		const head = count(lines, /^(\S+\s+){0,2}\[?\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d[.,]?\d*\S*\]?\s+(.{0,60}\s)?\[?(TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL)\]?\s/, 3000);
+		const json = count(lines, /^\{.*"(@timestamp|timestamp|time|instant)"\s*:/, 3000) && count(lines, /^\{.*"(level|log\.level|severity)"\s*:\s*"[A-Za-z]+"/, 3000);
+		const n = Math.max(head, json);
+		if (n < 3) return;
+		const BAD = /\b(ERROR|WARN|FATAL)\b|"(ERROR|WARN)"/;
+		const failed = /APPLICATION FAILED TO START|Application run failed/.test(t);
+		// 기동 로그로 시작해도 Started … 뒤에 WARN·ERROR 가 이어지면 운영 중 로그로 본다 (기동 분석은 둘째로)
+		const m = /Started \S+ in [\d.]+ seconds/.exec(t);
+		const after = m ? t.slice(m.index) : '';
+		const running = !!m && (/\bERROR\b|"ERROR"/.test(after) || (after.match(/\bWARN\b|"WARN"/g)?.length ?? 0) >= 3);
+		const startupOnly = /:: Spring Boot ::|Starting \S+ (v[\w.-]+ )?using Java|Started \S+ in [\d.]+ seconds/.test(t) && !running;
+		const score = failed ? 60 : running ? 95 : startupOnly ? 60 : BAD.test(t) ? 91 : 78;
+		add({ slug: 'applog', score, reason: `${json >= head ? 'JSON' : '애플리케이션'} 로그 ${n}줄 (예외 묶기·요청별 traceId·시간대 그래프)` });
+	},
 	({ t, lines }, add) => {
 		const banner = /:: Spring Boot ::/.test(t);
 		const failed = /APPLICATION FAILED TO START/.test(t);
@@ -244,6 +276,18 @@ const RULES: Rule[] = [
 		else if (/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\u3164]/.test(t)) add({ slug: 'text', target: 'unicode', score: 55, reason: '보이지 않는 문자·방향 제어 문자', note: '유니코드 검사 탭' });
 	},
 
+	// ── 서버: 권한·.gitignore·systemd ──
+	({ t, lines, one }, add) => {
+		const ls = count(lines, /^[-dlcbps][r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-][.@+]?\s+\d+\s/, 400);
+		if (ls >= 1) add({ slug: 'server-tools', score: 86, reason: `ls -l 출력 ${ls}줄 (권한 → 8진수·설명)` });
+		else if (/^[-dl]?[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(one) || /^0[0-7]{3}$/.test(one)) add({ slug: 'server-tools', score: 88, reason: '파일 권한 (8진수 ↔ rwx)' });
+		else if (/^\s*(sudo\s+)?chmod\s+(-\w+\s+)*([0-7]{3,4}|[ugoa]*[-+=][rwxXst]*)\s/m.test(t.slice(0, 2000))) add({ slug: 'server-tools', score: 85, reason: 'chmod 명령 (권한 풀이)' });
+		if (/^\[Unit\]\s*$/m.test(t) && /^\[(Service|Install|Timer|Socket)\]\s*$/m.test(t)) add({ slug: 'server-tools', target: 'systemd', score: 55, reason: 'systemd 유닛 (새 서비스 유닛 만들기 도구)', note: 'systemd 탭' });
+		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 200);
+		if (ne.length >= 3 && ne.filter((l) => /^!?[\w.*?/[\]{}~$@\\-]+\/?$/.test(l)).length >= ne.length * 0.9 && ne.filter((l) => /[*]|\/$|^!|^\./.test(l)).length >= Math.max(2, ne.length * 0.4) && !ne.every((l) => /^[\w.-]+$/.test(l)))
+			add({ slug: 'server-tools', target: 'gitignore', score: 74, reason: `.gitignore 패턴 ${ne.length}줄 (어떤 파일이 무시되나 검사)`, note: '.gitignore 탭' });
+	},
+
 	// ── Mermaid 다이어그램 코드 ──
 	({ t }, add) => {
 		if (MERMAID_START.test(t)) add({ slug: 'md-to-pdf', target: 'mermaid', score: 92, reason: `Mermaid 다이어그램 (${/\w+/.exec(t.replace(/^\s*(%%\{[\s\S]*?\}%%|---\n[\s\S]*?\n---)\s*/, ''))?.[0]})` });
@@ -295,10 +339,23 @@ const RULES: Rule[] = [
 	// ── 문서 형식 ──
 	({ t }, add) => {
 		const s = t.trimStart().slice(0, 3000);
-		if (/^\{[\s\S]{0,400}"(openapi|swagger)"\s*:/.test(s) || /^(#[^\n]*\n|\s*\n)*(openapi|swagger)\s*:\s*["']?\d/.test(s)) add({ slug: 'requests', score: 93, reason: 'OpenAPI·Swagger 문서 (요청 모음으로 가져오기)' });
+		if (/^\{[\s\S]{0,400}"(openapi|swagger)"\s*:/.test(s) || /^(#[^\n]*\n|\s*\n)*(openapi|swagger)\s*:\s*["']?\d/.test(s)) {
+			add({ slug: 'requests', score: 93, reason: 'OpenAPI·Swagger 문서 (요청 모음으로 가져오기)' });
+			add({ slug: 'openapi-diff', score: 60, reason: 'OpenAPI 문서 두 버전 비교 (breaking change)' });
+		}
 		else if (/"_postman_id"|"schema"\s*:\s*"https:\/\/schema\.getpostman\.com/.test(s) || /"_type"\s*:\s*"export"[\s\S]*"__export_format"|"__export_format"\s*:\s*4/.test(s)) add({ slug: 'requests', score: 95, reason: 'Postman·Insomnia 내보내기' });
 		else if (/^\{\s*"log"\s*:\s*\{[\s\S]{0,300}"(version|creator)"/.test(s)) add({ slug: 'requests', score: 92, reason: 'HAR (브라우저 네트워크 기록)' });
 		else if (/"_postman_variable_scope"\s*:\s*"environment"/.test(t)) add({ slug: 'requests', score: 92, reason: 'Postman 환경' });
+	},
+	({ t }, add) => {
+		const s = t.trimStart().slice(0, 20000);
+		if (/^\{[\s\S]*"issuer"\s*:/.test(s) && /"(authorization_endpoint|token_endpoint|jwks_uri)"\s*:/.test(s)) add({ slug: 'oauth', target: 'disco', score: 94, reason: 'OIDC·OAuth discovery 문서 (.well-known 점검)' });
+		// buildconv.ts 의 detectBuildKind 와 같은 판정 (홈 번들에 변환기를 싣지 않으려고 복사)
+		if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<project[\s>]/.test(s) && /<artifactId>/.test(s)) add({ slug: 'buildconv', score: 93, reason: 'Maven pom.xml (build.gradle.kts 로 바꾸기)' });
+		else if (/(^|\n)\s*(plugins|dependencies)\s*\{/.test(s) && /\b(implementation|testImplementation|id|kotlin)\s*\(\s*"/.test(s)) add({ slug: 'buildconv', score: 93, reason: 'Gradle Kotlin DSL (pom.xml 로 바꾸기)' });
+		// DDL → JPA Entity
+		const tables = s.match(/\bcreate\s+table\s+(if\s+not\s+exists\s+)?[\w."`[\]]+\s*\(/gi)?.length ?? 0;
+		if (tables) add({ slug: 'codegen', target: 'ddl', score: 87, reason: `CREATE TABLE ${tables}개 (JPA Entity 로)`, note: 'DDL 탭' });
 	},
 	({ jsonOk, json, t }, add) => {
 		if (!jsonOk) {
@@ -311,6 +368,8 @@ const RULES: Rule[] = [
 		const big = t.length > 300 || (typeof json === 'object' && json !== null && Object.keys(json).length > 5);
 		add({ slug: 'json', score: 62, reason: '올바른 JSON (정렬·접기·검증)' });
 		add({ slug: 'json', target: 'jq', score: big ? 50 : 40, reason: 'JSON 에서 값 뽑기 (jq·JSONPath)', note: 'jq 탭' });
+		const obj = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length > 0;
+		if (obj(json) || (Array.isArray(json) && obj(json[0]))) add({ slug: 'codegen', score: big ? 47 : 38, reason: 'JSON → Kotlin·Java·TypeScript 클래스' });
 		add({ slug: 'yaml', score: 30, reason: 'JSON → YAML·properties' });
 	},
 	({ t, jsonOk, lines }, add) => {
@@ -347,7 +406,7 @@ export function detect(text: string, max = 4): Candidate[] {
 	}
 	// 강한 표식이 있으면 일반 JSON·YAML 후보는 내린다 (예: OpenAPI JSON 을 JSON 포매터보다 먼저)
 	const top = Math.max(0, ...out.map((c) => c.score));
-	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'md-to-pdf') && c.score < 80) c.score = Math.min(c.score, 45);
+	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'md-to-pdf' || (c.slug === 'codegen' && !c.target)) && c.score < 80) c.score = Math.min(c.score, 45);
 	const tls = out.find((c) => c.slug === 'tls');
 	const x509 = out.find((c) => c.slug === 'x509');
 	if (tls && x509 && tls.score >= 90) {

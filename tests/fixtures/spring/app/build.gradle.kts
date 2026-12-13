@@ -1,5 +1,5 @@
 // 시작 로그·의존성 트리·JAR·access log·OpenAPI 시험 자료를 만드는 작은 앱 (../make.sh 가 씀)
-// -PbootVersion=3.5.16|4.0.10, -Pnoh2 (내장 DB 없음), -Pconflicts (일부러 버전 충돌을 만드는 의존성)
+// -PbootVersion=3.5.16|4.0.10, -Pnoh2 (내장 DB 없음), -Pconflicts (일부러 버전 충돌을 만드는 의존성), -Ptracing (Micrometer Tracing)
 plugins {
     java
     id("org.springframework.boot")
@@ -18,6 +18,8 @@ dependencies {
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:" + (if (boot4) "3.0.0" else "2.8.13"))
     if (!project.hasProperty("noh2")) runtimeOnly("com.h2database:h2")
     runtimeOnly("org.postgresql:postgresql")
+    // 운영 로그에 traceId·spanId 가 찍히게 (../../applog/make.sh)
+    if (project.hasProperty("tracing")) implementation("io.micrometer:micrometer-tracing-bridge-brave")
     if (project.hasProperty("conflicts")) {
         // 직접 고른 옛 버전이 BOM·다른 라이브러리가 원하는 버전과 부딪히게
         implementation("com.google.guava:guava:31.1-jre")

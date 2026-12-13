@@ -1,0 +1,14 @@
+{
+  "authorizeUrl": "http://localhost:18080/realms/demo/protocol/openid-connect/auth?response_type=code&client_id=web-app&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Fcallback&scope=openid%20profile%20email&state=p_ed6X_WA15_1kuGmEuHaw&nonce=K_tMGTG9BCWMkvQFiFtruA&code_challenge=glCgRulHAt4rVCghMfnvGjYmVjp3X_simJWibnBmnGo&code_challenge_method=S256",
+  "callbackUrl": "http://localhost:3000/callback?state=p_ed6X_WA15_1kuGmEuHaw&session_state=2b289392-34e6-100d-4fe1-1c4cbd7e8f2d&iss=http%3A%2F%2Flocalhost%3A18080%2Frealms%2Fdemo&code=8c752242-e6f4-2ae4-308b-f091b5bfe724.2b289392-34e6-100d-4fe1-1c4cbd7e8f2d.b10a8b67-d56e-43b3-bc0a-9b1f8448e692",
+  "loginRequiredUrl": "http://localhost:3000/callback?error=login_required&state=p_ed6X_WA15_1kuGmEuHaw&iss=http%3A%2F%2Flocalhost%3A18080%2Frealms%2Fdemo",
+  "noPkceUrl": "http://localhost:3000/callback?error=invalid_request&error_description=Missing+parameter%3A+code_challenge_method&state=p_ed6X_WA15_1kuGmEuHaw&iss=http%3A%2F%2Flocalhost%3A18080%2Frealms%2Fdemo",
+  "codeVerifier": "-O4suea17LyZYyfKULcrf6OfO8ABQPfsEuMt7qi09dE",
+  "codeChallenge": "glCgRulHAt4rVCghMfnvGjYmVjp3X_simJWibnBmnGo",
+  "state": "p_ed6X_WA15_1kuGmEuHaw",
+  "nonce": "K_tMGTG9BCWMkvQFiFtruA",
+  "code": "8c752242-e6f4-2ae4-308b-f091b5bfe724.2b289392-34e6-100d-4fe1-1c4cbd7e8f2d.b10a8b67-d56e-43b3-bc0a-9b1f8448e692",
+  "clientId": "web-app",
+  "issuer": "http://localhost:18080/realms/demo",
+  "now": 1797153270
+}

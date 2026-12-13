@@ -1,0 +1,430 @@
+/**
+ * JSON 예시 → Kotlin data class · Java record · TypeScript interface · Go struct.
+ *
+ * 배열 안의 객체들은 합쳐서 하나의 형태로 본다: 어떤 항목에만 있는 키는 「없을 수 있음」, null 이 한 번이라도 나오면 「null 가능」.
+ * 숫자는 원문으로 본다 (json.ts 파서): 소수점이 없으면 정수, int 범위를 넘으면 Long, long 도 넘으면 BigInteger.
+ * 모양이 같은 객체는 클래스 하나로 합친다 (이름이 달라도).
+ */
+import { parseJson, type JNode } from './json';
+import { camel, goName, javaIdent, kotlinIdent, pascal, singular, words } from './naming';
+
+export type Lang = 'kotlin' | 'java' | 'typescript' | 'go';
+/** 이름이 JSON 키와 다를 때 붙이는 직렬화 어노테이션 */
+export type Annot = 'jackson' | 'kotlinx' | 'none';
+
+export type Options = {
+	lang: Lang;
+	/** 최상위 클래스 이름 */
+	root: string;
+	annotations: Annot;
+	/** 날짜·시각·UUID 문자열을 java.time·UUID·time.Time 으로 */
+	richTypes: boolean;
+};
+
+export const DEFAULT_OPTIONS: Options = { lang: 'kotlin', root: 'Root', annotations: 'jackson', richTypes: true };
+
+type StrFmt = 'offset' | 'local' | 'date' | 'uuid' | null;
+type Ty =
+	| { k: 'str'; fmt: StrFmt }
+	/** 0: int 범위, 1: long 범위, 2: long 도 넘음 */
+	| { k: 'int'; size: 0 | 1 | 2; unsafe: boolean }
+	| { k: 'float' }
+	| { k: 'bool' }
+	/** null 이나 빈 배열만 봐서 모름 */
+	| { k: 'unknown' }
+	/** 섞여 있음 */
+	| { k: 'any' }
+	| { k: 'arr'; of: Shape }
+	| { k: 'obj'; fields: Map<string, Field>; n: number; hint: string };
+type Shape = { ty: Ty; nullable: boolean };
+type Field = { shape: Shape; seen: number };
+
+const RE_OFFSET = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)$/;
+const RE_LOCAL = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/;
+const RE_DATE = /^\d{4}-\d\d-\d\d$/;
+const RE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function strFmt(v: string): StrFmt {
+	if (RE_OFFSET.test(v)) return 'offset';
+	if (RE_LOCAL.test(v)) return 'local';
+	if (RE_DATE.test(v)) return 'date';
+	if (RE_UUID.test(v)) return 'uuid';
+	return null;
+}
+
+const INT_MAX = 2n ** 31n - 1n;
+const LONG_MAX = 2n ** 63n - 1n;
+const SAFE_MAX = 2n ** 53n - 1n;
+
+function infer(n: JNode, hint: string): Shape {
+	switch (n.t) {
+		case 'null':
+			return { ty: { k: 'unknown' }, nullable: true };
+		case 'bool':
+			return { ty: { k: 'bool' }, nullable: false };
+		case 'str':
+			return { ty: { k: 'str', fmt: strFmt(n.v) }, nullable: false };
+		case 'num': {
+			if (/[.eE]/.test(n.raw)) return { ty: { k: 'float' }, nullable: false };
+			const v = BigInt(n.raw);
+			const a = v < 0n ? -v : v;
+			return { ty: { k: 'int', size: a <= INT_MAX ? 0 : a <= LONG_MAX ? 1 : 2, unsafe: a > SAFE_MAX }, nullable: false };
+		}
+		case 'arr': {
+			let of: Shape = { ty: { k: 'unknown' }, nullable: false };
+			n.items.forEach((x, i) => (of = i ? merge(of, infer(x, hint)) : infer(x, hint)));
+			return { ty: { k: 'arr', of }, nullable: false };
+		}
+		case 'obj': {
+			const fields = new Map<string, Field>();
+			for (const [k, v] of n.entries) fields.set(k, { shape: infer(v, k), seen: 1 });
+			return { ty: { k: 'obj', fields, n: 1, hint }, nullable: false };
+		}
+	}
+}
+
+function merge(a: Shape, b: Shape): Shape {
+	return { ty: mergeTy(a.ty, b.ty), nullable: a.nullable || b.nullable };
+}
+
+function mergeTy(a: Ty, b: Ty): Ty {
+	if (a.k === 'unknown') return b;
+	if (b.k === 'unknown') return a;
+	if (a.k === 'str' && b.k === 'str') return { k: 'str', fmt: a.fmt === b.fmt ? a.fmt : null };
+	if (a.k === 'int' && b.k === 'int') return { k: 'int', size: Math.max(a.size, b.size) as 0 | 1 | 2, unsafe: a.unsafe || b.unsafe };
+	if ((a.k === 'int' || a.k === 'float') && (b.k === 'int' || b.k === 'float')) return { k: 'float' };
+	if (a.k === 'bool' && b.k === 'bool') return a;
+	if (a.k === 'arr' && b.k === 'arr') return { k: 'arr', of: merge(a.of, b.of) };
+	if (a.k === 'obj' && b.k === 'obj') {
+		const fields = new Map<string, Field>();
+		for (const [k, f] of a.fields) {
+			const g = b.fields.get(k);
+			fields.set(k, g ? { shape: merge(f.shape, g.shape), seen: f.seen + g.seen } : f);
+		}
+		for (const [k, g] of b.fields) if (!a.fields.has(k)) fields.set(k, g);
+		return { k: 'obj', fields, n: a.n + b.n, hint: a.hint };
+	}
+	return { k: 'any' };
+}
+
+// ── 클래스 모으기: 모양이 같으면 하나로, 이름이 겹치면 번호 ──
+
+type Cls = { name: string; obj: Extract<Ty, { k: 'obj' }> };
+
+function signature(t: Ty): string {
+	switch (t.k) {
+		case 'str':
+			return 's' + (t.fmt ?? '');
+		case 'int':
+			return 'i' + t.size;
+		case 'arr':
+			return `[${signature(t.of.ty)}${t.of.nullable ? '?' : ''}]`;
+		case 'obj':
+			return '{' + [...t.fields].map(([k, f]) => `${JSON.stringify(k)}:${signature(f.shape.ty)}${f.shape.nullable ? '?' : ''}${f.seen < t.n ? '~' : ''}`).join(',') + '}';
+		default:
+			return t.k;
+	}
+}
+
+function collect(root: Extract<Ty, { k: 'obj' }>, rootName: string): { classes: Cls[]; nameOf: Map<Ty, string> } {
+	const classes: Cls[] = [];
+	const nameOf = new Map<Ty, string>();
+	const bySig = new Map<string, string>();
+	const used = new Set<string>();
+	const visit = (t: Ty, name: string) => {
+		if (t.k === 'arr') return visit(t.of.ty, name);
+		if (t.k !== 'obj') return;
+		const sig = signature(t);
+		const same = bySig.get(sig);
+		if (same) {
+			nameOf.set(t, same);
+			return;
+		}
+		let n = name;
+		for (let i = 2; used.has(n); i++) n = name + i;
+		used.add(n);
+		bySig.set(sig, n);
+		nameOf.set(t, n);
+		const cls = { name: n, obj: t };
+		classes.push(cls);
+		for (const [k, f] of t.fields) visit(f.shape.ty, f.shape.ty.k === 'arr' ? pascal(singularHint(k)) : pascal(k));
+	};
+	visit(root, rootName);
+	return { classes, nameOf };
+}
+
+/** 배열 키의 단수형 (items → item). 이미 단수면 + Item */
+function singularHint(key: string): string {
+	const w = words(key);
+	if (!w.length) return 'Item';
+	const last = w[w.length - 1];
+	const one = singular(last);
+	return one === last ? [...w, 'item'].join('_') : [...w.slice(0, -1), one].join('_');
+}
+
+// ── 출력 ──
+
+export type Result = { code: string; notes: string[]; classes: number };
+
+export function generate(input: string, opts: Options = DEFAULT_OPTIONS): Result {
+	const { node } = parseJson(input, true);
+	const notes: string[] = [];
+	const rootName = pascal(opts.root || 'Root');
+	let root: Shape = infer(node, rootName);
+	if (root.ty.k === 'arr') {
+		notes.push(`최상위가 배열입니다: 항목 하나를 ${rootName} 로 만들었습니다 (List<${rootName}> 로 받으세요)`);
+		root = root.ty.of;
+	}
+	if (root.ty.k !== 'obj') throw new Error('객체(또는 객체 배열) JSON 을 넣으세요');
+	const { classes, nameOf } = collect(root.ty, rootName);
+	const ctx: Ctx = { opts, nameOf, notes, imports: new Set() };
+	let code: string;
+	switch (opts.lang) {
+		case 'kotlin':
+			code = kotlin(classes, ctx);
+			break;
+		case 'java':
+			code = java(classes, ctx);
+			break;
+		case 'typescript':
+			code = typescript(classes, ctx);
+			break;
+		case 'go':
+			code = go(classes, ctx);
+			break;
+	}
+	return { code, notes: [...new Set(notes)], classes: classes.length };
+}
+
+type Ctx = { opts: Options; nameOf: Map<Ty, string>; notes: string[]; imports: Set<string> };
+
+const isIdLike = (key: string) => /(^|_|[a-z])(id|Id|ID)$/.test(key) || key.toLowerCase() === 'id';
+const optionalOf = (f: Field, obj: { n: number }) => f.seen < obj.n;
+
+function explain(t: Ty, key: string, ctx: Ctx) {
+	if (t.k === 'any') ctx.notes.push(`「${key}」 값의 종류가 섞여 있어 아무 값(Any/Object/unknown)으로 두었습니다`);
+	if (t.k === 'unknown') ctx.notes.push(`「${key}」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다`);
+	if (t.k === 'arr') explain(t.of.ty, key, ctx);
+}
+
+// Kotlin
+
+function kType(t: Ty, key: string, ctx: Ctx): string {
+	const rich = ctx.opts.richTypes && ctx.opts.annotations !== 'kotlinx';
+	switch (t.k) {
+		case 'str':
+			if (rich && t.fmt) {
+				const [imp, name] = ({ offset: ['java.time.OffsetDateTime', 'OffsetDateTime'], local: ['java.time.LocalDateTime', 'LocalDateTime'], date: ['java.time.LocalDate', 'LocalDate'], uuid: ['java.util.UUID', 'UUID'] } as const)[t.fmt];
+				ctx.imports.add(imp);
+				return name;
+			}
+			return 'String';
+		case 'int':
+			if (t.size === 2) {
+				ctx.imports.add('java.math.BigInteger');
+				return 'BigInteger';
+			}
+			return t.size === 1 || isIdLike(key) ? 'Long' : 'Int';
+		case 'float':
+			return 'Double';
+		case 'bool':
+			return 'Boolean';
+		case 'arr':
+			return `List<${kType(t.of.ty, key, ctx)}${t.of.nullable ? '?' : ''}>`;
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			if (ctx.opts.annotations === 'kotlinx') {
+				ctx.imports.add('kotlinx.serialization.json.JsonElement');
+				return 'JsonElement';
+			}
+			return 'Any';
+	}
+}
+
+function kotlin(classes: Cls[], ctx: Ctx): string {
+	const { annotations } = ctx.opts;
+	if (annotations === 'kotlinx') {
+		ctx.imports.add('kotlinx.serialization.Serializable');
+		if (ctx.opts.richTypes) ctx.notes.push('kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다');
+	}
+	const blocks = classes.map((c) => {
+		const lines = [...c.obj.fields].map(([key, f]) => {
+			explain(f.shape.ty, key, ctx);
+			const name = camel(key);
+			const ann: string[] = [];
+			if (name !== key) {
+				if (annotations === 'jackson') {
+					ctx.imports.add('com.fasterxml.jackson.annotation.JsonProperty');
+					ann.push(`@JsonProperty(${JSON.stringify(key)})`);
+				} else if (annotations === 'kotlinx') {
+					ctx.imports.add('kotlinx.serialization.SerialName');
+					ann.push(`@SerialName(${JSON.stringify(key)})`);
+				}
+			}
+			const nullable = f.shape.nullable || optionalOf(f, c.obj) || f.shape.ty.k === 'unknown';
+			const type = kType(f.shape.ty, key, ctx) + (nullable ? '?' : '');
+			return `${ann.map((a) => `    ${a}\n`).join('')}    val ${kotlinIdent(name)}: ${type}${nullable ? ' = null' : ''},`;
+		});
+		const head = annotations === 'kotlinx' ? '@Serializable\n' : '';
+		return lines.length ? `${head}data class ${c.name}(\n${lines.join('\n')}\n)` : `${head}class ${c.name}`;
+	});
+	return withImports(ctx, (i) => `import ${i}`) + blocks.join('\n\n') + '\n';
+}
+
+// Java
+
+const BOX: Record<string, string> = { int: 'Integer', long: 'Long', double: 'Double', boolean: 'Boolean' };
+
+function jType(t: Ty, key: string, ctx: Ctx, boxed: boolean): string {
+	const prim = (p: string) => (boxed ? BOX[p] : p);
+	switch (t.k) {
+		case 'str':
+			if (ctx.opts.richTypes && t.fmt) {
+				const [imp, name] = ({ offset: ['java.time.OffsetDateTime', 'OffsetDateTime'], local: ['java.time.LocalDateTime', 'LocalDateTime'], date: ['java.time.LocalDate', 'LocalDate'], uuid: ['java.util.UUID', 'UUID'] } as const)[t.fmt];
+				ctx.imports.add(imp);
+				return name;
+			}
+			return 'String';
+		case 'int':
+			if (t.size === 2) {
+				ctx.imports.add('java.math.BigInteger');
+				return 'BigInteger';
+			}
+			return prim(t.size === 1 || isIdLike(key) ? 'long' : 'int');
+		case 'float':
+			return prim('double');
+		case 'bool':
+			return prim('boolean');
+		case 'arr':
+			ctx.imports.add('java.util.List');
+			return `List<${jType(t.of.ty, key, ctx, true)}>`;
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'Object';
+	}
+}
+
+function java(classes: Cls[], ctx: Ctx): string {
+	const record = (c: Cls, indent: string, nested: string[]) => {
+		const params = [...c.obj.fields].map(([key, f]) => {
+			explain(f.shape.ty, key, ctx);
+			const name = javaIdent(camel(key));
+			let ann = '';
+			if (name !== key && ctx.opts.annotations === 'jackson') {
+				ctx.imports.add('com.fasterxml.jackson.annotation.JsonProperty');
+				ann = `@JsonProperty(${JSON.stringify(key)}) `;
+			}
+			const boxed = f.shape.nullable || optionalOf(f, c.obj);
+			return `${indent}        ${ann}${jType(f.shape.ty, key, ctx, boxed)} ${name}`;
+		});
+		const head = `${indent}public record ${c.name}(`;
+		const body = nested.length ? ` {\n\n${nested.join('\n\n')}\n${indent}}` : ' {\n' + indent + '}';
+		return params.length ? `${head}\n${params.join(',\n')})${body}` : `${head})${body}`;
+	};
+	const [root, ...rest] = classes;
+	const inner = rest.map((c) => record(c, '    ', []));
+	const code = record(root, '', inner);
+	return withImports(ctx, (i) => `import ${i};`) + code + '\n';
+}
+
+// TypeScript
+
+function tsType(t: Ty, ctx: Ctx, key: string): string {
+	switch (t.k) {
+		case 'str':
+			return 'string';
+		case 'int':
+			if (t.unsafe) ctx.notes.push(`「${key}」 는 2^53 을 넘는 정수라 JavaScript 숫자로 받으면 값이 바뀝니다: 서버에서 문자열로 보내는 것을 고려하세요`);
+			return 'number';
+		case 'float':
+			return 'number';
+		case 'bool':
+			return 'boolean';
+		case 'arr': {
+			const inner = tsType(t.of.ty, ctx, key) + (t.of.nullable ? ' | null' : '');
+			return /[ |]/.test(inner) ? `(${inner})[]` : `${inner}[]`;
+		}
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'unknown';
+	}
+}
+
+function typescript(classes: Cls[], ctx: Ctx): string {
+	return (
+		classes
+			.map((c) => {
+				const lines = [...c.obj.fields].map(([key, f]) => {
+					explain(f.shape.ty, key, ctx);
+					const prop = /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
+					const opt = optionalOf(f, c.obj) ? '?' : '';
+					const type = tsType(f.shape.ty, ctx, key);
+					return `  ${prop}${opt}: ${type}${f.shape.nullable && type !== 'unknown' ? ' | null' : ''};`;
+				});
+				return `export interface ${c.name} {\n${lines.join('\n')}${lines.length ? '\n' : ''}}`;
+			})
+			.join('\n\n') + '\n'
+	);
+}
+
+// Go
+
+function goType(t: Ty, ctx: Ctx, key: string): string {
+	switch (t.k) {
+		case 'str':
+			if (ctx.opts.richTypes && t.fmt === 'offset') {
+				ctx.imports.add('time');
+				return 'time.Time';
+			}
+			return 'string';
+		case 'int':
+			if (t.size === 2) {
+				ctx.imports.add('encoding/json');
+				return 'json.Number';
+			}
+			return t.size === 1 || isIdLike(key) ? 'int64' : 'int';
+		case 'float':
+			return 'float64';
+		case 'bool':
+			return 'bool';
+		case 'arr':
+			return '[]' + goType(t.of.ty, ctx, key);
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'any';
+	}
+}
+
+function go(classes: Cls[], ctx: Ctx): string {
+	const blocks = classes.map((c) => {
+		const used = new Set<string>();
+		const rows = [...c.obj.fields].map(([key, f]) => {
+			explain(f.shape.ty, key, ctx);
+			let name = goName(key);
+			for (let i = 2; used.has(name); i++) name = goName(key) + i;
+			used.add(name);
+			let type = goType(f.shape.ty, ctx, key);
+			const ref = !/^(\[\]|any$|json\.Number$)/.test(type);
+			// null 이 올 수 있거나, 일부에만 있는 객체는 포인터 (값 타입 구조체는 omitempty 로도 빠지지 않는다)
+			if (ref && (f.shape.nullable || (optionalOf(f, c.obj) && f.shape.ty.k === 'obj'))) type = '*' + type;
+			const tag = `\`json:"${key.replace(/["\\`]/g, '')}${optionalOf(f, c.obj) || f.shape.nullable ? ',omitempty' : ''}"\``;
+			return [name, type, tag];
+		});
+		const w0 = Math.max(0, ...rows.map((r) => r[0].length));
+		const w1 = Math.max(0, ...rows.map((r) => r[1].length));
+		const lines = rows.map(([n, t, g]) => `\t${n.padEnd(w0)} ${t.padEnd(w1)} ${g}`);
+		return `type ${c.name} struct {\n${lines.join('\n')}${lines.length ? '\n' : ''}}`;
+	});
+	const imps = [...ctx.imports].sort();
+	const head = imps.length === 1 ? `import "${imps[0]}"\n\n` : imps.length ? `import (\n${imps.map((i) => `\t"${i}"`).join('\n')}\n)\n\n` : '';
+	return head + blocks.join('\n\n') + '\n';
+}
+
+function withImports(ctx: Ctx, line: (i: string) => string): string {
+	const imps = [...ctx.imports].sort();
+	return imps.length ? imps.map(line).join('\n') + '\n\n' : '';
+}
