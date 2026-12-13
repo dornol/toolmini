@@ -1,0 +1,6 @@
+$ kubectl get endpoints -n shop
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME    ENDPOINTS                   AGE
+admin   <none>
+api     <none>
+web     10.42.0.5:80,10.42.0.6:80

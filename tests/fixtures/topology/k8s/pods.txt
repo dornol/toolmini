@@ -1,0 +1,6 @@
+$ kubectl get pods -n shop
+NAME                     READY   STATUS                       RESTARTS   AGE
+api-66bbd9ccc5-xhkl8     0/1     CreateContainerConfigError   0          2m1s
+report-b49585c66-c5tjd   0/1     Pending                      0          2m1s
+web-dbf466-sn87b         1/1     Running                      0          2m1s
+web-dbf466-zqfdj         1/1     Running                      0          2m1s

@@ -1,0 +1,32 @@
+# 시험용 compose: 프록시 → API → DB·캐시, 앞·뒤 네트워크, 볼륨, 시크릿
+name: shop
+services:
+  proxy:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    depends_on: [api]
+    networks: [front]
+  api:
+    image: registry.example.test/shop/api:1.4.2
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/shop
+      SPRING_DATA_REDIS_HOST: cache
+    depends_on:
+      db: { condition: service_healthy }
+      cache: { condition: service_started }
+    networks: [front, back]
+    volumes: ["./logs:/app/logs"]
+    secrets: [db_password]
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD_FILE: /run/secrets/db_password }
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 5s }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    networks: [back]
+    secrets: [db_password]
+  cache:
+    image: redis:7-alpine
+    networks: [back]
+networks: { front: {}, back: {} }
+volumes: { pgdata: {} }
+secrets: { db_password: { file: ./db_password.txt } }

@@ -148,6 +148,16 @@ const RULES: Rule[] = [
 		else if (/^apiVersion:\s*\S+/m.test(s) && /^kind:\s*\S+/m.test(s)) add({ slug: 'yaml', score: 55, reason: 'Kubernetes 매니페스트 (YAML 변환)' });
 	},
 	({ t }, add) => {
+		const s = t.slice(0, 20000);
+		if (/^services:\s*$/m.test(s) && /^\s{2,}(image|build):/m.test(s)) {
+			const n = (s.match(/^\s{2,}(image|build):/gm) ?? []).length;
+			add({ slug: 'topology', score: n > 1 ? 91 : 75, reason: `compose 서비스 ${n}개 구조·끊긴 연결` });
+		} else if (/^apiVersion:\s*\S+/m.test(s) && /^kind:\s*(Deployment|StatefulSet|DaemonSet|Service|Ingress|ConfigMap|Secret|PersistentVolumeClaim|HorizontalPodAutoscaler|Pod|CronJob|Job)\s*$/m.test(s)) {
+			const n = (s.match(/^kind:/gm) ?? []).length;
+			add({ slug: 'topology', score: n > 1 ? 92 : 70, reason: `Kubernetes 리소스 ${n}개 (Ingress → Service → 파드 연결 확인)` });
+		}
+	},
+	({ t }, add) => {
 		if (/^\s*(server|upstream|location\s+\S+|http)\s*\{/m.test(t) && /;\s*$/m.test(t) && /\b(listen|proxy_pass|server_name|root)\b/.test(t)) add({ slug: 'nginx', score: 50, reason: 'nginx 설정 (새로 만들기 도구, 붙여 넣은 설정을 읽지는 않음)' });
 	},
 

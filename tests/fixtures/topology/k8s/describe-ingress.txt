@@ -1,0 +1,17 @@
+$ kubectl describe ingress -n shop shop
+Name:             shop
+Labels:           <none>
+Namespace:        shop
+Address:          
+Ingress Class:    <none>
+Default backend:  <default>
+Rules:
+  Host               Path  Backends
+  ----               ----  --------
+  shop.example.test  
+                     /         web:80 (10.42.0.5:80,10.42.0.6:80)
+                     /api      api:8080 ()
+                     /admin    admin-svc:80 (<error: services "admin-svc" not found>)
+                     /static   web:8080 ()
+Annotations:         <none>
+Events:              <none>

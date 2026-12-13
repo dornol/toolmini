@@ -1,0 +1,2 @@
+ Container tm-topo-web1-1 Started 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint tm-topo-web2-1 (…): Bind for 0.0.0.0:18080 failed: port is already allocated

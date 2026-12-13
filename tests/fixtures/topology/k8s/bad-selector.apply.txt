@@ -1,0 +1,1 @@
+The Deployment "bad" is invalid: spec.template.metadata.labels: Invalid value: {"app":"bad-app"}: `selector` does not match template `labels`

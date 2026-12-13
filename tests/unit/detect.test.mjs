@@ -42,6 +42,8 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	expectTop([...files('sshkey/keys', /^(?!fingerprints|rsa-pkcs8$)/), 'sshkey/authorized_keys', 'sshkey/known_hosts', 'sshkey/known_hosts-hashed', 'sshkey/config/config'], 'ssh');
 	expectTop(['sshkey/keys/rsa-pkcs8'], 'ssh', 3);
 	assert.equal(detect(read('sshkey/config/config'))[0].target, 'config');
+	expectTop(['topology/k8s/shop.yaml'], 'topology');
+	expectTop(['topology/compose/ok.yml'], 'topology', 2);
 	assert.equal(detect(read('sshkey/keys/ed25519'))[0].target, 'key');
 });
 

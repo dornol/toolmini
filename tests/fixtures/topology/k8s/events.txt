@@ -1,0 +1,29 @@
+$ kubectl get events -n shop
+LAST SEEN   TYPE      REASON                         OBJECT                         MESSAGE
+2m          Normal    Scheduled                      pod/api-66bbd9ccc5-xhkl8       Successfully assigned shop/api-66bbd9ccc5-xhkl8 to node-1
+5s          Normal    Pulled                         pod/api-66bbd9ccc5-xhkl8       Container image "nginx:alpine" already present on machine
+5s          Warning   Failed                         pod/api-66bbd9ccc5-xhkl8       Error: couldn't find key DB_URL in ConfigMap shop/api-config
+2m1s        Normal    SuccessfulCreate               replicaset/api-66bbd9ccc5      Created pod: api-66bbd9ccc5-xhkl8
+2m1s        Normal    ScalingReplicaSet              deployment/api                 Scaled up replica set api-66bbd9ccc5 from 0 to 1
+2m          Warning   FailedScheduling               pod/report-b49585c66-c5tjd     0/1 nodes are available: persistentvolumeclaim "report-data" not found. not found
+2m1s        Normal    SuccessfulCreate               replicaset/report-b49585c66    Created pod: report-b49585c66-c5tjd
+2m1s        Normal    ScalingReplicaSet              deployment/report              Scaled up replica set report-b49585c66 from 0 to 1
+2m          Normal    Scheduled                      pod/web-dbf466-sn87b           Successfully assigned shop/web-dbf466-sn87b to node-1
+117s        Normal    Pulled                         pod/web-dbf466-sn87b           Container image "nginx:alpine" already present on machine
+117s        Normal    Created                        pod/web-dbf466-sn87b           Created container: nginx
+117s        Normal    Started                        pod/web-dbf466-sn87b           Started container nginx
+2m          Normal    Scheduled                      pod/web-dbf466-zqfdj           Successfully assigned shop/web-dbf466-zqfdj to node-1
+117s        Normal    Pulled                         pod/web-dbf466-zqfdj           Container image "nginx:alpine" already present on machine
+117s        Normal    Created                        pod/web-dbf466-zqfdj           Created container: nginx
+117s        Normal    Started                        pod/web-dbf466-zqfdj           Started container nginx
+2m1s        Normal    SuccessfulCreate               replicaset/web-dbf466          Created pod: web-dbf466-zqfdj
+2m1s        Normal    SuccessfulCreate               replicaset/web-dbf466          Created pod: web-dbf466-sn87b
+2m1s        Normal    ScalingReplicaSet              deployment/web                 Scaled up replica set web-dbf466 from 0 to 2
+106s        Warning   FailedGetResourceMetric        horizontalpodautoscaler/web    failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+106s        Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web    invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+16s         Warning   FailedGetResourceMetric        horizontalpodautoscaler/web    failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-zqfdj
+16s         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web    invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-zqfdj
+1s          Warning   FailedGetResourceMetric        horizontalpodautoscaler/web    failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-sn87b
+1s          Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/web    invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-sn87b
+38s         Warning   FailedCreate                   replicaset/worker-6ddccf6585   Error creating: pods "worker-6ddccf6585-" is forbidden: error looking up service account shop/worker-sa: serviceaccount "worker-sa" not found
+2m1s        Normal    ScalingReplicaSet              deployment/worker              Scaled up replica set worker-6ddccf6585 from 0 to 1

@@ -1,0 +1,2 @@
+localhost: Could not connect to Redis at localhost:6379: Connection refused
+cache: PONG

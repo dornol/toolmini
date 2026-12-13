@@ -1,0 +1,10 @@
+# 컨테이너 안의 localhost 는 그 컨테이너 자신이다
+services:
+  app:
+    image: redis:7-alpine
+    environment:
+      REDIS_URL: redis://localhost:6379
+    command: ["sh", "-c", "sleep 2; echo \"localhost: $$(redis-cli -h localhost ping 2>&1)\"; echo \"cache: $$(redis-cli -h cache ping 2>&1)\""]
+    depends_on: [cache]
+  cache:
+    image: redis:7-alpine

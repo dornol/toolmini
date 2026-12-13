@@ -1,0 +1,26 @@
+$ kubectl describe hpa -n shop web
+Name:                                                  web
+Namespace:                                             shop
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sun, 13 Dec 2026 02:03:20 +0000
+Reference:                                             Deployment/web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  <unknown> / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       2 current / 0 desired
+Conditions:
+  Type           Status  Reason                   Message
+  ----           ------  ------                   -------
+  AbleToScale    True    SucceededGetScale        the HPA controller was able to get the target's current scale
+  ScalingActive  False   FailedGetResourceMetric  the HPA was unable to compute the replica count: failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-sn87b
+Events:
+  Type     Reason                        Age                From                       Message
+  ----     ------                        ----               ----                       -------
+  Warning  FailedGetResourceMetric       106s               horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas  106s               horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedGetResourceMetric       16s (x6 over 91s)  horizontal-pod-autoscaler  failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-zqfdj
+  Warning  FailedComputeMetricsReplicas  16s (x6 over 91s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-zqfdj
+  Warning  FailedGetResourceMetric       1s                 horizontal-pod-autoscaler  failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-sn87b
+  Warning  FailedComputeMetricsReplicas  1s                 horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: missing request for cpu in container nginx of Pod web-dbf466-sn87b

@@ -1,0 +1,111 @@
+# 시험용 매니페스트: 정상 경로(web)와 일부러 끊은 연결들
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: api-config, namespace: shop }
+data: { SPRING_PROFILES_ACTIVE: prod }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web, namespace: shop }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports: [{ name: http, containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: shop }
+spec:
+  selector: { app: web }
+  ports: [{ name: http, port: 80, targetPort: http }]
+---
+# selector 가 파드 라벨(app: api)과 다름 → Endpoints 없음
+apiVersion: v1
+kind: Service
+metadata: { name: api, namespace: shop }
+spec:
+  selector: { app: api-server }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+# targetPort 이름(admin)이 컨테이너에 없음 → Endpoints 없음
+apiVersion: v1
+kind: Service
+metadata: { name: admin, namespace: shop }
+spec:
+  selector: { app: web }
+  ports: [{ port: 9090, targetPort: admin }]
+---
+# ConfigMap 에 없는 키(DB_URL) → CreateContainerConfigError
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api, namespace: shop }
+spec:
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api } }
+    spec:
+      containers:
+        - name: api
+          image: nginx:alpine
+          ports: [{ name: http, containerPort: 8080 }]
+          env:
+            - name: PROFILE
+              valueFrom: { configMapKeyRef: { name: api-config, key: SPRING_PROFILES_ACTIVE } }
+            - name: DB_URL
+              valueFrom: { configMapKeyRef: { name: api-config, key: DB_URL } }
+---
+# 없는 ServiceAccount → ReplicaSet 이 파드를 못 만듦
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker, namespace: shop }
+spec:
+  selector: { matchLabels: { app: worker } }
+  template:
+    metadata: { labels: { app: worker } }
+    spec:
+      serviceAccountName: worker-sa
+      containers: [{ name: worker, image: nginx:alpine }]
+---
+# 없는 PVC → Pending
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: report, namespace: shop }
+spec:
+  selector: { matchLabels: { app: report } }
+  template:
+    metadata: { labels: { app: report } }
+    spec:
+      containers:
+        - name: report
+          image: nginx:alpine
+          volumeMounts: [{ name: data, mountPath: /data }]
+      volumes: [{ name: data, persistentVolumeClaim: { claimName: report-data } }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: shop, namespace: shop }
+spec:
+  rules:
+    - host: shop.example.test
+      http:
+        paths:
+          - { path: /, pathType: Prefix, backend: { service: { name: web, port: { number: 80 } } } }
+          - { path: /api, pathType: Prefix, backend: { service: { name: api, port: { number: 8080 } } } }
+          - { path: /admin, pathType: Prefix, backend: { service: { name: admin-svc, port: { number: 80 } } } }
+          - { path: /static, pathType: Prefix, backend: { service: { name: web, port: { number: 8080 } } } }
+---
+# web 에 CPU requests 가 없음 → 사용률을 못 구함
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: web, namespace: shop }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: web }
+  minReplicas: 2
+  maxReplicas: 5
+  metrics: [{ type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } } }]

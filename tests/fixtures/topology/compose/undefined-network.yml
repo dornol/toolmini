@@ -1,0 +1,5 @@
+services:
+  api:
+    image: nginx:alpine
+    networks: [backend]
+networks: { back: {} }

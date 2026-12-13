@@ -1,0 +1,7 @@
+services:
+  api:
+    image: nginx:alpine
+    depends_on:
+      cache: { condition: service_healthy }
+  cache:
+    image: redis:7-alpine
