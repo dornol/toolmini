@@ -79,6 +79,8 @@ t('한 줄 값', () => {
 	assert.equal(top('ì•ˆë…•í•˜ì„¸ìš”').slug, 'mojibake');
 	assert.equal(top('주문 내역').slug, 'text');
 	assert.deepEqual(detect('   \n '), []);
+	const hg = detect('host: db.ex\u0430mple.com')[0];
+	assert.deepEqual([hg.slug, hg.target], ['text', 'unicode']);
 });
 
 t('설정·문서', () => {

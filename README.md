@@ -31,7 +31,7 @@
 | `/hwp` | 한글 문서: HWP 5.0 · HWPX(· HWP 3.0) 보기와 내용 꺼내기. **원본 보기**: rhwp(Rust → WebAssembly, MIT)로 쪽을 SVG 로 그려 원본에 가깝게(표 테두리·배경색·글꼴 크기·머리말·덧말), 화면 가까운 쪽만 그림, 폭 맞춤/실제 크기, 인쇄 · PDF로 저장. 엔진이 커서(약 29MB, gzip 11MB) 이 탭에서 버튼을 눌렀을 때만 받고 워커에서 돌린다. 배포용(복사·인쇄 제한) 문서는 원본 보기로 볼 수만 있다(선택·복사·인쇄 막음). 수식은 한컴 수식 글꼴(HyhwpEQ)이 없으면 네모로 보인다. **꺼내기**: unhwp(약 2MB)로 간단 보기(병합 셀 포함), 텍스트·Markdown 복사·받기, 표마다 CSV(엑셀용 BOM)·엑셀 붙여넣기용 TSV·Markdown 표, 병합된 칸 값 채우기, 한 칸짜리 틀 표 거르기, 그림 받기, 문서 정보. 꺼내기의 한계(unhwp 0.25): 배포용 문서 본문, 덧말이 붙은 글, HWPX 수식·꼬리말 | @iyulab/unhwp, @rhwp/core |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
-| `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성 | - |
+| `/text` | camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 똑같아 보이는 다른 문자(homoglyph: 라틴에 섞인 키릴·그리스 글자, 통째로 키릴인 영단어, 전각·수학 글자, `xn--` 퓨니코드 도메인) 찾아 라틴으로 바꾸기, 한영 오타·자모·초성 | - |
 | `/mojibake` | 깨진 한글 복구: UTF-8·CP949(EUC-KR)·ISO-8859-1·Windows-1252 잘못 읽기 6가지와 두 번 깨진 경우를 되돌려 후보를 한국어다움(KS X 1001 완성형 비율)으로 정렬, 원인 설명, 되돌릴 수 없는 ?·� 진단, 정상 글이 어떻게 깨지는지 미리보기 | - |
 | `/yaml` | Spring YAML ↔ properties ↔ JSON ↔ 환경변수·K8s env, YAML 1.1 함정(0123→83, off→false) 표시 | yaml |
 | `/sql` | MyBatis·Hibernate·JdbcTemplate·p6spy(`elapsed=…ms sql=…`) 로그의 `?` 에 파라미터 채우기(방언별 리터럴), SQL 정렬·압축, 한 줄 로그에서 `--` 주석이 뒤 SQL을 삼키지 않게 줄바꿈 복원 | sql-formatter |

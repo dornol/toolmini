@@ -3,6 +3,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as T from '#lib/text.js';
 	import { toBytes } from '#lib/url.js';
+	import * as HG from '#lib/homoglyph.js';
 
 	type Tab = 'case' | 'length' | 'unicode' | 'hangul';
 	let tab = $state<Tab>('case');
@@ -64,6 +65,9 @@
 	let cleanOpts = $state({ invisible: true, spaces: true, lf: true });
 	let cleaned = $derived(T.clean(uniInput, cleanOpts));
 	let inspected = $derived(T.inspect(uniInput, 300));
+	let hg = $derived(HG.analyze(uniInput));
+	let hgFixed = $derived(HG.fixLatin(uniInput, hg.hits));
+	const hex = (cp: number) => 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
 	/** 특수 문자를 보이게 바꾼 미리보기 조각 */
 	let marked = $derived.by(() => {
 		const out: { text: string; special?: T.Special }[] = [];
@@ -90,7 +94,13 @@
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('text', (h) => {
-		tab = 'length'; lenInput = h.text;
+		if (h.target === 'unicode') {
+			tab = 'unicode';
+			uniInput = h.text;
+		} else {
+			tab = 'length';
+			lenInput = h.text;
+		}
 	});
 </script>
 
@@ -206,6 +216,46 @@
 			{:else}
 				<p class="text-success text-sm" id="no-special">찾은 특수 문자가 없습니다.</p>
 			{/if}
+			<h2 class="mt-2 font-semibold">똑같아 보이는 다른 문자 (homoglyph)</h2>
+			{#if hg.hits.length || hg.punycode.some((p) => p.hits.length)}
+				<div class="overflow-x-auto" id="homoglyph">
+					<table class="table table-sm">
+						<thead><tr><th>위치</th><th>보이는 것</th><th>실제 문자</th><th>판정</th></tr></thead>
+						<tbody>
+							{#each [...hg.hits, ...hg.punycode.flatMap((p) => p.hits)] as h, i (i)}
+								<tr class={h.level === 'danger' ? 'bg-error/10' : ''}>
+									<td class="whitespace-nowrap">{h.line}줄 {h.col}칸</td>
+									<td class="font-mono">{h.punycode ? `${h.punycode} → ` : ''}{h.skeleton}</td>
+									<td class="text-xs">
+										{#each h.chars as c, j (j)}<div><span class="font-mono">{c.ch}</span> {hex(c.cp)} {HG.SCRIPT_KO[c.script]}{c.why === 'compat' ? ' (전각·수학 글자)' : ''} → <span class="font-mono">{c.looks}</span></div>{/each}
+									</td>
+									<td class="text-xs">
+										<span class="badge badge-xs {h.level === 'danger' ? 'badge-error' : 'badge-warning'}">{h.level === 'danger' ? '위험' : '주의'}</span>
+										{h.kind === 'mixed' ? '한 단어에 여러 문자 체계가 섞임' : h.kind === 'whole' ? '라틴 글 속 단어 전체가 라틴처럼 보이는 다른 문자' : '전각·수학 글자 (NFKC 로 라틴)'}
+									</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<p class="text-base-content/70 text-xs">호스트명·설정 키·식별자에 이런 문자가 들어가면 DNS 조회 실패, 설정 키가 안 맞음, 피싱 도메인 같은 찾기 어려운 문제가 됩니다. 정상적인 러시아어·그리스어 문장은 짚지 않습니다.</p>
+				{#if hg.hits.length}
+					<div class="flex items-start gap-2">
+						<pre class="output flex-1" id="hg-fixed">{hgFixed}</pre>
+						<div class="flex flex-col gap-1">
+							<CopyButton text={hgFixed} />
+							<button class="btn btn-xs" onclick={() => (uniInput = hgFixed)}>입력에 적용</button>
+						</div>
+					</div>
+					<p class="text-base-content/70 text-xs">짚은 단어만 라틴 문자로 바꾼 결과입니다.</p>
+				{/if}
+			{:else}
+				<p class="text-success text-sm" id="no-homoglyph">라틴 문자로 착각할 만한 문자가 없습니다.</p>
+			{/if}
+			{#each hg.punycode.filter((p) => !p.hits.length) as p (p.host)}
+				<p class="text-sm">국제화 도메인 <span class="font-mono">{p.host}</span> = <span class="font-mono">{p.unicode}</span></p>
+			{/each}
+
 			{#if endings.crlf || endings.cr}
 				<p class="text-sm">줄바꿈: LF {endings.lf} · CRLF {endings.crlf}{endings.cr ? ` · CR ${endings.cr}` : ''}{endings.lf && endings.crlf ? ' — 섞여 있습니다' : ''}</p>
 			{/if}

@@ -211,6 +211,13 @@ const RULES: Rule[] = [
 		else if (count(lines, /^\s*\d+:\s+\d+\s+\d+\s+[\w$.[;]+/, 500) >= 5) add({ slug: 'heap-histo', score: 85, reason: '힙 히스토그램 형식의 줄' });
 	},
 
+	({ t }, add) => {
+		// 라틴 단어 안에 키릴·그리스 글자가 섞임 → 유니코드 검사
+		if (/(?=[\p{L}\p{N}_-]*\p{Script=Latin})(?=[\p{L}\p{N}_-]*[\p{Script=Cyrillic}\p{Script=Greek}])[\p{L}\p{N}_-]+/u.test(t.slice(0, 20000)) || /\bxn--[a-z0-9-]+/i.test(t))
+			add({ slug: 'text', target: 'unicode', score: 70, reason: '라틴 단어에 키릴·그리스 글자가 섞였거나 xn-- 도메인 (homoglyph)', note: '유니코드 검사 탭' });
+		else if (/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\u3164]/.test(t)) add({ slug: 'text', target: 'unicode', score: 55, reason: '보이지 않는 문자·방향 제어 문자', note: '유니코드 검사 탭' });
+	},
+
 	// ── DB ──
 	({ t }, add) => {
 		const s = t.slice(0, 20000);
