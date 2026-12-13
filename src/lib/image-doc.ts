@@ -24,11 +24,14 @@ export type Obj = Base &
 		| { t: 'highlight'; pts: Pt[]; color: string; width: number }
 		| { t: 'text'; at: Pt; text: string; color: string; size: number; bg: boolean; outline: boolean }
 		| { t: 'step'; at: Pt; n: number; color: string; size: number }
+		/** 돋보기: c 를 가운데로 한 원본 영역(렌즈 크기 / k)을 렌즈 r 에 k 배로 보여 준다 */
+		| { t: 'zoom'; c: Pt; r: Rect; k: number; shape: ZoomShape; color: string; width: number }
 	);
+export type ZoomShape = 'rect' | 'circle';
 export type ObjType = Obj['t'];
 export type Doc = { geo: Geo[]; objs: Obj[] };
 
-export const RECT_TYPES = new Set<ObjType>(['mosaic', 'blur', 'redact', 'spotlight', 'rect', 'ellipse']);
+export const RECT_TYPES = new Set<ObjType>(['mosaic', 'blur', 'redact', 'spotlight', 'rect', 'ellipse', 'zoom']);
 export const LINE_TYPES = new Set<ObjType>(['arrow', 'line']);
 export const PATH_TYPES = new Set<ObjType>(['pen', 'highlight']);
 
@@ -116,7 +119,8 @@ export function textBox(o: Extract<Obj, { t: 'text' }>) {
 	return { ...m, x: o.at.x, y: o.at.y, w: Math.max(m.width, o.size * 0.3), h: m.height };
 }
 
-export function drawObj(c: HTMLCanvasElement, o: Obj): void {
+/** src: 돋보기가 확대해 보여 줄 그림 (없으면 c 자신) */
+export function drawObj(c: HTMLCanvasElement, o: Obj, src?: HTMLCanvasElement): void {
 	const ctx = c.getContext('2d')!;
 	ctx.save();
 	switch (o.t) {
@@ -216,20 +220,119 @@ export function drawObj(c: HTMLCanvasElement, o: Obj): void {
 			ctx.fillText(String(o.n), o.at.x, o.at.y + o.size * 0.06);
 			break;
 		}
+		case 'zoom':
+			drawZoom(ctx, o, src ?? c);
+			break;
 	}
 	ctx.restore();
 }
 
+/** 돋보기의 원본 영역 */
+export function zoomSrc(o: Extract<Obj, { t: 'zoom' }>): Rect {
+	const w = o.r.w / o.k;
+	const h = o.r.h / o.k;
+	return { x: o.c.x - w / 2, y: o.c.y - h / 2, w, h };
+}
+
+function shapePath(r: Rect, shape: ZoomShape, round: number): Path2D {
+	const p = new Path2D();
+	if (shape === 'circle') p.ellipse(r.x + r.w / 2, r.y + r.h / 2, r.w / 2, r.h / 2, 0, 0, Math.PI * 2);
+	else p.roundRect(r.x, r.y, r.w, r.h, Math.min(round, r.w / 4, r.h / 4));
+	return p;
+}
+
+/** 모양(사각형·타원)의 가운데에서 to 쪽으로 나간 반직선이 테두리와 만나는 점 */
+function edgeToward(r: Rect, shape: ZoomShape, to: Pt): Pt {
+	const cx = r.x + r.w / 2;
+	const cy = r.y + r.h / 2;
+	const dx = to.x - cx;
+	const dy = to.y - cy;
+	if (!dx && !dy) return { x: cx, y: cy };
+	let t: number;
+	if (shape === 'circle') t = 1 / Math.hypot(dx / Math.max(r.w / 2, 1e-6), dy / Math.max(r.h / 2, 1e-6));
+	else t = Math.min(dx ? r.w / 2 / Math.abs(dx) : Infinity, dy ? r.h / 2 / Math.abs(dy) : Infinity);
+	return { x: cx + dx * t, y: cy + dy * t };
+}
+
+function drawZoom(ctx: CanvasRenderingContext2D, o: Extract<Obj, { t: 'zoom' }>, src: HTMLCanvasElement) {
+	const s = zoomSrc(o);
+	const round = o.width * 2 + 4;
+	// 렌즈 안: 원본 영역을 렌즈 크기로 (캔버스 밖은 비워 둔다)
+	const lens = document.createElement('canvas');
+	lens.width = Math.max(1, Math.round(o.r.w));
+	lens.height = Math.max(1, Math.round(o.r.h));
+	const lc = lens.getContext('2d')!;
+	lc.imageSmoothingQuality = 'high';
+	const sx = Math.max(0, s.x);
+	const sy = Math.max(0, s.y);
+	const sw = Math.min(src.width, s.x + s.w) - sx;
+	const sh = Math.min(src.height, s.y + s.h) - sy;
+	if (sw > 0 && sh > 0) lc.drawImage(src, sx, sy, sw, sh, (sx - s.x) * o.k, (sy - s.y) * o.k, sw * o.k, sh * o.k);
+
+	// 원본 영역 표시와 이어 주는 선 (렌즈 밑에)
+	const lw = Math.max(1, o.width * 0.6);
+	ctx.strokeStyle = o.color;
+	ctx.lineWidth = lw;
+	ctx.setLineDash([lw * 3, lw * 2]);
+	ctx.stroke(shapePath(s, o.shape, round / o.k));
+	ctx.setLineDash([]);
+	const lc0 = { x: o.r.x + o.r.w / 2, y: o.r.y + o.r.h / 2 };
+	const sc0 = { x: s.x + s.w / 2, y: s.y + s.h / 2 };
+	const a = edgeToward(s, o.shape, lc0);
+	const b = edgeToward(o.r, o.shape, sc0);
+	// 둘이 겹치면 선을 긋지 않는다
+	if ((b.x - a.x) * (lc0.x - sc0.x) + (b.y - a.y) * (lc0.y - sc0.y) > 0) {
+		ctx.beginPath();
+		ctx.moveTo(a.x, a.y);
+		ctx.lineTo(b.x, b.y);
+		ctx.stroke();
+	}
+
+	// 렌즈: 그림자 → 확대한 그림 → 테두리
+	const path = shapePath(o.r, o.shape, round);
+	ctx.save();
+	ctx.shadowColor = 'rgba(0,0,0,0.35)';
+	ctx.shadowBlur = Math.max(6, o.width * 3);
+	ctx.shadowOffsetY = Math.max(2, o.width);
+	ctx.fillStyle = '#ffffff';
+	ctx.fill(path);
+	ctx.restore();
+	ctx.save();
+	ctx.clip(path);
+	ctx.drawImage(lens, o.r.x, o.r.y, o.r.w, o.r.h);
+	ctx.restore();
+	if (o.width > 0) {
+		ctx.strokeStyle = o.color;
+		ctx.lineWidth = o.width;
+		ctx.stroke(path);
+	}
+}
+
+/**
+ * 돋보기는 순서와 상관없이 "돋보기를 뺀 모든 객체를 그린 그림"을 확대한다.
+ * 그래서 돋보기를 먼저 만들고 나중에 그 영역을 가리기·모자이크해도 렌즈 속 원본이 드러나지 않는다.
+ */
 export function renderDoc(baseCanvas: HTMLCanvasElement, objs: Obj[], hide?: number): HTMLCanvasElement {
-	const c = canvas(baseCanvas.width, baseCanvas.height);
-	c.getContext('2d')!.drawImage(baseCanvas, 0, 0);
-	for (const o of objs) if (o.id !== hide) drawObj(c, o);
-	return c;
+	const shown = objs.filter((o) => o.id !== hide);
+	const paint = (list: Obj[], src?: HTMLCanvasElement) => {
+		const c = canvas(baseCanvas.width, baseCanvas.height);
+		c.getContext('2d')!.drawImage(baseCanvas, 0, 0);
+		for (const o of list) drawObj(c, o, src);
+		return c;
+	};
+	if (!shown.some((o) => o.t === 'zoom')) return paint(shown);
+	return paint(shown, paint(shown.filter((o) => o.t !== 'zoom')));
 }
 
 // ── 경계 상자 · 선택 ──
 
 export function bbox(o: Obj): Rect {
+	if (o.t === 'zoom') {
+		const s = zoomSrc(o);
+		const x = Math.min(s.x, o.r.x);
+		const y = Math.min(s.y, o.r.y);
+		return { x, y, w: Math.max(s.x + s.w, o.r.x + o.r.w) - x, h: Math.max(s.y + s.h, o.r.y + o.r.h) - y };
+	}
 	if ('r' in o) return o.r;
 	if (o.t === 'arrow' || o.t === 'line') {
 		const p = o.width / 2 + (o.t === 'arrow' ? arrowHead(o.width) / 2 : 0);
@@ -291,7 +394,53 @@ export function hit(o: Obj, p: Pt, tol: number): boolean {
 			return inRect(p, bbox(o), tol);
 		case 'step':
 			return Math.hypot(p.x - o.at.x, p.y - o.at.y) <= o.size + tol;
+		case 'zoom':
+			return zoomPart(o, p, tol) !== null;
 	}
+}
+
+function inShape(p: Pt, r: Rect, shape: ZoomShape, tol: number): boolean {
+	if (shape === 'rect') return inRect(p, r, tol);
+	const rx = r.w / 2 + tol;
+	const ry = r.h / 2 + tol;
+	return ((p.x - r.x - r.w / 2) / rx) ** 2 + ((p.y - r.y - r.h / 2) / ry) ** 2 <= 1;
+}
+
+/** 돋보기의 어느 쪽을 눌렀나: 렌즈가 위에 그려지므로 렌즈를 먼저 본다 */
+export function zoomPart(o: Extract<Obj, { t: 'zoom' }>, p: Pt, tol: number): 'lens' | 'src' | null {
+	if (inShape(p, o.r, o.shape, tol)) return 'lens';
+	if (inShape(p, zoomSrc(o), o.shape, tol)) return 'src';
+	return null;
+}
+
+/** 렌즈나 원본 영역 하나만 옮기기 */
+export function moveZoomPart(o: Extract<Obj, { t: 'zoom' }>, part: 'lens' | 'src', dx: number, dy: number): Obj {
+	if (part === 'lens') return { ...o, r: { ...o.r, x: o.r.x + dx, y: o.r.y + dy } };
+	return { ...o, c: { x: o.c.x + dx, y: o.c.y + dy } };
+}
+
+/**
+ * 원본 영역 src 를 k 배로 보여 줄 렌즈 자리를 고른다: 오른쪽 → 왼쪽 → 아래 → 위 중 원본과 겹치지 않고 캔버스 안에 들어가는 첫 자리.
+ * 렌즈가 캔버스의 60% 를 넘으면 배율을 줄인다 (최소 1배).
+ */
+export function placeZoom(src: Rect, k: number, W: number, H: number): { c: Pt; r: Rect; k: number } {
+	const kk = Math.max(1, Math.min(k, (W * 0.6) / Math.max(1, src.w), (H * 0.6) / Math.max(1, src.h)));
+	const w = src.w * kk;
+	const h = src.h * kk;
+	const c = { x: src.x + src.w / 2, y: src.y + src.h / 2 };
+	const gap = Math.max(12, Math.min(W, H) * 0.03);
+	const clampR = (x: number, y: number): Rect => ({ x: Math.max(0, Math.min(W - w, x)), y: Math.max(0, Math.min(H - h, y)), w, h });
+	const cands = [clampR(src.x + src.w + gap, c.y - h / 2), clampR(src.x - gap - w, c.y - h / 2), clampR(c.x - w / 2, src.y + src.h + gap), clampR(c.x - w / 2, src.y - gap - h)];
+	const overlap = (r: Rect) => Math.max(0, Math.min(r.x + r.w, src.x + src.w) - Math.max(r.x, src.x)) * Math.max(0, Math.min(r.y + r.h, src.y + src.h) - Math.max(r.y, src.y));
+	let best = cands[0];
+	for (const r of cands) {
+		if (overlap(r) === 0) {
+			best = r;
+			break;
+		}
+		if (overlap(r) < overlap(best)) best = r;
+	}
+	return { c, r: best, k: Math.round(kk * 100) / 100 };
 }
 
 export function pick(objs: Obj[], p: Pt, tol: number): Obj | undefined {
@@ -319,7 +468,8 @@ export function handles(o: Obj): { h: Handle; p: Pt }[] {
 		];
 	}
 	if (PATH_TYPES.has(o.t)) return [];
-	const r = bbox(o);
+	// 돋보기는 렌즈 크기만 바꾼다 (원본 영역은 렌즈 / 배율)
+	const r = o.t === 'zoom' ? o.r : bbox(o);
 	if (o.t === 'text' || o.t === 'step') return [{ h: 'se', p: { x: r.x + r.w, y: r.y + r.h } }];
 	const { x, y, w, h } = r;
 	return [
@@ -337,6 +487,7 @@ export function handles(o: Obj): { h: Handle; p: Pt }[] {
 const mv = (p: Pt, dx: number, dy: number) => ({ x: p.x + dx, y: p.y + dy });
 
 export function moveObj(o: Obj, dx: number, dy: number): Obj {
+	if (o.t === 'zoom') return { ...o, r: { ...o.r, x: o.r.x + dx, y: o.r.y + dy }, c: mv(o.c, dx, dy) };
 	if ('r' in o) return { ...o, r: { ...o.r, x: o.r.x + dx, y: o.r.y + dy } } as Obj;
 	if ('a' in o) return { ...o, a: mv(o.a, dx, dy), b: mv(o.b, dx, dy) };
 	if ('pts' in o) return { ...o, pts: o.pts.map((p) => mv(p, dx, dy)) };
@@ -427,7 +578,8 @@ export function transformObj(o: Obj, g: Geo, W: number, H: number): Obj {
 	const sz = (n: number) => Math.max(1, Math.round(n * s * 100) / 100);
 	if ('r' in o) {
 		const r = normRect(f({ x: o.r.x, y: o.r.y }), f({ x: o.r.x + o.r.w, y: o.r.y + o.r.h }));
-		const extra = o.t === 'mosaic' ? { block: sz(o.block) } : o.t === 'blur' ? { radius: sz(o.radius) } : o.t === 'rect' || o.t === 'ellipse' ? { width: sz(o.width) } : {};
+		const extra =
+			o.t === 'mosaic' ? { block: sz(o.block) } : o.t === 'blur' ? { radius: sz(o.radius) } : o.t === 'rect' || o.t === 'ellipse' ? { width: sz(o.width) } : o.t === 'zoom' ? { width: sz(o.width), c: f(o.c) } : {};
 		return { ...o, r, ...extra } as Obj;
 	}
 	if ('a' in o) return { ...o, a: f(o.a), b: f(o.b), width: sz(o.width) };

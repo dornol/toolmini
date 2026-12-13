@@ -2,17 +2,9 @@
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
-	import { getModel, putModel, deleteModel, listModels, download, type Progress } from '#lib/model-cache.js';
-	import type { OcrReq, OcrRes, OcrLine } from './ocr.worker';
+	import { OcrEngine, OCR_TOTAL as TOTAL, ocrModelsCached, deleteOcrModels, type OcrLine, type Progress } from '#lib/ocr-engine.js';
 
-	// PaddleOCR PP-OCRv5 mobile (Apache-2.0). 커밋을 고정하고 SHA-256 으로 확인한다
-	const MODELS = [
-		{ id: 'ocr-det-ppocrv5-mobile', label: '글자 영역 찾기 (PP-OCRv5 mobile det)', url: 'https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/e6f4fa85f00e168c862bc462aebca69eef9b3d3d/inference.onnx', sha256: 'a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d', size: 4826518 },
-		{ id: 'ocr-rec-korean-ppocrv5-mobile', label: '한국어·영어 인식 (korean PP-OCRv5 mobile rec)', url: 'https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx/resolve/5c6f574b8e2230adf4287b33e736d71b9fabd28e/inference.onnx', sha256: '92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08', size: 13418787 }
-	];
-	const TOTAL = MODELS.reduce((a, m) => a + m.size, 0);
-
-	let cached = $state<string[]>([]);
+	let allCached = $state(false);
 	let source = $state<ImageBitmap | null>(null);
 	let sourceUrl = $state('');
 	let phase = $state<'idle' | 'download' | 'prepare' | 'run'>('idle');
@@ -26,10 +18,9 @@
 	let text = $state('');
 	let hover = $state<number | null>(null);
 	let abort: AbortController | null = null;
-	let worker: Worker | null = null;
+	const engine = new OcrEngine();
 
-	const allCached = $derived(MODELS.every((m) => cached.includes(m.id)));
-	const refresh = async () => (cached = await listModels().catch(() => []));
+	const refresh = async () => (allCached = await ocrModelsCached());
 	const fmtMB = (n: number) => `${(n / 1048576).toFixed(1)}MB`;
 
 	onMount(() => {
@@ -44,7 +35,7 @@
 		window.addEventListener('paste', onPaste);
 		return () => {
 			window.removeEventListener('paste', onPaste);
-			worker?.terminate();
+			engine.dispose();
 		};
 	});
 
@@ -62,52 +53,18 @@
 		if (allCached || ready) run();
 	}
 
-	function call(req: OcrReq, transfer: Transferable[] = []): Promise<OcrRes> {
-		if (!worker) worker = new Worker(new URL('./ocr.worker.ts', import.meta.url), { type: 'module' });
-		return new Promise((res, rej) => {
-			worker!.onmessage = (e: MessageEvent<OcrRes>) => {
-				const d = e.data;
-				if (d.type === 'progress') runProgress = { done: d.done, total: d.total };
-				else if (d.type === 'error') rej(new Error(d.message));
-				else res(d);
-			};
-			worker!.onerror = (e) => rej(new Error(e.message || '워커 오류'));
-			worker!.postMessage(req, transfer);
-		});
-	}
-
-	async function prepare() {
-		if (ready) return;
-		const bufs: ArrayBuffer[] = [];
-		let done = 0;
-		for (const m of MODELS) {
-			let data = await getModel(m.id).catch(() => undefined);
-			if (!data) {
-				phase = 'download';
-				abort = new AbortController();
-				data = await download(m.url, m.sha256, m.size, (p) => (progress = { loaded: done + p.loaded, total: TOTAL }), abort.signal);
-				await putModel(m.id, data).catch(() => (error = '모델을 저장하지 못했습니다 (저장 공간 부족 등). 다음에 다시 받아야 합니다.'));
-			}
-			done += m.size;
-			bufs.push(data);
-		}
-		await refresh();
-		phase = 'prepare';
-		const { KOREAN_DICT } = await import('#lib/ocr-dict-ko.js');
-		await call({ type: 'load', det: bufs[0], rec: bufs[1], dict: KOREAN_DICT }, bufs);
-		ready = true;
-	}
-
 	async function run() {
 		if (!source || phase !== 'idle') return;
 		error = '';
 		try {
-			await prepare();
+			abort = new AbortController();
+			await engine.prepare({ phase: (p) => (phase = p), progress: (p) => (progress = p), warn: (m) => (error = m) }, abort.signal);
+			ready = true;
+			await refresh();
 			phase = 'run';
 			runProgress = { done: 0, total: 0 };
 			const bmp = await createImageBitmap(source);
-			const r = await call({ type: 'run', image: bmp, keepIndent }, [bmp]);
-			if (r.type !== 'result') throw new Error('예상하지 못한 응답');
+			const r = await engine.run(bmp, keepIndent, (done, total) => (runProgress = { done, total }));
 			result = r;
 			text = r.text;
 		} catch (e) {
@@ -119,7 +76,7 @@
 	}
 
 	async function removeModels() {
-		for (const m of MODELS) await deleteModel(m.id).catch(() => {});
+		await deleteOcrModels();
 		await refresh();
 	}
 

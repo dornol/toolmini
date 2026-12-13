@@ -138,7 +138,7 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 		each(/(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.]|\.\d)/g, (m) => {
 			if (/^(127\.0\.0\.1|0\.0\.0\.0|255\.255\.255\.\d+|192\.0\.2\.\d+|198\.51\.100\.\d+|203\.0\.113\.\d+)$/.test(m[0])) return;
 			// 버전 번호 (v1.2.3.4, version 1.2.3.4) 는 둔다
-			if (/(?:\bv|version|ver\.?|java|jdk|jre|openjdk|node|python|release|build)\s*$/i.test(text.slice(Math.max(0, m.index! - 9), m.index!))) return;
+			if (/\b(?:v|version|ver\.?|java|jdk|jre|openjdk|node|python|release|build)\s*$/i.test(text.slice(Math.max(0, m.index! - 9), m.index!))) return;
 			push('ipv4', m.index!, m[0]);
 		});
 	if (on('ipv6'))

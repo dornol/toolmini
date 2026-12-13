@@ -10,10 +10,12 @@ ort.env.logLevel = 'error';
 
 export type OcrReq = { type: 'load'; det: ArrayBuffer; rec: ArrayBuffer; dict: string[] } | { type: 'run'; image: ImageBitmap; keepIndent: boolean };
 export type OcrLine = { text: string; score: number; quad: O.Point[] };
+/** 글자 영역 하나 (검출 상자 단위). box 는 기울기까지 담은 사각형 */
+export type OcrPiece = OcrLine & { box: O.RotRect };
 export type OcrRes =
 	| { type: 'loaded'; ms: number }
 	| { type: 'progress'; done: number; total: number }
-	| { type: 'result'; text: string; lines: OcrLine[]; pieces: OcrLine[]; detMs: number; recMs: number }
+	| { type: 'result'; text: string; lines: OcrLine[]; pieces: OcrPiece[]; detMs: number; recMs: number }
 	| { type: 'error'; message: string };
 
 let det: ort.InferenceSession | null = null;
@@ -95,7 +97,7 @@ async function run(img: ImageBitmap, keepIndent: boolean): Promise<OcrRes> {
 		type: 'result',
 		text,
 		lines: lines.map((l) => ({ text: l.text, score: l.pieces.reduce((a, p) => a + p.score, 0) / l.pieces.length, quad: unionQuad(l.pieces.map((p) => O.rectCorners(p.box))) })),
-		pieces: pieces.map((p) => ({ text: p.text, score: p.score, quad: p.quad })),
+		pieces: pieces.map((p) => ({ text: p.text, score: p.score, quad: p.quad, box: p.box })),
 		detMs,
 		recMs
 	};

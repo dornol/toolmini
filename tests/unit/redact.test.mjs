@@ -63,6 +63,11 @@ it('가리지 않아야 할 것', () => {
 	assert.deepEqual(d, ['domain:api.shop-internal.kr']);
 });
 
+it('버전 번호 앞 단어는 낱말로만 본다 (server·observer 뒤의 IP 는 가림)', () => {
+	assert.deepEqual(kinds('server 10.20.30.40 observer 10.20.30.41 driver 10.20.30.42'), ['ipv4:10.20.30.40', 'ipv4:10.20.30.41', 'ipv4:10.20.30.42']);
+	assert.deepEqual(kinds('ver 1.2.3.4 ver.2.3.4.5 release 3.4.5.6 openjdk 21.0.1.2'), []);
+});
+
 it('같은 값은 같은 가짜 값, 모양 유지', () => {
 	const t = 'a 10.0.0.1 b 10.0.0.2 c 10.0.0.1\nkim@corp.kr KIM@corp.kr lee@corp.kr\n010-1111-2222 01011112222 card 4111-1111-1111-1111\nrrn 900101-1234567';
 	const r = R.redact(t, opts());
