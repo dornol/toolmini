@@ -206,6 +206,10 @@ const RULES: Rule[] = [
 		else if (/Gradle requires JVM \d+ or later/.test(t)) add({ slug: 'build', score: 92, reason: 'Gradle 실행 JVM 오류' });
 		else if (ok) add({ slug: 'build', score: 50, reason: '빌드 성공 출력' });
 	},
+	({ t, lines }, add) => {
+		if (/^\s*num\s+#instances\s+#bytes\s+class name/m.test(t)) add({ slug: 'heap-histo', score: 97, reason: '힙 히스토그램 (jmap -histo · jcmd GC.class_histogram)' });
+		else if (count(lines, /^\s*\d+:\s+\d+\s+\d+\s+[\w$.[;]+/, 500) >= 5) add({ slug: 'heap-histo', score: 85, reason: '힙 히스토그램 형식의 줄' });
+	},
 
 	// ── DB ──
 	({ t }, add) => {
