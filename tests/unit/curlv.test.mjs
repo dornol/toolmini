@@ -173,3 +173,9 @@ t('가리기: 호스트·IP·토큰·쿠키 값', () => {
 	assert.equal(m('curl -u admin:pw https://h.example.net/'), 'curl -u •••1 https://h.example.net/');
 	assert.equal(m('Cookie(-H 로 넣은 것)·-u 를 보내지'), 'Cookie(-H 로 넣은 것)·-u 를 보내지');
 });
+
+it('명령 줄 없이 붙여 넣으면 URL 은 Host 헤더 + 요청 줄 경로', () => {
+	const a = V.analyze(fs.readFileSync(new URL('../fixtures/cors/curl-preflight-denied.txt', import.meta.url), 'utf8'));
+	assert.equal(a.exchanges[0].url, 'http://127.0.0.1/api/items');
+	assert.equal(a.exchanges[0].path, '/api/items');
+});

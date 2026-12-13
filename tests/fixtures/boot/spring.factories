@@ -1,0 +1,3 @@
+# Boot 2.7 시절 자동 설정 등록 (합성)
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.example.legacy.LegacyAutoConfiguration

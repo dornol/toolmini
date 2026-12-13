@@ -1,9 +1,48 @@
 <script lang="ts">
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as H from '#lib/http.js';
+	import { onMount } from 'svelte';
+	import { onHandoff } from '#lib/handoff.js';
+	import type { CorsMessage } from '#lib/corsdiag.js';
 
 	type Tab = 'status' | 'headers' | 'cors';
 	let tab = $state<Tab>('status');
+	// CORS 오류 문구·curl 출력 읽기 (corsdiag.ts 는 curl -v 분석기를 함께 불러와서 CORS 탭에서만 읽는다)
+	let CD = $state<typeof import('#lib/corsdiag.js') | null>(null);
+	$effect(() => {
+		if (tab === 'cors' && !CD) import('#lib/corsdiag.js').then((m) => (CD = m));
+	});
+	let pasteText = $state('');
+	let pasteOpen = $state(false);
+	let pasteMsgs = $state<CorsMessage[]>([]);
+	let pasteNotes = $state<string[]>([]);
+	async function applyPaste(text = pasteText) {
+		const m = CD ?? (CD = await import('#lib/corsdiag.js'));
+		const f = m.fillFromPaste(text);
+		const p = f.patch;
+		if (p.pageOrigin) pageOrigin = p.pageOrigin;
+		if (p.url) url = p.url;
+		if (p.method) method = p.method;
+		if (p.headers !== undefined) reqHeaders = p.headers;
+		if (p.credentials) credentials = p.credentials;
+		if (p.preflightStatus) preflightStatus = p.preflightStatus;
+		if (p.preflightHeaders !== undefined) preflightHeaders = p.preflightHeaders;
+		if (p.responseHeaders !== undefined) responseHeaders = p.responseHeaders;
+		if (p.sameHeaders !== undefined) sameHeaders = p.sameHeaders;
+		pasteMsgs = f.messages;
+		const filled = Object.keys(p).filter((k) => k !== 'sameHeaders');
+		pasteNotes = [...(filled.length ? [] : ['채울 수 있는 값을 찾지 못했습니다. 콘솔의 빨간 CORS 오류 줄, curl -v 출력, 응답 헤더를 붙여 넣으세요.']), ...f.notes];
+	}
+	onMount(() => {
+		const t = new URLSearchParams(location.search).get('tab');
+		if (t === 'cors' || t === 'headers') tab = t;
+	});
+	onHandoff('http', (h) => {
+		tab = 'cors';
+		pasteText = h.text;
+		pasteOpen = true;
+		applyPaste(h.text);
+	});
 
 	// ── 상태 코드 ──
 	let sq = $state('');
@@ -102,7 +141,7 @@
 	let sameHeaders = $state(true);
 	let responseHeaders = $state('Access-Control-Allow-Origin: http://localhost:3000');
 	let readHeaders = $state('');
-	let springStyle = $state<'security' | 'mvc'>('security');
+	let springStyle = $state<'security' | 'mvc' | 'nginx'>('security');
 
 	function applyPreset(p: (typeof PRESETS)[number]) {
 		const { same, ...v } = p.v;
@@ -126,7 +165,7 @@
 		readHeaders
 	});
 	let result = $derived(H.checkCors(input));
-	let spring = $derived(H.springCors(input, springStyle));
+	let spring = $derived(springStyle === 'nginx' ? (CD ? CD.nginxCors(input) : '') : H.springCors(input, springStyle));
 	let curl = $derived(result.crossOrigin && result.preflight ? H.preflightCurl(input) : '');
 	const mark = (ok: H.Step['ok']) => (ok === true ? '✓' : ok === false ? '✕' : ok === 'warn' ? '!' : '•');
 	const markClass = (ok: H.Step['ok']) => (ok === true ? 'text-success' : ok === false ? 'text-error' : ok === 'warn' ? 'text-warning' : 'text-base-content/60');
@@ -138,7 +177,7 @@
 </script>
 
 <h1 class="page-title">HTTP 상태 코드 · 헤더</h1>
-<p class="page-lead">상태 코드와 헤더의 뜻, Spring 상수와 어떤 예외가 그 코드가 되는지 찾고, CORS 오류가 왜 나는지 단계별로 짚어 Spring 설정을 만들어 줍니다.</p>
+<p class="page-lead">상태 코드와 헤더의 뜻, Spring 상수와 어떤 예외가 그 코드가 되는지 찾고, CORS 오류가 왜 나는지 단계별로 짚어 Spring·nginx 설정을 만들어 줍니다. 브라우저 콘솔의 CORS 오류 문구나 curl 출력을 붙여 넣으면 값을 채워 줍니다. 판정은 Chromium 에서 32가지 응답으로 확인했습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검']] as [k, l] (k)}
@@ -230,6 +269,24 @@
 	<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
 		<section class="panel rounded-tl-none mb-0">
 			<div class="card-body gap-3">
+				<details class="rounded-box border-base-300 border" bind:open={pasteOpen}>
+					<summary class="cursor-pointer px-3 py-2 text-sm font-medium">콘솔 오류 · curl 출력 붙여 넣어 채우기</summary>
+					<div class="flex flex-col gap-2 px-3 pb-3">
+						<textarea id="cors-paste" class="textarea textarea-sm h-28 w-full font-mono text-xs" bind:value={pasteText} spellcheck="false" aria-label="콘솔 오류나 curl 출력" placeholder="Access to fetch at '…' from origin '…' has been blocked by CORS policy: …&#10;또는 curl -v 출력, curl -i 응답, 개발자 도구의 응답 헤더"></textarea>
+						<div class="flex items-center gap-2">
+							<button class="btn btn-sm btn-primary" id="cors-paste-apply" onclick={() => applyPaste()} disabled={!pasteText.trim()}>읽고 채우기</button>
+							<span class="text-base-content/60 text-xs">Chrome·Firefox·Safari 콘솔 문구, curl -v, curl 명령 + -i 응답</span>
+						</div>
+						{#each pasteNotes as n (n)}<p class="text-warning text-xs">{n}</p>{/each}
+						{#each pasteMsgs as m (m.line)}
+							<div class="alert alert-error alert-soft block text-sm" role="note">
+								<div class="font-semibold">{m.title} <span class="badge badge-ghost badge-sm font-normal">{m.browser}</span></div>
+								<p class="mt-1">{m.detail}</p>
+								{#if m.fixes.length}<ul class="mt-1 list-disc pl-5">{#each m.fixes as f (f)}<li>{f}</li>{/each}</ul>{/if}
+							</div>
+						{/each}
+					</div>
+				</details>
 				<div class="flex flex-wrap items-center gap-1">
 					<span class="text-base-content/70 mr-1 text-xs">예시</span>
 					{#each PRESETS as p (p.label)}
@@ -340,19 +397,22 @@
 				<section class="panel mb-0">
 					<div class="card-body gap-2">
 						<div class="flex flex-wrap items-center gap-2">
-							<h2 class="text-sm font-semibold">Spring 설정</h2>
+							<h2 class="text-sm font-semibold">{springStyle === 'nginx' ? 'nginx 설정' : 'Spring 설정'}</h2>
 							<div class="join" role="group" aria-label="설정 방식">
 								<button class="btn btn-xs join-item {springStyle === 'security' ? 'btn-neutral' : ''}" aria-pressed={springStyle === 'security'} onclick={() => (springStyle = 'security')}>Spring Security</button>
 								<button class="btn btn-xs join-item {springStyle === 'mvc' ? 'btn-neutral' : ''}" aria-pressed={springStyle === 'mvc'} onclick={() => (springStyle = 'mvc')}>WebMvcConfigurer</button>
+								<button class="btn btn-xs join-item {springStyle === 'nginx' ? 'btn-neutral' : ''}" aria-pressed={springStyle === 'nginx'} onclick={() => (springStyle = 'nginx')}>nginx</button>
 							</div>
 							<span class="ml-auto"><CopyButton text={spring} /></span>
 						</div>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 코드 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
-						<pre class="output overflow-x-auto break-normal! whitespace-pre! max-h-80 overflow-auto text-xs" id="cors-spring" tabindex="0" aria-label="Spring 설정 코드">{spring}</pre>
+						<pre class="output overflow-x-auto break-normal! whitespace-pre! max-h-80 overflow-auto text-xs" id="cors-spring" tabindex="0" aria-label="{springStyle === 'nginx' ? 'nginx' : 'Spring'} 설정 코드">{spring}</pre>
 						<p class="text-base-content/70 text-xs">
 							{springStyle === 'security'
 								? 'Spring Security를 쓰면 이 방식이어야 합니다. WebMvcConfigurer만 설정하면 사전 요청이 인증 필터에서 먼저 401·403으로 막힙니다.'
-								: 'Spring Security가 없는 프로젝트용입니다.'}
+								: springStyle === 'mvc'
+									? 'Spring Security가 없는 프로젝트용입니다.'
+									: 'nginx 1.31 과 Chromium 에서 확인한 형태입니다. 사전 요청은 nginx 가 204 로 바로 답하고, always 로 오류 응답에도 붙이며, 앱이 붙인 CORS 헤더는 숨겨 중복을 막습니다. 출처가 여럿이면 map 에 줄을 더하세요.'}
 							nginx나 API Gateway에서도 CORS 헤더를 붙이고 있다면 한 곳만 남기세요.
 						</p>
 						{#if curl}

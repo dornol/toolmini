@@ -1,0 +1,762 @@
+{
+ "chromium": "153.0.8010.12",
+ "cases": [
+  {
+   "name": "no-acao",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/no-acao",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/no-acao' from origin 'http://localhost:4801' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/star",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: *",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "GET"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "exact",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/exact",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "GET"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "mismatch",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/mismatch",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: https://other.example",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/mismatch' from origin 'http://localhost:4801' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://other.example' that is not equal to the supplied origin. Have the server send the header with a valid value."
+    ]
+   }
+  },
+  {
+   "name": "trailing-slash",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/trailing-slash",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801/",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/trailing-slash' from origin 'http://localhost:4801' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'http://localhost:4801/' that is not equal to the supplied origin. Have the server send the header with a valid value."
+    ]
+   }
+  },
+  {
+   "name": "scheme-diff",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/scheme-diff",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: https://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/scheme-diff' from origin 'http://localhost:4801' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header has a value 'https://localhost:4801' that is not equal to the supplied origin. Have the server send the header with a valid value."
+    ]
+   }
+  },
+  {
+   "name": "duplicate",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/duplicate",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/duplicate' from origin 'http://localhost:4801' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header contains multiple values 'http://localhost:4801, http://localhost:4801', but only one is allowed. Have the server send the header with a valid value."
+    ]
+   }
+  },
+  {
+   "name": "comma-list",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/comma-list",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801, https://other.example",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/comma-list' from origin 'http://localhost:4801' has been blocked by CORS policy: The 'Access-Control-Allow-Origin' header contains multiple values 'http://localhost:4801, https://other.example', but only one is allowed. Have the server send the header with a valid value."
+    ]
+   }
+  },
+  {
+   "name": "cred-star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-star",
+    "method": "GET",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: *",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-star' from origin 'http://localhost:4801' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'."
+    ]
+   }
+  },
+  {
+   "name": "cred-no-acac",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-no-acac",
+    "method": "GET",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-no-acac' from origin 'http://localhost:4801' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Credentials' header in the response is '' which must be 'true' when the request's credentials mode is 'include'."
+    ]
+   }
+  },
+  {
+   "name": "cred-acac-True",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-acac-True",
+    "method": "GET",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: True",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-acac-True' from origin 'http://localhost:4801' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Credentials' header in the response is 'True' which must be 'true' when the request's credentials mode is 'include'."
+    ]
+   }
+  },
+  {
+   "name": "cred-ok",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-ok",
+    "method": "GET",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "GET"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "actual-500-no-acao",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/actual-500-no-acao",
+    "method": "GET",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "",
+    "readHeaders": ""
+   },
+   "actualStatus": 500,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "GET"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/actual-500-no-acao' from origin 'http://localhost:4801' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "put-not-allowed",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/put-not-allowed",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: GET, POST",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/put-not-allowed' from origin 'http://localhost:4801' has been blocked by CORS policy: Method PUT is not allowed by Access-Control-Allow-Methods in preflight response."
+    ]
+   }
+  },
+  {
+   "name": "put-ok",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/put-ok",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: GET, PUT",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "OPTIONS",
+     "PUT"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "put-methods-star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/put-methods-star",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: *",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "OPTIONS",
+     "PUT"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "cred-put-methods-star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-put-methods-star",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true\nAccess-Control-Allow-Methods: *",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-put-methods-star' from origin 'http://localhost:4801' has been blocked by CORS policy: Method PUT is not allowed by Access-Control-Allow-Methods in preflight response."
+    ]
+   }
+  },
+  {
+   "name": "patch-lowercase",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/patch-lowercase",
+    "method": "patch",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: GET, PATCH, patch",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/patch-lowercase' from origin 'http://localhost:4801' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "preflight-401",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-401",
+    "method": "GET",
+    "headers": "Authorization: Bearer x",
+    "credentials": "same-origin",
+    "preflightStatus": 401,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-401' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "preflight-401-with-acao",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-401-with-acao",
+    "method": "GET",
+    "headers": "Authorization: Bearer x",
+    "credentials": "same-origin",
+    "preflightStatus": 401,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Headers: Authorization",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-401-with-acao' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: It does not have HTTP ok status."
+    ]
+   }
+  },
+  {
+   "name": "preflight-403-spring",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-403-spring",
+    "method": "DELETE",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 403,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-403-spring' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "preflight-404",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-404",
+    "method": "DELETE",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 404,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-404' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "preflight-redirect",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-redirect",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 302,
+    "preflightHeaders": "Location: http://127.0.0.1:4802/elsewhere\nAccess-Control-Allow-Origin: http://localhost:4801",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-redirect' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: Redirect is not allowed for a preflight request."
+    ]
+   }
+  },
+  {
+   "name": "preflight-no-acao",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-no-acao",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "Access-Control-Allow-Methods: PUT",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-no-acao' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "header-not-allowed",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/header-not-allowed",
+    "method": "GET",
+    "headers": "X-Token: a",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Headers: Content-Type",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/header-not-allowed' from origin 'http://localhost:4801' has been blocked by CORS policy: Request header field x-token is not allowed by Access-Control-Allow-Headers in preflight response."
+    ]
+   }
+  },
+  {
+   "name": "header-ok",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/header-ok",
+    "method": "GET",
+    "headers": "X-Token: a",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Headers: x-token",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "OPTIONS",
+     "GET"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "json-no-allow-headers",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/json-no-allow-headers",
+    "method": "POST",
+    "headers": "Content-Type: application/json",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/json-no-allow-headers' from origin 'http://localhost:4801' has been blocked by CORS policy: Request header field content-type is not allowed by Access-Control-Allow-Headers in preflight response."
+    ]
+   }
+  },
+  {
+   "name": "json-form-simple",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/json-form-simple",
+    "method": "POST",
+    "headers": "Content-Type: text/plain",
+    "credentials": "same-origin",
+    "preflightStatus": 200,
+    "preflightHeaders": "",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "POST"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "auth-headers-star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/auth-headers-star",
+    "method": "GET",
+    "headers": "Authorization: Bearer x",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Headers: *",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": true,
+    "requests": [
+     "OPTIONS",
+     "GET"
+    ],
+    "console": []
+   }
+  },
+  {
+   "name": "cred-headers-star",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-headers-star",
+    "method": "GET",
+    "headers": "X-Token: a",
+    "credentials": "include",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true\nAccess-Control-Allow-Headers: *",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-headers-star' from origin 'http://localhost:4801' has been blocked by CORS policy: Request header field x-token is not allowed by Access-Control-Allow-Headers in preflight response."
+    ]
+   }
+  },
+  {
+   "name": "preflight-ok-actual-missing",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/preflight-ok-actual-missing",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "same-origin",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: PUT",
+    "responseHeaders": "",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS",
+     "PUT"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/preflight-ok-actual-missing' from origin 'http://localhost:4801' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    ]
+   }
+  },
+  {
+   "name": "cred-preflight-no-acac",
+   "input": {
+    "pageOrigin": "http://localhost:4801",
+    "url": "http://127.0.0.1:4802/c/cred-preflight-no-acac",
+    "method": "PUT",
+    "headers": "",
+    "credentials": "include",
+    "preflightStatus": 204,
+    "preflightHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Methods: PUT",
+    "responseHeaders": "Access-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true",
+    "readHeaders": ""
+   },
+   "actualStatus": 200,
+   "chrome": {
+    "allowed": false,
+    "requests": [
+     "OPTIONS"
+    ],
+    "console": [
+     "Access to fetch at 'http://127.0.0.1:4802/c/cred-preflight-no-acac' from origin 'http://localhost:4801' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The value of the 'Access-Control-Allow-Credentials' header in the response is '' which must be 'true' when the request's credentials mode is 'include'."
+    ]
+   }
+  }
+ ]
+}

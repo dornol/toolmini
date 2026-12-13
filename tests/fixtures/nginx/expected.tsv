@@ -1,0 +1,34 @@
+# nginx version: nginx/1.31.11
+# host	path	status	location	x-loc	body
+example.test	/	200			L:exact-root
+example.test	/index.html	200			L:root
+example.test	/api/users?id=1	200		api	UP:/users?id=1
+example.test	/api/v2/items/7	200		api-v2	UP:/v2-backend/items/7
+example.test	/api	301	http://example.test:8080/api/	api	(html)
+example.test	/plain/x/y?q=1	200		plain	UP:/plain/x/y?q=1
+example.test	/plainer	200		plain	UP:/plainer
+example.test	/noslash/foo	200		noslash	UP:/x/foo
+example.test	/noslashfoo	200		noslash	UP:/xfoo
+example.test	/static/a.png	200			L:static-noregex
+example.test	/img/a.PNG	200			L:images
+example.test	/img/a.jpeg	200			L:images
+example.test	/users/42	200			L:user 42
+example.test	/users/42/edit	200			L:root
+example.test	/docs/guide.pdf	200			L:docs-pdf
+example.test	/docs/readme	200			L:docs
+example.test	/docsx.pdf	200			L:docs-pdf
+example.test	/app/orders?page=2	200		api	UP:/orders?page=2
+example.test	/old/page	301	http://example.test:8080/new/page		(html)
+example.test	/legacy	302	http://example.test:8080/new/home		(html)
+example.test	/admin/users	403			(html)
+example.test	//api//users	200		api	UP:/users
+example.test	/api/%75sers	200		api	UP:/users
+example.test	/static/../api/x	200		api	UP:/x
+example.test	/api/a%20b	200		api	UP:/a%20b
+www.example.test	/users/7	200			L:user 7
+shop.example.test	/	200			S:wildcard-front
+api.example.test	/api/users	200			S:api-exact
+foo.regex.test	/x	200			S:regex foo
+FOO.regex.test	/x	200			S:regex foo
+mail.example.org	/	200			S:wildcard-back
+unknown.test	/api/users	200		api	UP:/users

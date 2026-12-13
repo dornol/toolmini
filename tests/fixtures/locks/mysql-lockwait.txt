@@ -1,0 +1,107 @@
+*************************** 1. row ***************************
+               ENGINE: INNODB
+       ENGINE_LOCK_ID: 281473212914904:92:1068:281473097716928
+ENGINE_TRANSACTION_ID: 1835
+            THREAD_ID: 58
+             EVENT_ID: 6
+        OBJECT_SCHEMA: shop
+          OBJECT_NAME: account
+       PARTITION_NAME: NULL
+    SUBPARTITION_NAME: NULL
+           INDEX_NAME: NULL
+OBJECT_INSTANCE_BEGIN: 0
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 2. row ***************************
+               ENGINE: INNODB
+       ENGINE_LOCK_ID: 281473212915712:86:1068:281473097723056
+ENGINE_TRANSACTION_ID: 1836
+            THREAD_ID: 59
+             EVENT_ID: 5
+        OBJECT_SCHEMA: shop
+          OBJECT_NAME: account
+       PARTITION_NAME: NULL
+    SUBPARTITION_NAME: NULL
+           INDEX_NAME: NULL
+OBJECT_INSTANCE_BEGIN: 0
+            LOCK_TYPE: TABLE
+            LOCK_MODE: IX
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: NULL
+*************************** 3. row ***************************
+               ENGINE: INNODB
+       ENGINE_LOCK_ID: 281473212914904:92:2:4:4:281473097713936
+ENGINE_TRANSACTION_ID: 1835
+            THREAD_ID: 58
+             EVENT_ID: 6
+        OBJECT_SCHEMA: shop
+          OBJECT_NAME: account
+       PARTITION_NAME: NULL
+    SUBPARTITION_NAME: NULL
+           INDEX_NAME: PRIMARY
+OBJECT_INSTANCE_BEGIN: 0
+            LOCK_TYPE: RECORD
+            LOCK_MODE: X,REC_NOT_GAP
+          LOCK_STATUS: GRANTED
+            LOCK_DATA: 3
+*************************** 4. row ***************************
+               ENGINE: INNODB
+       ENGINE_LOCK_ID: 281473212915712:86:2:4:4:281473097720144
+ENGINE_TRANSACTION_ID: 1836
+            THREAD_ID: 59
+             EVENT_ID: 5
+        OBJECT_SCHEMA: shop
+          OBJECT_NAME: account
+       PARTITION_NAME: NULL
+    SUBPARTITION_NAME: NULL
+           INDEX_NAME: PRIMARY
+OBJECT_INSTANCE_BEGIN: 0
+            LOCK_TYPE: RECORD
+            LOCK_MODE: X,REC_NOT_GAP
+          LOCK_STATUS: WAITING
+            LOCK_DATA: 3
+*************************** 1. row ***************************
+                          ENGINE: INNODB
+       REQUESTING_ENGINE_LOCK_ID: 281473212915712:86:2:4:4:281473097720144
+REQUESTING_ENGINE_TRANSACTION_ID: 1836
+            REQUESTING_THREAD_ID: 59
+             REQUESTING_EVENT_ID: 5
+REQUESTING_OBJECT_INSTANCE_BEGIN: 0
+         BLOCKING_ENGINE_LOCK_ID: 281473212914904:92:2:4:4:281473097713936
+  BLOCKING_ENGINE_TRANSACTION_ID: 1835
+              BLOCKING_THREAD_ID: 58
+               BLOCKING_EVENT_ID: 6
+  BLOCKING_OBJECT_INSTANCE_BEGIN: 0
+*************************** 1. row ***************************
+                wait_started: 2026-12-13 12:10:46
+                    wait_age: 00:00:01
+               wait_age_secs: 1
+                locked_table: `shop`.`account`
+         locked_table_schema: shop
+           locked_table_name: account
+      locked_table_partition: NULL
+   locked_table_subpartition: NULL
+                locked_index: PRIMARY
+                 locked_type: RECORD
+              waiting_trx_id: 1836
+         waiting_trx_started: 2026-12-13 12:10:46
+             waiting_trx_age: 00:00:01
+     waiting_trx_rows_locked: 1
+   waiting_trx_rows_modified: 0
+                 waiting_pid: 20
+               waiting_query: update account set balance=1 where id=3
+             waiting_lock_id: 281473212915712:86:2:4:4:281473097720144
+           waiting_lock_mode: X,REC_NOT_GAP
+             blocking_trx_id: 1835
+                blocking_pid: 19
+              blocking_query: do sleep(4)
+            blocking_lock_id: 281473212914904:92:2:4:4:281473097713936
+          blocking_lock_mode: X,REC_NOT_GAP
+        blocking_trx_started: 2026-12-13 12:10:45
+            blocking_trx_age: 00:00:02
+    blocking_trx_rows_locked: 1
+  blocking_trx_rows_modified: 1
+     sql_kill_blocking_query: KILL QUERY 19
+sql_kill_blocking_connection: KILL 19

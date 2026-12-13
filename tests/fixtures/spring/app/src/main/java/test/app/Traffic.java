@@ -67,6 +67,14 @@ public class Traffic {
             return coupons.get(userId).toLowerCase();
         }
 
+        /** DB 커넥션을 잡은 채 오래 걸리는 작업: 동시에 여럿 오면 Hikari 풀이 바닥난다 (../../metrics/make.sh) */
+        @org.springframework.transaction.annotation.Transactional(readOnly = true)
+        long report() throws InterruptedException {
+            Long n = jdbc.queryForObject("select count(*) from item", Long.class);
+            Thread.sleep(1500);
+            return n == null ? 0 : n;
+        }
+
         /** 같은 id 로 두 번 넣으면 DB 중복 키 (DuplicateKeyException) */
         int saveItem(long id, String name) {
             log.debug("insert item {}", id);
@@ -98,6 +106,9 @@ public class Traffic {
 
         @PostMapping("/items/{id}")
         int item(@PathVariable long id, @RequestParam String name) { return orders.saveItem(id, name); }
+
+        @GetMapping("/report")
+        long report() throws InterruptedException { return orders.report(); }
 
         @GetMapping("/slow")
         String slow() throws InterruptedException {

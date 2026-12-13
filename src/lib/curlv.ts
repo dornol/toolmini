@@ -265,6 +265,8 @@ export function analyze(text: string): Analysis {
 			inConnect = false;
 			const url = /^https?:\/\//.test(m[2]) ? m[2] : nextUrl && /^https?:\/\//.test(nextUrl) ? origin(splitUrl(nextUrl)) + m[2] : `http://?${m[2]}`;
 			const u = splitUrl(url);
+			// 명령 줄 없이 요청 줄만 있으면 호스트는 Host 헤더에서, 경로는 요청 줄 그대로
+			if (url.startsWith('http://?')) u.path = m[2];
 			const ex: Exchange = { idx: a.exchanges.length, method: m[1], url, ...u, httpVersion: m[3].replace('HTTP/', ''), conn, reqLine: ln.n, reqHeaders: [], respHeaders: [], cookiesAdded: [], body: [], lines: [...pendLines], switchedToGet: switched || undefined };
 			// 요청 줄의 Host 가 URL 과 다를 수 있다 (--connect-to 등) → Host 헤더로 바로잡는다
 			for (const n of pendLines) lines[n - 1].ex = ex.idx;

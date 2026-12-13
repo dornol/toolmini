@@ -1,0 +1,26 @@
+2026-12-13 12:10:59.815 UTC [87] postgres@shop LOG:  process 87 still waiting for ShareLock on transaction 735 after 310.149 ms
+2026-12-13 12:10:59.815 UTC [87] postgres@shop DETAIL:  Process holding the lock: 94. Wait queue: 87.
+2026-12-13 12:10:59.815 UTC [87] postgres@shop CONTEXT:  while updating tuple (0,2) in relation "account"
+2026-12-13 12:10:59.815 UTC [87] postgres@shop STATEMENT:  begin; update account set balance=balance-100 where id=1; select pg_sleep(1); update account set balance=balance+100 where id=2; commit;
+2026-12-13 12:11:00.368 UTC [94] postgres@shop LOG:  process 94 detected deadlock while waiting for ShareLock on transaction 734 after 309.901 ms
+2026-12-13 12:11:00.368 UTC [94] postgres@shop DETAIL:  Process holding the lock: 87. Wait queue: .
+2026-12-13 12:11:00.368 UTC [94] postgres@shop CONTEXT:  while updating tuple (0,1) in relation "account"
+2026-12-13 12:11:00.368 UTC [94] postgres@shop STATEMENT:  begin; update account set balance=balance-50 where id=2; select pg_sleep(1); update account set balance=balance+50 where id=1; commit;
+2026-12-13 12:11:00.368 UTC [94] postgres@shop ERROR:  deadlock detected
+2026-12-13 12:11:00.368 UTC [94] postgres@shop DETAIL:  Process 94 waits for ShareLock on transaction 734; blocked by process 87.
+	Process 87 waits for ShareLock on transaction 735; blocked by process 94.
+	Process 94: begin; update account set balance=balance-50 where id=2; select pg_sleep(1); update account set balance=balance+50 where id=1; commit;
+	Process 87: begin; update account set balance=balance-100 where id=1; select pg_sleep(1); update account set balance=balance+100 where id=2; commit;
+2026-12-13 12:11:00.368 UTC [94] postgres@shop HINT:  See server log for query details.
+2026-12-13 12:11:00.368 UTC [94] postgres@shop CONTEXT:  while updating tuple (0,1) in relation "account"
+2026-12-13 12:11:00.368 UTC [94] postgres@shop STATEMENT:  begin; update account set balance=balance-50 where id=2; select pg_sleep(1); update account set balance=balance+50 where id=1; commit;
+2026-12-13 12:11:00.369 UTC [87] postgres@shop LOG:  process 87 acquired ShareLock on transaction 735 after 864.101 ms
+2026-12-13 12:11:00.369 UTC [87] postgres@shop CONTEXT:  while updating tuple (0,2) in relation "account"
+2026-12-13 12:11:00.369 UTC [87] postgres@shop STATEMENT:  begin; update account set balance=balance-100 where id=1; select pg_sleep(1); update account set balance=balance+100 where id=2; commit;
+2026-12-13 12:11:01.283 UTC [108] postgres@shop LOG:  process 108 still waiting for ShareLock on transaction 736 after 305.338 ms
+2026-12-13 12:11:01.283 UTC [108] postgres@shop DETAIL:  Process holding the lock: 101. Wait queue: 108.
+2026-12-13 12:11:01.283 UTC [108] postgres@shop CONTEXT:  while updating tuple (0,3) in relation "account"
+2026-12-13 12:11:01.283 UTC [108] postgres@shop STATEMENT:  update account set balance=1 where id=3;
+2026-12-13 12:11:04.470 UTC [108] postgres@shop LOG:  process 108 acquired ShareLock on transaction 736 after 3492.123 ms
+2026-12-13 12:11:04.470 UTC [108] postgres@shop CONTEXT:  while updating tuple (0,3) in relation "account"
+2026-12-13 12:11:04.470 UTC [108] postgres@shop STATEMENT:  update account set balance=1 where id=3;

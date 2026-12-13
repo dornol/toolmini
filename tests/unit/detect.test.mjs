@@ -160,3 +160,25 @@ function expect2(list, slug, target) {
 		assert.equal(c?.target, target, f);
 	}
 }
+
+t('새 도구: 메트릭·락·nginx 읽기·CORS·Boot 업그레이드·날짜 패턴·ERD', () => {
+	const top = (x) => detect(x)[0] ?? {};
+	// 실제 앱·DB·nginx·브라우저에서 받은 자료
+	expectTop(files('metrics', /\.(prom|txt|json)$/), 'metrics');
+	expectTop(files('locks', /\.(txt|log)$/), 'locks');
+	expectTop(['nginx/site.conf', 'nginx/site2.conf'], 'nginx');
+	expect2(['nginx/site.conf'], 'nginx', 'read');
+	const chrome = JSON.parse(read('cors/chrome.json')).cases.filter((c) => c.chrome.console.length);
+	for (const c of chrome) assert.deepEqual([top(c.chrome.console[0]).slug, top(c.chrome.console[0]).target], ['http', 'cors'], c.name);
+	assert.ok(detect(read('cors/curl-preflight-denied.txt')).some((c) => c.slug === 'http' && c.target === 'cors'));
+	assert.equal(top("Cross-Origin Request Blocked: The Same Origin Policy disallows reading the remote resource at https://api.example.test/x. (Reason: CORS header 'Access-Control-Allow-Origin' missing). Status code: 403.").slug, 'http');
+	expectTop(['boot/legacy.yml', 'boot/LegacyConfig.java', 'boot/spring.factories'], 'boot-upgrade');
+	expectTop(['boot/pom.xml'], 'boot-upgrade', 2);
+	// 날짜 패턴 한 줄
+	for (const p of ['yyyy-MM-dd HH:mm:ss', "yyyy-MM-dd'T'HH:mm:ss.SSSXXX", '%Y-%m-%d %H:%i:%s', 'YYYY-MM-DD HH24:MI:SS', 'YYYY-MM-DD', '%Y%m%d']) assert.equal(top(p).slug, 'date-format', p);
+	for (const p of ['2024-12-29', 'hello world', 'MM', 'yyyy']) assert.notEqual(top(p).slug, 'date-format', p);
+	// 외래 키가 있는 DDL 은 ERD 탭도
+	const ddl = 'CREATE TABLE team (id BIGINT PRIMARY KEY);\nCREATE TABLE users (id BIGINT PRIMARY KEY, team_id BIGINT REFERENCES team(id));';
+	assert.ok(detect(ddl).some((c) => c.slug === 'codegen' && c.target === 'erd'));
+	assert.equal(detect(ddl)[0].target, 'ddl');
+});

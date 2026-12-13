@@ -6,6 +6,8 @@
 	import * as G from '#lib/codegen.js';
 	import { parseDdl } from '#lib/ddl.js';
 	import * as E from '#lib/entity.js';
+	import { toErd, DEFAULT_ERD, type ErdOptions } from '#lib/erd.js';
+	import MermaidPanel from '#lib/MermaidPanel.svelte';
 
 	const SAMPLE_JSON = `{
   "orderId": 9007199254740993,
@@ -40,7 +42,7 @@ CREATE TABLE \`users\` (
   CONSTRAINT \`fk_users_team\` FOREIGN KEY (\`team_id\`) REFERENCES \`team\` (\`id\`)
 ) COMMENT='회원';`;
 
-	type Tab = 'json' | 'ddl';
+	type Tab = 'json' | 'ddl' | 'erd';
 	let tab = $state<Tab>('json');
 
 	// ── JSON → 코드 ──
@@ -73,6 +75,10 @@ CREATE TABLE \`users\` (
 	});
 	const allFiles = $derived(er ? er.files.map((f) => `// ── ${f.name} ──\n${f.code}`).join('\n') : '');
 
+	// ── DDL → ERD (같은 DDL 입력을 씀) ──
+	let erdo = $state<ErdOptions>({ ...DEFAULT_ERD });
+	const erd = $derived(parsed.tables.length ? toErd(parsed.tables, erdo) : '');
+
 	// 고른 옵션은 이 브라우저에 기억
 	const PREF = 'codegen-prefs';
 	onMount(() => {
@@ -83,7 +89,8 @@ CREATE TABLE \`users\` (
 		} catch {
 			/* 무시 */
 		}
-		if (new URLSearchParams(location.search).get('tab') === 'ddl') setTab('ddl');
+		const qt = new URLSearchParams(location.search).get('tab');
+		if (qt === 'ddl' || qt === 'erd') setTab(qt);
 	});
 	$effect(() => {
 		const v = JSON.stringify({ jo: { lang: jo.lang, annotations: jo.annotations, richTypes: jo.richTypes }, eo: $state.snapshot(eo) });
@@ -97,15 +104,15 @@ CREATE TABLE \`users\` (
 	function setTab(t: Tab) {
 		tab = t;
 		const u = new URL(location.href);
-		if (t === 'ddl') u.searchParams.set('tab', 'ddl');
+		if (t !== 'json') u.searchParams.set('tab', t);
 		else u.searchParams.delete('tab');
 		history.replaceState(history.state, '', u);
 	}
 
 	onHandoff('codegen', (h) => {
-		if (h.target === 'ddl') {
+		if (h.target === 'ddl' || h.target === 'erd') {
 			ddl = h.text;
-			setTab('ddl');
+			setTab(h.target);
 		} else {
 			json = h.text;
 			setTab('json');
@@ -115,12 +122,13 @@ CREATE TABLE \`users\` (
 
 <h1 class="page-title">JSON · DDL → 코드</h1>
 <p class="page-lead">
-	API 응답 JSON 으로 Kotlin data class·Java record·TypeScript·Go 타입을, <code>CREATE TABLE</code> 로 JPA 엔티티를 만듭니다. 배열 안 객체는 합쳐서 「없을 수 있음」·「null 가능」을 판단하고, 2^53 을 넘는 숫자도 원문으로 봅니다. 입력은 브라우저 밖으로 나가지 않습니다.
+	API 응답 JSON 으로 Kotlin data class·Java record·TypeScript·Go 타입을, <code>CREATE TABLE</code> 로 JPA 엔티티와 ERD(Mermaid)를 만듭니다. 배열 안 객체는 합쳐서 「없을 수 있음」·「null 가능」을 판단하고, 2^53 을 넘는 숫자도 원문으로 봅니다. 입력은 브라우저 밖으로 나가지 않습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
 	<button role="tab" id="tab-json" aria-selected={tab === 'json'} class="tab" class:tab-active={tab === 'json'} onclick={() => setTab('json')}>JSON → 코드</button>
 	<button role="tab" id="tab-ddl" aria-selected={tab === 'ddl'} class="tab" class:tab-active={tab === 'ddl'} onclick={() => setTab('ddl')}>DDL → JPA Entity</button>
+	<button role="tab" id="tab-erd" aria-selected={tab === 'erd'} class="tab" class:tab-active={tab === 'erd'} onclick={() => setTab('erd')}>DDL → ERD</button>
 </div>
 
 {#if tab === 'json'}
@@ -172,6 +180,33 @@ CREATE TABLE \`users\` (
 					{/if}
 				</div>
 			</div>
+		</div>
+	</section>
+{:else if tab === 'erd'}
+	<section class="panel rounded-tl-none" aria-labelledby="tab-erd">
+		<div class="card-body gap-4">
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+				<div class="join" role="group" aria-label="컬럼">
+					{#each [['all', '모든 컬럼'], ['keys', 'PK·FK 만'], ['none', '테이블만']] as [k, l] (k)}
+						<button class="btn btn-sm join-item {erdo.columns === k ? 'btn-primary' : ''}" aria-pressed={erdo.columns === k} onclick={() => (erdo.columns = k as ErdOptions['columns'])}>{l}</button>
+					{/each}
+				</div>
+				<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={erdo.types} />타입</label>
+				<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={erdo.comments} />주석·null</label>
+				<select class="select select-sm w-auto" bind:value={erdo.direction} aria-label="방향">
+					<option value="TB">위 → 아래</option>
+					<option value="LR">왼쪽 → 오른쪽</option>
+				</select>
+			</div>
+			<details class="text-sm" open={!ddl.trim()}>
+				<summary class="cursor-pointer">CREATE TABLE ({parsed.tables.length}개 테이블) — JPA Entity 탭과 같은 입력</summary>
+				<textarea id="erd-ddl" aria-label="CREATE TABLE" class="textarea mt-2 h-60 w-full font-mono text-sm" bind:value={ddl} spellcheck="false"></textarea>
+				{#each parsed.warnings as w (w)}<p class="text-warning mt-1 text-sm">{w}</p>{/each}
+			</details>
+			<p class="text-base-content/70 text-xs">관계는 외래 키에서 그립니다. <code>||</code> 부모가 꼭 있음(NOT NULL) · <code>|o</code> 없을 수 있음 · <code>o&#123;</code> 여러 개 · <code>o|</code> 하나(FK 가 PK·UNIQUE) · 실선은 FK 가 자식의 PK 에 들어 있는 식별 관계. 아래에서 고쳐 그려 보고 SVG·PNG 로 저장할 수 있습니다.</p>
+			{#if erd}
+				{#key erd}<MermaidPanel code={erd} />{/key}
+			{/if}
 		</div>
 	</section>
 {:else}

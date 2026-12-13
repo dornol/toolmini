@@ -1,0 +1,25 @@
+# nginx version: nginx/1.31.11
+# host	path	status	location	x-loc	body
+two.test	/v1/items	200		api	UP:/backend/items
+two.test	/go?x=1	301	https://other.test/landing?from=go&x=1		(html)
+two.test	/api/a?b=c	200		api	UP:/backend/a?b=c
+two.test	/raw/x%20y//z?q=1	200		raw	UP:/raw/x%20y//z?q=1
+two.test	/u/kim/7	200		user-var	UP:/people/kim?id=7
+two.test	/u/kim/x	200			INDEX
+two.test	/brk/p?z=1	200		brk	UP:/changed/p?z=1
+two.test	/chain/c	200			L:chain-not-reached
+two.test	/qs/a?orig=2	200		api	UP:/backend/a?added=1&orig=2
+two.test	/qsdrop/a?orig=2	200		api	UP:/backend/a
+two.test	/outer/inner/a.txt	200			L:txt-regex
+two.test	/outer/deep/a.txt	200			L:txt-regex
+two.test	/outer/x	200			L:outer
+two.test	/outer/x.txt	200			L:txt-regex
+two.test	/caseonly	200			INDEX
+two.test	/CaseOnly	200			L:case
+two.test	/files/f.txt	200			L:txt-regex
+two.test	/files/	403			(html)
+two.test	/a.html	200			A-HTML
+two.test	/nothing/here	200			INDEX
+two.test	/exact/	200			L:exact-slash
+two.test	/exact	200			L:exact-prefix
+two.test	/../etc/passwd	400			(html)

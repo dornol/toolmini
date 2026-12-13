@@ -3,6 +3,27 @@
 	import * as N from '#lib/nginx.js';
 	import Download from '@lucide/svelte/icons/download';
 	import { saveFile } from '#lib/download.js';
+	import { onMount } from 'svelte';
+	import { onHandoff } from '#lib/handoff.js';
+	import ConfReader from './ConfReader.svelte';
+
+	type Tab = 'make' | 'read';
+	let tab = $state<Tab>('make');
+	let readText = $state('');
+	function setTab(t: Tab) {
+		tab = t;
+		const u = new URL(location.href);
+		if (t === 'make') u.searchParams.delete('tab');
+		else u.searchParams.set('tab', t);
+		history.replaceState(history.state, '', u);
+	}
+	onMount(() => {
+		if (new URLSearchParams(location.search).get('tab') === 'read') tab = 'read';
+	});
+	onHandoff('nginx', (h) => {
+		readText = h.text;
+		setTab('read');
+	});
 
 	let o = $state<N.NginxOptions>({ ...N.DEFAULTS, domains: [...N.DEFAULTS.domains], upstreams: [...N.DEFAULTS.upstreams] });
 	let domainsText = $state(N.DEFAULTS.domains.join(' '));
@@ -26,10 +47,19 @@
 	const download = () => saveFile(conf, fileName, 'text/plain;charset=utf-8');
 </script>
 
-<h1 class="page-title">nginx 설정 만들기</h1>
+<h1 class="page-title">nginx 설정 만들기 · 읽기</h1>
 <p class="page-lead">
-	Spring Boot 앞에 둘 nginx 리버스 프록시 설정을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. 만든 설정은 nginx 1.24·1.31 에서 <code>nginx -t</code> 와 실제 요청으로 확인한 형태입니다.
+	<b>만들기</b>: Spring Boot 앞에 둘 nginx 리버스 프록시 설정을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. 만든 설정은 nginx 1.24·1.31 에서 <code>nginx -t</code> 와 실제 요청으로 확인한 형태입니다. <b>읽기</b>: 붙여 넣은 설정에서 요청 URL 이 어느 server·location 으로 가는지, rewrite·proxy_pass 뒤 백엔드가 받는 주소와 정적 파일 경로를 nginx 규칙대로 따라가고 흔한 실수를 짚습니다.
 </p>
+
+<div role="tablist" class="tabs tabs-border mb-4">
+	<button role="tab" id="tab-make" class="tab" class:tab-active={tab === 'make'} aria-selected={tab === 'make'} onclick={() => setTab('make')}>만들기</button>
+	<button role="tab" id="tab-read" class="tab" class:tab-active={tab === 'read'} aria-selected={tab === 'read'} onclick={() => setTab('read')}>설정 읽기 · 요청 따라가기</button>
+</div>
+
+{#if tab === 'read'}
+	<ConfReader bind:text={readText} />
+{:else}
 
 <div class="grid gap-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
 	<section class="panel" aria-labelledby="opt-h">
@@ -128,6 +158,7 @@
 					{#if conf}
 						<div class="ml-auto flex gap-2">
 							<CopyButton text={conf} />
+							<button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((readText = conf), setTab('read'))}>이 설정으로 요청 따라가기</button>
 							<button class="btn btn-xs btn-ghost border-base-300" onclick={download}><Download size={14} /> 내려받기</button>
 						</div>
 					{/if}
@@ -166,3 +197,4 @@ tail -f /var/log/nginx/{o.name.trim().replace(/[^A-Za-z0-9_]/g, '_') || 'app'}.e
 		</section>
 	</div>
 </div>
+{/if}

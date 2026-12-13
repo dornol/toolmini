@@ -1,5 +1,5 @@
 // 시작 로그·의존성 트리·JAR·access log·OpenAPI 시험 자료를 만드는 작은 앱 (../make.sh 가 씀)
-// -PbootVersion=3.5.16|4.0.10, -Pnoh2 (내장 DB 없음), -Pconflicts (일부러 버전 충돌을 만드는 의존성), -Ptracing (Micrometer Tracing)
+// -PbootVersion=3.5.16|4.0.10, -Pnoh2 (내장 DB 없음), -Pconflicts (일부러 버전 충돌을 만드는 의존성), -Ptracing (Micrometer Tracing), -Pprometheus (Prometheus 레지스트리), -Pmigrator (spring-boot-properties-migrator)
 plugins {
     java
     id("org.springframework.boot")
@@ -20,6 +20,10 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     // 운영 로그에 traceId·spanId 가 찍히게 (../../applog/make.sh)
     if (project.hasProperty("tracing")) implementation("io.micrometer:micrometer-tracing-bridge-brave")
+    // /actuator/prometheus (../../metrics/make.sh)
+    if (project.hasProperty("prometheus")) runtimeOnly("io.micrometer:micrometer-registry-prometheus")
+    // 옛 설정 키를 알려 주는 Boot 도구, Boot 업그레이드 검사 정답표 (../../boot/make.sh)
+    if (project.hasProperty("migrator")) runtimeOnly("org.springframework.boot:spring-boot-properties-migrator")
     if (project.hasProperty("conflicts")) {
         // 직접 고른 옛 버전이 BOM·다른 라이브러리가 원하는 버전과 부딪히게
         implementation("com.google.guava:guava:31.1-jre")

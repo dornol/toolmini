@@ -1,0 +1,20 @@
+ pid | blocked_by | state  | wait_event_type |  wait_event   |    xact_age     |                            query                             
+-----+------------+--------+-----------------+---------------+-----------------+--------------------------------------------------------------
+ 101 | {}         | active | Timeout         | PgSleep       | 00:00:02.03068  | begin; update account set balance=0 where id=3; select pg_sl
+ 108 | {101}      | active | Lock            | transactionid | 00:00:01.511321 | update account set balance=1 where id=3;
+(2 rows)
+
+   locktype    |   relation   |       mode       | granted | pid | transactionid | virtualxid 
+---------------+--------------+------------------+---------+-----+---------------+------------
+ relation      | account      | RowExclusiveLock | t       | 101 |               | 
+ virtualxid    |              | ExclusiveLock    | t       | 101 |               | 3/8
+ transactionid |              | ExclusiveLock    | t       | 101 |           736 | 
+ relation      | account_pkey | RowExclusiveLock | t       | 101 |               | 
+ tuple         | account      | ExclusiveLock    | t       | 108 |               | 
+ relation      | account      | RowExclusiveLock | t       | 108 |               | 
+ virtualxid    |              | ExclusiveLock    | t       | 108 |               | 4/4
+ transactionid |              | ExclusiveLock    | t       | 108 |           737 | 
+ relation      | account_pkey | RowExclusiveLock | t       | 108 |               | 
+ transactionid |              | ShareLock        | f       | 108 |           736 | 
+(10 rows)
+

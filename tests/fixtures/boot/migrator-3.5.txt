@@ -1,0 +1,43 @@
+WARN 
+The use of configuration keys that have been renamed was found in the environment:
+
+Property source 'Config resource 'file [legacy.yml]' via location 'file:legacy.yml'':
+	Key: management.metrics.export.prometheus.enabled
+		Line: 39
+		Replacement: management.prometheus.metrics.export.enabled
+	Key: spring.codec.max-in-memory-size
+		Line: 15
+		Replacement: spring.http.codecs.max-in-memory-size
+	Key: spring.redis.host
+		Line: 4
+		Replacement: spring.data.redis.host
+	Key: spring.redis.port
+		Line: 5
+		Replacement: spring.data.redis.port
+
+
+Each configuration key has been temporarily mapped to its replacement for your convenience. To silence this warning, please update your configuration to use the new keys.
+
+ERROR 
+The use of configuration keys that are no longer supported was found in the environment:
+
+Property source 'Config resource 'file [legacy.yml]' via location 'file:legacy.yml'':
+	Key: server.max-http-header-size
+		Line: 29
+		Reason: Replacement key 'server.max-http-request-header-size' uses an incompatible target type
+	Key: spring.datasource.initialization-mode
+		Line: 22
+		Reason: Replacement key 'spring.sql.init.mode' uses an incompatible target type
+	Key: spring.jpa.hibernate.use-new-id-generator-mappings
+		Line: 8
+		Reason: Hibernate no longer supports disabling the use of new ID generator mappings.
+	Key: spring.kafka.streams.cache-max-size-buffering
+		Line: 25
+		Reason: Replacement key 'spring.kafka.streams.state-store-cache-max-size' uses an incompatible target type
+	Key: spring.mvc.throw-exception-if-no-handler-found
+		Line: 13
+		Reason: DispatcherServlet property is deprecated for removal and should no longer need to be configured.
+
+
+Please refer to the release notes or reference guide for potential alternatives.
+

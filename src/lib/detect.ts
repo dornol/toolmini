@@ -179,7 +179,44 @@ const RULES: Rule[] = [
 		}
 	},
 	({ t }, add) => {
-		if (/^\s*(server|upstream|location\s+\S+|http)\s*\{/m.test(t) && /;\s*$/m.test(t) && /\b(listen|proxy_pass|server_name|root)\b/.test(t)) add({ slug: 'nginx', score: 50, reason: 'nginx 설정 (새로 만들기 도구, 붙여 넣은 설정을 읽지는 않음)' });
+		// nginxconf.ts 의 looksLikeNginx 와 같은 판정
+		if (/^\s*(server|location\s+\S+|http|upstream\s+\S+)\s*\{/m.test(t) && /;\s*$/m.test(t) && /\b(listen|proxy_pass|server_name|root|location)\b/.test(t)) add({ slug: 'nginx', target: 'read', score: 90, reason: 'nginx 설정 (요청이 어느 server·location 으로 가는지, proxy_pass 뒤 주소 따라가기)', note: '설정 읽기 탭' });
+	},
+
+	// ── 메트릭·락·CORS·업그레이드·날짜 패턴 ──
+	({ t, jsonOk, json }, add) => {
+		const s = t.slice(0, 30000);
+		// Prometheus·OpenMetrics (metrics.ts looksLikeMetrics 와 같은 판정)
+		const typed = (s.match(/^# (TYPE|HELP) [a-zA-Z_:][\w:]* /gm) ?? []).length;
+		const samples = (s.match(/^[a-zA-Z_:][\w:]*(\{[^}]*\})? [-+]?(\d[\d.eE+-]*|NaN|\+?Inf)( \d+)?$/gm) ?? []).length;
+		if (typed >= 2 || samples >= 5) add({ slug: 'metrics', score: /\b(jvm_|http_server_requests|hikaricp_|tomcat_|process_uptime)/.test(s) ? 95 : 88, reason: `Prometheus 메트릭 (${samples}줄, 풀·스레드·힙·느린 URI)` });
+		else if (jsonOk && json && typeof json === 'object' && ((('name' in json) && 'measurements' in json) || (Array.isArray((json as { names?: unknown }).names) && /"jvm\.|"http\.server/.test(s)))) add({ slug: 'metrics', score: 93, reason: '/actuator/metrics 응답' });
+		else if (/^\s*\{"name":"[\w.]+".*"measurements":/m.test(s)) add({ slug: 'metrics', score: 90, reason: '/actuator/metrics 응답 여러 개' });
+		// 데드락·락 대기 (locks.ts looksLikeLocks 와 같은 판정)
+		if (/LATEST DETECTED DEADLOCK|\*\*\* \(\d\) TRANSACTION:|RECORD LOCKS space id \d+/.test(s)) add({ slug: 'locks', score: 96, reason: 'InnoDB 데드락 기록 (SHOW ENGINE INNODB STATUS)' });
+		else if (/deadlock detected/i.test(s) && /Process \d+ waits for/.test(s)) add({ slug: 'locks', score: 96, reason: 'PostgreSQL 데드락 로그' });
+		else if (/\b(waiting_pid|blocking_pid|waiting_trx_id|blocking_trx_id)\b/.test(s) || (/\bENGINE_LOCK_ID\b|\bLOCK_MODE\b.*\bLOCK_DATA\b/.test(s)) || (/\blocktype\b.*\bgranted\b/.test(s))) add({ slug: 'locks', score: 90, reason: '락 대기 조회 결과 (data_locks·sys.innodb_lock_waits·pg_locks)' });
+		else if (/Deadlock found when trying to get lock|Lock wait timeout exceeded|DeadlockLoserDataAccessException|CannotAcquireLockException|canceling statement due to lock timeout/.test(s)) add({ slug: 'locks', score: 72, reason: '데드락·락 대기 오류 메시지' });
+		// CORS: 브라우저 콘솔 문구
+		if (/has been blocked by CORS policy|Cross-Origin Request Blocked|due to access control checks|is not allowed by Access-Control-Allow-(Origin|Headers|Methods)|Preflight response is not successful/.test(s)) add({ slug: 'http', target: 'cors', score: 96, reason: '브라우저 CORS 오류 (왜 막혔는지, Spring·nginx 설정)', note: 'CORS 점검 탭' });
+		else if (/^[<>]?\s*access-control-allow-origin:/im.test(s) || (/^>\s*OPTIONS /m.test(s) && /^>\s*Origin:/im.test(s))) add({ slug: 'http', target: 'cors', score: 60, reason: 'CORS 응답 헤더 (통과 여부 점검)', note: 'CORS 점검 탭' });
+	},
+	({ t, one }, add) => {
+		const s = t.slice(0, 30000);
+		// Boot 업그레이드: 옛 설정 키·javax·옛 Security API·Boot 2 빌드
+		const oldKeys = s.match(/^\s*(spring\.redis\.|management\.metrics\.export\.|server\.max-http-header-size|spring\.jpa\.hibernate\.use-new-id-generator-mappings|spring\.datasource\.initialization-mode|spring\.mvc\.throw-exception-if-no-handler-found)/gm)?.length ?? 0;
+		// YAML 은 중첩이라 spring: 아래 redis:, 들여 쓴 initialization-mode·max-http-header-size 같은 키도 본다
+		const nested = (/^spring:\s*$/m.test(s) && /^ {2}redis:\s*$/m.test(s) ? 1 : 0) + (s.match(/^\s+(initialization-mode|max-http-header-size|use-new-id-generator-mappings|throw-exception-if-no-handler-found):/gm)?.length ?? 0);
+		if (oldKeys + nested) add({ slug: 'boot-upgrade', score: 82, reason: `Boot 3·4 에서 바뀐 설정 키 ${oldKeys + nested}개` });
+		else if (/\bWebSecurityConfigurerAdapter\b|\.antMatchers\(|\.authorizeRequests\(\)/.test(s)) add({ slug: 'boot-upgrade', score: 80, reason: 'Spring Security 5 코드 (Boot 3·4 로 올리기)' });
+		else if (/^import javax\.(persistence|servlet|validation|annotation\.PostConstruct)\b/m.test(s) && /org\.springframework/.test(s)) add({ slug: 'boot-upgrade', score: 78, reason: 'javax.* 를 쓰는 Spring 코드 (jakarta 로)' });
+		else if (/<artifactId>spring-boot-starter-parent<\/artifactId>\s*<version>2\./.test(s) || /org\.springframework\.boot['"]?\)?\s*version\s*['"]2\./.test(s)) add({ slug: 'boot-upgrade', score: 70, reason: 'Spring Boot 2 빌드 파일 (3·4 로 올릴 때 바뀌는 것)' });
+		else if (/^org\.springframework\.boot\.autoconfigure\.EnableAutoConfiguration\s*=/m.test(s)) add({ slug: 'boot-upgrade', score: 80, reason: 'spring.factories 자동 설정 등록 (Boot 3 에서 바뀜)' });
+		// 날짜 포맷 패턴 한 줄 (숫자 없음, 날짜 글자 둘 이상)
+		if (one && one.length <= 80 && !/\d{2}|https?:/.test(one.replace(/HH(12|24)/g, ''))) {
+			const n = (one.match(/yyyy|yy|YYYY|MM|dd|DD|HH24|HH|hh|mm|MI|ss|SS|SSS|%[YymdHIMSijfpbBaAe]|'T'|\[T\]|EEE/g) ?? []).length;
+			if (n >= 2 && /^[\w%:'"., /\-\[\]+()年月日시분초년월일]+$/.test(one)) add({ slug: 'date-format', score: 86, reason: '날짜 포맷 패턴 (풀어 보기·함정·다른 언어로)' });
+		}
 	},
 
 	// ── 로그 ──
@@ -356,6 +393,7 @@ const RULES: Rule[] = [
 		// DDL → JPA Entity
 		const tables = s.match(/\bcreate\s+table\s+(if\s+not\s+exists\s+)?[\w."`[\]]+\s*\(/gi)?.length ?? 0;
 		if (tables) add({ slug: 'codegen', target: 'ddl', score: 87, reason: `CREATE TABLE ${tables}개 (JPA Entity 로)`, note: 'DDL 탭' });
+		if (tables >= 2 && /\breferences\b/i.test(s)) add({ slug: 'codegen', target: 'erd', score: 84, reason: `외래 키가 있는 테이블 ${tables}개 (ERD 그림)`, note: 'ERD 탭' });
 	},
 	({ jsonOk, json, t }, add) => {
 		if (!jsonOk) {

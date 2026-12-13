@@ -1,0 +1,102 @@
+java	yyyy-MM-dd HH:mm:ss
+java	YYYY-MM-dd
+java	yyyy-MM-DD
+java	yyyy-mm-dd
+java	uuuu/M/d
+java	yy.MM.dd
+java	hh:mm a
+java	h:m:s
+java	KK kk H
+java	EEE EEEE
+java	MMM MMMM
+java	D DDD
+java	w ww YYYY
+java	SSS SSSSSS SSSSSSSSS
+java	XXX xx Z
+java	O
+java	'T'HH'h'''
+java	Q
+sdf	yyyy-MM-dd HH:mm:ss
+sdf	YYYY-MM-dd
+sdf	yyyy-MM-DD
+sdf	yyyy-mm-dd
+sdf	hh:mm a
+sdf	KK kk H
+sdf	EEE EEEE
+sdf	MMM MMMM
+sdf	D
+sdf	w YYYY
+sdf	S SSS SSSSSS
+sdf	XXX Z X
+sdf	u
+sdf	'T'HH
+mysql	%Y-%m-%d %H:%i:%s
+mysql	%Y-%M-%d
+mysql	%y %c %e
+mysql	%h:%i %p
+mysql	%I %l %k
+mysql	%r
+mysql	%T
+mysql	%W %a
+mysql	%b %M
+mysql	%j
+mysql	%D
+mysql	%f
+mysql	%U %u %V %v %X %x
+mysql	%w
+mysql	100%%
+pg	YYYY-MM-DD HH24:MI:SS
+pg	YYYY-MM-DD HH:MI:SS
+pg	YYYY-MM-DD HH:MM:SS
+pg	FMMM/FMDD
+pg	Mon MON Month
+pg	FMMonth
+pg	Dy Day
+pg	FMDay
+pg	DDD D
+pg	IYYY-IW
+pg	WW W
+pg	MS US
+pg	FF1 FF3 FF6
+pg	AM am A.M.
+pg	HH12 HH24
+pg	OF TZH:TZM
+pg	"T"HH24
+pg	Q
+pg	YY Y
+python	%Y-%m-%d %H:%M:%S
+python	%Y-%M-%d
+python	%y %j
+python	%I:%M %p
+python	%a %A %b %B
+python	%f
+python	%G-W%V-%u
+python	%U %W
+python	%z
+python	100%%
+dayjs	YYYY-MM-DD HH:mm:ss
+dayjs	YYYY-MM-dd
+dayjs	YY M D
+dayjs	hh:mm A
+dayjs	h a
+dayjs	ddd dddd d
+dayjs	MMM MMMM
+dayjs	SSS
+dayjs	Z ZZ
+dayjs	[T]HH
+dayjs	X
+datefns	yyyy-MM-dd HH:mm:ss
+datefns	yyyy-MM-dd'T'HH:mm:ss.SSSxxx
+datefns	hh:mm a
+datefns	EEE EEEE
+datefns	MMM MMMM
+datefns	do
+datefns	DD
+datefns	YYYY-MM-dd
+datefns	RRRR-'W'II
+datefns	Y ww
+datefns	SSS SSSS
+datefns	xxx xx XXX
+datefns	O
+datefns	aaa
+datefns	Q

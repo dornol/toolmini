@@ -1,0 +1,50 @@
+{
+ "nginx": "nginx version: nginx/1.31.11",
+ "chromium": "153.0.8010.12",
+ "cases": [
+  {
+   "name": "allowed-origin",
+   "origin": "http://localhost:4801",
+   "path": "/api/items",
+   "ok": true,
+   "status": 200,
+   "body": "app:PUT",
+   "total": "42",
+   "console": []
+  },
+  {
+   "name": "other-origin",
+   "origin": "http://127.0.0.1:4804",
+   "path": "/api/items",
+   "ok": false,
+   "error": "TypeError: Failed to fetch",
+   "console": [
+    "Access to fetch at 'http://127.0.0.1:4803/api/items' from origin 'http://127.0.0.1:4804' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+   ]
+  },
+  {
+   "name": "error-response",
+   "origin": "http://localhost:4801",
+   "path": "/api/fail",
+   "ok": true,
+   "status": 500,
+   "body": "app error",
+   "total": "42",
+   "console": []
+  },
+  {
+   "name": "simple-get",
+   "origin": "http://localhost:4801",
+   "path": "/api/items",
+   "ok": true,
+   "status": 200,
+   "body": "app:GET",
+   "total": "42",
+   "console": []
+  }
+ ],
+ "headers": "HTTP/1.1 204 No Content\nConnection: keep-alive\nAccess-Control-Allow-Origin: http://localhost:4801\nAccess-Control-Allow-Credentials: true\nVary: Origin\nAccess-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS\nAccess-Control-Allow-Headers: Authorization, Content-Type\nAccess-Control-Max-Age: 3600\n\n",
+ "duplicateCheck": [
+  "Access-Control-Allow-Origin: http://localhost:4801"
+ ]
+}
