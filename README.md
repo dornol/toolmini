@@ -64,6 +64,7 @@
 | `/build` | 빌드 실패 분석: Gradle·Maven 출력에서 실패한 태스크·골, 컴파일 오류(javac·Maven·Kotlin), 실패한 테스트(예외·위치), 의존성·플러그인을 못 받은 이유(없는 버전·DNS·401/403·PKIX·프록시·http 차단), Java 버전 불일치(Gradle 실행 JVM·`release`·toolchain·class file version), 빌드 스크립트 오타, pom 문법 오류. ANSI 색·GitHub Actions 시각 접두어를 지우고 읽음 | - |
 | `/heap-histo` | 힙 히스토그램 비교: `jmap -histo`·`jcmd GC.class_histogram`(JDK 8~25) 을 하나 또는 여럿(이어 붙이거나 앞·뒤 칸) 넣어 클래스별 객체 수·크기, 매번 늘어난 앱·라이브러리 클래스, 같은 수만큼 함께 늘어난 묶음(붙잡은 HashMap·큐 노드)으로 누수 후보 짚기, byte[]·쌓인 큐·Hibernate·ClassLoader 점검 | - |
 | `/links` | 개발 링크 모음: JDK 배포판(Temurin·Corretto·Zulu 등)·Spring·Tomcat·Traefik·DB·Docker Hub·K8s·언어(Node·Python·TypeScript·Go·Rust)·프론트엔드(React·Svelte·Vite) 공식 링크, [endoflife.date](https://endoflife.date/) 에서 받은 지원 중인 버전·지원 종료일(12시간 캐시), 내 링크 추가·숨김·JSON 백업, ⌘K 검색에 링크 포함 | - |
+| `/trending` | 트렌딩: **GitHub** 는 공식 trending API 가 없고 페이지가 CORS 로 막혀 있어, 검색 API 로 1일·7일·30일·1년 안에 새로 만들어진 저장소를 별 순으로(언어별, 하루 평균 별, 같은 기간의 공식 trending 링크). **Hugging Face** 는 Hub API 로 모델·데이터셋·Spaces 의 트렌딩·좋아요·다운로드 순(모델·데이터셋은 주제별, 기간 선택은 Hub 가 제공하지 않음). 두 공개 API 에 고른 조건만 보내고 결과는 localStorage 에 30분 저장(GitHub 검색은 로그인 없이 분당 10번) | - |
 
 ## 개발
 
@@ -94,6 +95,14 @@ npm run preview
 - DNS: `tools.dornol.dev` → `CNAME dornol.github.io`
 - 저장소 Settings → Pages → Custom domain 에 `tools.dornol.dev`
 - `https://<user>.github.io/<repo>/` 하위 경로로 되돌리려면 워크플로의 `BASE_PATH` 를 `'/<repo>'` 로 바꾼다.
+
+## 검색엔진 · AI 검색
+
+모두 `src/lib/tools.ts` 의 도구 목록에서 빌드할 때 만들어집니다 (`src/lib/site.ts`, 도구를 추가하면 따로 챙길 것 없음).
+- 페이지마다 제목·설명(`desc`)·canonical·Open Graph·트위터 카드, JSON-LD(홈 `WebSite`, 도구 `WebApplication`). 옮겨 간 예전 주소는 `noindex`.
+- `/sitemap.xml`, `/robots.txt`(모든 크롤러 허용 + sitemap 위치), `/llms.txt`(AI 용 사이트 요약, [llmstxt.org](https://llmstxt.org) 제안 형식).
+- 공유 미리보기 이미지 `static/og.png`(1200×630)는 `node scripts/make-og.mjs` 로 다시 만듭니다 (playwright-core 필요, 없으면 `PLAYWRIGHT_CORE=<…/playwright-core/index.mjs>`).
+- 배포 주소를 바꾸면 `src/lib/site.ts` 의 `SITE_URL` 도 바꿉니다. `paths.relative: false` 라 미리 만든 HTML 의 링크는 절대 경로입니다.
 
 ## 도구 추가하기
 

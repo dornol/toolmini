@@ -36,7 +36,9 @@ export default defineConfig(({ mode }) => ({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ fallback: '404.html' }),
-			paths: { base }
+			// 미리 만든 HTML 에서도 resolve() 가 절대 경로를 돌려주게 (상대 경로면 SSR 에서 지금 도구를 못 알아봐
+			// 제목·canonical 이 홈 것으로 나간다). 정해진 주소(BASE_PATH)에 배포하므로 상대 경로가 필요 없다.
+			paths: { base, relative: false }
 		})
 	]
 }));

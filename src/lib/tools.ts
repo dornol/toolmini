@@ -35,6 +35,7 @@ import Server from '@lucide/svelte/icons/server';
 import Container from '@lucide/svelte/icons/container';
 import Keyboard from '@lucide/svelte/icons/keyboard';
 import Bookmark from '@lucide/svelte/icons/bookmark';
+import TrendingUp from '@lucide/svelte/icons/trending-up';
 import Bug from '@lucide/svelte/icons/bug';
 import ScanText from '@lucide/svelte/icons/scan-text';
 import FileSearch from '@lucide/svelte/icons/file-search';
@@ -125,7 +126,8 @@ export const tools: Tool[] = [
 	{ slug: 'build', name: '빌드 실패 분석', desc: 'Gradle·Maven 빌드 출력 → 실패한 태스크·골, 컴파일 오류·실패한 테스트 목록, 의존성·플러그인을 못 받은 이유(DNS·401·인증서·프록시), Java 버전 불일치(Gradle JVM·release·toolchain), 빌드 스크립트 오타', category: '인프라', icon: Hammer, keywords: 'build 빌드 실패 gradle gradlew maven mvn build failed build failure what went wrong execution failed for task failed to execute goal compilejava cannot find symbol 컴파일 오류 test failed 테스트 실패 could not resolve could not find artifact could not transfer pkix 401 unsupported class file major version release version not supported toolchain plugin was not found script compilation error unresolved reference non-parseable pom ci github actions' },
 	{ slug: 'heap-histo', name: '힙 히스토그램 비교', desc: 'jmap -histo·jcmd GC.class_histogram → 힙을 차지한 클래스, 두 개 이상을 비교해 매번 늘어난 클래스와 같은 수로 함께 늘어난 묶음(붙잡은 컬렉션)으로 메모리 누수 후보 짚기', category: '인프라', icon: MemoryStick, keywords: 'heap histogram 힙 히스토그램 jmap histo live jcmd gc.class_histogram class histogram 메모리 누수 memory leak 객체 수 instances bytes 비교 diff hashmap node 캐시 outofmemoryerror heap dump mat' },
 	{ slug: 'gclog', name: 'GC 로그 분석', desc: 'JDK 8·9+ GC 로그(G1·Parallel·CMS·ZGC·Shenandoah) → 멈춤 시간·힙 그래프, 처리량·p99, Full GC·누수·Humongous·할당 대기 짚기', category: '인프라', icon: Activity, keywords: 'gc log garbage collection g1 zgc shenandoah parallel cms full gc pause heap 힙 메모리 누수 leak xlog printgcdetails 가비지 jvm 튜닝' },
-	{ slug: 'links', name: '개발 링크 모음', desc: 'JDK·Spring·Tomcat·Traefik·DB·Docker·K8s·언어·프론트엔드 공식 링크, 지원 중인 버전과 지원 종료일, 내 링크 추가', category: '참고', icon: Bookmark, keywords: 'links bookmark 링크 북마크 즐겨찾기 jdk temurin corretto zulu tomcat spring docker hub github eol end of life 지원 종료 lts 버전 다운로드' }
+	{ slug: 'links', name: '개발 링크 모음', desc: 'JDK·Spring·Tomcat·Traefik·DB·Docker·K8s·언어·프론트엔드 공식 링크, 지원 중인 버전과 지원 종료일, 내 링크 추가', category: '참고', icon: Bookmark, keywords: 'links bookmark 링크 북마크 즐겨찾기 jdk temurin corretto zulu tomcat spring docker hub github eol end of life 지원 종료 lts 버전 다운로드' },
+	{ slug: 'trending', name: '트렌딩 · GitHub · Hugging Face', desc: 'GitHub 에서 1일·7일·30일·1년 안에 새로 뜬 저장소(언어별), Hugging Face 트렌딩 모델·데이터셋·Spaces(주제별)', category: '참고', icon: TrendingUp, keywords: 'trending github hugging face huggingface 트렌드 인기 저장소 모델 데이터셋 spaces llm' }
 ];
 
 export const categories = [...new Set(tools.map((t) => t.category))];

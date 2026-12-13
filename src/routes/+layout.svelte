@@ -2,6 +2,8 @@
 	import '../app.css';
 	import ThemeSelect from '#lib/ThemeSelect.svelte';
 	import WidthToggle from '#lib/WidthToggle.svelte';
+	import Logo from '#lib/Logo.svelte';
+	import { pageMeta, SITE_NAME } from '#lib/site.js';
 	import { tick } from 'svelte';
 	import CommandPalette from '#lib/CommandPalette.svelte';
 	import { page } from '$app/state';
@@ -16,6 +18,9 @@
 	const home = resolve('/');
 	let current = $derived(page.url.pathname.slice(home.length).replace(/\/$/, ''));
 	let current_tool = $derived(tools.find((t) => t.slug === current));
+	// 홈과 도구 페이지만 검색엔진용 정보를 단다 (옮겨 간 예전 주소는 Redirect 가 noindex)
+	let meta = $derived(current === '' || current_tool ? pageMeta(home, current_tool) : null);
+	const ldTag = (json: string) => `<script type="application/ld+json">${json}</` + 'script>';
 	let menuOpen = $state(false);
 	let palette: CommandPalette;
 	let menuButton: HTMLButtonElement;
@@ -73,7 +78,23 @@
 <svelte:window {onkeydown} />
 
 <svelte:head>
-	<title>{current_tool ? `${current_tool.name} · toolmini` : 'toolmini · 브라우저 개발 도구'}</title>
+	<title>{meta?.title ?? (current_tool ? `${current_tool.name} · ${SITE_NAME}` : `${SITE_NAME} · 브라우저 개발 도구`)}</title>
+	{#if meta}
+		<meta name="description" content={meta.description} />
+		<link rel="canonical" href={meta.canonical} />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:locale" content="ko_KR" />
+		<meta property="og:title" content={meta.title} />
+		<meta property="og:description" content={meta.description} />
+		<meta property="og:url" content={meta.canonical} />
+		<meta property="og:image" content={meta.image} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<!-- eslint-disable-next-line svelte/no-at-html-tags : site.ts 의 ldJson 이 < 를 이스케이프 -->
+		{@html ldTag(meta.jsonLd)}
+	{/if}
 </svelte:head>
 
 <a href="#main" class="skip-link">본문으로 건너뛰기</a>
@@ -94,7 +115,7 @@
 			>
 				<Menu class="size-5" aria-hidden="true" />
 			</button>
-			<a href={home} class="shrink-0 px-1 text-lg font-extrabold tracking-tight">toolmini</a>
+			<a href={home} class="flex shrink-0 items-center gap-1.5 px-1 text-lg font-extrabold tracking-tight"><Logo class="size-6" />toolmini</a>
 			{#if current_tool}
 				<span class="text-base-content/70 min-w-0 truncate text-sm" aria-hidden="true">/ {current_tool.name}</span>
 			{/if}
@@ -112,7 +133,7 @@
 		<!-- 바깥을 눌러 닫는 영역 (키보드는 Esc) -->
 		<label for="nav-drawer" class="drawer-overlay" aria-hidden="true"></label>
 		<nav id="nav-sidebar" aria-label="도구 목록" class="bg-base-100 border-base-300 flex min-h-full w-64 flex-col border-r p-3">
-			<a href={home} class="rounded-field px-3 pt-2 text-xl font-extrabold tracking-tight">toolmini</a>
+			<a href={home} class="rounded-field flex items-center gap-2 px-3 pt-2 text-xl font-extrabold tracking-tight"><Logo class="size-7" />toolmini</a>
 			<p class="text-base-content/70 mb-3 px-3 text-xs">서버 없이, 브라우저 안에서만</p>
 
 			<button
