@@ -35,7 +35,7 @@ it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮�
 
 it('넓게 보는 도구: 표·이미지·나란히 비교 도구만, 앱 시작 스크립트와 같은 저장 키', () => {
 	const wide = [...src.matchAll(/^\t\{ slug: '([^']+)', wide: true,/gm)].map((m) => m[1]).sort();
-	assert.deepEqual(wide, ['accesslog', 'applog', 'buildconv', 'codegen', 'csv', 'diff', 'docker', 'image-edit', 'json', 'metrics', 'pdf', 'requests']);
+	assert.deepEqual(wide, ['accesslog', 'applog', 'boot-upgrade', 'build', 'buildconv', 'codegen', 'csv', 'deps', 'diff', 'docker', 'gclog', 'heap-histo', 'image-edit', 'json', 'k8s', 'locks', 'metrics', 'openapi-diff', 'pdf', 'requests', 'spring-startup', 'stacktrace']);
 	const key = /WIDTH_KEY = '([^']+)'/.exec(src)[1];
 	assert.match(fs.readFileSync(root + 'src/app.html', 'utf8'), new RegExp(`localStorage\\.getItem\\('${key}'\\) === 'wide'`));
 });

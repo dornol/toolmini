@@ -6,7 +6,7 @@
 
 홈 화면의 **아무거나 붙여 넣기** 칸에 로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣으면 맞는 도구를 근거와 함께 추천하고(`src/lib/detect.ts`), 고른 도구를 내용이 채워진 채로 엽니다(`src/lib/handoff.ts`, sessionStorage 로만 넘기고 받는 즉시 지움). curl -v·스레드 덤프·Dockerfile·compose 처럼 도구 안의 탭이 따로 있으면 그 탭으로 엽니다.
 
-본문 폭은 기본 1152px 이고, 표·이미지·나란히 비교처럼 넓을수록 보기 좋은 도구(JSON·Diff·이미지 편집·CSV·PDF·API 요청·Docker·Access log)는 화면 폭을 다 씁니다. 사이드바 아래 **넓게 보기**를 켜면 모든 도구를 넓게 봅니다(데스크톱만, 이 브라우저의 localStorage 에 저장). 왼쪽 메뉴는 다른 도구로 옮기거나 모바일에서 메뉴를 열면 지금 도구가 보이게 스크롤합니다.
+본문 폭은 기본 1152px 이고, 결과가 기본으로 두 칸(나란히 비교, 입력·결과)이거나 열 많은 표·긴 로그·코드 줄·캔버스가 주 결과인 도구(JSON·Diff·코드 생성·OpenAPI 비교·이미지 편집·CSV·PDF·API 요청·Docker·pom↔gradle·Boot 업그레이드, 그리고 로그·덤프 분석기 전부: 스택트레이스·Spring Boot 시작 로그·애플리케이션 로그·메트릭·락·Access log·k8s·빌드·의존성 트리·힙 히스토그램·GC 로그)는 화면 폭을 다 씁니다. 암호·인코딩·생성기처럼 작은 폼 위주 도구는 좁게 둡니다. 사이드바 아래 **넓게 보기**를 켜면 모든 도구를 넓게 봅니다(데스크톱만, 이 브라우저의 localStorage 에 저장). 왼쪽 메뉴는 다른 도구로 옮기거나 모바일에서 메뉴를 열면 지금 도구가 보이게 스크롤합니다.
 
 | 경로 | 설명 | 라이브러리 |
 |------|------|-----------|
@@ -117,7 +117,7 @@ npm run preview
 ## 도구 추가하기
 
 1. `src/routes/<slug>/+page.svelte` 작성
-2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영). 표·이미지처럼 넓게 볼 도구면 `wide: true`
+2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영). 결과가 두 칸이거나 넓은 표·긴 로그 줄이 주 결과인 도구면 `wide: true` (기준은 `tools.ts` 의 `wide` 주석)
 3. 로직은 `src/lib/` 에 두고 `tests/unit/<이름>.test.mjs` 에 시험 추가
 4. 붙여 넣은 글을 받는 도구면 `src/lib/detect.ts` 에 알아보는 규칙을, 페이지에 `onHandoff('<slug>', (h) => …)` 를 넣고 `tests/unit/detect.test.mjs` 에 고정 자료를 정답으로 추가
 

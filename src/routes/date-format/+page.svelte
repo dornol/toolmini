@@ -123,7 +123,7 @@
 					{#each others as o (o.id)}
 						<tr>
 							<th class="text-xs font-normal whitespace-nowrap">{o.label}</th>
-							<td class="font-mono text-sm break-all">{o.pattern}{#if o.missing.length}<div class="text-warning text-xs">옮길 수 없음: {o.missing.join(', ')}</div>{/if}</td>
+							<td class="font-mono text-sm break-words">{o.pattern}{#if o.missing.length}<div class="text-warning text-xs">옮길 수 없음: {o.missing.join(', ')}</div>{/if}</td>
 							<td class="w-0"><CopyButton text={o.pattern} /></td>
 							<td class="w-0"><button class="btn btn-xs btn-ghost whitespace-nowrap" onclick={() => ((dialect = o.id), (pattern = o.pattern))}>열기</button></td>
 						</tr>

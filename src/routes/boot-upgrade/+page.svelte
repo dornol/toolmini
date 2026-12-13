@@ -65,11 +65,11 @@
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 id="in-h" class="font-semibold">파일</h2>
-				<button class="btn btn-xs ml-auto" onclick={loadSample}>예시 (Boot 2.7 프로젝트)</button>
+				<button class="btn btn-xs btn-soft ml-auto" onclick={loadSample}>예시 (Boot 2.7 프로젝트)</button>
 			</div>
 			<div class="flex flex-wrap items-end gap-3">
 				<label class="text-sm">지금 버전
-					<select id="bu-from" class="select select-sm mt-1 block w-44" bind:value={from}>
+					<select id="bu-from" class="select select-sm mt-1 block w-auto min-w-44" bind:value={from}>
 						<option value="auto">자동 (pom·gradle 에서){result?.detected?.version ? ` → ${result.detected.version}` : ''}</option>
 						{#each minors as m (m)}<option value={m}>{m}</option>{/each}
 					</select>

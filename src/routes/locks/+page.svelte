@@ -62,10 +62,10 @@
 <section class="panel" aria-labelledby="in-h">
 	<div class="card-body gap-3">
 		<div class="flex flex-wrap items-center gap-2">
-			<h2 id="in-h" class="font-semibold">출력</h2>
+			<h2 id="in-h" class="font-semibold">DB 출력</h2>
 			<div class="ml-auto flex flex-wrap gap-1">
-				{#each SAMPLES as [k, l] (k)}<button class="btn btn-xs" onclick={() => loadSample(k)}>{l}</button>{/each}
-				<label class="btn btn-xs">파일 열기<input type="file" class="hidden" accept=".txt,.log,text/plain" onchange={onFile} /></label>
+				{#each SAMPLES as [k, l] (k)}<button class="btn btn-xs btn-soft" onclick={() => loadSample(k)}>{l}</button>{/each}
+				<label class="btn btn-xs btn-ghost">파일 열기<input type="file" class="hidden" accept=".txt,.log,text/plain" onchange={onFile} /></label>
 			</div>
 		</div>
 		<textarea id="k-in" class="textarea h-48 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="DB 출력" placeholder="SHOW ENGINE INNODB STATUS\G 결과, PostgreSQL 로그의 deadlock detected 부분, 락 대기 조회 결과"></textarea>
