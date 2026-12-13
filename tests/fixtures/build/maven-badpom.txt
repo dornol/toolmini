@@ -1,0 +1,16 @@
+$ mvn package
+[INFO] Scanning for projects...
+[ERROR] [ERROR] Some problems were encountered while processing the POMs:
+[FATAL] Non-parseable POM /w/demo/pom.xml: end tag name </artifactid> must be the same as start tag <artifactId> from line 11 (position: TEXT seen ...<artifactId>demo</artifactid>... @11:32)  @ line 11, column 32
+ @ 
+[ERROR] The build could not read 1 project -> [Help 1]
+[ERROR]   
+[ERROR]   The project  (/w/demo/pom.xml) has 1 error
+[ERROR]     Non-parseable POM /w/demo/pom.xml: end tag name </artifactid> must be the same as start tag <artifactId> from line 11 (position: TEXT seen ...<artifactId>demo</artifactid>... @11:32)  @ line 11, column 32 -> [Help 2]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/ProjectBuildingException
+[ERROR] [Help 2] http://cwiki.apache.org/confluence/display/MAVEN/ModelParseException

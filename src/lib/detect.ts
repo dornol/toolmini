@@ -198,6 +198,14 @@ const RULES: Rule[] = [
 		else if (events) add({ slug: 'k8s', score: 93, reason: 'kubectl get events 표' });
 		else if (states >= 1) add({ slug: 'k8s', score: 60, reason: `쿠버네티스 상태 이름 (${states}줄)` });
 	},
+	({ t }, add) => {
+		const gFail = /^\* What went wrong:/m.test(t) || /^BUILD FAILED in /m.test(t) || /^FAILURE: Build failed/m.test(t);
+		const mFail = /\[ERROR\] Failed to execute goal|\[INFO\] BUILD FAILURE|^\[ERROR\] .*COMPILATION ERROR|\[ERROR\]\s+Non-parseable POM|^\[FATAL\]/m.test(t);
+		const ok = /^BUILD SUCCESSFUL in |^\[INFO\] BUILD SUCCESS\s*$/m.test(t);
+		if (gFail || mFail) add({ slug: 'build', score: 96, reason: gFail ? 'Gradle 빌드 실패 (What went wrong · BUILD FAILED)' : 'Maven 빌드 실패 (Failed to execute goal · BUILD FAILURE)' });
+		else if (/Gradle requires JVM \d+ or later/.test(t)) add({ slug: 'build', score: 92, reason: 'Gradle 실행 JVM 오류' });
+		else if (ok) add({ slug: 'build', score: 50, reason: '빌드 성공 출력' });
+	},
 
 	// ── DB ──
 	({ t }, add) => {

@@ -1,0 +1,39 @@
+$ ./gradlew test
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test FAILED
+
+PriceTest > lookupMissingProduct() FAILED
+    java.lang.NullPointerException at PriceTest.java:17
+
+PriceTest > discountIsApplied() FAILED
+
+3 tests completed, 2 failed
+
+FAILURE:     org.opentest4j.AssertionFailedError at PriceTest.java:11
+
+[Incubating] Problems report is available at: file:///w/demo/build/reports/problems/problems-report.html
+Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///w/demo/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 10s
+4 actionable tasks: 4 executed
