@@ -4,11 +4,11 @@
  */
 import type { Doc, Obj } from './image-doc.js';
 import type { Adjust } from './image-ops.js';
+import { idbStore } from './idb.js';
 
 export type Session = { v: 1; blob: Blob; name: string; doc: Doc; adjust: Adjust; savedAt: number };
 
-const DB = 'toolmini-image-edit';
-const STORE = 'session';
+const store = idbStore('toolmini-image-edit', 'session');
 const KEY = 'last';
 export const AUTOSAVE_PREF = 'toolmini:image-edit:autosave';
 
@@ -66,36 +66,9 @@ export function ago(t: number, now = Date.now()): string {
 	return `${Math.floor(s / 86400)}일 전`;
 }
 
-function open(): Promise<IDBDatabase> {
-	return new Promise((res, rej) => {
-		const req = indexedDB.open(DB, 1);
-		req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-		req.onsuccess = () => res(req.result);
-		req.onerror = () => rej(req.error);
-	});
-}
-
-function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-	return open().then(
-		(db) =>
-			new Promise<T>((res, rej) => {
-				const t = db.transaction(STORE, mode);
-				const req = fn(t.objectStore(STORE));
-				t.oncomplete = () => {
-					db.close();
-					res(req.result);
-				};
-				t.onerror = t.onabort = () => {
-					db.close();
-					rej(t.error ?? req.error);
-				};
-			})
-	);
-}
-
-export const loadSession = () => tx<unknown>('readonly', (s) => s.get(KEY)).then(checkSession);
-export const saveSession = (v: Omit<Session, 'v' | 'savedAt'>) => tx('readwrite', (s) => s.put({ ...v, v: 1, savedAt: Date.now() } satisfies Session, KEY));
-export const clearSession = () => tx('readwrite', (s) => s.delete(KEY));
+export const loadSession = () => store.get(KEY).then(checkSession);
+export const saveSession = (v: Omit<Session, 'v' | 'savedAt'>) => store.put(KEY, { ...v, v: 1, savedAt: Date.now() } satisfies Session);
+export const clearSession = () => store.delete(KEY);
 
 export function autosaveOn(): boolean {
 	try {

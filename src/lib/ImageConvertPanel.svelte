@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { formatBytes } from '#lib/utils.js';
+	import { saveUrl, canvasToBlob } from '#lib/download.js';
 
 	/** 이 이미지를 편집 탭에서 열기 */
 	let { onedit }: { onedit?: (file: File) => void } = $props();
@@ -107,7 +108,7 @@
 			}
 			ctx.imageSmoothingQuality = 'high';
 			ctx.drawImage(img, 0, 0, w, h);
-			const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, format, quality));
+			const blob = await canvasToBlob(canvas, format, quality);
 			if (!blob) throw new Error('인코딩 실패');
 			if (it.out) URL.revokeObjectURL(it.out.url);
 			const base = it.file.name.replace(/\.[^.]+$/, '');
@@ -126,12 +127,7 @@
 	function downloadAll() {
 		items.forEach((it, i) => {
 			if (!it.out) return;
-			setTimeout(() => {
-				const a = document.createElement('a');
-				a.href = it.out!.url;
-				a.download = it.out!.name;
-				a.click();
-			}, i * 250);
+			setTimeout(() => saveUrl(it.out!.url, it.out!.name), i * 250);
 		});
 	}
 

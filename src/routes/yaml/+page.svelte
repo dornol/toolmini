@@ -2,6 +2,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/config.js';
+	import { saveFile } from '#lib/download.js';
 
 	const SAMPLE = `spring:
   datasource:
@@ -96,14 +97,7 @@ server:
 	];
 	const outName: Record<Out, string> = { properties: 'application.properties', yaml: 'application.yml', json: 'application.json', env: '.env', k8s: 'env.yaml' };
 
-	function download() {
-		const blob = new Blob([output.text], { type: 'text/plain;charset=utf-8' });
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = outName[outFmt];
-		a.click();
-		URL.revokeObjectURL(a.href);
-	}
+	const download = () => saveFile(output.text, outName[outFmt], 'text/plain;charset=utf-8');
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('yaml', (h) => {

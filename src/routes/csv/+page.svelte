@@ -4,6 +4,7 @@
 	import DropZone from '#lib/DropZone.svelte';
 	import * as C from '#lib/csv.js';
 	import type { Book, Dialect } from '#lib/csv.js';
+	import { saveFile } from '#lib/download.js';
 
 	const SAMPLE = `주문번호,고객명,전화,금액,주문일,카드번호,우편번호,메모
 00123,김민준,01012345678,12000,2026-03-05,1234567890123456,06236,"쉼표, 있음"
@@ -110,11 +111,7 @@
 	const ext: Record<Fmt, string> = { json: 'json', sql: 'sql', md: 'md', csv: 'csv', tsv: 'tsv' };
 	function download() {
 		const body = fmt === 'csv' && bom ? '﻿' + out : out;
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([body], { type: 'text/plain;charset=utf-8' }));
-		a.download = `${fileName || 'data'}${book?.tables.length && book.tables.length > 1 ? '-' + table?.name : ''}.${ext[fmt]}`;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+		saveFile(body, `${fileName || 'data'}${book?.tables.length && book.tables.length > 1 ? '-' + table?.name : ''}.${ext[fmt]}`, 'text/plain;charset=utf-8');
 	}
 	const DELIMS: [string, string][] = [
 		['auto', '자동'],

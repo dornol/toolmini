@@ -11,6 +11,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
+	import { saveFile as download } from '#lib/download.js';
 
 	const MAX_FILE = 10 * 1024 * 1024;
 
@@ -120,14 +121,6 @@
 		return [...e.key].map((b) => b.toString(16).padStart(2, '0')).join('');
 	}
 	const chainPem = (chain: Uint8Array[]) => chain.map((c) => K.pem(c, 'CERTIFICATE')).join('');
-
-	function download(bytes: Uint8Array | string, name: string, type = 'application/octet-stream') {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([bytes as BlobPart], { type }));
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
 
 	// ── 추가 ──
 	type AddTab = 'pem' | 'self';
@@ -244,7 +237,7 @@
 		setTimeout(() => {
 			try {
 				const bytes = K.save($state.snapshot(entries) as Entry[], { format: saveFormat, password: saveFormat === 'pkcs12-nopass' ? '' : savePassword });
-				download(bytes, fileOut, saveFormat === 'jks' ? 'application/x-java-keystore' : 'application/x-pkcs12');
+				download(bytes as BlobPart, fileOut, saveFormat === 'jks' ? 'application/x-java-keystore' : 'application/x-pkcs12');
 			} catch (e) {
 				saveError = (e as Error).message;
 			} finally {

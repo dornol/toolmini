@@ -2,7 +2,7 @@
  * OCR 모델 받기·저장·워커 실행. 글자 인식 페이지(/ocr)와 이미지 편집기의 민감정보 자동 가리기가 같이 쓴다.
  * 모델은 IndexedDB 에 같은 키로 저장하므로 한쪽에서 받으면 다른 쪽은 다시 받지 않는다.
  */
-import { getModel, putModel, deleteModel, listModels, download, type Progress } from './model-cache.js';
+import { ensureModel, deleteModel, listModels, type Progress } from './model-cache.js';
 import type { OcrReq, OcrRes } from './ocr.worker';
 
 export type { OcrLine, OcrPiece } from './ocr.worker';
@@ -64,15 +64,17 @@ export class OcrEngine {
 		const bufs: ArrayBuffer[] = [];
 		let done = 0;
 		for (const m of OCR_MODELS) {
-			let data = await getModel(m.id).catch(() => undefined);
-			if (!data) {
-				hooks.phase?.('download');
-				const base = done;
-				data = await download(m.url, m.sha256, m.size, (p) => hooks.progress?.({ loaded: base + p.loaded, total: OCR_TOTAL }), signal);
-				await putModel(m.id, data).catch(() => hooks.warn?.('모델을 저장하지 못했습니다 (저장 공간 부족 등). 다음에 다시 받아야 합니다.'));
-			}
+			const base = done;
+			bufs.push(
+				await ensureModel(m, {
+					downloading: () => hooks.phase?.('download'),
+					// 두 파일을 합친 진행률로
+					progress: (p) => hooks.progress?.({ loaded: base + p.loaded, total: OCR_TOTAL }),
+					saveFailed: hooks.warn,
+					signal
+				})
+			);
 			done += m.size;
-			bufs.push(data);
 		}
 		hooks.phase?.('prepare');
 		const { KOREAN_DICT } = await import('./ocr-dict-ko.js');

@@ -15,8 +15,9 @@
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { formatBytes } from '#lib/utils.js';
-	import { getModel, putModel, deleteModel, listModels, download, type Progress } from '#lib/model-cache.js';
+	import { ensureModel, deleteModel, listModels, type Progress } from '#lib/model-cache.js';
 	import type { WorkerReq, WorkerRes } from './bg.worker';
+	import { saveBlob, canvasToBlob } from '#lib/download.js';
 
 	type Prep = { kind: 'fixed'; size: number; normalize: false } | { kind: 'shortest'; edge: number; div: number; normalize: true };
 	type Model = { id: string; name: string; desc: string; size: number; sha256: string; url: string; source: string; license: string; prep: Prep; speed: string };
@@ -139,20 +140,20 @@
 		elapsed = 0;
 		try {
 			if (workerKey !== m.id) {
-				let data = await getModel(m.id).catch(() => undefined);
-				if (!data) {
-					phase = 'download';
-					progress = { loaded: 0, total: m.size };
-					abort = new AbortController();
-					data = await download(m.url, m.sha256, m.size, (p) => (progress = p), abort.signal);
-					abort = null;
-					try {
-						await putModel(m.id, data);
-					} catch {
-						storageError = '모델을 저장하지 못했습니다 (저장 공간 부족 등). 다음에 다시 받아야 합니다.';
-					}
-					await refreshCache();
-				}
+				abort = new AbortController();
+				let fetched = false;
+				const data = await ensureModel(m, {
+					downloading: () => {
+						fetched = true;
+						phase = 'download';
+						progress = { loaded: 0, total: m.size };
+					},
+					progress: (p) => (progress = p),
+					saveFailed: (msg) => (storageError = msg),
+					signal: abort.signal
+				});
+				abort = null;
+				if (fetched) await refreshCache();
 				phase = 'prepare';
 				await call({ type: 'load', key: m.id, model: data }, [data]);
 				workerKey = m.id;
@@ -267,18 +268,7 @@
 	function save(type: 'image/png' | 'image/jpeg') {
 		if (!cutout) return;
 		const c = composed(type === 'image/jpeg' || bgMode === 'color' ? bgColor : null);
-		c.toBlob(
-			(b) => {
-				if (!b) return;
-				const a = document.createElement('a');
-				a.href = URL.createObjectURL(b);
-				a.download = `${fileName}-nobg.${type === 'image/png' ? 'png' : 'jpg'}`;
-				a.click();
-				setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-			},
-			type,
-			0.92
-		);
+		canvasToBlob(c, type, 0.92).then((b) => b && saveBlob(b, `${fileName}-nobg.${type === 'image/png' ? 'png' : 'jpg'}`));
 	}
 
 	async function removeCached(id: string) {

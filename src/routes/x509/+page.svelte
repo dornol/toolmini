@@ -23,6 +23,7 @@
 		type Input,
 		type ChainLink
 	} from '#lib/x509.js';
+	import { saveFile } from '#lib/download.js';
 
 	let text = $state('');
 	let fileInput = $state.raw<Input | null>(null);
@@ -86,13 +87,6 @@
 		return w;
 	}
 
-	function downloadBlob(data: BlobPart, name: string, type: string) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([data], { type }));
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
 	const fileBase = (c: Certificate | Csr) => (nameAttr(c.subject, 'CN')[0] ?? 'certificate').replace(/[^\w.-]+/g, '_').replace(/^\*/, 'wildcard');
 
 	let asn1Open = $state<Record<number, boolean>>({});
@@ -265,8 +259,8 @@
 					{/if}
 					<div class="flex flex-wrap gap-2">
 						<CopyButton text={toPem(c.der)} label="PEM 복사" />
-						<button class="btn btn-xs btn-ghost border-base-300" onclick={() => downloadBlob(toPem(c.der), fileBase(c) + '.crt', 'application/x-pem-file')}>PEM 저장 (.crt)</button>
-						<button class="btn btn-xs btn-ghost border-base-300" onclick={() => downloadBlob(c.der.slice(), fileBase(c) + '.der', 'application/pkix-cert')}>DER 저장</button>
+						<button class="btn btn-xs btn-ghost border-base-300" onclick={() => saveFile(toPem(c.der), fileBase(c) + '.crt', 'application/x-pem-file')}>PEM 저장 (.crt)</button>
+						<button class="btn btn-xs btn-ghost border-base-300" onclick={() => saveFile(c.der.slice(), fileBase(c) + '.der', 'application/pkix-cert')}>DER 저장</button>
 						<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (asn1Open[idx] = !asn1Open[idx])}>ASN.1 구조 {asn1Open[idx] ? '닫기' : '보기'}</button>
 					</div>
 					{#if asn1Open[idx]}
@@ -282,7 +276,7 @@
 			<div class="card-body flex-row flex-wrap items-center gap-2 p-4">
 				<span class="text-sm">체인 전체</span>
 				<CopyButton text={chain.order.map((i) => toPem(certs[i].der)).join('')} label="순서대로 PEM 복사" />
-				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => downloadBlob(chain!.order.map((i) => toPem(certs[i].der)).join(''), 'fullchain.pem', 'application/x-pem-file')}>fullchain.pem 저장</button>
+				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => saveFile(chain!.order.map((i) => toPem(certs[i].der)).join(''), 'fullchain.pem', 'application/x-pem-file')}>fullchain.pem 저장</button>
 				<span class="text-base-content/70 text-xs">말단 → 중간 → 루트 순서. nginx ssl_certificate, Apache SSLCertificateFile에 그대로 쓸 수 있습니다.</span>
 			</div>
 		</section>

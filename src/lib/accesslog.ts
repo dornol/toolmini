@@ -1,5 +1,6 @@
 // access log 분석: nginx·Apache(combined·common), Tomcat·Spring Boot(AccessLogValve, %D·%T), AWS ALB, JSON 한 줄 로그,
 // 직접 정한 nginx log_format·Tomcat pattern → 요청 수·상태 코드·응답 시간 추이, 경로별 p50/p95/p99, 느린 요청, IP·스캐너, 502·504·499 원인 짚기.
+import { labeler, replacer, ipv4Like } from './masker';
 
 export type Rec = {
 	/** 원문 줄 번호 (1부터) */
@@ -632,12 +633,9 @@ function findings(a: Analysis, p: ParseResult): Finding[] {
 }
 
 export function makeMasker(text: string): (s: string) => string {
-	const map = new Map<string, string>();
-	let n4 = 0, n6 = 0;
-	for (const m of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) if (!map.has(m[0]) && !/^(127\.0\.0\.1|0\.0\.0\.0)$/.test(m[0])) map.set(m[0], `ip-${++n4}`);
-	for (const m of text.matchAll(/(?<![\w:])(?:[0-9a-f]{1,4}:){2,7}[0-9a-f]{1,4}(?![\w:])/gi)) if (!map.has(m[0]) && m[0] !== '0:0:0:0:0:0:0:1') map.set(m[0], `ip6-${++n6}`);
-	if (!map.size) return (s) => s;
-	const keys = [...map.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-	const re = new RegExp(`(?<![\\w.:])(?:${keys.join('|')})(?![\\w:]|\\.\\d)`, 'g');
-	return (s) => s.replace(re, (x) => map.get(x) ?? x);
+	const { map, add } = labeler({ ip: (n) => `ip-${n}`, ip6: (n) => `ip6-${n}` }, /^(127\.0\.0\.1|0\.0\.0\.0|0:0:0:0:0:0:0:1)$/);
+	for (const m of ipv4Like(text)) add(m[0], 'ip');
+	for (const m of text.matchAll(/(?<![\w:])(?:[0-9a-f]{1,4}:){2,7}[0-9a-f]{1,4}(?![\w:])/gi)) add(m[0], 'ip6');
+	// IPv6 의 콜론, 포트(1.2.3.4:443), 더 긴 숫자(1.2.3.4.5)는 값의 일부로 보지 않는다
+	return replacer(map, { before: '[\\w.:]', after: '[\\w:]|\\.\\d' });
 }

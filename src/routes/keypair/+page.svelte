@@ -3,6 +3,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import PqKeyPanel from '#lib/PqKeyPanel.svelte';
 	import { generateKey, isSupported, type KeyAlg, type Curve, type GeneratedKey } from '#lib/keys.js';
+	import { saveFile } from '#lib/download.js';
 
 	const ALGS: { value: KeyAlg; label: string; desc: string }[] = [
 		{ value: 'Ed25519', label: 'Ed25519', desc: '서명용. SSH·JWT(EdDSA)에 권장. 빠르고 키가 짧음' },
@@ -80,14 +81,8 @@
 		];
 	});
 
-	function download(o: Out) {
-		const a = document.createElement('a');
-		// text/plain으로 내려받으면 확장자 없는 id_rsa 같은 파일명에 브라우저가 .txt를 붙인다
-		a.href = URL.createObjectURL(new Blob([o.text], { type: 'application/octet-stream' }));
-		a.download = o.filename;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
+	// octet-stream: text/plain 이면 확장자 없는 id_rsa 같은 파일명에 브라우저가 .txt를 붙인다
+	const download = (o: Out) => saveFile(o.text, o.filename);
 </script>
 
 <h1 class="page-title">비대칭키 생성기</h1>

@@ -22,6 +22,7 @@
 		type Table
 	} from '#lib/hwp.js';
 	import { isDocx, readDocx } from '#lib/docx.js';
+	import { saveFile } from '#lib/download.js';
 
 	type Tab = 'original' | 'preview' | 'text' | 'markdown' | 'tables' | 'images' | 'info';
 	// 원본 보기 엔진을 한 번 받아 둔 사람은 원본 보기부터
@@ -75,14 +76,6 @@
 		} finally {
 			if (my === seq) busy = false;
 		}
-	}
-
-	function save(data: BlobPart, name: string, type: string) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([data], { type }));
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 	}
 
 	function imgUrl(id: string): string | undefined {
@@ -192,7 +185,7 @@
 					<span class="text-base-content/70 text-xs">{tab === 'text' ? '표는 칸마다 한 줄로 풉니다' : '표는 Markdown 표로, 그림은 assets/ 경로로 적습니다'}</span>
 					<div class="ml-auto flex gap-2">
 						<CopyButton text={body} />
-						<button class="btn btn-sm" onclick={() => save(body, outName(fileName, tab === 'text' ? '.txt' : '.md'), tab === 'text' ? 'text/plain' : 'text/markdown')}>받기</button>
+						<button class="btn btn-sm" onclick={() => saveFile(body, outName(fileName, tab === 'text' ? '.txt' : '.md'), tab === 'text' ? 'text/plain' : 'text/markdown')}>받기</button>
 					</div>
 				</div>
 				<textarea id="hwp-out" class="textarea h-[28rem] w-full font-mono text-sm" readonly value={body} aria-label={tab === 'text' ? '텍스트' : 'Markdown'}></textarea>
@@ -214,7 +207,7 @@
 							<div class="ml-auto flex flex-wrap gap-2">
 								<CopyButton text={toDelimited(grid, '\t')} label="엑셀용 복사" />
 								<CopyButton text={toMarkdownTable(grid)} label="Markdown 복사" />
-								<button class="btn btn-sm" onclick={() => save(BOM + toDelimited(grid, ','), outName(fileName, `-표${n + 1}.csv`), 'text/csv')}>CSV 받기</button>
+								<button class="btn btn-sm" onclick={() => saveFile(BOM + toDelimited(grid, ','), outName(fileName, `-표${n + 1}.csv`), 'text/csv')}>CSV 받기</button>
 							</div>
 						</div>
 						<div class="overflow-x-auto">
@@ -239,7 +232,7 @@
 								<figcaption class="flex items-center gap-2 text-xs">
 									<span class="truncate" title={im.filename}>{im.filename}</span>
 									<span class="text-base-content/70">{formatBytes(im.bytes.length)}</span>
-									<button class="btn btn-xs ml-auto" onclick={() => save(im.bytes as BlobPart, im.filename, im.mimeType)} aria-label="{im.filename} 받기">받기</button>
+									<button class="btn btn-xs ml-auto" onclick={() => saveFile(im.bytes as BlobPart, im.filename, im.mimeType)} aria-label="{im.filename} 받기">받기</button>
 								</figcaption>
 							</figure>
 						{/each}

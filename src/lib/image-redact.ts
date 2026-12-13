@@ -13,6 +13,8 @@ import type { Rect } from './image-ops.js';
 export type TextPiece = { text: string; score: number; box: RotRect };
 export type ImageHit = { kind: Kind; label: string; value: string; rects: Rect[] };
 export type FindOptions = { kinds: Set<Kind>; custom: string[] };
+/** 찾은 곳을 덮는 방식 (편집기의 가리기·모자이크·블러 객체) */
+export type CoverStyle = 'redact' | 'mosaic' | 'blur';
 
 const LABEL = new Map(KINDS.map((k) => [k.kind, k.label]));
 
@@ -82,6 +84,14 @@ function clip(r: Rect, W: number, H: number): Rect | null {
 	return x1 - x0 >= 1 && y1 - y0 >= 1 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
 }
 
+/**
+ * OCR 이 헷갈려 읽는 글자를 규칙이 아는 글자로: 하이픈을 en dash(–)·마이너스(−) 등으로 읽는 일이 잦다 (010–1234–5678).
+ * 한 글자를 한 글자로만 바꿔서 글 속 위치가 그대로다.
+ */
+export function normalizeOcr(t: string): string {
+	return t.replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, '-');
+}
+
 /** 상자들을 줄로 묶어 하나의 글로 (상자 사이는 공백, 줄 사이는 줄바꿈). 상자마다 글 속 위치를 함께 */
 export function layout(pieces: TextPiece[]): { text: string; spans: { piece: TextPiece; line: number; start: number; end: number }[] } {
 	const { lines } = assemble(pieces);
@@ -91,12 +101,19 @@ export function layout(pieces: TextPiece[]): { text: string; spans: { piece: Tex
 		if (li) text += '\n';
 		l.pieces.forEach((p, pi) => {
 			if (pi) text += ' ';
-			const t = p.text.trim();
+			const t = normalizeOcr(p.text.trim());
 			spans.push({ piece: p as TextPiece, line: li, start: text.length, end: text.length + t.length });
 			text += t;
 		});
 	});
 	return { text, spans };
+}
+
+/** a 가 b 넓이의 ratio 이상을 덮는가 (크기를 바꾼 뒤 다시 찾으면 좌표가 1~2px 어긋나므로 완전히 포함할 필요는 없다) */
+export function mostlyCovers(a: Rect, b: Rect, ratio = 0.9): boolean {
+	const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+	const h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+	return w > 0 && h > 0 && w * h >= ratio * b.w * b.h;
 }
 
 /** OCR 상자들에서 민감정보를 찾아, 찾은 것마다 가릴 사각형(줄마다 하나)을 돌려준다 */

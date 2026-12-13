@@ -124,3 +124,18 @@ it('찾기: 아무것도 없으면 빈 목록, 꺼 둔 종류는 찾지 않음',
 	kinds.delete('ipv4');
 	assert.deepEqual(IR.findInImage(ps, { kinds, custom: [] }, 300, 30), []);
 });
+
+it('OCR 이 하이픈을 대시로 읽어도 찾는다 (글 속 위치는 그대로)', () => {
+	assert.equal(IR.normalizeOcr('010–1234—5678 a−b'), '010-1234-5678 a-b');
+	const hits = IR.findInImage([piece('phone 010–1234–5678', 0, 0)], opts(), 400, 30);
+	assert.deepEqual(hits.map((h) => [h.kind, h.value]), [['phone', '010-1234-5678']]);
+	assert.ok(hits[0].rects[0].x > 40, '앞의 phone 은 덮지 않음');
+});
+
+it('이미 덮였는지: 90% 이상 겹치면 덮인 것으로', () => {
+	const b = { x: 10, y: 10, w: 100, h: 20 };
+	assert.ok(IR.mostlyCovers({ x: 0, y: 0, w: 200, h: 50 }, b));
+	assert.ok(IR.mostlyCovers({ x: 11, y: 10, w: 100, h: 20 }, b), '1px 어긋남');
+	assert.ok(!IR.mostlyCovers({ x: 30, y: 10, w: 100, h: 20 }, b), '20% 빠짐');
+	assert.ok(!IR.mostlyCovers({ x: 500, y: 500, w: 10, h: 10 }, b));
+});

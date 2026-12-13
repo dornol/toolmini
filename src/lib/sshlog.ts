@@ -1,6 +1,7 @@
 // ssh -v / -vv / -vvv 출력 → 연결 단계(이름 풀기 → TCP 연결 → 버전 교환 → 키 교환 → 호스트 키 확인 → 인증 → 세션)별 판정.
 // 로그에서 확인한 사실(facts)과 그로부터 추정한 원인(causes)을 나눠 돌려준다. OpenSSH 클라이언트(리눅스·macOS·Windows) 출력 기준.
 // 점프 호스트(-J, ProxyCommand ssh -W)는 두 ssh 의 출력이 한 화면에 섞이므로, 버전 머리줄과 호스트 이름으로 줄을 나눠 단계마다 따로 판정한다.
+import { labeler, replacer, ipv4Like, WORD } from './masker';
 
 export type StageId = 'resolve' | 'connect' | 'banner' | 'kex' | 'hostkey' | 'auth' | 'session';
 /** ok: 통과, fail: 실패, stopped: 이 단계에서 로그가 끝남(응답을 기다리던 중), unreached: 도달하지 못함 */
@@ -850,13 +851,7 @@ function authFinding(h: Hop, a: Analysis, base: { level: 'error'; hop: number; s
 
 // ---- 가리기: IP·호스트 이름·사용자·지문·홈 경로를 일관된 가짜 값으로 바꾼다 (같은 값은 같은 가짜로)
 export function makeMasker(text: string): (s: string) => string {
-	const map = new Map<string, string>();
-	const n = { host: 0, ip: 0, user: 0, fp: 0 };
-	const add = (v: string | undefined, kind: keyof typeof n) => {
-		if (!v || map.has(v) || /^(localhost|127\.0\.0\.1|::1|UNKNOWN|root)$/.test(v)) return;
-		n[kind]++;
-		map.set(v, kind === 'host' ? `host${n.host}.example` : kind === 'ip' ? `192.0.2.${n.ip}` : kind === 'user' ? `user${n.user}` : `SHA256:<지문${n.fp}>`);
-	};
+	const { map, add } = labeler({ host: (n) => `host${n}.example`, ip: (n) => `192.0.2.${n}`, user: (n) => `user${n}`, fp: (n) => `SHA256:<지문${n}>` }, /^(localhost|127\.0\.0\.1|::1|UNKNOWN|root)$/);
 	for (const m of text.matchAll(/\b(?:Connecting to|resolving "|Could not resolve hostname|connect to host|Authenticating to|Authenticated to|Host '|known for|Host key for|key for|channel_connect_stdio_fwd:?|lookup) ?\[?([A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9])/g)) if (!/^\d+(\.\d+){3}$/.test(m[1]) && /[A-Za-z]/.test(m[1])) add(m[1], 'host');
 	// 알고리즘 이름(chacha20-poly1305@openssh.com 등)은 user@host 가 아니다
 	for (const m of text.matchAll(/(?:^|[\s'"(])([A-Za-z0-9._-]+)@([A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9])/gm)) {
@@ -866,11 +861,7 @@ export function makeMasker(text: string): (s: string) => string {
 	}
 	for (const m of text.matchAll(/ as '([^']+)'/g)) add(m[1], 'user');
 	for (const m of text.matchAll(/\/(?:home|Users)\/([^/\s'"]+)/g)) add(m[1], 'user');
-	for (const m of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) add(m[0], 'ip');
+	for (const m of ipv4Like(text)) add(m[0], 'ip');
 	for (const m of text.matchAll(/SHA256:[A-Za-z0-9+/]{43}/g)) add(m[0], 'fp');
-	const keys = [...map.keys()].sort((a, b) => b.length - a.length);
-	if (!keys.length) return (s) => s;
-	const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const re = new RegExp(keys.map((k) => (/^[\w]/.test(k) ? `(?<![\\w.-])${esc(k)}(?![\\w-]|\\.[\\w])` : esc(k))).join('|'), 'g');
-	return (s) => s.replace(re, (x) => map.get(x) ?? x);
+	return replacer(map, { ...WORD, wordStartOnly: true });
 }

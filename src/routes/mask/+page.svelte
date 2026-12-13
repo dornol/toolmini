@@ -3,6 +3,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { KINDS, redact, defaultKinds, type Kind } from '#lib/redact.js';
+	import { saveFile } from '#lib/download.js';
 
 	const SAMPLE = `2026-03-05 09:30:15.123 ERROR 4242 --- [nio-8080-exec-3] c.e.shop.OrderService : 결제 실패 user=minjun.kim@corp-mail.co.kr phone=010-1234-5678 card=4111-1111-1111-1111
 2026-03-05 09:30:15.130  WARN 4242 --- [nio-8080-exec-3] c.e.shop.Client : POST https://pay.shop-internal.kr/v1/charge from 10.20.30.40 -> 172.16.8.21
@@ -70,13 +71,7 @@ at /home/minjun/app/lib/shop.jar`;
 	});
 	onHandoff('mask', (h) => (text = h.text));
 
-	function download() {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([result.text], { type: 'text/plain;charset=utf-8' }));
-		a.download = 'masked.txt';
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
+	const download = () => saveFile(result.text, 'masked.txt', 'text/plain;charset=utf-8');
 	async function onfile(e: Event) {
 		const f = (e.currentTarget as HTMLInputElement).files?.[0];
 		if (f) text = await f.text();

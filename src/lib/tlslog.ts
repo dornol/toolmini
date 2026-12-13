@@ -2,6 +2,7 @@
 // 로그에서 확인한 사실(facts)과 추정한 원인(causes)을 나눠 돌려준다. -showcerts 로 PEM 이 들어 있으면 인증서를 직접 해석해(x509.ts)
 // 도구가 확인하지 않은 것(s_client 의 호스트 이름 등)도 따로 짚는다.
 import * as X from './x509';
+import { labeler, replacer, ipv4Like } from './masker';
 
 export type StageId = 'connect' | 'hello' | 'cert' | 'chain' | 'hostname' | 'clientauth' | 'app';
 /** warn: 도구는 통과시켰지만 문제가 있음, skipped: 이 도구·옵션으로는 확인하지 않음 */
@@ -709,22 +710,13 @@ export function diagnose(a: Analysis): Finding[] {
 
 /** 호스트 이름·IP·인증서 이름(CN·O·OU·L·ST)·PEM 본문을 가린다 */
 export function makeMasker(text: string): (s: string) => string {
-	const map = new Map<string, string>();
-	const n = { host: 0, ip: 0, name: 0 };
-	const add = (v: string | undefined, kind: keyof typeof n) => {
-		v = v?.trim();
-		if (!v || v.length < 2 || map.has(v) || /^(localhost|127\.0\.0\.1|::1|\(none\)|KR|US)$/.test(v)) return;
-		n[kind]++;
-		map.set(v, kind === 'host' ? `host${n.host}.example` : kind === 'ip' ? `192.0.2.${n.ip}` : `이름${n.name}`);
-	};
+	const { map, add } = labeler({ host: (n) => `host${n}.example`, ip: (n) => `192.0.2.${n}`, name: (n) => `이름${n}` }, /^(localhost|127\.0\.0\.1|::1|\(none\)|KR|US)$/, { trim: true, minLen: 2 });
 	const HOST = /(?:\*\.)?(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}/g;
 	for (const m of text.matchAll(/(?:-connect|-servername|-verify_hostname|Connected to|Host|host|matched cert's|target host ?name|resolve host:?|DNS:|https?:\/\/|Could not resolve host:)\s*["']?((?:\*\.)?[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})/g)) add(m[1], 'host');
 	for (const m of text.matchAll(/\bCN ?= ?((?:\*\.)?[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,})/g)) add(m[1], 'host');
 	for (const m of text.matchAll(/\b(?:CN|O|OU|L|ST) ?= ?([^,;/\n]+)/g)) if (!HOST.test(m[1])) add(m[1], 'name'); else HOST.lastIndex = 0;
-	for (const m of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) add(m[0], 'ip');
-	const keys = [...map.keys()].sort((x, y) => y.length - x.length);
-	const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const re = keys.length ? new RegExp(keys.map((k) => `(?<![\\w.-])${esc(k)}(?![\\w-]|\\.[\\w])`).join('|'), 'g') : null;
+	for (const m of ipv4Like(text)) add(m[0], 'ip');
+	const rep = replacer(map);
 	let inPem = false;
 	return (s) =>
 		s
@@ -733,7 +725,7 @@ export function makeMasker(text: string): (s: string) => string {
 				if (/^-----BEGIN /.test(l)) { inPem = true; return l; }
 				if (/^-----END /.test(l)) { inPem = false; return l; }
 				if (inPem) return '(가림)';
-				return re ? l.replace(re, (x) => map.get(x) ?? x) : l;
+				return rep(l);
 			})
 			.filter((l, i, arr) => !(l === '(가림)' && arr[i - 1] === '(가림)'))
 			.join('\n');

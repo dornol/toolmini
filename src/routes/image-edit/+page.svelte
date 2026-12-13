@@ -1,27 +1,12 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import type { Component } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import ImageConvertPanel from '#lib/ImageConvertPanel.svelte';
 	import BgRemovePanel from '#lib/BgRemovePanel.svelte';
 	import { formatBytes } from '#lib/utils.js';
 	import { finalize, cssFilter, NO_ADJUST, FONT, type Adjust } from '#lib/image-ops.js';
 	import * as D from '#lib/image-doc.js';
-	import type { Obj, ObjType, Doc, Pt, Rect, Handle, Fill } from '#lib/image-doc.js';
-	import MousePointer2 from '@lucide/svelte/icons/mouse-pointer-2';
-	import CropIcon from '@lucide/svelte/icons/crop';
-	import Grid3x3 from '@lucide/svelte/icons/grid-3x3';
-	import Droplets from '@lucide/svelte/icons/droplets';
-	import EyeOff from '@lucide/svelte/icons/eye-off';
-	import Focus from '@lucide/svelte/icons/focus';
-	import Square from '@lucide/svelte/icons/square';
-	import Circle from '@lucide/svelte/icons/circle';
-	import MoveUpRight from '@lucide/svelte/icons/move-up-right';
-	import Minus from '@lucide/svelte/icons/minus';
-	import Pencil from '@lucide/svelte/icons/pencil';
-	import Highlighter from '@lucide/svelte/icons/highlighter';
-	import Type from '@lucide/svelte/icons/type';
-	import ListOrdered from '@lucide/svelte/icons/list-ordered';
+	import type { Obj, ObjType, Doc, Pt, Rect, Handle } from '#lib/image-doc.js';
 	import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 	import RotateCw from '@lucide/svelte/icons/rotate-cw';
 	import FlipH from '@lucide/svelte/icons/flip-horizontal-2';
@@ -32,55 +17,17 @@
 	import ZoomOut from '@lucide/svelte/icons/zoom-out';
 	import Keyboard from '@lucide/svelte/icons/keyboard';
 	import Trash2 from '@lucide/svelte/icons/trash-2';
-	import ScanSearch from '@lucide/svelte/icons/scan-search';
-	import { OcrEngine, OCR_TOTAL, ocrModelsCached, type Progress } from '#lib/ocr-engine.js';
-	import { findInImage } from '#lib/image-redact.js';
-	import { KINDS, defaultKinds, type Kind } from '#lib/redact.js';
+	import { mostlyCovers, type ImageHit, type CoverStyle } from '#lib/image-redact.js';
+	import { TOOLS, KEY_TOOL, LABEL, CTLS, OBJKEY, DEFAULT_STYLE, PALETTE, HL_PALETTE, MOD, type Tool, type Ctl, type Style } from './tools.js';
+	import AutoRedactPanel from './AutoRedactPanel.svelte';
+	import ExportPanel, { type Format } from './ExportPanel.svelte';
+	import ResizePanel from './ResizePanel.svelte';
+	import AdjustPanel from './AdjustPanel.svelte';
+	import ShortcutsDialog from './ShortcutsDialog.svelte';
 	import { loadSession, saveSession, clearSession, nextObjId, ago, autosaveOn, setAutosave, type Session } from '#lib/image-session.js';
+	import { saveBlob, canvasToBlob } from '#lib/download.js';
 
-	// ── 도구 ──
-	type Tool = 'select' | 'crop' | ObjType;
-	const TOOLS: { id: Tool; label: string; key: string; icon: Component; tip: string }[] = [
-		{ id: 'select', label: '선택', key: 'V', icon: MousePointer2, tip: '객체를 골라 옮기고 크기 조절 · 빈 곳을 끌면 여러 개 선택' },
-		{ id: 'crop', label: '자르기', key: 'C', icon: CropIcon, tip: '끈 영역만 남기기' },
-		{ id: 'mosaic', label: '모자이크', key: 'M', icon: Grid3x3, tip: '영역을 픽셀화' },
-		{ id: 'blur', label: '블러', key: 'B', icon: Droplets, tip: '영역을 흐리게' },
-		{ id: 'redact', label: '가리기', key: 'X', icon: EyeOff, tip: '단색으로 완전히 덮기 (민감 정보에 가장 안전)' },
-		{ id: 'spotlight', label: '강조', key: 'S', icon: Focus, tip: '영역 밖을 어둡게' },
-		{ id: 'rect', label: '사각형', key: 'R', icon: Square, tip: 'Shift: 정사각형' },
-		{ id: 'ellipse', label: '타원', key: 'O', icon: Circle, tip: 'Shift: 원' },
-		{ id: 'arrow', label: '화살표', key: 'A', icon: MoveUpRight, tip: 'Shift: 45° 단위' },
-		{ id: 'line', label: '선', key: 'L', icon: Minus, tip: 'Shift: 45° 단위' },
-		{ id: 'pen', label: '펜', key: 'P', icon: Pencil, tip: '자유 곡선' },
-		{ id: 'highlight', label: '형광펜', key: 'H', icon: Highlighter, tip: '밑의 글자가 비치는 형광펜' },
-		{ id: 'text', label: '텍스트', key: 'T', icon: Type, tip: '클릭한 곳에 바로 입력 · 더블클릭으로 고치기' },
-		{ id: 'step', label: '번호', key: 'N', icon: ListOrdered, tip: '클릭할 때마다 ① ② ③ 순서 번호' },
-		{ id: 'zoom', label: '돋보기', key: 'Z', icon: ScanSearch, tip: '끈 영역을 옆에 크게 보여 주기 · 렌즈와 원본 영역을 따로 옮길 수 있음' }
-	];
-	const KEY_TOOL = Object.fromEntries(TOOLS.map((t) => [t.key.toLowerCase(), t.id]));
-	const LABEL: Record<ObjType, string> = Object.fromEntries(TOOLS.filter((t) => t.id !== 'select' && t.id !== 'crop').map((t) => [t.id, t.label])) as Record<ObjType, string>;
-
-	// ── 스타일 컨트롤 ──
-	type Ctl = 'color' | 'width' | 'fill' | 'round' | 'block' | 'radius' | 'redactColor' | 'dim' | 'size' | 'bg' | 'outline' | 'stepSize' | 'hlColor' | 'hlWidth' | 'zoomK' | 'shape';
-	const CTLS: Record<ObjType, Ctl[]> = {
-		mosaic: ['block'],
-		blur: ['radius'],
-		redact: ['redactColor'],
-		spotlight: ['dim'],
-		rect: ['color', 'width', 'fill', 'round'],
-		ellipse: ['color', 'width', 'fill'],
-		arrow: ['color', 'width'],
-		line: ['color', 'width'],
-		pen: ['color', 'width'],
-		highlight: ['hlColor', 'hlWidth'],
-		text: ['color', 'size', 'bg', 'outline'],
-		step: ['color', 'stepSize'],
-		zoom: ['color', 'width', 'zoomK', 'shape']
-	};
-	const OBJKEY: Record<Ctl, string> = { color: 'color', width: 'width', fill: 'fill', round: 'round', block: 'block', radius: 'radius', redactColor: 'color', dim: 'dim', size: 'size', bg: 'bg', outline: 'outline', stepSize: 'size', hlColor: 'color', hlWidth: 'width', zoomK: 'k', shape: 'shape' };
-	type Style = { color: string; width: number; fill: Fill; round: boolean; block: number; radius: number; redactColor: string; dim: number; size: number; bg: boolean; outline: boolean; stepSize: number; hlColor: string; hlWidth: number; zoomK: number; shape: D.ZoomShape };
-	let style = $state<Style>({ color: '#ef4444', width: 4, fill: 'none', round: true, block: 12, radius: 8, redactColor: '#000000', dim: 0.55, size: 32, bg: false, outline: true, stepSize: 18, hlColor: '#facc15', hlWidth: 20, zoomK: 2, shape: 'rect' });
-	const PALETTE = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#ffffff', '#000000'];
+	let style = $state<Style>({ ...DEFAULT_STYLE });
 
 	// ── 문서 · 기록 ──
 	let base = $state.raw<ImageBitmap | null>(null);
@@ -100,7 +47,7 @@
 		if (t !== 'select') sel = [];
 	}
 	let adjust = $state<Adjust>({ ...NO_ADJUST });
-	let format = $state<'image/png' | 'image/jpeg' | 'image/webp'>('image/png');
+	let format = $state<Format>('image/png');
 	let quality = $state(0.92);
 	let loadError = $state('');
 	let nextId = 1;
@@ -131,7 +78,9 @@
 	}
 
 	let shown = $derived(live ?? doc);
-	let baseCanvas = $derived(base ? D.renderBase(base, shown.geo) : null);
+	// 객체를 끄는 동안 shown 은 매번 바뀌지만 geo 는 그대로다: geo 가 바뀔 때만 기본 그림을 다시 만든다
+	let shownGeo = $derived(shown.geo);
+	let baseCanvas = $derived(base ? D.renderBase(base, shownGeo) : null);
 	let W = $derived(baseCanvas?.width ?? 0);
 	let H = $derived(baseCanvas?.height ?? 0);
 
@@ -210,8 +159,6 @@
 			}
 			srcBlob = file;
 			srcName = name;
-			found = null;
-			arError = '';
 			base = bmp;
 			doc = { geo: [], objs: [] };
 			past = [];
@@ -566,11 +513,6 @@
 
 	// ── 키보드 ──
 	let showKeys = $state(false);
-	let keysDialog = $state<HTMLDialogElement>();
-	$effect(() => {
-		if (showKeys) keysDialog?.showModal();
-		else keysDialog?.close();
-	});
 
 	onMount(() => {
 		const typing = (t: EventTarget | null) => !!(t as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
@@ -677,23 +619,6 @@
 		};
 	});
 
-	// ── 크기 조절 ──
-	let resizeW = $state(0);
-	let resizeH = $state(0);
-	let keepRatio = $state(true);
-	$effect(() => {
-		resizeW = W;
-		resizeH = H;
-	});
-	function setResizeW(v: number) {
-		resizeW = v;
-		if (keepRatio && W) resizeH = Math.max(1, Math.round((v * H) / W));
-	}
-	function setResizeH(v: number) {
-		resizeH = v;
-		if (keepRatio && H) resizeW = Math.max(1, Math.round((v * W) / H));
-	}
-
 	// ── 저장 ──
 	let exportInfo = $state('');
 	function output(fillBg: string | null) {
@@ -703,14 +628,10 @@
 		if (!baseCanvas) return;
 		commitText();
 		const out = output(format === 'image/jpeg' ? '#ffffff' : null);
-		const blob = await new Promise<Blob | null>((res) => out.toBlob(res, format, format === 'image/png' ? undefined : quality));
+		const blob = await canvasToBlob(out, format, format === 'image/png' ? undefined : quality);
 		if (!blob) return;
 		exportInfo = `${formatBytes(blob.size)} · ${out.width}×${out.height}`;
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = `${fileName}-edited.${format.split('/')[1].replace('jpeg', 'jpg')}`;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+		saveBlob(blob, `${fileName}-edited.${format.split('/')[1].replace('jpeg', 'jpg')}`);
 	}
 	let canCopy = $state(false);
 	onMount(() => (canCopy = window.isSecureContext && 'ClipboardItem' in window));
@@ -738,7 +659,7 @@
 	}
 	/** 지금 모습(자르기·주석 포함) 그대로 배경 제거 탭으로 */
 	async function sendToBg() {
-		const blob = await new Promise<Blob | null>((res) => output(null).toBlob(res, 'image/png'));
+		const blob = await canvasToBlob(output(null));
 		if (!blob || !bgPanel) return;
 		await bgPanel.load(blob, fileName);
 		setTab('bg');
@@ -746,7 +667,7 @@
 	let copied = $state(false);
 	async function copyImage() {
 		if (!baseCanvas || !canCopy) return;
-		const blob = await new Promise<Blob | null>((res) => output(null).toBlob(res, 'image/png'));
+		const blob = await canvasToBlob(output(null));
 		if (!blob) return;
 		await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
 		copied = true;
@@ -810,105 +731,31 @@
 		commitText();
 		await saveNow();
 		base = null;
-		found = null;
 		saved = autosave ? await loadSession().catch(() => null) : null;
 	}
 
-	// ── 민감정보 자동 가리기 (OCR → 민감정보 규칙 → 가리기 객체) ──
-	const ocr = new OcrEngine();
-	onMount(() => () => ocr.dispose());
-	type CoverStyle = 'redact' | 'mosaic' | 'blur';
-	const AR_KINDS = KINDS.filter((k) => k.kind !== 'custom');
-	let arKinds = $state<Kind[]>([...defaultKinds()].filter((k) => k !== 'custom'));
-	let arCustom = $state('');
-	let arCover = $state<CoverStyle>('redact');
-	let arPhase = $state<'idle' | 'download' | 'prepare' | 'run'>('idle');
-	let arProgress = $state<Progress>({ loaded: 0, total: 0 });
-	let arRun = $state({ done: 0, total: 0 });
-	let arError = $state('');
-	let arCached = $state(false);
-	let arAbort: AbortController | null = null;
-	let found = $state.raw<{ label: string; value: string; ids: number[] }[] | null>(null);
-	let arLines = $state(0);
-	onMount(() => {
-		ocrModelsCached().then((v) => (arCached = v));
-	});
-	const MB = (n: number) => `${(n / 1048576).toFixed(1)}MB`;
+	// ── 민감정보 자동 가리기: 패널이 찾은 사각형으로 가리기 객체를 만든다 ──
 	const MASK_TYPES = new Set<ObjType>(['redact', 'mosaic', 'blur']);
-	const covers = (a: Rect, b: Rect) => a.x <= b.x && a.y <= b.y && a.x + a.w >= b.x + b.w && a.y + a.h >= b.y + b.h;
-
-	async function autoRedact() {
-		if (!baseCanvas || arPhase !== 'idle') return;
-		commitText();
-		arError = '';
-		const startBase = base;
-		const startGeo = doc.geo;
-		const w = W;
-		const h = H;
-		try {
-			arAbort = new AbortController();
-			await ocr.prepare({ phase: (p) => (arPhase = p), progress: (p) => (arProgress = p), warn: (m) => (arError = m) }, arAbort.signal);
-			arCached = true;
-			arPhase = 'run';
-			arRun = { done: 0, total: 0 };
-			const r = await ocr.run(await createImageBitmap(baseCanvas), false, (done, total) => (arRun = { done, total }));
-			if (base !== startBase || doc.geo !== startGeo) throw new Error('찾는 동안 이미지를 자르거나 돌려서 결과를 버렸습니다. 다시 눌러 주세요.');
-			arLines = r.lines.length;
-			const custom = arCustom.split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
-			const kinds = new Set<Kind>([...arKinds, ...(custom.length ? (['custom'] as Kind[]) : [])]);
-			const hits = findInImage(r.pieces, { kinds, custom }, w, h);
-			// 이미 가린 자리는 또 만들지 않는다 (다시 눌러도 겹치지 않게)
-			const masks = doc.objs.filter((o): o is Extract<Obj, { t: 'redact' | 'mosaic' | 'blur' }> => MASK_TYPES.has(o.t));
-			const added: Extract<Obj, { t: 'redact' | 'mosaic' | 'blur' }>[] = [];
-			const list = hits.map((hit) => {
-				const ids: number[] = [];
-				for (const rect of hit.rects) {
-					const old = masks.find((m) => covers(m.r, rect)) ?? added.find((m) => covers(m.r, rect));
-					if (old) {
-						ids.push(old.id);
-						continue;
-					}
-					const id = nextId++;
-					added.push(arCover === 'mosaic' ? { id, t: 'mosaic', r: rect, block: style.block } : arCover === 'blur' ? { id, t: 'blur', r: rect, radius: style.radius } : { id, t: 'redact', r: rect, color: style.redactColor });
-					ids.push(id);
-				}
-				return { label: hit.label, value: hit.value, ids };
-			});
-			if (added.length) commit({ ...doc, objs: [...doc.objs, ...added] });
-			found = list;
-			setTool('select');
-			sel = added.map((o) => o.id);
-		} catch (e) {
-			arError = (e as Error)?.name === 'AbortError' ? '다운로드를 취소했습니다.' : (e as Error).message;
-		} finally {
-			arPhase = 'idle';
-			arAbort = null;
-		}
+	type MaskObj = Extract<Obj, { t: 'redact' | 'mosaic' | 'blur' }>;
+	function applyRedactions(hits: ImageHit[], cover: CoverStyle): number[][] {
+		// 이미 가린 자리는 또 만들지 않는다 (다시 눌러도 겹치지 않게)
+		const masks = doc.objs.filter((o): o is MaskObj => MASK_TYPES.has(o.t));
+		const added: MaskObj[] = [];
+		const ids = hits.map((hit) =>
+			hit.rects.map((r) => {
+				const old = masks.find((m) => mostlyCovers(m.r, r)) ?? added.find((m) => mostlyCovers(m.r, r));
+				if (old) return old.id;
+				const id = nextId++;
+				added.push(cover === 'mosaic' ? { id, t: 'mosaic', r, block: style.block } : cover === 'blur' ? { id, t: 'blur', r, radius: style.radius } : { id, t: 'redact', r, color: style.redactColor });
+				return id;
+			})
+		);
+		if (added.length) commit({ ...doc, objs: [...doc.objs, ...added] });
+		setTool('select');
+		sel = added.map((o) => o.id);
+		return ids;
 	}
-	const short = (v: string) => (v.length > 28 ? v.slice(0, 26) + '…' : v).replace(/\s+/g, ' ');
-
-	const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
-	const MOD = mac ? '⌘' : 'Ctrl';
-	const KEYS: [string, string][] = [
-		['V C M B X S R O A L P H T N Z', '도구 바꾸기 (버튼에 적힌 글자)'],
-		['돋보기(Z): 렌즈 / 원본 영역 끌기', '그 부분만 옮기기 (둘 다 옮기려면 방향키)'],
-		['Shift + 끌기', '정사각형·원, 45° 선, 이동 방향 고정, 비율 유지'],
-		['Delete / Backspace', '선택한 객체 지우기'],
-		['방향키 (Shift: 10px)', '선택한 객체 옮기기'],
-		['[ / ]', '굵기·크기 줄이기 / 키우기'],
-		['Enter · 더블클릭', '텍스트 고치기 (입력 중 Enter: 완료, Shift+Enter: 줄바꿈)'],
-		['Esc', '그리기 취소 → 선택 해제 → 선택 도구'],
-		[`${MOD}+Z / ${MOD}+Shift+Z`, '실행 취소 / 다시 실행'],
-		[`${MOD}+A`, '객체 모두 선택'],
-		[`${MOD}+D · ${MOD}+C → ${MOD}+V`, '복제 · 객체 복사·붙여넣기'],
-		[`${MOD}+] / ${MOD}+[`, '앞으로 / 뒤로 (Shift: 맨 앞 / 맨 뒤)'],
-		[`${MOD}+ + / ${MOD}+ - / ${MOD}+0 / ${MOD}+1`, '확대 / 축소 / 화면에 맞춤 / 100%'],
-		[`${MOD}+휠`, '커서 위치 기준 확대·축소'],
-		['Space + 끌기 · 가운데 버튼', '화면 이동'],
-		[`${MOD}+S / ${MOD}+Shift+C`, '다운로드 / 이미지 클립보드 복사'],
-		[`${MOD}+V`, '이미지 붙여넣기 (새로 열기)'],
-		['?', '이 도움말']
-	];
+	const redactSource = () => (baseCanvas && base ? { canvas: baseCanvas, stamp: [base, doc.geo] } : null);
 
 	let marquee = $derived(drag?.mode === 'marquee' ? D.dragRect(drag.start, drag.now, false) : null);
 	let cropPreview = $derived(drag?.mode === 'crop' ? D.dragRect(drag.start, drag.now, false, cropRatio ?? undefined) : null);
@@ -1012,7 +859,7 @@
 					{#if c === 'color' || c === 'hlColor' || c === 'redactColor'}
 						<div class="flex items-center gap-1.5">
 							<input type="color" value={getCtl(c)} oninput={(e) => setCtl(c, e.currentTarget.value)} class="h-7 w-8 cursor-pointer" aria-label="색" />
-							{#each c === 'hlColor' ? ['#facc15', '#4ade80', '#60a5fa', '#f472b6', '#fb923c'] : PALETTE as p (p)}
+							{#each c === 'hlColor' ? HL_PALETTE : PALETTE as p (p)}
 								<button
 									class="h-5 w-5 rounded-full border {getCtl(c) === p ? 'ring-primary ring-2 ring-offset-1' : 'border-base-300'}"
 									style="background:{p}"
@@ -1154,118 +1001,10 @@
 		</div>
 
 		<div class="space-y-4">
-			<section class="panel mb-0" aria-labelledby="ar-h" id="auto-redact">
-				<div class="card-body gap-2 p-4">
-					<h2 id="ar-h" class="text-sm font-semibold">민감정보 자동 가리기</h2>
-					<p class="text-base-content/70 text-xs">글자를 읽어 이메일·전화·주민번호·카드번호·IP·토큰·키·비밀번호 값을 찾아 가립니다. 브라우저 안에서만 처리합니다.</p>
-					<details class="text-xs">
-						<summary class="cursor-pointer">찾을 항목 · 가리는 방식</summary>
-						<div class="mt-2 grid grid-cols-1 gap-1">
-							{#each AR_KINDS as k (k.kind)}
-								<label class="flex items-center gap-1" title={k.hint}>
-									<input type="checkbox" class="checkbox checkbox-xs" checked={arKinds.includes(k.kind)} onchange={(e) => (arKinds = e.currentTarget.checked ? [...arKinds, k.kind] : arKinds.filter((x) => x !== k.kind))} />
-									{k.label}
-								</label>
-							{/each}
-						</div>
-						<label class="mt-2 block">직접 넣은 말 (쉼표로 구분: 회사·서버·사람 이름 등)
-							<input class="input input-xs mt-1 w-full" bind:value={arCustom} placeholder="예: 우리회사, prod-db-01" />
-						</label>
-						<div class="join mt-2 w-full" role="group" aria-label="가리는 방식">
-							{#each [['redact', '가리기'], ['mosaic', '모자이크'], ['blur', '블러']] as [v, l] (v)}
-								<button class="btn btn-xs join-item flex-1 {arCover === v ? 'btn-neutral' : ''}" aria-pressed={arCover === v} onclick={() => (arCover = v as CoverStyle)}>{l}</button>
-							{/each}
-						</div>
-					</details>
-					{#if arPhase === 'download'}
-						<div class="flex items-center gap-2 text-xs" aria-live="polite">
-							<progress class="progress progress-primary flex-1" value={arProgress.loaded} max={arProgress.total}></progress>
-							<span>{MB(arProgress.loaded)} / {MB(arProgress.total)}</span>
-							<button class="btn btn-xs btn-ghost" onclick={() => arAbort?.abort()}>취소</button>
-						</div>
-					{:else if arPhase !== 'idle'}
-						<p class="text-xs" aria-live="polite">{arPhase === 'prepare' ? '모델 준비 중…' : arRun.total ? `글자 읽는 중… ${arRun.done} / ${arRun.total}` : '글자 영역 찾는 중…'}</p>
-					{:else}
-						<button class="btn btn-sm" id="auto-redact-run" onclick={autoRedact}>{arCached ? '찾아서 가리기' : `모델 받고 찾기 (${MB(OCR_TOTAL)}, 처음 한 번)`}</button>
-					{/if}
-					{#if arError}<p role="alert" class="text-error text-xs">{arError}</p>{/if}
-					{#if found}
-						{#if found.length}
-							<p class="text-xs" id="auto-redact-summary">{found.length}개를 찾아 가렸습니다. 빠진 곳이 없는지 꼭 확인하세요.</p>
-							<ul class="max-h-40 overflow-auto text-xs">
-								{#each found as f, i (i)}
-									<li>
-										<button class="hover:bg-base-200 w-full truncate rounded px-1 py-0.5 text-left" onclick={() => (sel = f.ids.filter((id) => doc.objs.some((o) => o.id === id)))} title="이 객체 선택">
-											<span class="badge badge-ghost badge-xs mr-1">{f.label}</span><span class="font-mono">{short(f.value)}</span>
-										</button>
-									</li>
-								{/each}
-							</ul>
-						{:else}
-							<p class="text-xs" id="auto-redact-summary">찾은 민감정보가 없습니다 (읽은 글자 {arLines}줄). 글자가 작거나 흐리면 못 읽을 수 있습니다.</p>
-						{/if}
-					{/if}
-				</div>
-			</section>
-
-			<section class="panel mb-0">
-				<div class="card-body gap-2 p-4">
-					<h2 class="text-sm font-semibold">저장</h2>
-					<p class="text-base-content/70 text-xs" id="img-info">{W}×{H}px · 원본 {formatBytes(fileSize)}</p>
-					<div class="join w-full">
-						{#each [['image/png', 'PNG'], ['image/jpeg', 'JPG'], ['image/webp', 'WebP']] as [v, l] (v)}
-							<button class="btn btn-xs join-item flex-1 {format === v ? 'btn-neutral' : ''}" aria-pressed={format === v} onclick={() => (format = v as typeof format)}>{l}</button>
-						{/each}
-					</div>
-					{#if format !== 'image/png'}
-						<label class="flex items-center gap-2 text-xs">품질 <input type="range" min="0.3" max="1" step="0.01" class="range range-xs flex-1" bind:value={quality} /> <span class="font-mono">{Math.round(quality * 100)}</span></label>
-					{/if}
-					<button class="btn btn-primary btn-sm" onclick={download} title="{MOD}+S">다운로드</button>
-					{#if canCopy}<button class="btn btn-sm" onclick={copyImage} title="{MOD}+Shift+C">{copied ? '✓ 복사됨' : '클립보드에 복사'}</button>{/if}
-					{#if exportInfo}<p class="text-base-content/70 export-info text-xs">저장됨: {exportInfo}</p>{/if}
-					<p class="text-base-content/70 text-xs">EXIF(촬영 위치·기기 정보)는 저장 파일에 포함되지 않습니다.</p>
-					<label class="flex items-center gap-1 text-xs" title="원본 이미지와 편집 내용을 이 브라우저(IndexedDB)에만 저장합니다. 서버로 보내지 않습니다. 끄면 저장본도 지웁니다.">
-						<input type="checkbox" class="checkbox checkbox-xs" id="autosave" checked={autosave} onchange={(e) => toggleAutosave(e.currentTarget.checked)} /> 자동 저장 (이 브라우저에만, 닫아도 이어서 편집)
-					</label>
-					{#if saveError}<p class="text-warning text-xs">{saveError}</p>{/if}
-				</div>
-			</section>
-
-			<section class="panel mb-0">
-				<div class="card-body gap-2 p-4">
-					<h2 class="text-sm font-semibold">크기</h2>
-					<div class="flex items-center gap-1 text-xs">
-						<input type="number" min="1" class="input input-xs w-20" value={resizeW} oninput={(e) => setResizeW(+e.currentTarget.value)} aria-label="너비" id="resize-w" />
-						×
-						<input type="number" min="1" class="input input-xs w-20" value={resizeH} oninput={(e) => setResizeH(+e.currentTarget.value)} aria-label="높이" id="resize-h" />
-						px
-					</div>
-					<div class="flex flex-wrap gap-1">
-						{#each [25, 50, 75] as pc (pc)}
-							<button class="btn btn-xs btn-ghost border-base-300" onclick={() => setResizeW(Math.round((W * pc) / 100))}>{pc}%</button>
-						{/each}
-						<label class="ml-auto flex items-center gap-1 text-xs"><input type="checkbox" class="checkbox checkbox-xs" bind:checked={keepRatio} /> 비율 유지</label>
-					</div>
-					<button class="btn btn-xs" disabled={!resizeW || !resizeH || (resizeW === W && resizeH === H)} onclick={() => geo({ t: 'resize', w: resizeW, h: resizeH })} id="resize-apply">크기 바꾸기</button>
-				</div>
-			</section>
-
-			<section class="panel mb-0">
-				<div class="card-body gap-2 p-4">
-					<h2 class="text-sm font-semibold">보정</h2>
-					{#each [['brightness', '밝기'], ['contrast', '대비'], ['saturate', '채도']] as [k, l] (k)}
-						<label class="flex items-center gap-2 text-xs">
-							<span class="w-8">{l}</span>
-							<input type="range" min="0" max="200" class="range range-xs flex-1" bind:value={adjust[k as 'brightness']} />
-							<span class="w-9 text-right font-mono">{adjust[k as 'brightness']}%</span>
-						</label>
-					{/each}
-					<div class="flex items-center justify-between">
-						<label class="flex items-center gap-1 text-xs"><input type="checkbox" class="checkbox checkbox-xs" bind:checked={adjust.grayscale} /> 흑백</label>
-						<button class="btn btn-xs btn-ghost" onclick={() => (adjust = { ...NO_ADJUST })}>초기화</button>
-					</div>
-				</div>
-			</section>
+			<AutoRedactPanel image={base} source={redactSource} onapply={applyRedactions} onselect={(ids) => (sel = ids.filter((id) => doc.objs.some((o) => o.id === id)))} />
+			<ExportPanel {W} {H} {fileSize} bind:format bind:quality {exportInfo} {canCopy} {copied} {autosave} {saveError} ondownload={download} oncopy={copyImage} onautosave={toggleAutosave} />
+			<ResizePanel {W} {H} onresize={(w, h) => geo({ t: 'resize', w, h })} />
+			<AdjustPanel bind:adjust />
 
 			{#if doc.objs.length}
 				<section class="panel mb-0">
@@ -1290,19 +1029,6 @@
 		</div>
 	</div>
 
-	<dialog class="modal" bind:this={keysDialog} onclose={() => (showKeys = false)} aria-labelledby="keys-title">
-		<div class="modal-box max-w-xl">
-			<h2 class="mb-3 text-lg font-semibold" id="keys-title">단축키</h2>
-			<table class="table table-sm">
-				<tbody>
-					{#each KEYS as [k, d] (k)}
-						<tr><td class="font-mono text-xs whitespace-nowrap">{k}</td><td class="text-sm">{d}</td></tr>
-					{/each}
-				</tbody>
-			</table>
-			<div class="modal-action"><button class="btn btn-sm" onclick={() => (showKeys = false)}>닫기</button></div>
-		</div>
-		<form method="dialog" class="modal-backdrop"><button aria-label="닫기">닫기</button></form>
-	</dialog>
+	<ShortcutsDialog bind:open={showKeys} />
 {/if}
 </div>

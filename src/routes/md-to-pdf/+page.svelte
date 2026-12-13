@@ -12,6 +12,7 @@
 	import { renderMermaid, MERMAID_START, EXAMPLES } from '#lib/mermaid.js';
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
+	import { saveFile } from '#lib/download.js';
 
 	const marked = new Marked(
 		{ gfm: true, breaks: false },
@@ -176,11 +177,7 @@ flowchart LR
 		// iframe 본문에는 mermaid가 SVG로 그려져 있다
 		const body = frame?.contentDocument?.body.innerHTML ?? html;
 		const doc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${body}</body></html>`;
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([doc], { type: 'text/html' }));
-		a.download = `${filename || 'document'}.html`;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+		saveFile(doc, `${filename || 'document'}.html`, 'text/html');
 	}
 
 	async function onfiles([f]: File[]) {

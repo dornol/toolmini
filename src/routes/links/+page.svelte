@@ -12,6 +12,7 @@
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
 	import Search from '@lucide/svelte/icons/search';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
+	import { saveFile } from '#lib/download.js';
 
 	// ── 내 링크 · 숨김 ──
 	let custom = $state<LinkItem[]>([]);
@@ -104,13 +105,7 @@
 		backupDialog.showModal();
 	}
 
-	function downloadBackup() {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([backupText], { type: 'application/json' }));
-		a.download = 'toolmini-links.json';
-		a.click();
-		URL.revokeObjectURL(a.href);
-	}
+	const downloadBackup = () => saveFile(backupText, 'toolmini-links.json', 'application/json');
 
 	async function importFile(e: Event) {
 		const file = (e.currentTarget as HTMLInputElement).files?.[0];

@@ -23,6 +23,7 @@
 	import Upload from '@lucide/svelte/icons/upload';
 	import Download from '@lucide/svelte/icons/download';
 	import Settings from '@lucide/svelte/icons/settings';
+	import { saveFile } from '#lib/download.js';
 
 	let ws = $state<Workspace>(B.emptyWorkspace());
 	let loaded = $state(false);
@@ -257,13 +258,7 @@
 
 	// ── 내보내기 ──
 	let withSecrets = $state(false);
-	function download(name: string, text: string) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
+	const download = (name: string, text: string) => saveFile(text, name, 'application/json');
 	const fileName = (s: string) => s.replace(/[\\/:*?"<>|]+/g, '_').trim() || 'export';
 	function resetSample() {
 		if (!confirm('지금 저장된 모음과 환경을 모두 지우고 예시로 되돌릴까요?')) return;

@@ -9,6 +9,7 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import Dices from '@lucide/svelte/icons/dices';
 	import Download from '@lucide/svelte/icons/download';
+	import { saveFile } from '#lib/download.js';
 
 	const STORE = 'fakedata-state';
 	const MAX_ROWS = 100000;
@@ -140,11 +141,7 @@
 	const EXT: Record<Out, [string, string]> = { preview: ['', ''], json: ['json', 'application/json'], jsonl: ['jsonl', 'application/x-ndjson'], csv: ['csv', 'text/csv'], sql: ['sql', 'application/sql'] };
 	function download() {
 		const [ext, type] = EXT[out];
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
-		a.download = `${(table.trim() || 'sample').replace(/[^\w가-힣.-]+/g, '_')}.${ext}`;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+		saveFile(text, `${(table.trim() || 'sample').replace(/[^\w가-힣.-]+/g, '_')}.${ext}`, `${type};charset=utf-8`);
 	}
 	const fmtSize = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(1)} MB`);
 	const bytes = $derived(new Blob([text]).size);

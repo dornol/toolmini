@@ -19,17 +19,12 @@
 		type QrMatrix
 	} from '#lib/qr.js';
 	import type { ReadResult } from 'zxing-wasm/reader';
+	import { saveBlob, saveFile } from '#lib/download.js';
 
 	type Tab = 'qr' | 'barcode' | 'read';
 	let tab = $state<Tab>('qr');
 
-	function download(href: string, name: string) {
-		const a = document.createElement('a');
-		a.href = href;
-		a.download = name;
-		a.click();
-	}
-	const svgUrl = (svg: string) => URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+	const saveSvg = (svg: string, name: string) => saveFile(svg, name, 'image/svg+xml');
 
 	// ── QR ───────────────────────────────────────
 	type Kind = 'text' | 'wifi' | 'vcard' | 'email' | 'tel' | 'sms';
@@ -116,11 +111,11 @@
 	}
 
 	function downloadPng() {
-		canvas?.toBlob((b) => b && download(URL.createObjectURL(b), 'qrcode.png'));
+		canvas?.toBlob((b) => b && saveBlob(b, 'qrcode.png'));
 	}
 	function downloadSvg() {
 		if (!qr?.ok) return;
-		download(svgUrl(qrToSvg(qr.m, { margin, fg, bg, transparent }, logo ? { href: logo.href, ratio: logoRatio } : undefined)), 'qrcode.svg');
+		saveSvg(qrToSvg(qr.m, { margin, fg, bg, transparent }, logo ? { href: logo.href, ratio: logoRatio } : undefined), 'qrcode.svg');
 	}
 
 	// ── 바코드 (bwip-js, 탭을 열 때 불러옴) ────────────
@@ -196,10 +191,10 @@
 	});
 
 	function bcPng() {
-		bcCanvas?.toBlob((b) => b && download(URL.createObjectURL(b), `${symId}.png`));
+		bcCanvas?.toBlob((b) => b && saveBlob(b, `${symId}.png`));
 	}
 	function bcSvg() {
-		if (bwip) download(svgUrl(bwip.toSVG(bcOpts)), `${symId}.svg`);
+		if (bwip) saveSvg(bwip.toSVG(bcOpts), `${symId}.svg`);
 	}
 
 	// ── 읽기 (zxing-wasm, 필요할 때 불러옴) ─────────────

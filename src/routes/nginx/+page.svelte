@@ -2,6 +2,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as N from '#lib/nginx.js';
 	import Download from '@lucide/svelte/icons/download';
+	import { saveFile } from '#lib/download.js';
 
 	let o = $state<N.NginxOptions>({ ...N.DEFAULTS, domains: [...N.DEFAULTS.domains], upstreams: [...N.DEFAULTS.upstreams] });
 	let domainsText = $state(N.DEFAULTS.domains.join(' '));
@@ -22,13 +23,7 @@
 	const checks = $derived(N.checks(o));
 	const fileName = $derived(N.fileName(o.name));
 
-	function download() {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([conf], { type: 'text/plain;charset=utf-8' }));
-		a.download = fileName;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
+	const download = () => saveFile(conf, fileName, 'text/plain;charset=utf-8');
 </script>
 
 <h1 class="page-title">nginx 설정 만들기</h1>

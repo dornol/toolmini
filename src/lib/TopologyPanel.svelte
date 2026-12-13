@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as T from '#lib/topology.js';
 	import type { GNode, GEdge, Placed, NodeKind } from '#lib/topology.js';
+	import { saveFile } from '#lib/download.js';
 
 	/** docker 페이지의 다른 탭(run → compose, compose → K8s)에서도 채운다 */
 	let { text = $bindable('') }: { text?: string } = $props();
@@ -117,12 +118,7 @@
 		});
 		clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
 		clone.setAttribute('style', `background:${cs.backgroundColor}`);
-		const blob = new Blob([clone.outerHTML], { type: 'image/svg+xml' });
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = `${g?.kind ?? 'topology'}.svg`;
-		a.click();
-		URL.revokeObjectURL(a.href);
+		saveFile(clone.outerHTML, `${g?.kind ?? 'topology'}.svg`, 'image/svg+xml');
 	}
 </script>
 

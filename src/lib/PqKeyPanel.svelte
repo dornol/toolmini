@@ -2,6 +2,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { generatePqKey, signTest, kemTest, sizes, findAlg, type Family, type PqKey } from '#lib/pq.js';
 	import { bytesToBase64, formatBytes } from '#lib/utils.js';
+	import { saveFile } from '#lib/download.js';
 
 	const FAMILIES: { value: Family; title: string; std: string; desc: string }[] = [
 		{ value: 'ML-DSA', title: 'ML-DSA', std: 'FIPS 204 · Dilithium', desc: '전자서명. 일반적인 용도의 1순위 권장' },
@@ -109,13 +110,7 @@
 		];
 	});
 
-	function download(o: Out) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([o.text], { type: 'application/octet-stream' }));
-		a.download = o.filename!;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
+	const download = (o: Out) => saveFile(o.text, o.filename!);
 </script>
 
 

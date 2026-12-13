@@ -3,45 +3,39 @@
  * (Cache API는 http 같은 비보안 컨텍스트에서 막혀 있지만 IndexedDB는 동작한다)
  */
 import { sha256 } from '@noble/hashes/sha2.js';
+import { idbStore } from './idb.js';
 
-const DB = 'toolmini-models';
-const STORE = 'files';
+const store = idbStore('toolmini-models', 'files');
 
-function open(): Promise<IDBDatabase> {
-	return new Promise((res, rej) => {
-		const req = indexedDB.open(DB, 1);
-		req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-		req.onsuccess = () => res(req.result);
-		req.onerror = () => rej(req.error);
-	});
-}
-
-function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-	return open().then(
-		(db) =>
-			new Promise<T>((res, rej) => {
-				const t = db.transaction(STORE, mode);
-				const req = fn(t.objectStore(STORE));
-				t.oncomplete = () => {
-					db.close();
-					res(req.result);
-				};
-				t.onerror = t.onabort = () => {
-					db.close();
-					rej(t.error ?? req.error);
-				};
-			})
-	);
-}
-
-export const getModel = (key: string) => tx<ArrayBuffer | undefined>('readonly', (s) => s.get(key));
-export const putModel = (key: string, data: ArrayBuffer) => tx('readwrite', (s) => s.put(data, key));
-export const deleteModel = (key: string) => tx('readwrite', (s) => s.delete(key));
-export const listModels = () => tx<IDBValidKey[]>('readonly', (s) => s.getAllKeys()).then((k) => k.map(String));
+export const getModel = (key: string) => store.get<ArrayBuffer>(key);
+export const putModel = (key: string, data: ArrayBuffer) => store.put(key, data);
+export const deleteModel = (key: string) => store.delete(key);
+export const listModels = () => store.keys().then((k) => k.map(String));
 
 export const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 
 export type Progress = { loaded: number; total: number };
+
+/** 커밋을 고정한 주소와 SHA-256 으로 받는 모델 파일 하나 */
+export type ModelFile = { id: string; url: string; sha256: string; size: number };
+export type EnsureHooks = {
+	/** 저장본이 없어 받기 시작할 때 */
+	downloading?: () => void;
+	progress?: (p: Progress) => void;
+	/** 받았지만 저장하지 못했을 때 (다음에 다시 받아야 함). 받은 모델은 그대로 돌려준다 */
+	saveFailed?: (message: string) => void;
+	signal?: AbortSignal;
+};
+
+/** 저장해 둔 모델을 꺼내고, 없으면 받아서(SHA-256 확인) 저장한다 */
+export async function ensureModel(m: ModelFile, h: EnsureHooks = {}): Promise<ArrayBuffer> {
+	const saved = await getModel(m.id).catch(() => undefined);
+	if (saved) return saved;
+	h.downloading?.();
+	const data = await download(m.url, m.sha256, m.size, (p) => h.progress?.(p), h.signal);
+	await putModel(m.id, data).catch(() => h.saveFailed?.('모델을 저장하지 못했습니다 (저장 공간 부족 등). 다음에 다시 받아야 합니다.'));
+	return data;
+}
 
 /** 진행률을 알리며 내려받고, SHA-256이 다르면 거부한다 (CDN 변조·손상 방지) */
 export async function download(url: string, expectedSha256: string, expectedSize: number, onProgress: (p: Progress) => void, signal?: AbortSignal): Promise<ArrayBuffer> {

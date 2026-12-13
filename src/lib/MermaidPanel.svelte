@@ -2,6 +2,7 @@
 	// Mermaid 다이어그램 편집기: 고치는 대로 그려 보고 SVG·PNG 로 저장하거나 Markdown 문서에 넣는다.
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { EXAMPLES, renderMermaid, withInit, errorLine, sizedSvg } from '#lib/mermaid.js';
+	import { saveBlob, saveFile, canvasToBlob } from '#lib/download.js';
 
 	let {
 		code = $bindable(EXAMPLES[0].code),
@@ -45,16 +46,9 @@
 	// mermaid 는 init 지시문을 떼고 줄을 세므로 그대로 쓴다
 	const errLine = $derived(error ? errorLine(error) : null);
 
-	function save(blob: Blob, name: string) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-	}
 	const kind = $derived(/^\s*(?:%%\{[\s\S]*?\}%%\s*)?(\w+)/.exec(code)?.[1] ?? 'diagram');
 	function saveSvg() {
-		save(new Blob([sizedSvg(svg).svg], { type: 'image/svg+xml' }), `${kind}.svg`);
+		saveFile(sizedSvg(svg).svg, `${kind}.svg`, 'image/svg+xml');
 	}
 	/** PNG: 캔버스가 오염되지 않게 HTML 글상자(foreignObject) 없이 다시 그린 뒤 2배로 */
 	async function savePng() {
@@ -73,9 +67,9 @@
 			g.fillStyle = theme === 'dark' ? '#1f2020' : '#ffffff';
 			g.fillRect(0, 0, c.width, c.height);
 			g.drawImage(img, 0, 0, s.width, s.height);
-			const blob = await new Promise<Blob | null>((res) => c.toBlob(res, 'image/png'));
+			const blob = await canvasToBlob(c);
 			if (!blob) throw new Error('PNG 를 만들지 못했습니다');
-			save(blob, `${kind}.png`);
+			saveBlob(blob, `${kind}.png`);
 		} catch (e) {
 			error = 'PNG 저장 실패: ' + (e instanceof Error ? e.message : String(e));
 		} finally {

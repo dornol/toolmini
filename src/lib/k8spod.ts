@@ -1,6 +1,7 @@
 // kubectl get pods / describe pod / get events / logs 출력 → 파드마다 왜 안 뜨는지.
 // CrashLoopBackOff(종료 코드별), OOMKilled(JVM -Xmx 와 limit 비교), ImagePullBackOff(이름·태그·인증·rate limit·플랫폼),
 // Pending(CPU·메모리·노드 선택·taint·PVC), ConfigMap·Secret 없음, 마운트 실패, probe 실패, init 컨테이너, Evicted.
+import { labeler, replacer, ipv4Like } from './masker';
 
 export type PodRow = { ns?: string; name: string; ready: string; status: string; restarts: string; age: string; node?: string; n: number };
 export type Event = { type: string; reason: string; age: string; from: string; message: string; object?: string; n: number };
@@ -474,22 +475,15 @@ function probeCauses(msg: string, probe: string | undefined, kind: 'liveness' | 
 
 /** IP·노드 이름·레지스트리 주소·네임스페이스를 예시 값으로 바꾸는 함수 (붙여 넣은 글 전체에서 찾은 값만) */
 export function makeMasker(text: string): (s: string) => string {
-	const map = new Map<string, string>();
-	const n = { host: 0, ip: 0, node: 0, reg: 0, user: 0 };
-	const add = (v: string | undefined, kind: keyof typeof n) => {
-		if (!v || map.has(v) || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|<none>|docker\.io|ghcr\.io|quay\.io|registry\.k8s\.io|gcr\.io)$/.test(v)) return;
-		n[kind]++;
-		map.set(v, kind === 'host' ? `host${n.host}.example` : kind === 'ip' ? `192.0.2.${n.ip}` : kind === 'node' ? `worker${n.node}` : kind === 'reg' ? `registry${n.reg}.example` : `user${n.user}`);
-	};
+	const { map, add } = labeler(
+		{ host: (n) => `host${n}.example`, ip: (n) => `192.0.2.${n}`, node: (n) => `worker${n}`, reg: (n) => `registry${n}.example`, user: (n) => `user${n}` },
+		/^(localhost|127\.0\.0\.1|0\.0\.0\.0|<none>|docker\.io|ghcr\.io|quay\.io|registry\.k8s\.io|gcr\.io)$/
+	);
 	for (const m of text.matchAll(/^Node:\s+([\w.-]+)/gm)) if (m[1] !== '<none>') add(m[1], 'node');
 	for (const m of text.matchAll(/assigned [\w-]+\/[\w.-]+ to ([\w.-]+)/g)) add(m[1], 'node');
 	for (const m of text.matchAll(/(?:Image|image)[:\s]+"?([a-z0-9][\w-]*(?:\.[\w-]+)+(?::\d+)?)\//g)) add(m[1], 'reg');
 	for (const m of text.matchAll(/https?:\/\/([a-z0-9][\w-]*(?:\.[\w-]+)+)/gi)) if (/[a-z]/i.test(m[1]) && !/kubernetes\.io|docker\.com|example\.(com|org)$/.test(m[1])) add(m[1], 'host');
 	for (const m of text.matchAll(/\/(?:home|Users)\/([^/\s'"\]]+)/g)) add(m[1], 'user');
-	for (const m of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) add(m[0], 'ip');
-	const keys = [...map.keys()].sort((a, b) => b.length - a.length);
-	if (!keys.length) return (s) => s;
-	const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const re = new RegExp(keys.map((k) => `(?<![\\w.-])${esc(k)}(?![\\w-]|\\.[\\w])`).join('|'), 'g');
-	return (s) => s.replace(re, (x) => map.get(x) ?? x);
+	for (const m of ipv4Like(text)) add(m[0], 'ip');
+	return replacer(map);
 }

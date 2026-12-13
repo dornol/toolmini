@@ -7,6 +7,7 @@
 	import JsonNode, { type TreeCtx } from '#lib/JsonNode.svelte';
 	import { parseJson, formatJson, stats, pathKey, nestedJson, tryUnescape, JsonError, type JNode, type ParseResult } from '#lib/json.js';
 	import { formatBytes } from '#lib/utils.js';
+	import { saveFile } from '#lib/download.js';
 
 	const SAMPLE = `{
   "id": 1234567890123456789,
@@ -150,14 +151,7 @@
 	function useNested() {
 		if (rootNested) input = formatJson(rootNested, { indent: '  ', sortKeys: false, asciiOnly: false });
 	}
-	function download() {
-		const blob = new Blob([text], { type: 'application/json' });
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(blob);
-		a.download = 'formatted.json';
-		a.click();
-		URL.revokeObjectURL(a.href);
-	}
+	const download = () => saveFile(text, 'formatted.json', 'application/json');
 	let escaped = $derived(text ? JSON.stringify(formatJson(root!, { indent: '', sortKeys, asciiOnly })) : '');
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)

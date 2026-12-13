@@ -8,6 +8,7 @@
 	import { openPdf, buildPdf, imageDoc, imageKind, parseRanges, chunks, rangeLabel, outName, PdfPasswordError, type ImageFit, type PageRef } from '#lib/pdf.js';
 	import { openThumbDoc, closeThumbDoc, renderThumb } from '#lib/pdfthumb.js';
 	import type { PDFDocument } from '@cantoo/pdf-lib';
+	import { saveFile, canvasToBlob } from '#lib/download.js';
 
 	type Source = { id: string; name: string; size: number; kind: 'pdf' | 'image'; doc: PDFDocument; pages: number; sizes: [number, number][]; encrypted: boolean; imageUrl?: string };
 	type Item = PageRef & { uid: number };
@@ -92,7 +93,7 @@
 		c.height = bmp.height;
 		c.getContext('2d')!.drawImage(bmp, 0, 0);
 		bmp.close();
-		const b = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/png'));
+		const b = await canvasToBlob(c);
 		if (!b) throw new Error('그림을 바꾸지 못했습니다');
 		return new Uint8Array(await b.arrayBuffer());
 	}
@@ -210,13 +211,7 @@
 
 	// ── 받기 ──
 	const docs = () => new Map(sources.map((s) => [s.id, s.doc]));
-	function save(bytes: Uint8Array, name: string) {
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }));
-		a.download = name;
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-	}
+	const save = (bytes: Uint8Array, name: string) => saveFile(bytes as BlobPart, name, 'application/pdf');
 	async function run(fn: () => Promise<void>) {
 		busy = true;
 		status = '';

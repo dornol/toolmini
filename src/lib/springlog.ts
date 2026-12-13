@@ -5,6 +5,7 @@
 
 import { parseTraces, causeChain, type Exc } from './jvmtrace';
 import { javaOfMajor } from './javaver';
+import { labeler, replacer, ipv4Like, WORD } from './masker';
 
 export type StageId = 'jvm' | 'config' | 'define' | 'webinit' | 'data' | 'beans' | 'webstart' | 'ready';
 /** ok: 통과, fail: 실패, none: 로그에 흔적 없음(이 앱에 없거나 로그 수준 때문에 안 보임), unreached: 도달하지 못함, stopped: 여기서 로그가 끝남 */
@@ -957,13 +958,7 @@ export function parseStartup(text: string): StartupReport {
 // ── 가리기 ──
 
 export function makeMasker(text: string): (s: string) => string {
-	const map = new Map<string, string>();
-	const n = { host: 0, ip: 0, user: 0, pw: 0 };
-	const add = (v: string | undefined, kind: keyof typeof n) => {
-		if (!v || map.has(v) || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|::1|root|sa|SA)$/.test(v)) return;
-		n[kind]++;
-		map.set(v, kind === 'host' ? `host${n.host}.example` : kind === 'ip' ? `192.0.2.${n.ip}` : kind === 'user' ? `user${n.user}` : '****');
-	};
+	const { map, add } = labeler({ host: (n) => `host${n}.example`, ip: (n) => `192.0.2.${n}`, user: (n) => `user${n}`, pw: () => '****' }, /^(localhost|127\.0\.0\.1|0\.0\.0\.0|::1|root|sa|SA)$/);
 	for (const m of text.matchAll(/jdbc:\w+:(?:\w+:)?(?:\/\/|@|thin:@\/?\/?)?([A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9])/g)) if (/[A-Za-z]/.test(m[1]) && /\./.test(m[1])) add(m[1], 'host');
 	for (const m of text.matchAll(/Connection to ([A-Za-z0-9][A-Za-z0-9.-]*[A-Za-z0-9]):\d+ refused/g)) if (/[A-Za-z]/.test(m[1])) add(m[1], 'host');
 	for (const m of text.matchAll(/UnknownHostException: ([A-Za-z0-9][A-Za-z0-9.-]*)/g)) add(m[1], 'host');
@@ -972,10 +967,6 @@ export function makeMasker(text: string): (s: string) => string {
 	for (const m of text.matchAll(/started by (\S+) in/g)) add(m[1], 'user');
 	for (const m of text.matchAll(/\/(?:home|Users)\/([^/\s'"\]]+)/g)) add(m[1], 'user');
 	for (const m of text.matchAll(/(?:password|passwd|secret|token)\s*[=:]\s*([^\s,'"]+)/gi)) add(m[1], 'pw');
-	for (const m of text.matchAll(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g)) add(m[0], 'ip');
-	const keys = [...map.keys()].sort((a, b) => b.length - a.length);
-	if (!keys.length) return (s) => s;
-	const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const re = new RegExp(keys.map((k) => (/^\w/.test(k) ? `(?<![\\w.-])${esc(k)}(?![\\w-]|\\.[\\w])` : esc(k))).join('|'), 'g');
-	return (s) => s.replace(re, (x) => map.get(x) ?? x);
+	for (const m of ipv4Like(text)) add(m[0], 'ip');
+	return replacer(map, { ...WORD, wordStartOnly: true });
 }
