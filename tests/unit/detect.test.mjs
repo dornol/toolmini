@@ -39,6 +39,10 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	expectTop(files('k8s', /\.txt$/), 'k8s');
 	expectTop(files('build', /\.txt$/), 'build');
 	expectTop(files('histo', /\.txt$/), 'heap-histo');
+	expectTop([...files('sshkey/keys', /^(?!fingerprints|rsa-pkcs8$)/), 'sshkey/authorized_keys', 'sshkey/known_hosts', 'sshkey/known_hosts-hashed', 'sshkey/config/config'], 'ssh');
+	expectTop(['sshkey/keys/rsa-pkcs8'], 'ssh', 3);
+	assert.equal(detect(read('sshkey/config/config'))[0].target, 'config');
+	assert.equal(detect(read('sshkey/keys/ed25519'))[0].target, 'key');
 });
 
 t('Java 버전 오류는 스택트레이스와 JAR 검사', () => {

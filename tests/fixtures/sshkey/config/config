@@ -1,0 +1,36 @@
+# 시험용 ~/.ssh/config
+Host bastion
+    HostName bastion.example.test
+    User ops
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519
+
+Host app-* !app-legacy
+    User deploy
+    ProxyJump bastion
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/deploy_ed25519
+
+Host app-legacy
+    HostName 192.0.2.50
+    User root
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+
+Host git.example.test
+    User git
+    IdentityFile ~/.ssh/github_ed25519
+    StrictHostKeyChecking accept-new
+
+Match host db-*.example.test
+    User dba
+    LocalForward 15432 localhost:5432
+
+Host *
+    User nobody
+    ServerAliveInterval 30
+    ForwardAgent yes
+    IdentityFile ~/.ssh/id_rsa
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%r@%h:%p
+    ControlPersist 10m

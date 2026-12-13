@@ -1,0 +1,17 @@
+ecdsa-pem.pub	256 SHA256:BCLSeZmD8j17MEtGGjSeGfrnCmw4MA5D6I/QrTah2T0 test@example.test-ecdsa-pem (ECDSA)	MD5:3a:bb:15:ed:df:3d:93:41:c2:b5:f5:87:d5:eb:13:8a
+ecdsa256.pub	256 SHA256:WyZJbwCpqZN1KP4bj1Y0LwBV7OY45jzkJoQzkdhrU30 test@example.test-ecdsa256 (ECDSA)	MD5:f9:73:a2:d0:6d:20:32:96:ca:4f:a5:fc:09:11:b7:fd
+ecdsa384.pub	384 SHA256:Wr/IcxeGcIc27rQiIOQt/O+twJuZulSsDDf+1G6c2hY test@example.test-ecdsa384 (ECDSA)	MD5:5f:8c:11:19:e8:99:b9:de:ce:da:2c:dd:5d:0d:41:58
+ecdsa521.pub	521 SHA256:xGR0sAHQArXCZvS8rtjoq5TFtbDr5Lgz8WRP0DdGBy8 test@example.test-ecdsa521 (ECDSA)	MD5:b8:20:22:17:c4:3d:1e:bf:db:b2:81:ed:17:f3:7e:3f
+ed25519-enc.pub	256 SHA256:Fr06KGamnihG/2FJKvCwIkJaL3M1m1VHtz/7EpqX+BE test@example.test-ed25519-enc (ED25519)	MD5:80:28:68:02:d9:c8:b6:b3:87:80:91:ea:6e:7d:57:00
+ed25519-pkcs8.pub	256 SHA256:8z3XdlIxKIF6ScfjeL4R39n762EH6e9z3p9cWI7/zsA test@example.test-ed25519-pkcs8 (ED25519)	MD5:49:60:b9:ba:42:9d:a6:a4:12:88:f4:a4:a1:18:cb:57
+ed25519-putty.pub		
+ed25519.pub	256 SHA256:PXrWSWAyuwXkYpwy5mfbGOXXe5rHVZux5UtMphlFFEI test@example.test-ed25519 (ED25519)	MD5:5c:d1:61:71:40:bb:ea:0e:c4:de:f4:a2:25:10:ab:7c
+rsa-enc.pub	3072 SHA256:IpzJOr1grWDx3sce7AzbfH8avh1FypxnyJ4gVpahtPc test@example.test-rsa-enc (RSA)	MD5:60:a4:79:33:c5:55:ae:5c:f4:06:a0:0e:c5:d4:47:53
+rsa-pem-enc.pub	2048 SHA256:L5nD0gBYDGYkzLSmskrZ9Fo/yXQ4HfD/ZXoYs2W7Ur4 test@example.test-rsa-pem-enc (RSA)	MD5:48:56:2e:d7:87:95:d9:7e:e6:7d:62:4b:cb:09:61:bb
+rsa-pem.pub	2048 SHA256:tpQT9wrOSGoLdK5z3LvAZ4MCEgmWqt7WD7WmS9jcODc test@example.test-rsa-pem (RSA)	MD5:76:03:a3:18:33:47:ed:84:11:d2:ef:95:32:9b:c2:93
+rsa-pkcs8.pub	2048 SHA256:tu1o+MQC7HDQXrifW3+I/UsvFcjxtB3ULb0ep4LZd1o test@example.test-rsa-pkcs8 (RSA)	MD5:0b:e9:18:95:d6:be:12:28:60:05:04:0b:fc:6b:12:16
+rsa1024.pub	1024 SHA256:RGKxX4soj/iiuB0Cx9+pjAdpN1QdCp5TwitjqRRLZvE test@example.test-rsa1024 (RSA)	MD5:8e:b3:3e:2c:1f:19:19:20:3a:ca:ee:12:af:f2:58:b1
+rsa2048-rfc4716.pub		
+rsa2048.pub	2048 SHA256:ymEOIx1iCyIF0Ymm84/iHweJCCw+z9ElYEkA5vCDriY test@example.test-rsa2048 (RSA)	MD5:d3:2e:b3:f1:40:ef:3b:42:0d:0a:36:3f:0b:04:b2:ba
+rsa4096.pub	4096 SHA256:4Kku/HkUr3LrE2rjXDvtoNMQwzRiagSv+ZPR5ZGFQcI test@example.test-rsa4096 (RSA)	MD5:8d:79:1d:8e:36:97:88:f7:29:d7:94:93:35:7b:85:27
+# OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.9 29 Sep 2026

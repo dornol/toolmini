@@ -104,6 +104,17 @@ const RULES: Rule[] = [
 			add({ slug: 'jwt', target: 'sign', score: 40, reason: 'PEM 키 (JWT 서명·검증)', note: '서명 탭' });
 		}
 	},
+	({ t, lines }, add) => {
+		// SSH 키·authorized_keys·known_hosts·config
+		const keyLines = count(lines, /^(\S+\s+)?(ssh-(ed25519|rsa|dss)|ecdsa-sha2-nistp\d+|sk-[\w-]+@openssh\.com) AAAA[A-Za-z0-9+/]/, 500);
+		if (/-----BEGIN OPENSSH PRIVATE KEY-----|^PuTTY-User-Key-File-\d+:/m.test(t)) add({ slug: 'ssh', target: 'key', score: 95, reason: /PuTTY/.test(t) ? 'PuTTY .ppk 키' : 'OpenSSH 개인키', note: '키 탭' });
+		else if (/-----BEGIN (RSA|EC) PRIVATE KEY-----/.test(t)) add({ slug: 'ssh', target: 'key', score: 65, reason: 'PEM 개인키 (SSH 키 형식·지문)', note: '키 탭' });
+		else if (/-----BEGIN PRIVATE KEY-----/.test(t)) add({ slug: 'ssh', target: 'key', score: 45, reason: 'PKCS#8 개인키 (SSH 키로 쓰는 경우)', note: '키 탭' });
+		if (/---- BEGIN SSH2 PUBLIC KEY ----/.test(t)) add({ slug: 'ssh', target: 'key', score: 93, reason: 'SSH2(RFC4716) 공개키', note: '키 탭' });
+		else if (keyLines) add({ slug: 'ssh', target: 'key', score: 94, reason: /^\|1\||^@(cert-authority|revoked)/m.test(t) ? 'known_hosts' : keyLines > 1 ? `SSH 공개키 ${keyLines}줄 (authorized_keys)` : 'SSH 공개키', note: '키 탭' });
+		const cfgKeys = count(lines, /^\s+(HostName|User|Port|IdentityFile|ProxyJump|ProxyCommand|IdentitiesOnly|ForwardAgent|ServerAliveInterval)\s/i, 500);
+		if (/^\s*(Host|Match)\s+\S/im.test(t) && cfgKeys >= 1) add({ slug: 'ssh', target: 'config', score: 92, reason: `ssh config (Host 블록, 옵션 ${cfgKeys}줄)`, note: 'config 탭' });
+	},
 
 	// ── 명령·설정 ──
 	({ t }, add) => {
