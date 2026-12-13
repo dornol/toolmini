@@ -2,6 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import type { Component } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
+	import ImageConvertPanel from '#lib/ImageConvertPanel.svelte';
 	import { formatBytes } from '#lib/utils.js';
 	import { finalize, cssFilter, NO_ADJUST, FONT, type Adjust } from '#lib/image-ops.js';
 	import * as D from '#lib/image-doc.js';
@@ -549,7 +550,7 @@
 	onMount(() => {
 		const typing = (t: EventTarget | null) => !!(t as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
 		const onKey = (e: KeyboardEvent) => {
-			if (!base || typing(e.target) || showKeys) return;
+			if (tab !== 'edit' || !base || typing(e.target) || showKeys) return;
 			const mod = e.metaKey || e.ctrlKey;
 			const k = e.key.toLowerCase();
 			if (mod) {
@@ -622,7 +623,7 @@
 			}
 		};
 		const onPaste = (e: ClipboardEvent) => {
-			if (typing(e.target)) return;
+			if (tab !== 'edit' || typing(e.target)) return;
 			const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/'));
 			if (f) {
 				e.preventDefault();
@@ -635,7 +636,7 @@
 			}
 		};
 		const onWheel = (e: WheelEvent) => {
-			if (!(e.ctrlKey || e.metaKey) || !base) return;
+			if (tab !== 'edit' || !(e.ctrlKey || e.metaKey) || !base) return;
 			e.preventDefault();
 			zoomStep(e.deltaY < 0 ? 1 : -1, { cx: e.clientX, cy: e.clientY });
 		};
@@ -688,6 +689,25 @@
 	}
 	let canCopy = $state(false);
 	onMount(() => (canCopy = window.isSecureContext && 'ClipboardItem' in window));
+
+	/** 편집 / 여러 장 변환 (예전 /image-convert) */
+	let tab = $state<'edit' | 'convert'>('edit');
+	onMount(() => {
+		if (new URLSearchParams(location.search).get('tab') === 'convert') tab = 'convert';
+	});
+	function setTab(t: 'edit' | 'convert') {
+		tab = t;
+		const u = new URL(location.href);
+		if (t === 'convert') u.searchParams.set('tab', 'convert');
+		else u.searchParams.delete('tab');
+		history.replaceState(history.state, '', u);
+	}
+	function editFromConvert(f: File) {
+		if (!base || !doc.objs.length || confirm('지금 편집 중인 이미지를 이 이미지로 바꿀까요?')) {
+			load(f, f.name);
+			setTab('edit');
+		}
+	}
 	let copied = $state(false);
 	async function copyImage() {
 		if (!baseCanvas || !canCopy) return;
@@ -726,20 +746,31 @@
 	const sizeOf = (r: Rect) => `${Math.round(r.w)}×${Math.round(r.h)}`;
 </script>
 
-<h1 class="page-title">이미지 편집</h1>
+<h1 class="page-title">이미지 편집 · 변환</h1>
 <p class="page-lead">
-	스크린샷의 민감 정보를 모자이크·블러·가리기로 처리하고, 도형·화살표·텍스트·번호로 표시합니다. 그린 뒤에도 골라서 옮기고 고칠 수 있습니다. <kbd class="kbd kbd-sm">?</kbd> 로 단축키를 볼 수 있습니다.
+	스크린샷의 민감 정보를 모자이크·블러·가리기로 처리하고, 도형·화살표·텍스트·번호로 표시합니다. 그린 뒤에도 골라서 옮기고 고칠 수 있습니다. <strong>여러 장 변환</strong> 탭에서는 여러 이미지를 PNG·JPG·WebP 로 바꾸고 크기를 맞춥니다. <kbd class="kbd kbd-sm">?</kbd> 로 단축키를 볼 수 있습니다.
 </p>
 
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" id="tab-edit" aria-selected={tab === 'edit'} class="tab" class:tab-active={tab === 'edit'} onclick={() => setTab('edit')}>편집 · 가리기</button>
+	<button role="tab" id="tab-convert" aria-selected={tab === 'convert'} class="tab" class:tab-active={tab === 'convert'} onclick={() => setTab('convert')}>여러 장 변환 · 크기</button>
+</div>
+
+<!-- 탭을 바꿔도 편집 중인 그림·변환 목록을 잃지 않도록 숨기기만 한다 -->
+<div class:hidden={tab !== 'convert'}>
+	<ImageConvertPanel onedit={editFromConvert} />
+</div>
+<div class:hidden={tab !== 'edit'}>
+
 {#if !base}
-	<section class="panel">
+	<section class="panel rounded-tl-none">
 		<div class="card-body">
 			<DropZone onfiles={(f) => load(f[0], f[0].name)} accept="image/*" label="이미지를 끌어다 놓거나 클릭해서 선택 · Ctrl/⌘+V로 붙여넣기" />
 			{#if loadError}<div role="alert" class="alert alert-error alert-soft text-sm">{loadError}</div>{/if}
 		</div>
 	</section>
 {:else}
-	<section class="panel mb-3">
+	<section class="panel rounded-tl-none mb-3">
 		<div class="card-body gap-2 px-3 py-3">
 			<div class="flex flex-wrap items-center gap-2">
 				<div class="flex flex-wrap gap-1" role="toolbar" aria-label="도구">
@@ -1017,3 +1048,4 @@
 		<form method="dialog" class="modal-backdrop"><button aria-label="닫기">닫기</button></form>
 	</dialog>
 {/if}
+</div>

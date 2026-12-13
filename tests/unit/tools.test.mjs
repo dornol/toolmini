@@ -1,0 +1,33 @@
+import { it } from 'vitest';
+// 도구 목록(tools.ts)과 라우트가 맞는지, 합친 도구의 예전 주소가 새 탭으로 가는지
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const root = new URL('../../', import.meta.url).pathname;
+const src = fs.readFileSync(root + 'src/lib/tools.ts', 'utf8');
+const slugs = [...src.matchAll(/^\t\{ slug: '([^']+)'/gm)].map((m) => m[1]);
+
+it('도구마다 페이지가 있고 slug 가 겹치지 않는다', () => {
+	assert.ok(slugs.length > 40);
+	assert.equal(new Set(slugs).size, slugs.length);
+	for (const s of slugs) assert.ok(fs.existsSync(`${root}src/routes/${s}/+page.svelte`), s);
+});
+
+it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮겨 간다', () => {
+	const moved = {
+		'pq-keypair': '../keypair/?type=pq',
+		'image-convert': '../image-edit/?tab=convert',
+		jq: '../json/?tab=jq'
+	};
+	for (const [old, to] of Object.entries(moved)) {
+		assert.ok(!slugs.includes(old), old);
+		const page = fs.readFileSync(`${root}src/routes/${old}/+page.svelte`, 'utf8');
+		assert.match(page, /<Redirect to="([^"]+)"/);
+		assert.equal(page.match(/<Redirect to="([^"]+)"/)[1], to);
+		const target = to.match(/^\.\.\/([^/]+)\//)[1];
+		assert.ok(slugs.includes(target), target);
+	}
+	// 새 페이지가 그 쿼리를 읽는다
+	assert.match(fs.readFileSync(root + 'src/routes/keypair/+page.svelte', 'utf8'), /get\('type'\) === 'pq'/);
+	assert.match(fs.readFileSync(root + 'src/routes/image-edit/+page.svelte', 'utf8'), /get\('tab'\) === 'convert'/);
+	assert.match(fs.readFileSync(root + 'src/routes/json/+page.svelte', 'utf8'), /get\('tab'\) === 'jq' \|\| h\.has\('jq'\)/);
+});

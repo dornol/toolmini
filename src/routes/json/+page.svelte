@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
+	import JqPanel from '#lib/JqPanel.svelte';
+	import { SAMPLE_JSON } from '#lib/jqrun.js';
+	import { onMount } from 'svelte';
 	import JsonNode, { type TreeCtx } from '#lib/JsonNode.svelte';
 	import { parseJson, formatJson, stats, pathKey, nestedJson, tryUnescape, JsonError, type JNode, type ParseResult } from '#lib/json.js';
 	import { formatBytes } from '#lib/utils.js';
@@ -160,14 +163,44 @@
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('json', (h) => {
 		input = h.text;
+		setTab(h.target === 'jq' ? 'jq' : 'format');
 	});
+
+	/** 포맷·트리 / jq·JSONPath (예전 /jq). 입력은 같이 쓴다 */
+	let tab = $state<'format' | 'jq'>('format');
+	onMount(() => {
+		const h = new URLSearchParams(location.hash.slice(1));
+		if (new URLSearchParams(location.search).get('tab') === 'jq' || h.has('jq') || h.has('path')) setTab('jq');
+	});
+	function setTab(t: 'format' | 'jq') {
+		// 손대지 않은 예제 그대로면 jq 에 맞는 예시 데이터로 바꾼다
+		if (t === 'jq' && input === SAMPLE) input = SAMPLE_JSON;
+		tab = t;
+		const u = new URL(location.href);
+		if (t === 'jq') u.searchParams.set('tab', 'jq');
+		else u.searchParams.delete('tab');
+		history.replaceState(history.state, '', u);
+	}
 </script>
 
-<h1 class="page-title">JSON 포매터</h1>
-<p class="page-lead">붙여넣은 JSON을 정렬하고 트리로 접고 펼쳐 봅니다. 2^53을 넘는 큰 숫자(Java long ID 등)도 원문 그대로 유지합니다.</p>
+<h1 class="page-title">JSON 포매터 · jq</h1>
+<p class="page-lead">
+	붙여넣은 JSON을 정렬하고 트리로 접고 펼쳐 봅니다. 2^53을 넘는 큰 숫자(Java long ID 등)도 원문 그대로 유지합니다. <strong>jq · JSONPath</strong> 탭에서는 같은 JSON 에 식을 돌려 값을 뽑습니다. 데이터는 브라우저 밖으로 나가지 않습니다.
+</p>
+
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" id="tab-format" aria-selected={tab === 'format'} class="tab" class:tab-active={tab === 'format'} onclick={() => setTab('format')}>포맷 · 트리</button>
+	<button role="tab" id="tab-jq" aria-selected={tab === 'jq'} class="tab" class:tab-active={tab === 'jq'} onclick={() => setTab('jq')}>jq · JSONPath</button>
+</div>
+
+<div class:hidden={tab !== 'jq'}>
+	<JqPanel bind:input active={tab === 'jq'} />
+</div>
+
+<div class:hidden={tab !== 'format'}>
 
 <div class="grid gap-4 xl:grid-cols-2">
-	<section class="panel mb-0">
+	<section class="panel mb-0 rounded-tl-none">
 		<div class="card-body">
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 class="card-title text-base">입력</h2>
@@ -288,4 +321,5 @@
 			{/if}
 		</div>
 	</section>
+</div>
 </div>

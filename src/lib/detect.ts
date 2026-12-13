@@ -266,13 +266,13 @@ const RULES: Rule[] = [
 		if (!jsonOk) {
 			// JSON 줄 여러 개 (NDJSON)
 			const ls = t.trim().split('\n').slice(0, 20);
-			if (ls.length >= 2 && ls.every((l) => /^\{.*\}\s*$/.test(l))) add({ slug: 'jq', score: 45, reason: 'JSON 줄 여러 개 (NDJSON)' });
+			if (ls.length >= 2 && ls.every((l) => /^\{.*\}\s*$/.test(l))) add({ slug: 'json', target: 'jq', score: 45, reason: 'JSON 줄 여러 개 (NDJSON, jq -s)', note: 'jq 탭' });
 			else if (/^\s*[[{]/.test(t) && /"\s*:/.test(t.slice(0, 500))) add({ slug: 'json', score: 60, reason: 'JSON 처럼 보이지만 문법 오류 (위치 표시·고치기)' });
 			return;
 		}
 		const big = t.length > 300 || (typeof json === 'object' && json !== null && Object.keys(json).length > 5);
 		add({ slug: 'json', score: 62, reason: '올바른 JSON (정렬·접기·검증)' });
-		add({ slug: 'jq', score: big ? 50 : 40, reason: 'JSON 에서 값 뽑기 (jq·JSONPath)' });
+		add({ slug: 'json', target: 'jq', score: big ? 50 : 40, reason: 'JSON 에서 값 뽑기 (jq·JSONPath)', note: 'jq 탭' });
 		add({ slug: 'yaml', score: 30, reason: 'JSON → YAML·properties' });
 	},
 	({ t, jsonOk, lines }, add) => {
@@ -309,7 +309,7 @@ export function detect(text: string, max = 4): Candidate[] {
 	}
 	// 강한 표식이 있으면 일반 JSON·YAML 후보는 내린다 (예: OpenAPI JSON 을 JSON 포매터보다 먼저)
 	const top = Math.max(0, ...out.map((c) => c.score));
-	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'jq' || c.slug === 'yaml' || c.slug === 'md-to-pdf') && c.score < 80) c.score = Math.min(c.score, 45);
+	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'md-to-pdf') && c.score < 80) c.score = Math.min(c.score, 45);
 	const tls = out.find((c) => c.slug === 'tls');
 	const x509 = out.find((c) => c.slug === 'x509');
 	if (tls && x509 && tls.score >= 90) {
@@ -317,8 +317,12 @@ export function detect(text: string, max = 4): Candidate[] {
 		x509.reason = 's_client 출력 안의 인증서 (따로 자세히 보기)';
 	}
 	out.sort((a, b) => b.score - a.score);
+	// 같은 도구라도 탭이 다르면 따로 (JSON 포매터 / jq 탭)
 	const seen = new Set<string>();
-	const uniq = out.filter((c) => !seen.has(c.slug) && seen.add(c.slug));
+	const uniq = out.filter((c) => {
+		const k = `${c.slug}#${c.target ?? ''}`;
+		return !seen.has(k) && seen.add(k);
+	});
 	if (!uniq.length && one && one.length <= 200) uniq.push({ slug: 'text', score: 25, reason: '짧은 글 (대소문자·바이트 수·보이지 않는 문자)' });
 	return uniq.slice(0, max);
 }

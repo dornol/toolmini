@@ -10,8 +10,7 @@
 |------|------|-----------|
 | `/password-hash` | bcrypt · Argon2id/i/d · scrypt · PBKDF2(Django) · crypt `$1$` `$5$` `$6$` `$apr1$` · `{SHA}` 생성 / 형식 자동 감지 검증 | bcryptjs, hash-wasm |
 | `/password` | 비밀번호 생성기 (길이·문자 종류, 엔트로피 표시, 대량 생성) | - |
-| `/keypair` | RSA · ECDSA · Ed25519 · X25519 → PEM / OpenSSH / JWK | WebCrypto |
-| `/pq-keypair` | ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트 | @noble/post-quantum |
+| `/keypair` | 비대칭키 생성기. RSA · ECDSA · Ed25519 · X25519 → PEM / OpenSSH / JWK (WebCrypto). **양자내성 (PQC)** 탭: ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트 (예전 `/pq-keypair` 는 이 탭으로 이동) | WebCrypto, @noble/post-quantum |
 | `/hash` | MD5, SHA-1/2/3, Keccak, BLAKE2/3, RIPEMD, SM3, Whirlpool, CRC32, xxHash64 + HMAC, 파일 해시, 해시 비교 | hash-wasm |
 | `/aes` | AES-GCM/CBC/CTR/ECB, ChaCha20-Poly1305 · `openssl enc` 호환 비밀번호 암호화 (PBKDF2 / EVP_BytesToKey) | @noble/ciphers, @noble/hashes |
 | `/jasypt` | Jasypt(StandardPBEStringEncryptor) 호환 암호화·복호화: jasypt-spring-boot 6.x(AES-256, 반복 210,000)·3.x~5.x(AES-256, 반복 1,000)·2.x 이하(PBEWithMD5AndDES) 기본값 외 15개 알고리즘, IV·반복·base64/hex, ENC(...) 풀기·DEC(...) 암호화 설정 파일 일괄 변환, 알고리즘·반복 수 추정, Spring 설정·CLI 명령 | @noble/hashes, @noble/ciphers |
@@ -26,8 +25,7 @@
 | `/ascii` | ASCII 표(제어 문자 이름·이스케이프·Ctrl 키, Latin-1·Windows-1252 차이와 깨진 글자), 문자 ↔ 10진·16진·`\u`·`&#x;`·`%XX` 변환과 되돌리기, 키보드 key·code·keyCode·IME 조합 확인 | - |
 | `/bytes` | 문자열·정수·실수·타임스탬프 ↔ 바이트, 엔디안, hex/Base64/Java `byte[]`, 역해석, hex dump | - |
 | `/protobuf` | Protobuf 디코더: .proto 없이 16진수·Base64 바이트를 필드 트리로 (varint → uint·int·sint·bool, i32/i64 → fixed·sfixed·float·double, len → 문자열·중첩 메시지·packed·바이트, proto2 그룹), protoc --decode_raw 와 같은 출력(무작위 400개 비교 일치), gRPC·gRPC-Web 프레임 벗기기, 필드 바이트 위치 | - |
-| `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기 | - |
-| `/jq` | jq · JSONPath: 진짜 jq(1.8.2, WebAssembly — 처음 쓸 때 0.9MB 내려받음)로 식 실행(-r·-c·-s·-S·-n·-R), 자주 쓰는 식, jq 명령줄 복사·링크 공유. JSONPath 는 RFC 9535 직접 구현(공식 적합성 시험 753/753), 값과 정규화 경로, 오류 위치 표시 | jq-wasm |
+| `/json` | JSON 포매터: 접는 트리·검색·경로 복사, 정렬/압축/키 정렬, 큰 숫자·중복 키 보존, 주석·후행 쉼표 허용, 이스케이프된 JSON 풀기. **jq · JSONPath** 탭(같은 입력): 진짜 jq(1.8.2, WebAssembly — 처음 쓸 때 0.9MB 내려받음)로 식 실행(-r·-c·-s·-S·-n·-R), 자주 쓰는 식, jq 명령줄 복사·링크 공유. JSONPath 는 RFC 9535 직접 구현(공식 적합성 시험 753/753), 값과 정규화 경로, 오류 위치 표시 (예전 `/jq` 는 이 탭으로, `#jq=` 링크도 그대로 열림) | jq-wasm |
 | `/hwp` | 한글 문서: HWP 5.0 · HWPX(· HWP 3.0) 보기와 내용 꺼내기. **원본 보기**: rhwp(Rust → WebAssembly, MIT)로 쪽을 SVG 로 그려 원본에 가깝게(표 테두리·배경색·글꼴 크기·머리말·덧말), 화면 가까운 쪽만 그림, 폭 맞춤/실제 크기, 인쇄 · PDF로 저장. 엔진이 커서(약 29MB, gzip 11MB) 이 탭에서 버튼을 눌렀을 때만 받고 워커에서 돌린다. 배포용(복사·인쇄 제한) 문서는 원본 보기로 볼 수만 있다(선택·복사·인쇄 막음). 수식은 한컴 수식 글꼴(HyhwpEQ)이 없으면 네모로 보인다. **꺼내기**: unhwp(약 2MB)로 간단 보기(병합 셀 포함), 텍스트·Markdown 복사·받기, 표마다 CSV(엑셀용 BOM)·엑셀 붙여넣기용 TSV·Markdown 표, 병합된 칸 값 채우기, 한 칸짜리 틀 표 거르기, 그림 받기, 문서 정보. 꺼내기의 한계(unhwp 0.25): 배포용 문서 본문, 덧말이 붙은 글, HWPX 수식·꼬리말 | @iyulab/unhwp, @rhwp/core |
 | `/regex` | 정규식 테스터 (Web Worker + 타임아웃으로 무한 백트래킹 방지), 그룹·치환·split, Java/Python 코드 | - |
 | `/diff` | 텍스트 diff (나란히/통합, 단어·글자 강조, unified patch) · JSON 구조 비교 | diff |
@@ -39,10 +37,9 @@
 | `/fakedata` | 테스트 데이터: 한글 이름·주소·휴대폰(010-0xxx)·사업자등록번호(체크섬)·이메일(example.com)·날짜·금액 등 40여 종 → 미리보기·JSON·JSON Lines·CSV(엑셀용 BOM)·SQL INSERT(MySQL·PostgreSQL·Oracle·SQL Server). CREATE TABLE 에서 컬럼 이름·타입·길이·ENUM·키를 읽어 값 종류 추론(Oracle 바이트 길이·NUMBER 정밀도 반영), NULL 비율·고유, 시드 고정, 최대 10만 행. 주민등록번호는 만들지 않음 | - |
 | `/qr` | QR(텍스트·Wi-Fi·연락처·메일·전화·SMS, 로고) · 바코드 12종(EAN·Code128·DataMatrix·PDF417 등) 생성 / 이미지에서 읽기 | qrcode, bwip-js, zxing-wasm |
 | `/md-to-pdf` | Markdown 미리보기 → 인쇄로 PDF 저장, HTML 저장, mermaid 다이어그램 | marked, highlight.js, DOMPurify, mermaid |
-| `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`) | Canvas |
+| `/image-edit` | 모자이크·블러·가리기·강조, 사각형·타원·화살표·선·펜·형광펜·텍스트·번호. 그린 뒤 선택·이동·크기 조절·스타일 변경, 비율 자르기·회전·반전·크기 바꾸기, 확대/이동, 밝기 보정, 되돌리기, 단축키(`?`). **여러 장 변환** 탭: 여러 이미지를 PNG·JPG·WebP·AVIF 로 바꾸고 크기 맞추기, 하나를 골라 편집 탭에서 열기 (예전 `/image-convert` 는 이 탭으로 이동) | Canvas |
 | `/bg-remove` | AI 배경 제거 (버튼을 눌러야 모델 다운로드, IndexedDB 저장·SHA-256 검증, Web Worker) · 투명 PNG | onnxruntime-web (ORMBG, MODNet) |
 | `/ocr` | 글자 인식: PaddleOCR PP-OCRv5 mobile(글자 영역 찾기 + 한국어·영어 인식, 합쳐 약 17MB, Apache-2.0)을 onnxruntime-web 으로 브라우저에서 실행. 붙여넣기(⌘V)·끌어놓기, 찾은 영역 표시, 줄별 확신도, 코드·로그 들여쓰기 유지, 띄어쓰기 보정. 모델은 처음 한 번 Hugging Face(커밋 고정·SHA-256 확인)에서 받아 IndexedDB 에 저장. 시험 이미지 16장 평균 문자 오류율: 스크린샷 2.5%, 사진 흉내 3.2% (Tesseract.js 는 0.9%·21%) | onnxruntime-web |
-| `/image-convert` | 이미지 포맷 변환 + 리사이즈 | Canvas |
 | `/color` | HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트 | - |
 | `/dns` | DNS-over-HTTPS 조회 (레코드·PTR·DNSSEC·Cloudflare/Google 비교·자동 대체), SPF·DMARC·DKIM 점검 | - |
 | `/curl` | curl ↔ fetch·Java HttpClient·Spring RestClient·Python requests, 크롬 Copy as cURL/fetch·HTTP 원문 읽기. **curl -v 출력 분석** 탭(`#verbose`): 요청마다(리다이렉트 한 번이 하나) 연결(새 연결·재사용·프록시 터널)·TLS·상태·Location·쿠키·Authorization 을 이어 그린 흐름과 원본 줄. 진단은 확인한 사실과 추정 원인·확인 명령을 나눠 적음: 리다이렉트 고리, -b·-c 가 없어 쿠키를 저장하지 않아 생기는 로그인 고리, 다른 호스트로 넘어가며 빠진 Authorization(→ 401), 301/302 의 POST→GET, HTTPS→HTTP, -L 없이 멈춘 3xx, HTTP 4xx·5xx(응답 서버·WWW-Authenticate·Retry-After), 프록시(환경 변수·CONNECT 거부), 시간 초과(연결 중/응답 대기/전송 중 구분)·빈 응답·HTTP/2 스트림 오류, TLS 오류는 TLS 분석기 진단. 호스트·IP·토큰·쿠키 값 가리기 | - |

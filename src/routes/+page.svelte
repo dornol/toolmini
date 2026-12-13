@@ -84,7 +84,7 @@
 		{#if pasted.trim()}
 			{#if cands.length}
 				<ul class="grid gap-2 md:grid-cols-2" aria-label="추천 도구">
-					{#each cands as c, i (c.slug)}
+					{#each cands as c, i (`${c.slug}#${c.target ?? ''}`)}
 						{@const t = bySlug(c.slug)}
 						{#if t}
 							<li>

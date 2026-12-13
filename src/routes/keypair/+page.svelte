@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
+	import PqKeyPanel from '#lib/PqKeyPanel.svelte';
 	import { generateKey, isSupported, type KeyAlg, type Curve, type GeneratedKey } from '#lib/keys.js';
 
 	const ALGS: { value: KeyAlg; label: string; desc: string }[] = [
@@ -11,6 +12,8 @@
 	];
 
 	let supported = $state(true);
+	/** 일반(WebCrypto) / 양자내성(PQC) */
+	let type = $state<'classic' | 'pq'>('classic');
 	let alg = $state<KeyAlg>('Ed25519');
 	let rsaBits = $state<2048 | 3072 | 4096>(3072);
 	let curve = $state<Curve>('P-256');
@@ -24,7 +27,15 @@
 
 	onMount(() => {
 		supported = isSupported();
+		if (new URLSearchParams(location.search).get('type') === 'pq') type = 'pq';
 	});
+	function setType(t: 'classic' | 'pq') {
+		type = t;
+		const u = new URL(location.href);
+		if (t === 'pq') u.searchParams.set('type', 'pq');
+		else u.searchParams.delete('type');
+		history.replaceState(history.state, '', u);
+	}
 
 	// 옵션을 바꾸면 이전 결과는 다른 키이므로 지운다
 	$effect(() => {
@@ -80,8 +91,18 @@
 </script>
 
 <h1 class="page-title">비대칭키 생성기</h1>
-<p class="page-lead">RSA · ECDSA · Ed25519 · X25519 키 쌍을 브라우저 WebCrypto로 생성합니다. 개인키는 어디에도 전송되지 않습니다.</p>
+<p class="page-lead">
+	RSA · ECDSA · Ed25519 · X25519 키 쌍을 브라우저 WebCrypto로, 양자내성(ML-DSA · ML-KEM · SLH-DSA) 키 쌍을 순수 JS 로 생성합니다. 개인키는 어디에도 전송되지 않습니다.
+</p>
 
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" id="tab-classic" aria-selected={type === 'classic'} class="tab" class:tab-active={type === 'classic'} onclick={() => setType('classic')}>RSA · ECDSA · Ed25519 · X25519</button>
+	<button role="tab" id="tab-pq" aria-selected={type === 'pq'} class="tab" class:tab-active={type === 'pq'} onclick={() => setType('pq')}>양자내성 (PQC)</button>
+</div>
+
+{#if type === 'pq'}
+	<PqKeyPanel />
+{:else}
 {#if !supported}
 	<div role="alert" class="alert alert-warning mb-4">
 		<span>
@@ -91,7 +112,7 @@
 	</div>
 {/if}
 
-<section class="panel">
+<section class="panel rounded-tl-none">
 	<div class="card-body">
 		<fieldset class="fieldset">
 			<legend class="fieldset-legend">알고리즘</legend>
@@ -189,4 +210,5 @@
 			{/if}
 		</div>
 	</section>
+{/if}
 {/if}

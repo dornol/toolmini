@@ -98,8 +98,8 @@ t('설정·문서', () => {
 	assert.equal(top('spring:\n  datasource:\n    url: jdbc:h2:mem:db\nserver:\n  port: 8080\n').slug, 'yaml');
 	assert.equal(top('SELECT id, name FROM users WHERE id = 1').slug, 'sql');
 	assert.equal(top('==>  Preparing: SELECT * FROM t WHERE id = ?\n==> Parameters: 1(Long)').slug, 'sql');
-	const j = slugs('{"user":{"id":1,"name":"kim"},"tags":["a","b"]}');
-	assert.deepEqual(j.slice(0, 2), ['json', 'jq']);
+	const j = detect('{"user":{"id":1,"name":"kim"},"tags":["a","b"]}').slice(0, 2);
+	assert.deepEqual(j.map((c) => `${c.slug}#${c.target ?? ''}`), ['json#', 'json#jq']);
 	assert.equal(top('{"a": 1,, }').slug, 'json');
 	assert.equal(top('# 제목\n\n본문\n\n## 소제목\n\n- 하나\n- 둘').slug, 'md-to-pdf');
 	assert.equal(top('Exception in thread "main" java.lang.IllegalStateException: boom\n\tat demo.Main.run(Main.java:10)\n\tat demo.Main.main(Main.java:5)').slug, 'stacktrace');

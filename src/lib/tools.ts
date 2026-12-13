@@ -2,7 +2,6 @@ import type { Component } from 'svelte';
 import ShieldCheck from '@lucide/svelte/icons/shield-check';
 import RectangleEllipsis from '@lucide/svelte/icons/rectangle-ellipsis';
 import KeyRound from '@lucide/svelte/icons/key-round';
-import Atom from '@lucide/svelte/icons/atom';
 import Hash from '@lucide/svelte/icons/hash';
 import Lock from '@lucide/svelte/icons/lock';
 import LockKeyhole from '@lucide/svelte/icons/lock-keyhole';
@@ -23,7 +22,6 @@ import CalendarClock from '@lucide/svelte/icons/calendar-clock';
 import Binary from '@lucide/svelte/icons/binary';
 import Boxes from '@lucide/svelte/icons/boxes';
 import Braces from '@lucide/svelte/icons/braces';
-import Funnel from '@lucide/svelte/icons/funnel';
 import Regex from '@lucide/svelte/icons/regex';
 import CaseSensitive from '@lucide/svelte/icons/case-sensitive';
 import Diff from '@lucide/svelte/icons/diff';
@@ -31,7 +29,6 @@ import QrCode from '@lucide/svelte/icons/qr-code';
 import FileText from '@lucide/svelte/icons/file-text';
 import Crop from '@lucide/svelte/icons/crop';
 import WandSparkles from '@lucide/svelte/icons/wand-sparkles';
-import Image from '@lucide/svelte/icons/image';
 import Palette from '@lucide/svelte/icons/palette';
 import Globe from '@lucide/svelte/icons/globe';
 import Network from '@lucide/svelte/icons/network';
@@ -70,8 +67,7 @@ export type Tool = {
 export const tools: Tool[] = [
 	{ slug: 'password-hash', name: '패스워드 해시', desc: 'bcrypt · Argon2 · scrypt · PBKDF2 · crypt($1$ $5$ $6$ $apr1$) 생성/검증', category: '암호화', icon: ShieldCheck, keywords: 'password hash bcrypt argon2 비밀번호 검증' },
 	{ slug: 'password', name: '비밀번호 생성기', desc: '길이·문자 종류 지정, 강도(엔트로피) 표시, 대량 생성', category: '암호화', icon: RectangleEllipsis, keywords: 'password generator random 랜덤 암호' },
-	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 키 쌍 → PEM / OpenSSH / JWK', category: '암호화', icon: KeyRound, keywords: 'keypair rsa ecdsa ssh-keygen 공개키 개인키 pem jwk' },
-	{ slug: 'pq-keypair', name: '양자내성 키 생성기', desc: 'ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: Atom, keywords: 'post-quantum pqc kyber dilithium mlkem mldsa' },
+	{ slug: 'keypair', name: '비대칭키 생성기', desc: 'RSA · ECDSA · Ed25519 · X25519 → PEM / OpenSSH / JWK, 양자내성 ML-KEM · ML-DSA · SLH-DSA (NIST PQC) → PEM / Raw / JWK, 서명·캡슐화 테스트', category: '암호화', icon: KeyRound, keywords: 'keypair rsa ecdsa ssh-keygen 공개키 개인키 pem jwk post-quantum pqc kyber dilithium mlkem mldsa 양자내성 slh-dsa sphincs' },
 	{ slug: 'hash', name: '해시 생성기', desc: 'MD5 · SHA-1/2/3 · BLAKE · CRC32 등, HMAC, 파일 해시', category: '암호화', icon: Hash, keywords: 'hash md5 sha256 sha1 hmac checksum 체크섬' },
 	{ slug: 'aes', name: 'AES 암호화', desc: 'AES-GCM·CBC·CTR·ECB, ChaCha20-Poly1305 · openssl enc 호환 비밀번호 암호화', category: '암호화', icon: Lock, keywords: 'aes encrypt decrypt 복호화 chacha openssl cipher' },
 	{ slug: 'jasypt', name: 'Jasypt 암호화', desc: 'Spring 설정 ENC(...) 암호화·복호화 (jasypt-spring-boot 3.x AES-256 · 2.x PBEWithMD5AndDES), 설정 파일 한꺼번에, 알고리즘 추정', category: '암호화', icon: LockKeyhole, keywords: 'jasypt enc decrypt encrypt spring boot properties yml 설정 암호화 복호화 pbewithmd5anddes pbewithhmacsha512andaes_256 jasypt-spring-boot 비밀번호' },
@@ -86,8 +82,7 @@ export const tools: Tool[] = [
 	{ slug: 'bytes', name: '바이트 변환', desc: '문자열·정수·실수·타임스탬프 ↔ 바이트 (hex, Base64, Java byte[]), 엔디안', category: '인코딩', icon: Binary, keywords: 'bytes hex endian byte[] 16진수 바이트' },
 	{ slug: 'protobuf', name: 'Protobuf 디코더', desc: '.proto 없이 Protobuf 바이트(16진수·Base64) → 필드·와이어 타입·값, int·sint·fixed·float·문자열·중첩·packed 해석, protoc --decode_raw 형식, gRPC 프레임', category: '인코딩', icon: Boxes, keywords: 'protobuf protocol buffers grpc grpc-web decode_raw protoc 디코드 바이너리 wire varint zigzag 프로토버프' },
 	{ slug: 'ascii', name: 'ASCII · 문자 코드', desc: 'ASCII 표(제어 문자·Ctrl 키·이스케이프), 문자 ↔ 10진·16진·\\u·&#x;·%XX, 키보드 key·code·keyCode', category: '인코딩', icon: Keyboard, keywords: 'ascii 아스키 코드표 char code unicode 유니코드 escape 이스케이프 keycode 키코드 keyboard 키보드 control character 제어문자 latin1 cp1252 html entity 엔티티' },
-	{ slug: 'json', name: 'JSON 포매터', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬' },
-	{ slug: 'jq', name: 'jq · JSONPath', desc: 'JSON 에 jq(1.8, WebAssembly)·JSONPath(RFC 9535) 식을 바로 실행, 자주 쓰는 식·명령줄 복사·링크 공유', category: '텍스트', icon: Funnel, keywords: 'jq jsonpath json query filter 질의 select map group_by rfc 9535 jayway 필터 추출' },
+	{ slug: 'json', name: 'JSON 포매터 · jq', desc: '정렬·압축, 접는 트리, 경로 복사, 큰 숫자 보존, 이스케이프된 JSON 풀기. jq(1.8, WebAssembly)·JSONPath(RFC 9535) 식 실행, 자주 쓰는 식·명령줄 복사·링크 공유', category: '텍스트', icon: Braces, keywords: 'json formatter pretty beautify minify 정렬 jq jsonpath json query filter 질의 select map group_by rfc 9535 jayway 필터 추출' },
 	{ slug: 'hwp', name: '한글 문서 (HWP)', desc: '한글(.hwp · .hwpx) 파일을 원본 모양으로 보기(배포용 문서 포함), 글·표·그림 꺼내기: 텍스트·Markdown 복사, 표를 CSV·엑셀로', category: '텍스트', icon: FileSearch, keywords: 'hwp hwpx 한글 아래아한글 한컴 문서 뷰어 hwp viewer 보기 열기 배포용 인쇄 pdf 변환 텍스트 추출 표 csv 엑셀 markdown 마크다운 hwp to text' },
 	{ slug: 'regex', name: '정규식 테스터', desc: '실시간 매치 하이라이트, 캡처 그룹, 치환·split, Java/Python 코드로 복사', category: '텍스트', icon: Regex, keywords: 'regex regexp 정규표현식 pattern' },
 	{ slug: 'diff', name: 'Diff', desc: '텍스트 diff (나란히/통합, 단어·글자 강조, patch) · JSON 구조 비교', category: '텍스트', icon: Diff, keywords: 'diff compare 비교 patch 차이' },
@@ -98,10 +93,9 @@ export const tools: Tool[] = [
 	{ slug: 'text', name: '문자열 · 한글 도구', desc: 'camelCase·snake_case 변환, DB 컬럼 길이·바이트(UTF-8·CP949), 보이지 않는 문자·NFD 찾기, 한영 오타·자모·초성', category: '텍스트', icon: CaseSensitive, keywords: 'case camel snake kebab byte length 바이트 길이 varchar nfd 자모 초성 한영 오타 zero-width 공백 native2ascii unicode' },
 	{ slug: 'mojibake', name: '깨진 한글 복구', desc: 'ì•ˆë…•·¾È³ç·Ã¬â€¢ 같은 깨진 글을 UTF-8·EUC-KR·ISO-8859-1 조합으로 되돌리고 원인(Tomcat·MySQL·엑셀·윈도 콘솔) 짚기', category: '텍스트', icon: Languages, keywords: 'mojibake 깨짐 깨진 한글 인코딩 encoding utf-8 euc-kr cp949 ms949 iso-8859-1 latin1 charset 문자셋 복구 물음표 ??? 뷁' },
 	{ slug: 'qr', name: 'QR · 바코드', desc: 'QR(Wi-Fi·연락처·로고), EAN·Code128·DataMatrix 등 생성 / 이미지에서 읽기', category: '이미지', icon: QrCode, keywords: 'qr barcode qrcode 바코드 큐알' },
-	{ slug: 'image-edit', name: '이미지 편집', desc: '모자이크·가리기, 도형·화살표·텍스트·번호 주석, 자르기·크기, 단축키', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop annotate arrow highlight resize 모자이크 자르기 캡처 주석 형광펜 화살표' },
+	{ slug: 'image-edit', name: '이미지 편집 · 변환', desc: '모자이크·가리기, 도형·화살표·텍스트·번호 주석, 자르기·크기, 단축키. 여러 장을 PNG·JPG·WebP·AVIF 로 변환·리사이즈 (GIF·SVG·BMP·ICO 입력)', category: '이미지', icon: Crop, keywords: 'image edit mosaic blur crop annotate arrow highlight resize 모자이크 자르기 캡처 주석 형광펜 화살표 image convert resize webp png jpg 리사이즈 변환 gif svg bmp ico avif 포맷 일괄' },
 	{ slug: 'bg-remove', name: '배경 제거', desc: 'AI 모델로 사진 배경 지우기 (모델은 처음 한 번만 받아 저장), 투명 PNG', category: '이미지', icon: WandSparkles, keywords: 'background remove 누끼 배경 투명 ai' },
 	{ slug: 'ocr', name: '글자 인식 (OCR)', desc: '스크린샷·사진의 한국어·영어 글자를 텍스트로 (붙여넣기, 위치 표시, 코드 들여쓰기 유지). PaddleOCR 모델을 브라우저에서 실행', category: '이미지', icon: ScanText, keywords: 'ocr 글자 인식 텍스트 추출 문자 인식 이미지 텍스트 스크린샷 캡처 사진 paddleocr 한글 인식 복사' },
-	{ slug: 'image-convert', name: '이미지 변환', desc: 'GIF/PNG/JPG/WebP/SVG/BMP → PNG/JPG/WebP, 리사이즈', category: '이미지', icon: Image, keywords: 'image convert resize webp png jpg 리사이즈 변환' },
 	{ slug: 'color', name: '색상 변환 · 대비', desc: 'HEX·RGB·HSL·OKLCH·Lab 변환, WCAG 대비 검사와 기준을 넘는 색 제안, 명도 단계 팔레트', category: '이미지', icon: Palette, keywords: 'color colour hex rgb hsl oklch contrast wcag 색 컬러 대비 접근성 팔레트' },
 	{ slug: 'md-to-pdf', name: 'Markdown → PDF', desc: 'md 작성/업로드, 미리보기 후 PDF로 저장', category: '문서', icon: FileText, keywords: 'markdown md pdf mermaid 마크다운' },
 	{ slug: 'dns', name: 'DNS 조회', desc: 'A·MX·TXT 등 레코드, 역방향(PTR), DNSSEC, Cloudflare·Google 비교, SPF·DMARC·DKIM 점검', category: '네트워크', icon: Globe, keywords: 'dns dig nslookup mx txt spf dmarc dkim 도메인' },
