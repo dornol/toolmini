@@ -1,0 +1,58 @@
+$ kubectl get pods -n shop -o wide
+NAME     READY   STATUS             RESTARTS   AGE     IP           NODE     NOMINATED NODE   READINESS GATES
+imgtag   0/1     ImagePullBackOff   0          2m32s   10.42.0.15   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop imgtag
+Name:             imgtag
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=imgtag
+Annotations:      <none>
+Status:           Pending
+IP:               10.42.0.15
+IPs:
+  IP:  10.42.0.15
+Containers:
+  app:
+    Container ID:   
+    Image:          nginx:1.99.99-nosuch
+    Image ID:       
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-zp4hb (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-zp4hb:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m32s                default-scheduler  Successfully assigned shop/imgtag to node-1
+  Normal   Pulling    64s (x4 over 2m30s)  kubelet            Pulling image "nginx:1.99.99-nosuch"
+  Warning  Failed     63s (x4 over 2m29s)  kubelet            Failed to pull image "nginx:1.99.99-nosuch": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:1.99.99-nosuch": failed to resolve reference "docker.io/library/nginx:1.99.99-nosuch": docker.io/library/nginx:1.99.99-nosuch: not found
+  Warning  Failed     63s (x4 over 2m29s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    4s (x10 over 2m28s)  kubelet            Back-off pulling image "nginx:1.99.99-nosuch"
+  Warning  Failed     4s (x10 over 2m28s)  kubelet            Error: ImagePullBackOff

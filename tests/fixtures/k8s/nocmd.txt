@@ -1,0 +1,65 @@
+$ kubectl get pods -n shop -o wide
+NAME    READY   STATUS             RESTARTS      AGE     IP          NODE     NOMINATED NODE   READINESS GATES
+nocmd   0/1     CrashLoopBackOff   4 (61s ago)   2m34s   10.42.0.8   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop nocmd
+Name:             nocmd
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=nocmd
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.8
+IPs:
+  IP:  10.42.0.8
+Containers:
+  app:
+    Container ID:  containerd://a14c9b31d335e03c2658d4b7cf128cab8602168090c32c35498f1f5cfd639758
+    Image:         alpine:3.22
+    Image ID:      sha256:062964a69725bb96611dae2ac911a5a1ab3f8d32fe6f096f267d77f09e55a99c
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      /app/start.sh
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       StartError
+      Message:      failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/app/start.sh": stat /app/start.sh: no such file or directory
+      Exit Code:    128
+      Started:      Thu, 01 Jan 1970 00:00:00 +0000
+      Finished:     Sun, 13 Dec 2026 01:25:19 +0000
+    Ready:          False
+    Restart Count:  4
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-4hpzx (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-4hpzx:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m34s                default-scheduler  Successfully assigned shop/nocmd to node-1
+  Normal   Pulled     62s (x5 over 2m33s)  kubelet            Container image "alpine:3.22" already present on machine
+  Normal   Created    62s (x5 over 2m33s)  kubelet            Created container: app
+  Warning  Failed     62s (x5 over 2m33s)  kubelet            Error: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/app/start.sh": stat /app/start.sh: no such file or directory
+  Warning  BackOff    9s (x12 over 2m31s)  kubelet            Back-off restarting failed container app in pod nocmd_shop(5fcd778c-0f59-4927-bf32-ecf204ba0f46)

@@ -1,0 +1,131 @@
+$ kubectl get pods -n shop -o wide
+NAME                  READY   STATUS             RESTARTS      AGE     IP           NODE     NOMINATED NODE   READINESS GATES
+api-897854d66-s8586   0/1     CrashLoopBackOff   4 (60s ago)   2m31s   10.42.0.14   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop api-897854d66-s8586
+Name:             api-897854d66-s8586
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=api
+                  pod-template-hash=897854d66
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.14
+IPs:
+  IP:           10.42.0.14
+Controlled By:  ReplicaSet/api-897854d66
+Containers:
+  api:
+    Container ID:  containerd://4c097b231105f720134a601272fb6d8178e1e2d04f39897501b7ec66fc5d5a45
+    Image:         registry.example.test/shop/api:1.4.2
+    Image ID:      sha256:e0ca11f816ba4f1a50e4b079244de22c60f2deeb26e1ce3c65bc6d3659036c11
+    Port:          8080/TCP
+    Host Port:     0/TCP
+    Args:
+      --spring.profiles.active=missingbean
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Sun, 13 Dec 2026 01:25:16 +0000
+      Finished:     Sun, 13 Dec 2026 01:25:17 +0000
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      memory:  512Mi
+    Requests:
+      memory:     256Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-wdwx6 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-wdwx6:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m31s                default-scheduler  Successfully assigned shop/api-897854d66-s8586 to node-1
+  Normal   Pulled     62s (x5 over 2m30s)  kubelet            Container image "registry.example.test/shop/api:1.4.2" already present on machine
+  Normal   Created    62s (x5 over 2m30s)  kubelet            Created container: api
+  Normal   Started    62s (x5 over 2m30s)  kubelet            Started container api
+  Warning  BackOff    7s (x11 over 2m25s)  kubelet            Back-off restarting failed container api in pod api-897854d66-s8586_shop(e0d8b068-283a-471d-80a7-8dc6f800b820)
+
+$ kubectl logs -n shop api-897854d66-s8586 --previous --tail=80
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-13T01:25:16.500Z  INFO 1 --- [demo] [           main] test.app.DemoApplication                 : Starting DemoApplication v0.0.1 using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+2026-12-13T01:25:16.502Z  INFO 1 --- [demo] [           main] test.app.DemoApplication                 : The following 1 profile is active: "missingbean"
+2026-12-13T01:25:16.974Z  INFO 1 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-13T01:25:16.993Z  INFO 1 --- [demo] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-13T01:25:17.182Z  INFO 1 --- [demo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-13T01:25:17.188Z  INFO 1 --- [demo] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-13T01:25:17.188Z  INFO 1 --- [demo] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-13T01:25:17.202Z  INFO 1 --- [demo] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-13T01:25:17.202Z  INFO 1 --- [demo] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 677 ms
+2026-12-13T01:25:17.286Z  INFO 1 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-13T01:25:17.352Z  INFO 1 --- [demo] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:cc36e7f9-d29d-4de2-ac1c-f4aef2da255c user=SA
+2026-12-13T01:25:17.352Z  INFO 1 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-13T01:25:17.367Z  INFO 1 --- [demo] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-13T01:25:17.386Z  INFO 1 --- [demo] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.53.Final
+2026-12-13T01:25:17.395Z  INFO 1 --- [demo] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-13T01:25:17.489Z  INFO 1 --- [demo] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-13T01:25:17.518Z  INFO 1 --- [demo] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-13T01:25:17.826Z  INFO 1 --- [demo] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-13T01:25:17.840Z  INFO 1 --- [demo] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T01:25:17.911Z  WARN 1 --- [demo] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'scenarios.NoticeService' defined in URL [jar:nested:/app/app.jar/!BOOT-INF/classes/!/test/app/Scenarios$NoticeService.class]: Unsatisfied dependency expressed through constructor parameter 0: No qualifying bean of type 'test.app.Scenarios$MailSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+2026-12-13T01:25:17.911Z  INFO 1 --- [demo] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-13T01:25:17.913Z  INFO 1 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-13T01:25:17.915Z  INFO 1 --- [demo] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-13T01:25:17.916Z  INFO 1 --- [demo] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-12-13T01:25:17.924Z  INFO 1 --- [demo] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-13T01:25:17.938Z ERROR 1 --- [demo] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Parameter 0 of constructor in test.app.Scenarios$NoticeService required a bean of type 'test.app.Scenarios$MailSender' that could not be found.
+
+
+Action:
+
+Consider defining a bean of type 'test.app.Scenarios$MailSender' in your configuration.
+

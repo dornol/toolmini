@@ -188,6 +188,17 @@ const RULES: Rule[] = [
 		if (best >= Math.min(2, ne.length) && best / ne.length >= 0.5) add({ slug: 'accesslog', score: 94, reason: alb >= best ? 'AWS ALB access log' : clf >= best ? `access log (combined·common, ${clf}줄)` : 'JSON access log' });
 	},
 
+	({ t, lines }, add) => {
+		const describe = /^Name:\s+\S+/m.test(t) && /^Namespace:\s+\S+/m.test(t) && /^(Containers|Init Containers):\s*$/m.test(t);
+		const table = /^(NAMESPACE\s+)?NAME\s+READY\s+STATUS\s+RESTARTS\s+AGE/m.test(t);
+		const events = /^(NAMESPACE\s+)?LAST SEEN\s+TYPE\s+REASON\s+OBJECT\s+MESSAGE/m.test(t);
+		const states = count(lines, /\b(CrashLoopBackOff|ImagePullBackOff|ErrImagePull|CreateContainerConfigError|OOMKilled|FailedScheduling|Back-off restarting failed container)\b/, 3000);
+		if (describe) add({ slug: 'k8s', score: 98, reason: 'kubectl describe pod 출력' });
+		else if (table) add({ slug: 'k8s', score: 95, reason: 'kubectl get pods 표' });
+		else if (events) add({ slug: 'k8s', score: 93, reason: 'kubectl get events 표' });
+		else if (states >= 1) add({ slug: 'k8s', score: 60, reason: `쿠버네티스 상태 이름 (${states}줄)` });
+	},
+
 	// ── DB ──
 	({ t }, add) => {
 		const s = t.slice(0, 20000);

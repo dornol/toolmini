@@ -1,0 +1,75 @@
+$ kubectl get pods -n shop -o wide
+NAME                     READY   STATUS             RESTARTS      AGE     IP           NODE     NOMINATED NODE   READINESS GATES
+batch-846fd4b97d-j9tk7   0/1     CrashLoopBackOff   4 (68s ago)   2m31s   10.42.0.11   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop batch-846fd4b97d-j9tk7
+Name:             batch-846fd4b97d-j9tk7
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=batch
+                  pod-template-hash=846fd4b97d
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.11
+IPs:
+  IP:           10.42.0.11
+Controlled By:  ReplicaSet/batch-846fd4b97d
+Containers:
+  batch:
+    Container ID:  containerd://9f50dbcc448028dd5988deb054b6ac892d07be30f76748c5d86a88ce5bc1a645
+    Image:         python:3.13-alpine
+    Image ID:      sha256:7f806c6e7760c281bdb9eb91de2e4f9e2867534d68e7a1686bb44525cb7d8324
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      -c
+      import time; print('loading', flush=True); a = bytearray(300*1024*1024); time.sleep(3600)
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sun, 13 Dec 2026 01:25:09 +0000
+      Finished:     Sun, 13 Dec 2026 01:25:09 +0000
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      memory:  128Mi
+    Requests:
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-wfxmm (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-wfxmm:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m31s                default-scheduler  Successfully assigned shop/batch-846fd4b97d-j9tk7 to node-1
+  Normal   Pulled     68s (x5 over 2m29s)  kubelet            Container image "python:3.13-alpine" already present on machine
+  Normal   Created    68s (x5 over 2m29s)  kubelet            Created container: batch
+  Normal   Started    68s (x5 over 2m29s)  kubelet            Started container batch
+  Warning  BackOff    2s (x12 over 2m27s)  kubelet            Back-off restarting failed container batch in pod batch-846fd4b97d-j9tk7_shop(f556decc-4653-4f2b-ac57-14b4231d4ef1)
+
+$ kubectl logs -n shop batch-846fd4b97d-j9tk7 --previous --tail=80
+loading

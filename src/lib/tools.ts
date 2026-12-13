@@ -51,6 +51,7 @@ import Rocket from '@lucide/svelte/icons/rocket';
 import GitFork from '@lucide/svelte/icons/git-fork';
 import Package from '@lucide/svelte/icons/package';
 import ChartNoAxesColumn from '@lucide/svelte/icons/chart-no-axes-column';
+import ShipWheel from '@lucide/svelte/icons/ship-wheel';
 
 export type Tool = {
 	slug: string;
@@ -114,6 +115,7 @@ export const tools: Tool[] = [
 	{ slug: 'deps', name: '의존성 트리 분석', desc: 'gradle dependencies·mvn dependency:tree → 버전 충돌(누가 무엇을 원했나), 낮아진 버전, 섞인 Spring·Jackson·Netty 버전, SLF4J 구현 둘·javax/jakarta, 어디서 들어왔나와 Gradle·Maven 고치기 설정, 전후 비교', category: '인프라', icon: GitFork, keywords: 'dependency dependencies 의존성 트리 gradle dependencies dependencyinsight maven mvn dependency:tree verbose omitted for conflict 버전 충돌 conflict nosuchmethoderror classnotfoundexception exclude exclusion constraints strictly bom spring boot jackson slf4j multiple providers 업그레이드 비교' },
 	{ slug: 'jar', name: 'JAR · class 검사', desc: 'jar·war·.class → 실행에 필요한 Java(class 버전), MANIFEST·Multi-Release·모듈, Spring Boot jar 의 라이브러리별 버전·필요한 Java·겹친 클래스·SLF4J 둘·layers.idx, 클래스가 든 jar 찾기, UnsupportedClassVersionError 풀이', category: '인프라', icon: Package, keywords: 'jar war ear class 클래스 파일 버전 major version unsupportedclassversionerror unsupported class file major version 61 65 52 java 버전 manifest multi-release module-info fat jar boot-inf lib spring boot layers.idx 중복 클래스 duplicate class javap 압축 풀기' },
 	{ slug: 'accesslog', name: 'Access log 분석', desc: 'nginx·Apache·Tomcat(Spring Boot)·AWS ALB·JSON access log → 시간대별 요청·오류, 경로별 p50/p95/p99, 느린 요청, IP·스캐너, 502·504·499 원인 짚기. log_format·pattern 직접 지정', category: '인프라', icon: ChartNoAxesColumn, keywords: 'access log 액세스 로그 nginx apache tomcat accesslogvalve spring boot server.tomcat.accesslog alb elb aws combined common log_format request_time upstream_response_time 502 504 499 460 p95 p99 응답 시간 latency 느린 요청 스캐너 봇 ip 상태 코드' },
+	{ slug: 'k8s', name: '쿠버네티스 파드 장애 분석', desc: 'kubectl get pods·describe pod·events·logs --previous → 파드마다 안 뜨는 이유: CrashLoopBackOff 종료 코드, OOMKilled(limit 과 -Xmx 비교), ImagePullBackOff, Pending(CPU·nodeSelector·PVC), ConfigMap·Secret 없음, probe 실패, init 컨테이너', category: '인프라', icon: ShipWheel, keywords: 'kubernetes k8s kubectl pod 파드 describe events logs previous crashloopbackoff oomkilled exit code 137 143 imagepullbackoff errimagepull pending failedscheduling insufficient cpu memory nodeselector affinity taint pvc unbound createcontainerconfigerror configmap secret failedmount liveness readiness startup probe init container evicted 재시작 k3s eks gke aks' },
 	{ slug: 'gclog', name: 'GC 로그 분석', desc: 'JDK 8·9+ GC 로그(G1·Parallel·CMS·ZGC·Shenandoah) → 멈춤 시간·힙 그래프, 처리량·p99, Full GC·누수·Humongous·할당 대기 짚기', category: '인프라', icon: Activity, keywords: 'gc log garbage collection g1 zgc shenandoah parallel cms full gc pause heap 힙 메모리 누수 leak xlog printgcdetails 가비지 jvm 튜닝' },
 	{ slug: 'links', name: '개발 링크 모음', desc: 'JDK 배포판·Spring·Tomcat·DB·Docker Hub·K8s 공식 링크, 지원 중인 버전과 지원 종료일, 내 링크 추가', category: '참고', icon: Bookmark, keywords: 'links bookmark 링크 북마크 즐겨찾기 jdk temurin corretto zulu tomcat spring docker hub github eol end of life 지원 종료 lts 버전 다운로드' }
 ];

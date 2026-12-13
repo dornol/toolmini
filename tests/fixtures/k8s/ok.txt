@@ -1,0 +1,64 @@
+$ kubectl get pods -n shop -o wide
+NAME                  READY   STATUS    RESTARTS   AGE     IP          NODE     NOMINATED NODE   READINESS GATES
+web-6dbb78949-rhr7x   1/1     Running   0          2m30s   10.42.0.4   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop web-6dbb78949-rhr7x
+Name:             web-6dbb78949-rhr7x
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=web
+                  pod-template-hash=6dbb78949
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.4
+IPs:
+  IP:           10.42.0.4
+Controlled By:  ReplicaSet/web-6dbb78949
+Containers:
+  nginx:
+    Container ID:   containerd://f5dfa4d2fc8edbcf6e1603b3cdb49aa5dbc72548b434722a49a648df7a8e6a98
+    Image:          nginx:alpine
+    Image ID:       sha256:b7c9a0f7fce23a61a64f2a9b1934547a9aa5226ab7e00fc9f2382a245b3ed007
+    Port:           80/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Sun, 13 Dec 2026 01:23:48 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      memory:  64Mi
+    Requests:
+      cpu:        50m
+      memory:     32Mi
+    Readiness:    http-get http://:80/ delay=0s timeout=1s period=5s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-gjbbt (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-gjbbt:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  2m30s  default-scheduler  Successfully assigned shop/web-6dbb78949-rhr7x to node-1
+  Normal  Pulled     2m28s  kubelet            Container image "nginx:alpine" already present on machine
+  Normal  Created    2m28s  kubelet            Created container: nginx
+  Normal  Started    2m28s  kubelet            Started container nginx

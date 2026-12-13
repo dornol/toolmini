@@ -36,6 +36,7 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	expectTop(['sql/p6spy-line-comments.log'], 'sql');
 	expectTop([...files('explain/pg'), ...files('explain/my'), ...files('explain/ma')], 'explain');
 	expectTop(files('keystore', /\.(crt|csr)$|cert\.pem$/), 'x509');
+	expectTop(files('k8s', /\.txt$/), 'k8s');
 });
 
 t('Java 버전 오류는 스택트레이스와 JAR 검사', () => {

@@ -1,0 +1,58 @@
+$ kubectl get pods -n shop -o wide
+NAME        READY   STATUS    RESTARTS   AGE     IP          NODE     NOMINATED NODE   READINESS GATES
+readiness   0/1     Running   0          2m33s   10.42.0.6   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop readiness
+Name:             readiness
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=readiness
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.6
+IPs:
+  IP:  10.42.0.6
+Containers:
+  nginx:
+    Container ID:   containerd://c99435771f2f9f634ad76d25b58e6219889b353660a6743b85ff3da2dfc448f2
+    Image:          nginx:alpine
+    Image ID:       sha256:b7c9a0f7fce23a61a64f2a9b1934547a9aa5226ab7e00fc9f2382a245b3ed007
+    Port:           <none>
+    Host Port:      <none>
+    State:          Running
+      Started:      Sun, 13 Dec 2026 01:23:48 +0000
+    Ready:          False
+    Restart Count:  0
+    Readiness:      http-get http://:80/actuator/health/readiness delay=0s timeout=1s period=3s #success=1 #failure=3
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-rg55z (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-rg55z:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  2m33s                 default-scheduler  Successfully assigned shop/readiness to node-1
+  Normal   Pulled     2m31s                 kubelet            Container image "nginx:alpine" already present on machine
+  Normal   Created    2m31s                 kubelet            Created container: nginx
+  Normal   Started    2m31s                 kubelet            Started container nginx
+  Warning  Unhealthy  80s (x25 over 2m30s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 404

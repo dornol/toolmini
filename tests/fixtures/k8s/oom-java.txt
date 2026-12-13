@@ -1,0 +1,72 @@
+$ kubectl get pods -n shop -o wide
+NAME                       READY   STATUS             RESTARTS      AGE     IP           NODE     NOMINATED NODE   READINESS GATES
+api-oom-6646f84c69-xh2z6   0/1     CrashLoopBackOff   4 (56s ago)   2m31s   10.42.0.12   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop api-oom-6646f84c69-xh2z6
+Name:             api-oom-6646f84c69-xh2z6
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=api-oom
+                  pod-template-hash=6646f84c69
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.12
+IPs:
+  IP:           10.42.0.12
+Controlled By:  ReplicaSet/api-oom-6646f84c69
+Containers:
+  api:
+    Container ID:   containerd://4256568c75fa593f04a46a28502a3ed123321ce5beff4e74a266a33476bb22ac
+    Image:          registry.example.test/shop/api:1.4.2
+    Image ID:       sha256:e0ca11f816ba4f1a50e4b079244de22c60f2deeb26e1ce3c65bc6d3659036c11
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sun, 13 Dec 2026 01:25:21 +0000
+      Finished:     Sun, 13 Dec 2026 01:25:21 +0000
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      memory:  192Mi
+    Requests:
+      memory:  128Mi
+    Environment:
+      JAVA_TOOL_OPTIONS:  -Xms512m -Xmx512m -XX:+AlwaysPreTouch
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-tc4x9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-tc4x9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m31s                default-scheduler  Successfully assigned shop/api-oom-6646f84c69-xh2z6 to node-1
+  Normal   Pulled     56s (x5 over 2m29s)  kubelet            Container image "registry.example.test/shop/api:1.4.2" already present on machine
+  Normal   Created    56s (x5 over 2m29s)  kubelet            Created container: api
+  Normal   Started    56s (x5 over 2m29s)  kubelet            Started container api
+  Warning  BackOff    0s (x12 over 2m27s)  kubelet            Back-off restarting failed container api in pod api-oom-6646f84c69-xh2z6_shop(fd273e74-cec2-4cf8-a412-45da14dedcc2)
+
+$ kubectl logs -n shop api-oom-6646f84c69-xh2z6 --previous --tail=80
+Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx512m -XX:+AlwaysPreTouch

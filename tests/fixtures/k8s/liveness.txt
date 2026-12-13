@@ -1,0 +1,65 @@
+$ kubectl get pods -n shop -o wide
+NAME       READY   STATUS             RESTARTS      AGE     IP          NODE     NOMINATED NODE   READINESS GATES
+liveness   0/1     CrashLoopBackOff   5 (48s ago)   2m33s   10.42.0.5   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop liveness
+Name:             liveness
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=liveness
+Annotations:      <none>
+Status:           Running
+IP:               10.42.0.5
+IPs:
+  IP:  10.42.0.5
+Containers:
+  nginx:
+    Container ID:   containerd://61891cf10a0891c6e6ba55ca7826c4f39beb27d6495b8cbdab983c22f1863674
+    Image:          nginx:alpine
+    Image ID:       sha256:b7c9a0f7fce23a61a64f2a9b1934547a9aa5226ab7e00fc9f2382a245b3ed007
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sun, 13 Dec 2026 01:25:24 +0000
+      Finished:     Sun, 13 Dec 2026 01:25:31 +0000
+    Ready:          False
+    Restart Count:  5
+    Liveness:       http-get http://:8080/actuator/health/liveness delay=3s timeout=1s period=3s #success=1 #failure=2
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-txzng (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-txzng:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                   From               Message
+  ----     ------     ----                  ----               -------
+  Normal   Scheduled  2m33s                 default-scheduler  Successfully assigned shop/liveness to node-1
+  Normal   Pulled     55s (x6 over 2m31s)   kubelet            Container image "nginx:alpine" already present on machine
+  Normal   Created    55s (x6 over 2m31s)   kubelet            Created container: nginx
+  Normal   Started    55s (x6 over 2m31s)   kubelet            Started container nginx
+  Warning  Unhealthy  48s (x12 over 2m27s)  kubelet            Liveness probe failed: Get "http://10.42.0.5:8080/actuator/health/liveness": dial tcp 10.42.0.5:8080: connect: connection refused
+  Normal   Killing    48s (x6 over 2m24s)   kubelet            Container nginx failed liveness probe, will be restarted
+  Warning  BackOff    0s (x13 over 2m12s)   kubelet            Back-off restarting failed container nginx in pod liveness_shop(c5494af6-6f10-4c0a-afb8-a0b200a5de30)

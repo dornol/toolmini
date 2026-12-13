@@ -1,0 +1,19 @@
+$ kubectl get pods -n shop
+NAME                       READY   STATUS                       RESTARTS      AGE
+api-897854d66-s8586        0/1     CrashLoopBackOff             4 (64s ago)   2m35s
+api-oom-6646f84c69-xh2z6   0/1     CrashLoopBackOff             4 (60s ago)   2m35s
+batch-846fd4b97d-j9tk7     0/1     CrashLoopBackOff             4 (72s ago)   2m35s
+bigcpu                     0/1     Pending                      0             2m35s
+imgpull                    0/1     ImagePullBackOff             0             2m35s
+imgtag                     0/1     ImagePullBackOff             0             2m35s
+initfail                   0/1     Init:CrashLoopBackOff        4 (53s ago)   2m35s
+liveness                   0/1     CrashLoopBackOff             5 (50s ago)   2m35s
+migrate-7df9dc7677-pknbm   0/1     CrashLoopBackOff             4 (63s ago)   2m35s
+nocm                       0/1     CreateContainerConfigError   0             2m35s
+nocmd                      0/1     CrashLoopBackOff             4 (62s ago)   2m35s
+nopvc                      0/1     Pending                      0             2m35s
+nosecret                   0/1     ContainerCreating            0             2m35s
+readiness                  0/1     Running                      0             2m35s
+selector                   0/1     Pending                      0             2m35s
+web-6dbb78949-rhr7x        1/1     Running                      0             2m35s
+worker-74f4d96ffb-hb5c8    0/1     CrashLoopBackOff             4 (60s ago)   2m35s

@@ -1,0 +1,86 @@
+$ kubectl get events -n shop --sort-by=.lastTimestamp
+LAST SEEN   TYPE      REASON               OBJECT                          MESSAGE
+2m35s       Normal    Scheduled            pod/api-897854d66-s8586         Successfully assigned shop/api-897854d66-s8586 to node-1
+2m35s       Normal    Scheduled            pod/worker-74f4d96ffb-hb5c8     Successfully assigned shop/worker-74f4d96ffb-hb5c8 to node-1
+2m35s       Normal    Scheduled            pod/web-6dbb78949-rhr7x         Successfully assigned shop/web-6dbb78949-rhr7x to node-1
+2m35s       Warning   FailedScheduling     pod/selector                    0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+2m35s       Normal    Scheduled            pod/readiness                   Successfully assigned shop/readiness to node-1
+2m35s       Normal    Scheduled            pod/nosecret                    Successfully assigned shop/nosecret to node-1
+2m35s       Normal    Scheduled            pod/api-oom-6646f84c69-xh2z6    Successfully assigned shop/api-oom-6646f84c69-xh2z6 to node-1
+2m35s       Warning   FailedScheduling     pod/nopvc                       0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+2m35s       Normal    Scheduled            pod/nocmd                       Successfully assigned shop/nocmd to node-1
+2m35s       Normal    Scheduled            pod/nocm                        Successfully assigned shop/nocm to node-1
+2m35s       Normal    Scheduled            pod/migrate-7df9dc7677-pknbm    Successfully assigned shop/migrate-7df9dc7677-pknbm to node-1
+2m35s       Normal    Scheduled            pod/liveness                    Successfully assigned shop/liveness to node-1
+2m35s       Normal    Scheduled            pod/initfail                    Successfully assigned shop/initfail to node-1
+2m35s       Normal    Scheduled            pod/imgtag                      Successfully assigned shop/imgtag to node-1
+2m35s       Normal    Scheduled            pod/batch-846fd4b97d-j9tk7      Successfully assigned shop/batch-846fd4b97d-j9tk7 to node-1
+2m35s       Normal    Scheduled            pod/imgpull                     Successfully assigned shop/imgpull to node-1
+2m35s       Warning   FailedScheduling     pod/bigcpu                      0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate, preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+2m35s       Normal    ScalingReplicaSet    deployment/batch                Scaled up replica set batch-846fd4b97d from 0 to 1
+2m35s       Normal    ScalingReplicaSet    deployment/api                  Scaled up replica set api-897854d66 from 0 to 1
+2m35s       Normal    SuccessfulCreate     replicaset/batch-846fd4b97d     Created pod: batch-846fd4b97d-j9tk7
+2m35s       Normal    SuccessfulCreate     replicaset/api-oom-6646f84c69   Created pod: api-oom-6646f84c69-xh2z6
+2m35s       Normal    ScalingReplicaSet    deployment/api-oom              Scaled up replica set api-oom-6646f84c69 from 0 to 1
+2m35s       Normal    ScalingReplicaSet    deployment/worker               Scaled up replica set worker-74f4d96ffb from 0 to 1
+2m35s       Normal    SuccessfulCreate     replicaset/api-897854d66        Created pod: api-897854d66-s8586
+2m35s       Normal    SuccessfulCreate     replicaset/worker-74f4d96ffb    Created pod: worker-74f4d96ffb-hb5c8
+2m35s       Normal    ScalingReplicaSet    deployment/migrate              Scaled up replica set migrate-7df9dc7677 from 0 to 1
+2m35s       Normal    ScalingReplicaSet    deployment/web                  Scaled up replica set web-6dbb78949 from 0 to 1
+2m35s       Normal    SuccessfulCreate     replicaset/web-6dbb78949        Created pod: web-6dbb78949-rhr7x
+2m35s       Normal    SuccessfulCreate     replicaset/migrate-7df9dc7677   Created pod: migrate-7df9dc7677-pknbm
+2m33s       Normal    Created              pod/web-6dbb78949-rhr7x         Created container: nginx
+2m33s       Normal    Started              pod/web-6dbb78949-rhr7x         Started container nginx
+2m33s       Normal    Pulled               pod/readiness                   Container image "nginx:alpine" already present on machine
+2m33s       Normal    Started              pod/readiness                   Started container nginx
+2m33s       Normal    Pulled               pod/web-6dbb78949-rhr7x         Container image "nginx:alpine" already present on machine
+2m33s       Normal    Created              pod/readiness                   Created container: nginx
+82s         Warning   Unhealthy            pod/readiness                   Readiness probe failed: HTTP probe failed with statuscode: 404
+72s         Normal    Pulled               pod/batch-846fd4b97d-j9tk7      Container image "python:3.13-alpine" already present on machine
+72s         Normal    Created              pod/batch-846fd4b97d-j9tk7      Created container: batch
+72s         Normal    Started              pod/batch-846fd4b97d-j9tk7      Started container batch
+67s         Normal    Pulling              pod/imgtag                      Pulling image "nginx:1.99.99-nosuch"
+66s         Warning   Failed               pod/imgtag                      Error: ErrImagePull
+66s         Warning   Failed               pod/imgtag                      Failed to pull image "nginx:1.99.99-nosuch": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/library/nginx:1.99.99-nosuch": failed to resolve reference "docker.io/library/nginx:1.99.99-nosuch": docker.io/library/nginx:1.99.99-nosuch: not found
+65s         Normal    Started              pod/api-897854d66-s8586         Started container api
+65s         Normal    Created              pod/api-897854d66-s8586         Created container: api
+65s         Normal    Pulled               pod/api-897854d66-s8586         Container image "registry.example.test/shop/api:1.4.2" already present on machine
+63s         Normal    Started              pod/migrate-7df9dc7677-pknbm    Started container migrate
+63s         Normal    Pulled               pod/migrate-7df9dc7677-pknbm    Container image "alpine:3.22" already present on machine
+63s         Normal    Created              pod/migrate-7df9dc7677-pknbm    Created container: migrate
+62s         Warning   Failed               pod/nocmd                       Error: failed to create containerd task: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/app/start.sh": stat /app/start.sh: no such file or directory
+62s         Normal    Created              pod/nocmd                       Created container: app
+62s         Normal    Pulled               pod/nocmd                       Container image "alpine:3.22" already present on machine
+60s         Normal    Created              pod/api-oom-6646f84c69-xh2z6    Created container: api
+60s         Normal    Pulled               pod/api-oom-6646f84c69-xh2z6    Container image "registry.example.test/shop/api:1.4.2" already present on machine
+60s         Normal    Started              pod/worker-74f4d96ffb-hb5c8     Started container worker
+60s         Normal    Created              pod/worker-74f4d96ffb-hb5c8     Created container: worker
+60s         Normal    Started              pod/api-oom-6646f84c69-xh2z6    Started container api
+60s         Normal    Pulled               pod/worker-74f4d96ffb-hb5c8     Container image "alpine:3.22" already present on machine
+58s         Warning   Failed               pod/imgpull                     Failed to pull image "registry.example.invalid/shop/api:9.9.9": failed to pull and unpack image "registry.example.invalid/shop/api:9.9.9": failed to resolve reference "registry.example.invalid/shop/api:9.9.9": failed to do request: Head "https://registry.example.invalid/v2/shop/api/manifests/9.9.9": dial tcp: lookup registry.example.invalid: no such host
+58s         Warning   Failed               pod/imgpull                     Error: ErrImagePull
+58s         Normal    Pulling              pod/imgpull                     Pulling image "registry.example.invalid/shop/api:9.9.9"
+57s         Normal    Started              pod/liveness                    Started container nginx
+57s         Normal    Created              pod/liveness                    Created container: nginx
+57s         Normal    Pulled               pod/liveness                    Container image "nginx:alpine" already present on machine
+53s         Normal    Started              pod/initfail                    Started container wait-db
+53s         Normal    Pulled               pod/initfail                    Container image "alpine:3.22" already present on machine
+53s         Normal    Created              pod/initfail                    Created container: wait-db
+50s         Warning   Unhealthy            pod/liveness                    Liveness probe failed: Get "http://10.42.0.5:8080/actuator/health/liveness": dial tcp 10.42.0.5:8080: connect: connection refused
+50s         Normal    Killing              pod/liveness                    Container nginx failed liveness probe, will be restarted
+27s         Warning   FailedMount          pod/nosecret                    MountVolume.SetUp failed for volume "tls" : secret "api-tls" not found
+10s         Normal    Pulled               pod/nocm                        Container image "alpine:3.22" already present on machine
+10s         Warning   BackOff              pod/api-897854d66-s8586         Back-off restarting failed container api in pod api-897854d66-s8586_shop(e0d8b068-283a-471d-80a7-8dc6f800b820)
+10s         Warning   Failed               pod/nocm                        Error: configmap "api-config-prod" not found
+9s          Warning   BackOff              pod/nocmd                       Back-off restarting failed container app in pod nocmd_shop(5fcd778c-0f59-4927-bf32-ecf204ba0f46)
+8s          Warning   ProvisioningFailed   persistentvolumeclaim/data      storageclass.storage.k8s.io "fast-ssd" not found
+7s          Normal    BackOff              pod/imgtag                      Back-off pulling image "nginx:1.99.99-nosuch"
+7s          Normal    BackOff              pod/imgpull                     Back-off pulling image "registry.example.invalid/shop/api:9.9.9"
+7s          Warning   Failed               pod/imgpull                     Error: ImagePullBackOff
+7s          Warning   BackOff              pod/worker-74f4d96ffb-hb5c8     Back-off restarting failed container worker in pod worker-74f4d96ffb-hb5c8_shop(9a65d268-51d1-4baf-9cce-dbab81d4b09f)
+7s          Warning   Failed               pod/imgtag                      Error: ImagePullBackOff
+6s          Warning   BackOff              pod/migrate-7df9dc7677-pknbm    Back-off restarting failed container migrate in pod migrate-7df9dc7677-pknbm_shop(ef60de84-cac0-4a80-ad1e-b986be8e5ffc)
+6s          Warning   BackOff              pod/batch-846fd4b97d-j9tk7      Back-off restarting failed container batch in pod batch-846fd4b97d-j9tk7_shop(f556decc-4653-4f2b-ac57-14b4231d4ef1)
+4s          Warning   BackOff              pod/initfail                    Back-off restarting failed container wait-db in pod initfail_shop(5f9f167f-3fc9-4c0d-bb2a-4f889b40866a)
+4s          Warning   BackOff              pod/api-oom-6646f84c69-xh2z6    Back-off restarting failed container api in pod api-oom-6646f84c69-xh2z6_shop(fd273e74-cec2-4cf8-a412-45da14dedcc2)
+2s          Warning   BackOff              pod/liveness                    Back-off restarting failed container nginx in pod liveness_shop(c5494af6-6f10-4c0a-afb8-a0b200a5de30)

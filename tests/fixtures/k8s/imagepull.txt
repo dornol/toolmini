@@ -1,0 +1,58 @@
+$ kubectl get pods -n shop -o wide
+NAME      READY   STATUS             RESTARTS   AGE     IP           NODE     NOMINATED NODE   READINESS GATES
+imgpull   0/1     ImagePullBackOff   0          2m32s   10.42.0.13   node-1   <none>           <none>
+
+$ kubectl describe pod -n shop imgpull
+Name:             imgpull
+Namespace:        shop
+Priority:         0
+Service Account:  default
+Node:             node-1/172.17.0.2
+Start Time:       Sun, 13 Dec 2026 01:23:46 +0000
+Labels:           app=imgpull
+Annotations:      <none>
+Status:           Pending
+IP:               10.42.0.13
+IPs:
+  IP:  10.42.0.13
+Containers:
+  app:
+    Container ID:   
+    Image:          registry.example.invalid/shop/api:9.9.9
+    Image ID:       
+    Port:           <none>
+    Host Port:      <none>
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-r88kc (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-r88kc:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                  From               Message
+  ----     ------     ----                 ----               -------
+  Normal   Scheduled  2m32s                default-scheduler  Successfully assigned shop/imgpull to node-1
+  Normal   Pulling    55s (x4 over 2m30s)  kubelet            Pulling image "registry.example.invalid/shop/api:9.9.9"
+  Warning  Failed     55s (x4 over 2m30s)  kubelet            Failed to pull image "registry.example.invalid/shop/api:9.9.9": failed to pull and unpack image "registry.example.invalid/shop/api:9.9.9": failed to resolve reference "registry.example.invalid/shop/api:9.9.9": failed to do request: Head "https://registry.example.invalid/v2/shop/api/manifests/9.9.9": dial tcp: lookup registry.example.invalid: no such host
+  Warning  Failed     55s (x4 over 2m30s)  kubelet            Error: ErrImagePull
+  Normal   BackOff    4s (x9 over 2m29s)   kubelet            Back-off pulling image "registry.example.invalid/shop/api:9.9.9"
+  Warning  Failed     4s (x9 over 2m29s)   kubelet            Error: ImagePullBackOff
