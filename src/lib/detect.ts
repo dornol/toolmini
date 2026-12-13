@@ -1,6 +1,11 @@
 // 붙여 넣은 글 → 어느 도구로 열지 추천. 홈 화면의 "아무거나 붙여 넣기" 칸이 쓴다.
 // 도구 모듈을 불러오지 않는 가벼운 정규식만 쓴다 (홈 화면 번들을 키우지 않으려고). 앞부분 MAX_SCAN 글자만 본다.
 // 점수: 90 이상 = 그 형식만의 표식, 60~80 = 꽤 확실, 30~50 = 그럴 수도.
+// 민감정보 찾기(redact.ts)는 의존성 없는 정규식 모음이라 같이 불러도 가볍다.
+import { findAll, KINDS, type Kind } from './redact.js';
+import { MERMAID_START } from './mermaid.js';
+
+const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
 
 export type Candidate = {
 	slug: string;
@@ -237,6 +242,39 @@ const RULES: Rule[] = [
 		if (/(?=[\p{L}\p{N}_-]*\p{Script=Latin})(?=[\p{L}\p{N}_-]*[\p{Script=Cyrillic}\p{Script=Greek}])[\p{L}\p{N}_-]+/u.test(t.slice(0, 20000)) || /\bxn--[a-z0-9-]+/i.test(t))
 			add({ slug: 'text', target: 'unicode', score: 70, reason: '라틴 단어에 키릴·그리스 글자가 섞였거나 xn-- 도메인 (homoglyph)', note: '유니코드 검사 탭' });
 		else if (/[\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff\u3164]/.test(t)) add({ slug: 'text', target: 'unicode', score: 55, reason: '보이지 않는 문자·방향 제어 문자', note: '유니코드 검사 탭' });
+	},
+
+	// ── Mermaid 다이어그램 코드 ──
+	({ t }, add) => {
+		if (MERMAID_START.test(t)) add({ slug: 'md-to-pdf', target: 'mermaid', score: 92, reason: `Mermaid 다이어그램 (${/\w+/.exec(t.replace(/^\s*(%%\{[\s\S]*?\}%%|---\n[\s\S]*?\n---)\s*/, ''))?.[0]})` });
+	},
+
+	// ── 민감정보: 다른 도구 추천과 함께 낮은 점수로 "보내기 전에 가리기"를 덧붙인다 ──
+	({ t }, add) => {
+		if (t.length > 300_000) return;
+		const hits = findAll(t, { kinds: SENSITIVE, custom: [], keepDomains: [] });
+		if (!hits.length) return;
+		const kinds = [...new Set(hits.map((h) => h.kind))];
+		const strong = kinds.some((k) => ['privkey', 'jwt', 'apikey', 'password', 'urlcred', 'rrn', 'card'].includes(k));
+		if (!strong && hits.length < 3) return;
+		add({ slug: 'mask', score: strong ? 40 : 25, reason: `민감정보로 보이는 값 ${hits.length}곳 (${kinds.map((k) => KINDS.find((x) => x.kind === k)!.label).join(', ')}) — 남에게 보내기 전에 가리기` });
+	},
+
+	// ── 표 (CSV·엑셀에서 복사한 탭 구분) ──
+	({ t, jsonOk }, add) => {
+		if (jsonOk) return;
+		// 따옴표 값(줄바꿈 포함)은 "" 로 접고 센다
+		const ls = t.slice(0, 20000).replace(/"(?:[^"]|"")*"/g, '""').split(/\r?\n/).filter((l) => l.trim()).slice(0, 30);
+		if (ls.length < 3) return;
+		for (const [d, name] of [['\t', '탭'], [',', '쉼표'], [';', '세미콜론']] as const) {
+			const counts = ls.map((l) => l.split(d).length - 1);
+			const n = counts[0];
+			if (n < (d === '\t' ? 1 : 2) || counts.filter((c) => c === n).length < ls.length * 0.9) continue;
+			// 쉼표: 문장·로그·SQL 은 빼고 (칸마다 공백이 거의 없고 한 줄이 짧은 것)
+			if (d !== '\t' && ls.some((l) => /^\s*(SELECT|INSERT|at |\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}.*\b(INFO|WARN|ERROR|DEBUG)\b)/i.test(l))) continue;
+			add({ slug: 'csv', score: t.startsWith('\ufeff') ? 80 : d === '\t' ? 66 : 62, reason: `${name}로 나눈 표 ${ls.length}줄 × ${n + 1}칸 (CSV·엑셀)` });
+			return;
+		}
 	},
 
 	// ── DB ──

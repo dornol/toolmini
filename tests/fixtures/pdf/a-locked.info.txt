@@ -1,0 +1,2 @@
+Pages:           3
+Encrypted:       yes (print:yes copy:yes change:yes addNotes:yes algorithm:AES-256)

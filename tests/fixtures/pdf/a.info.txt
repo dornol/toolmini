@@ -1,0 +1,7 @@
+Pages:           3
+Page    1 size:  595.304 x 841.89 pts (A4)
+Page    1 rot:   0
+Page    2 size:  595.304 x 841.89 pts (A4)
+Page    2 rot:   0
+Page    3 size:  595.304 x 841.89 pts (A4)
+Page    3 rot:   0

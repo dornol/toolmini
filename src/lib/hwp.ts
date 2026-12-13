@@ -202,7 +202,7 @@ export function findImage(images: HwpImage[], id: string): HwpImage | undefined 
 
 /** 받기 파일 이름: 원래 이름에서 확장자만 바꿈 */
 export function outName(file: string, ext: string): string {
-	return (file.replace(/\.(hwpx?|hwt)$/i, '') || 'document') + ext;
+	return (file.replace(/\.(hwpx?|hwt|docx)$/i, '') || 'document') + ext;
 }
 
 // ── 원본 보기 SVG 정리 ──

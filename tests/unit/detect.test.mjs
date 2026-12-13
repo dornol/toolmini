@@ -42,6 +42,15 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	expectTop([...files('sshkey/keys', /^(?!fingerprints|rsa-pkcs8$)/), 'sshkey/authorized_keys', 'sshkey/known_hosts', 'sshkey/known_hosts-hashed', 'sshkey/config/config'], 'ssh');
 	expectTop(['sshkey/keys/rsa-pkcs8'], 'ssh', 3);
 	assert.equal(detect(read('sshkey/config/config'))[0].target, 'config');
+	expectTop(['csv/orders-utf8.csv', 'csv/damaged.csv'], 'csv');
+	const mm = detect('sequenceDiagram\n  A->>B: hi\n');
+	assert.deepEqual([mm[0].slug, mm[0].target], ['md-to-pdf', 'mermaid']);
+	assert.equal(detect('graph TD\n  A-->B\n')[0].target, 'mermaid');
+	// 민감정보는 다른 도구 뒤에 덧붙고, 가릴 것만 있으면 1위
+	const secret = detect('spring.datasource.password=Db-Pa55\nmail kim@corp-mail.co.kr');
+	assert.equal(secret[0].slug, 'mask');
+	assert.ok(detect(read('keystore/ca.key')).slice(1).some((c) => c.slug === 'mask'));
+	assert.equal(detect('이름\t나이\t도시\n김\t30\t서울\n이\t25\t부산\n')[0].slug, 'csv');
 	const k8sTop = detect(read('topology/k8s/shop.yaml'))[0];
 	assert.deepEqual([k8sTop.slug, k8sTop.target], ['docker', 'topology']);
 	// compose 는 같은 도구의 구조 그림 탭(1)과 compose → run 탭(2)

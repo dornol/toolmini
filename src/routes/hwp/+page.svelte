@@ -21,6 +21,7 @@
 		type Inline,
 		type Table
 	} from '#lib/hwp.js';
+	import { isDocx, readDocx } from '#lib/docx.js';
 
 	type Tab = 'original' | 'preview' | 'text' | 'markdown' | 'tables' | 'images' | 'info';
 	// 원본 보기 엔진을 한 번 받아 둔 사람은 원본 보기부터
@@ -39,8 +40,11 @@
 	const dataTables = $derived(tables.filter((t) => showLayout || !t.layout));
 	const st = $derived(parsed ? stats(parsed) : null);
 	const meta = $derived(parsed?.json.metadata);
+	const isWord = $derived(meta?.format_version === 'DOCX');
+	const formatName = $derived(isWord ? 'Word (DOCX)' : meta?.format_version === 'HWPX' ? 'HWPX' : `HWP ${meta?.format_version ?? ''}`);
 
 	let pending = $state('');
+	const pendingWord = $derived(/\.docx$/i.test(pending));
 	let seq = 0;
 	async function open(file: File) {
 		const my = ++seq;
@@ -49,8 +53,9 @@
 		pending = file.name;
 		try {
 			const bytes = new Uint8Array(await file.arrayBuffer());
-			const g = await loadUnhwp();
-			const p = parseWith(g, bytes);
+			// 워드(.docx)는 해석기 없이 바로 읽는다
+			const docx = /\.docx$/i.test(file.name) || isDocx(bytes);
+			const p = docx ? await readDocx(bytes) : parseWith(await loadUnhwp(), bytes);
 			// 읽는 사이에 다른 파일을 열었으면 이 결과는 버린다
 			if (my !== seq) return;
 			for (const u of imageUrls.values()) URL.revokeObjectURL(u);
@@ -58,8 +63,10 @@
 			// 이름·크기는 결과와 함께 바꿔야 이전 문서 내용 옆에 새 이름이 붙지 않는다
 			fileName = file.name;
 			fileSize = file.size;
-			rawBytes = bytes;
+			rawBytes = docx ? null : bytes;
 			parsed = p;
+			// 원본 보기는 한글 문서만
+			if (docx && tab === 'original') tab = 'preview';
 		} catch (e) {
 			if (my !== seq) return;
 			parsed = null;
@@ -129,21 +136,21 @@
 	</div>
 {/snippet}
 
-<h1 class="page-title">한글 문서 (HWP · HWPX) 보기 · 내용 꺼내기</h1>
+<h1 class="page-title">한글 · 워드 문서 보기 · 내용 꺼내기</h1>
 <p class="page-lead">
-	한글(.hwp · .hwpx) 파일을 한글 프로그램 없이 원본 모양 그대로 보고, 글·표·그림을 꺼냅니다. 텍스트·Markdown 으로 복사하거나 표를 CSV 로 받을 수 있습니다. 문서는 브라우저 안에서만 읽고 밖으로 보내지 않습니다.
+	한글(.hwp · .hwpx) 파일을 한글 프로그램 없이 원본 모양 그대로 보고, 글·표·그림을 꺼냅니다. 워드(.docx)도 글·표·그림을 꺼낼 수 있습니다. 텍스트·Markdown 으로 복사하거나 표를 CSV 로 받을 수 있습니다. 문서는 브라우저 안에서만 읽고 밖으로 보내지 않습니다.
 </p>
 
 <section class="panel" aria-labelledby="in-h">
 	<div class="card-body gap-3">
 		<h2 id="in-h" class="font-semibold">문서</h2>
-		<DropZone onfiles={(f) => open(f[0])} accept=".hwp,.hwpx,.hwt" label="HWP · HWPX 파일을 끌어다 놓거나 클릭해서 선택" />
-		{#if busy}<p class="text-sm" aria-live="polite">{pending} 읽는 중… (처음 한 번은 해석기 약 2MB 를 받습니다)</p>{/if}
+		<DropZone onfiles={(f) => open(f[0])} accept=".hwp,.hwpx,.hwt,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" label="HWP · HWPX · DOCX 파일을 끌어다 놓거나 클릭해서 선택" />
+		{#if busy}<p class="text-sm" aria-live="polite">{pending} 읽는 중…{pendingWord ? '' : ' (한글 문서는 처음 한 번 해석기 약 2MB 를 받습니다)'}</p>{/if}
 		{#if error}<div role="alert" class="alert alert-error alert-soft text-sm">{error}</div>{/if}
 		{#if parsed && st}
 			<div class="flex flex-wrap items-center gap-2 text-sm" aria-live="polite">
 				<span class="font-medium break-all">{fileName}</span>
-				<span class="text-base-content/70">{formatBytes(fileSize)} · {meta?.format_version === 'HWPX' ? 'HWPX' : `HWP ${meta?.format_version ?? ''}`} · 구역 {st.sections} · 문단 {st.paragraphs} · 글자 {st.chars.toLocaleString()} · 표 {st.tables} · 그림 {st.images}</span>
+				<span class="text-base-content/70">{formatBytes(fileSize)} · {formatName} · 구역 {st.sections} · 문단 {st.paragraphs} · 글자 {st.chars.toLocaleString()} · 표 {st.tables} · 그림 {st.images}</span>
 				{#if meta?.is_distribution}<span class="badge badge-warning badge-soft badge-sm">배포용 문서</span>{/if}
 				{#if parsed.lenient}<span class="badge badge-warning badge-soft badge-sm" title="손상된 부분을 건너뛰고 읽었습니다">일부 손상</span>{/if}
 			</div>
@@ -160,7 +167,7 @@
 				</div>
 			{/if}
 			<div role="tablist" class="tabs tabs-lift" aria-label="보기">
-				{#each [['original', '원본 보기'], ['preview', '간단 보기'], ['text', '텍스트'], ['markdown', 'Markdown'], ['tables', `표 ${dataTables.length}`], ['images', `그림 ${st.images}`], ['info', '문서 정보']] as [k, l] (k)}
+				{#each [...(isWord ? [] : [['original', '원본 보기']]), ['preview', '간단 보기'], ['text', '텍스트'], ['markdown', 'Markdown'], ['tables', `표 ${dataTables.length}`], ['images', `그림 ${st.images}`], ['info', '문서 정보']] as [k, l] (k)}
 					<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
 				{/each}
 			</div>
@@ -168,7 +175,7 @@
 			{#if tab === 'original' && rawBytes}
 				<PageView bytes={rawBytes} restricted={isRestricted(parsed)} {fileName} />
 			{:else if tab === 'preview'}
-				<p class="text-base-content/70 text-xs">가벼운 보기입니다. 글꼴·쪽 나눔·개체 위치는 원본과 다릅니다 (원본 모양은 원본 보기).</p>
+				<p class="text-base-content/70 text-xs">가벼운 보기입니다. 글꼴·쪽 나눔·개체 위치는 원본과 다릅니다{isWord ? '' : ' (원본 모양은 원본 보기)'}.</p>
 				<article id="hwp-preview" class="bg-base-100 border-base-300 rounded-box max-w-4xl border p-4 text-sm leading-relaxed sm:p-6">
 					{#each parsed.json.sections as s (s.index)}
 						{#if s.header?.length}<div class="text-base-content/60 mb-2 border-b border-dashed text-xs">{#each s.header as p, i (i)}{@render para(p)}{/each}</div>{/if}
@@ -246,8 +253,9 @@
 					<dt class="text-base-content/70">키워드</dt><dd>{meta?.keywords?.length ? meta.keywords.join(', ') : '—'}</dd>
 					<dt class="text-base-content/70">만든 날</dt><dd>{fmtDate(meta?.created)}</dd>
 					<dt class="text-base-content/70">고친 날</dt><dd>{fmtDate(meta?.modified)}</dd>
-					<dt class="text-base-content/70">형식</dt><dd>{meta?.format_version === 'HWPX' ? 'HWPX (XML)' : `HWP ${meta?.format_version ?? ''} (바이너리)`}</dd>
-					<dt class="text-base-content/70">배포용 문서</dt><dd>{meta?.is_distribution ? '예' : '아니오'}</dd>
+					<dt class="text-base-content/70">형식</dt><dd>{isWord ? 'Word (DOCX, XML)' : meta?.format_version === 'HWPX' ? 'HWPX (XML)' : `HWP ${meta?.format_version ?? ''} (바이너리)`}</dd>
+					{#if meta?.creator_app}<dt class="text-base-content/70">만든 프로그램</dt><dd>{meta.creator_app}</dd>{/if}
+					{#if !isWord}<dt class="text-base-content/70">배포용 문서</dt><dd>{meta?.is_distribution ? '예' : '아니오'}</dd>{/if}
 					<dt class="text-base-content/70">첫 문단</dt><dd class="truncate">{parsed.json.sections[0]?.content.map((b) => ('Paragraph' in b ? paragraphText(b.Paragraph).trim() : '')).find(Boolean) || '—'}</dd>
 				</dl>
 				<p class="text-base-content/70 text-xs">작성자·날짜는 문서 안에 저장된 값입니다. 문서를 보내기 전에 남기고 싶지 않은 정보가 있는지 확인해 보세요.</p>

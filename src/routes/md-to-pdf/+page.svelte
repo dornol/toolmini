@@ -9,6 +9,9 @@
 	import DOMPurify from 'dompurify';
 	import DropZone from '#lib/DropZone.svelte';
 	import { docStyle } from './doc-style';
+	import { renderMermaid, MERMAID_START, EXAMPLES } from '#lib/mermaid.js';
+	import MermaidPanel from '#lib/MermaidPanel.svelte';
+	import { onMount } from 'svelte';
 
 	const marked = new Marked(
 		{ gfm: true, breaks: false },
@@ -103,31 +106,16 @@ flowchart LR
 		style.textContent = css;
 		doc.body.innerHTML = html;
 		// 렌더 상태(diagramStatus)를 읽고 쓰므로 이 effect의 의존성이 되지 않게 한다
-		pending = untrack(() => renderMermaid(doc));
+		pending = untrack(() => renderDiagrams(doc));
 	});
 
-	// ── mermaid: 다이어그램이 있을 때만 라이브러리를 불러온다 ──
-	type Mermaid = typeof import('mermaid').default;
-	let mermaidLib: Promise<Mermaid> | null = null;
+	// ── mermaid: 다이어그램이 있을 때만 라이브러리를 불러온다 (#lib/mermaid.ts) ──
 	const svgCache = new Map<string, { svg: string } | { error: string }>();
 	let generation = 0;
 	let pending: Promise<void> = Promise.resolve();
 	let diagramStatus = $state<{ total: number; errors: number; loading: boolean }>({ total: 0, errors: 0, loading: false });
 
-	function loadMermaid() {
-		mermaidLib ??= import('mermaid').then(({ default: m }) => {
-			m.initialize({
-				startOnLoad: false,
-				securityLevel: 'strict',
-				theme: 'default',
-				fontFamily: "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"
-			});
-			return m;
-		});
-		return mermaidLib;
-	}
-
-	async function renderMermaid(doc: Document) {
+	async function renderDiagrams(doc: Document) {
 		const blocks = [...doc.querySelectorAll<HTMLElement>('.mermaid-diagram')];
 		const gen = ++generation;
 		diagramStatus = { total: blocks.length, errors: 0, loading: false };
@@ -142,21 +130,9 @@ flowchart LR
 		}
 		if (todo.length) {
 			diagramStatus.loading = true;
-			const m = await loadMermaid();
 			for (const [el, code] of todo) {
 				if (gen !== generation) return; // 더 새로운 내용이 들어왔다
-				let result: { svg: string } | { error: string };
-				const id = `mmd-${gen}-${Math.random().toString(36).slice(2, 8)}`;
-				try {
-					const { svg } = await m.render(id, code);
-					result = { svg };
-				} catch (e) {
-					result = { error: e instanceof Error ? e.message : String(e) };
-				} finally {
-					// 오류가 나면 mermaid가 측정용 임시 요소를 이 페이지 body에 남긴다
-					document.getElementById('d' + id)?.remove();
-					document.getElementById(id)?.remove();
-				}
+				const result = await renderMermaid(code);
 				if (svgCache.size > 200) svgCache.clear();
 				svgCache.set(code, result);
 				if (gen === generation) fill(el, result);
@@ -212,9 +188,36 @@ flowchart LR
 		filename = f.name.replace(/\.(md|markdown|txt)$/i, '');
 	}
 
-	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
+	// ── 탭: 문서 / Mermaid 편집기 (?tab=mermaid) ──
+	type Tab = 'doc' | 'mermaid';
+	let tab = $state<Tab>('doc');
+	let mermaidCode = $state(EXAMPLES[0].code);
+	onMount(() => {
+		if (new URLSearchParams(location.search).get('tab') === 'mermaid') tab = 'mermaid';
+	});
+	function setTab(t: Tab) {
+		tab = t;
+		const u = new URL(location.href);
+		if (t !== 'doc') u.searchParams.set('tab', t);
+		else u.searchParams.delete('tab');
+		history.replaceState(history.state, '', u);
+	}
+	/** 편집기에서 만든 다이어그램을 문서 끝에 붙이고 문서 탭으로 */
+	function insertBlock(block: string) {
+		source = source.replace(/\s*$/, '') + '\n\n' + block;
+		setTab('doc');
+		queueMicrotask(() => {
+			const ta = document.querySelector<HTMLTextAreaElement>('textarea.md-source');
+			if (ta) ta.scrollTop = ta.scrollHeight;
+		});
+	}
+
+	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts). mermaid 코드만 왔으면 편집기 탭으로
 	onHandoff('md-to-pdf', (h) => {
-		source = h.text;
+		if (h.target === 'mermaid' || MERMAID_START.test(h.text)) {
+			mermaidCode = h.text;
+			setTab('mermaid');
+		} else source = h.text;
 	});
 </script>
 
@@ -224,7 +227,18 @@ flowchart LR
 	<strong>「PDF로 저장」</strong>으로 고르세요. (텍스트 선택·검색이 되는 진짜 PDF)
 </p>
 
-<section class="panel">
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" aria-selected={tab === 'doc'} class="tab" class:tab-active={tab === 'doc'} onclick={() => setTab('doc')}>문서 → PDF</button>
+	<button role="tab" aria-selected={tab === 'mermaid'} class="tab" class:tab-active={tab === 'mermaid'} onclick={() => setTab('mermaid')}>Mermaid 편집기</button>
+</div>
+
+<!-- 탭을 바꿔도 쓰던 글을 잃지 않도록 숨기기만 한다 -->
+<div class:hidden={tab !== 'mermaid'}>
+	<MermaidPanel bind:code={mermaidCode} active={tab === 'mermaid'} oninsert={insertBlock} />
+</div>
+
+<div class:hidden={tab !== 'doc'}>
+<section class="panel rounded-tl-none">
 	<div class="card-body gap-3">
 		<div class="flex flex-wrap items-center gap-2">
 			<label class="input input-sm w-56">
@@ -266,7 +280,7 @@ flowchart LR
 
 <div class="grid h-auto gap-4 lg:h-[calc(100vh-330px)] lg:min-h-[480px] lg:grid-cols-2">
 	<textarea
-		class="editor textarea bg-base-100 h-[60vh] w-full resize-none p-4 font-mono leading-relaxed lg:h-full"
+		class="editor md-source textarea bg-base-100 h-[60vh] w-full resize-none p-4 font-mono leading-relaxed lg:h-full"
 		bind:value={source}
 		spellcheck="false"
 		aria-label="Markdown"
@@ -278,4 +292,5 @@ flowchart LR
 		onload={() => (frameReady = true)}
 		class="border-base-300 rounded-box h-[60vh] w-full border bg-white lg:h-full"
 	></iframe>
+</div>
 </div>

@@ -1,0 +1,5 @@
+Pages:           2
+Page    1 size:  792 x 612 pts (letter)
+Page    1 rot:   0
+Page    2 size:  792 x 612 pts (letter)
+Page    2 rot:   0
