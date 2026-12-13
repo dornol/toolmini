@@ -9,10 +9,12 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<script>
-			// 저장된 테마를 렌더 전에 적용 (깜빡임 방지)
+			// 저장된 테마·본문 폭을 렌더 전에 적용 (깜빡임 방지)
 			try {
 				const t = localStorage.getItem('theme');
 				if (t) document.documentElement.dataset.theme = t;
+				// 본문 넓게 보기 (WidthToggle) 도 렌더 전에
+				if (localStorage.getItem('layout-width') === 'wide') document.documentElement.dataset.width = 'wide';
 			} catch {}
 		</script>
 		%sveltekit.head%

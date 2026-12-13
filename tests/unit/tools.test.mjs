@@ -32,3 +32,10 @@ it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮�
 	assert.match(fs.readFileSync(root + 'src/routes/image-edit/+page.svelte', 'utf8'), /t === 'convert' \|\| t === 'bg'/);
 	assert.match(fs.readFileSync(root + 'src/routes/json/+page.svelte', 'utf8'), /get\('tab'\) === 'jq' \|\| h\.has\('jq'\)/);
 });
+
+it('넓게 보는 도구: 표·이미지·나란히 비교 도구만, 앱 시작 스크립트와 같은 저장 키', () => {
+	const wide = [...src.matchAll(/^\t\{ slug: '([^']+)', wide: true,/gm)].map((m) => m[1]).sort();
+	assert.deepEqual(wide, ['accesslog', 'csv', 'diff', 'docker', 'image-edit', 'json', 'pdf', 'requests']);
+	const key = /WIDTH_KEY = '([^']+)'/.exec(src)[1];
+	assert.match(fs.readFileSync(root + 'src/app.html', 'utf8'), new RegExp(`localStorage\\.getItem\\('${key}'\\) === 'wide'`));
+});

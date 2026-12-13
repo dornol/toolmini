@@ -1,6 +1,8 @@
 <script lang="ts">
 	import '../app.css';
 	import ThemeSelect from '#lib/ThemeSelect.svelte';
+	import WidthToggle from '#lib/WidthToggle.svelte';
+	import { tick } from 'svelte';
 	import CommandPalette from '#lib/CommandPalette.svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -17,6 +19,27 @@
 	let menuOpen = $state(false);
 	let palette: CommandPalette;
 	let menuButton: HTMLButtonElement;
+	let sideScroll: HTMLDivElement;
+
+	// 다른 도구로 옮기거나 (모바일) 메뉴를 열면, 메뉴에서 지금 도구가 보이도록 목록만 스크롤한다
+	function revealCurrent() {
+		const a = sideScroll?.querySelector<HTMLElement>('[aria-current="page"]');
+		if (!a) return;
+		const r = a.getBoundingClientRect();
+		const c = sideScroll.getBoundingClientRect();
+		if (!c.height || (r.top >= c.top && r.bottom <= c.bottom)) return;
+		sideScroll.scrollTop += r.top - c.top - (c.height - r.height) / 2;
+	}
+	$effect(() => {
+		void current;
+		tick().then(revealCurrent);
+	});
+	$effect(() => {
+		if (!menuOpen) return;
+		// 모바일 메뉴는 닫힌 동안 overflow 가 hidden 이라 스크롤할 수 없다: 펼쳐진 뒤에 맞춘다
+		const t = setTimeout(revealCurrent, 120);
+		return () => clearTimeout(t);
+	});
 	let isMac = $state(true);
 
 	$effect(() => {
@@ -79,12 +102,13 @@
 				<Search class="size-5" aria-hidden="true" />
 			</button>
 		</header>
-		<main id="main" tabindex="-1" class="w-full max-w-6xl p-4 outline-none lg:p-8">
+		<!-- 표·이미지 도구(tools.ts 의 wide)는 처음부터 넓게, '넓게 보기'를 켜면(html[data-width=wide]) 모든 도구를 넓게 (app.css) -->
+		<main id="main" tabindex="-1" class="w-full p-4 outline-none lg:p-8 {current_tool?.wide ? 'max-w-none' : 'max-w-6xl'}">
 			{@render children()}
 		</main>
 	</div>
 
-	<div class="drawer-side z-20">
+	<div class="drawer-side nav-scroll z-20" bind:this={sideScroll}>
 		<!-- 바깥을 눌러 닫는 영역 (키보드는 Esc) -->
 		<label for="nav-drawer" class="drawer-overlay" aria-hidden="true"></label>
 		<nav id="nav-sidebar" aria-label="도구 목록" class="bg-base-100 border-base-300 flex min-h-full w-64 flex-col border-r p-3">
@@ -119,7 +143,8 @@
 				{/each}
 			</ul>
 			<div class="mt-auto pt-4">
-				<ThemeSelect />
+				<WidthToggle />
+				<div class="mt-2"><ThemeSelect /></div>
 				<a href="{home}licenses.txt" data-sveltekit-reload class="link link-hover text-base-content/70 mt-2 block px-3 text-xs">오픈소스 라이선스</a>
 			</div>
 		</nav>

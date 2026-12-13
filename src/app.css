@@ -138,3 +138,18 @@
 		scroll-behavior: auto !important;
 	}
 }
+
+/* 넓게 보기 (WidthToggle): 모든 도구의 본문 최대 폭을 푼다 */
+:root[data-width='wide'] #main {
+	max-width: none;
+}
+
+/* 왼쪽 메뉴: 얇고 테마 색에 맞춘 스크롤바 */
+.nav-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--color-base-content) 22%, transparent) transparent;
+	scrollbar-gutter: stable;
+}
+.nav-scroll:hover {
+	scrollbar-color: color-mix(in oklab, var(--color-base-content) 40%, transparent) transparent;
+}

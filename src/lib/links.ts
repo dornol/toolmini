@@ -61,6 +61,7 @@ export const GROUPS: LinkGroup[] = [
 			{ id: 'tomcat', name: 'Apache Tomcat', desc: '서블릿 컨테이너. 버전별 Servlet·Jakarta EE·Java 대응표', url: 'https://tomcat.apache.org/', more: [{ label: '버전 대응표', url: 'https://tomcat.apache.org/whichversion.html' }, gh('apache/tomcat'), hub('tomcat')], eol: 'tomcat', keywords: 'tomcat servlet jakarta was 톰캣' },
 			{ id: 'nginx', name: 'nginx', desc: '웹 서버·리버스 프록시. 디렉티브 레퍼런스', url: 'https://nginx.org/', more: [{ label: '문서', url: 'https://nginx.org/en/docs/' }, hub('nginx')], eol: 'nginx', keywords: 'nginx reverse proxy web server 엔진엑스' },
 			{ id: 'httpd', name: 'Apache HTTP Server', desc: '웹 서버(httpd). 모듈·설정 문서', url: 'https://httpd.apache.org/', more: [{ label: '문서', url: 'https://httpd.apache.org/docs/current/' }, hub('httpd')], eol: 'apache-http-server', keywords: 'apache httpd web server 아파치' },
+			{ id: 'traefik', name: 'Traefik', desc: '리버스 프록시·로드 밸런서. Docker 라벨·Kubernetes Ingress 로 라우팅 자동 설정', url: 'https://traefik.io/traefik/', more: [{ label: '문서', url: 'https://doc.traefik.io/traefik/' }, gh('traefik/traefik'), hub('traefik')], eol: 'traefik', keywords: 'traefik reverse proxy ingress load balancer 리버스 프록시 로드밸런서' },
 			{ id: 'postgresql', name: 'PostgreSQL', desc: '관계형 DB. 최신 버전 문서', url: 'https://www.postgresql.org/', more: [{ label: '문서', url: 'https://www.postgresql.org/docs/current/' }, hub('postgres')], eol: 'postgresql', keywords: 'postgres postgresql db database 포스트그레스' },
 			{ id: 'mysql', name: 'MySQL', desc: '관계형 DB. 레퍼런스 매뉴얼', url: 'https://www.mysql.com/', more: [{ label: '문서', url: 'https://dev.mysql.com/doc/' }, hub('mysql')], eol: 'mysql', keywords: 'mysql db database 마이에스큐엘' },
 			{ id: 'mariadb', name: 'MariaDB', desc: 'MySQL 호환 관계형 DB', url: 'https://mariadb.org/', more: [{ label: '문서', url: 'https://mariadb.com/docs/' }, hub('mariadb')], eol: 'mariadb', keywords: 'mariadb mysql db database 마리아' },
@@ -96,7 +97,19 @@ export const GROUPS: LinkGroup[] = [
 		items: [
 			{ id: 'nodejs', name: 'Node.js', desc: '다운로드·API 문서·릴리스 일정', url: 'https://nodejs.org/', more: [{ label: '문서', url: 'https://nodejs.org/docs/latest/api/' }, gh('nodejs/node'), hub('node')], eol: 'nodejs', keywords: 'node nodejs javascript npm 노드' },
 			{ id: 'npm', name: 'npm', desc: '패키지 검색', url: 'https://www.npmjs.com/', keywords: 'npm package registry 패키지' },
-			{ id: 'python', name: 'Python', desc: '다운로드·문서', url: 'https://www.python.org/', more: [{ label: '문서', url: 'https://docs.python.org/ko/3/' }, { label: 'PyPI', url: 'https://pypi.org/' }, hub('python')], eol: 'python', keywords: 'python pypi pip 파이썬' }
+			{ id: 'python', name: 'Python', desc: '다운로드·문서', url: 'https://www.python.org/', more: [{ label: '문서', url: 'https://docs.python.org/ko/3/' }, { label: 'PyPI', url: 'https://pypi.org/' }, hub('python')], eol: 'python', keywords: 'python pypi pip 파이썬' },
+			{ id: 'typescript', name: 'TypeScript', desc: '핸드북·tsconfig 옵션 레퍼런스', url: 'https://www.typescriptlang.org/', more: [{ label: '문서', url: 'https://www.typescriptlang.org/docs/' }, { label: 'tsconfig', url: 'https://www.typescriptlang.org/tsconfig/' }, gh('microsoft/TypeScript')], keywords: 'typescript ts tsc tsconfig 타입스크립트' },
+			{ id: 'go', name: 'Go', desc: '다운로드·문서·패키지 검색(pkg.go.dev)', url: 'https://go.dev/', more: [{ label: '문서', url: 'https://go.dev/doc/' }, { label: '패키지', url: 'https://pkg.go.dev/' }, gh('golang/go'), hub('golang')], eol: 'go', keywords: 'go golang 고랭' },
+			{ id: 'rust', name: 'Rust', desc: '설치(rustup)·표준 라이브러리 문서·크레이트 검색', url: 'https://www.rust-lang.org/', more: [{ label: '표준 라이브러리', url: 'https://doc.rust-lang.org/std/' }, { label: 'crates.io', url: 'https://crates.io/' }, gh('rust-lang/rust'), hub('rust')], eol: 'rust', keywords: 'rust cargo rustup crates 러스트' }
+		]
+	},
+	{
+		id: 'frontend',
+		name: '프론트엔드',
+		items: [
+			{ id: 'react', name: 'React', desc: '학습·API 레퍼런스', url: 'https://react.dev/', more: [{ label: 'API', url: 'https://react.dev/reference/react' }, gh('facebook/react')], eol: 'react', keywords: 'react reactjs jsx hooks 리액트' },
+			{ id: 'svelte', name: 'Svelte', desc: 'Svelte·SvelteKit 문서 (이 사이트도 SvelteKit)', url: 'https://svelte.dev/', more: [{ label: '문서', url: 'https://svelte.dev/docs' }, gh('sveltejs/svelte')], eol: 'svelte', keywords: 'svelte sveltekit runes 스벨트' },
+			{ id: 'vite', name: 'Vite', desc: '프론트엔드 빌드 도구·개발 서버. 설정 레퍼런스', url: 'https://vite.dev/', more: [{ label: '문서', url: 'https://vite.dev/guide/' }, gh('vitejs/vite')], keywords: 'vite build dev server bundler 빌드 번들러' }
 		]
 	},
 	{

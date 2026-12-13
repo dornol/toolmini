@@ -6,6 +6,8 @@
 
 홈 화면의 **아무거나 붙여 넣기** 칸에 로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣으면 맞는 도구를 근거와 함께 추천하고(`src/lib/detect.ts`), 고른 도구를 내용이 채워진 채로 엽니다(`src/lib/handoff.ts`, sessionStorage 로만 넘기고 받는 즉시 지움). curl -v·스레드 덤프·Dockerfile·compose 처럼 도구 안의 탭이 따로 있으면 그 탭으로 엽니다.
 
+본문 폭은 기본 1152px 이고, 표·이미지·나란히 비교처럼 넓을수록 보기 좋은 도구(JSON·Diff·이미지 편집·CSV·PDF·API 요청·Docker·Access log)는 화면 폭을 다 씁니다. 사이드바 아래 **넓게 보기**를 켜면 모든 도구를 넓게 봅니다(데스크톱만, 이 브라우저의 localStorage 에 저장). 왼쪽 메뉴는 다른 도구로 옮기거나 모바일에서 메뉴를 열면 지금 도구가 보이게 스크롤합니다.
+
 | 경로 | 설명 | 라이브러리 |
 |------|------|-----------|
 | `/password-hash` | bcrypt · Argon2id/i/d · scrypt · PBKDF2(Django) · crypt `$1$` `$5$` `$6$` `$apr1$` · `{SHA}` 생성 / 형식 자동 감지 검증 | bcryptjs, hash-wasm |
@@ -61,7 +63,7 @@
 | `/k8s` | 쿠버네티스 파드 장애 분석: `kubectl get pods`·`describe pod`·`get events`·`logs --previous` 출력(이어 붙여도 됨)을 읽어 파드마다 안 뜨는 이유. CrashLoopBackOff(종료 코드 0·1·137·143·128 풀이, 로그의 오류 줄, Spring Boot 시작 실패면 `/spring-startup` 으로), OOMKilled(메모리 limit 과 `-Xmx`·`JAVA_TOOL_OPTIONS` 비교 → MaxRAMPercentage), ImagePullBackOff(레지스트리 이름·태그·인증·rate limit·플랫폼), Pending(CPU·메모리·nodeSelector·taint·PVC), ConfigMap·Secret 없음, 볼륨 마운트, liveness·readiness·startup probe, init 컨테이너, Evicted. IP·노드·레지스트리 주소 가리기 | - |
 | `/build` | 빌드 실패 분석: Gradle·Maven 출력에서 실패한 태스크·골, 컴파일 오류(javac·Maven·Kotlin), 실패한 테스트(예외·위치), 의존성·플러그인을 못 받은 이유(없는 버전·DNS·401/403·PKIX·프록시·http 차단), Java 버전 불일치(Gradle 실행 JVM·`release`·toolchain·class file version), 빌드 스크립트 오타, pom 문법 오류. ANSI 색·GitHub Actions 시각 접두어를 지우고 읽음 | - |
 | `/heap-histo` | 힙 히스토그램 비교: `jmap -histo`·`jcmd GC.class_histogram`(JDK 8~25) 을 하나 또는 여럿(이어 붙이거나 앞·뒤 칸) 넣어 클래스별 객체 수·크기, 매번 늘어난 앱·라이브러리 클래스, 같은 수만큼 함께 늘어난 묶음(붙잡은 HashMap·큐 노드)으로 누수 후보 짚기, byte[]·쌓인 큐·Hibernate·ClassLoader 점검 | - |
-| `/links` | 개발 링크 모음: JDK 배포판(Temurin·Corretto·Zulu 등)·Spring·Tomcat·DB·Docker Hub·K8s 공식 링크, [endoflife.date](https://endoflife.date/) 에서 받은 지원 중인 버전·지원 종료일(12시간 캐시), 내 링크 추가·숨김·JSON 백업, ⌘K 검색에 링크 포함 | - |
+| `/links` | 개발 링크 모음: JDK 배포판(Temurin·Corretto·Zulu 등)·Spring·Tomcat·Traefik·DB·Docker Hub·K8s·언어(Node·Python·TypeScript·Go·Rust)·프론트엔드(React·Svelte·Vite) 공식 링크, [endoflife.date](https://endoflife.date/) 에서 받은 지원 중인 버전·지원 종료일(12시간 캐시), 내 링크 추가·숨김·JSON 백업, ⌘K 검색에 링크 포함 | - |
 
 ## 개발
 
@@ -96,7 +98,7 @@ npm run preview
 ## 도구 추가하기
 
 1. `src/routes/<slug>/+page.svelte` 작성
-2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영)
+2. `src/lib/tools.ts` 의 `tools` 배열에 등록 (사이드바·홈 카드에 자동 반영). 표·이미지처럼 넓게 볼 도구면 `wide: true`
 3. 로직은 `src/lib/` 에 두고 `tests/unit/<이름>.test.mjs` 에 시험 추가
 4. 붙여 넣은 글을 받는 도구면 `src/lib/detect.ts` 에 알아보는 규칙을, 페이지에 `onHandoff('<slug>', (h) => …)` 를 넣고 `tests/unit/detect.test.mjs` 에 고정 자료를 정답으로 추가
 
