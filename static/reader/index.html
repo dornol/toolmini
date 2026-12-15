@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<!--
+			책(EPUB) 안에 든 스크립트를 막는다. foliate-js 는 WebKit 버그 때문에 책 iframe 에 allow-scripts·allow-same-origin 을
+			줄 수밖에 없어, 이 CSP 가 유일한 방어선이다. 책 장은 blob: 주소 iframe 으로 열리고 이 문서의 CSP 를 물려받는다.
+			script-src 에 'unsafe-inline'·blob:·data: 를 넣으면 안 된다 (tests/unit/reader.test.mjs 가 실제 Chrome 으로 확인)
+		-->
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' blob:; img-src 'self' blob: data:; font-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' blob: data:; frame-src 'self' blob: data:; child-src 'self' blob: data:; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+		/>
+		<meta name="robots" content="noindex" />
+		<title>EPUB 보기</title>
+		<link rel="stylesheet" href="reader.css" />
+		<script type="module" src="reader.js"></script>
+	</head>
+	<body data-theme="auto">
+		<div id="empty">
+			<div id="drop">
+				<p class="big">EPUB 파일을 끌어다 놓거나</p>
+				<button type="button" id="pick" class="btn primary">파일 고르기</button>
+				<p class="hint">EPUB · MOBI · AZW3 · FB2 · CBZ (DRM 없는 책만). 파일은 브라우저 밖으로 나가지 않습니다.</p>
+				<p id="error" role="alert" hidden></p>
+			</div>
+		</div>
+		<input type="file" id="file" accept=".epub,.mobi,.azw,.azw3,.kf8,.fb2,.fbz,.cbz,application/epub+zip" hidden />
+
+		<header id="bar" hidden>
+			<button type="button" class="btn" id="toc-btn" aria-expanded="false" aria-controls="side" title="차례">☰</button>
+			<span id="title"></span>
+			<div class="tools">
+				<button type="button" class="btn" id="smaller" title="글자 작게">가−</button>
+				<span id="size" aria-live="polite"></span>
+				<button type="button" class="btn" id="bigger" title="글자 크게">가+</button>
+				<select id="spacing" title="줄 간격" aria-label="줄 간격">
+					<option value="1.4">줄 1.4</option>
+					<option value="1.7">줄 1.7</option>
+					<option value="2">줄 2.0</option>
+				</select>
+				<select id="flow" title="넘기는 방식" aria-label="넘기는 방식">
+					<option value="paginated">쪽 넘김</option>
+					<option value="scrolled">스크롤</option>
+				</select>
+				<select id="theme" title="테마" aria-label="테마">
+					<option value="auto">테마: 시스템</option>
+					<option value="light">밝게</option>
+					<option value="sepia">세피아</option>
+					<option value="dark">어둡게</option>
+				</select>
+				<button type="button" class="btn" id="open-other" title="다른 파일 열기">열기</button>
+			</div>
+		</header>
+
+		<aside id="side" hidden>
+			<div id="meta">
+				<img id="cover" alt="" hidden />
+				<div>
+					<div id="side-title"></div>
+					<div id="side-author"></div>
+				</div>
+			</div>
+			<nav id="toc" aria-label="차례"></nav>
+		</aside>
+		<div id="dim" hidden></div>
+
+		<main id="stage"></main>
+
+		<footer id="nav" hidden>
+			<button type="button" class="btn" id="prev" title="이전 (←)">◀</button>
+			<input type="range" id="progress" min="0" max="1" step="any" value="0" aria-label="읽은 위치" />
+			<span id="where"></span>
+			<button type="button" class="btn" id="next" title="다음 (→)">▶</button>
+		</footer>
+	</body>
+</html>

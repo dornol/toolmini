@@ -1,0 +1,254 @@
+:root {
+	--bg: #fff;
+	--fg: #1f2328;
+	--muted: #6b7280;
+	--line: #d0d7de;
+	--hover: rgba(0, 0, 0, 0.06);
+	--accent: #2563eb;
+	color-scheme: light;
+}
+body[data-theme='sepia'] {
+	--bg: #f4ecd8;
+	--fg: #4b3b2a;
+	--muted: #8a7458;
+	--line: #d9c9a8;
+	--hover: rgba(75, 59, 42, 0.08);
+}
+body[data-theme='dark'] {
+	--bg: #1b1d21;
+	--fg: #d6d8dc;
+	--muted: #8b9098;
+	--line: #353941;
+	--hover: rgba(255, 255, 255, 0.08);
+	--accent: #7aa2ff;
+	color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+	body[data-theme='auto'] {
+		--bg: #1b1d21;
+		--fg: #d6d8dc;
+		--muted: #8b9098;
+		--line: #353941;
+		--hover: rgba(255, 255, 255, 0.08);
+		--accent: #7aa2ff;
+		color-scheme: dark;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+body {
+	background: var(--bg);
+	color: var(--fg);
+	font:
+		14px/1.4 system-ui,
+		-apple-system,
+		'Apple SD Gothic Neo',
+		'Malgun Gothic',
+		sans-serif;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	overflow: hidden;
+}
+[hidden] {
+	display: none !important;
+}
+
+.btn,
+select {
+	font: inherit;
+	color: inherit;
+	background: transparent;
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	padding: 4px 8px;
+	cursor: pointer;
+	min-height: 30px;
+}
+.btn:hover,
+select:hover {
+	background: var(--hover);
+}
+.btn.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+	padding: 8px 16px;
+}
+select option {
+	background: var(--bg);
+	color: var(--fg);
+}
+
+#empty {
+	grid-row: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+#drop {
+	width: min(32rem, 100%);
+	border: 2px dashed var(--line);
+	border-radius: 12px;
+	padding: 32px 16px;
+	text-align: center;
+}
+#drop.over {
+	border-color: var(--accent);
+	background: var(--hover);
+}
+#drop .big {
+	font-size: 16px;
+	margin: 0 0 12px;
+}
+#drop .hint {
+	color: var(--muted);
+	font-size: 12px;
+	margin: 12px 0 0;
+}
+#error {
+	color: #dc2626;
+	margin: 12px 0 0;
+	white-space: pre-wrap;
+}
+
+#bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--line);
+	min-width: 0;
+}
+#title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+.tools {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+}
+#size {
+	min-width: 3.2em;
+	text-align: center;
+	color: var(--muted);
+	font-size: 12px;
+}
+
+#stage {
+	position: relative;
+	min-height: 0;
+	overflow: hidden;
+}
+foliate-view {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+#nav {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-top: 1px solid var(--line);
+}
+#progress {
+	flex: 1;
+	min-width: 0;
+	accent-color: var(--accent);
+}
+#where {
+	color: var(--muted);
+	font-size: 12px;
+	max-width: 40%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#side {
+	position: fixed;
+	z-index: 3;
+	inset: 0 auto 0 0;
+	width: min(22rem, 85vw);
+	background: var(--bg);
+	border-right: 1px solid var(--line);
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 0 24px rgba(0, 0, 0, 0.2);
+}
+#dim {
+	position: fixed;
+	z-index: 2;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.3);
+}
+#meta {
+	display: flex;
+	gap: 12px;
+	padding: 12px;
+	border-bottom: 1px solid var(--line);
+	align-items: center;
+}
+#cover {
+	width: 56px;
+	border-radius: 4px;
+	border: 1px solid var(--line);
+}
+#side-title {
+	font-weight: 600;
+}
+#side-author {
+	color: var(--muted);
+	font-size: 12px;
+}
+#toc {
+	overflow: auto;
+	padding: 6px 0;
+}
+#toc ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+#toc ol ol {
+	padding-left: 14px;
+}
+#toc a {
+	display: block;
+	padding: 5px 12px;
+	color: inherit;
+	text-decoration: none;
+	border-radius: 4px;
+}
+#toc a:hover {
+	background: var(--hover);
+}
+#toc a[aria-current='true'] {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+@media (max-width: 640px) {
+	#title {
+		display: none;
+	}
+	.tools {
+		flex: 1;
+	}
+}

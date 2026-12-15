@@ -2,6 +2,8 @@
 	import DropZone from '#lib/DropZone.svelte';
 	import * as E from '#lib/epub.js';
 	import { saveFile } from '#lib/download.js';
+	import { asset } from '$app/paths';
+	import { onMount } from 'svelte';
 
 	// 지어낸 예시 글
 	const SAMPLES: [string, string][] = [
@@ -206,13 +208,79 @@ Nobody remembered who lit it first.
 			progress = null;
 		}
 	}
+	// ── 보기 탭: static/reader (foliate-js, CSP 로 책 속 스크립트 차단) 를 iframe 으로 ──
+	const READER = asset('reader/index.html');
+	let tab = $state<'make' | 'view'>('make');
+	/** 보기 탭을 한 번 열면 iframe 을 계속 둔다 (읽던 자리 유지) */
+	let viewerMounted = $state(false);
+	let frame = $state<HTMLIFrameElement>();
+	let readerReady = false;
+	let pending: File | null = null;
+	function setTab(t: 'make' | 'view') {
+		tab = t;
+		if (t === 'view') viewerMounted = true;
+		const u = new URL(location.href);
+		if (t === 'view') u.searchParams.set('tab', 'view');
+		else u.searchParams.delete('tab');
+		history.replaceState(history.state, '', u);
+	}
+	function postToReader(file: File) {
+		frame?.contentWindow?.postMessage({ type: 'toolmini-reader-open', file }, location.origin);
+	}
+	/** 만든 책을 보기 탭에서 연다. 뷰어가 아직 준비 전이면 준비 신호를 받고 보낸다 */
+	function openInViewer(file: File) {
+		setTab('view');
+		if (readerReady) postToReader(file);
+		else pending = file;
+	}
+	onMount(() => {
+		if (new URLSearchParams(location.search).get('tab') === 'view') setTab('view');
+		const onmsg = (e: MessageEvent) => {
+			if (e.origin !== location.origin || e.source !== frame?.contentWindow || e.data?.type !== 'toolmini-reader-ready') return;
+			readerReady = true;
+			if (pending) postToReader(pending), (pending = null);
+		};
+		window.addEventListener('message', onmsg);
+		return () => window.removeEventListener('message', onmsg);
+	});
+	async function viewOne(i: number) {
+		try {
+			items[i].error = '';
+			const data = (await build(i)) as Uint8Array<ArrayBuffer>;
+			openInViewer(new File([data], E.uniqueNames([items[i].title])[0], { type: 'application/epub+zip' }));
+		} catch (e) {
+			items[i].error = e instanceof Error ? e.message : String(e);
+		}
+	}
 </script>
 
-<h1 class="page-title">TXT → EPUB</h1>
+<h1 class="page-title">TXT → EPUB · EPUB 보기</h1>
 <p class="page-lead">
-	txt 소설·글을 전자책 리더(리디·크레마·코보·애플 북스 등)에서 읽을 EPUB 으로 바꿉니다. 인코딩(UTF-8·CP949)을 알아서 맞추고, <code>제 1 화</code>·<code>1장</code>·<code>Chapter 1</code>·<code>&lt;1&gt;</code>
-	같은 제목 줄로 장과 차례를 나눕니다. 여러 파일을 한 번에 넣으면 zip 하나로 받습니다. 파일은 브라우저 밖으로 나가지 않습니다.
+	<strong>만들기</strong>: txt 소설·글을 전자책 리더(리디·크레마·코보·애플 북스 등)에서 읽을 EPUB 으로 바꿉니다. 인코딩(UTF-8·CP949)을 알아서 맞추고, <code>제 1 화</code>·<code>1장</code>·<code>Chapter 1</code>·<code>&lt;1&gt;</code>
+	같은 제목 줄로 장과 차례를 나눕니다. 여러 파일을 한 번에 넣으면 zip 하나로 받습니다. <strong>보기</strong>: EPUB·MOBI·AZW3·FB2·CBZ 를 쪽 넘김·스크롤로 읽습니다 (DRM 없는 책만, 책 속 스크립트는 막음).
+	파일은 브라우저 밖으로 나가지 않습니다.
 </p>
+
+<div role="tablist" class="tabs tabs-lift">
+	<button role="tab" id="tab-make" aria-selected={tab === 'make'} class="tab" class:tab-active={tab === 'make'} onclick={() => setTab('make')}>만들기 (TXT → EPUB)</button>
+	<button role="tab" id="tab-view" aria-selected={tab === 'view'} class="tab" class:tab-active={tab === 'view'} onclick={() => setTab('view')}>보기</button>
+</div>
+
+<div class:hidden={tab !== 'view'}>
+	<section class="panel" aria-label="EPUB 보기">
+		<div class="card-body gap-2 p-2">
+			<div class="flex flex-wrap items-center gap-2 px-2 text-sm">
+				<span class="text-base-content/70">파일을 고르거나 끌어다 놓으세요. 글자 크기·테마·읽던 자리는 이 브라우저에 저장됩니다.</span>
+				<a class="link ml-auto text-xs" href={READER} target="_blank" rel="noopener">새 창으로 열기 ↗</a>
+			</div>
+			{#if viewerMounted}
+				<iframe bind:this={frame} src={READER} title="EPUB 보기" class="rounded-box border-base-300 h-[80vh] min-h-[28rem] w-full border"></iframe>
+			{/if}
+		</div>
+	</section>
+</div>
+
+<div class:hidden={tab !== 'make'}>
 
 <section class="panel" aria-labelledby="in-h">
 	<div class="card-body gap-3">
@@ -256,6 +324,7 @@ Nobody remembered who lit it first.
 									{#if it.cover}<div class="text-base-content/50">표지 있음</div>{/if}
 								</td>
 								<td class="whitespace-nowrap">
+									<button class="btn btn-xs btn-ghost" onclick={() => viewOne(i)} title="만든 책을 보기 탭에서 열기">보기</button>
 									<button class="btn btn-xs btn-ghost" onclick={() => saveOne(i)} title="이 책만 epub 으로">받기</button>
 									<button class="btn btn-xs btn-ghost" onclick={(e) => (e.stopPropagation(), remove(i))} aria-label="{it.fileName} 빼기">빼기</button>
 									{#if it.error}<div role="alert" class="text-error max-w-48 text-xs whitespace-normal">{it.error}</div>{/if}
@@ -357,3 +426,4 @@ Nobody remembered who lit it first.
 		</div>
 	</section>
 {/if}
+</div>
