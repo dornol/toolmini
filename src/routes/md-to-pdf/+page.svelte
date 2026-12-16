@@ -13,6 +13,7 @@
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
 	import { saveFile } from '#lib/download.js';
+	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, rewriteImages, toDataUrl, wikiImages, type ImageReport } from '#lib/md-images.js';
 
 	const marked = new Marked(
 		{ gfm: true, breaks: false },
@@ -37,6 +38,7 @@
 			}
 		}
 	});
+	marked.use(wikiImages); // ![[그림.png]] (Obsidian)
 
 	const SAMPLE = `# 문서 제목
 
@@ -46,6 +48,7 @@ Markdown을 작성하면 오른쪽에 바로 미리보기가 나오고, **PDF로
 - GFM 지원: 표, 체크리스트, ~~취소선~~
 - 코드 하이라이팅, mermaid 다이어그램
 - 한 줄에 \`\\pagebreak\` 를 쓰면 페이지 나눔
+- 그림 \`![](images/a.png)\` 은 md 와 그림 파일(또는 폴더)을 함께 올리면 보입니다
 
 - [x] 작성
 - [ ] 저장
@@ -105,7 +108,11 @@ flowchart LR
 		const style = frameReady ? doc?.getElementById('s') : null;
 		if (!doc || !style) return;
 		style.textContent = css;
-		doc.body.innerHTML = html;
+		// template 안에서는 그림을 불러오지 않는다: 주소를 올린 파일로 바꾼 뒤에 붙인다
+		const tpl = doc.createElement('template');
+		tpl.innerHTML = html;
+		imageReport = rewriteImages(tpl.content, assetPaths, baseDir, urlFor);
+		doc.body.replaceChildren(tpl.content);
 		// 렌더 상태(diagramStatus)를 읽고 쓰므로 이 effect의 의존성이 되지 않게 한다
 		pending = untrack(() => renderDiagrams(doc));
 	});
@@ -153,10 +160,33 @@ flowchart LR
 		}
 	}
 
+	// ── 함께 올린 그림 (#lib/md-images.ts) ──
+	type Asset = { path: string; file: File };
+	let assets = $state.raw<Asset[]>([]);
+	let baseDir = $state(''); // 연 md 파일의 폴더 ('docs/')
+	let imageReport = $state<ImageReport>({ found: 0, missing: [], remote: 0 });
+	let note = $state('');
+	let assetPaths = $derived(assets.map((a) => a.path));
+	let assetByPath = $derived(new Map(assets.map((a) => [a.path, a.file])));
+	const blobUrls = new Map<File, string>();
+	function urlFor(path: string) {
+		const f = assetByPath.get(path)!;
+		let u = blobUrls.get(f);
+		if (!u) blobUrls.set(f, (u = URL.createObjectURL(f)));
+		return u;
+	}
+	function setAssets(next: Asset[]) {
+		const keep = new Set(next.map((a) => a.file));
+		for (const [f, u] of blobUrls) if (!keep.has(f)) (URL.revokeObjectURL(u), blobUrls.delete(f));
+		assets = next;
+	}
+	onMount(() => () => setAssets([]));
+
 	async function printPdf() {
 		await pending;
 		const win = frame?.contentWindow;
 		if (!win) return;
+		await imagesSettled(win.document.body);
 		const name = filename.trim() || 'document';
 		// 브라우저는 인쇄 대화상자의 기본 파일명으로 문서 title을 사용한다
 		const prevTitle = document.title;
@@ -175,15 +205,49 @@ flowchart LR
 		await pending;
 		const title = filename.replace(/[<>&]/g, '');
 		// iframe 본문에는 mermaid가 SVG로 그려져 있다
-		const body = frame?.contentDocument?.body.innerHTML ?? html;
+		const live = frame?.contentDocument?.body;
+		let body = html;
+		if (live) {
+			// 올린 그림(blob:)은 저장한 파일 밖에선 안 보이므로 data: 로 넣어 파일 하나로 만든다
+			const copy = live.cloneNode(true) as HTMLElement;
+			for (const img of copy.querySelectorAll<HTMLImageElement>('img[data-path]')) {
+				const f = assetByPath.get(img.dataset.path!);
+				if (f) img.setAttribute('src', await toDataUrl(f));
+				img.removeAttribute('data-path');
+			}
+			body = copy.innerHTML;
+		}
 		const doc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${body}</body></html>`;
 		saveFile(doc, `${filename || 'document'}.html`, 'text/html');
 	}
 
-	async function onfiles([f]: File[]) {
-		source = await f.text();
-		filename = f.name.replace(/\.(md|markdown|txt)$/i, '');
+	/**
+	 * md 와 그림을 함께 받는다. md 가 있으면 그 문서를 열고 그림 목록을 새로 채우고,
+	 * 그림만 오면 지금 문서의 그림 목록에 더한다 (같은 경로는 새 파일로)
+	 */
+	async function onfiles(files: File[], paths?: string[]) {
+		const items = files.map((file, i) => ({ file, path: paths?.[i] ?? file.name }));
+		const mds = items
+			.filter((x) => MD_EXT.test(x.path))
+			.sort((a, b) => a.path.split('/').length - b.path.split('/').length || a.path.localeCompare(b.path));
+		const imgs = items.filter((x) => IMAGE_EXT.test(x.path));
+		const skipped = items.length - imgs.length - mds.length;
+		const notes: string[] = [];
+		if (mds.length) {
+			const md = mds[0];
+			source = await md.file.text();
+			filename = md.file.name.replace(MD_EXT, '');
+			baseDir = dirOf(md.path);
+			setAssets(imgs);
+			if (mds.length > 1) notes.push(`문서 ${mds.length}개 중 ${md.path} 를 열었습니다`);
+		} else if (imgs.length) {
+			const added = new Set(imgs.map((x) => x.path));
+			setAssets([...assets.filter((a) => !added.has(a.path)), ...imgs]);
+		}
+		if (skipped) notes.push(`md·그림이 아닌 파일 ${skipped}개는 건너뜀`);
+		note = notes.join(' · ');
 	}
+	let folderInput = $state<HTMLInputElement>();
 
 	// ── 탭: 문서 / Mermaid 편집기 (?tab=mermaid) ──
 	type Tab = 'doc' | 'mermaid';
@@ -268,7 +332,41 @@ flowchart LR
 			<button class="btn btn-sm" onclick={downloadHtml}>HTML 저장</button>
 			<button class="btn btn-sm btn-primary" onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
 		</div>
-		<DropZone {onfiles} accept=".md,.markdown,.txt,text/markdown,text/plain" label=".md 파일을 끌어다 놓거나 클릭해서 열기" />
+		<DropZone
+			{onfiles}
+			multiple
+			folders
+			accept=".md,.markdown,.txt,text/markdown,text/plain,image/*,.svg,.avif"
+			label=".md 파일을 끌어다 놓거나 클릭해서 열기. 그림이 있으면 그림 파일이나 폴더째 함께"
+		/>
+		<div class="flex flex-wrap items-center gap-2 text-xs">
+			<button class="btn btn-xs" onclick={() => folderInput?.click()}>폴더 열기</button>
+			<input
+				bind:this={folderInput}
+				type="file"
+				webkitdirectory
+				hidden
+				onchange={(e) => {
+					const fs = [...(e.currentTarget.files ?? [])];
+					if (fs.length) onfiles(fs, fs.map((f) => f.webkitRelativePath || f.name));
+					e.currentTarget.value = '';
+				}}
+			/>
+			{#if assets.length}
+				<span class="badge badge-ghost badge-sm img-count">올린 그림 {assets.length}개</span>
+				<button class="btn btn-ghost btn-xs" onclick={() => setAssets([])}>그림 비우기</button>
+			{/if}
+			{#if imageReport.missing.length}
+				<span class="badge badge-warning badge-soft badge-sm img-missing-count" title={imageReport.missing.join('\n')}>
+					없는 그림 {imageReport.missing.length}개: {imageReport.missing.slice(0, 3).join(', ')}{imageReport.missing.length > 3 ? ' …' : ''}
+				</span>
+				<span class="text-base-content/70">그림 파일을 여기에 더 끌어다 놓으면 이름으로 찾아 넣습니다</span>
+			{/if}
+			{#if imageReport.remote}
+				<span class="text-base-content/70">웹 주소 그림 {imageReport.remote}개는 그 서버에서 바로 불러옵니다</span>
+			{/if}
+			{#if note}<span class="text-base-content/70">{note}</span>{/if}
+		</div>
 		<p class="text-base-content/70 text-xs">
 			인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.
 		</p>

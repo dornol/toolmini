@@ -25,7 +25,8 @@ h3 { font-size: 1.25em; }
 body > :first-child { margin-top: 0; }
 p, ul, ol, blockquote, table, pre { margin: 0 0 1em; }
 a { color: #0969da; }
-img { max-width: 100%; }
+img { max-width: 100%; break-inside: avoid; }
+.img-missing { display: inline-block; padding: .3em .7em; border: 1px dashed #cf222e; border-radius: 4px; color: #cf222e; font-size: .85em; }
 hr { border: 0; border-top: 1px solid #d1d9e0; margin: 1.5em 0; }
 blockquote { padding: 0 1em; color: #59636e; border-left: .25em solid #d1d9e0; }
 code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .88em; background: #eff1f3; padding: .15em .35em; border-radius: 4px; }
