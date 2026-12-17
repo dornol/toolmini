@@ -178,6 +178,7 @@ export function parseBytes(s: string, fmt: ByteFormat): Uint8Array {
 
 export const toHex = (b: Uint8Array, sep = ' ') => [...b].map((x) => x.toString(16).padStart(2, '0')).join(sep);
 export const toBinary = (b: Uint8Array) => [...b].map((x) => x.toString(2).padStart(8, '0')).join(' ');
+export const toUnsigned = (b: Uint8Array) => [...b].join(', ');
 export const toJavaArray = (b: Uint8Array) => `new byte[] {${[...b].map((x) => (x << 24) >> 24).join(', ')}}`;
 export const toCArray = (b: Uint8Array) => `{${[...b].map((x) => '0x' + x.toString(16).padStart(2, '0')).join(', ')}}`;
 export const toBase64 = bytesToBase64;

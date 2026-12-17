@@ -18,6 +18,7 @@
 		toJavaArray,
 		toCArray,
 		toBase64,
+		toUnsigned,
 		toPythonBytes,
 		type Charset,
 		type IntType,
@@ -104,6 +105,7 @@
 		{ id: 'hex-compact', label: 'Hex (붙여서)', value: toHex(bytes, '') },
 		{ id: 'base64', label: 'Base64', value: toBase64(bytes) },
 		{ id: 'binary', label: 'Binary', value: toBinary(bytes) },
+		{ id: 'unsigned', label: 'Unsigned (0~255)', value: toUnsigned(bytes) },
 		{ id: 'java', label: 'Java byte[]', value: toJavaArray(bytes) },
 		{ id: 'c', label: 'C / JS 배열', value: toCArray(bytes) },
 		{ id: 'python', label: 'Python bytes', value: toPythonBytes(bytes) }
