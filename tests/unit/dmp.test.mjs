@@ -479,6 +479,49 @@ t('스캔 후보: 하위 16비트가 0 인 딱 떨어지는 값은 버림 (낮�
 	assert.equal(D.where(withReal, withReal.threads[0].firstOwn.addr), 'sample.exe+0x1234');
 });
 
+t('모듈 구분: 같은 설치 루트·같은 제품 버전은 앱, Common Files 는 공용, null this 힌트, 원인 중복 없음', async () => {
+	const root = 'C:\\Program Files\\Contoso Suite\\root';
+	const sharedBase = 0x7ff9_a000_0000n;
+	const ed = 0x7ff9_b000_0000n;
+	const d = await parse(
+		buildDump({
+			sys: win11,
+			modules: [
+				{ base: 0x7ff7_0000_0000n, size: 0x100000, path: `${root}\\Suite16\\MAILER.EXE`, version: [16, 0, 30000, 20100] },
+				{ base: ed, size: 0x100000, path: `${root}\\vfs\\ProgramFilesCommonX64\\Contoso Shared\\Suite16\\EDITCTL.DLL`, version: [16, 0, 30000, 20050] },
+				{ base: sharedBase, size: 0x100000, path: 'C:\\Program Files\\Common Files\\Contoso Shared\\Suite16\\core.dll' },
+				{ base: 0x7ff9_c000_0000n, size: 0x100000, path: '\\\\?\\C:\\Program Files\\Common Files\\SYSTEM\\MAPI\\mapi32.dll' },
+				{ base: 0x7ff9_d000_0000n, size: 0x100000, path: 'C:\\Users\\tester\\AppData\\Local\\Contoso\\Addin\\addin.dll', version: [16, 0, 30000, 1] },
+				{ base: 0x7ff9_e000_0000n, size: 0x100000, path: 'C:\\Program Files (x86)\\SecureCo\\x64\\guard.dll', version: [21, 1, 0, 0] },
+				{ base: 0x7ff9_f000_0000n, size: 0x100000, path: '\\\\?\\C:\\Windows\\System32\\ntdll.dll', version: [10, 0, 26100, 1] }
+			],
+			threads: [{ id: 1 }],
+			exception: { threadId: 1, code: 0xc0000005, address: ed + 0x2f189n, params: [0n, 0n] }
+		})
+	);
+	assert.deepEqual(
+		d.modules.map((m) => [m.name, m.kind]),
+		[['MAILER.EXE', 'main'], ['EDITCTL.DLL', 'app'], ['core.dll', 'shared'], ['mapi32.dll', 'shared'], ['addin.dll', 'app'], ['guard.dll', 'other'], ['ntdll.dll', 'system']]
+	);
+	assert.equal(D.installRoot(`${root}\\Suite16\\MAILER.EXE`), 'c:\\program files\\contoso suite');
+	assert.equal(D.installRoot('C:\\Program Files\\WindowsApps\\Contoso.App_1.0_x64\\app.exe'), 'c:\\program files\\windowsapps\\contoso.app_1.0_x64');
+	assert.equal(D.installRoot('C:\\Tools\\app.exe'), undefined);
+	// Windows 버전(10.0.x)이 같다고 앱으로 보지 않음
+	assert.equal(D.classify('D:\\x\\y.dll', { path: 'C:\\Windows\\notepad.exe', version: '10.0.26100.1' }, '10.0.26100.5'), 'other');
+
+	const r = D.analyzeDump(d);
+	assert.match(r.findings[0].title, /null 포인터 읽기$/);
+	assert.ok(r.findings[0].facts.some((x) => /^rcx\(첫 인자, C\+\+ 멤버 함수면 this\)가 0/.test(x)));
+	assert.equal(r.findings[0].causes.length, 4);
+	assert.ok(!r.findings[0].causes.some((x) => /null 이나 해제된 객체|배열·버퍼 범위/.test(x)));
+	assert.match(r.findings[1].title, /앱 코드\(EDITCTL\.DLL\)/);
+	const outside = r.findings.find((f) => /폴더 밖에서 들어온 DLL/.test(f.title));
+	assert.deepEqual(outside.facts, ['guard.dll 21.1.0.0 (SecureCo)']);
+
+	const sh = D.analyzeDump(await parse(buildDump({ sys: win11, modules: d.modules.map((m) => ({ base: m.base, size: m.size, path: m.path })), threads: [{ id: 1 }], exception: { threadId: 1, code: 0xc0000005, address: sharedBase + 0x10n, params: [0n, 0x5000n] } })));
+	assert.match(sh.findings[1].title, /공용 구성 요소\(core\.dll\)/);
+});
+
 t('예외 없는 덤프(멈춤): CPU 많이 쓴 스레드, WOW64 로 찍은 32비트 프로세스, 핸들 많음', async () => {
 	const d = await parse(
 		buildDump({

@@ -170,14 +170,35 @@ export function roleOf(name: string): string | undefined {
 	if (/^umppc\d*\.dll$/.test(n)) return 'CrowdStrike 보안 프로그램 훅';
 }
 
-export type ModKind = 'main' | 'app' | 'system' | 'other';
-export const KIND_LABEL: Record<ModKind, string> = { main: '실행 파일', app: '앱', system: 'Windows', other: '외부' };
+export type ModKind = 'main' | 'app' | 'shared' | 'system' | 'other';
+export const KIND_LABEL: Record<ModKind, string> = { main: '실행 파일', app: '앱', shared: '공용', system: 'Windows', other: '외부' };
 
-function classify(path: string, mainDir: string | undefined): ModKind {
-	const p = lc(path);
-	if (/^[a-z]:\\windows\\|^\\systemroot\\|^\\\\\?\\[a-z]:\\windows\\/.test(p)) return 'system';
+const noLongPrefix = (p: string) => p.replace(/^\\\\\?\\/, '');
+
+/** 실행 파일의 설치 루트: Program Files\<제품>\ (스토어 앱은 Program Files\WindowsApps\<패키지>\) */
+export function installRoot(mainPath: string): string | undefined {
+	const m = /^([a-z]:\\program files(?: \(x86\))?\\)(windowsapps\\)?([^\\]+)\\/i.exec(noLongPrefix(mainPath));
+	if (!m || /^common files$/i.test(m[3])) return;
+	return lc(m[1] + (m[2] ?? '') + m[3]);
+}
+
+const ver3 = (v?: string) => v?.split('.').slice(0, 3).join('.');
+
+/**
+ * 모듈 구분. 앱: 실행 파일 폴더 아래, 같은 설치 루트(Program Files\<제품>\ 아래, Office 의 root\vfs 포함),
+ * 또는 파일 버전 앞 세 자리가 실행 파일과 같음(같은 제품 빌드). 공용: Common Files 아래(여러 프로그램이 함께 쓰는 구성 요소).
+ */
+export function classify(path: string, main?: { path: string; version?: string }, version?: string): ModKind {
+	const p = lc(noLongPrefix(path));
+	if (/^[a-z]:\\windows\\|^\\systemroot\\/.test(p)) return 'system';
 	if (!p.includes('\\') && WINDOWS_CORE.has(p)) return 'system';
-	if (mainDir && p.startsWith(lc(mainDir) + '\\')) return 'app';
+	if (main && main.path.includes('\\')) {
+		if (p.startsWith(lc(dirname(noLongPrefix(main.path))) + '\\')) return 'app';
+		const root = installRoot(main.path);
+		if (root && p.startsWith(root + '\\')) return 'app';
+	}
+	if (/^[a-z]:\\program files(?: \(x86\))?\\common files\\/.test(p)) return 'shared';
+	if (main?.version && version && ver3(version) === ver3(main.version) && !/^10\.0\./.test(version)) return 'app';
 	return 'other';
 }
 
@@ -427,8 +448,7 @@ export async function parseMinidump(src: Source): Promise<Dump> {
 			raw.push({ base, size, end: base + BigInt(size), path, name: basename(path), version: ver.file, productVersion: ver.product, timestamp, checksum: u32(ml, o + 12), pdb, symKey: `${timestamp.toString(16).toUpperCase().padStart(8, '0')}${size.toString(16)}` });
 		}
 		const main = raw.find((m, i) => i === 0 && /\.exe$/i.test(m.name)) ?? raw.find((m) => /\.exe$/i.test(m.name));
-		const mainDir = main && main.path.includes('\\') ? dirname(main.path) : undefined;
-		d.modules = raw.map((m) => ({ ...m, kind: m === main ? 'main' : classify(m.path, mainDir), role: roleOf(m.name) }));
+		d.modules = raw.map((m) => ({ ...m, kind: m === main ? 'main' : classify(m.path, main, m.version), role: roleOf(m.name) }));
 		// WOW64 프로세스의 모듈 경로는 리디렉션 때문에 System32 로 찍히므로 Program Files (x86) 도 근거로 본다
 		d.wow64Process = (d.sys?.arch === 'x86' || d.sys?.arch === 'arm') && d.modules.some((m) => /\\syswow64\\|\\program files \(x86\)\\/i.test(m.path));
 		d.wow64 = d.sys?.arch === 'x64' && d.modules.some((m) => lc(m.name) === 'wow64.dll') && d.modules.some((m) => lc(m.name) === 'wow64cpu.dll');
@@ -871,6 +891,8 @@ function moduleFinding(m: Module, code: number): Finding | undefined {
 		if (m.pdb) checks.unshift({ label: '이 빌드의 PDB 위치 지정 후 다시 읽기 (WinDbg)', cmd: `.sympath+ C:\\path\\to\\pdb; .reload /f ${m.name}` });
 		return { level: 'error', title: `앱 코드(${m.name}) 안에서 멈춤`, facts: [...facts, ...(m.pdb ? [`필요한 PDB: ${m.pdb.file} (GUID+Age ${m.pdb.key})`] : [])], causes: ['앱 자신의 버그일 가능성이 가장 큼. 같은 빌드의 PDB 로 소스 줄을 찾을 수 있음'], checks };
 	}
+	if (m.kind === 'shared')
+		return { level: 'warning', title: `공용 구성 요소(${m.name}) 안에서 멈춤`, facts, causes: ['Common Files 아래의, 여러 프로그램이 함께 쓰는 구성 요소 (Office·Microsoft 공용 모듈 등)', '그 모듈의 버그이거나 부른 쪽(앱·추가 기능)이 넘긴 잘못된 객체·데이터'], checks: [lmv, ECXR] };
 	if (m.role) return { level: 'info', title: `${m.role}(${m.name}) 안에서 멈춤`, facts, causes: ['런타임 안에서 멈췄다면 그 런타임을 부른 앱 코드나 넘긴 데이터가 원인인 경우가 많음'], checks: [ECXR, lmv] };
 	return { level: 'warning', title: `외부 모듈(${m.name}) 안에서 멈춤`, facts, causes: ['앱 폴더·Windows 폴더 밖의 DLL: 다른 회사 라이브러리·플러그인·보안 프로그램', '그 DLL 의 버그이거나 앱이 넘긴 잘못된 데이터'], checks: [lmv, ECXR] };
 }
@@ -899,7 +921,17 @@ export function codeFinding(code: number, params: bigint[] = [], address?: bigin
 			causes.splice(0, causes.length, '정수·bool·핸들·개수 같은 값을 포인터로 씀 (잘못된 캐스트, union, 순서가 다른 구조체)', '초기화하지 않은 포인터 멤버·지역 변수', '해제된 뒤 다른 값으로 덮어써진 객체의 포인터 멤버 (해제 뒤 사용)', '스레드 사이에서 잠금 없이 같은 객체를 고치고 지움');
 		} else if (target < 0x10000n) {
 			title = `잘못된 메모리 접근: null 포인터 ${AV_OP[op] ?? ''}${target ? ` (null + ${hex(target)})` : ''}`;
-			causes.unshift(target ? `null 객체의 멤버(오프셋 ${hex(target)})를 읽거나 씀: 포인터 검사 누락, 이미 정리된 객체` : 'null 포인터를 그대로 따라감');
+			causes.splice(
+				0,
+				causes.length,
+				target ? `null 객체의 멤버(오프셋 ${hex(target)})를 읽거나 씀: 포인터 검사 누락` : 'null 포인터를 검사 없이 따라감',
+				'이미 정리된(종료 중·닫힌 창의) 객체에 대해 함수가 불림: 정리 순서, 늦게 도착한 콜백·메시지',
+				'초기화하지 않았거나 실패한 생성·조회 결과(null)를 그대로 씀',
+				'스레드 사이에서 잠금 없이 같은 객체를 고치고 지움'
+			);
+			// MSVC 의 this·첫 인자 레지스터 (x64: rcx, x86 thiscall: ecx)
+			const thisReg = ptr === 8 ? 'rcx' : 'ecx';
+			if (regs?.list.some(([k, v]) => k === thisReg && v === 0n)) facts.push(`${thisReg}(첫 인자, C++ 멤버 함수면 this)가 0: null 객체에 대해 함수가 불렸을 가능성 (함수 안에서 ${thisReg} 를 이미 다른 값으로 썼을 수도 있음)`);
 		} else if (op === 8) {
 			title = '잘못된 메모리 접근: 실행할 수 없는 곳으로 점프';
 			causes.unshift(address !== undefined && address === target ? '함수 포인터·vtable 이 해제된 메모리를 가리킴 (해제된 객체의 가상 함수 호출, 언로드된 DLL 의 콜백)' : '데이터 영역을 코드로 실행');
@@ -1270,9 +1302,8 @@ export function analyzeText(c: TextCrash): { headline: string; findings: Finding
 		F.push(cf);
 		if (c.module) {
 			const path = c.modulePath ?? c.module;
-			const appDir = c.appPath ? dirname(c.appPath) : undefined;
 			const isMain = !!c.app && lc(c.module) === lc(c.app);
-			const kind: ModKind = isMain ? 'main' : classify(path, appDir);
+			const kind: ModKind = isMain ? 'main' : classify(path, c.appPath ? { path: c.appPath, version: c.appVersion } : undefined, c.moduleVersion);
 			const m: Module = { base: 0n, size: 0, end: 0n, path: c.modulePath ?? '', name: c.module, version: c.moduleVersion, timestamp: 0, checksum: 0, kind, role: roleOf(c.module), symKey: '' };
 			const mf = moduleFinding(m, c.code);
 			if (mf) {

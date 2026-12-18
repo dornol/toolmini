@@ -113,7 +113,7 @@
 	const maskedNote = $derived(mask && maskBuild ? '경로의 사용자 이름과 PDB 빌드 경로를 가렸습니다' : mask ? '경로의 사용자 이름을 가렸습니다' : maskBuild ? 'PDB 빌드 경로를 가렸습니다' : '경로를 그대로 담았습니다');
 	const sym = (d: Dump, a: bigint) => D.symbolize(d, maps, a) ?? D.where(d, a);
 	const HOW_BADGE: Record<D.FrameHow, string> = { ip: 'badge-error', ebp: 'badge-success badge-outline', lr: 'badge-success badge-outline', scan: 'badge-ghost' };
-	const KIND_BADGE: Record<Module['kind'], string> = { main: 'badge-primary', app: 'badge-primary badge-outline', system: 'badge-ghost', other: 'badge-warning badge-outline' };
+	const KIND_BADGE: Record<Module['kind'], string> = { main: 'badge-primary', app: 'badge-primary badge-outline', shared: 'badge-info badge-outline', system: 'badge-ghost', other: 'badge-warning badge-outline' };
 	const ALERT: Record<string, string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const when = (sec: number) => new Date(sec * 1000).toLocaleString();
 	const dur = (s: number) => (s >= 3600 ? `${(s / 3600).toFixed(1)}시간` : s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${s}초`);
