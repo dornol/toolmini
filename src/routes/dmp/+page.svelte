@@ -20,16 +20,41 @@
 	let modFilter = $state<'interesting' | 'all'>('interesting');
 	let modQuery = $state('');
 	let threadSort = $state<'order' | 'cpu'>('order');
+	let source: D.Source | null = null;
+	let maps = $state<D.SymMap[]>([]);
+	let mapError = $state('');
+	let threadStack = $state<{ id: number; frames: D.Frame[] } | null>(null);
+
+	async function addMaps(files: File[]) {
+		mapError = '';
+		const bad: string[] = [];
+		for (const f of files) {
+			const m = D.parseMap(await f.text());
+			if (m) maps = [...maps.filter((x) => x.name !== m.name), m];
+			else bad.push(f.name);
+		}
+		if (bad.length) mapError = `MSVC 링커 .map 형식이 아닙니다: ${bad.join(', ')}`;
+	}
+	async function showStack(t: D.Thread) {
+		if (!dump || !source) return;
+		if (threadStack?.id === t.id) {
+			threadStack = null;
+			return;
+		}
+		threadStack = { id: t.id, frames: await D.walkStack(source, dump, t, t.id === dump.exception?.threadId ? dump.exception.ctx : undefined) };
+	}
 
 	async function open(f: File) {
 		error = '';
 		dump = null;
+		threadStack = null;
 		report = null;
 		kernel = null;
 		fileName = f.name;
 		busy = true;
 		try {
 			const src = D.blobSource(f);
+			source = src;
 			const head = await src.read(0, 8);
 			if (D.isMinidump(head)) {
 				dump = await D.parseMinidump(src);
@@ -79,7 +104,9 @@
 		return ts;
 	});
 	const hasCpu = $derived(!!dump?.threads.some((t) => t.userSec !== undefined));
-	const summary = $derived(dump && report ? D.summaryText(dump, report, mask) : '');
+	const summary = $derived(dump && report ? D.summaryText(dump, report, mask, maps) : '');
+	const sym = (d: Dump, a: bigint) => D.symbolize(d, maps, a) ?? D.where(d, a);
+	const HOW_BADGE: Record<D.FrameHow, string> = { ip: 'badge-error', ebp: 'badge-success badge-outline', lr: 'badge-success badge-outline', scan: 'badge-ghost' };
 	const KIND_BADGE: Record<Module['kind'], string> = { main: 'badge-primary', app: 'badge-primary badge-outline', system: 'badge-ghost', other: 'badge-warning badge-outline' };
 	const ALERT: Record<string, string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const when = (sec: number) => new Date(sec * 1000).toLocaleString();
@@ -116,7 +143,7 @@
 					<li>응답 없음·CPU 100%: 작업 관리자 → 세부 정보 → 프로세스 오른쪽 클릭 → <strong>덤프 파일 만들기</strong> (32비트 앱은 <code>C:\Windows\SysWOW64\taskmgr.exe</code> 로)</li>
 					<li>다음 크래시를 전체 덤프로: <code>procdump -ma -e -x C:\dumps 앱이름.exe</code> (Sysinternals) 또는 레지스트리 <code>HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\앱이름.exe</code> 에 <code>DumpType=2</code></li>
 				</ul>
-				<p class="text-base-content/70 mt-2 text-xs">심볼(PDB)을 쓰지 않아 함수 이름·소스 줄·호출 스택은 보여 주지 않습니다. 그 단계는 진단마다 붙은 WinDbg 명령으로 이어 가세요.</p>
+				<p class="text-base-content/70 mt-2 text-xs">PDB 는 읽지 않습니다: 호출 스택은 심볼 없이 추정하고(32비트는 EBP 체인, 그 밖은 스택 스캔), 함수 이름은 같은 빌드의 링커 .map 파일을 넣을 때만 붙습니다. 정확한 스택·소스 줄은 진단마다 붙은 WinDbg 명령으로 이어 가세요.</p>
 			</details>
 		</div>
 	</section>
@@ -137,6 +164,22 @@
 	{#if dump && report}
 		{@const d = dump}
 		{@const r = report}
+		{#snippet stackTable(list: D.Frame[])}
+			<table class="table-xs table">
+				<thead><tr><th>#</th><th>위치</th><th>근거</th><th>스택 주소</th></tr></thead>
+				<tbody>
+					{#each list as f, i (i)}
+						{@const m = D.moduleAt(d, f.addr)}
+						<tr class={f.how === 'scan' ? 'text-base-content/60' : ''}>
+							<td class="tabular-nums">{i}</td>
+							<td class="font-mono break-all">{sym(d, f.addr)}{#if m && m.kind !== 'system' && !m.role}<span class="badge badge-xs badge-primary badge-outline ml-1">{D.KIND_LABEL[m.kind]}</span>{/if}</td>
+							<td class="whitespace-nowrap"><span class="badge badge-xs whitespace-nowrap {HOW_BADGE[f.how]}">{D.HOW_LABEL[f.how]}</span></td>
+							<td class="font-mono">{f.sp !== undefined ? D.hex(f.sp, d.ptr * 2) : ''}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/snippet}
 		<section class="panel" aria-labelledby="sum-h">
 			<div class="card-body gap-3">
 				<div class="flex flex-wrap items-baseline gap-2">
@@ -201,6 +244,41 @@
 			</section>
 		{/if}
 
+		<section class="panel" aria-labelledby="st-h">
+			<div class="card-body gap-2">
+				<div class="flex flex-wrap items-baseline gap-2">
+					<h2 id="st-h" class="font-semibold">호출 스택 (추정)</h2>
+					{#if d.crashStackThread !== undefined}<span class="text-base-content/70 text-xs">스레드 {d.crashStackThread}{d.exception ? ' · 예외 순간' : ' · 첫 스레드'}</span>{/if}
+				</div>
+				{#if d.crashStack.length > 1}
+					<div class="max-h-[28rem] overflow-auto">{@render stackTable(d.crashStack)}</div>
+				{:else}
+					<p class="text-base-content/70 text-sm">덤프에 이 스레드의 스택 메모리가 없어 추정하지 못했습니다.</p>
+				{/if}
+				<p class="text-base-content/60 text-xs">심볼 없이 찾은 후보입니다. <strong>EBP 체인</strong>(32비트)은 프레임 포인터를 따라간 것이라 꽤 믿을 만하고, <strong>스캔</strong>은 스택에서 코드 주소처럼 보이는 값을 모은 것이라 지난 호출의 찌꺼기·함수 포인터가 섞입니다. 정확한 스택은 PDB 를 지정한 WinDbg 의 <code>.ecxr; kP</code> 로 확인하세요.</p>
+				<div class="border-base-300 mt-1 border-t pt-2">
+					<h3 class="mb-1 text-xs font-semibold">함수 이름 붙이기: 링커 .map 파일 (선택)</h3>
+					<DropZone onfiles={addMaps} multiple accept=".map,.txt" label="같은 빌드의 .map 파일을 끌어다 놓기 (MSVC 링커 /MAP, 여러 개 가능)" />
+					{#if mapError}<div role="alert" class="alert alert-warning alert-soft mt-2 text-sm">{mapError}</div>{/if}
+					{#if maps.length}
+						<ul class="mt-2 space-y-0.5 text-xs">
+							{#each maps as m (m.name)}
+								{@const mod = D.mapModule(d, m)}
+								<li class="flex flex-wrap items-center gap-2">
+									<span class="font-mono">{m.name}.map</span><span class="text-base-content/60">함수 {m.syms.length.toLocaleString()}개</span>
+									{#if !mod}<span class="badge badge-xs badge-warning">이 덤프에 없는 모듈</span>
+									{:else if m.timestamp !== undefined && m.timestamp !== mod.timestamp}<span class="badge badge-xs badge-error">다른 빌드: 타임스탬프 {D.hex(m.timestamp, 8)} ≠ 모듈 {D.hex(mod.timestamp, 8)}, 이름이 틀릴 수 있음</span>
+									{:else}<span class="badge badge-xs badge-success">{mod.name} 와 맞음</span>{/if}
+									<button class="btn btn-ghost btn-xs" onclick={() => (maps = maps.filter((x) => x !== m))}>빼기</button>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					<p class="text-base-content/60 mt-1 text-xs">.map 이 없다면 Visual Studio 프로젝트 속성 → 링커 → 디버깅 → <strong>맵 파일 생성</strong>(<code>/MAP</code>)을 켜고 빌드할 때마다 보관해 두세요. 오프셋을 함수 이름으로 바꾸는 데 PDB 없이도 쓸 수 있습니다.</p>
+				</div>
+			</div>
+		</section>
+
 		{#if d.threads.length}
 			<section class="panel" aria-labelledby="th-h">
 				<div class="card-body gap-2">
@@ -215,16 +293,21 @@
 					</div>
 					<div class="max-h-[28rem] overflow-auto">
 						<table class="table-xs table">
-							<thead><tr><th>ID</th><th>이름</th><th>지금 위치 (IP)</th>{#if hasCpu}<th>시작 위치</th><th class="text-right">사용자 초</th><th class="text-right">커널 초</th>{/if}<th class="text-right">일시 정지</th></tr></thead>
+							<thead><tr><th>ID</th><th>이름</th><th>지금 위치 (IP)</th>{#if hasCpu}<th>시작 위치</th><th class="text-right">사용자 초</th><th class="text-right">커널 초</th>{/if}<th class="text-right">일시 정지</th><th>첫 앱 코드</th><th></th></tr></thead>
 							<tbody>
 								{#each threads as t (t.id)}
 									<tr class={t.id === d.exception?.threadId ? 'bg-error/10' : ''}>
 										<td class="font-mono">{t.id} <span class="text-base-content/50">{D.hex(t.id)}</span>{#if t.id === d.exception?.threadId}<span class="badge badge-error badge-xs ml-1">예외</span>{/if}</td>
 										<td class="break-all">{t.name ?? ''}</td>
-										<td class="font-mono break-all">{t.ctx ? D.where(d, t.ctx.ip) : ''}</td>
+										<td class="font-mono break-all">{t.ctx ? sym(d, t.ctx.ip) : ''}</td>
 										{#if hasCpu}<td class="font-mono break-all">{t.start ? D.where(d, t.start) : ''}</td><td class="text-right tabular-nums">{sec(t.userSec)}</td><td class="text-right tabular-nums">{sec(t.kernelSec)}</td>{/if}
 										<td class="text-right tabular-nums">{t.suspend || ''}</td>
+										<td class="font-mono break-all">{#if t.firstOwn}{sym(d, t.firstOwn.addr)}{#if t.firstOwn.how === 'scan'}<span class="badge badge-ghost badge-xs ml-1 font-sans">추정</span>{/if}{/if}</td>
+										<td><button class="btn btn-ghost btn-xs" onclick={() => showStack(t)} disabled={!t.stackSize}>{threadStack?.id === t.id ? '접기' : '스택'}</button></td>
 									</tr>
+									{#if threadStack?.id === t.id}
+										<tr><td colspan="9" class="bg-base-200/50">{#if threadStack.frames.length > 1}{@render stackTable(threadStack.frames)}{:else}<span class="text-base-content/70">스택 메모리가 없어 추정하지 못했습니다.</span>{/if}</td></tr>
+									{/if}
 								{/each}
 							</tbody>
 						</table>

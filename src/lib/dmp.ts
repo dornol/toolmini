@@ -4,7 +4,7 @@
 //   C++ 예외는 덤프에 그 메모리가 있으면(전체 덤프) 예외 타입 이름·what() 메시지까지 읽는다.
 // - 커널 덤프(블루스크린, PAGEDU64·PAGEDUMP): 헤더의 버그체크 코드·인자만 풀이 (원인 드라이버는 WinDbg 로).
 // - 이벤트 뷰어 Application Error(1000)·.NET Runtime(1026) 글, WER Report.wer: 같은 진단을 글에서.
-// 심볼(PDB)은 쓰지 않는다: 스택을 풀지 않고, 주소는 '모듈+오프셋' 까지만.
+// 심볼(PDB)은 쓰지 않는다: 주소는 '모듈+오프셋', 호출 스택은 EBP 체인·스택 스캔으로 추정, 함수 이름은 링커 .map 이 있을 때만.
 
 export type Source = { size: number; read(off: number, len: number): Promise<Uint8Array> };
 
@@ -231,7 +231,7 @@ export type Pdb = { file: string; guid: string; age: number; key: string };
 export type Module = { base: bigint; size: number; end: bigint; path: string; name: string; version?: string; productVersion?: string; timestamp: number; checksum: number; pdb?: Pdb; kind: ModKind; role?: string; symKey: string };
 export type Unloaded = { base: bigint; size: number; end: bigint; path: string; name: string; timestamp: number };
 export type Regs = { ip: bigint; sp: bigint; fp?: bigint; list: [string, bigint][] };
-export type Thread = { id: number; suspend: number; priority: number; teb: bigint; stackStart: bigint; stackSize: number; ctx?: Regs; name?: string; userSec?: number; kernelSec?: number; createMs?: number; start?: bigint; exitStatus?: number };
+export type Thread = { id: number; suspend: number; priority: number; teb: bigint; stackStart: bigint; stackSize: number; stackRva: number; ctx?: Regs; firstOwn?: Frame; name?: string; userSec?: number; kernelSec?: number; createMs?: number; start?: bigint; exitStatus?: number };
 export type ExceptionInfo = { threadId: number; code: number; flags: number; address: bigint; params: bigint[]; nested: bigint; ctx?: Regs };
 export type CppException = { types: string[]; message?: string; magic: bigint };
 export type MemRange = { start: bigint; size: number; rva: number };
@@ -264,6 +264,9 @@ export type Dump = {
 	/** 64비트 Windows 위의 32비트 프로세스 (SysWOW64 의 모듈을 씀) */
 	wow64Process: boolean;
 	cpp?: CppException;
+	/** 예외 스레드(없으면 첫 스레드)의 추정 호출 스택 */
+	crashStack: Frame[];
+	crashStackThread?: number;
 };
 
 export function isMinidump(head: Uint8Array) {
@@ -367,7 +370,8 @@ export async function parseMinidump(src: Source): Promise<Dump> {
 		crashpad: streams.some((s) => s.type === 0x43500001),
 		breakpad: streams.some((s) => s.type === 0x47670001),
 		wow64: false,
-		wow64Process: false
+		wow64Process: false,
+		crashStack: []
 	};
 
 	// 시스템
@@ -441,7 +445,7 @@ export async function parseMinidump(src: Source): Promise<Dump> {
 			const ctxSize = u32(tl, o + 40);
 			const ctxRva = u32(tl, o + 44);
 			const ctx = ctxSize && ctxSize < 0x10000 ? parseContext(await src.read(ctxRva, ctxSize), arch) : undefined;
-			d.threads.push({ id: u32(tl, o), suspend: u32(tl, o + 4), priority: i32(tl, o + 12), teb: u64(tl, o + 16), stackStart: u64(tl, o + 24), stackSize: u32(tl, o + 32), ctx });
+			d.threads.push({ id: u32(tl, o), suspend: u32(tl, o + 4), priority: i32(tl, o + 12), teb: u64(tl, o + 16), stackStart: u64(tl, o + 24), stackSize: u32(tl, o + 32), stackRva: u32(tl, o + 36), ctx });
 		}
 	}
 	const tn = await get(24);
@@ -548,6 +552,17 @@ export async function parseMinidump(src: Source): Promise<Dump> {
 	}
 
 	if (d.exception && (d.exception.code >>> 0) === 0xe06d7363) d.cpp = await readCppException(src, d);
+	const st = d.exception ? d.threads.find((t) => t.id === d.exception!.threadId) : d.threads[0];
+	if (st) {
+		d.crashStackThread = st.id;
+		d.crashStack = await walkStack(src, d, st, d.exception?.ctx);
+		if (d.exception && d.crashStack[0]) d.crashStack[0].addr = d.exception.address;
+	}
+	// 스레드 표의 "첫 앱 코드" (스레드가 아주 많으면 앞 256개만)
+	for (const t of d.threads.slice(0, 256)) {
+		const fr = t.id === d.crashStackThread ? d.crashStack : await walkStack(src, d, t);
+		t.firstOwn = firstOwnFrame(d, fr);
+	}
 	return d;
 }
 
@@ -615,6 +630,156 @@ async function readCppException(src: Source, d: Dump): Promise<CppException | un
 		}
 	}
 	return out;
+}
+
+// ── 호출 스택 추정 (심볼 없이) ──
+// x86: EBP 체인을 따라가고, 체인이 없거나 끊긴 구간은 스택 스캔으로 메움. x64·ARM64: 스택 스캔 (+ARM64 LR).
+// 스캔은 스택의 값 중 모듈 코드 범위를 가리키는 것을 반환 주소 후보로 본다: 지난 호출의 찌꺼기·함수 포인터가 섞이는 추정.
+
+export type FrameHow = 'ip' | 'ebp' | 'lr' | 'scan';
+export type Frame = { addr: bigint; how: FrameHow; sp?: bigint };
+export const HOW_LABEL: Record<FrameHow, string> = { ip: '예외·현재 위치', ebp: 'EBP 체인', lr: 'LR 레지스터', scan: '스캔 (추정)' };
+
+/** x86 스택 값이 UTF-16 글자 둘(0x00XX00YY, 둘 다 출력 가능한 ASCII)이면 문자열 조각: 낮은 주소에 로드된 exe 범위에 걸려 가짜 후보가 됨 */
+const utf16Pair = (v: bigint) => (v & 0xff00ff00n) === 0n && (v & 0xffn) >= 0x20n && (v & 0xffn) <= 0x7en && ((v >> 16n) & 0xffn) >= 0x20n && ((v >> 16n) & 0xffn) <= 0x7en;
+
+/**
+ * 프레임 수: EBP 체인은 max 까지 따라가고, 스캔 후보는 체인 사이 틈마다 GAP_SCANS 개·전체 SCANS 개까지만
+ * (큰 지역 버퍼가 있는 틈에서 찌꺼기가 체인을 밀어내지 않게).
+ */
+const GAP_SCANS = 4;
+const SCANS = 24;
+
+export async function walkStack(src: Source, d: Dump, t: Thread, ctx?: Regs, max = 64): Promise<Frame[]> {
+	ctx ??= t.ctx;
+	if (!ctx) return [];
+	const frames: Frame[] = [{ addr: ctx.ip, how: 'ip', sp: ctx.sp }];
+	if (!t.stackSize || !t.stackRva) return frames;
+	const mem = await src.read(t.stackRva, Math.min(t.stackSize, 4 << 20));
+	const ptr = BigInt(d.ptr);
+	const lo = t.stackStart;
+	const hi = t.stackStart + BigInt(mem.length);
+	const word = (a: bigint) => (d.ptr === 8 ? u64(mem, Number(a - lo)) : BigInt(u32(mem, Number(a - lo))));
+	const isCode = (v: bigint) => {
+		const m = moduleAt(d, v);
+		return !!m && v - m.base >= 0x1000n;
+	};
+	if (d.sys?.arch === 'arm64') {
+		const lr = ctx.list.find(([k]) => k === 'lr')?.[1];
+		if (lr && isCode(lr) && lr !== ctx.ip) frames.push({ addr: lr, how: 'lr' });
+	}
+	let scans = 0;
+	const scan = (from: bigint, to: bigint, cap: number) => {
+		let n = 0;
+		for (let a = from - ((from - lo) % ptr); a + ptr <= to && n < cap && scans < SCANS && frames.length < max; a += ptr) {
+			if (a < lo) continue;
+			const v = word(a);
+			if (!isCode(v) || (d.ptr === 4 && utf16Pair(v)) || frames[frames.length - 1].addr === v) continue;
+			frames.push({ addr: v, how: 'scan', sp: a });
+			scans++;
+			n++;
+		}
+	};
+	let cursor = ctx.sp >= lo && ctx.sp < hi ? ctx.sp : lo;
+	if (d.ptr === 4 && d.sys?.arch !== 'arm') {
+		let bp = ctx.fp ?? 0n;
+		const seen = new Set<bigint>();
+		while (frames.length < max && bp >= cursor && bp + 8n <= hi && bp % 4n === 0n && !seen.has(bp)) {
+			seen.add(bp);
+			const ret = word(bp + 4n);
+			if (!isCode(ret)) break;
+			// 체인 프레임 자리는 남겨 둔다
+			scan(cursor, bp, Math.min(GAP_SCANS, max - frames.length - 1));
+			frames.push({ addr: ret, how: 'ebp', sp: bp + 4n });
+			cursor = bp + 8n;
+			const next = word(bp);
+			if (next <= bp) break;
+			bp = next;
+		}
+	}
+	scan(cursor, hi, SCANS);
+	return frames;
+}
+
+/** 스택에서 처음 만나는 앱·외부 코드 (Windows·알려진 런타임 제외). 체인·LR·현재 위치가 스캔 후보보다 먼저 */
+export function firstOwnFrame(d: Dump, frames: Frame[]): Frame | undefined {
+	const own = frames.filter((x) => {
+		const m = moduleAt(d, x.addr);
+		return m && m.kind !== 'system' && !m.role;
+	});
+	return own.find((x) => x.how !== 'scan') ?? own[0];
+}
+
+// ── 링커 .map 파일로 함수 이름 붙이기 (MSVC /MAP) ──
+
+export type SymMap = { name: string; timestamp?: number; base: bigint; syms: { rva: number; name: string; raw: string }[] };
+
+/** MSVC 장식 이름 일부 풀기: ?Init@CFoo@app@@QAEXXZ → app::CFoo::Init, ??0CFoo@@ → CFoo::CFoo, _main@8 → main (x86) */
+export function undecorate(raw: string, x86 = false): string {
+	if (raw.startsWith('?')) {
+		let body = raw.slice(1);
+		let kind = '';
+		if (body.startsWith('?0')) [kind, body] = ['ctor', body.slice(2)];
+		else if (body.startsWith('?1')) [kind, body] = ['dtor', body.slice(2)];
+		else if (body.startsWith('?')) return raw;
+		const end = body.indexOf('@@');
+		if (end < 0) return raw;
+		const parts = body.slice(0, end).split('@');
+		if (parts.some((x) => !x || x.includes('?') || /^\d/.test(x))) return raw;
+		if (kind) return [...parts].reverse().join('::') + '::' + (kind === 'ctor' ? parts[0] : `~${parts[0]}`);
+		return parts.reverse().join('::');
+	}
+	const m = /^(_|@)?([A-Za-z_$][\w$]*?)(@\d+)?$/.exec(raw);
+	if (!m) return raw;
+	return x86 && (m[1] || m[3]) ? m[2] : (m[1] ?? '') + m[2];
+}
+
+export function parseMap(text: string): SymMap | undefined {
+	const lines = text.replace(/\r\n?/g, '\n').split('\n');
+	const base = /Preferred load address is\s+([0-9a-f]+)/i.exec(text);
+	if (!base || !/Rva\+Base/i.test(text)) return;
+	const name = lines.find((l) => l.trim())!.trim();
+	const ts = /Timestamp is\s+([0-9a-f]{8})/i.exec(text);
+	const b = BigInt('0x' + base[1]);
+	const x86 = b <= 0xffffffffn;
+	const syms: SymMap['syms'] = [];
+	for (const l of lines) {
+		const m = /^\s*[0-9a-f]{4}:[0-9a-f]{8,16}\s+(\S+)\s+([0-9a-f]{8,16})\s/i.exec(l);
+		if (!m) continue;
+		const va = BigInt('0x' + m[2]);
+		if (va <= b) continue;
+		syms.push({ rva: Number(va - b), raw: m[1], name: undecorate(m[1], x86) });
+	}
+	if (!syms.length) return;
+	syms.sort((a, c) => a.rva - c.rva);
+	return { name, timestamp: ts ? parseInt(ts[1], 16) : undefined, base: b, syms };
+}
+
+const stem = (n: string) => lc(n).replace(/\.(exe|dll|sys|ocx|cpl)$/, '');
+
+/** .map 이 어느 모듈 것인지: 이름이 같은 모듈, 없으면 타임스탬프가 같은 모듈 */
+export function mapModule(d: Dump, map: SymMap): Module | undefined {
+	return d.modules.find((m) => stem(m.name) === stem(map.name)) ?? (map.timestamp ? d.modules.find((m) => m.timestamp === map.timestamp) : undefined);
+}
+
+/** 주소 → 모듈!함수+오프셋 (맞는 .map 이 없으면 undefined) */
+export function symbolize(d: Dump, maps: SymMap[], addr: bigint): string | undefined {
+	const m = moduleAt(d, addr);
+	if (!m) return;
+	const map = maps.find((x) => mapModule(d, x) === m);
+	if (!map) return;
+	const off = Number(addr - m.base);
+	let lo = 0;
+	let hi = map.syms.length - 1;
+	let best = -1;
+	while (lo <= hi) {
+		const mid = (lo + hi) >> 1;
+		if (map.syms[mid].rva <= off) [best, lo] = [mid, mid + 1];
+		else hi = mid - 1;
+	}
+	if (best < 0 || off - map.syms[best].rva > 0x100000) return;
+	const s = map.syms[best];
+	return `${m.name}!${s.name}+${hex(off - s.rva)}`;
 }
 
 // ── 주소 → 모듈 ──
@@ -777,9 +942,22 @@ export function analyzeDump(d: Dump): Report {
 			}
 		}
 		F.unshift(cf);
+		const callerFact = () => {
+			const f = firstOwnFrame(d, d.crashStack.slice(1));
+			return f ? `스택에서 찾은 첫 앱·외부 코드: ${where(d, f.addr)} (${HOW_LABEL[f.how]})` : undefined;
+		};
 		if (faultModule) {
 			const mf = moduleFinding(faultModule, code);
-			if (mf) F.splice(1, 0, mf);
+			if (mf) {
+				if (faultModule.kind === 'system' || faultModule.role) {
+					const c = callerFact();
+					if (c) mf.facts.push(c);
+				}
+				F.splice(1, 0, mf);
+			}
+		} else {
+			const c = callerFact();
+			if (c) cf.facts.push(c);
 		}
 		headline = `${cf.title} — ${whereText}`;
 		level = cf.level;
@@ -1074,7 +1252,7 @@ export function analyzeText(c: TextCrash): { headline: string; findings: Finding
 
 // ── 공유용 요약 ──
 
-export function summaryText(d: Dump, r: Report, mask = true): string {
+export function summaryText(d: Dump, r: Report, mask = true, maps: SymMap[] = []): string {
 	const m = (s: string) => (mask ? maskPath(s) : s);
 	const main = d.modules.find((x) => x.kind === 'main');
 	const L: string[] = [];
@@ -1088,6 +1266,10 @@ export function summaryText(d: Dump, r: Report, mask = true): string {
 	}
 	const t = d.exception?.ctx ?? r.crashThread?.ctx;
 	if (t) L.push(`[레지스터] ${t.list.map(([k, v]) => `${k}=${hex(v)}`).join(' ')}`);
+	if (d.crashStack.length > 1) {
+		L.push(`[호출 스택 추정] 스레드 ${d.crashStackThread}`);
+		d.crashStack.forEach((f, i) => L.push(`  #${i} ${symbolize(d, maps, f.addr) ?? where(d, f.addr)}  (${HOW_LABEL[f.how]})`));
+	}
 	const interesting = d.modules.filter((x) => x.kind !== 'system');
 	if (interesting.length) {
 		L.push('[앱·외부 모듈]');

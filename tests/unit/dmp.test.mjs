@@ -211,6 +211,186 @@ t('x86 앱 덤프: 호환 OS 버전, 64비트 Windows 위 32비트, 포인터 �
 	assert.match(D.codeFinding(0xc0000005, [0n, 0x1n], bad, 4, { ip: bad, sp: 0n, list: [['ecx', 0n]] }).title, /null 포인터 읽기 \(null \+ 0x1\)/);
 });
 
+const stackBytes = (size, words, ptr = 4) => {
+	const b = new Uint8Array(size);
+	const v = new DataView(b.buffer);
+	for (const [off, val] of words) ptr === 4 ? v.setUint32(off, Number(val), true) : v.setBigUint64(off, val, true);
+	return b;
+};
+
+t('호출 스택 추정 x86: EBP 체인과 스캔, 첫 앱 코드를 진단에, 모듈 헤더 영역은 빼기', async () => {
+	const S = 0x00af_0000n;
+	const app = 0x40_0000n;
+	const kb = 0x7600_0000n;
+	const nt = 0x7700_0000n;
+	const stack = stackBytes(0x1000, [
+		[0x104, app + 0x12345n], // esp~ebp 사이 찌꺼기 → 스캔
+		[0x110, 0x12345678n],
+		[0x120, S + 0x200n], [0x124, app + 0x1500n],
+		[0x200, S + 0x300n], [0x204, nt + 0x1234n],
+		[0x300, 0n], [0x304, app + 0x5000n],
+		[0x400, app + 0x6000n], // 체인 끝 뒤 → 스캔
+		[0x404, app + 0x10n] // PE 헤더 영역 → 무시
+	]);
+	const raise = kb + 0x5a1cn;
+	const d = await parse(
+		buildDump({
+			sys: { arch: 0, major: 10, minor: 0, build: 19045 },
+			modules: [
+				{ base: app, size: 0x100000, path: 'C:\\Program Files (x86)\\Sample\\sample.exe' },
+				{ base: kb, size: 0x100000, path: 'C:\\Windows\\System32\\KERNELBASE.dll' },
+				{ base: nt, size: 0x100000, path: 'C:\\Windows\\System32\\ntdll.dll' }
+			],
+			threads: [{ id: 3, ctx: context('x86', { ip: nt + 0x10n, sp: S + 0x80n }), stack: { start: S, bytes: stack } }],
+			exception: { threadId: 3, code: 0xe06d7363, address: raise, params: [0x19930520n, 0x1000n, 0x2000n], ctx: context('x86', { ip: raise, sp: S + 0x100n, fp: S + 0x120n }) }
+		})
+	);
+	assert.equal(d.threads[0].stackRva > 0, true);
+	assert.equal(d.crashStackThread, 3);
+	assert.deepEqual(
+		d.crashStack.map((f) => [D.where(d, f.addr), f.how]),
+		[
+			['KERNELBASE.dll+0x5a1c', 'ip'],
+			['sample.exe+0x12345', 'scan'],
+			['sample.exe+0x1500', 'ebp'],
+			['ntdll.dll+0x1234', 'ebp'],
+			['sample.exe+0x5000', 'ebp'],
+			['sample.exe+0x6000', 'scan']
+		]
+	);
+	assert.equal(d.crashStack[2].sp, S + 0x124n);
+	const r = D.analyzeDump(d);
+	const kbf = r.findings.find((f) => /KernelBase 는 예외를 올린 곳/.test(f.title));
+	assert.ok(kbf.facts.includes('스택에서 찾은 첫 앱·외부 코드: sample.exe+0x1500 (EBP 체인)'));
+
+	// 다른 스레드도 따로 풀 수 있고, 스택 메모리가 없으면 현재 위치만
+	const again = await D.walkStack(D.bytesSource(buildDump({ sys: { arch: 0 }, modules: [{ base: app, size: 0x100000, path: 'C:\\a\\sample.exe' }], threads: [{ id: 9, ctx: context('x86', { ip: app + 0x2000n }) }] })), d, { ...d.threads[0], stackSize: 0, stackRva: 0 });
+	assert.equal(again.length, 1);
+});
+
+t('호출 스택 추정 x64: 스캔만, 후보 수 제한', async () => {
+	const S = 0x0000_00e1_0000_0000n;
+	const words = [];
+	for (let i = 0; i < 40; i++) words.push([0x100 + i * 16, IMG + 0x2000n + BigInt(i * 0x10)]);
+	words.push([0x10, IMG + 0x9999n]); // sp 아래 → 안 봄
+	const d = await parse(
+		buildDump({
+			sys: win11,
+			modules: mods(),
+			threads: [{ id: 1, ctx: context('x64', { ip: IMG + 0x1000n, sp: S + 0x80n }), stack: { start: S, bytes: stackBytes(0x2000, words, 8) } }]
+		})
+	);
+	assert.equal(d.exception, undefined);
+	assert.equal(d.crashStack[0].how, 'ip');
+	assert.ok(d.crashStack.slice(1).every((f) => f.how === 'scan'));
+	assert.equal(d.crashStack.length, 25);
+	assert.equal(D.where(d, d.crashStack[1].addr), 'demo.exe+0x2000');
+	assert.ok(!d.crashStack.some((f) => f.addr === IMG + 0x9999n));
+});
+
+const MAP = ` demo
+
+ Timestamp is 5f000000 (Mon Jul  6 12:00:00 2020)
+
+ Preferred load address is 00400000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00010000H .text                   CODE
+
+  Address         Publics by Value              Rva+Base       Lib:Object
+
+ 0000:00000000       ___ImageBase               00400000     <linker-defined>
+ 0001:00000000       ?Init@CFoo@app@@QAEXXZ     00401000 f   foo.obj
+ 0001:00000500       ??0CFoo@app@@QAE@XZ        00401500 f   foo.obj
+ 0001:00004000       _WinMain@16                00405000 f   main.obj
+
+ entry point at        0001:00004000
+
+ Static symbols
+
+ 0001:00005f00       _helper                    00406000 f   util.obj
+`;
+
+t('.map 파일: 함수 이름 붙이기·이름 풀기·빌드 맞는지', async () => {
+	const m = D.parseMap(MAP.replace(/\n/g, '\r\n'));
+	assert.equal(m.name, 'demo');
+	assert.equal(m.timestamp, 0x5f000000);
+	assert.equal(m.base, 0x400000n);
+	assert.deepEqual(m.syms.map((x) => [x.rva, x.name]), [[0x1000, 'app::CFoo::Init'], [0x1500, 'app::CFoo::CFoo'], [0x5000, 'WinMain'], [0x6000, 'helper']]);
+	assert.equal(D.parseMap('hello'), undefined);
+
+	const app = 0x40_0000n;
+	const d = await parse(buildDump({ sys: { arch: 0 }, modules: [{ base: app, size: 0x100000, path: 'C:\\x\\demo.exe' }, { base: 0x7700_0000n, size: 0x1000, path: 'C:\\Windows\\System32\\ntdll.dll' }], threads: [{ id: 1 }] }));
+	assert.equal(D.mapModule(d, m).name, 'demo.exe');
+	assert.equal(D.symbolize(d, [m], app + 0x1520n), 'demo.exe!app::CFoo::CFoo+0x20');
+	assert.equal(D.symbolize(d, [m], app + 0x6000n), 'demo.exe!helper+0x0');
+	assert.equal(D.symbolize(d, [m], app + 0x800n), undefined); // 첫 함수 앞
+	assert.equal(D.symbolize(d, [m], 0x7700_0010n), undefined); // .map 없는 모듈
+	assert.equal(D.symbolize(d, [], app + 0x1520n), undefined);
+	// 이름이 달라도 타임스탬프가 같으면 그 모듈
+	assert.equal(D.mapModule(d, { ...m, name: 'renamed' }).name, 'demo.exe');
+	assert.equal(D.mapModule(d, { ...m, name: 'renamed', timestamp: 1 }), undefined);
+
+	assert.equal(D.undecorate('??1CFoo@@UAE@XZ'), 'CFoo::~CFoo');
+	assert.equal(D.undecorate('??_GCFoo@@UAEPAXI@Z'), '??_GCFoo@@UAEPAXI@Z');
+	assert.equal(D.undecorate('_purecall'), '_purecall');
+	assert.equal(D.undecorate('_purecall', true), 'purecall');
+	assert.equal(D.undecorate('@fast@8', true), 'fast');
+});
+
+t('공유용 요약에 호출 스택 (.map 이름 포함)', async () => {
+	const S = 0x00af_0000n;
+	const app = 0x40_0000n;
+	const stack = stackBytes(0x400, [[0x120, 0n], [0x124, app + 0x1520n]]);
+	const d = await parse(
+		buildDump({
+			sys: { arch: 0 },
+			modules: [{ base: app, size: 0x100000, path: 'C:\\x\\demo.exe' }],
+			threads: [{ id: 2, stack: { start: S, bytes: stack } }],
+			exception: { threadId: 2, code: 0xc0000005, address: app + 0x1010n, params: [0n, 0n], ctx: context('x86', { ip: app + 0x1010n, sp: S + 0x100n, fp: S + 0x120n }) }
+		})
+	);
+	const r = D.analyzeDump(d);
+	const s = D.summaryText(d, r, true, [D.parseMap(MAP)]);
+	assert.match(s, /\[호출 스택 추정\] 스레드 2\n  #0 demo\.exe!app::CFoo::Init\+0x10  \(예외·현재 위치\)\n  #1 demo\.exe!app::CFoo::CFoo\+0x20  \(EBP 체인\)/);
+	assert.match(D.summaryText(d, r), /#1 demo\.exe\+0x1520  \(EBP 체인\)/);
+});
+
+t('호출 스택 추정: UTF-16 글자 조각은 버리고, 큰 틈의 스캔 후보가 긴 EBP 체인을 자르지 않음, 스레드별 첫 앱 코드', async () => {
+	const S = 0x00af_0000n;
+	const app = 0x19_0000n; // 낮은 주소에 로드된 exe: UTF-16 글자 쌍(0x00XX00YY)이 범위 안에 들어옴
+	const nt = 0x7700_0000n;
+	const words = [[0x110, S + 0x2000n], [0x114, app + 0x5000n]];
+	for (let i = 0; i < 30; i++) words.push([0x200 + i * 4, 0x0032_002fn + BigInt(i % 10)]); // "/2" "02" ... 문자열
+	for (let i = 0; i < 10; i++) words.push([0x400 + i * 4, app + 0x7000n + BigInt(i * 0x10)]);
+	for (let i = 0; i < 50; i++) {
+		const bp = 0x2000 + i * 0x20;
+		words.push([bp, i < 49 ? S + BigInt(bp + 0x20) : 0n], [bp + 4, app + 0x9000n + BigInt(i * 0x10)]);
+	}
+	const d = await parse(
+		buildDump({
+			sys: { arch: 0 },
+			modules: [
+				{ base: app, size: 0x260000, path: 'C:\\Program Files (x86)\\Sample\\sample.exe' },
+				{ base: nt, size: 0x100000, path: 'C:\\Windows\\System32\\ntdll.dll' }
+			],
+			threads: [
+				{ id: 1, ctx: context('x86', { ip: nt + 0x10n, sp: S + 0x100n, fp: S + 0x110n }), stack: { start: S, bytes: stackBytes(0x4000, words) } },
+				{ id: 2, ctx: context('x86', { ip: nt + 0x20n }) }
+			]
+		})
+	);
+	const st = d.crashStack;
+	assert.equal(d.crashStackThread, 1);
+	assert.ok(!st.some((f) => f.how === 'scan' && (f.addr & 0xff00ff00n) === 0n), '글자 조각이 후보에 들어감');
+	assert.equal(st.filter((f) => f.how === 'scan').length, 4);
+	assert.equal(st.filter((f) => f.how === 'ebp').length, 51);
+	assert.equal(D.where(d, st.at(-1).addr), 'sample.exe+0x9310');
+	assert.equal(D.where(d, d.threads[0].firstOwn.addr), 'sample.exe+0x5000');
+	assert.equal(d.threads[0].firstOwn.how, 'ebp');
+	assert.equal(d.threads[1].firstOwn, undefined);
+});
+
 t('예외 없는 덤프(멈춤): CPU 많이 쓴 스레드, WOW64 로 찍은 32비트 프로세스, 핸들 많음', async () => {
 	const d = await parse(
 		buildDump({
