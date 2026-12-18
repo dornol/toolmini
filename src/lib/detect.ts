@@ -309,6 +309,7 @@ const RULES: Rule[] = [
 		// Windows 크래시 기록 (.dmp 파일은 도구 화면에서 직접 넣는다)
 		if (/(Faulting application name|오류 있는 응용 프로그램 이름|오류 응용 프로그램 이름)\s*:/i.test(t) && /(Exception code|예외 코드)\s*:/i.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 Application Error (1000)', note: '크래시 기록 풀기' });
 		else if (/^(Application|응용 프로그램)\s*:\s*\S+/m.test(t) && /^(Exception Info|예외 정보)\s*:/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 .NET Runtime (1026)', note: '크래시 기록 풀기' });
+		else if (/^(Fault bucket|오류 버킷)[\s,]/m.test(t) && /^(Event Name|이벤트 이름)\s*:/m.test(t) && /^P1\s*:/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 Windows Error Reporting (1001)', note: '크래시 기록 풀기' });
 		else if (/^EventType=(APPCRASH|BEX64|BEX|CLR20r3|MoAppCrash)\s*$/m.test(t) && /^Sig\[\d+\]\.Value=/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: 'WER 보고서 (Report.wer)', note: '크래시 기록 풀기' });
 	},
 

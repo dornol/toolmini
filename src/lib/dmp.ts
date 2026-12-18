@@ -1189,8 +1189,11 @@ export function analyzeKernel(k: KernelDump): { headline: string; findings: Find
 // ── 글: 이벤트 뷰어·WER ──
 
 export type TextCrash = {
-	source: 'event1000' | 'event1026' | 'wer';
+	source: 'event1000' | 'event1001' | 'event1026' | 'wer';
 	eventType?: string;
+	/** 크래시 종류가 아닌 WER 보고(AppHang·설치 오류 등)의 문제 서명 P1.. 과 첨부 파일 */
+	signature?: string[];
+	attachments?: string[];
 	app?: string;
 	appVersion?: string;
 	appPath?: string;
@@ -1204,6 +1207,42 @@ export type TextCrash = {
 };
 
 const pick = (t: string, re: RegExp) => re.exec(t)?.slice(1);
+/** 0x00000000005991be → 0x5991be */
+const shortHex = (h?: string) => (h && /^(0x)?[0-9a-f]+$/i.test(h) ? '0x' + (h.replace(/^0x/i, '').replace(/^0+(?=.)/, '').toLowerCase()) : h);
+
+/** WER 문제 서명(Report.wer 의 Sig[], 이벤트 1001 의 P1..)을 이벤트 종류에 맞게 풀기 */
+function fromSignature(c: TextCrash, sig: string[], byName: (re: RegExp) => string | undefined = () => undefined): TextCrash {
+	const e = c.eventType ?? '';
+	const v = (i: number) => sig[i] || undefined;
+	if (/^CLR20r3$/i.test(e)) {
+		Object.assign(c, { app: v(0), appVersion: v(1), module: v(3), moduleVersion: v(4), code: 0xe0434352, dotnet: { exception: v(8), stack: [] } });
+		return c;
+	}
+	if (/^(APPCRASH|MoAppCrash|BEX64|BEX|MoBEX)$/i.test(e)) {
+		const bex = /BEX/i.test(e);
+		c.app = byName(/^Application Name$/i) ?? v(0);
+		c.appVersion = byName(/^Application Version$/i) ?? v(1);
+		c.module = byName(/^Fault Module Name$/i) ?? v(3);
+		c.moduleVersion = byName(/^Fault Module Version$/i) ?? v(4);
+		const code = byName(/^Exception Code$/i) ?? v(bex ? 7 : 6);
+		c.offset = shortHex(byName(/^Exception Offset$/i) ?? v(bex ? 6 : 7));
+		c.data = byName(/^Exception Data$/i) ?? (bex ? v(8) : undefined);
+		if (code && /^(0x)?[0-9a-f]{1,8}$/i.test(code)) c.code = parseInt(code.replace(/^0x/i, ''), 16) >>> 0;
+		return c;
+	}
+	// 크래시가 아닌 보고: 응답 없음(AppHang*), 설치·업데이트 오류(crashpad_log 등)
+	c.app = v(0);
+	c.appVersion = v(1) && /^\d+(\.\d+)+$/.test(v(1)!) ? v(1) : undefined;
+	c.signature = sig.map((x, i) => (x ? `P${i + 1}: ${x}` : '')).filter(Boolean);
+	return c;
+}
+
+const NON_CRASH: [RegExp, string, string][] = [
+	[/^AppHang/i, '응답 없음(멈춤)으로 끝남', '창이 메시지를 처리하지 못하고 멈춰 사용자가 닫았거나 Windows 가 끝냄: UI 스레드에서 오래 걸리는 작업, 교착(deadlock), 다른 프로세스 대기 (AppHangXProc)'],
+	[/^crashpad/i, 'Chromium 계열 프로그램의 오류 기록 (크래시 아님)', 'Edge·WebView2·Chrome 같은 Chromium 계열 설치·업데이트 프로그램이 남긴 기록. 문제 서명의 오류 이름·코드와 첨부 로그를 보세요'],
+	[/^(WindowsUpdateFailure|WindowsWcpOtherFailure|CbsPackageServicingFailure)/i, 'Windows 업데이트 실패 기록 (크래시 아님)', '업데이트 설치 실패: 문제 서명의 오류 코드로 검색, C:\\Windows\\Logs\\CBS\\CBS.log 확인'],
+	[/^(LiveKernelEvent|BlueScreen)/i, '커널·드라이버 이벤트', '블루스크린이나 드라이버(주로 그래픽) 복구 기록: 같은 시각의 MEMORY.DMP·Minidump 폴더 덤프를 넣어 보세요']
+];
 
 export function parseCrashText(text: string): TextCrash | undefined {
 	const t = text.replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
@@ -1217,28 +1256,20 @@ export function parseCrashText(text: string): TextCrash | undefined {
 		}
 		const eventType = /^EventType=(.*)$/m.exec(t)![1].trim();
 		const byName = (re: RegExp) => sig.find((s) => s && re.test(s.name))?.value;
-		const c: TextCrash = { source: 'wer', eventType, appPath: /^AppPath=(.*)$/m.exec(t)?.[1].trim() };
-		if (/^CLR20r3$/i.test(eventType)) {
-			c.app = sig[0]?.value;
-			c.appVersion = sig[1]?.value;
-			c.module = sig[3]?.value;
-			c.moduleVersion = sig[4]?.value;
-			c.code = 0xe0434352;
-			c.dotnet = { exception: sig[8]?.value, stack: [] };
-			return c;
-		}
-		c.app = byName(/^Application Name$/i) ?? sig[0]?.value;
-		c.appVersion = byName(/^Application Version$/i) ?? sig[1]?.value;
-		c.module = byName(/^Fault Module Name$/i) ?? sig[3]?.value;
-		c.moduleVersion = byName(/^Fault Module Version$/i) ?? sig[4]?.value;
-		const bex = /^BEX/i.test(eventType);
-		const code = byName(/^Exception Code$/i) ?? sig[bex ? 7 : 6]?.value;
-		c.offset = byName(/^Exception Offset$/i) ?? sig[bex ? 6 : 7]?.value;
-		c.data = byName(/^Exception Data$/i) ?? (bex ? sig[8]?.value : undefined);
-		if (code && /^(0x)?[0-9a-f]{1,8}$/i.test(code)) c.code = parseInt(code.replace(/^0x/i, ''), 16) >>> 0;
+		return fromSignature({ source: 'wer', eventType, appPath: /^AppPath=(.*)$/m.exec(t)?.[1].trim() }, sig.map((s) => s?.value ?? ''), byName);
+	}
+	// 이벤트 1001 (Windows Error Reporting): 이벤트 이름 + 문제 서명 P1..P10
+	const evName = pick(t, /^(?:Event Name|이벤트 이름)\s*:\s*(\S+)/m)?.[0];
+	if (evName && /^P1\s*:/m.test(t)) {
+		const sig: string[] = [];
+		for (const m of t.matchAll(/^P(\d+)\s*:[ \t]*(.*)$/gm)) sig[Number(m[1]) - 1] = m[2].trim();
+		const att = /^(?:Attached files|첨부 파일)\s*:\s*\n((?:.+\n?)*)/m.exec(t)?.[1];
+		const c = fromSignature({ source: 'event1001', eventType: evName }, Array.from(sig, (x) => x ?? ''));
+		const files = att?.split('\n').map((x) => x.trim().replace(/^\\\\\?\\/, '')).filter(Boolean);
+		if (files?.length) c.attachments = files;
 		return c;
 	}
-	// 이벤트 1000 (Application Error)
+	// 이벤트 1000 (Application Error). 한국어 Windows 는 경로 줄이 'Faulting 응용 프로그램 경로' 처럼 섞여 나오기도 함
 	const app = pick(t, /(?:Faulting application name|오류 있는 응용 프로그램 이름|오류 응용 프로그램 이름)\s*:\s*([^,\n]+?)\s*(?:,\s*(?:version|버전)\s*:\s*([^,\n]+?)\s*)?(?:,|\n|$)/i);
 	const code = pick(t, /(?:Exception code|예외 코드)\s*:\s*(?:0x)?([0-9a-f]{8})/i);
 	if (app && code) {
@@ -1250,16 +1281,17 @@ export function parseCrashText(text: string): TextCrash | undefined {
 			module: mod?.[0],
 			moduleVersion: mod?.[1],
 			code: parseInt(code[0], 16) >>> 0,
-			offset: pick(t, /(?:Fault offset|오류 오프셋)\s*:\s*(0x[0-9a-f]+)/i)?.[0],
-			appPath: pick(t, /(?:Faulting application path|오류 있는 응용 프로그램 경로|오류 응용 프로그램 경로)\s*:\s*(.+)/i)?.[0].trim(),
-			modulePath: pick(t, /(?:Faulting module path|오류 있는 모듈 경로|오류 모듈 경로)\s*:\s*(.+)/i)?.[0].trim()
+			offset: shortHex(pick(t, /(?:Fault offset|오류 오프셋)\s*:\s*(0x[0-9a-f]+)/i)?.[0]),
+			appPath: pick(t, /(?:Faulting application path|(?:Faulting|오류 있는|오류)\s*응용 프로그램 경로)\s*:\s*(.+)/i)?.[0].trim(),
+			modulePath: pick(t, /(?:Faulting module path|(?:Faulting|오류 있는|오류)\s*모듈 경로)\s*:\s*(.+)/i)?.[0].trim()
 		};
 	}
 	// 이벤트 1026 (.NET Runtime)
 	const netApp = pick(t, /^(?:Application|응용 프로그램)\s*:\s*(\S+)/m);
 	const exc = pick(t, /(?:Exception Info|예외 정보)\s*:\s*([\w.`+]+)(?:\s*:\s*(.*))?/i);
 	if (netApp && exc) {
-		const stack = [...t.matchAll(/^\s+(?:at|위치)\s+(.+)$/gm)].map((m) => m[1].trim()).slice(0, 40);
+		// 영어 '   at X', 한국어 '   위치: X'
+		const stack = [...t.matchAll(/^\s+(?:at|위치)\s*:?\s+(.+)$/gm)].map((m) => m[1].trim()).slice(0, 200);
 		const msg = exc[1] ?? pick(t, /^\s*(?:Message|메시지)\s*:\s*(.+)$/m)?.[0];
 		return { source: 'event1026', app: netApp[0], code: 0xe0434352, dotnet: { exception: exc[0], message: msg?.trim(), framework: pick(t, /(?:Framework Version|Framework 버전|CoreCLR Version)\s*:\s*(\S+)/i)?.[0], stack } };
 	}
@@ -1278,12 +1310,18 @@ const DOTNET_HINT: Record<string, string> = {
 	'System.BadImageFormatException': '32비트·64비트 섞임, 손상된 DLL, 다른 .NET 버전용 어셈블리',
 	'System.DllNotFoundException': 'P/Invoke 대상 네이티브 DLL 이 없음 (또는 그 DLL 의 의존 DLL)',
 	'System.ObjectDisposedException': '이미 Dispose 한 객체를 씀',
-	'System.AggregateException': 'Task 안의 예외: InnerExceptions 확인'
+	'System.AggregateException': 'Task 안의 예외: InnerExceptions 확인',
+	'System.AccessViolationException': '관리 코드가 부른 네이티브 코드(P/Invoke·COM·드라이버)에서 메모리 접근 위반: 스택 맨 위의 네이티브 호출, 그 호출을 가로채는 보안 프로그램·후킹 DLL, 네이티브 메모리를 직접 다루는 코드',
+	'System.Runtime.InteropServices.SEHException': '네이티브 코드의 SEH 예외가 관리 코드로 넘어옴: 스택 맨 위 P/Invoke 대상 DLL',
+	'System.Runtime.InteropServices.COMException': 'COM 호출 실패: 메시지의 HRESULT 로 원인 검색'
 };
+
+/** .NET 프레임워크·런타임이 만든 프레임 (앱 코드가 아님) */
+const DOTNET_FRAMEWORK = /^(System|Microsoft|MS|Windows|Mono|DynamicClass|Internal)\./;
 
 export function analyzeText(c: TextCrash): { headline: string; findings: Finding[] } {
 	const F: Finding[] = [];
-	const src = { event1000: '이벤트 뷰어 Application Error (1000)', event1026: '이벤트 뷰어 .NET Runtime (1026)', wer: `WER 보고서 (${c.eventType})` }[c.source];
+	const src = { event1000: '이벤트 뷰어 Application Error (1000)', event1001: `이벤트 뷰어 Windows Error Reporting (1001, ${c.eventType})`, event1026: '이벤트 뷰어 .NET Runtime (1026)', wer: `WER 보고서 (${c.eventType})` }[c.source];
 	const head: string[] = [`출처: ${src}`];
 	if (c.app) head.push(`앱: ${c.app}${c.appVersion ? ` ${c.appVersion}` : ''}`);
 	if (c.appPath) head.push(`앱 경로: ${c.appPath}`);
@@ -1293,7 +1331,13 @@ export function analyzeText(c: TextCrash): { headline: string; findings: Finding
 		if (d.framework) facts.push(`런타임 ${d.framework}`);
 		if (d.exception) facts.push(`예외: ${d.exception}${d.message ? `: ${d.message}` : ''}`);
 		if (c.module) facts.push(`문제 어셈블리: ${c.module}${c.moduleVersion ? ` ${c.moduleVersion}` : ''}`);
-		if (d.stack.length) facts.push(`스택 맨 위: ${d.stack[0]}`);
+		if (d.stack.length) {
+			facts.push(`스택 맨 위: ${d.stack[0]}`);
+			if (/NativeMethods|\bInterop\b/.test(d.stack[0])) facts.push('스택 맨 위가 네이티브 호출(P/Invoke): 그 안의 네이티브 DLL 에서 문제가 났음');
+			const own = d.stack.find((x) => !DOTNET_FRAMEWORK.test(x));
+			if (own && own !== d.stack[0]) facts.push(`첫 앱 코드 프레임: ${own}`);
+			else if (!own) facts.push(`스택 ${d.stack.length}줄이 모두 .NET·런타임 프레임 (스크립트·동적 코드에서 불렀거나 앱 프레임이 잘림)`);
+		}
 		const hint = d.exception && DOTNET_HINT[d.exception];
 		F.push({ level: 'error', title: `처리하지 않은 .NET 예외${d.exception ? `: ${d.exception}` : ''}`, facts, causes: [hint ?? '관리 코드의 예외를 아무도 catch 하지 않음'], checks: [{ label: '전역 처리기로 기록 남기기 (C#)', cmd: 'AppDomain.CurrentDomain.UnhandledException += (s, e) => Log(e.ExceptionObject);' }, { label: '같은 순간의 덤프 받기 (Sysinternals)', cmd: 'procdump -ma -e -x C:\\dumps 앱이름.exe' }] });
 		return { headline: F[0].title, findings: F };
@@ -1326,6 +1370,21 @@ export function analyzeText(c: TextCrash): { headline: string; findings: Finding
 		}
 		F.push({ level: 'info', title: '글만으로는 여기까지', facts: ['이벤트 로그에는 예외 코드와 모듈·오프셋만 남습니다'], causes: ['C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive 나 %LOCALAPPDATA%\\CrashDumps 에 .dmp 가 있으면 그 파일을 넣으세요'], checks: [] });
 		return { headline: `${cf.title}${c.module ? ` — ${c.module}${c.offset ? `+${c.offset}` : ''}` : ''}`, findings: F };
+	}
+	if (c.signature) {
+		const nc = NON_CRASH.find(([re]) => re.test(c.eventType ?? ''));
+		const facts = [...head, ...c.signature, ...(c.attachments ?? []).map((x) => `첨부: ${x}`)];
+		const hang = /^AppHang/i.test(c.eventType ?? '');
+		const title = nc ? nc[1] : `크래시가 아닌 WER 보고: ${c.eventType}`;
+		F.push({
+			level: hang ? 'warning' : 'info',
+			title,
+			facts,
+			causes: [nc ? nc[2] : 'Windows 오류 보고에 올라간 이벤트이지만 앱 크래시 종류(APPCRASH·BEX·CLR20r3)가 아님: 문제 서명과 첨부 파일을 보세요'],
+			checks: hang ? [{ label: '멈출 때 덤프 받기 (Sysinternals, 5초 이상 응답 없음)', cmd: `procdump -ma -h ${c.app ?? '앱이름.exe'} C:\\dumps` }] : []
+		});
+		if (c.attachments?.length) F.push({ level: 'info', title: '첨부 파일에 자세한 기록', facts: c.attachments, causes: ['보고 직후에는 이 경로에 남아 있는 경우가 많음. 오래되면 지워지기도 함'], checks: [] });
+		return { headline: `${title}${c.app ? ` — ${c.app}` : ''}`, findings: F };
 	}
 	return { headline: '크래시 정보를 찾지 못함', findings: [] };
 }

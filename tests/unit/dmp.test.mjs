@@ -657,9 +657,13 @@ const EV_KO = `오류 있는 응용 프로그램 이름: demo.exe, 버전: 2.4.1
 오류 있는 모듈 이름: render.dll, 버전: 2.4.1.7, 타임스탬프: 0x65f0a1b3
 예외 코드: 0xc0000005
 오류 오프셋: 0x0000000000012345
-오류 있는 프로세스 ID: 0x1a2c
-오류 있는 응용 프로그램 경로: C:\\Program Files\\Demo\\demo.exe
-오류 있는 모듈 경로: C:\\Program Files\\Demo\\render.dll`;
+오류 처리 ID: 0x1a2c
+오류 응용 프로그램 시작 시간: 0x1DA0000AAAA0000
+Faulting 응용 프로그램 경로: C:\\Program Files\\Demo\\demo.exe
+Faulting 모듈 경로: C:\\Program Files\\Demo\\render.dll
+Report Id: 00000000-1111-2222-3333-444444444444
+Faulting 패키지 전체 이름: 
+Faulting 패키지 상대 응용 프로그램 ID: `;
 
 const EV_NET = `Application: Demo.Desktop.exe
 CoreCLR Version: 8.0.1124.51707
@@ -712,15 +716,20 @@ t('이벤트 뷰어·WER 글 읽기', () => {
 	assert.equal(en.appVersion, '2.4.1.7');
 	assert.equal(en.module, 'ntdll.dll');
 	assert.equal(en.code, 0xc0000374);
-	assert.equal(en.offset, '0x00000000000fb2e9');
+	assert.equal(en.offset, '0xfb2e9');
 	const ae = D.analyzeText(en);
-	assert.match(ae.headline, /힙 손상 — ntdll\.dll\+0x00000000000fb2e9/);
+	assert.match(ae.headline, /힙 손상 — ntdll\.dll\+0xfb2e9$/);
 	assert.ok(ae.findings.some((f) => /ntdll 은 힙 손상을 발견한 곳/.test(f.title)));
 	assert.ok(ae.findings[0].checks[0].cmd.includes('LocalDumps\\demo.exe'));
 
 	const ko = D.parseCrashText(EV_KO.replace(/\n/g, '\r\n'));
 	assert.equal(ko.module, 'render.dll');
 	assert.equal(ko.code, 0xc0000005);
+	assert.equal(ko.offset, '0x12345');
+	// 실제 한국어 Windows: 경로 줄은 'Faulting 응용 프로그램 경로' 처럼 섞여 나옴
+	assert.equal(ko.appPath, 'C:\\Program Files\\Demo\\demo.exe');
+	assert.equal(ko.modulePath, 'C:\\Program Files\\Demo\\render.dll');
+	assert.equal(D.parseCrashText('오류 있는 응용 프로그램 이름: a.exe, 버전: 1.0.0.0\n예외 코드: 0xc0000005\n오류 있는 응용 프로그램 경로: C:\\A\\a.exe').appPath, 'C:\\A\\a.exe');
 	const ak = D.analyzeText(ko);
 	assert.ok(ak.findings.some((f) => /앱 코드\(render\.dll\)/.test(f.title)));
 
@@ -736,7 +745,7 @@ t('이벤트 뷰어·WER 글 읽기', () => {
 	const bex = D.parseCrashText(WER_BEX);
 	assert.equal(bex.source, 'wer');
 	assert.equal(bex.code, 0xc0000409);
-	assert.equal(bex.offset, '000000000009e4ab');
+	assert.equal(bex.offset, '0x9e4ab');
 	const ab = D.analyzeText(bex);
 	assert.match(ab.headline, /abort\(\) 호출/);
 	assert.ok(ab.findings.some((f) => /C 런타임/.test(f.title)));
@@ -748,7 +757,80 @@ t('이벤트 뷰어·WER 글 읽기', () => {
 	assert.equal(D.parseCrashText('hello world'), undefined);
 });
 
+const EV1001 = (name, ps, att = '') => `오류 버킷 , 유형 0
+이벤트 이름: ${name}
+응답: 사용할 수 없음
+Cab ID: 0
+
+문제 서명:
+${Array.from({ length: 10 }, (_, i) => `P${i + 1}: ${ps[i] ?? ''}`).join('\n')}
+
+첨부 파일:
+${att}
+
+이 파일은 다음에서 사용할 수 있습니다.
+NULL
+
+분석 기호: 
+보고서 ID: 00000000-1111-2222-3333-444444444444`;
+
+const EV_NET_KO = `응용 프로그램: demo.exe
+Framework 버전: v4.0.30319
+설명: 처리되지 않은 예외로 인해 프로세스가 종료되었습니다.
+예외 정보:System.AccessViolationException
+   위치: Demo.Interop.NativeMethods.Render(IntPtr)
+   위치: Demo.Viewer.Draw(System.Object)
+   위치: System.Windows.Forms.Control.OnPaint(System.Windows.Forms.PaintEventArgs)
+   위치: System.Threading.ThreadHelper.ThreadStart()
+`;
+
+t('이벤트 1001 (WER) 과 한국어 1026', () => {
+	// 크래시 아닌 보고: Chromium 설치 프로그램 기록 + 첨부 파일
+	const cp = D.parseCrashText(EV1001('crashpad_log', ['setup.exe', '1.2.3.4', 'InstallerError|demo', '0x3f'], '\\\\?\\C:\\Windows\\SystemTemp\\demo_installer.log'));
+	assert.equal(cp.source, 'event1001');
+	assert.equal(cp.eventType, 'crashpad_log');
+	assert.equal(cp.app, 'setup.exe');
+	assert.deepEqual(cp.signature, ['P1: setup.exe', 'P2: 1.2.3.4', 'P3: InstallerError|demo', 'P4: 0x3f']);
+	assert.deepEqual(cp.attachments, ['C:\\Windows\\SystemTemp\\demo_installer.log']);
+	const acp = D.analyzeText(cp);
+	assert.equal(acp.headline, 'Chromium 계열 프로그램의 오류 기록 (크래시 아님) — setup.exe');
+	assert.equal(acp.findings[0].level, 'info');
+	assert.match(acp.findings[1].title, /첨부 파일/);
+
+	// 응답 없음
+	const hang = D.analyzeText(D.parseCrashText(EV1001('AppHangB1', ['demo.exe', '2.4.1.7', '65f0a1b2', '1a2b'])));
+	assert.match(hang.headline, /^응답 없음\(멈춤\)으로 끝남 — demo\.exe/);
+	assert.match(hang.findings[0].checks[0].cmd, /procdump -ma -h demo\.exe/);
+
+	// 1001 의 APPCRASH·BEX64 는 크래시로 풀기
+	const ac = D.parseCrashText(EV1001('APPCRASH', ['demo.exe', '2.4.1.7', '65f0a1b2', 'render.dll', '2.4.1.7', '65f0a1b3', 'c0000005', '0000000000012345']).replace('오류 버킷 , 유형 0', 'Fault bucket 123, type 1').replace('이벤트 이름', 'Event Name'));
+	assert.equal(ac.code, 0xc0000005);
+	assert.equal(ac.module, 'render.dll');
+	assert.equal(ac.offset, '0x12345');
+	assert.match(D.analyzeText(ac).headline, /render\.dll\+0x12345$/);
+	const bx = D.parseCrashText(EV1001('BEX64', ['demo.exe', '1.0.0.0', '0', 'ucrtbase.dll', '10.0.1.1', '0', '000000000009e4ab', 'c0000409', '0000000000000007']));
+	assert.equal(bx.code, 0xc0000409);
+	assert.equal(bx.offset, '0x9e4ab');
+
+	// 한국어 1026: '위치:' 스택 줄
+	const net = D.parseCrashText(EV_NET_KO);
+	assert.equal(net.dotnet.exception, 'System.AccessViolationException');
+	assert.equal(net.dotnet.framework, 'v4.0.30319');
+	assert.equal(net.dotnet.stack.length, 4);
+	assert.equal(net.dotnet.stack[1], 'Demo.Viewer.Draw(System.Object)');
+	const an = D.analyzeText(net);
+	assert.match(an.findings[0].causes[0], /네이티브 코드/);
+	assert.ok(an.findings[0].facts.includes('스택 맨 위가 네이티브 호출(P/Invoke): 그 안의 네이티브 DLL 에서 문제가 났음'));
+	assert.ok(an.findings[0].facts.includes('첫 앱 코드 프레임: Demo.Viewer.Draw(System.Object)') === false); // 맨 위가 이미 앱 코드
+	const fw = D.analyzeText(D.parseCrashText(EV_NET_KO.replace(/   위치: Demo\.[^\n]+\n/g, '')));
+	assert.ok(fw.findings[0].facts.some((x) => /스택 2줄이 모두 \.NET·런타임 프레임/.test(x)));
+	const own = D.analyzeText(D.parseCrashText(EV_NET_KO.replace('Demo.Interop.NativeMethods.Render(IntPtr)', 'System.Drawing.SafeNativeMethods.Gdip(IntPtr)')));
+	assert.ok(own.findings[0].facts.includes('첫 앱 코드 프레임: Demo.Viewer.Draw(System.Object)'));
+});
+
 t('홈 화면 감지: 이벤트 뷰어·WER 글은 dmp 도구로', () => {
+	assert.equal(detect(EV1001('AppHangB1', ['demo.exe']))[0]?.slug, 'dmp');
+	assert.equal(detect(EV_NET_KO)[0]?.slug, 'dmp');
 	for (const s of [EV_EN, EV_KO, EV_NET, WER_BEX, WER_CLR]) assert.equal(detect(s)[0]?.slug, 'dmp', s.slice(0, 40));
 	assert.equal(detect(EV_EN)[0].target, 'text');
 });

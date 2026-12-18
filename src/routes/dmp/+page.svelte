@@ -409,10 +409,18 @@
 			<textarea class="textarea h-48 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="크래시 기록" placeholder={'이벤트 뷰어 → Windows 로그 → 응용 프로그램에서 Application Error(1000)·.NET Runtime(1026) 이벤트의 "일반" 탭 글, 또는 Report.wer 내용을 붙여 넣으세요.\n\nFaulting application name: app.exe, version: 1.0.0.0, time stamp: 0x...\nFaulting module name: ntdll.dll, ...\nException code: 0xc0000374'}></textarea>
 			<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />경로의 사용자 이름 가리기</label>
 			{#if textResult}
-				<div role="status" class="alert {textResult.findings[0]?.level === 'error' ? 'alert-error' : 'alert-warning'} alert-soft text-base font-semibold break-all">{mk(textResult.headline)}</div>
+				<div role="status" class="alert {textResult.findings[0]?.level === 'error' ? 'alert-error' : textResult.findings[0]?.level === 'info' ? 'alert-info' : 'alert-warning'} alert-soft text-base font-semibold break-all">{mk(textResult.headline)}</div>
 				<FindingList findings={textResult.findings} {mk} factsLabel="기록에서 확인됨" />
+				{#if textCrash?.dotnet?.stack.length}
+					<details class="text-xs">
+						<summary class="text-base-content/70 hover:text-base-content cursor-pointer">.NET 스택 {textCrash.dotnet.stack.length}줄 (펼치기)</summary>
+						<ol class="mt-1 list-decimal space-y-0.5 pl-6 font-mono break-all">
+							{#each textCrash.dotnet.stack as line, i (i)}<li class={/^(System|Microsoft|MS|Windows|Mono|DynamicClass|Internal)\./.test(line) ? 'text-base-content/60' : 'font-semibold'}>{line}</li>{/each}
+						</ol>
+					</details>
+				{/if}
 			{:else if text.trim()}
-				<p class="text-base-content/70 text-sm">Application Error(1000)·.NET Runtime(1026) 이벤트나 Report.wer 형식을 찾지 못했습니다.</p>
+				<p class="text-base-content/70 text-sm">Application Error(1000)·Windows Error Reporting(1001)·.NET Runtime(1026) 이벤트나 Report.wer 형식을 찾지 못했습니다.</p>
 			{/if}
 		</div>
 	</section>
