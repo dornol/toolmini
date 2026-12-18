@@ -2,6 +2,7 @@
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import FindingList from '#lib/FindingList.svelte';
+	import { parsePdb } from '#lib/pdb.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { formatBytes } from '#lib/utils.js';
 	import * as D from '#lib/dmp.js';
@@ -27,15 +28,29 @@
 	let threadStack = $state<{ id: number; frames: D.Frame[] } | null>(null);
 	let allScans = $state(false);
 
+	let symLoading = $state('');
 	async function addMaps(files: File[]) {
 		mapError = '';
 		const bad: string[] = [];
 		for (const f of files) {
-			const m = D.parseMap(await f.text());
-			if (m) maps = [...maps.filter((x) => x.name !== m.name), m];
-			else bad.push(f.name);
+			let m: D.SymMap | undefined;
+			const head = new TextDecoder('latin1').decode(new Uint8Array(await f.slice(0, 32).arrayBuffer()));
+			if (/\.pdb$/i.test(f.name) || head.startsWith('Microsoft C/C++') || head.startsWith('BSJB')) {
+				symLoading = f.name;
+				try {
+					m = await parsePdb(D.blobSource(f), f.name);
+				} catch (e) {
+					bad.push(`${f.name}: ${(e as Error).message}`);
+				} finally {
+					symLoading = '';
+				}
+			} else {
+				m = D.parseMap(await f.text());
+				if (!m) bad.push(`${f.name}: MSVC 링커 .map 형식이 아닙니다`);
+			}
+			if (m) maps = [...maps.filter((x) => !(x.kind === m.kind && x.name === m.name && x.guid === m.guid)), m];
 		}
-		if (bad.length) mapError = `MSVC 링커 .map 형식이 아닙니다: ${bad.join(', ')}`;
+		if (bad.length) mapError = bad.join('\n');
 	}
 	async function showStack(t: D.Thread) {
 		if (!dump || !source) return;
@@ -272,16 +287,23 @@
 					<p class="text-base-content/60 text-xs">이 덤프는 64비트 미니덤프인데 모듈 코드(전체 메모리·WithCodeSegs)가 없어, 함수마다의 스택 풀기 정보(.pdata)를 읽을 수 없습니다. 그래서 스캔 후보만 보여 줍니다. 어느 모듈들이 관여했는지까지는 참고할 만하지만 순서·호출 관계는 보장되지 않습니다. 정확한 스택은 WinDbg 에서 심볼 서버(<code>.symfix; .reload</code>)를 켜고 <code>.ecxr; kP</code> 로 보세요. 심볼 서버가 바이너리와 PDB 를 받아 풀어 줍니다.</p>
 				{/if}
 				<div class="border-base-300 mt-1 border-t pt-2">
-					<h3 class="mb-1 text-xs font-semibold">함수 이름 붙이기: 링커 .map 파일 (선택)</h3>
-					<DropZone onfiles={addMaps} multiple accept=".map,.txt" label="같은 빌드의 .map 파일을 끌어다 놓기 (MSVC 링커 /MAP, 여러 개 가능)" />
-					{#if mapError}<div role="alert" class="alert alert-warning alert-soft mt-2 text-sm">{mapError}</div>{/if}
+					<h3 class="mb-1 text-xs font-semibold">함수 이름 붙이기: PDB·링커 .map 파일 (선택)</h3>
+					<DropZone onfiles={addMaps} multiple accept=".pdb,.map,.txt" label="같은 빌드의 .pdb 나 .map 파일을 끌어다 놓기 (여러 개 가능, 브라우저 안에서만 읽음)" />
+					{#if symLoading}<p class="text-base-content/70 mt-2 text-xs" role="status"><span class="loading loading-spinner loading-xs"></span> {symLoading} 읽는 중…</p>{/if}
+					{#if mapError}<div role="alert" class="alert alert-warning alert-soft mt-2 text-sm whitespace-pre-line">{mapError}</div>{/if}
 					{#if maps.length}
 						<ul class="mt-2 space-y-0.5 text-xs">
-							{#each maps as m (m.name)}
+							{#each maps as m (`${m.kind}:${m.name}:${m.guid ?? ''}`)}
 								{@const mod = D.mapModule(d, m)}
 								<li class="flex flex-wrap items-center gap-2">
-									<span class="font-mono">{m.name}.map</span><span class="text-base-content/60">함수 {m.syms.length.toLocaleString()}개</span>
+									<span class="font-mono">{m.name}.{m.kind === 'pdb' ? 'pdb' : 'map'}</span><span class="text-base-content/60">함수 {m.syms.length.toLocaleString()}개</span>
 									{#if !mod}<span class="badge badge-xs badge-warning">이 덤프에 없는 모듈</span>
+									{:else if m.kind === 'pdb'}
+										{@const pm = D.pdbMatch(mod, m)}
+										{#if pm === 'ok'}<span class="badge badge-xs badge-success">{mod.name} 와 맞음 (GUID+Age)</span>
+										{:else if pm === 'age'}<span class="badge badge-xs badge-warning">{mod.name} 와 GUID 는 같고 Age 가 다름 ({m.age} ≠ 모듈 {mod.pdb?.age}): 다시 링크한 PDB, 이름이 틀릴 수 있음</span>
+										{:else if pm === 'guid'}<span class="badge badge-xs badge-error">다른 빌드: GUID {m.guid} ≠ 모듈 {mod.pdb?.guid}, 이름을 붙이지 않음</span>
+										{:else}<span class="badge badge-xs badge-error">{mod.name} 에 PDB 정보가 없어 같은 빌드인지 모름, 이름을 붙이지 않음</span>{/if}
 									{:else if m.timestamp !== undefined && m.timestamp !== mod.timestamp}<span class="badge badge-xs badge-error">다른 빌드: 타임스탬프 {D.hex(m.timestamp, 8)} ≠ 모듈 {D.hex(mod.timestamp, 8)}, 이름이 틀릴 수 있음</span>
 									{:else}<span class="badge badge-xs badge-success">{mod.name} 와 맞음</span>{/if}
 									<button class="btn btn-ghost btn-xs" onclick={() => (maps = maps.filter((x) => x !== m))}>빼기</button>
@@ -289,7 +311,7 @@
 							{/each}
 						</ul>
 					{/if}
-					<p class="text-base-content/60 mt-1 text-xs">.map 이 없다면 Visual Studio 프로젝트 속성 → 링커 → 디버깅 → <strong>맵 파일 생성</strong>(<code>/MAP</code>)을 켜고 빌드할 때마다 보관해 두세요. 오프셋을 함수 이름으로 바꾸는 데 PDB 없이도 쓸 수 있습니다.</p>
+					<p class="text-base-content/60 mt-1 text-xs"><strong>PDB</strong>: 모듈 표의 GUID+Age 가 같은 빌드의 것을 넣으세요. 직접 빌드한 앱은 빌드 출력 폴더에, Windows·Office 모듈은 Windows 에서 <code>symchk /id 덤프파일.dmp /s SRV*C:\Symbols*https://msdl.microsoft.com/download/symbols</code> 로 받은 <code>C:\Symbols</code> 아래에 있습니다(공개 PDB 라 함수 이름까지). 함수 이름만 읽고 소스 줄 번호는 읽지 않습니다. <strong>.map</strong>: Visual Studio 프로젝트 속성 → 링커 → 디버깅 → <strong>맵 파일 생성</strong>(<code>/MAP</code>).</p>
 				</div>
 			</div>
 		</section>

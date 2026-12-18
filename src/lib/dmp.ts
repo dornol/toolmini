@@ -4,7 +4,7 @@
 //   C++ 예외는 덤프에 그 메모리가 있으면(전체 덤프) 예외 타입 이름·what() 메시지까지 읽는다.
 // - 커널 덤프(블루스크린, PAGEDU64·PAGEDUMP): 헤더의 버그체크 코드·인자만 풀이 (원인 드라이버는 WinDbg 로).
 // - 이벤트 뷰어 Application Error(1000)·.NET Runtime(1026) 글, WER Report.wer: 같은 진단을 글에서.
-// 심볼(PDB)은 쓰지 않는다: 주소는 '모듈+오프셋', 호출 스택은 EBP 체인·스택 스캔으로 추정, 함수 이름은 링커 .map 이 있을 때만.
+// 주소는 '모듈+오프셋', 호출 스택은 EBP 체인·스택 스캔으로 추정. 함수 이름은 사용자가 넣은 PDB(pdb.ts)·링커 .map 이 있을 때만.
 
 export type Source = { size: number; read(off: number, len: number): Promise<Uint8Array> };
 
@@ -781,7 +781,8 @@ export function firstOwnFrame(d: Dump, frames: Frame[]): Frame | undefined {
 
 // ── 링커 .map 파일로 함수 이름 붙이기 (MSVC /MAP) ──
 
-export type SymMap = { name: string; timestamp?: number; base: bigint; syms: { rva: number; name: string; raw: string }[] };
+/** 함수 이름 표: 링커 .map 또는 PDB(guid·age 가 있음) */
+export type SymMap = { kind?: 'map' | 'pdb'; name: string; timestamp?: number; base: bigint; syms: { rva: number; name: string; raw: string }[]; guid?: string; age?: number; dbiAge?: number };
 
 /** MSVC 장식 이름 일부 풀기: ?Init@CFoo@app@@QAEXXZ → app::CFoo::Init, ??0CFoo@@ → CFoo::CFoo, _main@8 → main (x86) */
 export function undecorate(raw: string, x86 = false): string {
@@ -821,21 +822,37 @@ export function parseMap(text: string): SymMap | undefined {
 	}
 	if (!syms.length) return;
 	syms.sort((a, c) => a.rva - c.rva);
-	return { name, timestamp: ts ? parseInt(ts[1], 16) : undefined, base: b, syms };
+	return { kind: 'map', name, timestamp: ts ? parseInt(ts[1], 16) : undefined, base: b, syms };
 }
 
 const stem = (n: string) => lc(n).replace(/\.(exe|dll|sys|ocx|cpl)$/, '');
 
-/** .map 이 어느 모듈 것인지: 이름이 같은 모듈, 없으면 타임스탬프가 같은 모듈 */
+const pdbStem = (f: string) => lc(basename(f)).replace(/\.pdb$/, '');
+
+/** .map·PDB 가 어느 모듈 것인지. PDB: GUID 가 같은 모듈, 없으면 PDB 파일 이름·모듈 이름이 같은 모듈. .map: 이름, 없으면 타임스탬프 */
 export function mapModule(d: Dump, map: SymMap): Module | undefined {
+	if (map.guid)
+		return d.modules.find((m) => m.pdb?.guid === map.guid) ?? d.modules.find((m) => m.pdb && pdbStem(m.pdb.file) === lc(map.name)) ?? d.modules.find((m) => stem(m.name) === lc(map.name));
 	return d.modules.find((m) => stem(m.name) === stem(map.name)) ?? (map.timestamp ? d.modules.find((m) => m.timestamp === map.timestamp) : undefined);
+}
+
+/**
+ * PDB 가 모듈과 같은 빌드인지. ok: GUID·Age 같음, age: GUID 만 같음(증분 링크 등으로 다시 만든 PDB, 이름이 틀릴 수 있음),
+ * guid: 다른 빌드(이름을 붙이지 않음), none: 모듈에 PDB 정보가 없음
+ */
+export function pdbMatch(m: Module, map: SymMap): 'ok' | 'age' | 'guid' | 'none' {
+	if (!m.pdb) return 'none';
+	if (m.pdb.guid !== map.guid) return 'guid';
+	return m.pdb.age === map.age || m.pdb.age === map.dbiAge ? 'ok' : 'age';
 }
 
 /** 주소 → 모듈!함수+오프셋 (맞는 .map 이 없으면 undefined) */
 export function symbolize(d: Dump, maps: SymMap[], addr: bigint): string | undefined {
 	const m = moduleAt(d, addr);
 	if (!m) return;
-	const map = maps.find((x) => mapModule(d, x) === m);
+	// 같은 모듈에 PDB 와 .map 이 다 있으면 빌드가 맞는 PDB 를 먼저
+	const cands = maps.filter((x) => mapModule(d, x) === m && !(x.guid && pdbMatch(m, x) === 'guid'));
+	const map = cands.find((x) => x.guid && pdbMatch(m, x) === 'ok') ?? cands[0];
 	if (!map) return;
 	const off = Number(addr - m.base);
 	let lo = 0;

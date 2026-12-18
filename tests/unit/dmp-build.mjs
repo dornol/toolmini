@@ -280,3 +280,124 @@ export function buildKernelDump({ bugcheck, params = [0n, 0n, 0n, 0n], build = 2
 	v.setBigUint64(0xfa8, 134100000000000000n, true);
 	return b;
 }
+
+/**
+ * 합성 PDB (MSF 7.00). 실제 PDB 대신 필요한 스트림만 바이트로 조립한다.
+ * opts: { guid: number[16], age, dbiAge, machine, blockSize, sections: [{ va, exec }], publics: [{ seg, off, name }], procs: [{ seg, off, name, kind }] }
+ * 블록은 거꾸로 배치해 스트림이 연속되지 않는 경우도 읽게 한다.
+ */
+export function buildPdb({ guid, age = 1, dbiAge = age, machine = 0x8664, blockSize: bs = 512, sections = [{ va: 0x1000, exec: true }], publics = [], procs = [] }) {
+	const enc = new TextEncoder();
+	const rec = (kind, body, name) => {
+		const nb = enc.encode(name + '\0');
+		let len = 4 + body.length + nb.length;
+		len = (len + 3) & ~3;
+		const b = new Uint8Array(len);
+		const v = new DataView(b.buffer);
+		v.setUint16(0, len - 2, true);
+		v.setUint16(2, kind, true);
+		b.set(body, 4);
+		b.set(nb, 4 + body.length);
+		return b;
+	};
+	const cat = (parts) => {
+		const out = new Uint8Array(parts.reduce((s, x) => s + x.length, 0));
+		let o = 0;
+		for (const x of parts) {
+			out.set(x, o);
+			o += x.length;
+		}
+		return out;
+	};
+	// 공개 심볼: flags u32, off u32, seg u16
+	const symrec = cat(
+		publics.map((p) => {
+			const b = new Uint8Array(10);
+			const v = new DataView(b.buffer);
+			v.setUint32(0, 2, true);
+			v.setUint32(4, p.off, true);
+			v.setUint16(8, p.seg, true);
+			return rec(0x110e, b, p.name);
+		})
+	);
+	// 모듈 심볼 스트림: 서명 4 + PROC 레코드 (parent,end,next,len,dbgStart,dbgEnd,type,off u32 ×8, seg u16, flags u8)
+	const modsym = cat([
+		new Uint8Array([4, 0, 0, 0]),
+		...procs.map((p) => {
+			const b = new Uint8Array(35);
+			const v = new DataView(b.buffer);
+			v.setUint32(12, 0x10, true);
+			v.setUint32(28, p.off, true);
+			v.setUint16(32, p.seg, true);
+			return rec(p.kind ?? 0x1110, b, p.name);
+		})
+	]);
+	const sh = new Uint8Array(sections.length * 40);
+	sections.forEach((s, i) => {
+		const v = new DataView(sh.buffer, i * 40);
+		sh.set(enc.encode(s.exec ? '.text' : '.data'), i * 40);
+		v.setUint32(12, s.va, true);
+		v.setUint32(36, s.exec ? 0x60000020 : 0xc0000040, true);
+	});
+	const info = new Uint8Array(28);
+	{
+		const v = new DataView(info.buffer);
+		v.setUint32(0, 20000404, true);
+		v.setUint32(8, age, true);
+		info.set(guid, 12);
+	}
+	// DBI: 머리 64 + 모듈 정보 1개 + 선택 디버그 머리(u16 ×11, [5] = 섹션 헤더 스트림 6)
+	const modName = enc.encode('demo.obj\0demo.obj\0');
+	const modInfo = new Uint8Array((64 + modName.length + 3) & ~3);
+	{
+		const v = new DataView(modInfo.buffer);
+		v.setUint16(34, 7, true);
+		v.setUint32(36, modsym.length, true);
+		modInfo.set(modName, 64);
+	}
+	const opt = new Uint8Array(22).fill(0xff);
+	new DataView(opt.buffer).setUint16(10, 6, true);
+	const dbiHead = new Uint8Array(64);
+	{
+		const v = new DataView(dbiHead.buffer);
+		v.setInt32(0, -1, true);
+		v.setUint32(4, 19990903, true);
+		v.setUint32(8, dbiAge, true);
+		v.setUint16(12, 0xffff, true);
+		v.setUint16(16, 0xffff, true);
+		v.setUint16(20, 5, true);
+		v.setUint32(24, modInfo.length, true);
+		v.setUint32(48, opt.length, true);
+		v.setUint16(58, machine, true);
+	}
+	const dbi = cat([dbiHead, modInfo, opt]);
+	const streams = [new Uint8Array(0), info, new Uint8Array(0), dbi, new Uint8Array(0), symrec, sh, modsym];
+
+	// 블록 배치: 0 슈퍼블록, 1·2 FPM, 그 뒤 스트림 블록(스트림마다 거꾸로), 디렉터리, 블록 맵
+	let next = 3;
+	const blocksOf = streams.map((s) => {
+		const n = Math.ceil(s.length / bs);
+		const bl = Array.from({ length: n }, (_, i) => next + i).reverse();
+		next += n;
+		return bl;
+	});
+	const dirParts = [streams.length, ...streams.map((s) => s.length), ...blocksOf.flat()];
+	const dir = new Uint8Array(dirParts.length * 4);
+	dirParts.forEach((x, i) => new DataView(dir.buffer).setUint32(i * 4, x, true));
+	const dirBlocks = Array.from({ length: Math.ceil(dir.length / bs) }, (_, i) => next + i);
+	next += dirBlocks.length;
+	const mapBlock = next++;
+	const out = new Uint8Array(next * bs);
+	const v = new DataView(out.buffer);
+	out.set(enc.encode('Microsoft C/C++ MSF 7.00\r\n\x1aDS\0\0\0'), 0);
+	v.setUint32(32, bs, true);
+	v.setUint32(36, 1, true);
+	v.setUint32(40, next, true);
+	v.setUint32(44, dir.length, true);
+	v.setUint32(52, mapBlock, true);
+	const place = (data, blocks) => blocks.forEach((b, i) => out.set(data.subarray(i * bs, (i + 1) * bs), b * bs));
+	streams.forEach((s, i) => place(s, blocksOf[i]));
+	place(dir, dirBlocks);
+	dirBlocks.forEach((b, i) => v.setUint32(mapBlock * bs + i * 4, b, true));
+	return out;
+}

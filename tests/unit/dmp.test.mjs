@@ -4,7 +4,8 @@ import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import * as D from '../../src/lib/dmp.ts';
 import { detect } from '../../src/lib/detect.ts';
-import { buildDump, buildKernelDump, context } from './dmp-build.mjs';
+import { buildDump, buildKernelDump, buildPdb, context } from './dmp-build.mjs';
+import { parsePdb } from '../../src/lib/pdb.ts';
 const t = (name, fn) => it(name, fn);
 
 const APP = 'C:\\Users\\tester\\AppData\\Local\\Demo\\demo.exe';
@@ -355,6 +356,63 @@ t('공유용 요약에 호출 스택 (.map 이름 포함)', async () => {
 	const s = D.summaryText(d, r, true, [D.parseMap(MAP)]);
 	assert.match(s, /\[호출 스택 추정\] 스레드 2\n  #0 demo\.exe!app::CFoo::Init\+0x10  \(예외·현재 위치\)\n  #1 demo\.exe!app::CFoo::CFoo\+0x20  \(EBP 체인\)/);
 	assert.match(D.summaryText(d, r), /#1 demo\.exe\+0x1520  \(EBP 체인\)/);
+});
+
+const GUID = Array.from({ length: 16 }, (_, i) => i + 1); // mods() 의 demo.exe 와 같은 빌드
+const GUID_TEXT = '0403020106050807090A0B0C0D0E0F10';
+
+t('PDB 읽기: 공개 심볼·함수 심볼, 섹션으로 RVA 계산, GUID+Age 로 모듈 맞추기', async () => {
+	const many = Array.from({ length: 60 }, (_, i) => ({ seg: 1, off: 0x3000 + i * 0x40, name: `?Step${i}@Worker@demo@@QEAAXXZ` }));
+	const pdb = buildPdb({
+		guid: GUID,
+		age: 3,
+		sections: [{ va: 0x1000, exec: true }, { va: 0x80000, exec: false }],
+		publics: [{ seg: 1, off: 0x0, name: '?Init@CFoo@app@@QEAAXXZ' }, { seg: 1, off: 0x500, name: 'WinMain' }, { seg: 2, off: 0x10, name: '?g_count@@3HA' }, { seg: 1, off: 0x900, name: '?Run@App@@QEAAXXZ' }, ...many],
+		procs: [{ seg: 1, off: 0x900, name: 'App::Run' }, { seg: 1, off: 0xa00, name: 'helper_static', kind: 0x110f }]
+	});
+	assert.ok(pdb.length > 512 * 8); // 여러 블록, 거꾸로 배치
+	const p = await parsePdb(D.bytesSource(pdb), 'C:\\sym\\demo.pdb');
+	assert.equal(p.kind, 'pdb');
+	assert.equal(p.name, 'demo');
+	assert.equal(p.guid, GUID_TEXT);
+	assert.equal(p.age, 3);
+	assert.equal(p.machine, 0x8664);
+	assert.equal(p.procs, true);
+	assert.deepEqual(
+		p.syms.slice(0, 4).map((x) => [x.rva, x.name]),
+		[[0x1000, 'app::CFoo::Init'], [0x1500, 'WinMain'], [0x1900, 'App::Run'], [0x1a00, 'helper_static']]
+	);
+	assert.equal(p.syms.length, 4 + 60); // 데이터 섹션의 g_count 는 뺌
+	assert.equal(p.syms.at(-1).name, 'demo::Worker::Step59');
+
+	const d = await parse(buildDump({ sys: win11, modules: mods(), threads: [{ id: 1 }], exception: { threadId: 1, code: 0xc0000005, address: IMG + 0x1910n, params: [0n, 0n] } }));
+	const demo = d.modules[0];
+	assert.equal(demo.pdb.guid, GUID_TEXT);
+	assert.equal(D.mapModule(d, p), demo);
+	assert.equal(D.pdbMatch(demo, p), 'ok');
+	assert.equal(D.symbolize(d, [p], IMG + 0x1910n), 'demo.exe!App::Run+0x10');
+	assert.equal(D.symbolize(d, [p], IMG + 0x1a08n), 'demo.exe!helper_static+0x8');
+
+	// Age 만 다름: 이름은 붙이되 경고
+	const pa = await parsePdb(D.bytesSource(buildPdb({ guid: GUID, age: 4, dbiAge: 4, publics: [{ seg: 1, off: 0, name: 'main' }] })), 'demo.pdb');
+	assert.equal(D.pdbMatch(demo, pa), 'age');
+	assert.equal(D.symbolize(d, [pa], IMG + 0x1004n), 'demo.exe!main+0x4');
+	// GUID 다름: 이름(demo.pdb)으로 모듈은 찾지만 이름을 붙이지 않음
+	const pg = await parsePdb(D.bytesSource(buildPdb({ guid: new Array(16).fill(0x77), publics: [{ seg: 1, off: 0, name: 'main' }] })), 'demo.pdb');
+	assert.equal(D.mapModule(d, pg), demo);
+	assert.equal(D.pdbMatch(demo, pg), 'guid');
+	assert.equal(D.symbolize(d, [pg], IMG + 0x1004n), undefined);
+	// 같은 모듈에 .map 과 맞는 PDB 가 있으면 PDB 먼저
+	assert.equal(D.symbolize(d, [D.parseMap(MAP), p], IMG + 0x1910n), 'demo.exe!App::Run+0x10');
+
+	// x86 공개 심볼 이름 풀기
+	const p86 = await parsePdb(D.bytesSource(buildPdb({ guid: GUID, machine: 0x14c, publics: [{ seg: 1, off: 0, name: '_WinMain@16' }, { seg: 1, off: 0x10, name: '?Init@CFoo@@QAEXXZ' }] })));
+	assert.deepEqual(p86.syms.map((x) => x.name), ['WinMain', 'CFoo::Init']);
+
+	// 형식이 다른 파일
+	await assert.rejects(parsePdb(D.bytesSource(new TextEncoder().encode('BSJB' + '\0'.repeat(60)))), /포터블 PDB/);
+	await assert.rejects(parsePdb(D.bytesSource(new Uint8Array(64))), /MSVC PDB\(MSF 7\.00\) 파일이 아닙니다/);
+	await assert.rejects(parsePdb(D.bytesSource(buildPdb({ guid: GUID }))), /함수 심볼이 없습니다/);
 });
 
 t('호출 스택 추정: UTF-16 글자 조각은 버리고, 큰 틈의 스캔 후보가 긴 EBP 체인을 자르지 않음, 스레드별 첫 앱 코드', async () => {
