@@ -701,6 +701,27 @@ export async function walkStack(src: Source, d: Dump, t: Thread, ctx?: Regs, max
 	return frames;
 }
 
+/**
+ * 기본으로 보여 줄 프레임. 체인(EBP·LR)이 3프레임 이상이면 체인과 첫 틈(예외 지점과 첫 체인 프레임 사이: 크래시 난 함수가
+ * 프레임 포인터 없이 컴파일됐을 수 있음)의 스캔 후보만, 그 밖의 스캔 후보는 숨긴다. 같은 주소의 스캔 후보는 처음 것만.
+ * all 이면 전부. i 는 전체 목록에서의 번호.
+ */
+export function visibleFrames(frames: Frame[], all = false): { shown: { f: Frame; i: number }[]; hidden: number } {
+	const indexed = frames.map((f, i) => ({ f, i }));
+	if (all) return { shown: indexed, hidden: 0 };
+	const chained = frames.filter((f) => f.how === 'ebp' || f.how === 'lr').length;
+	const firstChain = frames.findIndex((f) => f.how === 'ebp' || f.how === 'lr');
+	const seen = new Set<bigint>();
+	const shown = indexed.filter(({ f, i }) => {
+		if (f.how !== 'scan') return true;
+		if (chained >= 3 && i > firstChain) return false;
+		if (seen.has(f.addr)) return false;
+		seen.add(f.addr);
+		return true;
+	});
+	return { shown, hidden: frames.length - shown.length };
+}
+
 /** 스택에서 처음 만나는 앱·외부 코드 (Windows·알려진 런타임 제외). 체인·LR·현재 위치가 스캔 후보보다 먼저 */
 export function firstOwnFrame(d: Dump, frames: Frame[]): Frame | undefined {
 	const own = frames.filter((x) => {
@@ -1267,8 +1288,9 @@ export function summaryText(d: Dump, r: Report, mask = true, maps: SymMap[] = []
 	const t = d.exception?.ctx ?? r.crashThread?.ctx;
 	if (t) L.push(`[레지스터] ${t.list.map(([k, v]) => `${k}=${hex(v)}`).join(' ')}`);
 	if (d.crashStack.length > 1) {
-		L.push(`[호출 스택 추정] 스레드 ${d.crashStackThread}`);
-		d.crashStack.forEach((f, i) => L.push(`  #${i} ${symbolize(d, maps, f.addr) ?? where(d, f.addr)}  (${HOW_LABEL[f.how]})`));
+		const v = visibleFrames(d.crashStack);
+		L.push(`[호출 스택 추정] 스레드 ${d.crashStackThread}${v.hidden ? ` (스캔 후보 ${v.hidden}개 생략)` : ''}`);
+		for (const { f, i } of v.shown) L.push(`  #${i} ${symbolize(d, maps, f.addr) ?? where(d, f.addr)}  (${HOW_LABEL[f.how]})`);
 	}
 	const interesting = d.modules.filter((x) => x.kind !== 'system');
 	if (interesting.length) {

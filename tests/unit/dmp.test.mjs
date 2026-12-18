@@ -391,6 +391,37 @@ t('호출 스택 추정: UTF-16 글자 조각은 버리고, 큰 틈의 스캔 �
 	assert.equal(d.threads[1].firstOwn, undefined);
 });
 
+t('호출 스택 보기: 체인이 길면 첫 틈의 스캔 후보만, 같은 주소 되풀이는 한 번, 모두 보기', async () => {
+	const F = (addr, how) => ({ addr, how });
+	const list = [F(1n, 'ip'), F(0xan, 'scan'), F(2n, 'ebp'), F(0xbn, 'scan'), F(0xcn, 'scan'), F(3n, 'ebp'), F(0xan, 'scan'), F(4n, 'ebp'), F(0xdn, 'scan')];
+	const v = D.visibleFrames(list);
+	assert.deepEqual(v.shown.map((x) => x.i), [0, 1, 2, 5, 7]);
+	assert.equal(v.hidden, 4);
+	assert.equal(D.visibleFrames(list, true).shown.length, 9);
+	assert.equal(D.visibleFrames(list, true).hidden, 0);
+	// 체인이 짧으면(스캔이 주된 근거) 다 보이되 같은 주소는 한 번
+	const short = [F(1n, 'ip'), F(0xan, 'scan'), F(0xan, 'scan'), F(2n, 'ebp'), F(0xbn, 'scan')];
+	assert.deepEqual(D.visibleFrames(short).shown.map((x) => x.i), [0, 1, 3, 4]);
+
+	// 공유용 요약도 같은 기준
+	const S = 0x00af_0000n;
+	const app = 0x40_0000n;
+	const words = [[0x104, app + 0x7000n], [0x110, S + 0x200n], [0x114, app + 0x1100n], [0x150, app + 0x8000n], [0x200, S + 0x300n], [0x204, app + 0x1200n], [0x300, 0n], [0x304, app + 0x1300n]];
+	const d = await parse(
+		buildDump({
+			sys: { arch: 0 },
+			modules: [{ base: app, size: 0x100000, path: 'C:\\x\\demo.exe' }],
+			threads: [{ id: 2, stack: { start: S, bytes: stackBytes(0x400, words) } }],
+			exception: { threadId: 2, code: 0xc0000005, address: app + 0x1010n, params: [0n, 0n], ctx: context('x86', { ip: app + 0x1010n, sp: S + 0x100n, fp: S + 0x110n }) }
+		})
+	);
+	assert.deepEqual(d.crashStack.map((f) => f.how), ['ip', 'scan', 'ebp', 'scan', 'ebp', 'ebp']);
+	const s = D.summaryText(d, D.analyzeDump(d));
+	assert.match(s, /\[호출 스택 추정\] 스레드 2 \(스캔 후보 1개 생략\)/);
+	assert.match(s, /#1 demo\.exe\+0x7000/);
+	assert.doesNotMatch(s, /demo\.exe\+0x8000/);
+});
+
 t('예외 없는 덤프(멈춤): CPU 많이 쓴 스레드, WOW64 로 찍은 32비트 프로세스, 핸들 많음', async () => {
 	const d = await parse(
 		buildDump({

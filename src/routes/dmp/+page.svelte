@@ -24,6 +24,7 @@
 	let maps = $state<D.SymMap[]>([]);
 	let mapError = $state('');
 	let threadStack = $state<{ id: number; frames: D.Frame[] } | null>(null);
+	let allScans = $state(false);
 
 	async function addMaps(files: File[]) {
 		mapError = '';
@@ -165,10 +166,11 @@
 		{@const d = dump}
 		{@const r = report}
 		{#snippet stackTable(list: D.Frame[])}
+			{@const v = D.visibleFrames(list, allScans)}
 			<table class="table-xs table">
 				<thead><tr><th>#</th><th>위치</th><th>근거</th><th>스택 주소</th></tr></thead>
 				<tbody>
-					{#each list as f, i (i)}
+					{#each v.shown as { f, i } (i)}
 						{@const m = D.moduleAt(d, f.addr)}
 						<tr class={f.how === 'scan' ? 'text-base-content/60' : ''}>
 							<td class="tabular-nums">{i}</td>
@@ -179,6 +181,7 @@
 					{/each}
 				</tbody>
 			</table>
+			{#if v.hidden}<p class="text-base-content/60 mt-1 text-xs">스캔 후보 {v.hidden}개를 숨겼습니다 (체인 프레임 사이의 후보, 같은 주소 되풀이). 위의 <strong>스캔 후보 모두 보기</strong>로 펼칠 수 있습니다.</p>{/if}
 		{/snippet}
 		<section class="panel" aria-labelledby="sum-h">
 			<div class="card-body gap-3">
@@ -249,6 +252,7 @@
 				<div class="flex flex-wrap items-baseline gap-2">
 					<h2 id="st-h" class="font-semibold">호출 스택 (추정)</h2>
 					{#if d.crashStackThread !== undefined}<span class="text-base-content/70 text-xs">스레드 {d.crashStackThread}{d.exception ? ' · 예외 순간' : ' · 첫 스레드'}</span>{/if}
+					<label class="ml-auto flex cursor-pointer items-center gap-2 text-xs"><input type="checkbox" class="toggle toggle-xs" bind:checked={allScans} />스캔 후보 모두 보기</label>
 				</div>
 				{#if d.crashStack.length > 1}
 					<div class="max-h-[28rem] overflow-auto">{@render stackTable(d.crashStack)}</div>
