@@ -455,6 +455,30 @@ t('PDB 빌드 경로 가리기: 진단·요약의 PDB 경로를 파일 이름만
 	assert.match(D.summaryText(d, r, false, [], true), /C:\\Users\\tester/);
 });
 
+t('스캔 후보: 하위 16비트가 0 인 딱 떨어지는 값은 버림 (낮은 주소 exe 범위의 크기·플래그)', async () => {
+	const S = 0x00af_0000n;
+	const app = 0x19_0000n;
+	const nt = 0x7700_0000n;
+	const round = 0x0030_0000n; // app+0x170000: 모듈 범위 안이지만 반환 주소가 아님
+	const mk = (words) =>
+		parse(
+			buildDump({
+				sys: { arch: 0 },
+				modules: [
+					{ base: app, size: 0x260000, path: 'C:\\Program Files (x86)\\Sample\\sample.exe' },
+					{ base: nt, size: 0x100000, path: 'C:\\Windows\\System32\\ntdll.dll' }
+				],
+				threads: [{ id: 1, ctx: context('x86', { ip: nt + 0x10n, sp: S + 0x100n }), stack: { start: S, bytes: stackBytes(0x400, words) } }]
+			})
+		);
+	const onlyRound = await mk([[0x104, round], [0x140, round]]);
+	assert.equal(onlyRound.crashStack.length, 1);
+	assert.equal(onlyRound.threads[0].firstOwn, undefined);
+	const withReal = await mk([[0x104, round], [0x140, app + 0x1234n]]);
+	assert.deepEqual(withReal.crashStack.map((f) => D.where(withReal, f.addr)), ['ntdll.dll+0x10', 'sample.exe+0x1234']);
+	assert.equal(D.where(withReal, withReal.threads[0].firstOwn.addr), 'sample.exe+0x1234');
+});
+
 t('예외 없는 덤프(멈춤): CPU 많이 쓴 스레드, WOW64 로 찍은 32비트 프로세스, 핸들 많음', async () => {
 	const d = await parse(
 		buildDump({

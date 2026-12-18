@@ -654,6 +654,8 @@ export type Frame = { addr: bigint; how: FrameHow; sp?: bigint };
 export const HOW_LABEL: Record<FrameHow, string> = { ip: '예외·현재 위치', ebp: 'EBP 체인', lr: 'LR 레지스터', scan: '스캔 (추정)' };
 
 /** x86 스택 값이 UTF-16 글자 둘(0x00XX00YY, 둘 다 출력 가능한 ASCII)이면 문자열 조각: 낮은 주소에 로드된 exe 범위에 걸려 가짜 후보가 됨 */
+/** 하위 16비트가 0 인 값(0x00300000 같은 크기·플래그)은 반환 주소일 확률이 1/65536 뿐이라 스캔 후보에서 뺀다 */
+const roundValue = (v: bigint) => (v & 0xffffn) === 0n;
 const utf16Pair = (v: bigint) => (v & 0xff00ff00n) === 0n && (v & 0xffn) >= 0x20n && (v & 0xffn) <= 0x7en && ((v >> 16n) & 0xffn) >= 0x20n && ((v >> 16n) & 0xffn) <= 0x7en;
 
 /**
@@ -687,7 +689,7 @@ export async function walkStack(src: Source, d: Dump, t: Thread, ctx?: Regs, max
 		for (let a = from - ((from - lo) % ptr); a + ptr <= to && n < cap && scans < SCANS && frames.length < max; a += ptr) {
 			if (a < lo) continue;
 			const v = word(a);
-			if (!isCode(v) || (d.ptr === 4 && utf16Pair(v)) || frames[frames.length - 1].addr === v) continue;
+			if (!isCode(v) || roundValue(v) || (d.ptr === 4 && utf16Pair(v)) || frames[frames.length - 1].addr === v) continue;
 			frames.push({ addr: v, how: 'scan', sp: a });
 			scans++;
 			n++;
