@@ -61,6 +61,7 @@ import GitCompareArrows from '@lucide/svelte/icons/git-compare-arrows';
 import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
 import Gauge from '@lucide/svelte/icons/gauge';
 import ArrowUpCircle from '@lucide/svelte/icons/arrow-up-circle';
+import MonitorX from '@lucide/svelte/icons/monitor-x';
 
 export type Tool = {
 	slug: string;
@@ -148,6 +149,7 @@ export const tools: Tool[] = [
 	{ slug: 'build', wide: true, name: '빌드 실패 분석', desc: 'Gradle·Maven 빌드 출력 → 실패한 태스크·골, 컴파일 오류·실패한 테스트 목록, 의존성·플러그인을 못 받은 이유(DNS·401·인증서·프록시), Java 버전 불일치(Gradle JVM·release·toolchain), 빌드 스크립트 오타', category: '인프라', icon: Hammer, keywords: 'build 빌드 실패 gradle gradlew maven mvn build failed build failure what went wrong execution failed for task failed to execute goal compilejava cannot find symbol 컴파일 오류 test failed 테스트 실패 could not resolve could not find artifact could not transfer pkix 401 unsupported class file major version release version not supported toolchain plugin was not found script compilation error unresolved reference non-parseable pom ci github actions' },
 	{ slug: 'heap-histo', wide: true, name: '힙 히스토그램 비교', desc: 'jmap -histo·jcmd GC.class_histogram → 힙을 차지한 클래스, 두 개 이상을 비교해 매번 늘어난 클래스와 같은 수로 함께 늘어난 묶음(붙잡은 컬렉션)으로 메모리 누수 후보 짚기', category: '인프라', icon: MemoryStick, keywords: 'heap histogram 힙 히스토그램 jmap histo live jcmd gc.class_histogram class histogram 메모리 누수 memory leak 객체 수 instances bytes 비교 diff hashmap node 캐시 outofmemoryerror heap dump mat' },
 	{ slug: 'gclog', wide: true, name: 'GC 로그 분석', desc: 'JDK 8·9+ GC 로그(G1·Parallel·CMS·ZGC·Shenandoah) → 멈춤 시간·힙 그래프, 처리량·p99, Full GC·누수·Humongous·할당 대기 짚기', category: '인프라', icon: Activity, keywords: 'gc log garbage collection g1 zgc shenandoah parallel cms full gc pause heap 힙 메모리 누수 leak xlog printgcdetails 가비지 jvm 튜닝' },
+	{ slug: 'dmp', wide: true, name: 'Windows 덤프 (.dmp) 분석', desc: 'Windows 크래시 덤프(.dmp) → 예외 코드 풀이·죽은 모듈+오프셋·앱/Windows/외부 DLL 구분, C++ 예외 타입·what(), 스레드 CPU 시간, 블루스크린 버그체크, 이벤트 뷰어·Report.wer 글 풀기', category: '인프라', icon: MonitorX, keywords: 'dmp minidump mdmp dump crash 크래시 덤프 windows 윈도우 windbg analyze access violation c0000005 c0000409 c0000374 e06d7363 heap corruption stack overflow 블루스크린 bsod bugcheck 버그체크 memory.dmp wer report.wer 이벤트 뷰어 application error 1000 1026 appcrash bex64 procdump 응답 없음 hang' },
 	{ slug: 'links', name: '개발 링크 모음', desc: 'JDK·Spring·Tomcat·Traefik·DB·Docker·K8s·언어·프론트엔드 공식 링크, 지원 중인 버전과 지원 종료일, 내 링크 추가', category: '참고', icon: Bookmark, keywords: 'links bookmark 링크 북마크 즐겨찾기 jdk temurin corretto zulu tomcat spring docker hub github eol end of life 지원 종료 lts 버전 다운로드' },
 	{ slug: 'trending', name: '트렌딩 · GitHub · Hugging Face', desc: 'GitHub 에서 1일·7일·30일·1년 안에 새로 뜬 저장소(언어별), Hugging Face 트렌딩 모델·데이터셋·Spaces(주제별)', category: '참고', icon: TrendingUp, keywords: 'trending github hugging face huggingface 트렌드 인기 저장소 모델 데이터셋 spaces llm' }
 ];

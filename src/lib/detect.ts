@@ -305,6 +305,12 @@ const RULES: Rule[] = [
 		if (/^\s*num\s+#instances\s+#bytes\s+class name/m.test(t)) add({ slug: 'heap-histo', score: 97, reason: '힙 히스토그램 (jmap -histo · jcmd GC.class_histogram)' });
 		else if (count(lines, /^\s*\d+:\s+\d+\s+\d+\s+[\w$.[;]+/, 500) >= 5) add({ slug: 'heap-histo', score: 85, reason: '힙 히스토그램 형식의 줄' });
 	},
+	({ t }, add) => {
+		// Windows 크래시 기록 (.dmp 파일은 도구 화면에서 직접 넣는다)
+		if (/(Faulting application name|오류 있는 응용 프로그램 이름|오류 응용 프로그램 이름)\s*:/i.test(t) && /(Exception code|예외 코드)\s*:/i.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 Application Error (1000)', note: '크래시 기록 풀기' });
+		else if (/^(Application|응용 프로그램)\s*:\s*\S+/m.test(t) && /^(Exception Info|예외 정보)\s*:/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 .NET Runtime (1026)', note: '크래시 기록 풀기' });
+		else if (/^EventType=(APPCRASH|BEX64|BEX|CLR20r3|MoAppCrash)\s*$/m.test(t) && /^Sig\[\d+\]\.Value=/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: 'WER 보고서 (Report.wer)', note: '크래시 기록 풀기' });
+	},
 
 	({ t }, add) => {
 		// 라틴 단어 안에 키릴·그리스 글자가 섞임 → 유니코드 검사
