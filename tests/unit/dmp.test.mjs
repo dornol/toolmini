@@ -422,6 +422,39 @@ t('호출 스택 보기: 체인이 길면 첫 틈의 스캔 후보만, 같은 �
 	assert.doesNotMatch(s, /demo\.exe\+0x8000/);
 });
 
+t('PDB 빌드 경로 가리기: 진단·요약의 PDB 경로를 파일 이름만 남기고, 폴더 없는 이름은 그대로', async () => {
+	const S = 0x00af_0000n;
+	const app = 0x40_0000n;
+	const d = await parse(
+		buildDump({
+			sys: { arch: 0 },
+			modules: [
+				{ base: app, size: 0x100000, path: 'C:\\Users\\tester\\Sample\\sample.exe', pdb: { file: 'E:\\ci\\sample\\build\\Release\\sample.pdb', guid: new Array(16).fill(0xab), age: 1 } },
+				{ base: 0x6000_0000n, size: 0x10000, path: 'C:\\Users\\tester\\Sample\\store.dll', pdb: { file: 'F:\\work\\store\\build\\Debug\\store.pdb', guid: new Array(16).fill(0xcd), age: 2 } },
+				{ base: 0x6100_0000n, size: 0x10000, path: 'C:\\Users\\tester\\Sample\\msvcr120.dll', pdb: { file: 'msvcr120.i386.pdb', guid: new Array(16).fill(0xef), age: 1 } }
+			],
+			threads: [{ id: 1, stack: { start: S, bytes: new Uint8Array(0x100) } }],
+			exception: { threadId: 1, code: 0xc0000005, address: app + 0x1234n, params: [0n, 0n] }
+		})
+	);
+	const bm = D.buildPathMasker(d);
+	assert.equal(bm('필요한 PDB: E:\\ci\\sample\\build\\Release\\sample.pdb (GUID+Age X)'), '필요한 PDB: <빌드 경로>\\sample.pdb (GUID+Age X)');
+	assert.equal(bm('msvcr120.i386.pdb'), 'msvcr120.i386.pdb');
+	assert.equal(bm('관계없는 글'), '관계없는 글');
+
+	const r = D.analyzeDump(d);
+	const plain = D.summaryText(d, r);
+	assert.match(plain, /E:\\ci\\sample/);
+	assert.match(plain, /F:\\work\\store/);
+	const masked = D.summaryText(d, r, true, [], true);
+	assert.doesNotMatch(masked, /E:\\ci|F:\\work/);
+	assert.match(masked, /필요한 PDB: <빌드 경로>\\sample\.pdb \(GUID\+Age ABABABAB/);
+	assert.match(masked, /store\.dll: PDB 경로가 Debug 빌드 \(<빌드 경로>\\store\.pdb\)/);
+	assert.match(masked, /C:\\Users\\<사용자>\\Sample/);
+	// 사용자 이름 가리기와 따로 켜고 끔
+	assert.match(D.summaryText(d, r, false, [], true), /C:\\Users\\tester/);
+});
+
 t('예외 없는 덤프(멈춤): CPU 많이 쓴 스레드, WOW64 로 찍은 32비트 프로세스, 핸들 많음', async () => {
 	const d = await parse(
 		buildDump({

@@ -17,6 +17,7 @@
 	let kernel = $state<{ k: KernelDump; headline: string; findings: Finding[] } | null>(null);
 	let text = $state('');
 	let mask = $state(true);
+	let maskBuild = $state(false);
 	let modFilter = $state<'interesting' | 'all'>('interesting');
 	let modQuery = $state('');
 	let threadSort = $state<'order' | 'cpu'>('order');
@@ -88,7 +89,10 @@
 		text = h.text;
 	});
 
-	const mk = $derived(mask ? D.maskPath : (s: string) => s);
+	const mk = $derived.by(() => {
+		const bm = maskBuild && dump ? D.buildPathMasker(dump) : (s: string) => s;
+		return (s: string) => bm(mask ? D.maskPath(s) : s);
+	});
 	const textCrash = $derived(text.trim() ? D.parseCrashText(text) : undefined);
 	const textResult = $derived(textCrash ? D.analyzeText(textCrash) : null);
 	const main = $derived(dump?.modules.find((m) => m.kind === 'main'));
@@ -105,7 +109,8 @@
 		return ts;
 	});
 	const hasCpu = $derived(!!dump?.threads.some((t) => t.userSec !== undefined));
-	const summary = $derived(dump && report ? D.summaryText(dump, report, mask, maps) : '');
+	const summary = $derived(dump && report ? D.summaryText(dump, report, mask, maps, maskBuild) : '');
+	const maskedNote = $derived(mask && maskBuild ? '경로의 사용자 이름과 PDB 빌드 경로를 가렸습니다' : mask ? '경로의 사용자 이름을 가렸습니다' : maskBuild ? 'PDB 빌드 경로를 가렸습니다' : '경로를 그대로 담았습니다');
 	const sym = (d: Dump, a: bigint) => D.symbolize(d, maps, a) ?? D.where(d, a);
 	const HOW_BADGE: Record<D.FrameHow, string> = { ip: 'badge-error', ebp: 'badge-success badge-outline', lr: 'badge-success badge-outline', scan: 'badge-ghost' };
 	const KIND_BADGE: Record<Module['kind'], string> = { main: 'badge-primary', app: 'badge-primary badge-outline', system: 'badge-ghost', other: 'badge-warning badge-outline' };
@@ -131,7 +136,10 @@
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 id="in-h" class="font-semibold">덤프 파일</h2>
-				<label class="ml-auto flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />경로의 사용자 이름 가리기</label>
+				<div class="ml-auto flex flex-wrap items-center gap-4">
+					<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />경로의 사용자 이름 가리기</label>
+					<label class="flex cursor-pointer items-center gap-2 text-sm" title="PDB 경로의 드라이브·폴더(빌드 서버 구조)를 지우고 파일 이름만 남김"><input type="checkbox" class="toggle toggle-sm" bind:checked={maskBuild} />PDB 빌드 경로 가리기</label>
+				</div>
 			</div>
 			<DropZone onfiles={(f) => open(f[0])} accept=".dmp,.mdmp,.hdmp,.wer,.txt" label=".dmp 파일을 끌어다 놓거나 클릭해서 선택 (Report.wer 도 됨)" />
 			{#if busy}<div class="flex items-center gap-2 text-sm"><span class="loading loading-spinner loading-sm"></span>{fileName} 읽는 중</div>{/if}
@@ -376,7 +384,7 @@
 			<div class="card-body gap-2">
 				<div class="flex flex-wrap items-center gap-2">
 					<h2 id="sh-h" class="font-semibold">공유용 요약</h2>
-					<span class="text-base-content/60 text-xs">{mask ? '경로의 사용자 이름을 가렸습니다' : '경로를 그대로 담았습니다'}</span>
+					<span class="text-base-content/60 text-xs">{maskedNote}</span>
 					<div class="ml-auto"><CopyButton text={summary} /></div>
 				</div>
 				<textarea class="textarea h-48 w-full font-mono text-xs" readonly value={summary} aria-label="공유용 요약"></textarea>

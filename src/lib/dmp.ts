@@ -28,6 +28,19 @@ const dirname = (p: string) => p.replace(/[\\/][^\\/]*$/, '');
 const lc = (s: string) => s.toLowerCase();
 
 /** 경로 속 사용자 이름 가리기 (C:\Users\이름\, /home/이름/, /Users/이름/) */
+/**
+ * PDB 빌드 경로 가리기: 모듈의 PDB 경로(빌드 서버의 드라이브·폴더 구조)를 '<빌드 경로>\파일.pdb' 로.
+ * 덤프에 담긴 PDB 경로 문자열을 그대로 찾아 바꾸므로 진단 문구·표 어디에 나와도 같다. 폴더 없는 이름(msvcr120.i386.pdb)은 그대로.
+ */
+export function buildPathMasker(d: Dump): (s: string) => string {
+	const paths = [...new Set(d.modules.map((m) => m.pdb?.file).filter((f): f is string => !!f && /[\\/]/.test(f)))].sort((a, b) => b.length - a.length);
+	if (!paths.length) return (s) => s;
+	return (s) => {
+		for (const p of paths) if (s.includes(p)) s = s.split(p).join(`<빌드 경로>\\${basename(p)}`);
+		return s;
+	};
+}
+
 export function maskPath(s: string): string {
 	return s.replace(/([A-Za-z]:\\(?:Users|Documents and Settings)\\)([^\\\r\n]+)/gi, '$1<사용자>').replace(/(\/(?:home|Users)\/)([^/\r\n]+)/g, '$1<사용자>');
 }
@@ -1273,8 +1286,9 @@ export function analyzeText(c: TextCrash): { headline: string; findings: Finding
 
 // ── 공유용 요약 ──
 
-export function summaryText(d: Dump, r: Report, mask = true, maps: SymMap[] = []): string {
-	const m = (s: string) => (mask ? maskPath(s) : s);
+export function summaryText(d: Dump, r: Report, mask = true, maps: SymMap[] = [], maskBuild = false): string {
+	const bm = maskBuild ? buildPathMasker(d) : (s: string) => s;
+	const m = (s: string) => bm(mask ? maskPath(s) : s);
 	const main = d.modules.find((x) => x.kind === 'main');
 	const L: string[] = [];
 	L.push(`[덤프] ${r.kind}, ${(d.fileSize / 1048576).toFixed(1)} MB, ${new Date(d.time * 1000).toISOString()}`);
