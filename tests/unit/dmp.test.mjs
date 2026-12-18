@@ -286,6 +286,7 @@ t('호출 스택 추정 x64: 스캔만, 후보 수 제한', async () => {
 	assert.equal(d.crashStack.length, 25);
 	assert.equal(D.where(d, d.crashStack[1].addr), 'demo.exe+0x2000');
 	assert.ok(!d.crashStack.some((f) => f.addr === IMG + 0x9999n));
+	assert.match(D.summaryText(d, D.analyzeDump(d)), /\[호출 스택 추정\] 스레드 1 \(스캔 후보 \d+개 생략\) — 64비트 미니덤프에 모듈 코드가 없어 스캔만|\[호출 스택 추정\] 스레드 1 — 64비트 미니덤프에 모듈 코드가 없어 스캔만/);
 });
 
 const MAP = ` demo
@@ -517,6 +518,20 @@ t('모듈 구분: 같은 설치 루트·같은 제품 버전은 앱, Common File
 	assert.match(r.findings[1].title, /앱 코드\(EDITCTL\.DLL\)/);
 	const outside = r.findings.find((f) => /폴더 밖에서 들어온 DLL/.test(f.title));
 	assert.deepEqual(outside.facts, ['guard.dll 21.1.0.0 (SecureCo)']);
+
+	const mods = D.summaryText(d, r).split('\n[앱·외부 모듈]\n')[1].split('\n');
+	assert.deepEqual(
+		mods.map((x) => x.trim().replace(/^(\[[^\]]+\] \S+).*/, '$1')),
+		['[앱·예외] EDITCTL.DLL', '[외부] guard.dll', '[공용] core.dll', '[공용] mapi32.dll', '[실행 파일] MAILER.EXE', '[앱] addin.dll']
+	);
+
+	// 64비트 미니덤프에 모듈 코드가 없으면 스캔만 가능
+	assert.equal(D.scanOnly64(d), true);
+	const tri = await parse(buildDump({ sys: win11, flags: 0x200121, modules: [{ base: 0x7ff7_0000_0000n, size: 0x1000, path: 'C:\\a\\b.exe' }], threads: [{ id: 1 }] }));
+	assert.deepEqual(tri.flagNames, ['WithDataSegs', 'WithUnloadedModules', 'WithProcessThreadData', 'WithAvxXStateContext']);
+	assert.equal(D.scanOnly64(tri), true);
+	const code = await parse(buildDump({ sys: win11, flags: 0x2000, modules: [{ base: 0x7ff7_0000_0000n, size: 0x1000, path: 'C:\\a\\b.exe' }], threads: [{ id: 1 }] }));
+	assert.equal(D.scanOnly64(code), false);
 
 	const sh = D.analyzeDump(await parse(buildDump({ sys: win11, modules: d.modules.map((m) => ({ base: m.base, size: m.size, path: m.path })), threads: [{ id: 1 }], exception: { threadId: 1, code: 0xc0000005, address: sharedBase + 0x10n, params: [0n, 0x5000n] } })));
 	assert.match(sh.findings[1].title, /공용 구성 요소\(core\.dll\)/);

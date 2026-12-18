@@ -250,8 +250,21 @@ const DUMP_FLAGS: [number, string][] = [
 	[0x10000, 'WithPrivateWriteCopyMemory'],
 	[0x20000, 'IgnoreInaccessibleMemory'],
 	[0x40000, 'WithTokenInformation'],
-	[0x80000, 'WithModuleHeaders']
+	[0x80000, 'WithModuleHeaders'],
+	[0x100000, 'FilterTriage'],
+	[0x200000, 'WithAvxXStateContext'],
+	[0x400000, 'WithIptTrace'],
+	[0x800000, 'ScanInaccessiblePartialPages'],
+	[0x1000000, 'FilterWriteCombinedMemory']
 ];
+
+/**
+ * x64·ARM64 미니덤프에 모듈 코드(.pdata 포함)가 없어 정확한 unwind 를 할 수 없고 스캔만 가능한지.
+ * 전체 메모리나 WithCodeSegs 가 없으면 DLL 의 읽기 전용 영역(.text·.pdata)은 덤프에 담기지 않는다.
+ */
+export function scanOnly64(d: Dump): boolean {
+	return (d.sys?.arch === 'x64' || d.sys?.arch === 'arm64') && !d.full && !(d.flags & 0x2000);
+}
 
 export type Arch = 'x86' | 'x64' | 'arm' | 'arm64' | 'ia64' | 'unknown';
 const ARCH: Record<number, Arch> = { 0: 'x86', 5: 'arm', 6: 'ia64', 9: 'x64', 12: 'arm64' };
@@ -1336,13 +1349,17 @@ export function summaryText(d: Dump, r: Report, mask = true, maps: SymMap[] = []
 	if (t) L.push(`[레지스터] ${t.list.map(([k, v]) => `${k}=${hex(v)}`).join(' ')}`);
 	if (d.crashStack.length > 1) {
 		const v = visibleFrames(d.crashStack);
-		L.push(`[호출 스택 추정] 스레드 ${d.crashStackThread}${v.hidden ? ` (스캔 후보 ${v.hidden}개 생략)` : ''}`);
+		L.push(`[호출 스택 추정] 스레드 ${d.crashStackThread}${v.hidden ? ` (스캔 후보 ${v.hidden}개 생략)` : ''}${scanOnly64(d) ? ' — 64비트 미니덤프에 모듈 코드가 없어 스캔만, 순서 보장 없음' : ''}`);
 		for (const { f, i } of v.shown) L.push(`  #${i} ${symbolize(d, maps, f.addr) ?? where(d, f.addr)}  (${HOW_LABEL[f.how]})`);
 	}
 	const interesting = d.modules.filter((x) => x.kind !== 'system');
 	if (interesting.length) {
-		L.push('[앱·외부 모듈]');
-		for (const x of interesting.slice(0, 40)) L.push(`  ${x.name} ${x.version ?? ''} ${hex(x.base)}${x.role ? ` (${x.role})` : ''}`);
+		// 크래시 모듈 → 외부 → 공용 → 실행 파일·앱 순 (잘려도 원인 후보가 먼저 남도록)
+		const fault = d.exception ? moduleAt(d, d.exception.address) : undefined;
+		const rank = (x: Module) => (x === fault ? 0 : x.kind === 'other' ? 1 : x.kind === 'shared' ? 2 : x.kind === 'main' ? 3 : 4);
+		const sorted = interesting.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).map((e) => e.x);
+		L.push(`[앱·외부 모듈]${sorted.length > 40 ? ` (${sorted.length}개 중 40개)` : ''}`);
+		for (const x of sorted.slice(0, 40)) L.push(`  [${KIND_LABEL[x.kind]}${x === fault ? '·예외' : ''}] ${x.name}${x.version ? ` ${x.version}` : ''} ${hex(x.base)}${x.role ? ` (${x.role})` : ''}`);
 	}
 	return L.join('\n');
 }

@@ -210,7 +210,7 @@
 					{#if d.comments.length}<dt class="text-base-content/70">주석</dt><dd class="break-all whitespace-pre-wrap">{mk(d.comments.join('\n'))}</dd>{/if}
 				</dl>
 				<details class="text-xs">
-					<summary class="cursor-pointer">덤프 플래그 · 스트림</summary>
+					<summary class="cursor-pointer text-base-content/70 hover:text-base-content">덤프 플래그 · 스트림 (펼치기)</summary>
 					<p class="mt-1 font-mono break-all">{D.hex(d.flags)} {d.flagNames.join(' | ') || '(MiniDumpNormal)'}</p>
 					<p class="mt-1 font-mono break-all">{d.streams.map((s) => `${s.name}(${formatBytes(s.size)})`).join(', ')}</p>
 				</details>
@@ -268,6 +268,9 @@
 					<p class="text-base-content/70 text-sm">덤프에 이 스레드의 스택 메모리가 없어 추정하지 못했습니다.</p>
 				{/if}
 				<p class="text-base-content/60 text-xs">심볼 없이 찾은 후보입니다. <strong>EBP 체인</strong>(32비트)은 프레임 포인터를 따라간 것이라 꽤 믿을 만하고, <strong>스캔</strong>은 스택에서 코드 주소처럼 보이는 값을 모은 것이라 지난 호출의 찌꺼기·함수 포인터가 섞입니다. 정확한 스택은 PDB 를 지정한 WinDbg 의 <code>.ecxr; kP</code> 로 확인하세요.</p>
+				{#if D.scanOnly64(d)}
+					<p class="text-base-content/60 text-xs">이 덤프는 64비트 미니덤프인데 모듈 코드(전체 메모리·WithCodeSegs)가 없어, 함수마다의 스택 풀기 정보(.pdata)를 읽을 수 없습니다. 그래서 스캔 후보만 보여 줍니다. 어느 모듈들이 관여했는지까지는 참고할 만하지만 순서·호출 관계는 보장되지 않습니다. 정확한 스택은 WinDbg 에서 심볼 서버(<code>.symfix; .reload</code>)를 켜고 <code>.ecxr; kP</code> 로 보세요. 심볼 서버가 바이너리와 PDB 를 받아 풀어 줍니다.</p>
+				{/if}
 				<div class="border-base-300 mt-1 border-t pt-2">
 					<h3 class="mb-1 text-xs font-semibold">함수 이름 붙이기: 링커 .map 파일 (선택)</h3>
 					<DropZone onfiles={addMaps} multiple accept=".map,.txt" label="같은 빌드의 .map 파일을 끌어다 놓기 (MSVC 링커 /MAP, 여러 개 가능)" />
