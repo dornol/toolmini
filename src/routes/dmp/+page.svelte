@@ -251,7 +251,7 @@
 							{#each modules as m (m.base)}
 								<tr class={m === r.faultModule ? 'bg-error/10' : ''}>
 									<td class="font-mono break-all">{m.name}{#if m === r.faultModule}<span class="badge badge-error badge-xs ml-1">예외</span>{/if}{#if m.role}<div class="text-base-content/60 font-sans text-[11px]">{m.role}</div>{/if}</td>
-									<td><span class="badge badge-xs {KIND_BADGE[m.kind]}">{D.KIND_LABEL[m.kind]}</span></td>
+									<td class="whitespace-nowrap"><span class="badge badge-xs whitespace-nowrap {KIND_BADGE[m.kind]}">{D.KIND_LABEL[m.kind]}</span></td>
 									<td class="font-mono">{m.version ?? ''}</td>
 									<td class="font-mono">{D.hex(m.base, d.ptr * 2)}</td>
 									<td class="text-right tabular-nums">{formatBytes(m.size)}</td>
