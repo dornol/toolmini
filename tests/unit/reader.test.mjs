@@ -104,19 +104,42 @@ function serve() {
 	return new Promise((r) => server.listen(0, '127.0.0.1', () => r(server)));
 }
 
+/**
+ * Chrome 을 띄우고 DevTools 포트를 받는다. 바쁜 CI 러너에서는 첫 실행이 15초를 넘기기도 해서
+ * 한 번에 30초까지 기다리고, 못 뜨면 그 프로세스·프로필 폴더를 치우고 한 번 더 띄운다.
+ */
+const LAUNCH_WAIT = 30000;
+async function launch(tries = 2) {
+	for (let n = 1; ; n++) {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-chrome-'));
+		const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+		let buf = '';
+		try {
+			const port = await new Promise((resolve, reject) => {
+				const t = setTimeout(() => reject(new Error(`Chrome 이 ${LAUNCH_WAIT / 1000}초 안에 뜨지 않음`)), LAUNCH_WAIT);
+				proc.stderr.on('data', (d) => {
+					buf += d;
+					const m = /DevTools listening on ws:\/\/[^:]+:(\d+)\//.exec(buf);
+					if (m) clearTimeout(t), resolve(m[1]);
+				});
+				proc.once('error', (e) => (clearTimeout(t), reject(e)));
+				proc.once('exit', (code) => (clearTimeout(t), reject(new Error(`Chrome 이 바로 끝남 (exit ${code})`))));
+			});
+			return { proc, dir, port };
+		} catch (e) {
+			if (proc.exitCode === null && proc.signalCode === null) {
+				proc.kill('SIGKILL');
+				await new Promise((r) => proc.once('exit', r));
+			}
+			fs.rmSync(dir, { recursive: true, force: true });
+			if (n >= tries) throw new Error(`${e.message} (${n}번 시도, stderr 끝: ${buf.slice(-300).trim() || '없음'})`);
+		}
+	}
+}
+
 /** Chrome 을 헤드리스로 띄우고 첫 탭에 CDP 로 붙는다 */
 async function chrome() {
-	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reader-chrome-'));
-	const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-	const port = await new Promise((resolve, reject) => {
-		let buf = '';
-		const t = setTimeout(() => reject(new Error('Chrome 이 뜨지 않음')), 15000);
-		proc.stderr.on('data', (d) => {
-			buf += d;
-			const m = /DevTools listening on ws:\/\/[^:]+:(\d+)\//.exec(buf);
-			if (m) clearTimeout(t), resolve(m[1]);
-		});
-	});
+	const { proc, dir, port } = await launch();
 	const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
 	const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
 	await new Promise((r) => ws.addEventListener('open', r, { once: true }));
@@ -173,7 +196,10 @@ describe.skipIf(!CHROME)('실제 Chrome', () => {
 	it('책 속 스크립트(인라인·외부 파일·on 속성·SVG·srcdoc·object)는 CSP 로 막히고, CSP 를 빼면 실제로 돈다 (대조군)', async () => {
 		const server = await serve();
 		const base = `http://127.0.0.1:${server.address().port}/reader/`;
-		const c = await chrome();
+		const c = await chrome().catch((e) => {
+			server.close();
+			throw e;
+		});
 		try {
 			const book = await evilEpub();
 			// 대조군: CSP 가 없으면 심은 스크립트가 돈다 → 이 시험이 실제로 잡아낼 수 있음을 확인
@@ -192,12 +218,15 @@ describe.skipIf(!CHROME)('실제 Chrome', () => {
 			await c.close();
 			server.close();
 		}
-	}, 60000);
+	}, 120000);
 
 	it('우리가 만든 epub 을 열면 제목·차례·본문이 보인다', async () => {
 		const server = await serve();
 		const base = `http://127.0.0.1:${server.address().port}/reader/`;
-		const c = await chrome();
+		const c = await chrome().catch((e) => {
+			server.close();
+			throw e;
+		});
 		try {
 			const { chapters } = E.split('제1화 시작\n첫 장 본문\n\n제2화 끝\n둘째 장 본문', { mode: 'auto' });
 			const book = await E.buildEpub(chapters, { title: '보기 시험', author: '아무개', blank: 'keep', join: false, indent: true });
@@ -217,5 +246,5 @@ describe.skipIf(!CHROME)('실제 Chrome', () => {
 			await c.close();
 			server.close();
 		}
-	}, 60000);
+	}, 120000);
 });
