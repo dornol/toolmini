@@ -64,3 +64,10 @@ it('static/robots.txt 를 두지 않는다 (라우트와 겹침), og.png 는 120
 	const png = fs.readFileSync(root + 'static/og.png');
 	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
+
+it('사이드바 맨 아래: 소스 저장소 링크(새 탭, noopener)와 라이선스', () => {
+	assert.match(S.SOURCE_URL, /^https:\/\/github\.com\/[\w.-]+\/toolmini$/);
+	const layout = fs.readFileSync(new URL('../../src/routes/+layout.svelte', import.meta.url), 'utf8');
+	assert.match(layout, /<a href=\{SOURCE_URL\} target="_blank" rel="noopener noreferrer"[^>]*aria-label="소스 코드 \(GitHub, 새 탭\)"/);
+	assert.match(layout, /licenses\.txt/);
+});

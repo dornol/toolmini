@@ -8,6 +8,8 @@
 
 export const SITE_URL = 'https://tools.dornol.dev';
 export const SITE_NAME = 'toolmini';
+/** 공개 소스 저장소 (사이드바 맨 아래 링크) */
+export const SOURCE_URL = 'https://github.com/dornol/toolmini';
 export const SITE_DESC = '서버 없이 브라우저에서 동작하는 개발자 도구 모음. JSON·JWT·인증서·로그 분석·이미지 편집 등, 붙여 넣은 내용은 이 브라우저 밖으로 나가지 않습니다.';
 /** 링크 공유 미리보기 이미지 (static/og.png, 1200×630) */
 export const OG_IMAGE = '/og.png';

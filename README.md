@@ -128,7 +128,7 @@ npm run preview
 [MIT](LICENSE).
 
 배포본에 들어가는 서드파티 패키지의 라이선스 원문은 빌드 때 `licenses.txt` 로 함께 만들어집니다
-(`licenses.ts` 플러그인이 실제로 번들된 모듈과 웹 워커를 기준으로 모음, 사이드바 하단의 「오픈소스 라이선스」 링크).
+(`licenses.ts` 플러그인이 실제로 번들된 모듈과 웹 워커를 기준으로 모음, 사이드바 하단의 「오픈소스 라이선스」 링크, 그 옆 「소스 코드」는 GitHub 저장소로).
 npm 패키지가 아닌 출처도 같은 파일에 적습니다.
 
 - JVM 메모리 계산기: [Paketo libjvm](https://github.com/paketo-buildpacks/libjvm) 의 계산 방식을 옮김 (Apache-2.0)
