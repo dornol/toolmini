@@ -1,0 +1,8 @@
+PermitRootLogn no
+PasswordAuthentication no
+
+Match User backup
+    ForceCommand /usr/local/bin/backup-only
+
+# 포트를 바꾸려고 맨 아래에 덧붙임
+Port 2222

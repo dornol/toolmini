@@ -1,0 +1,1 @@
+/etc/ssh/sshd_config line 2: Deprecated option UsePrivilegeSeparation

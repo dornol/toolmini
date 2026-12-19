@@ -11,10 +11,14 @@
 	import ArrowDown from '@lucide/svelte/icons/arrow-down';
 	import SshKeyPanel from '#lib/SshKeyPanel.svelte';
 	import SshConfigPanel from '#lib/SshConfigPanel.svelte';
+	import SshTunnelPanel from '#lib/SshTunnelPanel.svelte';
+	import SshdConfigPanel from '#lib/SshdConfigPanel.svelte';
 
-	let tab = $state<'log' | 'key' | 'config'>('log');
+	let tab = $state<'log' | 'key' | 'config' | 'tunnel' | 'sshd'>('log');
 	let keyText = $state('');
 	let cfgText = $state('');
+	let tunText = $state('');
+	let sshdText = $state('');
 
 	let text = $state('');
 	let mask = $state(false);
@@ -99,17 +103,19 @@
 	onHandoff('ssh', (h) => {
 		if (h.target === 'key') ((tab = 'key'), (keyText = h.text));
 		else if (h.target === 'config') ((tab = 'config'), (cfgText = h.text));
+		else if (h.target === 'tunnel') ((tab = 'tunnel'), (tunText = h.text));
+		else if (h.target === 'sshd') ((tab = 'sshd'), (sshdText = h.text));
 		else text = h.text;
 	});
 </script>
 
-<h1 class="page-title">SSH 연결 · 키 · config 분석</h1>
+<h1 class="page-title">SSH 연결 · 키 · config · 터널 · sshd</h1>
 <p class="page-lead">
-	<code>ssh -vvv</code> 출력을 붙여 넣으면 이름 풀기 → TCP 연결 → 버전 교환 → 키 교환 → 호스트 키 확인 → 인증 → 세션 순서로 어디까지 갔고 어디서 멈췄는지 보여 줍니다. 로그에서 <strong>확인한 사실</strong>과 그로부터 <strong>추정한 원인</strong>을 나눠 적고, 단계마다 근거가 된 원본 줄을 펼쳐 볼 수 있습니다. 점프 호스트(-J, ProxyCommand)는 호스트별로 나눠 봅니다. <strong>키</strong> 탭은 개인키·공개키·authorized_keys·known_hosts 의 형식과 지문을, <strong>config</strong> 탭은 <code>~/.ssh/config</code> 에서 호스트마다 실제로 적용되는 값을 보여 줍니다. 붙여 넣은 것은 브라우저 밖으로 나가지 않습니다.
+	<code>ssh -vvv</code> 출력을 붙여 넣으면 이름 풀기 → TCP 연결 → 버전 교환 → 키 교환 → 호스트 키 확인 → 인증 → 세션 순서로 어디까지 갔고 어디서 멈췄는지 보여 줍니다. 로그에서 <strong>확인한 사실</strong>과 그로부터 <strong>추정한 원인</strong>을 나눠 적고, 단계마다 근거가 된 원본 줄을 펼쳐 볼 수 있습니다. 점프 호스트(-J, ProxyCommand)는 호스트별로 나눠 봅니다. <strong>키</strong> 탭은 개인키·공개키·authorized_keys·known_hosts 의 형식과 지문을, <strong>config</strong> 탭은 <code>~/.ssh/config</code> 에서 호스트마다 실제로 적용되는 값을 보여 줍니다. <strong>터널</strong> 탭은 -L·-R·-D 명령·config·systemd 서비스를 만들고 연결이 어디서 기다려 어디로 가는지 그림으로 풀어 주며, <strong>sshd_config</strong> 탭은 서버 설정에서 접속마다 실제 적용되는 값(Include 조각이 본문을 이기는 경우 포함)을 짚고 강화 설정 조각을 만듭니다. 붙여 넣은 것은 브라우저 밖으로 나가지 않습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	{#each [['log', '연결 로그 (ssh -vvv)'], ['key', '키 · authorized_keys · known_hosts'], ['config', '~/.ssh/config']] as [k, l] (k)}
+	{#each [['log', '연결 로그 (ssh -vvv)'], ['key', '키 · authorized_keys · known_hosts'], ['config', '~/.ssh/config'], ['tunnel', '터널 (-L -R -D)'], ['sshd', '서버 sshd_config']] as [k, l] (k)}
 		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as typeof tab)}>{l}</button>
 	{/each}
 </div>
@@ -118,6 +124,10 @@
 	<SshKeyPanel bind:text={keyText} />
 {:else if tab === 'config'}
 	<SshConfigPanel bind:text={cfgText} />
+{:else if tab === 'tunnel'}
+	<SshTunnelPanel bind:text={tunText} onSshd={() => (tab = 'sshd')} />
+{:else if tab === 'sshd'}
+	<SshdConfigPanel bind:text={sshdText} />
 {:else}
 <section class="panel rounded-tl-none" aria-labelledby="in-h">
 	<div class="card-body gap-3">

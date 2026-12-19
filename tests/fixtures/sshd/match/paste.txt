@@ -1,0 +1,36 @@
+==> /etc/ssh/sshd_config <==
+Include /etc/ssh/sshd_config.d/*.conf
+Port 22
+Port 2222
+PermitRootLogin prohibit-password
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+UsePAM yes
+AllowTcpForwarding no
+X11Forwarding no
+AllowGroups ops sftponly root
+Subsystem sftp internal-sftp
+
+Match Group sftponly
+    ChrootDirectory /srv/sftp/%u
+    ForceCommand internal-sftp
+    PermitTTY no
+
+Match User deploy Address 10.0.0.0/8,!10.9.0.0/16
+    AllowTcpForwarding local
+    PermitOpen db.internal:5432 cache.internal:6379
+
+Match Address 192.168.0.0/16
+    PasswordAuthentication yes
+
+# 운영자가 나중에 덧붙임 (들여쓰기를 안 했지만 위 Match 안에 들어간다)
+MaxAuthTries 3
+ClientAliveInterval 300
+
+==> /etc/ssh/sshd_config.d/10-forwarding.conf <==
+GatewayPorts clientspecified
+Match User alice
+    AllowTcpForwarding yes
+
+==> /etc/ssh/sshd_config.d/20-banner.conf <==
+Banner /etc/issue.net

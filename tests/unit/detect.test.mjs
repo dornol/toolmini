@@ -42,6 +42,13 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	expectTop([...files('sshkey/keys', /^(?!fingerprints|rsa-pkcs8$)/), 'sshkey/authorized_keys', 'sshkey/known_hosts', 'sshkey/known_hosts-hashed', 'sshkey/config/config'], 'ssh');
 	expectTop(['sshkey/keys/rsa-pkcs8'], 'ssh', 3);
 	assert.equal(detect(read('sshkey/config/config'))[0].target, 'config');
+	// 서버 sshd_config: 본문만, head 로 조각까지, sshd -T 출력, 깨진 설정
+	for (const f of ['sshd/cloudinit/paste.txt', 'sshd/match/paste.txt', 'sshd/weak/paste.txt', 'sshd/broken/paste.txt', 'sshd/alpine/paste.txt', 'sshd/match/etc/ssh/sshd_config', 'sshd/weak/T-trixie-root@203.0.113.7.txt'])
+		assert.deepEqual([detect(read(f))[0].slug, detect(read(f))[0].target], ['ssh', 'sshd'], f);
+	// 터널 명령은 터널 탭, ssh -vvv 로그는 그대로 로그 탭
+	for (const c of ['ssh -fN -L 15432:db.internal:5432 ops@bastion.example.com', '$ ssh -N -R 8080:localhost:3000 deploy@dev.example.com', 'autossh -M 0 -f -N -D 1080 ops@bastion', 'ssh -o LocalForward="8080 localhost:80" web'])
+		assert.deepEqual([detect(c)[0].slug, detect(c)[0].target], ['ssh', 'tunnel'], c);
+	for (const f of files('ssh', /\.txt$/)) assert.equal(detect(read(f))[0].target, undefined, f);
 	expectTop(['csv/orders-utf8.csv', 'csv/damaged.csv'], 'csv');
 	const mm = detect('sequenceDiagram\n  A->>B: hi\n');
 	assert.deepEqual([mm[0].slug, mm[0].target], ['md-to-pdf', 'mermaid']);

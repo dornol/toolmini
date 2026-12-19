@@ -139,6 +139,10 @@ const RULES: Rule[] = [
 		else if (keyLines) add({ slug: 'ssh', target: 'key', score: 94, reason: /^\|1\||^@(cert-authority|revoked)/m.test(t) ? 'known_hosts' : keyLines > 1 ? `SSH 공개키 ${keyLines}줄 (authorized_keys)` : 'SSH 공개키', note: '키 탭' });
 		const cfgKeys = count(lines, /^\s+(HostName|User|Port|IdentityFile|ProxyJump|ProxyCommand|IdentitiesOnly|ForwardAgent|ServerAliveInterval)\s/i, 500);
 		if (/^\s*(Host|Match)\s+\S/im.test(t) && cfgKeys >= 1) add({ slug: 'ssh', target: 'config', score: 92, reason: `ssh config (Host 블록, 옵션 ${cfgKeys}줄)`, note: 'config 탭' });
+		// 서버 sshd_config (head 로 조각까지 뽑은 것, sshd -T 출력 포함): 서버에만 있는 옵션
+		const sshdKeys = count(lines, /^\s*(PermitRootLogin|UsePAM|Subsystem|AuthorizedKeysFile|AllowUsers|AllowGroups|DenyUsers|ChallengeResponseAuthentication|X11Forwarding|AcceptEnv|ListenAddress|HostKey|PrintMotd|PermitEmptyPasswords|MaxAuthTries|ClientAliveInterval|UseDNS|StrictModes|AllowTcpForwarding|PermitOpen|UsePrivilegeSeparation|LoginGraceTime|ForceCommand|ChrootDirectory|PermitTTY)\s/i, 500);
+		const serverish = !/^\s*Host\s/im.test(t) && /^(Match\s+(User|Group|Address)\s|(PasswordAuthentication|PubkeyAuthentication|KbdInteractiveAuthentication)\s+(yes|no)\s*$)/im.test(t);
+		if (sshdKeys >= 2 || (sshdKeys >= 1 && serverish) || /^==> \/etc\/ssh\/sshd_config/m.test(t)) add({ slug: 'ssh', target: 'sshd', score: 93, reason: `sshd_config (서버 설정, 서버 전용 옵션 ${sshdKeys}줄)`, note: 'sshd_config 탭' });
 	},
 
 	// ── 명령·설정 ──
@@ -163,6 +167,7 @@ const RULES: Rule[] = [
 	({ t, lines }, add) => {
 		const d = count(lines, /^debug[123]: /);
 		if (d >= 3 || /^OpenSSH_[\d.]+p?\d*,/m.test(t)) add({ slug: 'ssh', score: d >= 3 ? 96 : 70, reason: `ssh -v 출력 (debug 줄 ${d}개)` });
+		else if (lines.length <= 8 && /^\s*(\$\s*)?(sudo\s+)?(ssh|autossh)\s/.test(t) && /\s-[a-zA-Z]*[LRD]\s*\S|\b(Local|Remote|Dynamic)Forward[= ]/.test(t)) add({ slug: 'ssh', target: 'tunnel', score: 90, reason: 'ssh 터널 명령 (-L·-R·-D 풀어 보기)', note: '터널 탭' });
 		else if (/Permission denied \((publickey|password|keyboard-interactive)|Host key verification failed|REMOTE HOST IDENTIFICATION HAS CHANGED|^ssh: connect to host|^ssh: Could not resolve hostname|kex_exchange_identification/m.test(t)) add({ slug: 'ssh', score: 80, reason: 'ssh 오류 메시지 (ssh -vvv 로 다시 실행하면 단계별로 봄)' });
 	},
 	({ t }, add) => {

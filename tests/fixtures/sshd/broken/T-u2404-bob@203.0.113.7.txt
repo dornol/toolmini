@@ -1,0 +1,2 @@
+/etc/ssh/sshd_config: line 1: Bad configuration option: PermitRootLogn
+/etc/ssh/sshd_config line 8: Directive 'Port' is not allowed within a Match block

@@ -1,0 +1,17 @@
+Protocol 2
+UsePrivilegeSeparation sandbox
+PermitRootLogin yes
+PermitEmptyPasswords yes
+PasswordAuthentication no
+ChallengeResponseAuthentication yes
+UsePAM yes
+StrictModes no
+X11Forwarding yes
+UseDNS yes
+Ciphers +aes128-cbc
+MACs +hmac-sha1-96
+KexAlgorithms +diffie-hellman-group14-sha1
+HostKeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+MaxAuthTries 20
+Subsystem sftp /usr/lib/openssh/sftp-server
