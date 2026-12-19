@@ -346,6 +346,7 @@ const RULES: Rule[] = [
 	// ── Spring DataSource: JDBC URL 한 줄, postgres://·mysql:// URL, spring.datasource.url 이 든 설정 ──
 	({ t, one }, add) => {
 		if (/^["']?jdbc:[a-z0-9]+:\S+$/i.test(one)) add({ slug: 'spring-config', target: 'datasource', score: 92, reason: 'JDBC URL (조각내기·흔한 실수·Spring 설정 만들기)' });
+		else if (/^rediss?:\/\/\S+$/i.test(one)) add({ slug: 'spring-config', target: 'redis', score: 88, reason: `${one.split(':')[0]}:// URL (Spring Redis 설정·흔한 실수)`, note: 'Redis 탭' });
 		else if (/^(postgres(ql)?|mysql|mariadb):\/\/\S+\/\S*$/i.test(one)) add({ slug: 'spring-config', target: 'datasource', score: 88, reason: `${one.split(':')[0]}:// URL (jdbc: URL 과 username·password 로 바꾸기)` });
 		else if (/^\s*(spring\.datasource\.url\s*[=:]|SPRING_DATASOURCE_URL\s*[=:])\s*\S/m.test(t.slice(0, 20000)) || (/^\s+url:\s*["']?jdbc:/m.test(t.slice(0, 20000)) && /^\s*datasource:\s*$/m.test(t.slice(0, 20000))))
 			add({ slug: 'spring-config', target: 'datasource', score: 58, reason: 'spring.datasource.url 이 든 설정 (JDBC URL 점검)' });

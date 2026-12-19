@@ -234,3 +234,7 @@ t('JDBC URL·DATABASE_URL·DataSource 설정 → Spring 설정 도우미', () =>
 	assert.ok(detect('spring:\n  datasource:\n    url: jdbc:postgresql://db/app\n').some((c) => c.slug === 'spring-config'));
 	assert.notEqual(top('https://example.com/a').slug, 'spring-config');
 });
+
+t('redis:// URL → Spring 설정 도우미 Redis 탭', () => {
+	for (const u of ['redis://localhost:6379/0', 'rediss://default:pw@my-cache.example.com:6380']) assert.deepEqual([detect(u)[0].slug, detect(u)[0].target], ['spring-config', 'redis'], u);
+});

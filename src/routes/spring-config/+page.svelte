@@ -5,14 +5,28 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { saveFile } from '#lib/download.js';
 	import * as S from '#lib/springconf.js';
+	import * as V from '#lib/springsvc.js';
+	import RedisTab from './RedisTab.svelte';
+	import KafkaTab from './KafkaTab.svelte';
+	import MailTab from './MailTab.svelte';
+	import SslTab from './SslTab.svelte';
 
 	const home = resolve('/');
 
-	type Tab = 'datasource' | 'multi';
+	type Tab = 'datasource' | 'multi' | 'redis' | 'kafka' | 'mail' | 'ssl';
 	const TABS: [Tab, string][] = [
 		['datasource', 'DataSource'],
-		['multi', '다중 DataSource']
+		['multi', '다중 DataSource'],
+		['redis', 'Redis'],
+		['kafka', 'Kafka'],
+		['mail', 'Mail'],
+		['ssl', 'HTTPS (server.ssl)']
 	];
+	// 탭을 옮겨 다녀도 입력한 값이 남게 여기서 들고 있는다
+	let redis = $state(V.defaultRedis());
+	let kafka = $state(V.defaultKafka());
+	let mail = $state(V.defaultMail());
+	let ssl = $state(V.defaultSsl());
 	let tab = $state<Tab>('datasource');
 	function setTab(t: Tab) {
 		tab = t;
@@ -93,6 +107,12 @@
 	const fileNameOf = (x: S.OutFormat) => (x === 'yaml' ? 'application.yml' : x === 'properties' ? 'application.properties' : x === 'env' ? '.env' : x === 'compose' ? 'compose.override.yml' : 'env.yaml');
 
 	onHandoff('spring-config', (h) => {
+		const rd = V.parseRedisUrl(h.text.trim());
+		if (h.target === 'redis' && rd) {
+			redis = { ...redis, ...rd.form };
+			setTab('redis');
+			return;
+		}
 		setTab('datasource');
 		pasted = h.text;
 		const r = S.readDatasourceText(h.text);
@@ -101,12 +121,13 @@
 </script>
 
 <h1 class="page-title">Spring 설정 도우미</h1>
-<p class="page-lead">DBMS 별 JDBC URL·드라이버·의존성과 Hikari·JPA 설정을 Boot 버전에 맞게 만들고, 가지고 있는 URL 을 읽어 흔한 실수를 짚습니다. 다중 DataSource 는 설정 키와 Java·Kotlin 설정 클래스까지 만듭니다. 브라우저 안에서만 만들며 실제 DB 에 접속해 보지는 않습니다.</p>
+<p class="page-lead">DataSource(DBMS 별 JDBC URL·드라이버·Hikari·JPA)·다중 DataSource·Redis·Kafka·Mail·HTTPS 설정을 Boot 버전에 맞는 키로 만들고, 가지고 있는 URL 을 읽어 흔한 실수를 짚습니다. 브라우저 안에서만 만들며 실제 서버에 접속해 보지는 않습니다.</p>
 
 <div class="mb-3 flex flex-wrap items-center gap-3 text-sm">
 	<div class="join" role="group" aria-label="Spring Boot 버전">
 		{#each S.BOOT_GENS as [g, l] (g)}<button class="btn btn-sm join-item {boot === g ? 'btn-neutral' : ''}" aria-pressed={boot === g} onclick={() => (boot = g)}>{l}</button>{/each}
 	</div>
+	<span class="text-base-content/70 text-xs">3.x 는 3.1 이상 기준</span>
 	<label class="flex items-center gap-2">출력
 		<select class="select select-sm w-52" bind:value={fmt} aria-label="출력 형식">
 			{#each S.OUT_FORMATS as [k, l] (k)}<option value={k}>{l}</option>{/each}
@@ -253,6 +274,14 @@
 					</p>
 				</div>
 			</div>
+		{:else if tab === 'redis'}
+			<RedisTab {boot} {fmt} bind:f={redis} />
+		{:else if tab === 'kafka'}
+			<KafkaTab {boot} {fmt} bind:f={kafka} />
+		{:else if tab === 'mail'}
+			<MailTab {fmt} bind:f={mail} />
+		{:else if tab === 'ssl'}
+			<SslTab {boot} {fmt} bind:f={ssl} />
 		{:else}
 			<div class="flex flex-wrap items-center gap-4 text-sm">
 				<div class="join" role="group" aria-label="언어">

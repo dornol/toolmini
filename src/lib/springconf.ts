@@ -299,9 +299,13 @@ export function buildUrl(f: DsForm): string {
 
 export type Built = { url: string; entries: Entry[]; notes: string[] };
 
-/** 이 키 아래는 맵 키라 환경변수로 옮기면 이름이 바뀐다 (점·대소문자) */
-const MAP_PREFIXES = ['spring.jpa.properties.', 'logging.level.'];
-export const isMapKey = (k: string) => MAP_PREFIXES.some((p) => k.startsWith(p));
+/** 맵(Map<String, …>)으로 묶이는 설정: 환경변수에서는 _ 가 . 로, 대문자가 소문자로 바뀌어 맵 키가 달라질 수 있다 */
+const MAP_PREFIXES = ['spring.jpa.properties.', 'logging.level.', 'spring.kafka.properties.', 'spring.kafka.consumer.properties.', 'spring.kafka.producer.properties.', 'spring.kafka.admin.properties.', 'spring.mail.properties.', 'spring.datasource.hikari.data-source-properties.'];
+/** 환경변수로 옮기면 맵 키가 바뀌는 키 (hibernate.jdbc.batch_size → batch.size, org.hibernate.SQL → org.hibernate.sql) */
+export const isMapKey = (k: string) => {
+	const p = MAP_PREFIXES.find((x) => k.startsWith(x));
+	return !!p && /[A-Z_-]/.test(k.slice(p.length));
+};
 
 export function buildEntries(f: DsForm, boot: BootGen): Built {
 	const d = dbOf(f.db);
@@ -392,6 +396,14 @@ export function buildDeps(db: DbId, boot: BootGen, jpa: boolean): Deps {
 		notes.push(`드라이버 jar 위치: ${d.localJar}`);
 	}
 	if (db === 'oracle' && boot === '2.7') notes.push('Boot 2.7 은 Java 8 에서도 돌도록 ojdbc8 을 씁니다. Java 11 이상이면 ojdbc11 도 됩니다.');
+	return { gradle: `dependencies {\n${g.map((x) => '\t' + x).join('\n')}\n}`, maven: m.join('\n'), notes };
+}
+
+/** 의존성 목록 → build.gradle.kts·pom.xml (버전 없는 것은 Boot 가 관리) */
+export type Dep = { group: string; artifact: string; version?: string; runtime?: boolean };
+export function depsOf(list: Dep[], notes: string[] = []): Deps {
+	const g = list.map((d) => `${d.runtime ? 'runtimeOnly' : 'implementation'}("${d.group}:${d.artifact}${d.version ? ':' + d.version : ''}")`);
+	const m = list.map((d) => dep(d.group, d.artifact, d.runtime ? 'runtime' : undefined, d.version));
 	return { gradle: `dependencies {\n${g.map((x) => '\t' + x).join('\n')}\n}`, maven: m.join('\n'), notes };
 }
 

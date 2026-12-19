@@ -3,24 +3,8 @@ import { it } from 'vitest';
 // 만든 키·클래스 위치는 boot-meta.ts(실제 Spring Boot jar 메타데이터)와 맞춰 본다.
 import assert from 'node:assert/strict';
 import * as S from '../../src/lib/springconf.ts';
-import { KEYS, MAPS, VERSIONS, CLASSES } from '../../src/lib/boot-meta.ts';
-
-/** 세대 → 그 세대에서 검사할 VERSIONS 번호 (2.7.x, 3.x 처음·끝, 4.x 처음·끝) */
-const IDX = { '2.7': [0], 3: [1, VERSIONS.findLastIndex((v) => v.startsWith('3.'))], 4: [VERSIONS.findIndex((v) => v.startsWith('4.')), VERSIONS.length - 1] };
-
-function keyProblem(key, vi) {
-	const map = Object.keys(MAPS).find((m) => key.startsWith(m + '.'));
-	if (map) return MAPS[map] >= vi ? null : `${key}: 맵 ${map} 가 ${VERSIONS[vi]} 에 없음`;
-	const k = KEYS[key];
-	if (!k) return `${key}: 메타데이터에 없음`;
-	if (vi < k[0] || vi > k[1]) return `${key}: ${VERSIONS[vi]} 에 없음`;
-	if (k[2] !== undefined && k[2] !== 0) {
-		// deprecation: [level, replacement, reason, since, 표시 시작 버전, error 버전]
-		const from = k[6] ?? 0;
-		if (vi >= from) return `${key}: ${VERSIONS[vi]} 에서 deprecated (${k[3] ?? ''})`;
-	}
-	return null;
-}
+import { CLASSES } from '../../src/lib/boot-meta.ts';
+import { entryProblems } from './bootkeys.mjs';
 
 function fullForm(db) {
 	const f = S.defaultForm(db);
@@ -32,14 +16,7 @@ function fullForm(db) {
 
 it('모든 DBMS·Boot 세대에서 만든 키가 그 버전 메타데이터에 있고 deprecated 가 아니다', () => {
 	const bad = [];
-	for (const db of S.DBS.map((d) => d.id))
-		for (const boot of ['2.7', '3', '4']) {
-			const { entries } = S.buildEntries(fullForm(db), boot);
-			for (const vi of IDX[boot]) for (const e of entries) {
-				const p = keyProblem(e.key, vi);
-				if (p) bad.push(`${db}/${boot}: ${p}`);
-			}
-		}
+	for (const db of S.DBS.map((d) => d.id)) for (const boot of ['2.7', '3', '4']) bad.push(...entryProblems(db, boot, S.buildEntries(fullForm(db), boot).entries));
 	assert.deepEqual([...new Set(bad)], []);
 });
 
@@ -86,7 +63,9 @@ it('출력 형식: properties·YAML·환경변수, 맵 키는 환경변수에서
 	const env = S.render(entries, 'env');
 	assert.match(env.text, /^SPRING_DATASOURCE_URL=/m);
 	assert.match(env.text, /^SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE=20$/m);
-	assert.ok(!/PROPERTIES_HIBERNATE|LOGGING_LEVEL/.test(env.text));
+	// 밑줄(batch_size)·대문자(org.hibernate.SQL)가 든 맵 키만 뺀다
+	assert.ok(!/BATCH_SIZE|ORDER_INSERTS|FORMAT_SQL|LOGGING_LEVEL_ORG_HIBERNATE_SQL=/.test(env.text));
+	assert.match(env.text, /^LOGGING_LEVEL_ORG_HIBERNATE_ORM_JDBC_BIND=trace$/m);
 	assert.match(env.text, /^SPRING_JPA_HIBERNATE_DDLAUTO=validate$/m);
 	assert.ok(env.skipped.includes('spring.jpa.properties.hibernate.jdbc.batch_size'));
 	const compose = S.render(entries, 'compose').text;
