@@ -2,6 +2,7 @@
 // 로그에서 확인한 사실(facts)과 그로부터 추정한 원인(causes)을 나눠 돌려준다. OpenSSH 클라이언트(리눅스·macOS·Windows) 출력 기준.
 // 점프 호스트(-J, ProxyCommand ssh -W)는 두 ssh 의 출력이 한 화면에 섞이므로, 버전 머리줄과 호스트 이름으로 줄을 나눠 단계마다 따로 판정한다.
 import { labeler, replacer, ipv4Like, WORD } from './masker';
+import { parseForward } from './sshtunnel.js';
 
 export type StageId = 'resolve' | 'connect' | 'banner' | 'kex' | 'hostkey' | 'auth' | 'session';
 /** ok: 통과, fail: 실패, stopped: 이 단계에서 로그가 끝남(응답을 기다리던 중), unreached: 도달하지 못함 */
@@ -101,9 +102,34 @@ export type Finding = {
 	/** 확인해 볼 명령 */
 	checks: { label: string; cmd: string }[];
 	lines: number[];
+	/** 이어서 볼 탭 (터널 풀이, 서버 sshd_config 점검) */
+	tab?: 'tunnel' | 'sshd';
 };
 
-export type Cmd = { raw: string; line: number; target?: string; user?: string; port?: number; identities: string[]; jump?: string; options: Record<string, string>; verbose: number };
+export type Cmd = { raw: string; line: number; target?: string; user?: string; port?: number; identities: string[]; jump?: string; options: Record<string, string>; verbose: number; forwards: { kind: 'L' | 'R' | 'D'; spec: string }[]; flags: string };
+
+/** 터널(-L·-R·-D) 하나. L·D 는 내 PC 에서, R 은 서버에서 기다린다 */
+export type FwdUse = { line: number; ok: boolean; dest?: string; reason?: string; from?: string };
+export type Fwd = {
+	kind: 'L' | 'R' | 'D';
+	/** 로그에 나온 받을 주소 (LOCALHOST = 지정 안 함) */
+	listen: string;
+	port: string;
+	dest?: string;
+	line: number;
+	/** 열어 본 주소와 실패한 주소 */
+	tried: string[];
+	bindErrors: { addr: string; reason: string; line: number }[];
+	/** ok: 열림, partial: 일부 주소만 열림, fail: 못 엶, unknown: 로그로 알 수 없음 */
+	status: 'ok' | 'partial' | 'fail' | 'unknown';
+	failLine?: number;
+	/** 서버가 알려 준 거부 이유 (-R) */
+	serverReason?: string;
+	/** 이 실패로 ssh 가 끝남 (ExitOnForwardFailure, Error:) */
+	fatal?: boolean;
+	uses: FwdUse[];
+	seen: boolean;
+};
 
 export type Analysis = {
 	lines: Line[];
@@ -113,6 +139,10 @@ export type Analysis = {
 	verbose: number;
 	command?: Cmd;
 	findings: Finding[];
+	/** 터널 (-L·-R·-D) */
+	forwards: Fwd[];
+	/** ssh 가 시작하지 않은 사용법 오류 (예: -f 만 있고 -N 없음) */
+	usage?: { message: string; line: number };
 	outcome: 'success' | 'fail' | 'stopped';
 	/** 실패하거나 멈춘 곳 */
 	where?: { hop: number; stage: StageId };
@@ -152,7 +182,7 @@ export function splitRuns(text: string): string[] {
 export function parseCommand(raw: string, line = 0): Cmd {
 	const toks = [...raw.matchAll(/"([^"]*)"|'([^']*)'|(\S+)/g)].map((m) => m[1] ?? m[2] ?? m[3]);
 	const i0 = toks.findIndex((t) => t === 'ssh' || /\/ssh$/.test(t));
-	const c: Cmd = { raw, line, identities: [], options: {}, verbose: 0 };
+	const c: Cmd = { raw, line, identities: [], options: {}, verbose: 0, forwards: [], flags: '' };
 	const withArg = new Set('BbcDEeFIiJLlmOoPpQRSWw'.split(''));
 	for (let i = i0 + 1; i < toks.length; i++) {
 		const t = toks[i];
@@ -161,12 +191,14 @@ export function parseCommand(raw: string, line = 0): Cmd {
 			for (let j = 0; j < flags.length; j++) {
 				const f = flags[j];
 				if (f === 'v') { c.verbose++; continue; }
+				if (!withArg.has(f)) c.flags += f;
 				if (withArg.has(f)) {
 					const v = flags.slice(j + 1) || toks[++i] || '';
 					if (f === 'i') c.identities.push(v);
 					else if (f === 'p') c.port = Number(v) || undefined;
 					else if (f === 'l') c.user = v;
 					else if (f === 'J') c.jump = v;
+					else if (f === 'L' || f === 'R' || f === 'D') c.forwards.push({ kind: f, spec: v });
 					else if (f === 'o') {
 						const m = /^([^=\s]+)\s*[=\s]\s*(.*)$/.exec(v);
 						if (m) c.options[m[1].toLowerCase()] = m[2];
@@ -221,6 +253,8 @@ export function analyze(text: string): Analysis {
 	const waitingProxy: number[] = [];
 	let kexSide: 'client' | 'server' | null = null;
 	let inChangedBanner = false;
+	const fwdChannels = new Set<number>();
+	let sawStdio = false;
 
 	const hopOfHost = (h: string | undefined): number | undefined => {
 		if (!h) return undefined;
@@ -533,7 +567,8 @@ export function analyze(text: string): Analysis {
 		else if ((m = /^channel_connect_stdio_fwd:? (\S+)/.exec(body))) {
 			h.forwardTo = m[1].replace(/:\d+$/, '');
 			mark(cur, 'session', ln, 'start', `→ ${m[1]} 포워딩`);
-		} else if (/^channel \d+: new (?:session )?\[(client-session|stdio-forward)\]/.test(body)) {
+		} else if ((m = /^channel \d+: new (?:session )?\[(client-session|stdio-forward)\]/.exec(body))) {
+			if (m[1] === 'stdio-forward') sawStdio = true;
 			mark(cur, 'session', ln);
 		} else if (/^Entering interactive session\./.test(body)) {
 			mark(cur, 'session', ln, 'ok');
@@ -548,8 +583,15 @@ export function analyze(text: string): Analysis {
 		} else if ((m = /^Exit status (-?\d+)/.exec(body))) {
 			h.exitStatus = Number(m[1]);
 			mark(cur, 'session', ln, 'ok');
-		} else if ((m = /^channel \d+: open failed: (.+)/.exec(body))) {
-			fail(cur, 'session', 'open-failed', m[1], ln);
+		} else if ((m = /^channel (\d+): new (?:direct-tcpip|dynamic-tcpip|forwarded-tcpip) /.exec(body))) {
+			fwdChannels.add(Number(m[1]));
+			ln.stage = 'session';
+		} else if ((m = /^channel (\d+): open failed: (.+)/.exec(body))) {
+			// 터널(-L·-D)로 들어온 연결 하나가 실패한 것: 접속(세션)은 그대로다
+			if (cur === 0 && (fwdChannels.has(Number(m[1])) || (!sawStdio && !!command?.forwards.some((f) => f.kind !== 'R')))) mark(cur, 'session', ln, 'info');
+			else fail(cur, 'session', 'open-failed', m[2], ln);
+		} else if (/^Cannot fork into background without a command to execute\./.test(body)) {
+			ln.key = true;
 		} else if (/^stdio forwarding failed/.test(body)) {
 			fail(cur, 'session', 'forward-failed', body, ln);
 		} else if ((m = /^client_loop: send disconnect: (.+)/.exec(body))) {
@@ -599,9 +641,128 @@ export function analyze(text: string): Analysis {
 		if (s) { where = { hop: h.index, stage: s.id }; outcome = 'stopped'; break; }
 	}
 	if (!where && hops[0].stages.some((s) => s.status === 'unreached' && s.id !== 'session')) outcome = 'stopped';
-	const a: Analysis = { lines, hops, clientVersion, verbose, command, findings: [], outcome, where };
+	const { forwards, usage } = parseForwards(lines, command);
+	if (usage) ((outcome = 'fail'), (where = undefined));
+	// 터널을 못 열어 ssh 가 끝났으면(ExitOnForwardFailure·Error:) 세션 단계 실패
+	const fatal = forwards.find((f) => f.fatal);
+	if (fatal && !hops[0].fail && outcome !== 'fail') {
+		const s = hops[0].stages[ORDER.session];
+		s.status = 'fail';
+		s.summary = `-${fatal.kind} ${fatal.port} 를 열지 못해 종료`;
+		if (fatal.failLine) s.lines.push(fatal.failLine);
+		outcome = 'fail';
+		where = { hop: 0, stage: 'session' };
+	}
+	const a: Analysis = { lines, hops, clientVersion, verbose, command, findings: [], forwards, usage, outcome, where };
 	a.findings = diagnose(a);
 	return a;
+}
+
+/** 터널(-L·-R·-D) 줄 읽기: 열기(bind·remote forward 응답)와 연결마다 결과. 명령에 있는 포워딩은 -v 가 없어도 자리를 만든다 */
+function parseForwards(lines: Line[], cmd?: Cmd): { forwards: Fwd[]; usage?: Analysis['usage'] } {
+	const fw: Fwd[] = [];
+	let usage: Analysis['usage'];
+	const mk = (kind: Fwd['kind'], listen: string, port: string, dest: string | undefined, line: number, seen: boolean): Fwd => ({ kind, listen, port, dest, line, tried: [], bindErrors: [], status: 'unknown', uses: [], seen });
+	for (const c of cmd?.forwards ?? []) {
+		const f = parseForward(c.kind, c.spec);
+		if (f) fw.push(mk(c.kind, f.bind || 'LOCALHOST', f.port, f.kind === 'D' || !f.host ? undefined : f.hostPort ? `${f.host}:${f.hostPort}` : f.host, cmd!.line, false));
+	}
+	const exitOnFail = /^yes$/i.test(cmd?.options.exitonforwardfailure ?? '');
+	const find = (kinds: Fwd['kind'][], port: string) => fw.find((f) => kinds.includes(f.kind) && f.port === port && f.status !== 'fail') ?? fw.find((f) => kinds.includes(f.kind) && f.port === port);
+	const chan = new Map<number, FwdUse>();
+	let pendingL: FwdUse | null = null;
+	let pendingR: FwdUse | null = null;
+	let connErr: string | undefined;
+	let serverReason: string | undefined;
+	const local = (kind: Fwd['kind'], listen: string, port: string, dest: string | undefined, n: number) => {
+		const f = fw.find((x) => !x.seen && x.kind === kind && x.port === port);
+		if (f) Object.assign(f, { seen: true, line: n, listen, dest: dest ?? f.dest });
+		else fw.push(mk(kind, listen, port, dest, n, true));
+	};
+	for (const ln of lines) {
+		const b = ln.text.replace(/^debug\d: /, '').trim();
+		let m: RegExpExecArray | null;
+		if (/^Cannot fork into background without a command to execute\./.test(b)) usage = { message: b, line: ln.n };
+		else if ((m = /^Local connections to (.+):(\d+) forwarded to remote address (.+):(\d+)$/.exec(b))) {
+			const dyn = m[3] === 'socks' && m[4] === '0';
+			local(dyn ? 'D' : 'L', m[1], m[2], dyn ? undefined : `${m[3]}:${m[4]}`, ln.n);
+		} else if ((m = /^Remote connections from (.+):(\d+) forwarded to local address (.+):(\d+)$/.exec(b))) {
+			const dyn = m[3] === 'socks' && m[4] === '0';
+			local('R', m[1], m[2], dyn ? undefined : `${m[3]}:${m[4]}`, ln.n);
+		} else if ((m = /^Local forwarding listening on (\S+) port (\d+)\.$/.exec(b))) find(['L', 'D'], m[2])?.tried.push(m[1]);
+		else if ((m = /^bind \[(.+)\]:(\d+): (.+)$/.exec(b)) || (m = /^bind ([^\s[\]]+):(\d+): (.+)$/.exec(b))) {
+			let f = find(['L', 'D'], m[2]);
+			if (!f) fw.push((f = mk('L', 'LOCALHOST', m[2], undefined, ln.n, true)));
+			f.bindErrors.push({ addr: m[1], reason: m[3], line: ln.n });
+		} else if (/^Could not request local forwarding\.$/.test(b) || /^Privileged ports can only be forwarded by root\.$/.test(b)) {
+			const f = [...fw].reverse().find((x) => x.kind !== 'R' && x.bindErrors.length && x.status !== 'fail') ?? fw.find((x) => x.kind !== 'R' && x.status !== 'fail');
+			if (f) {
+				f.status = 'fail';
+				f.failLine = ln.n;
+				f.fatal = exitOnFail;
+			}
+		} else if ((m = /^Remote: (Server has disabled port forwarding\.|port forwarding refused\.?|Port forwarding disabled\.?)/.exec(b))) serverReason = m[1];
+		else if ((m = /^remote forward (success|failure) for: listen (?:(\S+):)?(\d+), connect (\S+)$/.exec(b))) {
+			let f = find(['R'], m[3]);
+			if (!f) fw.push((f = mk('R', m[2] ?? 'LOCALHOST', m[3], m[4], ln.n, true)));
+			if (m[1] === 'success') f.status = 'ok';
+			else ((f.status = 'fail'), (f.failLine = ln.n), (f.serverReason = serverReason));
+			serverReason = undefined;
+		} else if ((m = /^(Warning|Error): remote port forwarding failed for listen port (\d+)/.exec(b))) {
+			let f = find(['R'], m[2]);
+			if (!f) fw.push((f = mk('R', 'LOCALHOST', m[2], undefined, ln.n, true)));
+			f.status = 'fail';
+			f.failLine = ln.n;
+			f.fatal = m[1] === 'Error';
+			if (serverReason) ((f.serverReason ??= serverReason), (serverReason = undefined));
+		} else if ((m = /^Allocated port (\d+) for remote forward to (.+)$/.exec(b))) {
+			const f = find(['R'], '0');
+			if (f) ((f.status = 'ok'), (f.port = `0 → ${m[1]}`));
+		} else if ((m = /^Connection to port (\d+) forwarding to (\S+) port (\d+) requested\.$/.exec(b))) {
+			const f = find(['L', 'D'], m[1]);
+			pendingL = { line: ln.n, ok: true, dest: m[2] === 'socks' ? undefined : `${m[2]}:${m[3]}` };
+			f?.uses.push(pendingL);
+		} else if ((m = /^channel (\d+): new (?:direct-tcpip|dynamic-tcpip) /.exec(b))) {
+			if (pendingL) chan.set(Number(m[1]), pendingL);
+			pendingL = null;
+		} else if ((m = /^channel (\d+): dynamic request: socks\d host (\S+) port (\d+)/.exec(b))) {
+			const u = chan.get(Number(m[1]));
+			if (u) u.dest = `${m[2]}:${m[3]}`;
+		} else if ((m = /^channel (\d+): open failed: (.+)$/.exec(b))) {
+			let u = chan.get(Number(m[1]));
+			// -v 없이 본 로그: 명령의 -L·-D 로 본다
+			if (!u && ln.level === 0) {
+				const f = fw.find((x) => x.kind !== 'R');
+				if (f) f.uses.push((u = { line: ln.n, ok: true, dest: f.dest }));
+			}
+			if (u) Object.assign(u, { ok: false, reason: m[2], line: ln.n });
+		} else if ((m = /^channel (\d+): free: direct-tcpip: listening port \d+ for (\S+) port (\d+)/.exec(b))) {
+			const u = chan.get(Number(m[1]));
+			if (u && !u.dest) u.dest = `${m[2]}:${m[3]}`;
+		} else if ((m = /^client_request_forwarded_tcpip: listen (\S+) port (\d+), originator (\S+) port/.exec(b))) {
+			const f = find(['R'], m[2]);
+			pendingR = { line: ln.n, ok: true, from: m[3], dest: f?.dest };
+			f?.uses.push(pendingR);
+			connErr = undefined;
+		} else if ((m = /^channel \d+: connection failed: (.+)$/.exec(b))) connErr = m[1];
+		else if ((m = /^connect_to (\S+) port (\d+): failed\.$/.exec(b))) {
+			if (!pendingR) {
+				const f = fw.find((x) => x.kind === 'R');
+				if (f) f.uses.push((pendingR = { line: ln.n, ok: true }));
+			}
+			if (pendingR) Object.assign(pendingR, { ok: false, reason: connErr ?? 'failed', line: ln.n, dest: `${m[1]}:${m[2]}` });
+			pendingR = null;
+		}
+	}
+	for (const f of fw) {
+		if (f.kind === 'R' || f.status === 'fail') continue;
+		const bad = new Set(f.bindErrors.map((e) => e.addr));
+		const bound = f.tried.filter((a) => !bad.has(a));
+		if (bound.length) f.status = f.bindErrors.length ? 'partial' : 'ok';
+		else if (f.bindErrors.length) f.status = 'fail';
+		else if (f.uses.length) f.status = 'ok';
+	}
+	return { forwards: fw, usage };
 }
 
 /** 줄에서 단계 문맥 (판정에 쓰지 않는 세부 줄) */
@@ -672,6 +833,10 @@ const WEAK = /^(diffie-hellman-group1-sha1|diffie-hellman-group14-sha1|diffie-he
 /** 사실과 추정 원인을 나눈 진단 */
 export function diagnose(a: Analysis): Finding[] {
 	const out: Finding[] = [];
+	if (a.usage) {
+		const raw = a.command?.raw ?? 'ssh -f …';
+		return [{ level: 'error', hop: 0, title: 'ssh 가 시작하지 않음: -f 에는 -N 이나 원격 명령이 필요', facts: [a.usage.message, '접속을 시도하기 전에 끝났습니다.'], causes: ['-f(인증 뒤 백그라운드로)는 원격 명령이 있거나 -N(명령 없이 터널만)일 때만 쓸 수 있습니다'], checks: [{ label: '터널만 뒤에서 띄우기', cmd: /\s-N\b/.test(raw) ? raw : raw.replace(/(^|\s)-f\b/, '$1-f -N') }], lines: [a.usage.line], tab: 'tunnel' }];
+	}
 	const name = (h: Hop) => (h.index === 0 ? '' : '점프 호스트 ') + (h.host ?? '서버');
 	const L = (h: Hop) => (h.fail ? [h.fail.line] : []);
 	const jumpFailed = a.hops.some((h) => h.index > 0 && h.stages.some((s) => s.status === 'fail' || s.status === 'stopped'));
@@ -759,7 +924,8 @@ export function diagnose(a: Analysis): Finding[] {
 							: connectFail
 								? [`점프 호스트에서 목적지로 연결하지 못함 (${connectFail[1]}): 점프 호스트 기준의 이름·IP·포트·방화벽 확인`]
 								: ['서버 정책으로 채널이 거부됨'],
-						checks: prohibited ? [{ label: '점프 호스트에서 설정 확인', cmd: "sudo sshd -T | grep -iE 'allowtcpforwarding|permitopen|disableforwarding'" }] : [{ label: '점프 호스트에서 목적지로 직접 연결해 보기', cmd: `nc -vz ${h.forwardTo ?? 'TARGET'} 22` }]
+						checks: prohibited ? [{ label: '점프 호스트에서 설정 확인', cmd: "sudo sshd -T | grep -iE 'allowtcpforwarding|permitopen|disableforwarding'" }] : [{ label: '점프 호스트에서 목적지로 직접 연결해 보기', cmd: `nc -vz ${h.forwardTo ?? 'TARGET'} 22` }],
+						...(prohibited ? { tab: 'sshd' as const } : {})
 					});
 					break;
 				}
@@ -780,7 +946,7 @@ export function diagnose(a: Analysis): Finding[] {
 			else if (s.id === 'auth' && a.verbose === 0)
 				out.push({ ...base, title: `${hn}: 인증 단계에서 로그가 끝남`, facts: ['결과 줄이 없습니다.'], causes: ['비밀번호·키 암호 입력을 기다리는 중', '2단계 인증(keyboard-interactive) 응답 대기'], checks: [] });
 			else if (s.id === 'session' && h.index === 0)
-				out.push({ ...base, level: 'info', title: `${hn}: 세션이 열린 뒤 로그가 끝남`, facts: ['인증까지 마쳤고 세션 진행 중에 로그가 끝났습니다. 접속 자체는 된 것입니다.'], causes: [], checks: [] });
+				out.push({ ...base, level: 'info', title: a.forwards.length ? `${hn}: 터널이 열린 채 로그가 끝남` : `${hn}: 세션이 열린 뒤 로그가 끝남`, facts: [a.forwards.length ? '인증까지 마쳤고 터널(-L·-R·-D)을 연 채 로그가 끝났습니다. -N 터널은 끝낼 때까지 떠 있으므로 정상입니다.' : '인증까지 마쳤고 세션 진행 중에 로그가 끝났습니다. 접속 자체는 된 것입니다.'], causes: [], checks: [] });
 			else
 				out.push({ ...base, title: `${hn}: ${STAGES[ORDER[s.id]].label} 단계에서 로그가 끝남`, facts: ['결과 줄이 없습니다. ssh 가 아직 기다리는 중에 복사했을 수 있습니다.'], causes: [s.id === 'kex' || s.id === 'hostkey' ? '서버 응답 지연·패킷 손실 (MTU 문제로 큰 패킷이 사라지면 키 교환에서 멈추기도 함)' : '서버 응답 대기'], checks: s.id === 'kex' ? [{ label: 'MTU 문제인지 확인 (작은 암호·MAC 으로)', cmd: `ssh -o Ciphers=aes128-ctr -o MACs=hmac-sha2-256 -o KexAlgorithms=curve25519-sha256 ${host}` }] : [] });
 		}
@@ -798,6 +964,120 @@ export function diagnose(a: Analysis): Finding[] {
 		const weak = [h.kex?.algorithm, h.kex?.hostKeyAlgorithm, h.kex?.cipherCtoS, h.kex?.macCtoS !== '<implicit>' ? h.kex?.macCtoS : undefined].filter((x): x is string => !!x && WEAK.test(x));
 		if (weak.length) out.push({ level: 'warning', hop: h.index, stage: 'kex', title: `${name(h)}: 오래된 알고리즘으로 협상됨 (${weak.join(', ')})`, facts: [`협상 결과에 SHA-1·CBC 등 권하지 않는 방식이 들어 있습니다.`], causes: ['서버(또는 클라이언트)가 오래됨'], checks: [], lines: h.stages[3].lines.slice(0, 1) });
 		if (h.authenticatedWith === 'publickey' && h.keys.some((k) => k.result === 'accepted' && /^RSA$/.test(k.type ?? '')) && a.lines.some((l) => l.hop === h.index && /signing using ssh-rsa /.test(l.text))) out.push({ level: 'warning', hop: h.index, stage: 'auth', title: `${name(h)}: RSA 키를 SHA-1(ssh-rsa) 서명으로 인증함`, facts: ['서버가 rsa-sha2-256/512 를 지원하지 않아 SHA-1 서명을 썼습니다. OpenSSH 8.8+ 클라이언트에서는 기본으로 거부됩니다.'], causes: ['서버가 오래됨 (OpenSSH 7.2 미만 등)'], checks: [{ label: '대신 Ed25519 키 쓰기', cmd: 'ssh-keygen -t ed25519' }], lines: [] });
+	}
+	out.push(...forwardFindings(a));
+	return out;
+}
+
+/** 터널(-L·-R·-D) 진단: 포트 열기 실패, 일부 주소만 열림, 서버 거부, 연결마다 목적지 실패 */
+export function forwardFindings(a: Analysis): Finding[] {
+	const out: Finding[] = [];
+	const h0 = a.hops[0];
+	const host = h0.host ?? '서버';
+	const user = h0.user ?? a.command?.user ?? '$USER';
+	const text = (n?: number) => (n ? a.lines[n - 1]?.text.replace(/^debug\d: /, '').trim() : undefined);
+	// sshd 가 debug 로 알려 주는 authorized_keys 키 옵션: port-forwarding 이 있으면 키 옵션 때문은 아님
+	const keyLine = a.lines.find((l) => /Remote: .*authorized_keys:\d+: key options: /.test(l.text));
+	const keyAllows = keyLine ? /\bport-forwarding\b/.test(keyLine.text) : undefined;
+	const exitOnFail = /^yes$/i.test(a.command?.options.exitonforwardfailure ?? '');
+	const sshdCheck = (what: string) => ({ label: `${host} 에서 이 계정에 적용되는 sshd 설정`, cmd: `sudo sshd -T -C user=${user},host=$(hostname),addr=내_IP | grep -Ei '${what}'` });
+	const hp = (d?: string) => {
+		const m = /^(.*):(\d+)$/.exec(d ?? '');
+		return m ? { host: m[1], port: m[2] } : { host: d ?? 'HOST', port: 'PORT' };
+	};
+	const name = (f: Fwd) => (f.kind === 'D' ? `-D ${f.port}` : `-${f.kind} ${f.port}${f.dest ? ` → ${f.dest}` : ''}`);
+	const base = { hop: 0, stage: 'session' as const };
+	for (const f of a.forwards) {
+		if (f.kind !== 'R' && (f.status === 'fail' || f.status === 'partial')) {
+			const reason = f.bindErrors[0]?.reason ?? text(f.failLine) ?? '';
+			const inUse = /in use/i.test(reason);
+			const perm = /Permission denied|Privileged ports/i.test(reason);
+			const noAddr = /Cannot assign requested address/i.test(reason);
+			const lines = [...f.bindErrors.map((e) => e.line), ...(f.failLine ? [f.failLine] : [])];
+			const facts = [...f.bindErrors.map((e) => `bind [${e.addr}]:${f.port}: ${e.reason}`)];
+			if (f.status === 'partial') {
+				const bad = new Set(f.bindErrors.map((e) => e.addr));
+				const bound = f.tried.filter((x) => !bad.has(x));
+				facts.push(`${bound.join('·')} 에서는 열렸습니다. ssh 는 한 주소라도 열리면 포워딩 성공으로 보고 계속 돕니다${exitOnFail ? ' (ExitOnForwardFailure=yes 여도 끝나지 않음)' : ''}.`);
+				out.push({ level: 'warning', ...base, title: `${name(f)}: ${[...bad].join('·')} 주소는 ${inUse ? '이미 사용 중이라' : '열지 못해'} ${bound.join('·')} 에서만 열림`, facts, causes: [`${[...bad].join('·')}:${f.port} 를 다른 프로그램이 쓰고 있습니다. 그 주소로 접속하면(127.0.0.1, 대부분의 localhost) 터널이 아니라 그 프로그램으로 갑니다`, '앞서 띄운 ssh -f 터널이 아직 떠 있음'], checks: [{ label: '그 포트를 쓰는 프로그램', cmd: `lsof -nP -iTCP:${f.port} -sTCP:LISTEN   # 리눅스: sudo ss -ltnp 'sport = :${f.port}'` }, { label: '떠 있는 ssh 터널', cmd: "pgrep -af 'ssh.*-[LD]'" }], lines, tab: 'tunnel' });
+				continue;
+			}
+			if (f.failLine) facts.push(text(f.failLine)!);
+			facts.push(f.fatal ? 'ExitOnForwardFailure=yes 라 ssh 가 끝났습니다.' : 'ssh 는 접속을 유지하지만 이 터널은 없습니다 (ExitOnForwardFailure=yes 면 바로 끝나 알아채기 쉬움).');
+			out.push({
+				level: 'error',
+				...base,
+				title: inUse ? `${name(f)}: 내 PC 의 ${f.port}번을 열지 못함 (이미 사용 중)` : perm ? `${name(f)}: 내 PC 의 ${f.port}번을 열 권한이 없음` : noAddr ? `${name(f)}: 받을 주소 ${f.listen} 가 이 PC 에 없음` : `${name(f)}: 내 PC 에서 포트를 열지 못함${reason ? ` (${reason})` : ''}`,
+				facts,
+				causes: inUse
+					? ['다른 프로그램(로컬 DB·개발 서버 등)이 이 포트를 씀', '앞서 띄운 ssh -f 터널이나 다른 ssh 세션이 같은 포트를 이미 열어 둠']
+					: perm
+						? ['1024 미만 포트는 root 만 열 수 있음 (리눅스. 10000 이상 번호를 쓰세요)']
+						: noAddr
+							? ['-L 의 받을 주소(bind)가 이 PC 의 네트워크 주소가 아님 (다른 PC 의 IP 를 적음)']
+							: [],
+				checks: inUse
+					? [{ label: '그 포트를 쓰는 프로그램', cmd: `lsof -nP -iTCP:${f.port} -sTCP:LISTEN   # 리눅스: sudo ss -ltnp 'sport = :${f.port}'` }, { label: '떠 있는 ssh 터널', cmd: "pgrep -af 'ssh.*-[LD]'" }]
+					: perm
+						? [{ label: '1024 이상 포트로', cmd: `ssh -N -${f.kind} 1${f.port.padStart(4, '0')}${f.dest ? ':' + f.dest : ''} ${user}@${host}` }]
+						: [],
+				lines,
+				tab: 'tunnel'
+			});
+		}
+		if (f.kind === 'R' && f.status === 'fail') {
+			const disabled = /disabled/i.test(f.serverReason ?? '');
+			const refused = /refused/i.test(f.serverReason ?? '');
+			const port = f.port.replace(/ .*/, '');
+			out.push({
+				level: 'error',
+				...base,
+				title: `-R ${port}: ${host} 에서 포트를 열지 못함`,
+				facts: [...(f.serverReason ? [`서버 응답: ${f.serverReason}`] : ['서버가 이유를 알려 주지 않았습니다 (거부 이유가 있으면 -v 출력에 "Remote: …" 로 나옴).']), ...(f.failLine ? [text(f.failLine)!] : []), f.fatal ? 'Error: 라 ssh 가 끝났습니다 (ExitOnForwardFailure=yes).' : 'ssh 는 Warning 만 내고 접속을 유지합니다. 이 터널은 없습니다.'],
+				causes: disabled
+					? [`${host} 의 sshd 가 원격 포워딩을 끔: AllowTcpForwarding no 또는 local (Alpine 기본 no), DisableForwarding yes`]
+					: refused
+						? [`PermitListen 에 ${port}번이 없음`, ...(keyAllows === false ? ['authorized_keys 의 restrict·no-port-forwarding'] : []), '1024 미만 포트를 root 가 아닌 계정으로 요청']
+						: [`${host} 에서 ${port}번을 이미 다른 프로그램이 씀. 끊긴 이전 ssh 의 -R 이 서버에 남아 있는 경우가 흔함 (그 sshd 프로세스가 끝나야 풀림)`, '1024 미만 포트를 root 가 아닌 계정으로 요청', 'PermitListen 으로 열 수 있는 포트가 제한됨'],
+				checks: [{ label: `${host} 에서 그 포트를 쓰는 프로그램`, cmd: `sudo ss -ltnp 'sport = :${port}'` }, sshdCheck('allowtcpforwarding|permitlisten|gatewayports|disableforwarding')],
+				lines: f.failLine ? [f.failLine] : [],
+				tab: 'sshd'
+			});
+		}
+		const bad = f.uses.filter((u) => !u.ok);
+		if (!bad.length) continue;
+		const r = bad[0].reason ?? '';
+		const dest = bad[0].dest ?? f.dest;
+		const d = hp(dest);
+		const counts = `${bad.length}건${f.uses.length > bad.length ? ` (성공 ${f.uses.length - bad.length}건)` : ''}`;
+		const lines = bad.map((u) => u.line);
+		if (f.kind === 'R') {
+			out.push({ level: 'error', ...base, title: `-R ${f.port}: 서버로 들어온 연결을 내 PC 의 ${dest ?? '목적지'} 로 잇지 못함 (${counts})`, facts: [`터널은 열렸고 ${host} 쪽에서 연결이 들어왔지만, 내 PC 가 ${dest ?? '목적지'} 에 접속하지 못했습니다 (${r}).`, '서버 쪽에서 접속한 프로그램은 연결이 바로 끊깁니다 (Connection reset 등).'], causes: ['내 PC 에서 그 서비스(개발 서버 등)가 떠 있지 않음', '포트 번호가 다름', 'localhost 가 ::1(IPv6)로 먼저 풀리는데 서비스는 127.0.0.1 에서만 받음: 이때는 ::1 실패 뒤 127.0.0.1 로 다시 시도하므로, 둘 다 실패했다면 서비스가 꺼진 것'], checks: [{ label: '내 PC 에서 직접 연결해 보기', cmd: `nc -vz ${d.host} ${d.port}` }], lines, tab: 'tunnel' });
+			continue;
+		}
+		const prohibited = /administratively prohibited/.test(r);
+		const dns = /connect failed: .*(resolve|not known|name resolution|nodename|No address)/i.test(r);
+		const refusedC = /connect failed: Connection refused/i.test(r);
+		const timeout = /timed out|No route to host|unreachable/i.test(r);
+		const self = /^(localhost|127\.[\d.]+|::1)$/.test(d.host);
+		out.push({
+			level: 'error',
+			...base,
+			title: prohibited ? `${name(f)}: 서버가 포워딩을 거부 (administratively prohibited)` : dns ? `${name(f)}: ${host} 가 목적지 이름 ${d.host} 를 풀지 못함` : refusedC ? `${name(f)}: ${host} 가 ${dest} 에 접속했지만 거부됨` : timeout ? `${name(f)}: ${host} 에서 ${dest} 로 가지 못함` : `${name(f)}: 목적지 연결 실패 (${r})`,
+			facts: [`터널은 열렸고(내 PC ${f.port}번) 그리로 들어온 연결 중 ${bad.length}건이 실패했습니다${f.uses.length > bad.length ? ` (성공 ${f.uses.length - bad.length}건)` : ''}. ssh 접속 자체는 정상입니다.`, `서버 응답: ${r}`, ...(prohibited && keyAllows !== undefined ? [keyAllows ? 'authorized_keys 의 이 키는 포워딩을 허용합니다 (sshd 가 알려 준 key options 에 port-forwarding 있음). 키 옵션 때문은 아닙니다.' : 'authorized_keys 의 이 키에 port-forwarding 이 없습니다 (restrict·no-port-forwarding).'] : [])],
+			causes: prohibited
+				? [...(keyAllows === false ? ['authorized_keys 의 restrict·no-port-forwarding 옵션'] : []), `${host} 의 sshd 가 TCP 포워딩을 끔: AllowTcpForwarding no 또는 remote (Alpine 기본 no), DisableForwarding yes`, ...(f.kind === 'L' ? [`PermitOpen 에 ${dest} 가 없음`] : ['PermitOpen 이 any 가 아님 (-D 는 목적지를 미리 알 수 없음)']), ...(keyAllows === undefined ? ['authorized_keys 의 restrict·no-port-forwarding·permitopen 옵션'] : [])]
+				: dns
+					? [`목적지 이름은 내 PC 가 아니라 ${host} 가 풉니다. 내 PC 의 /etc/hosts·VPN 에서만 풀리는 이름이면 서버에서는 안 풀림`, '이름 오타', `${host} 의 DNS 설정`]
+					: refusedC
+						? [`${dest} 에서 그 포트로 받는 프로그램이 없음 (서비스 꺼짐·포트 틀림)`, self ? `목적지 ${d.host} 는 내 PC 가 아니라 ${host} 자신입니다. 서비스가 다른 서버에 있으면 그 이름을 적으세요` : `서비스가 특정 주소(127.0.0.1·컨테이너 안)에서만 받아 ${host} 에서 닿지 않음`]
+						: timeout
+							? [`${host} 에서 ${d.host}:${d.port} 로 가는 방화벽·보안 그룹`, '목적지 서버가 꺼짐']
+							: [],
+			checks: prohibited ? [sshdCheck('allowtcpforwarding|permitopen|disableforwarding')] : dns ? [{ label: `${host} 에서 이름 풀어 보기`, cmd: `getent hosts ${d.host}` }] : [{ label: `${host} 에서 목적지로 직접 연결해 보기`, cmd: `nc -vz -w 5 ${d.host} ${d.port}` }],
+			lines,
+			tab: prohibited ? 'sshd' : 'tunnel'
+		});
 	}
 	return out;
 }

@@ -1,0 +1,7 @@
+$ ssh -v -f -L 18080:web.example.test:80 app@ssh.example.test
+debug1: OpenSSH_10.0p2, OpenSSL 3.5.9 29 Sep 2026
+debug1: Reading configuration data /root/.ssh/config
+debug1: /root/.ssh/config line 1: Applying options for *
+debug1: Reading configuration data /etc/ssh/ssh_config
+debug1: /etc/ssh/ssh_config line 22: include /etc/ssh/ssh_config.d/*.conf matched no files
+Cannot fork into background without a command to execute.

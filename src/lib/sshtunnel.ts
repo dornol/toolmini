@@ -387,8 +387,8 @@ export function explain(t: Tunnel, f: Forward): Explained {
 		if (!isPath(f.host) && self) notes.push({ level: 'info', text: `목적지 ${f.host} 는 내 PC 가 아니라 ${server} 기준입니다. 서버에서만 열린(127.0.0.1 로 bind 한) 서비스를 볼 때 이렇게 씁니다.` });
 		else if (!isPath(f.host)) notes.push({ level: 'info', text: `${f.host} 는 ${server} 가 이름을 풀고 접속합니다. 내 PC 에서는 풀리지 않는 사설 이름이어도 됩니다.` });
 		if (all) notes.push({ level: 'warning', text: `${t.gateway ? '-g 때문에' : `bind 주소 ${f.bind} 때문에`} 내 PC 의 모든 네트워크 주소에서 받습니다. 같은 와이파이·사내망의 누구나 이 포트로 ${dst} 에 닿습니다.` });
-		if (lp < 1024 && lp > 0) notes.push({ level: 'warning', text: `${lp}번은 1024 미만 포트라 리눅스에서는 root 로만 열 수 있습니다 ("Privileged ports can only be forwarded by root"). 10000 이상 번호를 쓰세요.` });
-		if (f.port === hp && !self && USE[hp]) notes.push({ level: 'info', text: `내 PC 에서 이미 ${hp}번을 쓰는 프로그램(로컬 DB 등)이 있으면 "bind: Address already in use" 로 실패합니다. 1${hp} 처럼 다른 번호가 안전합니다.` });
+		if (lp < 1024 && lp > 0) notes.push({ level: 'warning', text: `${lp}번은 1024 미만 포트라 리눅스에서는 root 로만 열 수 있습니다 ("bind [127.0.0.1]:${lp}: Permission denied", "Could not request local forwarding."). 10000 이상 번호를 쓰세요.` });
+		if (f.port === hp && !self && USE[hp]) notes.push({ level: 'info', text: `내 PC 에서 이미 ${hp}번을 쓰는 프로그램(로컬 DB 등)이 있으면 "bind [127.0.0.1]:${f.port}: Address already in use" 가 납니다. 그 프로그램이 IPv4 만 쓰면 ssh 는 ::1 에만 열고 계속 돌아(ExitOnForwardFailure 도 끝내지 않음) 127.0.0.1 로 접속하면 그 프로그램으로 갑니다. 1${hp} 처럼 다른 번호가 안전합니다.` });
 		srv.push(`AllowTcpForwarding yes 또는 local (Alpine 기본 설정은 no)`, `PermitOpen 이 any 이거나 ${isPath(f.host) ? f.host : `${f.host}:${hp}`} 를 포함`, `authorized_keys 의 이 키에 restrict·no-port-forwarding 이 없음 (있으면 permitopen="…" 로 허용)`);
 		check.push({ label: '내 PC 에서 포트가 열렸는지', cmd: `lsof -nP -iTCP:${f.port} -sTCP:LISTEN   # 리눅스: ss -ltn 'sport = :${f.port}'` }, { label: '연결해 보기', cmd: `nc -vz 127.0.0.1 ${f.port}` });
 		const use = USE[hp]?.(f.port) ?? (/^(80|8080|8000|3000|5000|9090|8443|443|15672|9200|5601)$/.test(hp) ? `브라우저에서 ${hp === '443' || hp === '8443' ? 'https' : 'http'}://localhost:${f.port}/` : `127.0.0.1:${f.port} 로 접속`);

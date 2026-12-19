@@ -204,3 +204,110 @@ t('가리기: 호스트·IP·계정·지문을 일관된 가짜 값으로, ssh �
 	const plain = S.analyze('hello world');
 	assert.equal(plain.lines.some((l) => l.key), false);
 });
+
+// ── 터널: tests/fixtures/ssh/make-tunnel.sh 가 실제로 -L·-R·-D 를 열고 curl 로 지나가 본 출력 ──
+const TUN = (f) => A(`tunnel/${f}.txt`);
+const fwdOf = (a) => a.forwards.map((f) => `${f.kind}${f.port}:${f.status}:${f.uses.filter((u) => u.ok).length}/${f.uses.length}`).join(' ');
+const err = (a) => a.findings.filter((f) => f.level === 'error' || f.level === 'warning');
+
+t('터널: 열기·지나간 연결을 읽고, 성공한 터널은 짚지 않음', () => {
+	for (const c of ['alpine', 'u2404']) {
+		assert.equal(fwdOf(TUN(`${c}-L-ok`)), 'L18080:ok:1/1', c);
+		assert.equal(fwdOf(TUN(`${c}-D-ok`)), 'D1080:ok:1/1', c);
+		assert.equal(TUN(`${c}-D-ok`).forwards[0].uses[0].dest, 'web.example.test:80');
+		// -R: localhost 가 ::1 로 먼저 풀려 한 번 실패해도 127.0.0.1 로 이어지면 성공
+		assert.equal(fwdOf(TUN(`${c}-R-ok`)), 'R18090:ok:1/1', c);
+		for (const f of ['L-ok', 'D-ok', 'R-ok']) {
+			const a = TUN(`${c}-${f}`);
+			assert.equal(a.outcome, 'success', `${c}-${f}`);
+			assert.deepEqual(err(a), [], `${c}-${f}`);
+		}
+	}
+});
+
+t('터널: 연결마다 실패는 세션을 실패로 보지 않고 원인별로 짚음 (거부·이름·포워딩 꺼짐·PermitOpen)', () => {
+	for (const c of ['alpine', 'u2404']) {
+		const one = (f) => {
+			const a = TUN(`${c}-${f}`);
+			assert.equal(a.outcome, 'success', `${c}-${f}`);
+			assert.equal(a.hops[0].stages[6].status, 'ok', `${c}-${f}`);
+			const e = err(a);
+			assert.equal(e.length, 1, `${c}-${f}: ${titles(a)}`);
+			return e[0];
+		};
+		let f = one('L-refused');
+		assert.match(f.title, /ssh\.example\.test 가 web\.example\.test:81 에 접속했지만 거부됨/);
+		assert.deepEqual(f.checks.map((x) => x.cmd), ['nc -vz -w 5 web.example.test 81']);
+		assert.match(one('L-refused-v1').title, /접속했지만 거부됨/);
+		f = one('L-nxdomain');
+		assert.match(f.title, /목적지 이름 db\.internal\.invalid 를 풀지 못함/);
+		assert.match(f.causes[0], /내 PC 가 아니라 ssh\.example\.test 가 풉니다/);
+		for (const x of ['L-prohibited', 'L-permitopen', 'D-prohibited']) {
+			f = one(x);
+			assert.match(f.title, /서버가 포워딩을 거부 \(administratively prohibited\)/, x);
+			assert.equal(f.tab, 'sshd');
+			// sshd 가 알려 준 key options 에 port-forwarding 이 있어 키 옵션은 원인에서 뺌
+			assert.ok(f.facts.some((y) => /키 옵션 때문은 아닙니다/.test(y)), x);
+			assert.ok(!f.causes.some((y) => /authorized_keys/.test(y)), x);
+			assert.match(f.checks[0].cmd, /sshd -T -C user=app/);
+		}
+		assert.match(one('L-permitopen').causes.join('|'), /PermitOpen 에 web\.example\.test:80 가 없음/);
+		f = one('R-refused');
+		assert.match(f.title, /-R 18091: 서버로 들어온 연결을 내 PC 의 localhost:3001 로 잇지 못함 \(1건\)/);
+		assert.match(f.facts[0], /Connection refused/);
+	}
+});
+
+t('터널: 포트를 못 엶 — 내 PC 포트 사용 중(일부 주소만·모두)·1024 미만, 서버의 -R 거부·사용 중, ExitOnForwardFailure', () => {
+	for (const c of ['alpine', 'u2404']) {
+		let a = TUN(`${c}-L-inuse`);
+		assert.equal(fwdOf(a), 'L3000:partial:0/0');
+		assert.match(err(a)[0].title, /127\.0\.0\.1 주소는 이미 사용 중이라 ::1 에서만 열림/);
+		assert.equal(err(a)[0].level, 'warning');
+		// 한 주소라도 열리면 ExitOnForwardFailure 여도 끝나지 않는다
+		a = TUN(`${c}-L-inuse-exit`);
+		assert.equal(a.outcome, 'success');
+		assert.match(err(a)[0].facts.join('|'), /ExitOnForwardFailure=yes 여도 끝나지 않음/);
+		a = TUN(`${c}-L-inuse-all`);
+		assert.equal(fwdOf(a), 'L3002:fail:0/0');
+		assert.match(err(a)[0].title, /내 PC 의 3002번을 열지 못함 \(이미 사용 중\)/);
+		assert.match(err(a)[0].facts.join('|'), /ssh 는 접속을 유지하지만 이 터널은 없습니다/);
+		a = TUN(`${c}-L-inuse-all-exit`);
+		assert.equal(a.outcome, 'fail');
+		assert.deepEqual(a.where, { hop: 0, stage: 'session' });
+		assert.match(err(a)[0].facts.join('|'), /ExitOnForwardFailure=yes 라 ssh 가 끝났습니다/);
+		a = TUN(`${c}-L-privileged`);
+		assert.match(err(a)[0].title, /내 PC 의 80번을 열 권한이 없음/);
+		assert.match(err(a)[0].checks[0].cmd, /-L 10080:web\.example\.test:80/);
+		a = TUN(`${c}-R-prohibited`);
+		assert.equal(a.forwards[0].serverReason, 'Server has disabled port forwarding.');
+		assert.match(err(a)[0].causes[0], /AllowTcpForwarding no 또는 local/);
+		assert.equal(err(a)[0].tab, 'sshd');
+		a = TUN(`${c}-R-permitlisten`);
+		assert.equal(a.outcome, 'fail');
+		assert.match(err(a)[0].causes[0], /PermitListen 에 18094번이 없음/);
+		a = TUN(`${c}-R-inuse`);
+		assert.equal(a.outcome, 'success');
+		assert.match(err(a)[0].causes[0], /이미 다른 프로그램이 씀/);
+		assert.equal(TUN(`${c}-R-inuse-exit`).outcome, 'fail');
+	}
+});
+
+t('터널: -f 만 있고 -N 없음은 시작 전 사용법 오류', () => {
+	for (const c of ['alpine', 'u2404']) {
+		const a = TUN(`${c}-f-no-N`);
+		assert.equal(a.outcome, 'fail');
+		assert.equal(a.findings.length, 1);
+		assert.match(a.findings[0].title, /-f 에는 -N 이나 원격 명령이 필요/);
+		assert.equal(a.findings[0].checks[0].cmd, 'ssh -v -f -N -L 18080:web.example.test:80 app@ssh.example.test');
+	}
+});
+
+t('터널: 모든 출력이 읽히고, 명령의 포워딩은 -v 가 없어도 자리가 생김', () => {
+	const files = fs.readdirSync(D + 'tunnel');
+	assert.equal(files.length, 40);
+	for (const f of files) assert.ok(TUN(f.replace(/\.txt$/, '')).forwards.length >= 1, f);
+	const quiet = S.analyze('$ ssh -N -L 3002:web.example.test:80 app@ssh.example.test\nbind [::1]:3002: Address already in use\nbind [127.0.0.1]:3002: Address already in use\nCould not request local forwarding.\n');
+	assert.equal(fwdOf(quiet), 'L3002:fail:0/0');
+	assert.equal(quiet.forwards[0].dest, 'web.example.test:80');
+});

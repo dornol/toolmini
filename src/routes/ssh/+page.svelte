@@ -33,7 +33,9 @@
 		['HOSTKEY', '호스트 키 바뀜'],
 		['KEX', '알고리즘 불일치'],
 		['TOOMANY', '시도 횟수 초과'],
-		['JUMP', '점프 호스트 실패']
+		['JUMP', '점프 호스트 실패'],
+		['TUN_L', '터널 목적지 거부'],
+		['TUN_INUSE', '터널 포트 사용 중']
 	];
 	async function loadSample(id: string) {
 		const { SAMPLES } = await import('#lib/sshlog-samples.js');
@@ -69,6 +71,10 @@
 
 	function headline(r: Analysis): { cls: string; text: string } {
 		const multi = r.hops.length > 1;
+		if (r.usage) return { cls: 'alert-error', text: 'ssh 가 시작하지 않음 (명령 사용법 오류)' };
+		const bad = r.forwards.filter((f) => f.status === 'fail' || f.status === 'partial' || f.uses.some((u) => !u.ok));
+		if (bad.length && (r.outcome === 'success' || r.hops[0].stages[6].status !== 'unreached'))
+			return { cls: bad.some((f) => f.status !== 'partial') ? 'alert-error' : 'alert-warning', text: `${r.outcome === 'fail' ? '터널을 열지 못해 ssh 가 끝남' : '접속은 됐지만 터널에 문제'}: ${bad.map((f) => `-${f.kind} ${f.port}`).join(', ')}` };
 		if (r.outcome === 'success') return { cls: 'alert-success', text: `접속 성공${multi ? ` (점프 호스트 ${r.hops.length - 1}개 경유)` : ''}` };
 		const w = r.where;
 		const who = w && multi ? `${hopName(r.hops[w.hop], r.hops.length)}의 ` : '';
@@ -97,6 +103,13 @@
 		pending: ['보내지 않음', 'badge-ghost'],
 		'not-offered': ['보내지 않음', 'badge-ghost']
 	};
+	const FWD_STATUS: Record<string, [string, string]> = { ok: ['열림', 'badge-success'], partial: ['일부 주소만', 'badge-warning'], fail: ['못 엶', 'badge-error'], unknown: ['로그로 모름', 'badge-ghost'] };
+	const listenOf = (f: S.Fwd) => (f.kind === 'R' ? `서버 ${f.listen === 'LOCALHOST' ? 'localhost' : f.listen}:${f.port}` : `내 PC ${f.listen === 'LOCALHOST' ? 'localhost' : f.listen}:${f.port}`);
+	function openTab(t: 'tunnel' | 'sshd') {
+		if (t === 'tunnel') tunText = a?.command?.raw.replace(/^.*?((?:sudo\s+)?ssh\s)/, '$1') ?? '';
+		tab = t;
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
 	const KNOWN: Record<string, string> = { match: 'known_hosts 와 일치', added: '처음 접속: known_hosts 에 새로 등록', changed: 'known_hosts 와 다름', unknown: 'known_hosts 에 없음' };
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
@@ -240,6 +253,35 @@
 		</div>
 	</section>
 
+	{#if a.forwards.length}
+		<section class="panel" aria-labelledby="fwd-h">
+			<div class="card-body gap-2">
+				<div class="flex flex-wrap items-center gap-2">
+					<h2 id="fwd-h" class="font-semibold">터널 (-L·-R·-D)</h2>
+					<button class="btn btn-xs btn-soft ml-auto" onclick={() => openTab('tunnel')}>터널 탭에서 경로 그림 보기</button>
+				</div>
+				<div class="overflow-x-auto">
+					<table class="table-sm table">
+						<thead><tr><th>포워딩</th><th>기다리는 곳</th><th>목적지 (접속하는 쪽)</th><th>열기</th><th>지나간 연결</th></tr></thead>
+						<tbody>
+							{#each a.forwards as f, i (i)}
+								{@const bad = f.uses.filter((u) => !u.ok).length}
+								<tr>
+									<td class="font-mono">-{f.kind} {f.port}</td>
+									<td class="font-mono text-xs">{mk(listenOf(f))}{#if f.tried.length}<div class="text-base-content/60">{f.tried.join(' · ')}</div>{/if}</td>
+									<td class="font-mono text-xs">{f.kind === 'D' ? '요청마다 (SOCKS)' : mk(f.dest ?? '?')} <span class="text-base-content/60 font-sans">{f.kind === 'R' ? '내 PC 가' : '서버가'}</span></td>
+									<td><span class="badge badge-sm badge-soft {FWD_STATUS[f.status][1]}">{FWD_STATUS[f.status][0]}</span></td>
+									<td class="text-xs">{#if f.uses.length}{f.uses.length - bad}건 성공{#if bad}, <span class="text-error">{bad}건 실패</span>{/if}{:else}<span class="text-base-content/60">없음</span>{/if}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<p class="text-base-content/60 text-xs">터널로 들어온 연결의 실패는 그 연결만 끊고 ssh 접속은 유지합니다. 그래서 연결 단계는 통과로 보입니다.</p>
+			</div>
+		</section>
+	{/if}
+
 	<!-- 진단 -->
 	<section class="panel" aria-labelledby="dx-h">
 		<div class="card-body gap-3">
@@ -273,6 +315,11 @@
 								<ul class="list-disc space-y-0.5 pl-5">
 									{#each f.causes as x, j (j)}<li>{mk(x)}</li>{/each}
 								</ul>
+							</div>
+						{/if}
+						{#if f.tab}
+							<div class="md:col-span-2">
+								<button class="btn btn-xs btn-soft" onclick={() => openTab(f.tab!)}>{f.tab === 'tunnel' ? '터널 탭에서 이 명령 풀어 보기' : '서버 sshd_config 탭에서 설정 점검'}</button>
 							</div>
 						{/if}
 						{#if f.checks.length}
