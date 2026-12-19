@@ -226,7 +226,7 @@ export function buildKafka(f: KafkaForm, boot: BootGen): Built {
 			add('properties.sasl.mechanism', 'AWS_MSK_IAM');
 			add('properties.sasl.jaas.config', 'software.amazon.msk.auth.iam.IAMLoginModule required;');
 			add('properties.sasl.client.callback.handler.class', 'software.amazon.msk.auth.iam.IAMClientCallbackHandler');
-			deps.push({ group: 'software.amazon.msk', artifact: 'aws-msk-iam-auth', version: '2.2.0', runtime: true });
+			deps.push({ group: 'software.amazon.msk', artifact: 'aws-msk-iam-auth', version: '2.4.1', runtime: true });
 			notes.push('MSK IAM 브로커 포트는 9098 입니다. 자격 증명은 기본 체인(파드의 IRSA·EC2 인스턴스 역할)에서 읽고, 그 역할에 kafka-cluster:Connect 등 권한이 있어야 합니다.');
 			notes.push('aws-msk-iam-auth 는 Spring Boot 가 버전을 관리하지 않습니다: 최신 버전을 확인하세요.');
 			break;

@@ -666,7 +666,11 @@ export function buildMulti(list: MultiDs[], o: MultiOptions): MultiBuilt {
 	const errors: string[] = [];
 	const notes: string[] = [];
 	const entries: Entry[] = [];
-	const ds = list.map((x, i) => ({ ...x, id: ident(x.name) || `ds${i + 1}`, primary: i === 0 }));
+	// id 는 빈 이름용 camelCase(logDb), key 는 설정 접두사용 kebab-case(log-db): @ConfigurationProperties 접두사는 소문자 kebab-case 만 받는다
+	const ds = list.map((x, i) => {
+		const id = ident(x.name) || `ds${i + 1}`;
+		return { ...x, id, key: id.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), primary: i === 0 };
+	});
 	const seen = new Set<string>();
 	for (const d of ds) {
 		if (seen.has(d.id)) errors.push(`이름 ${d.id} 가 겹칩니다.`);
@@ -680,13 +684,13 @@ export function buildMulti(list: MultiDs[], o: MultiOptions): MultiBuilt {
 		for (let i = 0; i < pk.length; i++) for (let j = 0; j < pk.length; j++) if (i !== j && pk[i] && (pk[j] === pk[i] || pk[j].startsWith(pk[i] + '.'))) errors.push(`패키지 ${pk[j]} 가 ${pk[i]} 안에 있습니다: 리포지토리가 두 EntityManagerFactory 에 같이 잡힙니다.`);
 	}
 	for (const d of ds) {
-		const p = `app.datasource.${d.id}`;
+		const p = `app.datasource.${d.key}`;
 		entries.push({ key: `${p}.url`, value: d.url.trim() });
 		entries.push({ key: `${p}.username`, value: d.username });
 		entries.push({ key: `${p}.password`, value: d.password });
 		const drv = driverOf(d.url);
 		if (drv) entries.push({ key: `${p}.driver-class-name`, value: drv });
-		entries.push({ key: `${p}.configuration.pool-name`, value: `${d.id}-pool` });
+		entries.push({ key: `${p}.configuration.pool-name`, value: `${d.key}-pool` });
 		if (d.maxPool.trim()) entries.push({ key: `${p}.configuration.maximum-pool-size`, value: d.maxPool.trim() });
 	}
 	const im = bootImports(o.boot);
@@ -705,11 +709,11 @@ export function buildMulti(list: MultiDs[], o: MultiOptions): MultiBuilt {
 				const P = d.primary ? (k ? '\t@Primary\n' : '\t@Primary\n') : '';
 				const head = `\t// ── ${d.id}${d.primary ? ' (@Primary: 이름 없이 주입하면 이것)' : ` (@Qualifier("${d.id}DataSource") 로 주입)`} ──\n`;
 				const props = k
-					? `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.id}")\n\tfun ${d.id}DataSourceProperties() = DataSourceProperties()\n`
-					: `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.id}")\n\tpublic DataSourceProperties ${d.id}DataSourceProperties() {\n\t\treturn new DataSourceProperties();\n\t}\n`;
+					? `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.key}")\n\tfun ${d.id}DataSourceProperties() = DataSourceProperties()\n`
+					: `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.key}")\n\tpublic DataSourceProperties ${d.id}DataSourceProperties() {\n\t\treturn new DataSourceProperties();\n\t}\n`;
 				const dsb = k
-					? `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.id}.configuration")\n\tfun ${d.id}DataSource(@Qualifier("${d.id}DataSourceProperties") properties: DataSourceProperties): HikariDataSource =\n\t\tproperties.initializeDataSourceBuilder().type(HikariDataSource::class.java).build()\n`
-					: `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.id}.configuration")\n\tpublic HikariDataSource ${d.id}DataSource(@Qualifier("${d.id}DataSourceProperties") DataSourceProperties properties) {\n\t\treturn properties.initializeDataSourceBuilder().type(HikariDataSource.class).build();\n\t}\n`;
+					? `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.key}.configuration")\n\tfun ${d.id}DataSource(@Qualifier("${d.id}DataSourceProperties") properties: DataSourceProperties): HikariDataSource =\n\t\tproperties.initializeDataSourceBuilder().type(HikariDataSource::class.java).build()\n`
+					: `\t@Bean\n${P}\t@ConfigurationProperties("app.datasource.${d.key}.configuration")\n\tpublic HikariDataSource ${d.id}DataSource(@Qualifier("${d.id}DataSourceProperties") DataSourceProperties properties) {\n\t\treturn properties.initializeDataSourceBuilder().type(HikariDataSource.class).build();\n\t}\n`;
 				let jdbc = '';
 				if (!o.jpa)
 					jdbc = k

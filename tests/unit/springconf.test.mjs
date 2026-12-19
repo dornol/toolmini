@@ -146,7 +146,16 @@ it('다중 DataSource: app.datasource.<이름> 키와 설정 클래스', () => {
 	assert.deepEqual(r.errors, []);
 	const keys = r.entries.map((e) => `${e.key}=${e.value}`);
 	assert.ok(keys.includes('app.datasource.order.driver-class-name=org.postgresql.Driver'));
-	assert.ok(keys.includes('app.datasource.logDb.driver-class-name=com.mysql.cj.jdbc.Driver'));
+	assert.ok(keys.includes('app.datasource.log-db.driver-class-name=com.mysql.cj.jdbc.Driver'));
+	// @ConfigurationProperties 접두사는 소문자 kebab-case 여야 한다 (logDb 면 InvalidConfigurationPropertyNameException) — 빈 이름은 camelCase
+	for (const lang of ['java', 'kotlin']) {
+		const code = S.buildMulti(multiList, { boot: '4', lang, jpa: true, configPkg: 'x' }).files.map((f) => f.code).join('\n');
+		const prefixes = [...code.matchAll(/@ConfigurationProperties\("([^"]+)"\)/g)].map((m) => m[1]);
+		assert.deepEqual(prefixes, ['app.datasource.order', 'app.datasource.order.configuration', 'app.datasource.log-db', 'app.datasource.log-db.configuration'], lang);
+		for (const pfx of prefixes) assert.match(pfx, /^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/);
+		assert.match(code, /logDbDataSource/);
+	}
+	for (const pfx of new Set(r.entries.map((e) => e.key.split('.').slice(0, 3).join('.')))) assert.match(pfx, /^app\.datasource\.[a-z0-9-]+$/);
 	assert.ok(keys.includes('app.datasource.order.configuration.maximum-pool-size=20'));
 	assert.deepEqual(r.files.map((f) => f.name), ['DataSourceConfig.java', 'OrderJpaConfig.java', 'LogDbJpaConfig.java']);
 	const dsc = r.files[0].code;
