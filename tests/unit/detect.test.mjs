@@ -223,3 +223,14 @@ t('감지가 추천하는 도구는 모두 넘겨받는다 (onHandoff·takeHando
 	});
 	assert.deepEqual(missing, []);
 });
+
+t('JDBC URL·DATABASE_URL·DataSource 설정 → Spring 설정 도우미', () => {
+	const top = (x) => detect(x)[0] ?? {};
+	for (const u of ['jdbc:mysql://localhost:3306/app?useSSL=false', 'jdbc:oracle:thin:@//ora01:1521/ORCLPDB1', 'jdbc:sqlserver://sql01:1433;databaseName=erp', 'jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1', 'postgres://alice:pw@db.example.com:5432/app']) assert.deepEqual([top(u).slug, top(u).target], ['spring-config', 'datasource'], u);
+	// 설정 파일 전체는 YAML·properties 변환이 먼저, 설정 도우미는 뒤에
+	const props = 'spring.datasource.url=jdbc:mysql://db:3306/app\nspring.datasource.username=app\nserver.port=8080';
+	assert.equal(top(props).slug, 'yaml');
+	assert.ok(detect(props).some((c) => c.slug === 'spring-config'));
+	assert.ok(detect('spring:\n  datasource:\n    url: jdbc:postgresql://db/app\n').some((c) => c.slug === 'spring-config'));
+	assert.notEqual(top('https://example.com/a').slug, 'spring-config');
+});

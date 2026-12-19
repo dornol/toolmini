@@ -343,6 +343,13 @@ const RULES: Rule[] = [
 		if (MERMAID_START.test(t)) add({ slug: 'md-to-pdf', target: 'mermaid', score: 92, reason: `Mermaid 다이어그램 (${/\w+/.exec(t.replace(/^\s*(%%\{[\s\S]*?\}%%|---\n[\s\S]*?\n---)\s*/, ''))?.[0]})` });
 	},
 
+	// ── Spring DataSource: JDBC URL 한 줄, postgres://·mysql:// URL, spring.datasource.url 이 든 설정 ──
+	({ t, one }, add) => {
+		if (/^["']?jdbc:[a-z0-9]+:\S+$/i.test(one)) add({ slug: 'spring-config', target: 'datasource', score: 92, reason: 'JDBC URL (조각내기·흔한 실수·Spring 설정 만들기)' });
+		else if (/^(postgres(ql)?|mysql|mariadb):\/\/\S+\/\S*$/i.test(one)) add({ slug: 'spring-config', target: 'datasource', score: 88, reason: `${one.split(':')[0]}:// URL (jdbc: URL 과 username·password 로 바꾸기)` });
+		else if (/^\s*(spring\.datasource\.url\s*[=:]|SPRING_DATASOURCE_URL\s*[=:])\s*\S/m.test(t.slice(0, 20000)) || (/^\s+url:\s*["']?jdbc:/m.test(t.slice(0, 20000)) && /^\s*datasource:\s*$/m.test(t.slice(0, 20000))))
+			add({ slug: 'spring-config', target: 'datasource', score: 58, reason: 'spring.datasource.url 이 든 설정 (JDBC URL 점검)' });
+	},
 	// ── 암호문·바이트·패치·정규식 ──
 	({ t }, add) => {
 		// openssl enc -a 결과는 "Salted__" 가 Base64 로 U2FsdGVkX1 이 된다 (64자마다 줄바꿈)

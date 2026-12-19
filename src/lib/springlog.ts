@@ -474,7 +474,7 @@ export function analyze(text: string): Analysis {
 					'YAML 들여쓰기가 틀려 spring.datasource.url 로 읽히지 않았습니다 (datasource 가 spring 아래에 있는지)',
 					'환경 변수 SPRING_DATASOURCE_URL 이 컨테이너에 전달되지 않았습니다',
 					'DB 가 필요 없는 앱인데 spring-boot-starter-data-jpa·jdbc 가 들어 있다면 의존성을 빼거나 @SpringBootApplication(exclude = DataSourceAutoConfiguration.class)'
-				], [{ label: '실행할 때 넣어 보기', cmd: 'java -jar app.jar --spring.datasource.url=jdbc:postgresql://localhost:5432/app' }], [repLine]);
+				], [{ label: '실행할 때 넣어 보기', cmd: 'java -jar app.jar --spring.datasource.url=jdbc:postgresql://localhost:5432/app' }], [repLine], { slug: 'spring-config', label: 'DataSource 설정·JDBC URL 만들고 점검하기' });
 			}
 		},
 		{
@@ -504,7 +504,7 @@ export function analyze(text: string): Analysis {
 			test: () => {
 				const m = /database "([^"]+)" does not exist/.exec(all) ?? /Unknown database '([^']+)'/.exec(all) ?? /(ORA-12514)[^\n]*/.exec(all) ?? /Cannot open database "([^"]+)"/.exec(all);
 				if (!m) return;
-				return F('data', `데이터베이스 '${m[1]}' 가 없습니다`, [`DB 서버에 접속은 됐고, 그 이름의 데이터베이스(스키마·서비스)가 없음: ${m[0]}`], ['spring.datasource.url 의 DB 이름 오타', '아직 DB 를 만들지 않았습니다 (CREATE DATABASE)', '다른 DB 서버(개발·운영)에 접속했습니다'], [], [lineOf(/does not exist|Unknown database|ORA-12514|Cannot open database/)]);
+				return F('data', `데이터베이스 '${m[1]}' 가 없습니다`, [`DB 서버에 접속은 됐고, 그 이름의 데이터베이스(스키마·서비스)가 없음: ${m[0]}`], ['spring.datasource.url 의 DB 이름 오타', '아직 DB 를 만들지 않았습니다 (CREATE DATABASE)', '다른 DB 서버(개발·운영)에 접속했습니다'], [], [lineOf(/does not exist|Unknown database|ORA-12514|Cannot open database/)], { slug: 'spring-config', label: 'DataSource 설정·JDBC URL 만들고 점검하기' });
 			}
 		},
 		{
@@ -535,7 +535,7 @@ export function analyze(text: string): Analysis {
 									];
 					return F('data', kind === 'dns' ? 'DB 호스트 이름을 찾지 못했습니다' : 'DB 서버에 연결하지 못했습니다', [`${m[0]}`, ...(target ? [`접속하려던 곳: ${target}`] : []), '계정·비밀번호 문제는 아닙니다 (로그인 전에 실패)'], causes, [
 						{ label: '포트가 열려 있는지 (앱이 도는 곳에서)', cmd: `nc -vz ${(target ?? 'db-host:5432').replace(/^jdbc:\w+:(\/\/)?(@)?/, '').replace(/[/?;].*$/, '').replace(':', ' ')}` }
-					], [lineOf(re)]);
+					], [lineOf(re)], { slug: 'spring-config', label: 'DataSource 설정·JDBC URL 만들고 점검하기' });
 				}
 			}
 		},

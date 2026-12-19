@@ -209,3 +209,10 @@ t('가리기: DB 호스트·계정·IP', () => {
 	assert.doesNotMatch(out, /db\.example\.test|10\.1\.2\.3|user "app"/);
 	assert.match(out, /host1\.example/);
 });
+
+t('DB 설정·접속 문제는 Spring 설정 도우미로 이어 준다', () => {
+	for (const f of ['boot3-nodatasource.txt', 'boot3-dbrefused.txt', 'boot3-dbmissing.txt']) {
+		const x = A(f).findings.find((y) => y.stage === 'data');
+		assert.equal(x?.link?.slug, 'spring-config', f);
+	}
+});
