@@ -387,6 +387,10 @@ function diagnose(p: Pod, logs: LogBlock[], extEvents: Event[]): PodReport {
 			else if (code === 0) causes.push(`할 일을 마치고 정상 종료하는 프로그램을 ${p.controlledBy?.startsWith('ReplicaSet') ? 'Deployment' : '계속 도는 워크로드'} 로 돌리고 있습니다. 한 번 돌고 끝나는 작업은 Job·CronJob 으로 만드세요`);
 			else if (code === 137) causes.push('SIGKILL: OOMKilled 표시가 없으면 liveness 실패·terminationGracePeriod 초과·노드 압박입니다');
 			else if (code === 143) causes.push('SIGTERM 을 받고 끝났습니다: liveness 실패·롤링 업데이트·누가 지움');
+			else if (code === 134 || code === 139) {
+				causes.push(`${code === 134 ? 'SIGABRT' : 'SIGSEGV'}: JVM 이면 크래시 로그 hs_err_pid<pid>.log 가 작업 폴더나 /tmp 에 남습니다(재시작하면 사라지므로 -XX:ErrorFile 로 볼륨에). 그 파일을 JVM 크래시 로그 분석에 넣어 보세요`);
+				link = { slug: 'hserr', label: 'JVM 크래시 로그 (hs_err) 분석' };
+			}
 			if (/APPLICATION FAILED TO START|Application run failed/.test(logText)) {
 				const desc = /Description:\s*\n+([\s\S]*?)\n\s*\n/.exec(logText)?.[1]?.trim();
 				causes.unshift(`Spring Boot 가 시작에 실패했습니다${desc ? `: ${desc.split('\n')[0].slice(0, 200)}` : ''}. 로그 전체를 시작 로그 분석기에 넣어 보세요`);

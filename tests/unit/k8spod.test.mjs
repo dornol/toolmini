@@ -87,3 +87,10 @@ it('단위 변환과 가리기', () => {
 	assert.doesNotMatch(out, /10\.42\.0\.12|172\.17\.0\.2|node-1\/|registry\.example\.test/);
 	assert.match(out, /192\.0\.2\.\d/);
 });
+
+it('종료 코드 139·134: JVM 크래시 로그(hs_err) 도구로 안내', () => {
+	const src = fs.readFileSync(F + 'crashloop.txt', 'utf8').replace(/Exit Code:\s+1\b/, 'Exit Code:    139');
+	const r = analyze(src).pods[0];
+	assert.match(causes(r), /SIGSEGV: JVM 이면 크래시 로그 hs_err_pid<pid>\.log/);
+	assert.ok(r.findings.some((f) => f.link?.slug === 'hserr' || /hs_err/.test(f.causes.join(' '))));
+});

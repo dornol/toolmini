@@ -306,6 +306,8 @@ const RULES: Rule[] = [
 		else if (count(lines, /^\s*\d+:\s+\d+\s+\d+\s+[\w$.[;]+/, 500) >= 5) add({ slug: 'heap-histo', score: 85, reason: '힙 히스토그램 형식의 줄' });
 	},
 	({ t }, add) => {
+		// JVM 크래시 로그 (hs_err_pid*.log)
+		if (/^#\s+(A fatal error has been detected by the Java Runtime Environment|There is insufficient memory for the Java Runtime Environment to continue)/m.test(t)) add({ slug: 'hserr', score: 98, reason: 'JVM 크래시 로그 (hs_err_pid)' });
 		// Windows 크래시 기록 (.dmp 파일은 도구 화면에서 직접 넣는다)
 		if (/(Faulting application name|오류 있는 응용 프로그램 이름|오류 응용 프로그램 이름)\s*:/i.test(t) && /(Exception code|예외 코드)\s*:/i.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 Application Error (1000)', note: '크래시 기록 풀기' });
 		else if (/^(Application|응용 프로그램)\s*:\s*\S+/m.test(t) && /^(Exception Info|예외 정보)\s*:/m.test(t)) add({ slug: 'dmp', target: 'text', score: 97, reason: '이벤트 뷰어 .NET Runtime (1026)', note: '크래시 기록 풀기' });
