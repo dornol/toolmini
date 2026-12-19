@@ -182,3 +182,44 @@ t('새 도구: 메트릭·락·nginx 읽기·CORS·Boot 업그레이드·날짜 
 	assert.ok(detect(ddl).some((c) => c.slug === 'codegen' && c.target === 'erd'));
 	assert.equal(detect(ddl)[0].target, 'ddl');
 });
+
+t('암호문·바이트·패치·정규식', () => {
+	const top = (x) => detect(x)[0] ?? {};
+	const pair = (x) => [top(x).slug, top(x).target];
+	// openssl enc -aes-256-cbc -pbkdf2 -a (64자마다 줄바꿈해도)
+	const ossl = 'U2FsdGVkX1+3q1yXw0f5kE2m8Zb7oQ9uYp4rT6sV1aBcDeFgHiJkLmNoPqRsTuVw\nXyZ0123456789abcdefg==';
+	assert.deepEqual(pair(ossl), ['aes', 'openssl']);
+	assert.deepEqual(pair(ossl.replace('\n', '')), ['aes', 'openssl']);
+	assert.notEqual(top('SGVsbG8sIHdvcmxkISDslYjrhZXtlZjshLjsmpQ=').slug, 'aes');
+	// 바이트
+	assert.deepEqual(pair('new byte[] {-20, -107, -120, -21, -123, -107}'), ['bytes', 'bytes']);
+	assert.deepEqual(pair('private static final byte[] MAGIC = {0x50, 0x4b, 3, 4};'), ['bytes', 'bytes']);
+	assert.deepEqual(pair('\\xec\\x95\\x88\\xeb\\x85\\x95'), ['bytes', 'bytes']);
+	assert.deepEqual(pair('[-20, -107, -120, 72, 105]'), ['bytes', 'bytes']);
+	assert.equal(top('[1, 2, 3, 4]').slug, 'json'); // 음수 없는 숫자 배열은 JSON 이 먼저
+	assert.ok(detect('[1, 2, 3, 4]').some((c) => c.slug === 'bytes'));
+	assert.ok(!detect('[1, 2, 300, 4]').some((c) => c.slug === 'bytes'));
+	assert.equal(top('08 96 01 12 07 74 65 73 74 69 6e 67').slug, 'protobuf');
+	assert.ok(detect('08 96 01 12 07 74 65 73 74 69 6e 67').some((c) => c.slug === 'bytes'));
+	// unified diff · git diff (Dockerfile 을 고친 패치라도 diff 가 먼저)
+	const gitDiff = 'diff --git a/Dockerfile b/Dockerfile\nindex 1111111..2222222 100644\n--- a/Dockerfile\n+++ b/Dockerfile\n@@ -1,3 +1,3 @@\n-FROM eclipse-temurin:17-jre\n+FROM eclipse-temurin:21-jre\n WORKDIR /app\n COPY app.jar .\n';
+	assert.deepEqual(pair(gitDiff), ['diff', 'patch']);
+	assert.deepEqual(pair('--- a.txt\n+++ b.txt\n@@ -1 +1 @@\n-old\n+new\n'), ['diff', 'patch']);
+	assert.ok(!detect('--- 회의록 ---\n+++ 추가 +++\n').some((c) => c.slug === 'diff'));
+	// 정규식 리터럴
+	assert.equal(top('/^\\d{3}-\\d{4}$/g').slug, 'regex');
+	assert.equal(top('Pattern p = Pattern.compile("^[A-Z]{2}\\\\d+$", Pattern.CASE_INSENSITIVE);').slug, 'regex');
+	assert.equal(top('re.compile(r"(\\w+)@(\\w+)\\.com", re.I)').slug, 'regex');
+	for (const x of ['/usr/local/bin/', '/api/', '/home/user']) assert.notEqual(top(x).slug, 'regex', x);
+});
+
+t('감지가 추천하는 도구는 모두 넘겨받는다 (onHandoff·takeHandoff)', () => {
+	const src = fs.readFileSync(new URL('../../src/lib/detect.ts', import.meta.url), 'utf8');
+	const routes = new URL('../../src/routes/', import.meta.url).pathname;
+	const slugs = [...new Set([...src.matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]))];
+	const missing = slugs.filter((s) => {
+		const f = path.join(routes, s, '+page.svelte');
+		return !fs.existsSync(f) || !new RegExp(`(onHandoff|takeHandoff)\\('${s}'`).test(fs.readFileSync(f, 'utf8'));
+	});
+	assert.deepEqual(missing, []);
+});

@@ -1,5 +1,5 @@
 /** 텍스트 / JSON diff 모델 (렌더링은 컴포넌트에서) */
-import { diffLines, diffWordsWithSpace, diffChars, createTwoFilesPatch } from 'diff';
+import { diffLines, diffWordsWithSpace, diffChars, createTwoFilesPatch, parsePatch } from 'diff';
 
 export type Part = { value: string; changed: boolean };
 export type Cell = { no: number; text: string; parts?: Part[] } | null;
@@ -122,6 +122,36 @@ export function foldRows(rows: Row[], context = 3): Block[] {
 
 export function unifiedPatch(a: string, b: string, nameA = 'a', nameB = 'b', context = 3): string {
 	return createTwoFilesPatch(nameA, nameB, a, b, undefined, undefined, { context });
+}
+
+/**
+ * unified diff(git diff·diff -u) → 왼쪽(옛)·오른쪽(새) 글. 패치에 든 줄만 있으므로 hunk 사이는 `@@ … @@` 줄로,
+ * 파일이 여럿이면 `=== 파일 이름` 줄로 양쪽에 똑같이 표시한다. 패치로 읽지 못하면 던진다.
+ */
+export function patchSides(patch: string): { left: string; right: string; files: number; hunks: number } {
+	const files = parsePatch(patch.replace(/\r\n?/g, '\n')).filter((f) => f.hunks.length);
+	if (!files.length) throw new Error('hunk(@@ … @@) 가 없습니다');
+	const L: string[] = [];
+	const R: string[] = [];
+	const both = (x: string) => (L.push(x), R.push(x));
+	let hunks = 0;
+	for (const f of files) {
+		if (files.length > 1) {
+			const name = f.newFileName && f.newFileName !== '/dev/null' ? f.newFileName : (f.oldFileName ?? '');
+			both(`=== ${name.replace(/^[ab]\//, '')}`);
+		}
+		for (const h of f.hunks) {
+			hunks++;
+			if (f.hunks.length > 1) both(`@@ -${h.oldStart},${h.oldLines} +${h.newStart},${h.newLines} @@`);
+			for (const line of h.lines) {
+				const body = line.slice(1);
+				if (line[0] === '-') L.push(body);
+				else if (line[0] === '+') R.push(body);
+				else if (line[0] !== '\\') both(body); // '\ No newline at end of file' 은 뺀다
+			}
+		}
+	}
+	return { left: L.join('\n'), right: R.join('\n'), files: files.length, hunks };
 }
 
 // ── JSON ─────────────────────────────────────

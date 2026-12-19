@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import { untrack } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { MODES, KDFS, OPENSSL_DEFAULT_ITER, TAG_LEN, modeInfo, encrypt, decrypt, opensslEncrypt, opensslDecrypt, opensslCommand, type Mode, type OsslMode, type Kdf } from '#lib/aes.js';
@@ -179,6 +180,13 @@
 		else oCipher = oOut;
 		dir = 'dec';
 	}
+
+	// 홈 화면에서 넘긴 openssl enc 암호문 (U2FsdGVkX1…) → 비밀번호만 넣으면 풀리게
+	onHandoff('aes', (h) => {
+		tab = 'openssl';
+		dir = 'dec';
+		oCipher = h.text.trim();
+	});
 </script>
 
 {#snippet plainView(b: Uint8Array)}

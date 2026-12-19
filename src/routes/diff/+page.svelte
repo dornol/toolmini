@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DiffView from '#lib/DiffView.svelte';
-	import { textDiff, unifiedPatch, jsonDiff, parseJson, canonical, type JsonChange } from '#lib/diff.js';
+	import { textDiff, unifiedPatch, patchSides, jsonDiff, parseJson, canonical, type JsonChange } from '#lib/diff.js';
 
 	let tab = $state<'text' | 'json'>('text');
 
@@ -94,6 +95,18 @@ features:
 		if (tab === 'text') [left, right] = [right, left];
 		else [jLeft, jRight] = [jRight, jLeft];
 	}
+
+	// 홈 화면에서 넘긴 unified diff → 옛·새 글로 나눠 나란히
+	onHandoff('diff', (h) => {
+		tab = 'text';
+		mode = 'split';
+		try {
+			({ left, right } = patchSides(h.text));
+		} catch {
+			left = h.text;
+			right = '';
+		}
+	});
 </script>
 
 <h1 class="page-title">Diff</h1>

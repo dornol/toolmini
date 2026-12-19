@@ -142,6 +142,14 @@ export function formatFloat(v: number, bits: 32 | 64): string {
 
 export type ByteFormat = 'hex' | 'base64' | 'array';
 
+/** 붙여 넣은 바이트 표기 추정: 배열(byte[]·리스트) / 16진수(0x·\\x 여러 번 포함) / 그 밖은 Base64 */
+export function detectByteFormat(s: string): ByteFormat {
+	const t = s.trim();
+	if (/^(new\s+byte|[[{(])/.test(t) || JAVA_DECL.test(t) || (/-\d|\d,\s*\d/.test(t) && !/[a-fA-F]/.test(t.replace(/0x/gi, '')))) return 'array';
+	if (/^[0-9a-fA-F\s:,]*$/.test(t.replace(/0x|\\x/gi, ''))) return 'hex';
+	return 'base64';
+}
+
 /** "48 65 6c", "0x48,0x65", "48:65:6C", "\\x48\\x65" 모두 허용 */
 export function parseHex(s: string): Uint8Array {
 	const clean = s.replace(/0[xX]|\\x/g, '').replace(/[\s:,;-]/g, '');
@@ -152,10 +160,14 @@ export function parseHex(s: string): Uint8Array {
 	return out;
 }
 
+/** `private static final byte[] KEY = ` 같은 Java 선언 앞부분 */
+const JAVA_DECL = /^((private|public|protected|static|final)\s+)*byte\s*\[\s*\]\s*\w+\s*=\s*/;
+
 /** Java byte[] / C 배열 / Python 리스트: {-1, 0x7f, 12} [72, 101] — 부호 있는 값 허용 */
 export function parseByteArray(s: string): Uint8Array {
 	const body = s
 		.trim()
+		.replace(JAVA_DECL, '')
 		.replace(/^new\s+byte\s*\[\s*\]\s*/, '')
 		.replace(/^[[{(]|[\]})];?$/g, '')
 		.replace(/\(byte\)\s*/g, '');

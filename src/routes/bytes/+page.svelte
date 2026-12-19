@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { resolve } from '$app/paths';
 	import {
@@ -13,6 +14,7 @@
 		formatFloat,
 		parseBigInt,
 		parseBytes,
+		detectByteFormat,
 		toHex,
 		toBinary,
 		toJavaArray,
@@ -56,14 +58,7 @@
 		return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
 	}
 
-	function detectFormat(s: string): ByteFormat {
-		const t = s.trim();
-		if (/^(new\s+byte|[[{(])/.test(t) || /-\d|\d,\s*\d/.test(t) && !/[a-fA-F]/.test(t.replace(/0x/gi, ''))) return 'array';
-		if (/^(0x|\\x)?[0-9a-fA-F\s:,]*$/.test(t)) return 'hex';
-		return 'base64';
-	}
-
-	let detectedFmt = $derived(bytesFmt === 'auto' ? detectFormat(bytesValue) : bytesFmt);
+	let detectedFmt = $derived(bytesFmt === 'auto' ? detectByteFormat(bytesValue) : bytesFmt);
 
 	let result = $derived.by((): { ok: true; bytes: Uint8Array; note?: string } | { ok: false; error: string } => {
 		try {
@@ -187,6 +182,13 @@
 		{ id: 'bytes', label: '바이트 → 해석' }
 	];
 	let showEndian = $derived(kind === 'int' || kind === 'float' || kind === 'time');
+
+	// 홈 화면에서 넘긴 byte[]·\x..·16진수 → 바이트 해석
+	onHandoff('bytes', (h) => {
+		kind = 'bytes';
+		bytesFmt = 'auto';
+		bytesValue = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">바이트 변환</h1>

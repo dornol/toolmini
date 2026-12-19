@@ -4,6 +4,7 @@
 // 민감정보 찾기(redact.ts)는 의존성 없는 정규식 모음이라 같이 불러도 가볍다.
 import { findAll, KINDS, type Kind } from './redact.js';
 import { MERMAID_START } from './mermaid.js';
+import { parseRegexLiteral } from './regexlit.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
 
@@ -107,7 +108,10 @@ const RULES: Rule[] = [
 			add({ slug: 'base64', score: 65, reason: 'Base64 글자만 있고 길이가 4의 배수' });
 			add({ slug: 'protobuf', score: 35, reason: 'Base64 로 된 바이너리라면 Protobuf 일 수도' });
 		} else if (/^[A-Za-z0-9_-]+$/.test(s) && /[_-]/.test(s) && s.length >= 20 && /[A-Z]/.test(s) && /[a-z]/.test(s)) add({ slug: 'base64', score: 50, reason: 'URL-safe Base64 로 보임' });
-		else if (/^(0x)?([0-9a-f]{2}[\s:]?){8,}$/i.test(t.trim().replace(/\n/g, ' ')) && !/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$|^[0-9a-f]{128}$/i.test(s)) add({ slug: 'protobuf', score: 55, reason: '16진수 바이트 (Protobuf 메시지 풀기)' });
+		else if (/^(0x)?([0-9a-f]{2}[\s:]?){8,}$/i.test(t.trim().replace(/\n/g, ' ')) && !/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$|^[0-9a-f]{128}$/i.test(s)) {
+			add({ slug: 'protobuf', score: 55, reason: '16진수 바이트 (Protobuf 메시지 풀기)' });
+			add({ slug: 'bytes', target: 'bytes', score: 50, reason: '16진수 바이트 (문자열·정수로 해석)', note: '바이트 해석' });
+		}
 		if (/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$|^[0-9a-f]{128}$/i.test(s)) add({ slug: 'hash', score: 55, reason: `16진수 ${s.length}자 (${s.length === 32 ? 'MD5' : s.length === 40 ? 'SHA-1' : s.length === 64 ? 'SHA-256' : 'SHA-512'} 해시와 비교)` });
 	},
 	({ t }, add) => {
@@ -337,6 +341,41 @@ const RULES: Rule[] = [
 	// ── Mermaid 다이어그램 코드 ──
 	({ t }, add) => {
 		if (MERMAID_START.test(t)) add({ slug: 'md-to-pdf', target: 'mermaid', score: 92, reason: `Mermaid 다이어그램 (${/\w+/.exec(t.replace(/^\s*(%%\{[\s\S]*?\}%%|---\n[\s\S]*?\n---)\s*/, ''))?.[0]})` });
+	},
+
+	// ── 암호문·바이트·패치·정규식 ──
+	({ t }, add) => {
+		// openssl enc -a 결과는 "Salted__" 가 Base64 로 U2FsdGVkX1 이 된다 (64자마다 줄바꿈)
+		const s = t.replace(/\s+/g, '');
+		if (s.length >= 32 && /^U2FsdGVkX1[A-Za-z0-9+/]+={0,2}$/.test(s)) add({ slug: 'aes', target: 'openssl', score: 95, reason: 'U2FsdGVkX1 로 시작하는 Base64 (openssl enc 암호문, Salted__ 헤더)', note: 'openssl 복호화' });
+	},
+	({ t, one }, add) => {
+		const s = (one || t).trim();
+		if (s.length > 20000) return;
+		if (/^((private|public|protected|static|final)\s+)*byte\s*\[\s*\]\s*\w+\s*=\s*(new\s+byte\s*\[\s*\]\s*)?\{[^}]*\}\s*;?$/.test(s) || /^new\s+byte\s*\[\s*\]\s*\{[^}]*\}\s*;?$/.test(s)) {
+			add({ slug: 'bytes', target: 'bytes', score: 93, reason: 'Java byte[] 리터럴 (글자·정수로 해석)', note: '바이트 해석' });
+			return;
+		}
+		if (/^(\\x[0-9a-f]{2}){4,}$/i.test(s)) {
+			add({ slug: 'bytes', target: 'bytes', score: 90, reason: '\\x.. 로 이스케이프한 바이트', note: '바이트 해석' });
+			return;
+		}
+		const list = /^[[{(]\s*(-?\d{1,3}(\s*,\s*-?\d{1,3}){3,})\s*,?\s*[\]})]$/.exec(s);
+		if (!list) return;
+		const nums = list[1].split(',').map(Number);
+		if (!nums.every((n) => n >= -128 && n <= 255)) return;
+		if (nums.some((n) => n < 0)) add({ slug: 'bytes', target: 'bytes', score: 85, reason: `음수가 섞인 바이트 목록 ${nums.length}개 (Java byte·부호 있는 값)`, note: '바이트 해석' });
+		else add({ slug: 'bytes', target: 'bytes', score: 50, reason: `0~255 숫자 목록 ${nums.length}개 (바이트로 해석)`, note: '바이트 해석' });
+	},
+	({ t, lines }, add) => {
+		const hunks = count(lines, /^@@ -\d+(,\d+)? \+\d+(,\d+)? @@/, 5000);
+		if (!hunks) return;
+		const git = /^diff --git /m.test(t);
+		if (git || (/^--- \S/m.test(t) && /^\+\+\+ \S/m.test(t))) add({ slug: 'diff', target: 'patch', score: 95, reason: `${git ? 'git diff' : 'unified diff'} (hunk ${hunks}개, 옛·새 나란히 보기)`, note: '나란히 보기' });
+	},
+	({ one }, add) => {
+		const r = one && parseRegexLiteral(one);
+		if (r) add({ slug: 'regex', score: r.from === 'js' ? 85 : 88, reason: r.from === 'js' ? '/…/플래그 정규식 리터럴 (테스트)' : r.from === 'java' ? 'Pattern.compile("…") (Java 문자열 escape 풀어 테스트)' : "re.…(r'…') Python 정규식 (테스트)" });
 	},
 
 	// ── 민감정보: 다른 도구 추천과 함께 낮은 점수로 "보내기 전에 가리기"를 덧붙인다 ──

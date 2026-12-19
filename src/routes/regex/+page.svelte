@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
+	import { parseRegexLiteral } from '#lib/regexlit.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import type { Req, Res, Match } from './regex.worker';
@@ -120,6 +122,13 @@ https://example.com/docs?id=42`);
 	]);
 
 	const COLORS = ['bg-primary/25', 'bg-secondary/25'];
+
+	// 홈 화면에서 넘긴 /…/flags·Pattern.compile("…")·re.compile(r"…")
+	onHandoff('regex', (h) => {
+		const r = parseRegexLiteral(h.text);
+		pattern = r ? r.pattern : h.text.trim();
+		if (r) flags = [...new Set(r.flags)].filter((f) => FLAGS.some((x) => x.f === f)).join('');
+	});
 </script>
 
 <h1 class="page-title">정규식 테스터</h1>

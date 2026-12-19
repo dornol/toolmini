@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jar.js';
@@ -63,6 +64,11 @@
 	const javaBadge = (m?: number) => (m ? javaOfMajor(m).replace('Java ', '') : '');
 	const libName = (l: Lib) => (l.group ? `${l.group}:${l.artifact}` : l.artifact);
 	const majorRows = [52, 55, 61, 65, 69, 70, 71];
+
+	// 홈 화면에서 넘긴 UnsupportedClassVersionError 메시지
+	onHandoff('jar', (h) => {
+		errText = h.text.trim();
+	});
 </script>
 
 <h1 class="page-title">JAR · class 검사</h1>
