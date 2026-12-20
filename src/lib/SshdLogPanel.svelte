@@ -16,10 +16,35 @@
 		selLine = null;
 	}
 	const a = $derived(text.trim() && L.isSshdLog(text) ? L.analyze(text) : null);
+	$effect(() => {
+		void text;
+		expand = 'auto';
+	});
 	const mk = $derived(mask && text ? L.makeMasker(text) : (s: string) => s);
 
 	const LEVEL: Record<Finding['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const LEVEL_LABEL: Record<Finding['level'], string> = { error: '문제', warning: '주의', info: '참고', success: '정상' };
+	const LEVEL_BADGE: Record<Finding['level'], string> = { error: 'badge-error', warning: 'badge-warning', info: 'badge-info', success: 'badge-success' };
+	const LEVEL_ORDER: Finding['level'][] = ['error', 'warning', 'info', 'success'];
+	let expand = $state<'auto' | 'all' | 'none'>('auto');
+	const grouped = $derived(
+		a
+			? L.GROUPS.map((g) => {
+					const items = a.findings.filter((f) => f.group === g.id);
+					const count = { error: 0, warning: 0, info: 0, success: 0 };
+					for (const f of items) count[f.level]++;
+					return { ...g, items, count };
+				}).filter((g) => g.items.length)
+			: []
+	);
+	/** 처음 펼칠 것: 찾은 것이 적으면 전부, 많으면 문제 앞쪽 3개와 (문제가 없을 때) 주의 1개 */
+	const autoOpen = $derived.by(() => {
+		const fs = a?.findings ?? [];
+		if (fs.length <= 4) return new Set(fs.filter((f) => f.level !== 'info'));
+		const order = grouped.flatMap((g) => g.items);
+		const errs = order.filter((f) => f.level === 'error').slice(0, 3);
+		return new Set(errs.length ? errs : order.filter((f) => f.level === 'warning').slice(0, 1));
+	});
 	const RESULT: Record<Conn['result'], [string, string]> = { ok: ['성공', 'badge-success'], fail: ['실패', 'badge-error'], dropped: ['차단', 'badge-warning'], probe: ['SSH 아님·확인', 'badge-ghost'], unknown: ['모름', 'badge-ghost'] };
 	const CODE: Record<L.Code, string> = {
 		accepted: '로그인',
@@ -71,6 +96,22 @@
 	});
 </script>
 
+<style>
+	.finding > summary {
+		list-style: none;
+	}
+	.finding > summary::-webkit-details-marker {
+		display: none;
+	}
+	.finding:not([open]) > summary {
+		border-radius: var(--radius-box);
+	}
+	.finding[open] > summary {
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+</style>
+
 <section class="panel rounded-tl-none" aria-labelledby="slog-h">
 	<div class="card-body gap-3">
 		<div class="flex flex-wrap items-center gap-2">
@@ -118,59 +159,76 @@
 
 	<section class="panel" aria-labelledby="slog-dx">
 		<div class="card-body gap-3">
-			<h2 id="slog-dx" class="font-semibold">진단</h2>
-			{#each a.findings as f, i (i)}
-				<div class="rounded-box border-base-300 border">
-					<div role="note" class="alert {LEVEL[f.level]} alert-soft rounded-b-none text-sm">
-						<div class="flex w-full flex-wrap items-baseline gap-2">
-							<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
-							<strong>{mk(f.title)}</strong>
-						</div>
+			<div class="flex flex-wrap items-center gap-2">
+				<h2 id="slog-dx" class="font-semibold">진단</h2>
+				{#if a.findings.length > 3}
+					<div class="join ml-auto" role="group" aria-label="펼치기">
+						<button class="btn btn-xs join-item {expand === 'auto' ? 'btn-active' : ''}" onclick={() => (expand = 'auto')}>중요한 것만 펼침</button>
+						<button class="btn btn-xs join-item {expand === 'all' ? 'btn-active' : ''}" onclick={() => (expand = 'all')}>모두 펼침</button>
+						<button class="btn btn-xs join-item {expand === 'none' ? 'btn-active' : ''}" onclick={() => (expand = 'none')}>모두 접기</button>
 					</div>
-					{#if f.facts.length || f.causes.length || f.checks.length || f.tab}
-						<div class="grid gap-3 p-3 text-sm md:grid-cols-2">
-							{#if f.facts.length}
-								<div>
-									<h3 class="mb-1 text-xs font-semibold">로그에서 확인됨</h3>
-									<ul class="list-disc space-y-0.5 pl-5">
-										{#each f.facts as x, j (j)}<li class="break-words">{mk(x)}</li>{/each}
-									</ul>
-									{#if f.lines.length}
-										<div class="mt-1 flex flex-wrap gap-1">
-											{#each [...new Set(f.lines)].slice(0, 8) as n (n)}<button class="link link-hover text-xs" onclick={() => goLine(n)}>{n}번 줄</button>{/each}
+				{/if}
+			</div>
+			{#each grouped as g (g.id)}
+				<div class="flex flex-col gap-2">
+					<h3 class="flex flex-wrap items-center gap-2 text-sm font-semibold">
+						{g.label}
+						{#each LEVEL_ORDER as lv (lv)}{#if g.count[lv]}<span class="badge badge-xs badge-soft {LEVEL_BADGE[lv]}">{LEVEL_LABEL[lv]} {g.count[lv]}</span>{/if}{/each}
+					</h3>
+					{#each g.items as f, i (i)}
+						<details class="finding rounded-box border-base-300 border" open={expand === 'all' || (expand === 'auto' && autoOpen.has(f))}>
+							<summary class="alert {LEVEL[f.level]} alert-soft cursor-pointer text-sm">
+								<div class="flex w-full flex-wrap items-baseline gap-2">
+									<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
+									<strong>{mk(f.title)}</strong>
+								</div>
+							</summary>
+							{#if f.facts.length || f.causes.length || f.checks.length || f.tab}
+								<div class="grid gap-3 p-3 text-sm md:grid-cols-2">
+									{#if f.facts.length}
+										<div>
+											<h3 class="mb-1 text-xs font-semibold">로그에서 확인됨</h3>
+											<ul class="list-disc space-y-0.5 pl-5">
+												{#each f.facts as x, j (j)}<li class="break-words">{mk(x)}</li>{/each}
+											</ul>
+											{#if f.lines.length}
+												<div class="mt-1 flex flex-wrap gap-1">
+													{#each [...new Set(f.lines)].slice(0, 8) as n (n)}<button class="link link-hover text-xs" onclick={() => goLine(n)}>{n}번 줄</button>{/each}
+												</div>
+											{/if}
+										</div>
+									{/if}
+									{#if f.causes.length}
+										<div>
+											<h3 class="mb-1 text-xs font-semibold">가능한 원인 <span class="text-base-content/60 font-normal">(추정, 가능성 높은 순)</span></h3>
+											<ul class="list-disc space-y-0.5 pl-5">
+												{#each f.causes as x, j (j)}<li>{mk(x)}</li>{/each}
+											</ul>
+										</div>
+									{/if}
+									{#if f.tab && onTab}
+										<div class="md:col-span-2"><button class="btn btn-xs btn-soft" onclick={() => onTab!(f.tab!)}>{TAB_LABEL[f.tab]}</button></div>
+									{/if}
+									{#if f.checks.length}
+										<div class="md:col-span-2">
+											<h3 class="mb-1 text-xs font-semibold">확인해 볼 것</h3>
+											<ul class="space-y-1.5">
+												{#each f.checks as c, j (j)}
+													<li>
+														<div class="text-base-content/70 text-xs">{c.label}</div>
+														<div class="flex items-start gap-2">
+															<code class="bg-base-200 rounded-box min-w-0 flex-1 px-2 py-1 text-xs break-all whitespace-pre-wrap">{mk(c.cmd)}</code>
+															<CopyButton text={mk(c.cmd)} />
+														</div>
+													</li>
+												{/each}
+											</ul>
 										</div>
 									{/if}
 								</div>
 							{/if}
-							{#if f.causes.length}
-								<div>
-									<h3 class="mb-1 text-xs font-semibold">가능한 원인 <span class="text-base-content/60 font-normal">(추정, 가능성 높은 순)</span></h3>
-									<ul class="list-disc space-y-0.5 pl-5">
-										{#each f.causes as x, j (j)}<li>{mk(x)}</li>{/each}
-									</ul>
-								</div>
-							{/if}
-							{#if f.tab && onTab}
-								<div class="md:col-span-2"><button class="btn btn-xs btn-soft" onclick={() => onTab!(f.tab!)}>{TAB_LABEL[f.tab]}</button></div>
-							{/if}
-							{#if f.checks.length}
-								<div class="md:col-span-2">
-									<h3 class="mb-1 text-xs font-semibold">확인해 볼 것</h3>
-									<ul class="space-y-1.5">
-										{#each f.checks as c, j (j)}
-											<li>
-												<div class="text-base-content/70 text-xs">{c.label}</div>
-												<div class="flex items-start gap-2">
-													<code class="bg-base-200 rounded-box min-w-0 flex-1 px-2 py-1 text-xs break-all whitespace-pre-wrap">{mk(c.cmd)}</code>
-													<CopyButton text={mk(c.cmd)} />
-												</div>
-											</li>
-										{/each}
-									</ul>
-								</div>
-							{/if}
-						</div>
-					{/if}
+						</details>
+					{/each}
 				</div>
 			{:else}
 				<p class="text-base-content/70 text-sm">짚을 것이 없습니다.</p>

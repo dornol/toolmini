@@ -62,7 +62,18 @@ export type Finding = {
 	lines: number[];
 	/** 함께 보면 좋은 /ssh 의 다른 탭 */
 	tab?: 'sshd' | 'log' | 'key';
+	/** 화면에서 묶는 갈래 */
+	group: Group;
 };
+
+export type Group = 'start' | 'access' | 'session' | 'attack' | 'ok';
+export const GROUPS: { id: Group; label: string }[] = [
+	{ id: 'start', label: '서버 시작' },
+	{ id: 'access', label: '로그인 거부' },
+	{ id: 'session', label: '로그인 뒤' },
+	{ id: 'attack', label: '공격 · 차단' },
+	{ id: 'ok', label: '정상 · 참고' }
+];
 
 export type Analysis = {
 	lines: LLine[];
@@ -359,6 +370,8 @@ const NOT_ALLOWED: [RegExp, string, string][] = [
 
 export function diagnose(a: Analysis): Finding[] {
 	const out: Finding[] = [];
+	let grp: Group = 'start';
+	const put = (f: Omit<Finding, 'group'>) => void out.push({ ...f, group: grp });
 	const T = (n: number) => a.lines[n - 1]?.msg ?? '';
 	const attackers = new Set(a.ips.filter((s) => s.attacker).map((s) => s.ip));
 	const human = a.conns.filter((c) => !c.ip || !attackers.has(c.ip));
@@ -371,7 +384,7 @@ export function diagnose(a: Analysis): Finding[] {
 	if (binds.length || ev('no-bind').length) {
 		const ports = [...new Set(binds.map((e) => e.detail!.replace(/^.*:(\d+) .*$/, '$1')))];
 		const fatal = ev('no-bind').length > 0;
-		out.push({
+		put({
 			level: fatal ? 'error' : 'warning',
 			title: fatal ? `sshd 가 시작하지 못함: 포트 ${ports.join(', ')} 를 이미 다른 프로그램이 씀` : `sshd 가 포트 ${ports.join(', ')} 일부를 열지 못함 (이미 사용 중)`,
 			facts: [...binds.slice(0, 4).map((e) => T(e.line)), ...(binds.length > 4 ? [`외 ${binds.length - 4}줄`] : []), ...(fatal ? ['Cannot bind any address: 열 수 있는 포트가 하나도 없어 끝났습니다.'] : ['일부 포트는 열려 서버는 떠 있습니다.'])],
@@ -381,15 +394,16 @@ export function diagnose(a: Analysis): Finding[] {
 		});
 	}
 	if (ev('no-hostkey').length)
-		out.push({ level: 'error', title: 'sshd 가 시작하지 못함: 호스트 키가 없음', facts: [...ev('hostkey-load').map((e) => T(e.line)), ...ev('no-hostkey').map((e) => T(e.line))], causes: ['호스트 키 파일(/etc/ssh/ssh_host_*_key)이 지워졌거나 만들어지지 않음 (이미지·템플릿에서 지운 뒤 재생성 안 함)', 'HostKey 경로 오타, 권한(600·root 소유)이 아님'], checks: [{ label: '없는 호스트 키 만들기', cmd: 'sudo ssh-keygen -A' }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: [...ev('hostkey-load'), ...ev('no-hostkey')].map((e) => e.line), tab: 'sshd' });
+		put({ level: 'error', title: 'sshd 가 시작하지 못함: 호스트 키가 없음', facts: [...ev('hostkey-load').map((e) => T(e.line)), ...ev('no-hostkey').map((e) => T(e.line))], causes: ['호스트 키 파일(/etc/ssh/ssh_host_*_key)이 지워졌거나 만들어지지 않음 (이미지·템플릿에서 지운 뒤 재생성 안 함)', 'HostKey 경로 오타, 권한(600·root 소유)이 아님'], checks: [{ label: '없는 호스트 키 만들기', cmd: 'sudo ssh-keygen -A' }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: [...ev('hostkey-load'), ...ev('no-hostkey')].map((e) => e.line), tab: 'sshd' });
 	else if (ev('hostkey-load').length)
-		out.push({ level: 'warning', title: '읽지 못한 호스트 키가 있음', facts: ev('hostkey-load').map((e) => T(e.line)), causes: ['HostKey 에 적은 파일이 없거나 권한이 맞지 않음. 다른 키로는 떠 있지만, 그 형식만 받는 클라이언트는 접속하지 못함'], checks: [{ label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('hostkey-load').map((e) => e.line), tab: 'sshd' });
+		put({ level: 'warning', title: '읽지 못한 호스트 키가 있음', facts: ev('hostkey-load').map((e) => T(e.line)), causes: ['HostKey 에 적은 파일이 없거나 권한이 맞지 않음. 다른 키로는 떠 있지만, 그 형식만 받는 클라이언트는 접속하지 못함'], checks: [{ label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('hostkey-load').map((e) => e.line), tab: 'sshd' });
 	if (ev('bad-option').length || ev('config-term').length)
-		out.push({ level: ev('config-term').length ? 'error' : 'warning', title: ev('config-term').length ? 'sshd 가 시작하지 못함: 설정 파일 오류' : '설정 파일 경고', facts: [...ev('bad-option'), ...ev('config-term')].map((e) => T(e.line)), causes: ['옵션 이름 오타 (Bad configuration option)', 'Match 블록 안에 쓸 수 없는 옵션, 이 버전에서 없어진 옵션'], checks: [{ label: '설정 검사 (고친 뒤 재시작 전에)', cmd: 'sudo sshd -t' }], lines: [...ev('bad-option'), ...ev('config-term')].map((e) => e.line), tab: 'sshd' });
-	if (ev('privsep-dir').length) out.push({ level: 'error', title: 'sshd 가 시작하지 못함: 권한 분리 디렉터리 없음', facts: ev('privsep-dir').map((e) => T(e.line)), causes: ['/run 은 부팅 때 비워지므로 서비스 밖에서(컨테이너·수동) sshd 를 띄우면 없음'], checks: [{ label: '만들기', cmd: `sudo mkdir -p ${ev('privsep-dir')[0].detail} && sudo chmod 755 ${ev('privsep-dir')[0].detail}` }], lines: ev('privsep-dir').map((e) => e.line) });
-	if (ev('unit-fail').length) out.push({ level: 'error', title: 'systemd: ssh 서비스가 실패함', facts: ev('unit-fail').map((e) => T(e.line)), causes: ['바로 앞의 sshd 줄(설정 오류·포트·호스트 키)이 이유입니다'], checks: [{ label: '서비스 로그 전체', cmd: `sudo journalctl -u ${unit} -b --no-pager | tail -50` }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('unit-fail').map((e) => e.line) });
+		put({ level: ev('config-term').length ? 'error' : 'warning', title: ev('config-term').length ? 'sshd 가 시작하지 못함: 설정 파일 오류' : '설정 파일 경고', facts: [...ev('bad-option'), ...ev('config-term')].map((e) => T(e.line)), causes: ['옵션 이름 오타 (Bad configuration option)', 'Match 블록 안에 쓸 수 없는 옵션, 이 버전에서 없어진 옵션'], checks: [{ label: '설정 검사 (고친 뒤 재시작 전에)', cmd: 'sudo sshd -t' }], lines: [...ev('bad-option'), ...ev('config-term')].map((e) => e.line), tab: 'sshd' });
+	if (ev('privsep-dir').length) put({ level: 'error', title: 'sshd 가 시작하지 못함: 권한 분리 디렉터리 없음', facts: ev('privsep-dir').map((e) => T(e.line)), causes: ['/run 은 부팅 때 비워지므로 서비스 밖에서(컨테이너·수동) sshd 를 띄우면 없음'], checks: [{ label: '만들기', cmd: `sudo mkdir -p ${ev('privsep-dir')[0].detail} && sudo chmod 755 ${ev('privsep-dir')[0].detail}` }], lines: ev('privsep-dir').map((e) => e.line) });
+	if (ev('unit-fail').length) put({ level: 'error', title: 'systemd: ssh 서비스가 실패함', facts: ev('unit-fail').map((e) => T(e.line)), causes: ['바로 앞의 sshd 줄(설정 오류·포트·호스트 키)이 이유입니다'], checks: [{ label: '서비스 로그 전체', cmd: `sudo journalctl -u ${unit} -b --no-pager | tail -50` }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('unit-fail').map((e) => e.line) });
 
 	// ── 로그인은 됐지만 그 뒤에 끊김·거부 (chroot, 포워딩)
+	grp = 'session';
 	const by = (code: Code, list = a.conns) => list.flatMap((c) => c.reasons.filter((r) => r.code === code).map((r) => ({ c, r })));
 	const groupBy = <T>(xs: T[], k: (x: T) => string) => {
 		const m = new Map<string, T[]>();
@@ -401,34 +415,35 @@ export function diagnose(a: Analysis): Finding[] {
 	for (const g of groupBy(by('chroot'), (x) => x.r.detail!)) {
 		const dir = g[0].r.detail!;
 		const u = users(g);
-		out.push({ level: 'error', title: `${u.join(', ') || '계정'}: 로그인 직후 끊김 — chroot 디렉터리 ${dir} 의 소유·권한`, facts: [`인증은 성공했지만(Accepted) 세션을 열 때 ${T(g[0].r.line)}`, 'SFTP 클라이언트에는 "Connection closed"·"Broken pipe" 처럼만 보입니다.'], causes: [`ChrootDirectory(${dir})와 그 위의 모든 디렉터리는 root 소유이고 그룹·다른 사용자가 쓸 수 없어야 함 (755). 사용자 소유로 만든 경우가 가장 흔함`, '사용자가 쓸 곳은 그 안에 하위 디렉터리를 만들어 사용자 소유로'], checks: [{ label: '경로의 소유·권한', cmd: `namei -l ${dir}` }, { label: '고치기', cmd: `sudo chown root:root ${dir} && sudo chmod 755 ${dir} && sudo mkdir -p ${dir}/upload && sudo chown ${u[0] ?? 'USER'}: ${dir}/upload` }], lines: [...g.map((x) => x.c.lines[0]), ...lns(g)], tab: 'sshd' });
+		put({ level: 'error', title: `${u.join(', ') || '계정'}: 로그인 직후 끊김 — chroot 디렉터리 ${dir} 의 소유·권한`, facts: [`인증은 성공했지만(Accepted) 세션을 열 때 ${T(g[0].r.line)}`, 'SFTP 클라이언트에는 "Connection closed"·"Broken pipe" 처럼만 보입니다.'], causes: [`ChrootDirectory(${dir})와 그 위의 모든 디렉터리는 root 소유이고 그룹·다른 사용자가 쓸 수 없어야 함 (755). 사용자 소유로 만든 경우가 가장 흔함`, '사용자가 쓸 곳은 그 안에 하위 디렉터리를 만들어 사용자 소유로'], checks: [{ label: '경로의 소유·권한', cmd: `namei -l ${dir}` }, { label: '고치기', cmd: `sudo chown root:root ${dir} && sudo chmod 755 ${dir} && sudo mkdir -p ${dir}/upload && sudo chown ${u[0] ?? 'USER'}: ${dir}/upload` }], lines: [...g.map((x) => x.c.lines[0]), ...lns(g)], tab: 'sshd' });
 	}
 	for (const g of groupBy(by('fwd-refused'), (x) => `${x.c.user}`)) {
 		const [kind, d] = g[0].r.detail!.split('|');
 		const t = /target (\S+) port (\d+)/.exec(d);
-		out.push({ level: 'warning', title: `${g[0].c.user ?? '계정'}: ${kind === 'local' ? '-L·-D' : '-R'} 포워딩을 서버 설정이 막음 (${g.length}건)`, facts: [T(g[0].r.line), '로그인은 정상이고, 터널로 들어온 연결만 거부됩니다. 클라이언트에는 "administratively prohibited" 로 보입니다.'], causes: [`이 계정에 적용되는 AllowTcpForwarding 이 no${kind === 'local' ? ' 또는 remote' : ' 또는 local'} (Alpine 기본 no), DisableForwarding yes`, 'authorized_keys 의 restrict·no-port-forwarding'], checks: [{ label: '이 계정에 실제 적용되는 값', cmd: `${sshdT(g[0].c.user ?? 'USER', g[0].c.ip)} | grep -Ei 'allowtcpforwarding|disableforwarding|permitopen'` }], lines: lns(g), tab: 'sshd' });
+		put({ level: 'warning', title: `${g[0].c.user ?? '계정'}: ${kind === 'local' ? '-L·-D' : '-R'} 포워딩을 서버 설정이 막음 (${g.length}건)`, facts: [T(g[0].r.line), '로그인은 정상이고, 터널로 들어온 연결만 거부됩니다. 클라이언트에는 "administratively prohibited" 로 보입니다.'], causes: [`이 계정에 적용되는 AllowTcpForwarding 이 no${kind === 'local' ? ' 또는 remote' : ' 또는 local'} (Alpine 기본 no), DisableForwarding yes`, 'authorized_keys 의 restrict·no-port-forwarding'], checks: [{ label: '이 계정에 실제 적용되는 값', cmd: `${sshdT(g[0].c.user ?? 'USER', g[0].c.ip)} | grep -Ei 'allowtcpforwarding|disableforwarding|permitopen'` }], lines: lns(g), tab: 'sshd' });
 		void t;
 	}
 	for (const g of groupBy(by('fwd-denied'), (x) => `${x.c.user}`)) {
 		const dests = [...new Set(g.map((x) => x.r.detail))];
-		out.push({ level: 'warning', title: `${g[0].c.user ?? '계정'}: 터널 목적지 ${dests.join(', ')} 를 PermitOpen 이 막음`, facts: [T(g[0].r.line), '포워딩 자체는 허용되지만 목적지가 PermitOpen 목록에 없습니다.'], causes: ['PermitOpen(또는 authorized_keys 의 permitopen="…")에 그 호스트:포트가 없음. 이름과 IP 는 따로 비교하므로 클라이언트가 적은 그대로 넣어야 함'], checks: [{ label: '이 계정에 실제 적용되는 값', cmd: `${sshdT(g[0].c.user ?? 'USER', g[0].c.ip)} | grep -i permitopen` }], lines: lns(g), tab: 'sshd' });
+		put({ level: 'warning', title: `${g[0].c.user ?? '계정'}: 터널 목적지 ${dests.join(', ')} 를 PermitOpen 이 막음`, facts: [T(g[0].r.line), '포워딩 자체는 허용되지만 목적지가 PermitOpen 목록에 없습니다.'], causes: ['PermitOpen(또는 authorized_keys 의 permitopen="…")에 그 호스트:포트가 없음. 이름과 IP 는 따로 비교하므로 클라이언트가 적은 그대로 넣어야 함'], checks: [{ label: '이 계정에 실제 적용되는 값', cmd: `${sshdT(g[0].c.user ?? 'USER', g[0].c.ip)} | grep -i permitopen` }], lines: lns(g), tab: 'sshd' });
 	}
 
 	// ── 사람이 겪은 거부 (공격 주소는 아래 무차별 대입 요약으로)
+	grp = 'access';
 	for (const g of groupBy(by('bad-perm', human), (x) => x.r.detail!)) {
 		const d = g[0].r.detail!;
 		const pm = /for (directory|file) (\S+)/.exec(d);
 		const u = users(g);
 		const path = pm?.[2] ?? '';
 		const home = /^(\/(?:home|Users)\/[^/]+|\/root)/.exec(path)?.[1] ?? `~${u[0] ?? ''}`;
-		out.push({ level: 'error', title: `${u.join(', ') || '계정'}: ${pm?.[1] === 'file' ? '파일' : '디렉터리'} ${path} 의 권한 때문에 키 인증 거부 (StrictModes)`, facts: [T(g[0].r.line), `키가 맞아도 sshd 는 이 키 파일을 읽지 않습니다. 클라이언트에는 그냥 "Permission denied (publickey)" 로 보입니다.${g.length > 1 ? ` (${g.length}번)` : ''}`], causes: ['홈·~/.ssh·authorized_keys 를 그룹이나 다른 사용자가 쓸 수 있음 (chmod 775·777, 666)', '소유자가 그 계정(또는 root)이 아님 (root 로 만들어 두고 chown 안 함)'], checks: [{ label: '소유·권한 보기', cmd: `namei -l ${path || home + '/.ssh/authorized_keys'}` }, { label: '고치기', cmd: `sudo chmod go-w ${home} && sudo chmod 700 ${home}/.ssh && sudo chmod 600 ${home}/.ssh/authorized_keys && sudo chown -R ${u[0] ?? 'USER'}: ${home}/.ssh` }], lines: lns(g), tab: 'key' });
+		put({ level: 'error', title: `${u.join(', ') || '계정'}: ${pm?.[1] === 'file' ? '파일' : '디렉터리'} ${path} 의 권한 때문에 키 인증 거부 (StrictModes)`, facts: [T(g[0].r.line), `키가 맞아도 sshd 는 이 키 파일을 읽지 않습니다. 클라이언트에는 그냥 "Permission denied (publickey)" 로 보입니다.${g.length > 1 ? ` (${g.length}번)` : ''}`], causes: ['홈·~/.ssh·authorized_keys 를 그룹이나 다른 사용자가 쓸 수 있음 (chmod 775·777, 666)', '소유자가 그 계정(또는 root)이 아님 (root 로 만들어 두고 chown 안 함)'], checks: [{ label: '소유·권한 보기', cmd: `namei -l ${path || home + '/.ssh/authorized_keys'}` }, { label: '고치기', cmd: `sudo chmod go-w ${home} && sudo chmod 700 ${home}/.ssh && sudo chmod 600 ${home}/.ssh/authorized_keys && sudo chown -R ${u[0] ?? 'USER'}: ${home}/.ssh` }], lines: lns(g), tab: 'key' });
 	}
 	for (const g of groupBy(by('not-allowed', human), (x) => x.r.detail!.replace(/\S+$/, ''))) {
 		const d = g[0].r.detail!;
 		const hit = NOT_ALLOWED.find(([re]) => re.test(d));
 		const u = users(g);
 		const shell = /shell (\S+)/.exec(d)?.[1];
-		out.push({
+		put({
 			level: 'error',
 			title: `${u.join(', ')}: 로그인 막힘 — ${hit?.[1] ?? d}`,
 			facts: [T(g[0].r.line), '비밀번호·키를 확인하기도 전에 막힙니다. 클라이언트에는 "Permission denied" 로 보이고, 맞는 키를 내도 결과가 같습니다.'],
@@ -441,55 +456,56 @@ export function diagnose(a: Analysis): Finding[] {
 	const locked = by('locked', human).filter((x) => !x.c.reasons.some((r) => r.code === 'expired'));
 	if (locked.length) {
 		const u = users(locked);
-		out.push({ level: 'error', title: `${u.join(', ')}: 잠긴 계정이라 로그인 막힘 (키 인증이어도)`, facts: [T(locked[0].r.line), 'UsePAM no 인 sshd(Alpine 등)는 /etc/shadow 의 비밀번호 칸이 "!" 로 시작하면 키 인증도 막습니다.'], causes: ['Alpine 의 adduser -D 는 비밀번호 없이 잠긴 계정을 만듦 (키만 쓰려 해도 막힘)', 'passwd -l·usermod -L 로 잠금'], checks: [{ label: '잠김 확인', cmd: `sudo grep '^${u[0]}:' /etc/shadow | cut -d: -f1-2   # ! 로 시작하면 잠김` }, { label: '비밀번호 로그인 없이 잠금만 풀기', cmd: `sudo usermod -p '*' ${u[0]}` }], lines: lns(locked) });
+		put({ level: 'error', title: `${u.join(', ')}: 잠긴 계정이라 로그인 막힘 (키 인증이어도)`, facts: [T(locked[0].r.line), 'UsePAM no 인 sshd(Alpine 등)는 /etc/shadow 의 비밀번호 칸이 "!" 로 시작하면 키 인증도 막습니다.'], causes: ['Alpine 의 adduser -D 는 비밀번호 없이 잠긴 계정을 만듦 (키만 쓰려 해도 막힘)', 'passwd -l·usermod -L 로 잠금'], checks: [{ label: '잠김 확인', cmd: `sudo grep '^${u[0]}:' /etc/shadow | cut -d: -f1-2   # ! 로 시작하면 잠김` }, { label: '비밀번호 로그인 없이 잠금만 풀기', cmd: `sudo usermod -p '*' ${u[0]}` }], lines: lns(locked) });
 	}
 	const exp = by('expired', human);
 	if (exp.length) {
 		const u = users(exp);
-		out.push({ level: 'error', title: `${u.join(', ')}: 계정 만료로 로그인 막힘`, facts: exp.map((x) => T(x.r.line)).slice(0, 3), causes: ['chage -E 로 정한 계정 만료일이 지남 (임시 계정, 퇴사 처리)', '비밀번호 만료는 이와 달리 로그인 뒤 변경을 요구함'], checks: [{ label: '만료일 보기', cmd: `sudo chage -l ${u[0]}` }, { label: '만료 없애기', cmd: `sudo chage -E -1 ${u[0]}` }], lines: lns(exp) });
+		put({ level: 'error', title: `${u.join(', ')}: 계정 만료로 로그인 막힘`, facts: exp.map((x) => T(x.r.line)).slice(0, 3), causes: ['chage -E 로 정한 계정 만료일이 지남 (임시 계정, 퇴사 처리)', '비밀번호 만료는 이와 달리 로그인 뒤 변경을 요구함'], checks: [{ label: '만료일 보기', cmd: `sudo chage -l ${u[0]}` }, { label: '만료 없애기', cmd: `sudo chage -E -1 ${u[0]}` }], lines: lns(exp) });
 	}
 	const root = by('root-refused', human);
-	if (root.length) out.push({ level: 'warning', title: `root 로그인 거부 (PermitRootLogin) ${root.length}건`, facts: [T(root[0].r.line), '맞는 키를 내도 같은 결과입니다.'], causes: ['PermitRootLogin no (또는 prohibit-password 인데 비밀번호로 시도)', '의도한 설정이면 정상: 일반 계정으로 들어와 sudo 를 쓰세요'], checks: [{ label: '실제 적용되는 값', cmd: `${sshdT('root', root[0].c.ip)} | grep -i permitrootlogin` }], lines: lns(root), tab: 'sshd' });
+	if (root.length) put({ level: 'warning', title: `root 로그인 거부 (PermitRootLogin) ${root.length}건`, facts: [T(root[0].r.line), '맞는 키를 내도 같은 결과입니다.'], causes: ['PermitRootLogin no (또는 prohibit-password 인데 비밀번호로 시도)', '의도한 설정이면 정상: 일반 계정으로 들어와 sudo 를 쓰세요'], checks: [{ label: '실제 적용되는 값', cmd: `${sshdT('root', root[0].c.ip)} | grep -i permitrootlogin` }], lines: lns(root), tab: 'sshd' });
 
 	const neg = by('negotiate');
 	for (const g of groupBy(neg, (x) => x.r.detail!.split('|')[0])) {
 		const [what, offer] = g[0].r.detail!.split('|');
 		const [label, key] = NEG[what] ?? [what, what];
 		const ips = [...new Set(g.map((x) => x.c.ip))];
-		out.push({ level: 'error', title: `알고리즘 불일치: ${label} — 클라이언트 ${ips.length}곳`, facts: [T(g[0].r.line), `클라이언트가 낸 목록: ${offer.split(',').filter((x) => !/^(ext-info-c|kex-strict-c-v00@openssh\.com)$/.test(x)).join(', ')}`], causes: ['클라이언트가 오래됨 (옛 장비·라이브러리, CentOS 6·Java 의 오래된 JSch 등): 클라이언트를 올리는 것이 먼저', '클라이언트가 -o 나 config 로 옛 알고리즘만 쓰도록 강제함', `서버가 ${label} 을 좁혀 둠 (강화 설정, crypto-policies). 서버에 옛 방식을 다시 켜는 것은 마지막 수단`], checks: [{ label: '서버가 받는 목록', cmd: `sudo sshd -T | grep -Ei '^(${key})'` }, { label: '클라이언트 쪽에서 원인 보기', cmd: 'ssh -vvv user@host   # "연결 로그" 탭에 붙여 넣기' }], lines: lns(g), tab: 'sshd' });
+		put({ level: 'error', title: `알고리즘 불일치: ${label} — 클라이언트 ${ips.length}곳`, facts: [T(g[0].r.line), `클라이언트가 낸 목록: ${offer.split(',').filter((x) => !/^(ext-info-c|kex-strict-c-v00@openssh\.com)$/.test(x)).join(', ')}`], causes: ['클라이언트가 오래됨 (옛 장비·라이브러리, CentOS 6·Java 의 오래된 JSch 등): 클라이언트를 올리는 것이 먼저', '클라이언트가 -o 나 config 로 옛 알고리즘만 쓰도록 강제함', `서버가 ${label} 을 좁혀 둠 (강화 설정, crypto-policies). 서버에 옛 방식을 다시 켜는 것은 마지막 수단`], checks: [{ label: '서버가 받는 목록', cmd: `sudo sshd -T | grep -Ei '^(${key})'` }, { label: '클라이언트 쪽에서 원인 보기', cmd: 'ssh -vvv user@host   # "연결 로그" 탭에 붙여 넣기' }], lines: lns(g), tab: 'sshd' });
 	}
 
 	// 키 거부 (VERBOSE 면 지문이 남음)
 	for (const g of groupBy(by('failed-pubkey', human), (x) => `${x.c.user}`)) {
 		const fps = [...new Set(g.map((x) => x.r.detail).filter(Boolean))];
 		const ok = a.conns.some((c) => c.result === 'ok' && c.user === g[0].c.user && c.method === 'publickey');
-		out.push({ level: ok ? 'info' : 'error', title: `${g[0].c.user}: 등록되지 않은 키로 시도 (${fps.length}개)`, facts: [...fps.slice(0, 3).map((f) => `거부된 키: ${f}`), ...(ok ? ['같은 계정이 다른 키로는 로그인했습니다. 클라이언트가 여러 키를 차례로 내 본 것이면 정상입니다.'] : ['이 계정으로 키 로그인에 성공한 기록이 없습니다.'])], causes: ok ? [] : ['클라이언트가 낸 키가 이 계정의 authorized_keys 에 없음 (다른 키를 등록, 다른 계정에 등록)', 'AuthorizedKeysFile 이 다른 곳을 가리킴'], checks: [{ label: '서버에 등록된 키의 지문 (위 지문과 비교)', cmd: `sudo ssh-keygen -lf ~${g[0].c.user}/.ssh/authorized_keys` }, { label: '클라이언트에서: 내 키의 지문', cmd: 'ssh-keygen -lf ~/.ssh/id_ed25519.pub' }], lines: lns(g), tab: 'key' });
+		put({ level: ok ? 'info' : 'error', title: `${g[0].c.user}: 등록되지 않은 키로 시도 (${fps.length}개)`, facts: [...fps.slice(0, 3).map((f) => `거부된 키: ${f}`), ...(ok ? ['같은 계정이 다른 키로는 로그인했습니다. 클라이언트가 여러 키를 차례로 내 본 것이면 정상입니다.'] : ['이 계정으로 키 로그인에 성공한 기록이 없습니다.'])], causes: ok ? [] : ['클라이언트가 낸 키가 이 계정의 authorized_keys 에 없음 (다른 키를 등록, 다른 계정에 등록)', 'AuthorizedKeysFile 이 다른 곳을 가리킴'], checks: [{ label: '서버에 등록된 키의 지문 (위 지문과 비교)', cmd: `sudo ssh-keygen -lf ~${g[0].c.user}/.ssh/authorized_keys` }, { label: '클라이언트에서: 내 키의 지문', cmd: 'ssh-keygen -lf ~/.ssh/id_ed25519.pub' }], lines: lns(g), tab: 'key' });
 	}
 	// INFO 로그에는 키 거부 이유가 남지 않는다
 	const silent = human.filter((c) => c.result === 'fail' && c.reasons.length && c.reasons.every((r) => r.code === 'closed-auth') && !c.invalid);
 	for (const g of groupBy(silent.map((c) => ({ c, r: c.reasons[0] })), (x) => `${x.c.user}`)) {
 		const u = g[0].c.user!;
 		const ok = a.conns.some((c) => c.result === 'ok' && c.user === u);
-		out.push({ level: ok ? 'info' : 'warning', title: `${u}: 인증 중에 클라이언트가 끊음 — 서버 로그에 이유 없음 (${g.length}건)`, facts: [T(g[0].r.line), '"authenticating user" 는 계정은 있고 인증을 시도하던 중이라는 뜻입니다. 기본 LogLevel INFO 에서는 거부된 키를 적지 않습니다.', ...(ok ? [`같은 계정의 로그인 성공도 있습니다.`] : [])], causes: ['낸 키가 authorized_keys 에 없음 (가장 흔함)', '서버가 받지 않는 서명 방식의 키 (ssh-rsa SHA-1 등, PubkeyAcceptedAlgorithms)', '비밀번호 입력 창에서 사용자가 취소함'], checks: [{ label: '서버: 거부된 키 지문을 남기기 (sshd_config 에 추가 후 reload)', cmd: 'LogLevel VERBOSE' }, { label: '클라이언트: 어떤 키를 냈고 왜 거부됐는지', cmd: `ssh -vvv ${u}@서버   # "연결 로그" 탭에 붙여 넣기` }], lines: lns(g), tab: 'log' });
+		put({ level: ok ? 'info' : 'warning', title: `${u}: 인증 중에 클라이언트가 끊음 — 서버 로그에 이유 없음 (${g.length}건)`, facts: [T(g[0].r.line), '"authenticating user" 는 계정은 있고 인증을 시도하던 중이라는 뜻입니다. 기본 LogLevel INFO 에서는 거부된 키를 적지 않습니다.', ...(ok ? [`같은 계정의 로그인 성공도 있습니다.`] : [])], causes: ['낸 키가 authorized_keys 에 없음 (가장 흔함)', '서버가 받지 않는 서명 방식의 키 (ssh-rsa SHA-1 등, PubkeyAcceptedAlgorithms)', '비밀번호 입력 창에서 사용자가 취소함'], checks: [{ label: '서버: 거부된 키 지문을 남기기 (sshd_config 에 추가 후 reload)', cmd: 'LogLevel VERBOSE' }, { label: '클라이언트: 어떤 키를 냈고 왜 거부됐는지', cmd: `ssh -vvv ${u}@서버   # "연결 로그" 탭에 붙여 넣기` }], lines: lns(g), tab: 'log' });
 	}
 	const maxT = by('max-tries', human);
 	if (maxT.length) {
 		const u = users(maxT);
-		out.push({ level: 'warning', title: `${u.join(', ')}: 인증 시도 횟수 초과 (Too many authentication failures) ${maxT.length}건`, facts: [T(maxT[0].r.line)], causes: ['클라이언트가 ssh-agent·~/.ssh 의 키를 여러 개 차례로 내다가 MaxAuthTries(기본 6)를 넘김: 맞는 키가 뒤에 있으면 써 보지도 못함', '비밀번호를 여러 번 틀림'], checks: [{ label: '클라이언트: 쓸 키만 내기', cmd: 'ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes user@서버' }, { label: '서버의 한도', cmd: "sudo sshd -T | grep -i maxauthtries" }], lines: lns(maxT), tab: 'log' });
+		put({ level: 'warning', title: `${u.join(', ')}: 인증 시도 횟수 초과 (Too many authentication failures) ${maxT.length}건`, facts: [T(maxT[0].r.line)], causes: ['클라이언트가 ssh-agent·~/.ssh 의 키를 여러 개 차례로 내다가 MaxAuthTries(기본 6)를 넘김: 맞는 키가 뒤에 있으면 써 보지도 못함', '비밀번호를 여러 번 틀림'], checks: [{ label: '클라이언트: 쓸 키만 내기', cmd: 'ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes user@서버' }, { label: '서버의 한도', cmd: "sudo sshd -T | grep -i maxauthtries" }], lines: lns(maxT), tab: 'log' });
 	}
 	// 비밀번호 틀림·없는 계정 (공격 아닌 주소)
 	const pw = by('failed-password', human).filter((x) => !x.c.invalid);
 	for (const g of groupBy(pw, (x) => `${x.c.user}`)) {
 		const ok = a.conns.some((c) => c.result === 'ok' && c.user === g[0].c.user);
-		out.push({ level: ok ? 'info' : 'warning', title: `${g[0].c.user}: 비밀번호 틀림 ${g.length}번${ok ? ' (같은 계정의 로그인 성공도 있음)' : ''}`, facts: [T(g[0].r.line), `주소: ${[...new Set(g.map((x) => x.c.ip))].join(', ')}`], causes: ok ? [] : ['비밀번호가 틀림, 키보드 배열·Caps Lock', '계정 만료·잠김은 다른 줄로 나오므로 여기서는 해당 없음'], checks: [{ label: '비밀번호 대신 키 로그인으로', cmd: 'ssh-copy-id user@서버' }], lines: lns(g) });
+		put({ level: ok ? 'info' : 'warning', title: `${g[0].c.user}: 비밀번호 틀림 ${g.length}번${ok ? ' (같은 계정의 로그인 성공도 있음)' : ''}`, facts: [T(g[0].r.line), `주소: ${[...new Set(g.map((x) => x.c.ip))].join(', ')}`], causes: ok ? [] : ['비밀번호가 틀림, 키보드 배열·Caps Lock', '계정 만료·잠김은 다른 줄로 나오므로 여기서는 해당 없음'], checks: [{ label: '비밀번호 대신 키 로그인으로', cmd: 'ssh-copy-id user@서버' }], lines: lns(g) });
 	}
 	const inv = by('invalid-user', human);
 	if (inv.length) {
 		const u = users(inv);
-		out.push({ level: 'warning', title: `서버에 없는 계정으로 접속 시도: ${u.join(', ')}`, facts: [T(inv[0].r.line), '계정이 없으면 sshd 는 비밀번호·키를 확인하는 척만 하고 거부합니다 (계정이 있는지 알려 주지 않으려고).'], causes: ['계정 이름 오타, 클라이언트가 내 PC 의 사용자 이름을 그대로 씀 (user@ 를 빠뜨림)', '이미지마다 기본 계정이 다름 (ubuntu, ec2-user, admin, debian, rocky)'], checks: [{ label: '서버에 그 계정이 있는지', cmd: `getent passwd ${u[0]}` }], lines: lns(inv) });
+		put({ level: 'warning', title: `서버에 없는 계정으로 접속 시도: ${u.join(', ')}`, facts: [T(inv[0].r.line), '계정이 없으면 sshd 는 비밀번호·키를 확인하는 척만 하고 거부합니다 (계정이 있는지 알려 주지 않으려고).'], causes: ['계정 이름 오타, 클라이언트가 내 PC 의 사용자 이름을 그대로 씀 (user@ 를 빠뜨림)', '이미지마다 기본 계정이 다름 (ubuntu, ec2-user, admin, debian, rocky)'], checks: [{ label: '서버에 그 계정이 있는지', cmd: `getent passwd ${u[0]}` }], lines: lns(inv) });
 	}
 
 	// ── 공격·스캐너
+	grp = 'attack';
 	const atk = a.ips.filter((s) => s.attacker);
 	if (atk.length) {
 		const fails = atk.reduce((n, s) => n + s.fail + s.dropped, 0);
@@ -497,8 +513,8 @@ export function diagnose(a: Analysis): Finding[] {
 		const tried = [...new Set(atk.flatMap((s) => s.users))];
 		const pwOn = a.conns.some((c) => c.reasons.some((r) => r.code === 'failed-password'));
 		if (breach.length)
-			out.push({ level: 'error', title: `실패가 많던 주소에서 로그인 성공: ${breach.map((s) => s.ip).join(', ')}`, facts: breach.map((s) => `${s.ip}: 실패 ${s.fail}번, 성공 ${s.ok}번 (${a.conns.filter((c) => c.ip === s.ip && c.result === 'ok').map((c) => `${c.user} ${c.method}`).join(', ')})`), causes: ['본인이 여러 번 틀린 뒤 들어온 것이면 정상', '아니라면 비밀번호가 뚫렸을 수 있음: 그 계정의 세션·명령 기록·authorized_keys 를 바로 확인'], checks: [{ label: '그 주소의 로그인 기록', cmd: `last -i | grep ${breach[0].ip}` }, { label: '지금 접속 중인 세션', cmd: 'who -a; sudo ss -tnp state established "( sport = :22 )"' }], lines: a.conns.filter((c) => breach.some((s) => s.ip === c.ip) && c.result === 'ok').flatMap((c) => c.reasons.filter((r) => r.code === 'accepted').map((r) => r.line)) });
-		out.push({
+			put({ level: 'error', title: `실패가 많던 주소에서 로그인 성공: ${breach.map((s) => s.ip).join(', ')}`, facts: breach.map((s) => `${s.ip}: 실패 ${s.fail}번, 성공 ${s.ok}번 (${a.conns.filter((c) => c.ip === s.ip && c.result === 'ok').map((c) => `${c.user} ${c.method}`).join(', ')})`), causes: ['본인이 여러 번 틀린 뒤 들어온 것이면 정상', '아니라면 비밀번호가 뚫렸을 수 있음: 그 계정의 세션·명령 기록·authorized_keys 를 바로 확인'], checks: [{ label: '그 주소의 로그인 기록', cmd: `last -i | grep ${breach[0].ip}` }, { label: '지금 접속 중인 세션', cmd: 'who -a; sudo ss -tnp state established "( sport = :22 )"' }], lines: a.conns.filter((c) => breach.some((s) => s.ip === c.ip) && c.result === 'ok').flatMap((c) => c.reasons.filter((r) => r.code === 'accepted').map((r) => r.line)) });
+		put({
 			level: 'warning',
 			title: `무차별 대입으로 보이는 시도: 주소 ${atk.length}곳, 실패 ${fails}번`,
 			facts: [`많이 시도한 주소: ${atk.slice(0, 5).map((s) => `${s.ip}(${s.fail + s.dropped})`).join(', ')}`, `시도한 계정: ${tried.slice(0, 12).join(', ')}${tried.length > 12 ? ` 외 ${tried.length - 12}개` : ''}`, ...(breach.length ? [] : ['이 주소들에서 로그인에 성공한 기록은 없습니다.'])],
@@ -517,31 +533,33 @@ export function diagnose(a: Analysis): Finding[] {
 	if (pen.length) {
 		const ips = [...new Set(pen.map((x) => x.c.ip))];
 		const legit = ips.filter((ip) => !attackers.has(ip!) || a.conns.some((c) => c.ip === ip && c.result === 'ok'));
-		out.push({ level: legit.length ? 'warning' : 'info', title: `PerSourcePenalties 로 끊긴 접속 ${pen.length}건 (주소 ${ips.length}곳)`, facts: [T(pen[0].r.line), ...a.server.filter((e) => e.code === 'penalise').slice(0, 2).map((e) => T(e.line)), 'OpenSSH 9.8+ 는 인증 실패·비정상 종료가 쌓인 주소를 잠시(기본 수십 초~) 받지 않습니다. 클라이언트에는 배너 전에 끊긴 것처럼 보입니다 (Connection closed by … port 22, kex_exchange_identification).'], causes: ['같은 주소에서 짧은 시간에 여러 번 실패 (공격이면 정상 동작)', '배포 도구·모니터링·NAT 뒤의 여러 사용자가 한 주소로 보임: 정상 사용자도 막힘'], checks: [{ label: '막지 않을 주소 (sshd_config)', cmd: 'PerSourcePenaltyExemptList 10.0.0.0/8,203.0.113.10' }, { label: '현재 값', cmd: "sudo sshd -T | grep -i persourcepenalt" }], lines: lns(pen).slice(0, 5), tab: 'sshd' });
+		put({ level: legit.length ? 'warning' : 'info', title: `PerSourcePenalties 로 끊긴 접속 ${pen.length}건 (주소 ${ips.length}곳)`, facts: [T(pen[0].r.line), ...a.server.filter((e) => e.code === 'penalise').slice(0, 2).map((e) => T(e.line)), 'OpenSSH 9.8+ 는 인증 실패·비정상 종료가 쌓인 주소를 잠시(기본 수십 초~) 받지 않습니다. 클라이언트에는 배너 전에 끊긴 것처럼 보입니다 (Connection closed by … port 22, kex_exchange_identification).'], causes: ['같은 주소에서 짧은 시간에 여러 번 실패 (공격이면 정상 동작)', '배포 도구·모니터링·NAT 뒤의 여러 사용자가 한 주소로 보임: 정상 사용자도 막힘'], checks: [{ label: '막지 않을 주소 (sshd_config)', cmd: 'PerSourcePenaltyExemptList 10.0.0.0/8,203.0.113.10' }, { label: '현재 값', cmd: "sudo sshd -T | grep -i persourcepenalt" }], lines: lns(pen).slice(0, 5), tab: 'sshd' });
 	}
 	const ms = by('maxstartups');
-	if (ms.length) out.push({ level: 'warning', title: `MaxStartups 로 끊긴 접속 ${ms.length}건 — 인증 전 동시 접속이 너무 많음`, facts: [T(ms[0].r.line), ...a.server.filter((e) => e.code === 'throttle').slice(0, 2).map((e) => T(e.line)), '클라이언트에는 "kex_exchange_identification: Connection closed by remote host" 로 보입니다.'], causes: ['인증을 마치지 않은 접속이 MaxStartups(기본 10:30:100) 를 넘음: 무차별 대입 봇이 동시에 많이 붙을 때 흔함', 'Ansible·배포 도구가 동시에 많이 접속 (forks 가 큼)'], checks: [{ label: '현재 값', cmd: "sudo sshd -T | grep -Ei 'maxstartups|logingracetime'" }, { label: '정상 트래픽이면 한도 올리기 (sshd_config)', cmd: 'MaxStartups 30:30:100' }], lines: lns(ms).slice(0, 5), tab: 'sshd' });
+	if (ms.length) put({ level: 'warning', title: `MaxStartups 로 끊긴 접속 ${ms.length}건 — 인증 전 동시 접속이 너무 많음`, facts: [T(ms[0].r.line), ...a.server.filter((e) => e.code === 'throttle').slice(0, 2).map((e) => T(e.line)), '클라이언트에는 "kex_exchange_identification: Connection closed by remote host" 로 보입니다.'], causes: ['인증을 마치지 않은 접속이 MaxStartups(기본 10:30:100) 를 넘음: 무차별 대입 봇이 동시에 많이 붙을 때 흔함', 'Ansible·배포 도구가 동시에 많이 접속 (forks 가 큼)'], checks: [{ label: '현재 값', cmd: "sudo sshd -T | grep -Ei 'maxstartups|logingracetime'" }, { label: '정상 트래픽이면 한도 올리기 (sshd_config)', cmd: 'MaxStartups 30:30:100' }], lines: lns(ms).slice(0, 5), tab: 'sshd' });
 	const tmo = by('timeout', human);
-	if (tmo.length) out.push({ level: 'info', title: `인증 전 시간 초과 ${tmo.length}건 (LoginGraceTime)`, facts: [T(tmo[0].r.line)], causes: ['비밀번호 창에서 입력하지 않고 둠', '스캐너가 연결만 열어 둠'], checks: [], lines: lns(tmo) });
+	if (tmo.length) put({ level: 'info', title: `인증 전 시간 초과 ${tmo.length}건 (LoginGraceTime)`, facts: [T(tmo[0].r.line)], causes: ['비밀번호 창에서 입력하지 않고 둠', '스캐너가 연결만 열어 둠'], checks: [], lines: lns(tmo) });
 	const probes = a.conns.filter((c) => c.result === 'probe');
 	if (probes.length) {
 		const banner = probes.filter((c) => c.reasons.some((r) => r.code === 'banner'));
-		out.push({ level: 'info', title: `SSH 가 아닌 접속·포트 확인 ${probes.length}건`, facts: [...(banner.length ? [`${T(banner[0].reasons.find((r) => r.code === 'banner')!.line)}`] : []), `주소: ${[...new Set(probes.map((c) => c.ip))].slice(0, 6).join(', ')}`], causes: ['포트 스캐너, 로드밸런서·모니터링의 TCP 상태 확인 (연결만 하고 끊음)', 'HTTP 등 다른 프로토콜로 22번에 접속 (invalid format, invalid protocol identifier)'], checks: [], lines: probes.slice(0, 5).flatMap((c) => c.lines.slice(0, 1)) });
+		put({ level: 'info', title: `SSH 가 아닌 접속·포트 확인 ${probes.length}건`, facts: [...(banner.length ? [`${T(banner[0].reasons.find((r) => r.code === 'banner')!.line)}`] : []), `주소: ${[...new Set(probes.map((c) => c.ip))].slice(0, 6).join(', ')}`], causes: ['포트 스캐너, 로드밸런서·모니터링의 TCP 상태 확인 (연결만 하고 끊음)', 'HTTP 등 다른 프로토콜로 22번에 접속 (invalid format, invalid protocol identifier)'], checks: [], lines: probes.slice(0, 5).flatMap((c) => c.lines.slice(0, 1)) });
 	}
+	grp = 'session';
 	const fat = by('fatal');
-	for (const g of groupBy(fat, (x) => x.r.detail!.replace(/\d+/g, 'N'))) out.push({ level: 'warning', title: `sshd 오류: ${g[0].r.detail}`, facts: [T(g[0].r.line), `${g.length}건`], causes: [], checks: [], lines: lns(g) });
+	for (const g of groupBy(fat, (x) => x.r.detail!.replace(/\d+/g, 'N'))) put({ level: 'warning', title: `sshd 오류: ${g[0].r.detail}`, facts: [T(g[0].r.line), `${g.length}건`], causes: [], checks: [], lines: lns(g) });
 
 	// ── 성공
+	grp = 'ok';
 	const ok = a.conns.filter((c) => c.result === 'ok');
 	if (ok.length) {
 		const m = new Map<string, Conn[]>();
 		for (const c of ok) (m.get(`${c.user}|${c.method}`) ?? m.set(`${c.user}|${c.method}`, []).get(`${c.user}|${c.method}`)!).push(c);
 		const pwLogin = ok.filter((c) => c.method === 'password' || c.method === 'keyboard-interactive/pam');
-		out.push({ level: 'success', title: `로그인 성공 ${ok.length}건`, facts: [...m].map(([k, cs]) => `${k.replace('|', ' — ')} ${cs.length}번 (${[...new Set(cs.map((c) => c.ip))].slice(0, 3).join(', ')})${cs[0].key ? `, 키 ${cs[0].key}` : ''}`), causes: [], checks: [], lines: ok.slice(0, 5).flatMap((c) => c.reasons.filter((r) => r.code === 'accepted').map((r) => r.line)) });
-		if (pwLogin.length) out.push({ level: 'info', title: `비밀번호로 로그인한 계정: ${[...new Set(pwLogin.map((c) => c.user))].join(', ')}`, facts: ['비밀번호 로그인이 켜져 있습니다. 무차별 대입의 대상이 됩니다.'], causes: [], checks: [{ label: '키 등록 후 비밀번호 로그인 끄기', cmd: 'ssh-copy-id user@서버   # 그 뒤 sshd_config.d 에 PasswordAuthentication no' }], lines: pwLogin.slice(0, 3).flatMap((c) => c.reasons.map((r) => r.line)), tab: 'sshd' });
+		put({ level: 'success', title: `로그인 성공 ${ok.length}건`, facts: [...m].map(([k, cs]) => `${k.replace('|', ' — ')} ${cs.length}번 (${[...new Set(cs.map((c) => c.ip))].slice(0, 3).join(', ')})${cs[0].key ? `, 키 ${cs[0].key}` : ''}`), causes: [], checks: [], lines: ok.slice(0, 5).flatMap((c) => c.reasons.filter((r) => r.code === 'accepted').map((r) => r.line)) });
+		if (pwLogin.length) put({ level: 'info', title: `비밀번호로 로그인한 계정: ${[...new Set(pwLogin.map((c) => c.user))].join(', ')}`, facts: ['비밀번호 로그인이 켜져 있습니다. 무차별 대입의 대상이 됩니다.'], causes: [], checks: [{ label: '키 등록 후 비밀번호 로그인 끄기', cmd: 'ssh-copy-id user@서버   # 그 뒤 sshd_config.d 에 PasswordAuthentication no' }], lines: pwLogin.slice(0, 3).flatMap((c) => c.reasons.map((r) => r.line)), tab: 'sshd' });
 	}
 	const noise = a.lines.filter((l) => l.noise && /pam_systemd|pam_env/.test(l.msg));
-	if (noise.length) out.push({ level: 'info', title: '무시해도 되는 줄', facts: [...new Set(noise.map((l) => l.msg.replace(/\d+/g, 'N')))].slice(0, 3).map((x) => x.replace(/N/g, '…')).concat('로그인 결과와 관계없는 PAM 모듈의 알림입니다 (컨테이너·최소 설치에서 흔함).'), causes: [], checks: [], lines: noise.slice(0, 2).map((l) => l.n) });
+	if (noise.length) put({ level: 'info', title: '무시해도 되는 줄', facts: [...new Set(noise.map((l) => l.msg.replace(/\d+/g, 'N')))].slice(0, 3).map((x) => x.replace(/N/g, '…')).concat('로그인 결과와 관계없는 PAM 모듈의 알림입니다 (컨테이너·최소 설치에서 흔함).'), causes: [], checks: [], lines: noise.slice(0, 2).map((l) => l.n) });
 	return out;
 }
 

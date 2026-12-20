@@ -183,3 +183,20 @@ t('예시는 정답 자료 그대로', () => {
 	const map = { day: 'trixie-all', secure: 'rocky9-all', locked: 'alpine-locked', start: 'u2404-start-fail' };
 	for (const s of SSHD_LOG_SAMPLES) assert.equal(s.text, read(map[s.id]), s.id);
 });
+
+t('진단 갈래: 서버 시작·로그인 거부·로그인 뒤·공격·정상 순서로 나뉨', () => {
+	const g = (f, re) => A(f).findings.find((x) => re.test(x.title)).group;
+	for (const i of IMGS) {
+		const a = A(`${i}-all`);
+		assert.deepEqual([...new Set(a.findings.map((f) => f.group))], ['start', 'session', 'access', 'attack', 'ok'], i);
+		assert.equal(g(`${i}-start-fail`, /호스트 키가 없음/), 'start');
+		assert.equal(g(`${i}-chroot`, /chroot/), 'session');
+		assert.equal(g(`${i}-permitopen`, /PermitOpen/), 'session');
+		assert.equal(g(`${i}-bad-home`, /StrictModes/), 'access');
+		assert.equal(g(`${i}-kex`, /알고리즘 불일치/), 'access');
+		assert.equal(g(`${i}-brute-done`, /무차별 대입/), 'attack');
+		assert.equal(g(`${i}-scanner`, /SSH 가 아닌/), 'attack');
+		assert.equal(g(`${i}-ok-key`, /로그인 성공/), 'ok');
+	}
+	assert.deepEqual(L.GROUPS.map((x) => x.id), ['start', 'access', 'session', 'attack', 'ok']);
+});
