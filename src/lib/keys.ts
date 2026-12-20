@@ -108,9 +108,8 @@ function sshPrivateFields(jwk: JsonWebKey): Uint8Array {
 	return concat(sshString(type), sshString(pub), sshString(concat(b64u(jwk.d), pub)));
 }
 
-/** 암호화되지 않은 openssh-key-v1 개인키 */
-function sshPrivateKey(jwk: JsonWebKey, comment: string): string {
-	const check = crypto.getRandomValues(new Uint8Array(4));
+/** 암호화되지 않은 openssh-key-v1 개인키 (check: 복호화 확인용 임의 4바이트, 시험에서만 고정) */
+function sshPrivateKey(jwk: JsonWebKey, comment: string, check: Uint8Array = crypto.getRandomValues(new Uint8Array(4))): string {
 	let priv = concat(check, check, sshPrivateFields(jwk), sshString(comment));
 	const pad = (8 - (priv.length % 8)) % 8;
 	priv = concat(priv, Uint8Array.from({ length: pad }, (_, i) => i + 1));
@@ -133,8 +132,18 @@ async function sshFingerprint(blob: Uint8Array): Promise<string> {
 
 // ── JWK ──────────────────────────────────────
 
+/** 개인키 JWK(RSA·EC·Ed25519) → OpenSSH 공개키 한 줄·개인키(openssh-key-v1)·SHA256 지문 */
+export async function opensshFromJwk(jwk: JsonWebKey, comment = '', check?: Uint8Array) {
+	const blob = sshPublicBlob(jwk);
+	return {
+		public: `${sshKeyType(jwk)} ${bytesToBase64(blob)}${comment ? ' ' + comment : ''}\n`,
+		private: sshPrivateKey(jwk, comment, check),
+		fingerprint: await sshFingerprint(blob)
+	};
+}
+
 /** RFC 7638 JWK Thumbprint (kid로 사용) */
-async function jwkThumbprint(jwk: JsonWebKey): Promise<string> {
+export async function jwkThumbprint(jwk: JsonWebKey): Promise<string> {
 	const required: Record<string, string[]> = { RSA: ['e', 'kty', 'n'], EC: ['crv', 'kty', 'x', 'y'], OKP: ['crv', 'kty', 'x'] };
 	const obj = Object.fromEntries(required[jwk.kty!].map((k) => [k, (jwk as Record<string, unknown>)[k]]));
 	const digest = await crypto.subtle.digest('SHA-256', enc.encode(JSON.stringify(obj)));
@@ -191,15 +200,7 @@ export async function generateKey(opts: KeyOptions): Promise<GeneratedKey> {
 	const kid = await jwkThumbprint(pubJwk);
 	const comment = opts.comment ?? '';
 
-	let ssh: GeneratedKey['ssh'] = null;
-	if (opts.alg !== 'X25519') {
-		const blob = sshPublicBlob(privJwk);
-		ssh = {
-			public: `${sshKeyType(privJwk)} ${bytesToBase64(blob)}${comment ? ' ' + comment : ''}\n`,
-			private: sshPrivateKey(privJwk, comment),
-			fingerprint: await sshFingerprint(blob)
-		};
-	}
+	const ssh: GeneratedKey['ssh'] = opts.alg === 'X25519' ? null : await opensshFromJwk(privJwk, comment);
 
 	return {
 		pem: { public: pem('PUBLIC KEY', spki), private: pem('PRIVATE KEY', pkcs8) },

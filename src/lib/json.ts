@@ -37,6 +37,8 @@ function lineCol(src: string, pos: number) {
 	return { line, col: pos - last };
 }
 
+const NUM = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+
 export function parseJson(src: string, relaxed = false): ParseResult {
 	let i = 0;
 	const duplicates: string[] = [];
@@ -108,7 +110,9 @@ export function parseJson(src: string, relaxed = false): ParseResult {
 	}
 
 	function num(): JNode {
-		const m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(src.slice(i, i + 400));
+		// 길이 제한 없이 원문에서 바로 읽는다 (예전엔 400자만 잘라 봐서 더 긴 수를 "앞에 0" 오류로 거부했다)
+		NUM.lastIndex = i;
+		const m = NUM.exec(src);
 		if (!m) fail(`잘못된 숫자`);
 		const raw = m![0];
 		i += raw.length;

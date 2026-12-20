@@ -49,25 +49,32 @@ function utc(y: number, mo: number, d: number, h: number, mi: number, s: number,
 /** 시간대 기준 벽시계 시각 → epoch ms (DST 경계 보정 포함) */
 export function wallToEpoch(y: number, mo: number, d: number, h: number, mi: number, s: number, ms: number, timeZone: string): number {
 	const guess = utc(y, mo - 1, d, h, mi, s, ms);
-	// 12시간 전/후의 오프셋을 후보로 (전환은 하루에 한 번 이하라고 가정)
-	const before = zoneOffsetMs(guess - 12 * 3600_000, timeZone);
-	const after = zoneOffsetMs(guess + 12 * 3600_000, timeZone);
-	const valid = [...new Set([before, after])]
-		.map((o) => guess - o)
-		.filter((t) => zoneOffsetMs(t, timeZone) === guess - t);
+	// 앞뒤 36시간의 오프셋을 후보로: 오프셋이 -12h ~ +14h 라 실제 시점은 guess 에서 최대 14시간 떨어지고,
+	// Apia 처럼 하루를 건너뛰는 전환도 있다 (예전엔 ±12시간만 봐서 Chatham +12:45·Apia +13 의 전환 근처가 한 시간 틀렸다)
+	const offs = new Set<number>();
+	for (let k = -6; k <= 6; k++) offs.add(zoneOffsetMs(guess + k * 6 * 3600_000, timeZone));
+	const cands = [...offs].map((o) => guess - o);
+	const valid = cands.filter((t) => zoneOffsetMs(t, timeZone) === guess - t);
 	// 겹치는 시간(가을)이면 앞쪽 시점 — Java ZonedDateTime과 동일
 	if (valid.length) return Math.min(...valid);
-	// 없는 시간(봄)이면 전환 전 오프셋 기준 → 앞으로 밀림 (02:30 → 03:30)
-	return guess - before;
+	// 없는 시간(봄)이면 전환 전 오프셋 기준 → 앞으로 밀림 (02:30 → 03:30): 그 시점에선 오프셋이 이미 커져 있다
+	const gap = cands.filter((t) => zoneOffsetMs(t, timeZone) > guess - t);
+	return gap.length ? Math.min(...gap) : guess - zoneOffsetMs(guess, timeZone);
 }
 
 const pad = (n: number, w = 2) => String(Math.abs(n)).padStart(w, '0');
 const yearStr = (y: number) => (y < 0 ? '-' + pad(-y, 6) : y > 9999 ? '+' + pad(y, 6) : pad(y, 4));
 
+/** +09:00. 1900 년 전후 지방 평균시(LMT, 서울 +08:27:52)처럼 초가 있으면 Java·ISO 8601 처럼 :ss 까지 (colon=false 인 RFC 2822 꼴은 분까지만 적을 수 있어 반올림) */
 export function formatOffset(offsetMs: number, colon = true): string {
-	const m = Math.round(offsetMs / 60000);
-	const sign = m < 0 ? '-' : '+';
-	return `${sign}${pad(Math.floor(Math.abs(m) / 60))}${colon ? ':' : ''}${pad(Math.abs(m) % 60)}`;
+	const total = Math.round(offsetMs / 1000);
+	const a = Math.abs(total);
+	const sign = total < 0 ? '-' : '+';
+	if (!colon) {
+		const m = Math.round(a / 60);
+		return `${sign}${pad(Math.floor(m / 60))}${pad(m % 60)}`;
+	}
+	return `${sign}${pad(Math.floor(a / 3600))}:${pad(Math.floor(a / 60) % 60)}${a % 60 ? ':' + pad(a % 60) : ''}`;
 }
 
 const WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
@@ -138,6 +145,8 @@ export function guessUnit(intDigits: bigint): Unit {
 const DATE_RE =
 	/^(-?\d{4,6})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i;
 
+const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+
 /** 숫자(epoch) 또는 날짜 문자열을 해석한다. 오프셋 없는 날짜는 inputZone 기준. */
 export function parseInstant(input: string, unit: Unit | 'auto', inputZone: string): Instant {
 	const s = input.trim();
@@ -161,6 +170,15 @@ export function parseInstant(input: string, unit: Unit | 'auto', inputZone: stri
 	const m = DATE_RE.exec(s);
 	if (m) {
 		const [, y, mo, d, h = '0', mi = '0', sec = '0', fracStr = '', off] = m;
+		// 없는 날짜·시각은 넘겨 계산하지 않고 거부한다 (Java LocalDateTime·Python datetime 처럼. 예전엔 2월 30일 → 3월 2일)
+		const daysIn = new Date(Date.UTC(2000, Number(mo), 0)).getUTCDate() - (Number(mo) === 2 && !isLeap(Number(y)) ? 1 : 0);
+		if (+mo < 1 || +mo > 12) throw new Error(`없는 월입니다: ${mo}`);
+		if (+d < 1 || +d > daysIn) throw new Error(`없는 날짜입니다: ${Number(y)}년 ${Number(mo)}월은 ${daysIn}일까지입니다`);
+		if (+h > 23 || +mi > 59 || +sec > 59) throw new Error(`없는 시각입니다: ${h}:${mi}:${sec} (00:00:00 ~ 23:59:59)`);
+		if (off && !/^z$/i.test(off)) {
+			const dg = off.replace(/[^\d]/g, '');
+			if (+dg.slice(0, 2) > 18 || +dg.slice(2) > 59) throw new Error(`없는 오프셋입니다: ${off} (-18:00 ~ +18:00)`);
+		}
 		const frac9 = fracStr.padEnd(9, '0');
 		const ms = Number(frac9.slice(0, 3));
 		const subMs = BigInt(frac9.slice(3));

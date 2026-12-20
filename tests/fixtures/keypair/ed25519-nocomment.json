@@ -1,0 +1,12 @@
+{
+ "jwk": {
+  "kty": "OKP",
+  "crv": "Ed25519",
+  "x": "NOqmUH7mHfP1a5OkMCHVSYOimlt-ybnHiidHQTX3_2I",
+  "d": "wfEc7bO-k-xysmOUH_LOpyxgFrI_BQ_MtBhNHkXuRE4"
+ },
+ "thumbprint": "LVqTKEq2qLlAdUnUXSsdXfYDOrU-nkdbbWdhwQM6UJU",
+ "fingerprint": "SHA256:row2VvmW/TZTaTdU4AUKDkCasGAvsEcftW6T29zpwC0",
+ "openssh": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACA06qZQfuYd8/Vrk6QwIdVJg6KaW37JuceKJ0dBNff/YgAAAIgg7s2zIO7N\nswAAAAtzc2gtZWQyNTUxOQAAACA06qZQfuYd8/Vrk6QwIdVJg6KaW37JuceKJ0dBNff/Yg\nAAAEDB8Rzts76T7HKyY5Qf8s6nLGAWsj8FD8y0GE0eRe5ETjTqplB+5h3z9WuTpDAh1UmD\noppbfsm5x4onR0E19/9iAAAAAAECAwQF\n-----END OPENSSH PRIVATE KEY-----\n",
+ "pub": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDTqplB+5h3z9WuTpDAh1UmDoppbfsm5x4onR0E19/9i \n"
+}

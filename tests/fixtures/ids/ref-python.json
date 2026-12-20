@@ -1,0 +1,179 @@
+{
+ "uuid": [
+  {
+   "uuid": "c3b4a596-e1d2-11f0-bf21-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 139859883791263126
+  },
+  {
+   "uuid": "a8cd0b87-bd9f-11ef-bf21-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 139538606901234567
+  },
+  {
+   "uuid": "1381670f-1dd2-11b2-bf21-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 122192928000009999
+  },
+  {
+   "uuid": "e9178000-1d08-11b2-bf21-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 122192064000000000
+  },
+  {
+   "uuid": "ffffffff-ffff-1fff-bf21-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 1152921504606846975
+  },
+  {
+   "uuid": "f6a01475-fc56-11f1-9234-0242ac110002",
+   "version": 1,
+   "variant": "specified in RFC 4122",
+   "time100ns": 140170513860269173
+  },
+  {
+   "uuid": "1f1fc56f-6a01-64a8-9234-0242ac110002",
+   "version": 6,
+   "variant": "specified in RFC 4122",
+   "time100ns": 140170513860269224
+  },
+  {
+   "uuid": "a0473a67-27a1-3c05-a2d1-5c134639347f",
+   "version": 3,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "cfbff0d1-9375-5685-968c-48ce8b15ae17",
+   "version": 5,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "55de8bbf-67f6-3d4d-8edd-6b3c5adca1c0",
+   "version": 3,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "e12051be-6d43-52fd-9d5c-f84be0662da9",
+   "version": 5,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "2fafe0d5-22b6-385d-81b7-99e8ff3bad05",
+   "version": 3,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "b9cf4fcb-01de-51c4-824d-72b70039bed6",
+   "version": 5,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "4f3f6983-5ab4-48c6-8b20-d52199185518",
+   "version": 4,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "01a292c3-0cac-745d-94aa-ec3cf984fe13",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 1797758586028
+  },
+  {
+   "uuid": "12345678-9abc-8def-8123-456789abcdef",
+   "version": 8,
+   "variant": "specified in RFC 4122"
+  },
+  {
+   "uuid": "00000000-0000-0000-0000-000000000000",
+   "version": null,
+   "variant": "reserved for NCS compatibility"
+  },
+  {
+   "uuid": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+   "version": null,
+   "variant": "reserved for future definition"
+  },
+  {
+   "uuid": "00000000-0000-7bb9-8d3f-620be84fa0d5",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 0
+  },
+  {
+   "uuid": "00000000-0001-7331-a52e-473d3182e798",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 1
+  },
+  {
+   "uuid": "0193dc4d-8ccb-7ea3-8538-f3959f3eeec3",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 1734567890123
+  },
+  {
+   "uuid": "0193dc4d-8ccc-7c44-9434-8710fb9344fd",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 1734567890124
+  },
+  {
+   "uuid": "ffffffff-ffff-739f-b936-98c23fb46729",
+   "version": 7,
+   "variant": "specified in RFC 4122",
+   "timeMs": 281474976710655
+  },
+  {
+   "uuid": "00000000-0000-4000-0000-000000000000",
+   "version": null,
+   "variant": "reserved for NCS compatibility"
+  },
+  {
+   "uuid": "00000000-0000-4000-c000-000000000000",
+   "version": null,
+   "variant": "reserved for Microsoft compatibility"
+  },
+  {
+   "uuid": "00000000-0000-4000-e000-000000000000",
+   "version": null,
+   "variant": "reserved for future definition"
+  }
+ ],
+ "ulid": [
+  {
+   "ulid": "0000000000N8K1HHPYJMRT6FYZ",
+   "timeMs": 0,
+   "uuid": "00000000-0000-aa26-18c6-de9531a33fdf"
+  },
+  {
+   "ulid": "01JFE4V36BN8K1HHPYJMRT6FZ0",
+   "timeMs": 1734567890123,
+   "uuid": "0193dc4d-8ccb-aa26-18c6-de9531a33fe0"
+  },
+  {
+   "ulid": "7ZZZZZZZZZN8K1HHPYJMRT6FZ1",
+   "timeMs": 281474976710655,
+   "uuid": "ffffffff-ffff-aa26-18c6-de9531a33fe1"
+  },
+  {
+   "ulid": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+   "timeMs": 1469922850259,
+   "uuid": "01563e3a-b5d3-d676-4c61-efb99302bd5b"
+  },
+  {
+   "ulid": "7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+   "timeMs": 281474976710655,
+   "uuid": "ffffffff-ffff-ffff-ffff-ffffffffffff"
+  },
+  {
+   "ulid": "00000000000000000000000000",
+   "timeMs": 0,
+   "uuid": "00000000-0000-0000-0000-000000000000"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "jwk": {
+  "kty": "OKP",
+  "crv": "Ed25519",
+  "x": "zbaxjbFVJpLf-LKKezeSjRSnaR1E6iYFq4oqfdHR4ZI",
+  "d": "Gr1HnetfcdMBx6os49jVNx5mc79cYcKIBjUq-5Q3hI8"
+ },
+ "thumbprint": "8NtxxMmCams6qNdLL5VQA-io04uIHp_bp4goEGu72YI",
+ "fingerprint": "SHA256:CbHM2CchM9t1FnWhRKzSgmue4QVVyDWL/1/N4xRWw5s",
+ "openssh": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACDNtrGNsVUmkt/4sop7N5KNFKdpHUTqJgWriip90dHhkgAAAJjw72Al8O9g\nJQAAAAtzc2gtZWQyNTUxOQAAACDNtrGNsVUmkt/4sop7N5KNFKdpHUTqJgWriip90dHhkg\nAAAEAavUed619x0wHHqizj2NU3HmZzv1xhwogGNSr7lDeEj822sY2xVSaS3/iyins3ko0U\np2kdROomBauKKn3R0eGSAAAAFWVkMjU1MTlAdG9vbG1pbmkudGVzdA==\n-----END OPENSSH PRIVATE KEY-----\n",
+ "pub": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM22sY2xVSaS3/iyins3ko0Up2kdROomBauKKn3R0eGS ed25519@toolmini.test\n"
+}
