@@ -1,0 +1,10 @@
+{
+  "_": "Base64 디코딩 입력 (값은 지어낸 것). make.sh 가 Java 21 Base64·Python base64 로 읽은 결과를 ref.json 에 쓴다",
+  "decode": [
+    "", "QQ==", "QQ", "QUI=", "QUI", "QUJD", "QUJDRA==", "QUJDRA",
+    "7ZWc6riA", "7ZWc6riA\n", " 7ZWc 6riA ", "7ZWc\r\n6riA",
+    "-_8=", "-_8", "+/8=", "+/8", "-/8=",
+    "QR==", "QUJ=", "Q===", "QQ===", "Q", "QUJDR", "QQ==QQ==", "QQ=A", "=QQ=",
+    "QU*D", "QUJD!", "w4fDp8Oo", "AAEC/f7/", "data:text/plain;base64,7ZWc6riA", "data:image/png;base64,iVBORw0KGgo="
+  ]
+}

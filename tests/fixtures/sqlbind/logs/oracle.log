@@ -1,0 +1,243 @@
+2026-12-20T13:02:40.196Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.217Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1000(Integer), mybatis(String), kim(String), 1.5(BigDecimal), 1(Long), true(Boolean), 2024-02-29(LocalDate), 2024-01-01T10:00(LocalDateTime), null
+2026-12-20T13:02:40.334Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.335Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.336Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.338Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2000], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.338Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.338Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [kim], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.338Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [1.5], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.339Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [1], value class [java.lang.Long], SQL type unknown
+2026-12-20T13:02:40.339Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [true], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.339Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [2024-02-29], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.339Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-01-01T10:00], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.339Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.375Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.376Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3000]
+2026-12-20T13:02:40.376Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.376Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [kim]
+2026-12-20T13:02:40.377Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [1.5]
+2026-12-20T13:02:40.377Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [1]
+2026-12-20T13:02:40.377Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [true]
+2026-12-20T13:02:40.377Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [2024-02-29]
+2026-12-20T13:02:40.378Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-01-01T10:00]
+2026-12-20T13:02:40.378Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.381Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.381Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1001(Integer), mybatis(String), O'Brien's ''x''(String), -1E-10(BigDecimal), -9223372036854775808(Long), false(Boolean), 1970-01-01(LocalDate), 2024-01-01T10:00:00.123456(LocalDateTime), [B@2b19b346(byte[])
+2026-12-20T13:02:40.383Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.383Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.383Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.383Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2001], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.383Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.383Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [O'Brien's ''x''], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.383Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [-1E-10], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.384Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [-9223372036854775808], value class [java.lang.Long], SQL type unknown
+2026-12-20T13:02:40.384Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [false], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.384Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [1970-01-01], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.384Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-01-01T10:00:00.123456], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.384Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [[B@2b19b346], value class [[B], SQL type unknown
+2026-12-20T13:02:40.385Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.385Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3001]
+2026-12-20T13:02:40.385Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.385Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [O'Brien's ''x'']
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [-1E-10]
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [-9223372036854775808]
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [false]
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [1970-01-01]
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-01-01T10:00:00.123456]
+2026-12-20T13:02:40.386Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [[0, 1, -1, 127, -128]]
+2026-12-20T13:02:40.388Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.388Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1002(Integer), mybatis(String), C:\temp\new\x \' \\(String), 12345678901234567890.0123456789(BigDecimal), 9223372036854775807(Long), null, null, null, [B@2bd7f686(byte[])
+2026-12-20T13:02:40.389Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.389Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.389Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.389Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2002], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.389Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [C:\temp\new\x \' \\], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [12345678901234567890.0123456789], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [9223372036854775807], value class [java.lang.Long], SQL type unknown
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [null], value class [null], SQL type 16
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [null], value class [null], SQL type 91
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [null], value class [null], SQL type 93
+2026-12-20T13:02:40.390Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [[B@2bd7f686], value class [[B], SQL type unknown
+2026-12-20T13:02:40.391Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.391Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3002]
+2026-12-20T13:02:40.391Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [C:\temp\new\x \' \\]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [12345678901234567890.0123456789]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [9223372036854775807]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [null]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [null]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [null]
+2026-12-20T13:02:40.392Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [[]]
+2026-12-20T13:02:40.394Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.394Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1003(Integer), mybatis(String), 한글 😀 é ß(String), 1E+3(BigDecimal), 0(Long), true(Boolean), 9999-12-31(LocalDate), 1999-12-31T23:59:59.999999(LocalDateTime), null
+2026-12-20T13:02:40.394Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.395Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.395Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2003], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [한글 😀 é ß], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [1E+3], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [0], value class [java.lang.Long], SQL type unknown
+2026-12-20T13:02:40.395Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [true], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.396Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [9999-12-31], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.396Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [1999-12-31T23:59:59.999999], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.396Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.397Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3003]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [한글 😀 é ß]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [1E+3]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [0]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [true]
+2026-12-20T13:02:40.397Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [9999-12-31]
+2026-12-20T13:02:40.398Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [1999-12-31T23:59:59.999999]
+2026-12-20T13:02:40.398Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.399Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.399Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1004(Integer), mybatis(String), a
+b	c ? -- x /* y */ $1 :name #z(String), 0(BigDecimal), null, false(Boolean), 2000-01-01(LocalDate), 2024-06-30T00:00(LocalDateTime), null
+2026-12-20T13:02:40.400Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.400Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.400Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.400Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2004], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [a
+b	c ? -- x /* y */ $1 :name #z], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [0], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [null], value class [null], SQL type -5
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [false], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [2000-01-01], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-06-30T00:00], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.401Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.402Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.402Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3004]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [a
+b	c ? -- x /* y */ $1 :name #z]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [0]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [false]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [2000-01-01]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-06-30T00:00]
+2026-12-20T13:02:40.403Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.404Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.406Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1005(Integer), mybatis(String),   space  (String), 0.1(Double), 42(Integer), true(Boolean), 2023-07-15(Date), 2023-07-15 08:09:10.5(Timestamp), null
+2026-12-20T13:02:40.407Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.407Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.407Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.407Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2005], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.407Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.407Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [  space  ], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.407Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [0.1], value class [java.lang.Double], SQL type unknown
+2026-12-20T13:02:40.408Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [42], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.408Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [true], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.408Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [2023-07-15], value class [java.sql.Date], SQL type unknown
+2026-12-20T13:02:40.408Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2023-07-15 08:09:10.5], value class [java.sql.Timestamp], SQL type unknown
+2026-12-20T13:02:40.408Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.409Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.409Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3005]
+2026-12-20T13:02:40.409Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.409Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [  space  ]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:DOUBLE) <- [0.1]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:INTEGER) <- [42]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [true]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [2023-07-15]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2023-07-15 08:09:10.5]
+2026-12-20T13:02:40.410Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.411Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.411Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1006(Integer), mybatis(String), 50%_off [x] {"a":[1,2]}(String), -2.5E-7(Double), -7(Integer), null, 1800-01-01(LocalDate), 2024-01-01T10:00:00.500(LocalDateTime), [B@14b9df65(byte[])
+2026-12-20T13:02:40.412Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.413Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.413Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2006], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [50%_off [x] {"a":[1,2]}], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [-2.5E-7], value class [java.lang.Double], SQL type unknown
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [-7], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [null], value class [null], SQL type 16
+2026-12-20T13:02:40.413Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [1800-01-01], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.414Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-01-01T10:00:00.500], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.414Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [[B@14b9df65], value class [[B], SQL type unknown
+2026-12-20T13:02:40.414Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3006]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [50%_off [x] {"a":[1,2]}]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:DOUBLE) <- [-2.5E-7]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:INTEGER) <- [-7]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [null]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [1800-01-01]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-01-01T10:00:00.500]
+2026-12-20T13:02:40.415Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [[-34, -83, -66, -17]]
+2026-12-20T13:02:40.416Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.416Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1007(Integer), mybatis(String), 007(String), null, null, null, null, 2024-02-29 23:59:59.0(Timestamp), null
+2026-12-20T13:02:40.417Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.417Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.417Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.417Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2007], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.417Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.417Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [007], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.417Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [null], value class [null], SQL type 2
+2026-12-20T13:02:40.418Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [null], value class [null], SQL type -5
+2026-12-20T13:02:40.418Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [null], value class [null], SQL type 16
+2026-12-20T13:02:40.418Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [null], value class [null], SQL type 91
+2026-12-20T13:02:40.418Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-02-29 23:59:59.0], value class [java.sql.Timestamp], SQL type unknown
+2026-12-20T13:02:40.418Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.419Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3007]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [007]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [null]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [null]
+2026-12-20T13:02:40.419Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [null]
+2026-12-20T13:02:40.420Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-02-29 23:59:59.0]
+2026-12-20T13:02:40.420Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.421Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.421Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1008(Integer), mybatis(String), (String), null, null, null, null, null, null
+2026-12-20T13:02:40.421Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.422Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.422Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2008], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [null], value class [null], SQL type 2
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [null], value class [null], SQL type -5
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [null], value class [null], SQL type 16
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [null], value class [null], SQL type 91
+2026-12-20T13:02:40.422Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [null], value class [null], SQL type 93
+2026-12-20T13:02:40.423Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [null], value class [null], SQL type -3
+2026-12-20T13:02:40.423Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.423Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3008]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- []
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [null]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [null]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [null]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [null]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [null]
+2026-12-20T13:02:40.424Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [null]
+2026-12-20T13:02:40.425Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==>  Preparing: INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.425Z DEBUG 1 --- [main] t.App$Rows.insert                        : ==> Parameters: 1009(Integer), mybatis(String), null, 100(BigDecimal), 9007199254740993(Long), false(Boolean), 2024-12-31(LocalDate), 2024-12-31T23:59:59(LocalDateTime), [B@59cde35(byte[])
+2026-12-20T13:02:40.426Z DEBUG 1 --- [main] t.App$Rows.insert                        : <==    Updates: 1
+2026-12-20T13:02:40.426Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL update
+2026-12-20T13:02:40.426Z DEBUG 1 --- [main] o.s.jdbc.core.JdbcTemplate               : Executing prepared SQL statement [INSERT INTO t (id, src, s, n, l, b, d, ts, bin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)]
+2026-12-20T13:02:40.426Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 1, parameter value [2009], value class [java.lang.Integer], SQL type unknown
+2026-12-20T13:02:40.426Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 2, parameter value [jdbc], value class [java.lang.String], SQL type unknown
+2026-12-20T13:02:40.426Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 3, parameter value [null], value class [null], SQL type 12
+2026-12-20T13:02:40.426Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 4, parameter value [100], value class [java.math.BigDecimal], SQL type unknown
+2026-12-20T13:02:40.427Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 5, parameter value [9007199254740993], value class [java.lang.Long], SQL type unknown
+2026-12-20T13:02:40.427Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 6, parameter value [false], value class [java.lang.Boolean], SQL type unknown
+2026-12-20T13:02:40.427Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 7, parameter value [2024-12-31], value class [java.time.LocalDate], SQL type unknown
+2026-12-20T13:02:40.427Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 8, parameter value [2024-12-31T23:59:59], value class [java.time.LocalDateTime], SQL type unknown
+2026-12-20T13:02:40.427Z TRACE 1 --- [main] o.s.jdbc.core.StatementCreatorUtils      : Setting SQL statement parameter value: column index 9, parameter value [[B@59cde35], value class [[B], SQL type unknown
+2026-12-20T13:02:40.428Z DEBUG 1 --- [main] org.hibernate.SQL                        : insert into t (id, src, s, n, l, b, d, ts, bin) values (?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (1:INTEGER) <- [3009]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (2:VARCHAR) <- [hibernate]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (3:VARCHAR) <- [null]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (4:NUMERIC) <- [100]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (5:BIGINT) <- [9007199254740993]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (6:BOOLEAN) <- [false]
+2026-12-20T13:02:40.428Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (7:DATE) <- [2024-12-31]
+2026-12-20T13:02:40.429Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (8:TIMESTAMP) <- [2024-12-31T23:59:59]
+2026-12-20T13:02:40.429Z TRACE 1 --- [main] org.hibernate.orm.jdbc.bind              : binding parameter (9:VARBINARY) <- [[10, 13, 0, 39, 92]]

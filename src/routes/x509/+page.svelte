@@ -127,7 +127,7 @@
 	{:else if v.kind === 'uris'}
 		{#each v.items as u, i (i)}<div><span class="text-base-content/70">{u.label}</span> <span class="font-mono break-all">{u.uri}</span></div>{/each}
 	{:else if v.kind === 'policies'}
-		{#each v.items as p, i (i)}<div><span class="font-mono">{p.oid}</span>{#if p.name} <span class="badge badge-ghost badge-sm">{p.name}</span>{/if}{#each p.cps as c (c)}{' '}<span class="text-base-content/70 break-all">{c}</span>{/each}</div>{/each}
+		{#each v.items as p, i (i)}<div><span class="font-mono">{p.oid}</span>{#if p.name} <span class="badge badge-ghost badge-sm">{p.name}</span>{/if}{#each p.cps as c (c)}{' '}<span class="text-base-content/70 break-all">{c}</span>{/each}{#each p.notices as t, j (j)}<div class="text-base-content/70 text-sm break-all">안내문: {t}</div>{/each}</div>{/each}
 	{:else if v.kind === 'sct'}
 		{v.scts.length}개 CT 로그에 기록됨
 		<div class="text-base-content/70 text-xs">{v.scts.map((s) => fmtDate(s.time)).join(' · ')}</div>

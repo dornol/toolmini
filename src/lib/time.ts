@@ -143,7 +143,8 @@ export function guessUnit(intDigits: bigint): Unit {
 }
 
 const DATE_RE =
-	/^(-?\d{4,6})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i;
+	// 연도는 +10000(Java)·+010000(ECMAScript) 꼴도, 오프셋은 PostgreSQL 이 찍는 +09(시만)와 LMT 의 +08:27:52(초까지)도 받는다
+	/^([+-]?\d{4,6})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?\s*(Z|[+-]\d{2}(?::?\d{2}(?::?\d{2})?)?)?$/i;
 
 const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 
@@ -177,7 +178,7 @@ export function parseInstant(input: string, unit: Unit | 'auto', inputZone: stri
 		if (+h > 23 || +mi > 59 || +sec > 59) throw new Error(`없는 시각입니다: ${h}:${mi}:${sec} (00:00:00 ~ 23:59:59)`);
 		if (off && !/^z$/i.test(off)) {
 			const dg = off.replace(/[^\d]/g, '');
-			if (+dg.slice(0, 2) > 18 || +dg.slice(2) > 59) throw new Error(`없는 오프셋입니다: ${off} (-18:00 ~ +18:00)`);
+			if (+dg.slice(0, 2) > 18 || +dg.slice(2, 4) > 59 || +dg.slice(4) > 59) throw new Error(`없는 오프셋입니다: ${off} (-18:00 ~ +18:00)`);
 		}
 		const frac9 = fracStr.padEnd(9, '0');
 		const ms = Number(frac9.slice(0, 3));
@@ -187,7 +188,7 @@ export function parseInstant(input: string, unit: Unit | 'auto', inputZone: stri
 		if (off) {
 			const sign = off === 'Z' || off === 'z' ? 0 : off[0] === '-' ? -1 : 1;
 			const digits = off.replace(/[^\d]/g, '');
-			const offMs = sign === 0 ? 0 : sign * (Number(digits.slice(0, 2)) * 60 + Number(digits.slice(2))) * 60000;
+			const offMs = sign === 0 ? 0 : sign * ((Number(digits.slice(0, 2)) * 60 + Number(digits.slice(2, 4))) * 60 + Number(digits.slice(4))) * 1000;
 			const t = new Date(Date.UTC(2000, Number(mo) - 1, Number(d), Number(h), Number(mi), Number(sec), ms));
 			t.setUTCFullYear(Number(y));
 			epochMs = t.getTime() - offMs;

@@ -181,7 +181,8 @@ export function repair(input: string, max = 6): Candidate[] {
 	}
 	return [...seen.values()]
 		.filter((c) => c.score.score > base.score + 0.3 && (c.score.hangul > 0 || c.score.score > 0.55))
-		.sort((a, b) => b.score.score - a.score.score || a.steps.length - b.steps.length)
+		// 점수가 같으면 짧은 글 먼저: UTF-8 은 3바이트가 한 글자라 바르게 되돌린 글이 짧다 (Ã¬Â£Â¼… → 주문, CP949 로 읽으면 챙짙쩌…)
+		.sort((a, b) => (Math.abs(b.score.score - a.score.score) > 1e-9 ? b.score.score - a.score.score : a.score.length - b.score.length || a.steps.length - b.steps.length))
 		.slice(0, max);
 }
 
@@ -208,8 +209,9 @@ export function diagnose(s: string): { kind: 'ok' | 'question' | 'replacement' |
 		return { kind: 'replacement', detail: '"�"(U+FFFD) 는 읽는 쪽이 해석하지 못한 바이트를 버린 자리라 이 글자만으로는 되돌릴 수 없습니다. 원본(파일·DB·응답)을 올바른 인코딩으로 다시 읽으세요.' + guess };
 	}
 	if (!/[^\x00-\x7f]/.test(s)) return { kind: 'ok' };
-	// 악센트 글자가 하나씩 떨어져 있으면(café) 정상 라틴 문자
-	if (sc.rare === 0 && !latinClustered(s)) return { kind: 'ok' };
+	// 악센트 글자가 하나씩 떨어져 있으면(café) 정상 라틴 문자. 드문 한글(똠·햏·뷁)은 정상 글에도 가끔 나온다: 흔한 한글의 1/3 이하면 정상
+	// (UTF-8 을 CP949 로 읽어 깨진 글은 드문 한글이 흔한 한글보다 많다)
+	if (sc.rare * 3 <= sc.hangul && !latinClustered(s)) return { kind: 'ok' };
 	if (sc.score > 0.9 && sc.rare === 0 && sc.latin === 0) return { kind: 'ok' };
 	return { kind: 'garbled' };
 }

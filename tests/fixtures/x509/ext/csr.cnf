@@ -1,0 +1,17 @@
+# make.sh 의 CSR 설정 (시험용 값)
+[req]
+distinguished_name = dn
+attributes = attr
+req_extensions = ext
+string_mask = utf8only
+utf8 = yes
+prompt = no
+[dn]
+CN = csr.example.test
+O = 요청 조직
+[attr]
+challengePassword = chal-pass-1234
+unstructuredName = Unstructured Co
+[ext]
+subjectAltName = DNS:csr.example.test, IP:10.0.0.1
+keyUsage = digitalSignature

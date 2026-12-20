@@ -1,0 +1,1 @@
+Python 3.13.18, OpenSSL 3.5.10 1 Dec 2026, pycryptodome 3.23.0, blake3 1.0.5, xxhash 3.5.0

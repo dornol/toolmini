@@ -1,0 +1,2 @@
+Java 21.0.13.1, tzdata 2026f
+Python 3.13.18

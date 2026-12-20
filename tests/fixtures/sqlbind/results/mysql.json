@@ -1,0 +1,10 @@
+{"rows": 30, "literalRows": 22,
+ "errors": [],
+ "diffs": [{"id": 1001, "missing": true},
+  {"id": 1002, "missing": true},
+  {"id": 1006, "missing": true},
+  {"id": 1009, "missing": true},
+  {"id": 2001, "missing": true},
+  {"id": 2002, "missing": true},
+  {"id": 2006, "missing": true},
+  {"id": 2009, "missing": true}]}

@@ -153,6 +153,8 @@ const NUM = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/;
 export function quote(s: string, dialect: Dialect): string {
 	let v = s.replace(/'/g, "''");
 	if (dialect === 'mysql' || dialect === 'mariadb') v = v.replace(/\\/g, '\\\\');
+	// SQL Server: N 없는 문자열은 DB 코드 페이지(보통 CP1252)로 바뀌어 한글·이모지가 ? 가 된다. ASCII 만이면 varchar 열 인덱스를 위해 N 을 붙이지 않는다
+	if (dialect === 'transactsql' && /[^\x00-\x7f]/.test(v)) return `N'${v}'`;
 	return `'${v}'`;
 }
 
@@ -309,7 +311,8 @@ export function parseLog(text: string): Stmt[] {
 		} else if ((m = /binding parameter \((\d+):([\w ]+)\) <- \[([\s\S]*)\]$/.exec(t)) || (m = /binding parameter \[(\d+)\] as \[(\w+)\] - \[([\s\S]*)\]$/.exec(t))) {
 			if (lastOrm) lastOrm.params[Number(m[1]) - 1] = { value: m[3] === 'null' ? null : m[3], type: m[2].trim() };
 		} else if ((m = /Setting SQL statement parameter value: column index (\d+), parameter value \[([\s\S]*)\], value class \[([^\]]*)\]/.exec(t))) {
-			if (lastOrm) lastOrm.params[Number(m[1]) - 1] = { value: m[3] === 'null' ? null : m[2], type: m[3].replace(/^.*\./, '') };
+			// byte[] 는 [B@1a2b3c 처럼 찍혀 값을 알 수 없다
+			if (lastOrm) lastOrm.params[Number(m[1]) - 1] = m[3] === '[B' ? { value: null, type: 'byte[]', unknown: true } : { value: m[3] === 'null' ? null : m[2], type: m[3].replace(/^.*\./, '') };
 		} else if ((m = /Executing prepared SQL statement \[([\s\S]*)\]$/.exec(t))) {
 			lastOrm = { sql: m[1], params: [], source: 'jdbc', line: r.line };
 			out.push(lastOrm);

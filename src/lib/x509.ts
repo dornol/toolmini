@@ -52,7 +52,8 @@ export const OIDS: Record<string, string> = {
 };
 export const oidName = (o: string) => OIDS[o];
 
-export type RDN = { oid: string; name: string; value: string };
+/** set: 같은 RDN(SET) 안의 속성은 번호가 같다 (CN=a+serialNumber=b) */
+export type RDN = { oid: string; name: string; value: string; set?: number };
 export type GeneralName = { type: 'DNS' | 'IP' | 'email' | 'URI' | 'DirName' | 'UPN' | 'other' | 'RID'; value: string };
 
 export type PublicKeyInfo = {
@@ -74,7 +75,7 @@ export type ExtValue =
 	| { kind: 'basic'; ca: boolean; pathLen: number | null }
 	| { kind: 'keyId'; id: string; issuer?: string; serial?: string }
 	| { kind: 'uris'; items: { label: string; uri: string }[] }
-	| { kind: 'policies'; items: { oid: string; name: string; cps: string[] }[] }
+	| { kind: 'policies'; items: { oid: string; name: string; cps: string[]; notices: string[] }[] }
 	| { kind: 'sct'; scts: { logId: string; time: Date }[] }
 	| { kind: 'flag'; text: string }
 	| { kind: 'nameConstraints'; permitted: GeneralName[]; excluded: GeneralName[] }
@@ -115,20 +116,27 @@ const hexColon = (b: Uint8Array) => hex(b, ':').toUpperCase();
 
 function parseName(n: Node): RDN[] {
 	const out: RDN[] = [];
-	for (const set of kids(n))
+	kids(n).forEach((set, i) => {
 		for (const atv of kids(set)) {
 			const [o, v] = kids(atv);
 			const id = oid(o);
-			out.push({ oid: id, name: OIDS[id] ?? id, value: v.cls === 0 && !v.constructed ? str(v) : '#' + hex(raw(v)) });
+			out.push({ oid: id, name: OIDS[id] ?? id, value: v.cls === 0 && !v.constructed ? str(v) : '#' + hex(raw(v)), set: i });
 		}
+	});
 	return out;
 }
 
-/** RFC 4514 형식 (OpenSSL -nameopt RFC2253 처럼 역순) */
-export function nameToString(rdns: RDN[], reverse = false): string {
+/** RFC 4514 형식의 이름 (reverse 면 OpenSSL -nameopt RFC2253 처럼 역순). 여러 값 RDN 은 + 로 묶는다 */
+export function nameToString(rdns: RDN[], reverse = false, sep = ', '): string {
 	const esc = (s: string) => s.replace(/([,+"\\<>;])/g, '\\$1').replace(/^([ #])/, '\\$1').replace(/ $/, '\\ ');
-	const list = rdns.map((r) => `${r.name}=${esc(r.value)}`);
-	return (reverse ? list.reverse() : list).join(', ');
+	const groups: string[][] = [];
+	rdns.forEach((r, i) => {
+		const item = `${r.name}=${esc(r.value)}`;
+		if (i > 0 && r.set !== undefined && r.set === rdns[i - 1].set) groups[groups.length - 1].push(item);
+		else groups.push([item]);
+	});
+	const list = groups.map((g) => g.join('+'));
+	return (reverse ? list.reverse() : list).join(sep);
 }
 
 export const nameAttr = (rdns: RDN[], name: string) => rdns.filter((r) => r.name === name).map((r) => r.value);
@@ -149,11 +157,19 @@ function ipString(b: Uint8Array): string {
 			if (j - i > bestLen) ((best = i), (bestLen = j - i));
 			i = j;
 		}
+		// IPv4 대응 주소(::ffff:a.b.c.d)는 RFC 5952 5절대로 끝을 IPv4 로
+		if (g.slice(0, 5).every((x) => x === 0) && g[5] === 0xffff) return `::ffff:${[...b.subarray(12)].join('.')}`;
 		const h = g.map((x) => x.toString(16));
 		return best < 0 ? h.join(':') : `${h.slice(0, best).join(':')}::${h.slice(best + bestLen).join(':')}`;
 	}
-	if (b.length === 8) return `${[...b.subarray(0, 4)].join('.')}/${[...b.subarray(4)].join('.')}`; // 이름 제약의 주소/마스크
-	if (b.length === 32) return `${ipString(b.subarray(0, 16))}/${ipString(b.subarray(16))}`;
+	// 이름 제약의 주소/마스크: 이어진 마스크면 CIDR(192.168.0.0/16), 아니면 주소/마스크
+	if (b.length === 8 || b.length === 32) {
+		const half = b.length / 2;
+		const mask = b.subarray(half);
+		const bits = [...mask].map((x) => x.toString(2).padStart(8, '0')).join('');
+		const addr = ipString(b.subarray(0, half));
+		return /^1*0*$/.test(bits) ? `${addr}/${bits.indexOf('0') < 0 ? bits.length : bits.indexOf('0')}` : `${addr}/${ipString(mask)}`;
+	}
 	return hex(b);
 }
 
@@ -299,8 +315,23 @@ function parseExtension(id: string, v: Uint8Array): ExtValue {
 				kind: 'policies',
 				items: kids(n).map((pi) => {
 					const [o, quals] = kids(pi);
-					const cps = quals ? kids(quals).filter((q) => oid(kids(q)[0]) === '1.3.6.1.5.5.7.2.1').map((q) => str(kids(q)[1])) : [];
-					return { oid: oid(o), name: OIDS[oid(o)] ?? '', cps };
+					const qs = quals ? kids(quals) : [];
+					const cps = qs.filter((q) => oid(kids(q)[0]) === '1.3.6.1.5.5.7.2.1').map((q) => str(kids(q)[1]));
+					// UserNotice ::= SEQUENCE { noticeRef SEQUENCE { organization, noticeNumbers } OPTIONAL, explicitText OPTIONAL } → "글 — 조직 #1, 2"
+					const notices = qs
+						.filter((q) => oid(kids(q)[0]) === '1.3.6.1.5.5.7.2.2')
+						.map((q) => {
+							const un = kids(q)[1];
+							const parts: string[] = [];
+							for (const k of un ? kids(un) : []) {
+								if (k.tag === 16 && k.constructed) {
+									const [org, nums] = kids(k);
+									parts.push(`${str(org)} #${kids(nums).map((x) => int(x)).join(', ')}`);
+								} else parts.push(str(k));
+							}
+							return parts.reverse().join(' — ');
+						});
+					return { oid: oid(o), name: OIDS[oid(o)] ?? '', cps, notices };
 				})
 			};
 		case '1.3.6.1.4.1.11129.2.4.2': {
@@ -324,6 +355,13 @@ function parseExtension(id: string, v: Uint8Array): ExtValue {
 			return { kind: 'flag', text: '사전 인증서 — CT 로그 제출용이라 실제로는 쓰이지 않습니다' };
 		case '1.3.6.1.5.5.7.1.24':
 			return { kind: 'flag', text: kids(n).some((k) => int(k) === 5) ? 'OCSP Must-Staple (status_request)' : kids(n).map((k) => int(k)).join(', ') };
+		case '2.5.29.54':
+			return { kind: 'flag', text: `anyPolicy 는 인증서 ${int(n)}개 뒤부터 인정하지 않음 (skipCerts ${int(n)})` };
+		case '2.5.29.36': {
+			// [0]·[1] IMPLICIT INTEGER
+			const parts = kids(n).map((k) => (isCtx(k, 0) ? `명시적 정책 필요: ${int(k)}개 뒤부터 (requireExplicitPolicy ${int(k)})` : `정책 매핑 금지: ${int(k)}개 뒤부터 (inhibitPolicyMapping ${int(k)})`));
+			return { kind: 'flag', text: parts.join(' · ') };
+		}
 		case '2.5.29.30': {
 			const permitted: GeneralName[] = [], excluded: GeneralName[] = [];
 			for (const k of kids(n)) for (const sub of kids(k)) (isCtx(k, 0) ? permitted : excluded).push(generalName(kids(sub)[0]));
