@@ -1,0 +1,191 @@
+2026-12-20 03:38:55
+Full thread dump OpenJDK 64-Bit Server VM (25.514-b01 mixed mode):
+
+"Attach Listener" #14 daemon prio=9 os_prio=0 tid=0x0000ffff54001000 nid=0x161 runnable [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"refund-lock" #13 daemon prio=5 os_prio=0 tid=0x0000ffffa8311800 nid=0x148 waiting on condition [0x0000ffff7ead2000]
+   java.lang.Thread.State: WAITING (parking)
+	at sun.misc.Unsafe.park(Native Method)
+	- parking to wait for  <0x00000000d6b5e018> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.parkAndCheckInterrupt(AbstractQueuedSynchronizer.java:836)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireQueued(AbstractQueuedSynchronizer.java:870)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:1199)
+	at java.util.concurrent.locks.ReentrantLock$NonfairSync.lock(ReentrantLock.java:209)
+	at java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:285)
+	at com.acme.app.Dump.lock2(Dump.java:24)
+	at com.acme.app.Dump$$Lambda$4/1826771953.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+"pay-lock" #12 daemon prio=5 os_prio=0 tid=0x0000ffffa830f800 nid=0x147 waiting on condition [0x0000ffff7ecd0000]
+   java.lang.Thread.State: WAITING (parking)
+	at sun.misc.Unsafe.park(Native Method)
+	- parking to wait for  <0x00000000d6b5e048> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.parkAndCheckInterrupt(AbstractQueuedSynchronizer.java:836)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireQueued(AbstractQueuedSynchronizer.java:870)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:1199)
+	at java.util.concurrent.locks.ReentrantLock$NonfairSync.lock(ReentrantLock.java:209)
+	at java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:285)
+	at com.acme.app.Dump.lock1(Dump.java:23)
+	at com.acme.app.Dump$$Lambda$3/1044036744.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+"stock-tx" #11 daemon prio=5 os_prio=0 tid=0x0000ffffa830e000 nid=0x146 waiting for monitor entry [0x0000ffff7eecf000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.acme.app.Dump.lockB(Dump.java:22)
+	- waiting to lock <0x00000000d6b5ccd0> (a java.lang.Object)
+	- locked <0x00000000d6b5cce0> (a java.lang.Object)
+	at com.acme.app.Dump$$Lambda$2/142257191.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+"order-tx" #10 daemon prio=5 os_prio=0 tid=0x0000ffffa830c000 nid=0x145 waiting for monitor entry [0x0000ffff7f0cd000]
+   java.lang.Thread.State: BLOCKED (on object monitor)
+	at com.acme.app.Dump.lockA(Dump.java:21)
+	- waiting to lock <0x00000000d6b5cce0> (a java.lang.Object)
+	- locked <0x00000000d6b5ccd0> (a java.lang.Object)
+	at com.acme.app.Dump$$Lambda$1/1418481495.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+"Service Thread" #9 daemon prio=9 os_prio=0 tid=0x0000ffffa8239800 nid=0x143 runnable [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C1 CompilerThread3" #8 daemon prio=9 os_prio=0 tid=0x0000ffffa8234800 nid=0x142 waiting on condition [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread2" #7 daemon prio=9 os_prio=0 tid=0x0000ffffa8232000 nid=0x141 waiting on condition [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread1" #6 daemon prio=9 os_prio=0 tid=0x0000ffffa8230800 nid=0x140 waiting on condition [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"C2 CompilerThread0" #5 daemon prio=9 os_prio=0 tid=0x0000ffffa822d800 nid=0x13f waiting on condition [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Signal Dispatcher" #4 daemon prio=9 os_prio=0 tid=0x0000ffffa8228000 nid=0x13e waiting on condition [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+"Finalizer" #3 daemon prio=8 os_prio=0 tid=0x0000ffffa81f7800 nid=0x13d in Object.wait() [0x0000ffff9c32d000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(Native Method)
+	- waiting on <0x00000000d6b08f00> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:144)
+	- locked <0x00000000d6b08f00> (a java.lang.ref.ReferenceQueue$Lock)
+	at java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:165)
+	at java.lang.ref.Finalizer$FinalizerThread.run(Finalizer.java:188)
+
+"Reference Handler" #2 daemon prio=10 os_prio=0 tid=0x0000ffffa81f3000 nid=0x13c in Object.wait() [0x0000ffff9c52b000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait(Native Method)
+	- waiting on <0x00000000d6b06b98> (a java.lang.ref.Reference$Lock)
+	at java.lang.Object.wait(Object.java:502)
+	at java.lang.ref.Reference.tryHandlePending(Reference.java:191)
+	- locked <0x00000000d6b06b98> (a java.lang.ref.Reference$Lock)
+	at java.lang.ref.Reference$ReferenceHandler.run(Reference.java:153)
+
+"main" #1 prio=5 os_prio=0 tid=0x0000ffffa800a000 nid=0x12f waiting on condition [0x0000ffffad77e000]
+   java.lang.Thread.State: TIMED_WAITING (sleeping)
+	at java.lang.Thread.sleep(Native Method)
+	at com.acme.app.Dump.sleep(Dump.java:16)
+	at com.acme.app.Dump.main(Dump.java:48)
+
+"VM Thread" os_prio=0 tid=0x0000ffffa81e9800 nid=0x13b runnable 
+
+"GC task thread#0 (ParallelGC)" os_prio=0 tid=0x0000ffffa8020000 nid=0x131 runnable 
+
+"GC task thread#1 (ParallelGC)" os_prio=0 tid=0x0000ffffa8021800 nid=0x132 runnable 
+
+"GC task thread#2 (ParallelGC)" os_prio=0 tid=0x0000ffffa8023800 nid=0x133 runnable 
+
+"GC task thread#3 (ParallelGC)" os_prio=0 tid=0x0000ffffa8025000 nid=0x134 runnable 
+
+"GC task thread#4 (ParallelGC)" os_prio=0 tid=0x0000ffffa8027000 nid=0x135 runnable 
+
+"GC task thread#5 (ParallelGC)" os_prio=0 tid=0x0000ffffa8028800 nid=0x136 runnable 
+
+"GC task thread#6 (ParallelGC)" os_prio=0 tid=0x0000ffffa802a800 nid=0x137 runnable 
+
+"GC task thread#7 (ParallelGC)" os_prio=0 tid=0x0000ffffa802c800 nid=0x138 runnable 
+
+"GC task thread#8 (ParallelGC)" os_prio=0 tid=0x0000ffffa802e000 nid=0x139 runnable 
+
+"GC task thread#9 (ParallelGC)" os_prio=0 tid=0x0000ffffa8030000 nid=0x13a runnable 
+
+"VM Periodic Task Thread" os_prio=0 tid=0x0000ffffa823c000 nid=0x144 waiting on condition 
+
+JNI global references: 312
+
+
+Found one Java-level deadlock:
+=============================
+"refund-lock":
+  waiting for ownable synchronizer 0x00000000d6b5e018, (a java.util.concurrent.locks.ReentrantLock$NonfairSync),
+  which is held by "pay-lock"
+"pay-lock":
+  waiting for ownable synchronizer 0x00000000d6b5e048, (a java.util.concurrent.locks.ReentrantLock$NonfairSync),
+  which is held by "refund-lock"
+
+Java stack information for the threads listed above:
+===================================================
+"refund-lock":
+	at sun.misc.Unsafe.park(Native Method)
+	- parking to wait for  <0x00000000d6b5e018> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.parkAndCheckInterrupt(AbstractQueuedSynchronizer.java:836)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireQueued(AbstractQueuedSynchronizer.java:870)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:1199)
+	at java.util.concurrent.locks.ReentrantLock$NonfairSync.lock(ReentrantLock.java:209)
+	at java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:285)
+	at com.acme.app.Dump.lock2(Dump.java:24)
+	at com.acme.app.Dump$$Lambda$4/1826771953.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+"pay-lock":
+	at sun.misc.Unsafe.park(Native Method)
+	- parking to wait for  <0x00000000d6b5e048> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+	at java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.parkAndCheckInterrupt(AbstractQueuedSynchronizer.java:836)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireQueued(AbstractQueuedSynchronizer.java:870)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:1199)
+	at java.util.concurrent.locks.ReentrantLock$NonfairSync.lock(ReentrantLock.java:209)
+	at java.util.concurrent.locks.ReentrantLock.lock(ReentrantLock.java:285)
+	at com.acme.app.Dump.lock1(Dump.java:23)
+	at com.acme.app.Dump$$Lambda$3/1044036744.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+Found one Java-level deadlock:
+=============================
+"stock-tx":
+  waiting to lock monitor 0x0000ffff34002508 (object 0x00000000d6b5ccd0, a java.lang.Object),
+  which is held by "order-tx"
+"order-tx":
+  waiting to lock monitor 0x0000ffff5c006658 (object 0x00000000d6b5cce0, a java.lang.Object),
+  which is held by "stock-tx"
+
+Java stack information for the threads listed above:
+===================================================
+"stock-tx":
+	at com.acme.app.Dump.lockB(Dump.java:22)
+	- waiting to lock <0x00000000d6b5ccd0> (a java.lang.Object)
+	- locked <0x00000000d6b5cce0> (a java.lang.Object)
+	at com.acme.app.Dump$$Lambda$2/142257191.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+"order-tx":
+	at com.acme.app.Dump.lockA(Dump.java:21)
+	- waiting to lock <0x00000000d6b5cce0> (a java.lang.Object)
+	- locked <0x00000000d6b5ccd0> (a java.lang.Object)
+	at com.acme.app.Dump$$Lambda$1/1418481495.run(Unknown Source)
+	at java.lang.Thread.run(Thread.java:750)
+
+Found 2 deadlocks.
+
+Heap
+ PSYoungGen      total 36864K, used 3810K [0x00000000d6b00000, 0x00000000d9400000, 0x0000000100000000)
+  eden space 31744K, 12% used [0x00000000d6b00000,0x00000000d6eb89b8,0x00000000d8a00000)
+  from space 5120K, 0% used [0x00000000d8f00000,0x00000000d8f00000,0x00000000d9400000)
+  to   space 5120K, 0% used [0x00000000d8a00000,0x00000000d8a00000,0x00000000d8f00000)
+ ParOldGen       total 84992K, used 0K [0x0000000084000000, 0x0000000089300000, 0x00000000d6b00000)
+  object space 84992K, 0% used [0x0000000084000000,0x0000000084000000,0x0000000089300000)
+ Metaspace       used 3650K, capacity 4646K, committed 4864K, reserved 1056768K
+  class space    used 395K, capacity 462K, committed 512K, reserved 1048576K
+

@@ -1,0 +1,4 @@
+java.lang.IllegalStateException: 검증 실패:
+ - name: 비어 있음
+ - age: 음수
+	at com.acme.order.Trace.main(Trace.java:45)

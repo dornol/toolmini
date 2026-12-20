@@ -1,0 +1,9 @@
+java.lang.RuntimeException: 요청 실패 /orders/A-1
+	at com.acme.order.Trace.controller(Trace.java:25)
+	at com.acme.order.Trace.main(Trace.java:33)
+Caused by: java.lang.IllegalStateException: 주문 처리 실패
+	at com.acme.order.Trace.service(Trace.java:22)
+	... 2 more
+Caused by: java.lang.IllegalArgumentException: 주문 없음: A-1
+	at com.acme.order.Trace.dao(Trace.java:20)
+	... 3 more

@@ -1,0 +1,19 @@
+2026-12-20T03:39:41.298Z  INFO 4711 --- [           main] com.acme.order.OrderController           : 주문 시작
+2026-12-20T03:39:41.299Z ERROR 4711 --- [           main] com.acme.order.OrderController           : 주문 처리 중 오류
+java.lang.RuntimeException: 요청 실패 /orders/D-4
+	at com.acme.order.Trace.controller(Trace.java:25) ~[out/:na]
+	at com.acme.order.Trace.main(Trace.java:64) ~[out/:na]
+Caused by: java.lang.IllegalStateException: 주문 처리 실패
+	at com.acme.order.Trace.service(Trace.java:22) ~[out/:na]
+	... 2 common frames omitted
+Caused by: java.lang.IllegalArgumentException: 주문 없음: D-4
+	at com.acme.order.Trace.dao(Trace.java:20) ~[out/:na]
+	... 3 common frames omitted
+2026-12-20T03:39:41.300Z  WARN 4711 --- [           main] com.acme.order.OrderController           : DB 오류
+java.io.IOException: 쿼리 실패: timeout
+	at com.acme.order.Trace$Db.query(Trace.java:17) ~[out/:na]
+	at com.acme.order.Trace.main(Trace.java:65) ~[out/:na]
+	Suppressed: java.io.IOException: 연결 닫기 실패
+		at com.acme.order.Trace$Db.close(Trace.java:16) ~[out/:na]
+		... 1 common frames omitted
+2026-12-20T03:39:41.301Z  INFO 4711 --- [           main] com.acme.order.OrderController           : 끝

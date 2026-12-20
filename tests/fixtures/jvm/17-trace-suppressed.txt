@@ -1,0 +1,8 @@
+java.lang.RuntimeException: 저장 실패
+	at com.acme.order.Trace.main(Trace.java:36)
+Caused by: java.io.IOException: 쿼리 실패: timeout
+	at com.acme.order.Trace$Db.query(Trace.java:17)
+	at com.acme.order.Trace.main(Trace.java:35)
+	Suppressed: java.io.IOException: 연결 닫기 실패
+		at com.acme.order.Trace$Db.close(Trace.java:16)
+		... 1 more

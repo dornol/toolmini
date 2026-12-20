@@ -4,6 +4,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jvmtrace.js';
 	import type { Frame, Exc, Dump, JThread, Hint, Row } from '#lib/jvmtrace.js';
+	const FORMAT_LABEL: Record<Dump['format'], string> = { jstack: 'jstack 형식', 'actuator-text': 'actuator 텍스트', 'actuator-json': 'actuator JSON', 'jcmd-text': 'jcmd Thread.dump_to_file 텍스트', 'jcmd-json': 'jcmd Thread.dump_to_file JSON' };
 	import Lock from '@lucide/svelte/icons/lock';
 	import Repeat from '@lucide/svelte/icons/repeat';
 
@@ -149,7 +150,7 @@
 
 <h1 class="page-title">스택트레이스 · 스레드 덤프</h1>
 <p class="page-lead">
-	Java 예외 로그를 붙여 넣으면 근본 원인부터 보여 주고 프레임워크 줄을 접습니다. jstack·jcmd·kill -3·actuator 스레드 덤프에서 데드락, 락 경합, 몰린 스레드 풀을 찾습니다. 붙여 넣은 내용은 브라우저 밖으로 나가지 않습니다.
+	Java 예외 로그를 붙여 넣으면 근본 원인부터 보여 주고 프레임워크 줄을 접습니다. jstack·jcmd·kill -3·actuator 스레드 덤프(가상 스레드 포함)에서 데드락, 락 경합, 몰린 스레드 풀을 찾습니다. 붙여 넣은 내용은 브라우저 밖으로 나가지 않습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
@@ -325,7 +326,7 @@
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-center gap-2">
 				<label class="fieldset-legend p-0" for="dump-input">스레드 덤프</label>
-				<span class="text-base-content/70 text-xs">jstack -l &lt;pid&gt;, jcmd &lt;pid&gt; Thread.print -l, kill -3, /actuator/threaddump (텍스트·JSON). 몇 초 간격으로 받은 여러 개를 이어 붙이면 비교합니다.</span>
+				<span class="text-base-content/70 text-xs">jstack -l &lt;pid&gt;, jcmd &lt;pid&gt; Thread.print -l, kill -3, jcmd &lt;pid&gt; Thread.dump_to_file (가상 스레드, 텍스트·JSON), /actuator/threaddump (텍스트·JSON). 몇 초 간격으로 받은 여러 개를 이어 붙이면 비교합니다.</span>
 				<span class="ml-auto flex flex-wrap gap-1">
 					<button class="btn btn-xs btn-ghost border-base-300 font-normal" onclick={() => loadSample('DEADLOCK_DUMP')}>예시: 데드락</button>
 					<button class="btn btn-xs btn-ghost border-base-300 font-normal" onclick={() => loadSample('BUSY_DUMP')}>예시: 요청 스레드 경합</button>
@@ -353,7 +354,7 @@
 			<div class="card-body gap-3">
 				<div class="flex flex-wrap items-center gap-2">
 					<h2 id="dump-h" class="card-title text-base">스레드 {dump.threads.length}개</h2>
-					<span class="text-base-content/70 text-xs">{dump.jvm ?? ''} {dump.time ?? ''} · {dump.format === 'jstack' ? 'jstack 형식' : dump.format === 'actuator-text' ? 'actuator 텍스트' : 'actuator JSON'}</span>
+					<span class="text-base-content/70 text-xs">{dump.jvm ?? ''} {dump.time ?? ''} · {FORMAT_LABEL[dump.format]}{dump.threads.some((t) => t.virtual) ? ` · 가상 스레드 ${dump.threads.filter((t) => t.virtual).length}개` : ''}</span>
 					{#if dumps.length > 1}
 						<div class="join ml-auto" role="group" aria-label="덤프 고르기">
 							{#each dumps as d, i (i)}

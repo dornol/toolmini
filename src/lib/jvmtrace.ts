@@ -2,9 +2,10 @@
  * Java 스택트레이스·스레드 덤프 읽기.
  *
  * - 스택트레이스: printStackTrace 형식(Caused by / Suppressed / ... n more), 로그에 섞인 여러 개, 여러 줄 메시지
- * - 스레드 덤프: jstack(-l)·jcmd Thread.print·kill -3, Spring Boot actuator /threaddump 의 텍스트와 JSON
+ * - 스레드 덤프: jstack(-l)·jcmd Thread.print·kill -3, jcmd Thread.dump_to_file(가상 스레드, 텍스트·JSON),
+ *   Spring Boot actuator /threaddump 의 텍스트와 JSON
  *
- * 형식은 JDK 8·21·25 의 실제 출력과 actuator 3.2 출력으로 맞췄다.
+ * 형식은 JDK 8·11·17·21·25 의 실제 출력(tests/fixtures/jvm)과 actuator 3.2 출력으로 맞췄다.
  */
 
 // ── 프레임 ──
@@ -385,6 +386,8 @@ export type JThread = {
 	ownable: { addr: string; cls: string }[];
 	header: string;
 	activity: Activity;
+	/** 가상 스레드 (jcmd Thread.dump_to_file) */
+	virtual?: boolean;
 };
 
 export type JvmDeadlock = { text: string; threads: string[] };
@@ -395,7 +398,7 @@ export type Dump = {
 	jvmDeadlocks: JvmDeadlock[];
 	/** jstack -l 처럼 Locked ownable synchronizers 가 있는지 (ReentrantLock 소유자를 알 수 있는지) */
 	hasOwnable: boolean;
-	format: 'jstack' | 'actuator-text' | 'actuator-json';
+	format: 'jstack' | 'actuator-text' | 'actuator-json' | 'jcmd-text' | 'jcmd-json';
 };
 
 const THREAD_HEAD_RE = /^"(.*)"(.*)$/;
@@ -404,14 +407,24 @@ const LOCK_RE = /^\s*- (locked|waiting to lock|waiting on|parking to wait for|el
 const OWNABLE_RE = /^\s*- <(?:0x)?([0-9a-fA-F]+)> \(a ([^)]+)\)/;
 
 export function looksLikeThreadDump(text: string): boolean {
-	return /java\.lang\.Thread\.State:|^"[^"]+" #\d+|^"[^"]+" - Thread t@\d+|"threadName"\s*:/m.test(text);
+	return /java\.lang\.Thread\.State:|^"[^"]+" #\d+|^"[^"]+" - Thread t@\d+|"threadName"\s*:|"threadContainers"\s*:/m.test(text) || JCMD_TEXT_RE.test(text);
 }
+
+/** jcmd Thread.dump_to_file -format=text: pid, 시각, 버전 다음에 #id "이름" [virtual] [상태 시각] */
+const JCMD_TEXT_RE = /^\s*\d+\n\d{4}-\d\d-\d\dT[\d:.]+Z\n[^\n]+\n\n#\d+ "/;
 
 /** 여러 덤프가 이어 붙어 있으면 (kill -3 여러 번) 각각 나눠 읽는다 */
 export function parseDumps(text: string): Dump[] {
 	const t = text.trim();
-	if (t.startsWith('{') || t.startsWith('[')) return [parseActuatorJson(t)];
-	const parts = text.replace(/\r\n?/g, '\n').split(/\n(?=(?:\d{4}-\d\d-\d\d[ T][\d:]+\S*\n)?Full thread dump )/);
+	if (t.startsWith('{') || t.startsWith('[')) return [/"threadContainers"\s*:/.test(t) ? parseJcmdJson(t) : parseActuatorJson(t)];
+	const lines = text.replace(/\r\n?/g, '\n').split('\n');
+	if (JCMD_TEXT_RE.test(lines.join('\n').trimStart())) return [parseJcmdText(lines.join('\n').trimStart())];
+	// "Full thread dump" 마다 나눈다. 바로 앞의 시각 줄(kill -3·jstack)은 그 덤프에 붙인다
+	const starts: number[] = [];
+	lines.forEach((l, i) => {
+		if (l.startsWith('Full thread dump ')) starts.push(i > 0 && /^\d{4}-\d\d-\d\d[ T][\d:]+\S*$/.test(lines[i - 1]) ? i - 1 : i);
+	});
+	const parts = starts.length ? starts.map((s, k) => lines.slice(k ? s : 0, starts[k + 1]).join('\n')) : [text];
 	const dumps = parts.map(parseDumpText).filter((d) => d.threads.length);
 	return dumps.length ? dumps : [parseDumpText(text)];
 }
@@ -427,6 +440,8 @@ function lockKind(s: string): LockLine['kind'] {
 export function parseDumpText(text: string): Dump {
 	const lines = text.replace(/\r\n?/g, '\n').split('\n');
 	const dump: Dump = { threads: [], jvmDeadlocks: [], hasOwnable: false, format: 'jstack' };
+	/** JVM 데드락 보고의 "which is held by": -l 없이 받은 덤프에서도 ReentrantLock 소유자를 안다 */
+	const heldBy = new Map<string, string>();
 	let th: JThread | null = null;
 	let inOwnable = false;
 	let pendingLocks: LockLine[] = []; // 프레임보다 먼저 나온 락 줄 (actuator 텍스트에는 없음)
@@ -443,10 +458,16 @@ export function parseDumpText(text: string): Dump {
 			const start = i;
 			const names: string[] = [];
 			let j = i + 1;
+			let addr: string | undefined;
 			for (; j < lines.length; j++) {
 				if (/^Java stack information for the threads listed above:/.test(lines[j])) break;
 				const n = /^"(.*)":\s*$/.exec(lines[j]);
 				if (n) names.push(n[1]);
+				// waiting to lock monitor 0x… (object 0x…, a X) / waiting for ownable synchronizer 0x…, (a X)
+				const w = /waiting to lock monitor \S+ \(object (0x[0-9a-f]+)|waiting for ownable synchronizer (0x[0-9a-f]+)/.exec(lines[j]);
+				if (w) addr = norm(w[1] ?? w[2]);
+				const h = /which is held by "(.*)"/.exec(lines[j]);
+				if (h && addr) heldBy.set(addr, h[1]);
 			}
 			// 스택 부분은 건너뛰고 다음 "Found ..." 까지
 			for (; j < lines.length; j++) if (/^Found (one|\d+) Java-level deadlock|^Found \d+ deadlocks?\./.test(lines[j]) && j > i) break;
@@ -511,6 +532,8 @@ export function parseDumpText(text: string): Dump {
 			continue;
 		}
 		const lk = LOCK_RE.exec(line);
+		// JDK 11 은 wait() 중인 스레드에도 "waiting to re-lock in wait()" 를 찍는다. 깨어나 모니터를 다시 기다릴 때(BLOCKED)만 경합이다
+		if (lk && lk[1].startsWith('waiting to re-lock') && th.state !== 'BLOCKED') continue;
 		if (lk) {
 			const l: LockLine = { kind: lockKind(lk[1]), addr: norm(lk[2]), cls: lk[3] ?? '', owner: lk[4] };
 			const last = th.frames.at(-1);
@@ -518,8 +541,96 @@ export function parseDumpText(text: string): Dump {
 			else pendingLocks.push(l);
 		}
 	}
-	for (const t of dump.threads) t.activity = activityOf(t);
+	for (const t of dump.threads) {
+		for (const f of t.frames) for (const l of f.locks) if ((l.kind === 'waitingToLock' || l.kind === 'parking') && !l.owner && heldBy.has(l.addr)) l.owner = heldBy.get(l.addr);
+		t.activity = activityOf(t);
+	}
 	return dump;
+}
+
+const JCMD_LOCK_RE = /^\s*- (locked|waiting to lock|waiting on|parking to wait for|waiting to re-lock in wait\(\)) <([^>@]+)@([0-9a-fA-F]+)>(?:, owner #(\d+))?/;
+
+/** jcmd <pid> Thread.dump_to_file -format=text (JDK 21+, 가상 스레드 포함). JDK 21 은 상태·락이 없고 프레임에 at 이 없다 */
+export function parseJcmdText(text: string): Dump {
+	const lines = text.replace(/\r\n?/g, '\n').split('\n');
+	const dump: Dump = { threads: [], jvmDeadlocks: [], hasOwnable: true, format: 'jcmd-text', time: lines[1]?.trim(), jvm: lines[2]?.trim() };
+	const owners: [LockLine, string][] = [];
+	let th: JThread | null = null;
+	for (const line of lines.slice(3)) {
+		const h = /^#(\d+) "(.*)"( virtual)?(?: (\w+))?/.exec(line);
+		if (h) {
+			const virtual = !!h[3];
+			th = { name: h[2] || `가상 스레드 #${h[1]}`, id: Number(h[1]), daemon: false, state: (h[4] as ThreadState) ?? null, frames: [], ownable: [], header: line, activity: 'vm', virtual };
+			dump.threads.push(th);
+			continue;
+		}
+		if (!th) continue;
+		const fr = parseFrame(/^\s+at /.test(line) ? line : line.replace(/^(\s+)(?=\S)/, '$1at '));
+		if (fr) {
+			th.frames.push(fr);
+			continue;
+		}
+		const lk = JCMD_LOCK_RE.exec(line);
+		if (lk && th.frames.length) {
+			const l: LockLine = { kind: lockKind(lk[1]), addr: lk[3].toLowerCase(), cls: lk[2] };
+			th.frames.at(-1)!.locks.push(l);
+			if (lk[4]) owners.push([l, lk[4]]);
+		}
+	}
+	finishJcmd(dump, owners);
+	return dump;
+}
+
+type JcmdThread = { tid: string; name: string; virtual?: boolean; state?: ThreadState; stack?: string[]; parkBlocker?: { object: string; owner?: string }; blockedOn?: string; waitingOn?: string; monitorsOwned?: { depth: number; locks: string[] }[] };
+
+/** jcmd <pid> Thread.dump_to_file -format=json (JDK 21+). JDK 21 은 상태·락이 없다 */
+export function parseJcmdJson(text: string): Dump {
+	let data: { threadDump?: { time?: string; runtimeVersion?: string; threadContainers?: { container: string; threads?: JcmdThread[] }[] } };
+	try {
+		data = JSON.parse(text);
+	} catch {
+		throw new Error('JSON 으로 읽을 수 없습니다');
+	}
+	const td = data.threadDump;
+	if (!td || !Array.isArray(td.threadContainers)) throw new Error('jcmd Thread.dump_to_file 형식이 아닙니다 (threadContainers 가 없음)');
+	const dump: Dump = { threads: [], jvmDeadlocks: [], hasOwnable: true, format: 'jcmd-json', time: td.time, jvm: td.runtimeVersion };
+	const owners: [LockLine, string][] = [];
+	const split = (o: string) => {
+		const at = o.lastIndexOf('@');
+		return { cls: at > 0 ? o.slice(0, at) : o, addr: at > 0 ? o.slice(at + 1).toLowerCase() : o };
+	};
+	for (const c of td.threadContainers)
+		for (const t of c.threads ?? []) {
+			const frames = (t.stack ?? []).map((s) => parseFrame('at ' + s)).filter((f): f is Frame => !!f);
+			const top = frames[0];
+			if (top && t.parkBlocker) {
+				const l: LockLine = { kind: 'parking', ...split(t.parkBlocker.object) };
+				top.locks.push(l);
+				if (t.parkBlocker.owner) owners.push([l, t.parkBlocker.owner]);
+			}
+			if (top && t.blockedOn) top.locks.push({ kind: 'waitingToLock', ...split(t.blockedOn) });
+			if (top && t.waitingOn) top.locks.push({ kind: 'waitingOn', ...split(t.waitingOn) });
+			for (const m of t.monitorsOwned ?? []) for (const o of m.locks) frames[m.depth]?.locks.push({ kind: 'locked', ...split(o) });
+			dump.threads.push({ name: t.name || `가상 스레드 #${t.tid}`, id: Number(t.tid), daemon: false, state: t.state ?? null, frames, ownable: [], header: `#${t.tid} "${t.name}"${t.virtual ? ' virtual' : ''}`, activity: 'vm', virtual: !!t.virtual || undefined });
+		}
+	finishJcmd(dump, owners);
+	return dump;
+}
+
+/** 락 소유자 번호(#id)를 이름으로 바꾸고, 소유자가 쥔 락으로도 적는다 */
+function finishJcmd(dump: Dump, owners: [LockLine, string][]) {
+	const byId = new Map(dump.threads.map((t) => [String(t.id), t]));
+	for (const [l, id] of owners) {
+		const o = byId.get(id);
+		if (!o) continue;
+		l.owner = o.name;
+		if (!o.ownable.some((x) => x.addr === l.addr)) o.ownable.push({ addr: l.addr, cls: l.cls });
+	}
+	for (const t of dump.threads) {
+		// JDK 21 JSON 에는 virtual 표시가 없다: 맨 아래 프레임이 VirtualThread.run 이면 가상 스레드
+		if (!t.virtual && t.frames.at(-1)?.cls === 'java.lang.VirtualThread' && t.frames.at(-1)?.method === 'run') t.virtual = true;
+		t.activity = activityOf(t);
+	}
 }
 
 /** 주소 표기 맞추기: 0x 와 앞의 0 을 뗀다 */
@@ -887,7 +998,7 @@ export function dumpHints(d: Dump): Hint[] {
 	const maxPool = Math.max(0, ...d.threads.map((t) => Number(/^pool-(\d+)-thread-\d+$/.exec(t.name)?.[1] ?? 0)));
 	if (maxPool >= 20) out.push({ level: 'warning', title: `pool-${maxPool}-thread-… : Executor 를 계속 새로 만듦`, body: 'Executors.newFixedThreadPool 등을 요청마다 만들고 shutdown 하지 않으면 풀 번호가 계속 올라가고 스레드가 쌓입니다. 풀을 빈으로 하나 만들어 재사용하세요.' });
 	if (d.threads.length >= 1000) out.push({ level: 'warning', title: `스레드 ${d.threads.length}개`, body: '스레드가 매우 많습니다. 아래 풀 목록에서 가장 큰 무리가 어디서 만들어지는지 보세요. 스레드마다 스택 메모리(-Xss, 기본 1MB 예약)를 씁니다.' });
-	if (!d.hasOwnable && d.format === 'jstack' && d.threads.some((t) => t.frames.some((f) => f.locks.some((l) => l.kind === 'parking' && /Sync$/.test(l.cls)))))
+	if (!d.hasOwnable && d.format === 'jstack' && d.threads.some((t) => t.frames.some((f) => f.locks.some((l) => l.kind === 'parking' && /Sync$/.test(l.cls) && !l.owner))))
 		out.push({ level: 'info', title: 'ReentrantLock 소유자를 알 수 없음', body: 'jstack -l (또는 jcmd <pid> Thread.print -l) 로 받으면 "Locked ownable synchronizers" 가 찍혀 ReentrantLock 을 누가 쥐었는지, 그 데드락까지 찾을 수 있습니다.' });
 	return out;
 }

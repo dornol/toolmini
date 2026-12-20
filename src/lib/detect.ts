@@ -267,7 +267,9 @@ const RULES: Rule[] = [
 	({ t, lines }, add) => {
 		const at = count(lines, /^\s+at [\w$.<>/]+\(.*\)\s*$/, 3000);
 		const dump = /^Full thread dump/m.test(t) || count(lines, /^"[^"]+" #?\d*.*(prio|tid|nid)=/, 3000) >= 2;
-		if (dump) add({ slug: 'stacktrace', target: 'dump', score: 95, reason: '스레드 덤프 (jstack·jcmd Thread.print)', note: '스레드 덤프 탭' });
+		const jcmdFile = /^\s*\d+\n\d{4}-\d\d-\d\dT[\d:.]+Z\n[^\n]+\n\n#\d+ "/.test(t) || (/"threadDump"\s*:/.test(t) && /"threadContainers"\s*:/.test(t));
+		if (jcmdFile) add({ slug: 'stacktrace', target: 'dump', score: 95, reason: '스레드 덤프 (jcmd Thread.dump_to_file, 가상 스레드)', note: '스레드 덤프 탭' });
+		else if (dump) add({ slug: 'stacktrace', target: 'dump', score: 95, reason: '스레드 덤프 (jstack·jcmd Thread.print)', note: '스레드 덤프 탭' });
 		else if (at >= 2) {
 			const spring = /APPLICATION FAILED TO START|:: Spring Boot ::/.test(t);
 			add({ slug: 'stacktrace', target: 'trace', score: spring ? 70 : 92, reason: `Java 예외 스택 (at … 줄 ${at}개${/^Caused by: /m.test(t) ? ', Caused by' : ''})` });

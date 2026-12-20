@@ -125,6 +125,11 @@ t('설정·문서', () => {
 	assert.equal(top('Exception in thread "main" java.lang.IllegalStateException: boom\n\tat demo.Main.run(Main.java:10)\n\tat demo.Main.main(Main.java:5)').slug, 'stacktrace');
 	const dump = detect('Full thread dump OpenJDK 64-Bit Server VM (21.0.5+11-LTS mixed mode):\n\n"main" #1 [1234] prio=5 os_prio=0 cpu=50ms elapsed=10s tid=0x1 nid=1234 waiting on condition\n   java.lang.Thread.State: TIMED_WAITING (sleeping)\n')[0];
 	assert.deepEqual([dump.slug, dump.target], ['stacktrace', 'dump']);
+	// jcmd Thread.dump_to_file (JDK 21+) 텍스트·JSON
+	const vt = detect('378\n2026-12-20T03:39:48.911955545Z\n25.0.5.1+2-LTS\n\n#3 "main" TIMED_WAITING 2026-12-20T03:39:48.921144837Z\n    at java.base/java.lang.Thread.sleep(Thread.java:540)\n')[0];
+	assert.deepEqual([vt.slug, vt.target], ['stacktrace', 'dump']);
+	const vj = detect('{\n  "threadDump": {\n    "processId": "378",\n    "threadContainers": [\n      { "container": "<root>", "threads": [ { "tid": "3", "name": "main", "stack": [] } ] }\n    ]\n  }\n}\n')[0];
+	assert.deepEqual([vj.slug, vj.target], ['stacktrace', 'dump']);
 	assert.equal(top('-----BEGIN PRIVATE KEY-----\nMIIE\n-----END PRIVATE KEY-----').slug, 'keystore');
 });
 
