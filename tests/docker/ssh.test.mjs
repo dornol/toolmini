@@ -4,6 +4,9 @@ import { it, beforeAll, afterAll } from 'vitest';
 //    (-L 목적지는 서버가 이름을 풂, -R 은 GatewayPorts no 면 127.0.0.1 에만, 점프 호스트 AllowTcpForwarding no 면 실패)도 확인.
 //  - 강화 조각: 만든 sshd_config.d 조각을 Ubuntu 24.04(OpenSSH 9.6)·Debian trixie(10.0) 기본 설정과 cloud-init 조각 옆에 넣어
 //    sshd -t 통과, sshd -T 값이 sshdconfig.ts 의 계산과 같은지.
+//  - 연결 로그(sshlog.ts): 그 자리에서 낸 ssh -vvv 의 터널 실패(목적지 거부·포워딩 꺼짐·내 PC 포트 사용 중)를 짚는지.
+//  - 서버 로그(sshdlog.ts): Alpine(10.0)·Ubuntu 24.04(9.6) sshd -D -e 의 docker logs 에서 접속마다 거부 이유를 짚는지.
+//  고정 자료(tests/fixtures/ssh/tunnel, tests/fixtures/sshd/log)와 달리 지금 받은 이미지의 OpenSSH 로 확인한다.
 // 망: 클라이언트·bastion·app 은 front, app·web 은 back (클라이언트는 web 에 직접 못 감)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,12 +15,15 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import * as T from '../../src/lib/sshtunnel.ts';
 import * as D from '../../src/lib/sshdconfig.ts';
+import * as S from '../../src/lib/sshlog.ts';
+import * as L from '../../src/lib/sshdlog.ts';
+import { detect } from '../../src/lib/detect.ts';
 
 const P = 'toolmini-sshtest-';
 const FRONT = `${P}front`,
 	BACK = `${P}back`;
 const W = fs.mkdtempSync(path.join(os.tmpdir(), 'toolmini-ssh-'));
-const NAMES = ['bastion', 'bastion-nofwd', 'app', 'app-gw', 'web'].map((n) => P + n);
+const NAMES = ['bastion', 'bastion-nofwd', 'app', 'app-gw', 'web', 'log-alpine', 'log-u2404'].map((n) => P + n);
 const sh = (args, opt = {}) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opt });
 const build = (tag, dockerfile, ctx) => {
 	if (ctx) fs.writeFileSync(path.join(ctx, 'Dockerfile'), dockerfile);
@@ -183,5 +189,56 @@ t('강화 조각: 9.6·10.0 에서 sshd -t 통과, sshd -T 가 계산과 같음 
 				}
 			}
 		}
+	}
+});
+
+/** 터널 ssh -vvv 를 뒤에서 띄우고, 할 일을 한 뒤 끝낸 출력 (첫 줄은 명령) */
+const tunnelLog = (args, after = '', pre = '') => {
+	const r = client(`${pre}\nssh ${args} > /tmp/log 2>&1 &\npid=$!\nsleep 2\n{ ${after || ':'} ; } >/dev/null 2>&1\nsleep 1\nkill $pid 2>/dev/null; wait $pid 2>/dev/null\ncat /tmp/log`);
+	return S.analyze(`$ ssh ${args}\n${r.out}`);
+};
+const CURL = 'curl -s -m 3 -o /dev/null http://127.0.0.1:18085/';
+
+t('연결 로그: 터널 실패를 세션 실패와 나눠 원인별로 짚음', () => {
+	// 목적지 포트가 닫힘: 서버가 접속했지만 거부
+	let a = tunnelLog('-vvv -N -L 18085:web.internal:81 app@app', CURL);
+	assert.equal(a.outcome, 'success');
+	assert.equal(a.forwards[0].status, 'ok');
+	let e = a.findings.filter((f) => f.level === 'error');
+	assert.equal(e.length, 1, a.findings.map((f) => f.title).join(' / '));
+	assert.match(e[0].title, /app 가 web\.internal:81 에 접속했지만 거부됨/);
+	// 서버 포워딩 꺼짐 (Alpine 기본): administratively prohibited, sshd_config 탭으로
+	a = tunnelLog('-vvv -N -L 18085:web.internal:80 app@bastion-nofwd', CURL);
+	e = a.findings.filter((f) => f.level === 'error');
+	assert.match(e[0].title, /서버가 포워딩을 거부 \(administratively prohibited\)/);
+	assert.equal(e[0].tab, 'sshd');
+	// 내 PC 의 127.0.0.1:18085 를 다른 프로그램이 씀: ::1 에서만 열림
+	a = tunnelLog('-vvv -N -o ExitOnForwardFailure=yes -L 18085:web.internal:80 app@app', '', '(cd /tmp && python3 -m http.server 18085 --bind 127.0.0.1 >/dev/null 2>&1 &)\nsleep 1');
+	assert.equal(a.outcome, 'success');
+	assert.equal(a.forwards[0].status, 'partial');
+	assert.match(a.findings.find((f) => f.level === 'warning').title, /127\.0\.0\.1 주소는 이미 사용 중이라 ::1 에서만 열림/);
+});
+
+t('서버 로그: Alpine 10.0·Ubuntu 9.6 의 sshd -D -e 출력에서 거부 이유', () => {
+	const setup = `ssh-keygen -A >/dev/null; mkdir -p /run/sshd
+for u in app lax bob; do id $u >/dev/null 2>&1 || useradd -m -s /bin/sh $u 2>/dev/null || adduser -D -s /bin/sh $u; echo "$u:Pw-$u-9x" | chpasswd; mkdir -p /home/$u/.ssh; cp /w/authorized_keys /home/$u/.ssh/; chown -R $u /home/$u; chmod 700 /home/$u/.ssh; chmod 600 /home/$u/.ssh/authorized_keys; done
+chmod 777 /home/lax
+sed -i 's/^session\s*required\s*pam_loginuid.so/session optional pam_loginuid.so/' /etc/pam.d/sshd 2>/dev/null || true`;
+	for (const [img, tag] of [['alpine', `${P}sshd`], ['u2404', 'toolmini-sshdfx-u2404']]) {
+		const name = `log-${img}`;
+		sh(['run', '-d', '--name', P + name, '--network', FRONT, '--network-alias', name, '-v', `${W}:/w:ro`, tag, 'sh', '-c', `${setup}\nexec /usr/sbin/sshd -D -e ${img === 'alpine' ? '-o PerSourcePenalties=no ' : ''}-o DenyUsers=bob -o KexAlgorithms=curve25519-sha256`]);
+		spawnSync('sleep', ['3']);
+		client(['ssh -o BatchMode=yes app@NAME true', 'ssh -o BatchMode=yes lax@NAME true', 'ssh -o BatchMode=yes bob@NAME true', 'ssh -o BatchMode=yes admin@NAME true', 'ssh -o BatchMode=yes -o KexAlgorithms=diffie-hellman-group14-sha256 app@NAME true'].map((c) => c.replace('NAME', name)).join('\n'));
+		spawnSync('sleep', ['1']);
+		const r = spawnSync('docker', ['logs', P + name], { encoding: 'utf8' });
+		const log = r.stdout + r.stderr;
+		assert.ok(L.isSshdLog(log), `${img}\n${log}`);
+		assert.deepEqual([detect(log)[0].slug, detect(log)[0].target], ['ssh', 'slog'], img);
+		const a = L.analyze(log);
+		const titles = a.findings.map((f) => f.title).join(' / ');
+		assert.equal(a.format, 'raw', img);
+		assert.equal(a.conns.filter((c) => c.result === 'ok').length, 1, `${img}: ${titles}\n${log}`);
+		assert.equal(a.conns.find((c) => c.result === 'ok').user, 'app');
+		for (const re of [/^lax: 디렉터리 \/home\/lax 의 권한 때문에 키 인증 거부/, /^bob: 로그인 막힘 — DenyUsers 에 들어 있음/, /서버에 없는 계정으로 접속 시도: admin/, /알고리즘 불일치: 키 교환\(KexAlgorithms\)/]) assert.ok(a.findings.some((f) => re.test(f.title)), `${img} ${re}\n${titles}\n${log}`);
 	}
 });

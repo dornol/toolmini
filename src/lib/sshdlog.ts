@@ -95,7 +95,7 @@ const TRAD = /^([A-Z][a-z]{2}\s+\d{1,2}\s\d\d:\d\d:\d\d(?:\.\d+)?)\s+(\S+)\s+(?:
 const GREP_FILE = /^[\w./-]+:(?=\d{4}-\d\d-\d\d[T ]|[A-Z][a-z]{2}\s+\d)/;
 const SSH_PROG = /^(sshd|sshd-session|sshd-auth|unix_chkpwd)$/;
 /** 머리 없는 줄(sshd -D -e, docker logs)도 sshd 메시지로 알아볼 수 있는 것 */
-const KNOWN_MSG = /^(?:(?:error|fatal|debug\d): )?(?:Accepted \S+ for|Failed \S+ for|Invalid user|User \S+ (?:from \S+ )?not allowed|Connection (?:closed|reset) by|Disconnected from|Received disconnect from|Unable to negotiate|banner exchange|ROOT LOGIN REFUSED|Authentication refused|maximum authentication attempts|Disconnecting|drop connection|Server listening on|Bind to port|Cannot bind any address|kex_exchange_identification|Timeout before authentication|refused (?:local|remote) port forward|Received request from|bad ownership or modes|Access denied for user|pam_unix\(sshd:)/;
+const KNOWN_MSG = /^(?:(?:error|fatal|debug\d): )?(?:Accepted \S+ for|Failed \S+ for|Invalid user|User \S+ (?:from \S+ )?not allowed|Connection (?:closed|reset) by|Disconnected from|Received disconnect from|Unable to negotiate|banner exchange|ROOT LOGIN REFUSED|Authentication refused|maximum authentication attempts|Disconnecting|drop connection|Server listening on|Bind to port|Cannot bind any address|kex_exchange_identification|Timeout before authentication|refused (?:local|remote) port forward|Received request from|bad ownership or modes|Access denied for user|pam_unix\(sshd:)|.*(?:Bad configuration option|terminating, \d+ bad configuration options|no hostkeys available|Missing privilege separation directory)/;
 const IP = String.raw`(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}(?:%\w+)?)`;
 const CONN_PATTERNS: RegExp[] = [
 	new RegExp(String.raw`\bfrom ${IP} port (\d+)`),
@@ -143,7 +143,7 @@ export function parseLines(text: string): LLine[] {
 export function isSshdLog(text: string): boolean {
 	const ls = parseLines(text.slice(0, 200_000));
 	const ssh = ls.filter((l) => l.ssh && (l.prog ? true : KNOWN_MSG.test(l.msg)));
-	return ssh.length >= 1 && ssh.some((l) => l.prog || /\[preauth\]|from \S+ port \d+|Server listening on/.test(l.msg));
+	return ssh.length >= 1 && ssh.some((l) => l.prog || /\[preauth\]|from \S+ port \d+|Server listening on|Bad configuration option|no hostkeys available|bad configuration options|privilege separation/.test(l.msg));
 }
 
 const stripLevel = (m: string) => m.replace(/^(?:error|fatal|debug\d): /, '');
@@ -334,7 +334,7 @@ export function analyze(text: string): Analysis {
 	return a;
 }
 
-/** 무차별 대입으로 볼 주소: 실패 5번 이상, 또는 서로 다른 계정 3개 이상을 시도, 또는 없는 계정 2개 이상 */
+/** 무차별 대입으로 볼 주소: 없는 계정 3개 이상, 또는 실패·차단 10번 이상, 또는 실패 5번 이상이면서 계정 3개 이상 */
 function ipStats(conns: Conn[]): IpStat[] {
 	const m = new Map<string, IpStat>();
 	for (const c of conns) {
@@ -349,7 +349,8 @@ function ipStats(conns: Conn[]): IpStat[] {
 		if (c.user && !s.users.includes(c.user)) s.users.push(c.user);
 		if (c.user && c.invalid && c.reasons.some((r) => r.code === 'invalid-user') && !s.invalidUsers.includes(c.user)) s.invalidUsers.push(c.user);
 	}
-	for (const s of m.values()) s.attacker = s.fail + s.dropped >= 5 || (s.fail >= 3 && s.users.length >= 3) || s.invalidUsers.length >= 2;
+	// 한 사람이 자기 PC 에서 계정 몇 개를 시험해 본 것(실패 서너 번, 계정 서너 개)은 공격으로 보지 않는다
+	for (const s of m.values()) s.attacker = s.invalidUsers.length >= 3 || s.fail + s.dropped >= 10 || (s.fail >= 5 && s.users.length >= 3);
 	return [...m.values()].sort((x, y) => y.fail + y.dropped - (x.fail + x.dropped) || y.conns - x.conns);
 }
 
@@ -397,8 +398,10 @@ export function diagnose(a: Analysis): Finding[] {
 		put({ level: 'error', title: 'sshd 가 시작하지 못함: 호스트 키가 없음', facts: [...ev('hostkey-load').map((e) => T(e.line)), ...ev('no-hostkey').map((e) => T(e.line))], causes: ['호스트 키 파일(/etc/ssh/ssh_host_*_key)이 지워졌거나 만들어지지 않음 (이미지·템플릿에서 지운 뒤 재생성 안 함)', 'HostKey 경로 오타, 권한(600·root 소유)이 아님'], checks: [{ label: '없는 호스트 키 만들기', cmd: 'sudo ssh-keygen -A' }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: [...ev('hostkey-load'), ...ev('no-hostkey')].map((e) => e.line), tab: 'sshd' });
 	else if (ev('hostkey-load').length)
 		put({ level: 'warning', title: '읽지 못한 호스트 키가 있음', facts: ev('hostkey-load').map((e) => T(e.line)), causes: ['HostKey 에 적은 파일이 없거나 권한이 맞지 않음. 다른 키로는 떠 있지만, 그 형식만 받는 클라이언트는 접속하지 못함'], checks: [{ label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('hostkey-load').map((e) => e.line), tab: 'sshd' });
+	// Bad configuration option 은 늘 sshd 를 끝낸다 (명령줄 -o 오류는 terminating 줄 없이 끝남)
+	const cfgFatal = ev('config-term').length > 0 || ev('bad-option').some((e) => /Bad configuration option/.test(T(e.line)));
 	if (ev('bad-option').length || ev('config-term').length)
-		put({ level: ev('config-term').length ? 'error' : 'warning', title: ev('config-term').length ? 'sshd 가 시작하지 못함: 설정 파일 오류' : '설정 파일 경고', facts: [...ev('bad-option'), ...ev('config-term')].map((e) => T(e.line)), causes: ['옵션 이름 오타 (Bad configuration option)', 'Match 블록 안에 쓸 수 없는 옵션, 이 버전에서 없어진 옵션'], checks: [{ label: '설정 검사 (고친 뒤 재시작 전에)', cmd: 'sudo sshd -t' }], lines: [...ev('bad-option'), ...ev('config-term')].map((e) => e.line), tab: 'sshd' });
+		put({ level: cfgFatal ? 'error' : 'warning', title: cfgFatal ? 'sshd 가 시작하지 못함: 설정 파일 오류' : '설정 파일 경고', facts: [...ev('bad-option'), ...ev('config-term')].map((e) => T(e.line)), causes: ['옵션 이름 오타 (Bad configuration option)', 'Match 블록 안에 쓸 수 없는 옵션, 이 버전에서 없어진 옵션'], checks: [{ label: '설정 검사 (고친 뒤 재시작 전에)', cmd: 'sudo sshd -t' }], lines: [...ev('bad-option'), ...ev('config-term')].map((e) => e.line), tab: 'sshd' });
 	if (ev('privsep-dir').length) put({ level: 'error', title: 'sshd 가 시작하지 못함: 권한 분리 디렉터리 없음', facts: ev('privsep-dir').map((e) => T(e.line)), causes: ['/run 은 부팅 때 비워지므로 서비스 밖에서(컨테이너·수동) sshd 를 띄우면 없음'], checks: [{ label: '만들기', cmd: `sudo mkdir -p ${ev('privsep-dir')[0].detail} && sudo chmod 755 ${ev('privsep-dir')[0].detail}` }], lines: ev('privsep-dir').map((e) => e.line) });
 	if (ev('unit-fail').length) put({ level: 'error', title: 'systemd: ssh 서비스가 실패함', facts: ev('unit-fail').map((e) => T(e.line)), causes: ['바로 앞의 sshd 줄(설정 오류·포트·호스트 키)이 이유입니다'], checks: [{ label: '서비스 로그 전체', cmd: `sudo journalctl -u ${unit} -b --no-pager | tail -50` }, { label: '설정 검사', cmd: 'sudo sshd -t' }], lines: ev('unit-fail').map((e) => e.line) });
 

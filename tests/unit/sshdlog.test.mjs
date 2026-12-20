@@ -200,3 +200,22 @@ t('진단 갈래: 서버 시작·로그인 거부·로그인 뒤·공격·정상
 	}
 	assert.deepEqual(L.GROUPS.map((x) => x.id), ['start', 'access', 'session', 'attack', 'ok']);
 });
+
+t('한 주소에서 계정 몇 개를 시험해 본 것은 무차별 대입으로 보지 않음', () => {
+	// 같은 PC 에서 정상 계정 로그인 + 권한·DenyUsers·없는 계정·알고리즘 실패 (tests/docker 에서 본 순서)
+	const text = ['ok-key', 'bad-home', 'deny-users', 'invalid-user', 'kex'].map((f) => read(`alpine-${f}`).replace(/203\.0\.113\.\d+/g, '198.51.100.7')).join('');
+	const a = L.analyze(text);
+	assert.deepEqual(a.ips.map((s) => [s.ip, s.attacker]), [['198.51.100.7', false]]);
+	const ti = a.findings.map((f) => f.title).join(' / ');
+	assert.doesNotMatch(ti, /무차별 대입|실패가 많던 주소/);
+	for (const re of [/^lax: /, /^bob: /, /admin/, /KexAlgorithms/]) assert.ok(a.findings.some((f) => re.test(f.title)), `${re} ${ti}`);
+});
+
+t('머리 없는 출력의 시작 실패도 sshd 로그로 읽음', () => {
+	const a = L.analyze('command-line: line 0: Bad configuration option: PerSourcePenalties\n');
+	assert.ok(L.isSshdLog('command-line: line 0: Bad configuration option: PerSourcePenalties\n'));
+	assert.match(a.findings[0].facts[0], /Bad configuration option: PerSourcePenalties/);
+	assert.equal(a.findings[0].title, 'sshd 가 시작하지 못함: 설정 파일 오류');
+	assert.ok(L.isSshdLog('sshd: no hostkeys available -- exiting.\n'));
+	assert.equal(L.analyze('sshd: no hostkeys available -- exiting.\n').findings[0].title, 'sshd 가 시작하지 못함: 호스트 키가 없음');
+});
