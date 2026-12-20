@@ -124,10 +124,13 @@ https://example.com/docs?id=42`);
 	const COLORS = ['bg-primary/25', 'bg-secondary/25'];
 
 	// 홈 화면에서 넘긴 /…/flags·Pattern.compile("…")·re.compile(r"…")
+	// 옮기면서 바꾼 것·주의 (COMMENTS 모드 풀기, 플래그 자리가 아닌 re.I 등)
+	let literalNotes = $state<string[]>([]);
 	onHandoff('regex', (h) => {
 		const r = parseRegexLiteral(h.text);
 		pattern = r ? r.pattern : h.text.trim();
 		if (r) flags = [...new Set(r.flags)].filter((f) => FLAGS.some((x) => x.f === f)).join('');
+		literalNotes = r?.notes ?? [];
 	});
 </script>
 
@@ -139,9 +142,12 @@ https://example.com/docs?id=42`);
 		<div class="flex flex-wrap items-center gap-1">
 			<span class="text-base-content/70 mr-1 text-xs">예제</span>
 			{#each PRESETS as p (p.name)}
-				<button class="btn btn-xs btn-ghost" onclick={() => ((pattern = p.pattern), (flags = p.flags))}>{p.name}</button>
+				<button class="btn btn-xs btn-ghost" onclick={() => ((pattern = p.pattern), (flags = p.flags), (literalNotes = []))}>{p.name}</button>
 			{/each}
 		</div>
+		{#each literalNotes as n (n)}
+			<p class="text-warning text-xs">{n}</p>
+		{/each}
 
 		<div class="join w-full">
 			<span class="join-item bg-base-200 border-base-300 flex items-center border px-3 font-mono text-lg">/</span>

@@ -1,0 +1,9 @@
+diff --git a/crlf-to-lf b/crlf-to-lf
+index c30dea8..422c2b7 100644
+--- a/crlf-to-lf
++++ b/crlf-to-lf
+@@ -1,2 +1,2 @@
+-a
+-b
++a
++b

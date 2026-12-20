@@ -1,0 +1,411 @@
+{
+ "7z.zip": {
+  "testzip": null,
+  "entries": [
+   {
+    "name": "src/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     42
+    ],
+    "utf8": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "src/empty.txt",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "src/hello.txt",
+    "size": 1200,
+    "crc": "2c3f280d",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "f83b916e3b8e22d9cd19c5797c6d0b2243bf88fc055c62c34c031614050ee3c5"
+   },
+   {
+    "name": "src/rand.bin",
+    "size": 5000,
+    "crc": "ac815a73",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "4e6168ef1b0576aeb6a557eca827466e799bf1a3123984ef6fb023b3af47d58b"
+   },
+   {
+    "name": "src/한글폴더/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     42
+    ],
+    "utf8": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "src/한글폴더/문서 1.txt",
+    "size": 1000,
+    "crc": "1963b266",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "1fd97b7845e8715ebe6fdb3fd6ab4ec5713ace63119c9b332e49ce94751d8d77"
+   }
+  ]
+ },
+ "infozip.zip": {
+  "testzip": null,
+  "entries": [
+   {
+    "name": "src/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "src/한글폴더/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "src/한글폴더/문서 1.txt",
+    "size": 1000,
+    "crc": "1963b266",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "1fd97b7845e8715ebe6fdb3fd6ab4ec5713ace63119c9b332e49ce94751d8d77"
+   },
+   {
+    "name": "src/hello.txt",
+    "size": 1200,
+    "crc": "2c3f280d",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "f83b916e3b8e22d9cd19c5797c6d0b2243bf88fc055c62c34c031614050ee3c5"
+   },
+   {
+    "name": "src/rand.bin",
+    "size": 5000,
+    "crc": "ac815a73",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "4e6168ef1b0576aeb6a557eca827466e799bf1a3123984ef6fb023b3af47d58b"
+   },
+   {
+    "name": "src/empty.txt",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "empty-dir/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ]
+ },
+ "java.jar": {
+  "testzip": null,
+  "entries": [
+   {
+    "name": "META-INF/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "META-INF/MANIFEST.MF",
+    "size": 67,
+    "crc": "25a8374a",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": true,
+    "sha256": "cc484d8bd44d004d10240937c5e73cf2bcba934eb19d3ac6ea0338c7eb9ecb89"
+   },
+   {
+    "name": "empty.txt",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "hello.txt",
+    "size": 1200,
+    "crc": "2c3f280d",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "f83b916e3b8e22d9cd19c5797c6d0b2243bf88fc055c62c34c031614050ee3c5"
+   },
+   {
+    "name": "rand.bin",
+    "size": 5000,
+    "crc": "ac815a73",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "4e6168ef1b0576aeb6a557eca827466e799bf1a3123984ef6fb023b3af47d58b"
+   },
+   {
+    "name": "한글폴더/",
+    "size": 0,
+    "crc": "0",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": true,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "name": "한글폴더/문서 1.txt",
+    "size": 1000,
+    "crc": "1963b266",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     22,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "1fd97b7845e8715ebe6fdb3fd6ab4ec5713ace63119c9b332e49ce94751d8d77"
+   }
+  ]
+ },
+ "python-zip64.zip": {
+  "testzip": null,
+  "entries": [
+   {
+    "name": "forced64.txt",
+    "size": 1800,
+    "crc": "10d18aa7",
+    "method": 8,
+    "date": [
+     1980,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "utf8": false,
+    "sha256": "1663d4bfc7c9e468b253f2526bd7aa569ca7a37e10b73104ada2dd51af35062d"
+   },
+   {
+    "name": "stored/한글.txt",
+    "size": 13,
+    "crc": "9ccf17f7",
+    "method": 0,
+    "date": [
+     2026,
+     12,
+     20,
+     13,
+     45,
+     58
+    ],
+    "utf8": true,
+    "sha256": "e5db63367ea548e3334b8dc642795b3722efafda4466d470aea5beb7bc6afce7"
+   },
+   {
+    "name": "deflated.txt",
+    "size": 3000,
+    "crc": "2bb9450b",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": false,
+    "sha256": "328de8f1895f8bb09f6e6b4c2012ef2b2a6f067cd002794b750aa040a6f6d8bd"
+   }
+  ]
+ },
+ "stream.zip": {
+  "testzip": null,
+  "entries": [
+   {
+    "name": "-",
+    "size": 1200,
+    "crc": "2c3f280d",
+    "method": 8,
+    "date": [
+     2026,
+     12,
+     20,
+     19,
+     14,
+     40
+    ],
+    "utf8": false,
+    "sha256": "f83b916e3b8e22d9cd19c5797c6d0b2243bf88fc055c62c34c031614050ee3c5"
+   }
+  ]
+ }
+}

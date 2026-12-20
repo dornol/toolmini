@@ -34,7 +34,8 @@ export function textDiff(a: string, b: string, opts: TextDiffOptions) {
 	const aLines = splitLines(na);
 	const bLines = splitLines(nb);
 	// 무시 옵션은 정규화한 사본끼리 비교하고, 줄 번호로 원문을 되찾는다
-	// (diffLines에는 ignoreCase가 없고, ignoreWhitespace는 줄 양 끝만 무시하므로 git diff -b처럼 직접 처리)
+	// (diffLines에는 ignoreCase가 없고, ignoreWhitespace는 줄 양 끝만 무시하므로 직접 처리: 공백 덩어리는 하나로 보고(git diff -b)
+	// 줄 앞뒤 공백은 지운다 — -b 와 달리 들여쓰기만 생기거나 없어진 줄도 같다고 본다)
 	const norm = (line: string) => {
 		let l = line;
 		if (opts.ignoreWhitespace) l = l.replace(/\s+/g, ' ').trim();

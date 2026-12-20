@@ -1,0 +1,11 @@
+diff --git a/blank-lines b/blank-lines
+index 4b40282..9ba3d6c 100644
+--- a/blank-lines
++++ b/blank-lines
+@@ -1,5 +1,5 @@
+ 
++a
+ 
+ 
+-a
+ 

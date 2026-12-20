@@ -1,0 +1,74 @@
+diff --git a/rand03 b/rand03
+index 3dd80ac..1eecec6 100644
+--- a/rand03
++++ b/rand03
+@@ -1,59 +1,58 @@
+ for { alpha 서버 gamma
+   } return ; 포트 gamma 설정
+   else } // delta beta "str"
+   42 while 포트 (
+     0 서버 { // id
+-{ 설정 { 42
++if for 1 value 포트 }
+     for
+   ) 주석 user id delta while
+     user ) "str" (
+ beta 설정
+ 서버 beta 😀
+-  ) alpha name return for
+-  if 42 0
++      if   42   0  
+   = while
+     value ( } if { 설정
+     name beta (
+ "str" value
+     0 서버 { // id
+-if 😀 ( { 1 gamma
+ "str" = 주석
+ if 😀 ( { 1 gamma
+     beta 설정 =
+ if 😀 ( { 1 gamma
+   ) alpha name return for
+     "str"
+-서버 beta 😀
++  while while 포트 ==
+   서버 value 서버 name alpha
+ ==
+   ) alpha name return for
+-  beta 2 0 😀 ;
++      beta   2   0   😀   ;  
+     1 42 user = user
+   2 name else 1 name
+     = ) 42 delta if
+     설정 // 😀 value
+-    ( id 포트
+   while delta = else
+ 서버 beta 😀
+-  // = 서버 1 delta
++      //   =   서버   1   delta  
+   ( return for 0 beta
+-    { 42 42
+ beta 0
+     설정 // 😀 value
+     user } } gamma value return
+ 주석
++while 서버 { 포트
+   😀
+-beta 😀 0
++"str" "str" 42 1 }
+ 1
+     { 42 42
+     😀 포트 { 42
+   ) alpha name return for
+-  if == ;
++    id 1
+   😀 name
+   ) alpha name return for
+   } ) 😀
+ 주석 { for alpha
+ 서버 else ) =
+   😀 value ( if
++    2 else return if 서버
+   ) 설정 "str" value
+     { 42 42
++    설정 // 😀 value

@@ -107,22 +107,57 @@ export function decodeFloat(b: Uint8Array, endian: Endian): number {
 	return b.length === 4 ? dv.getFloat32(0, endian === 'LE') : dv.getFloat64(0, endian === 'LE');
 }
 
+/** v(유한, 0 아님)의 정확한 값 = sig · 2^e2 */
+function exactBinary(v: number): { sig: bigint; e2: number } {
+	const dv = new DataView(new ArrayBuffer(8));
+	dv.setFloat64(0, Math.abs(v));
+	const bits = dv.getBigUint64(0);
+	const be = Number(bits >> 52n);
+	const frac = bits & ((1n << 52n) - 1n);
+	return be === 0 ? { sig: frac, e2: -1074 } : { sig: frac | (1n << 52n), e2: be - 1075 };
+}
+
+/** |c·10^k − sig·2^e2| 를 비교할 수 있게 같은 분모로 맞춘 정수 */
+function distance(c: bigint, k: number, x: { sig: bigint; e2: number }): bigint {
+	let a = c,
+		b = x.sig;
+	if (k >= 0) a *= 10n ** BigInt(k);
+	else b *= 10n ** BigInt(-k);
+	if (x.e2 >= 0) b *= 2n ** BigInt(x.e2);
+	else a *= 2n ** BigInt(-x.e2);
+	return a > b ? a - b : b - a;
+}
+
 /**
  * Java Float.toString / Double.toString (JDK 19+) 형식:
- * 왕복 가능한 최단 자릿수(최소 2자리), 10^-3 ≤ |v| < 10^7 이면 소수 표기, 아니면 1.0E10 꼴.
+ * 왕복 가능한 최단 자릿수(최소 2자리) 가운데 실제 값에 가장 가까운 것(같으면 끝자리가 짝수), 10^-3 ≤ |v| < 10^7 이면 소수 표기, 아니면 1.0E10 꼴.
  */
 export function formatFloat(v: number, bits: 32 | 64): string {
 	if (Number.isNaN(v)) return 'NaN';
 	if (!Number.isFinite(v)) return v > 0 ? 'Infinity' : '-Infinity';
 	if (v === 0) return Object.is(v, -0) ? '-0.0' : '0.0';
-	const same = (t: number) => (bits === 32 ? Math.fround(t) === v : t === v);
-	let p = 1;
-	while (p < 17 && !same(Number(v.toPrecision(p)))) p++;
-	const [mant, expStr] = Math.abs(v).toExponential(Math.max(p, 2) - 1).split('e');
-	const exp = Number(expStr);
-	const digits = mant.replace('.', '').replace(/(?<=.)0+$/, '');
-	const sign = v < 0 ? '-' : '';
 	const abs = Math.abs(v);
+	const back = (t: number) => (bits === 32 ? Math.fround(t) : t) === abs;
+	// p 자리 후보: 가장 가까운 p 자리 수와 그 양옆 (toPrecision 의 반올림은 절반에서 위로 가서 Java 와 다를 수 있다)
+	const candidates = (p: number) => {
+		const [m, e] = abs.toExponential(p - 1).split('e');
+		const c = BigInt(m.replace('.', ''));
+		const k = Number(e) - (p - 1);
+		return [c - 1n, c, c + 1n].filter((x) => x > 0n && back(Number(`${x}e${k}`))).map((x) => ({ c: x, k }));
+	};
+	let p = 1;
+	while (p < 17 && !candidates(p).length) p++;
+	const x = exactBinary(abs);
+	let best: { c: bigint; k: number } | null = null;
+	let bestD = 0n;
+	for (const cand of candidates(Math.max(p, 2))) {
+		const d = distance(cand.c, cand.k, x);
+		if (!best || d < bestD || (d === bestD && cand.c % 2n === 0n)) (best = cand), (bestD = d);
+	}
+	const raw = best!.c.toString();
+	const exp = best!.k + raw.length - 1;
+	const digits = raw.replace(/(?<=.)0+$/, '');
+	const sign = v < 0 ? '-' : '';
 	if (abs >= 1e-3 && abs < 1e7) {
 		let intPart: string;
 		let frac: string;

@@ -1,0 +1,6 @@
+UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.
+This is Zip 3.0 (July 5th 2008), by Info-ZIP.
+7-Zip 26.00 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-02-12
+Python 3.14.4
+openjdk version "21.0.13.1" 2026-11-17 LTS
+epubcheck 5.2.1

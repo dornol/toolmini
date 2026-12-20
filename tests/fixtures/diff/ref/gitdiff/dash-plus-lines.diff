@@ -1,0 +1,12 @@
+diff --git a/dash-plus-lines b/dash-plus-lines
+index 1c771dc..3333547 100644
+--- a/dash-plus-lines
++++ b/dash-plus-lines
+@@ -1,5 +1,5 @@
+ -a
+-+b
+++B
+  c
+ --- x
+-+++ y
+++++ z

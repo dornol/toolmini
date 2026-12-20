@@ -1,0 +1,66 @@
+diff --git a/rand02 b/rand02
+index e20c608..ad80e5a 100644
+--- a/rand02
++++ b/rand02
+@@ -1,46 +1,49 @@
+   주석 while delta == value for
++  } // 42 2 else for
+ value gamma
+   name
+   for 0 // 포트
+-alpha 😀 while while } beta
+-42
++  beta delta 설정 value 포트
+ 1 =
+   2 } // 포트 beta
+     서버
+     id 42 // for gamma
+     else
+-  42 { 포트 }
+-; )
++    1
++    id 42 // for gamma
+     id 42 // for gamma
+     포트 == 2 "str"
+ 설정 if { 0 42 (
+ "str" == else // } 0
+   설정 😀 ==
++delta user //
+   설정 ; id return
+   name ; 1 } while
+ "str" == else // } 0
+ for user user 2 } =
+     for 😀 42 ( 2 name
+ alpha 😀 while while } beta
+-{ gamma
++"str" == else // } 0
++value gamma
+     2
+ name "str"
+     user
+ value gamma
+-    2
++; )
++; } ==
+   1 { delta
+ 설정 if { 0 42 (
+-설정 if { 0 42 (
+-//
++  "str" 1 alpha == name value
++    2
+   while == 포트 for
+     주석 { 2 ( 2 42
+-  user
+-for 서버 delta gamma == delta
++      user  
++; )
+ == // user id gamma
+     gamma 서버 for for value //
+ 1 ) "str" for else
+     "str" else return while
+ id while
+ "str" == else // } 0
+ gamma else (
+-"str" == else // } 0
++"str" == else // } 0
+\ No newline at end of file

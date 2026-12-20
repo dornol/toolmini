@@ -1,0 +1,122 @@
+diff --git a/rand06 b/rand06
+index 80a216f..82ec23f 100644
+--- a/rand06
++++ b/rand06
+@@ -1,98 +1,100 @@
+   delta 42 설정 while
++  😀 42 user
+   beta name id 0 delta 서버
+-    else value 포트 value
+     if delta alpha == 2 포트
+   }
+   {
+ 0 name
+     1 else gamma
+     value gamma 2 2 {
+ == 설정 0
+-name if user gamma
++name   if   user   gamma  
+     for
+ if
+ ) else delta while beta
+ return else "str" name 1 if
+   ; = ; // 서버 for
+-  1 포트 if } 1
++      1   포트   if   }   1  
+ == 설정 0
+     // 2 포트 ) =
+-== 설정 0
++  42 포트 while 설정 user
+   ; = ; // 서버 for
+     value else
+ return else "str" name 1 if
+-  0 42 for
+-1 = 1 value
++id name = if alpha
+     { value "str" 😀
+   설정 2 // 포트 id
++    "str" else
+   포트 0
+     for ;
+-  ; ; 1 ;
++    value for delta value 설정 (
+     = if 😀 if
+-설정 1 alpha user beta 포트
++  포트 0
+ =
+   주석 서버 for return //
+     beta 42 name )
+     user id 1 alpha =
+     )
+     주석 "str" user
+ = 2
+ ( 설정 42 user ;
+   주석 서버 for return //
+   서버
+   ; 0 return for beta
+ return else "str" name 1 if
+   포트 delta
+ ) 서버 else 주석
+     // // else
+   else name 2 for for
+ 42 user { } else return
+   gamma 포트 delta value
+-"str" delta name 😀
+     주석 while 42 //
++  name 1 gamma beta 😀
+   설정 2 // 포트 id
+   alpha =
++user 주석 2 name
+ gamma 설정 value else {
+     = 설정 else
+   value } id 주석
+ 0
+ user id
+   return
+-  ; ( if
++    )
+ 42 1 for
+   else
+     user ;
+   주석 서버 for return //
+ name id 2 포트 delta 42
+   ; = ; // 서버 for
+   for delta 1 // {
+ == 설정 0
+-}
++  ( { = gamma 서버 )
+   while 1 1 ; gamma user
++  주석 😀 alpha return 주석 //
+   gamma 설정 if 서버 = {
+   ) 1
+ // "str" == 주석 2 while
+ 2 ) // alpha 1
+   포트 0
+ "str" beta 1 delta 포트 return
+-    == ; value // == beta
++    == ; VALUE // == BETA
+   if =
+   42 for 42 delta
+-if == else == for
++  주석 서버 for return //
+ else user ( if
+     return 😀 name delta }
+-  주석 서버 for return //
+-  ; = ; // 서버 for
++  ; = ; // 서버 FOR
+   0 42
+ 설정 for // 😀 for )
+   설정 2 // 포트 id
+   ; = ; // 서버 for
+-  value } value )
+-    id
++            id  
+ return else "str" name 1 if
++설정
+ gamma 42 == { "str"
+     if
+   gamma 2 1 주석 return
++  설정 2 // 포트 id
+   😀 == value 0 user
+     서버
+   ; = ; // 서버 for

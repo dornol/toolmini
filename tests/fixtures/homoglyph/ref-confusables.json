@@ -1,0 +1,7181 @@
+{
+"latin": {
+"A": "A",
+"B": "B",
+"C": "C",
+"D": "D",
+"E": "E",
+"F": "F",
+"G": "G",
+"H": "H",
+"I": "l",
+"J": "J",
+"K": "K",
+"L": "L",
+"M": "M",
+"N": "N",
+"O": "O",
+"P": "P",
+"Q": "Q",
+"R": "R",
+"S": "S",
+"T": "T",
+"U": "U",
+"V": "V",
+"W": "W",
+"X": "X",
+"Y": "Y",
+"Z": "Z",
+"a": "a",
+"b": "b",
+"c": "c",
+"d": "d",
+"e": "e",
+"f": "f",
+"g": "g",
+"h": "h",
+"i": "i",
+"j": "j",
+"k": "k",
+"l": "l",
+"m": "rn",
+"n": "n",
+"o": "o",
+"p": "p",
+"q": "q",
+"r": "r",
+"s": "s",
+"t": "t",
+"u": "u",
+"v": "v",
+"w": "w",
+"x": "x",
+"y": "y",
+"z": "z"
+},
+"map": {
+"0049": {
+"ch": "I",
+"name": "LATIN CAPITAL LETTER I",
+"script": "Latin",
+"skeleton": "l"
+},
+"00FE": {
+"ch": "þ",
+"name": "LATIN SMALL LETTER THORN",
+"script": "Latin",
+"skeleton": "p"
+},
+"0131": {
+"ch": "ı",
+"name": "LATIN SMALL LETTER DOTLESS I",
+"script": "Latin",
+"skeleton": "i"
+},
+"017F": {
+"ch": "ſ",
+"name": "LATIN SMALL LETTER LONG S",
+"script": "Latin",
+"skeleton": "f"
+},
+"0184": {
+"ch": "Ƅ",
+"name": "LATIN CAPITAL LETTER TONE SIX",
+"script": "Latin",
+"skeleton": "b"
+},
+"018D": {
+"ch": "ƍ",
+"name": "LATIN SMALL LETTER TURNED DELTA",
+"script": "Latin",
+"skeleton": "g"
+},
+"0192": {
+"ch": "ƒ",
+"name": "LATIN SMALL LETTER F WITH HOOK",
+"script": "Latin",
+"skeleton": "f"
+},
+"0196": {
+"ch": "Ɩ",
+"name": "LATIN CAPITAL LETTER IOTA",
+"script": "Latin",
+"skeleton": "l"
+},
+"01A6": {
+"ch": "Ʀ",
+"name": "LATIN LETTER YR",
+"script": "Latin",
+"skeleton": "R"
+},
+"01BD": {
+"ch": "ƽ",
+"name": "LATIN SMALL LETTER TONE FIVE",
+"script": "Latin",
+"skeleton": "s"
+},
+"01BF": {
+"ch": "ƿ",
+"name": "LATIN LETTER WYNN",
+"script": "Latin",
+"skeleton": "p"
+},
+"01C0": {
+"ch": "ǀ",
+"name": "LATIN LETTER DENTAL CLICK",
+"script": "Latin",
+"skeleton": "l"
+},
+"0251": {
+"ch": "ɑ",
+"name": "LATIN SMALL LETTER ALPHA",
+"script": "Latin",
+"skeleton": "a"
+},
+"0261": {
+"ch": "ɡ",
+"name": "LATIN SMALL LETTER SCRIPT G",
+"script": "Latin",
+"skeleton": "g"
+},
+"0263": {
+"ch": "ɣ",
+"name": "LATIN SMALL LETTER GAMMA",
+"script": "Latin",
+"skeleton": "y"
+},
+"0269": {
+"ch": "ɩ",
+"name": "LATIN SMALL LETTER IOTA",
+"script": "Latin",
+"skeleton": "i"
+},
+"026A": {
+"ch": "ɪ",
+"name": "LATIN LETTER SMALL CAPITAL I",
+"script": "Latin",
+"skeleton": "i"
+},
+"026F": {
+"ch": "ɯ",
+"name": "LATIN SMALL LETTER TURNED M",
+"script": "Latin",
+"skeleton": "w"
+},
+"028B": {
+"ch": "ʋ",
+"name": "LATIN SMALL LETTER V WITH HOOK",
+"script": "Latin",
+"skeleton": "u"
+},
+"028F": {
+"ch": "ʏ",
+"name": "LATIN LETTER SMALL CAPITAL Y",
+"script": "Latin",
+"skeleton": "y"
+},
+"037A": {
+"ch": "ͺ",
+"name": "GREEK YPOGEGRAMMENI",
+"script": "Greek",
+"skeleton": "i"
+},
+"037F": {
+"ch": "Ϳ",
+"name": "GREEK CAPITAL LETTER YOT",
+"script": "Greek",
+"skeleton": "J"
+},
+"0391": {
+"ch": "Α",
+"name": "GREEK CAPITAL LETTER ALPHA",
+"script": "Greek",
+"skeleton": "A"
+},
+"0392": {
+"ch": "Β",
+"name": "GREEK CAPITAL LETTER BETA",
+"script": "Greek",
+"skeleton": "B"
+},
+"0395": {
+"ch": "Ε",
+"name": "GREEK CAPITAL LETTER EPSILON",
+"script": "Greek",
+"skeleton": "E"
+},
+"0396": {
+"ch": "Ζ",
+"name": "GREEK CAPITAL LETTER ZETA",
+"script": "Greek",
+"skeleton": "Z"
+},
+"0397": {
+"ch": "Η",
+"name": "GREEK CAPITAL LETTER ETA",
+"script": "Greek",
+"skeleton": "H"
+},
+"0399": {
+"ch": "Ι",
+"name": "GREEK CAPITAL LETTER IOTA",
+"script": "Greek",
+"skeleton": "l"
+},
+"039A": {
+"ch": "Κ",
+"name": "GREEK CAPITAL LETTER KAPPA",
+"script": "Greek",
+"skeleton": "K"
+},
+"039C": {
+"ch": "Μ",
+"name": "GREEK CAPITAL LETTER MU",
+"script": "Greek",
+"skeleton": "M"
+},
+"039D": {
+"ch": "Ν",
+"name": "GREEK CAPITAL LETTER NU",
+"script": "Greek",
+"skeleton": "N"
+},
+"039F": {
+"ch": "Ο",
+"name": "GREEK CAPITAL LETTER OMICRON",
+"script": "Greek",
+"skeleton": "O"
+},
+"03A1": {
+"ch": "Ρ",
+"name": "GREEK CAPITAL LETTER RHO",
+"script": "Greek",
+"skeleton": "P"
+},
+"03A4": {
+"ch": "Τ",
+"name": "GREEK CAPITAL LETTER TAU",
+"script": "Greek",
+"skeleton": "T"
+},
+"03A5": {
+"ch": "Υ",
+"name": "GREEK CAPITAL LETTER UPSILON",
+"script": "Greek",
+"skeleton": "Y"
+},
+"03A7": {
+"ch": "Χ",
+"name": "GREEK CAPITAL LETTER CHI",
+"script": "Greek",
+"skeleton": "X"
+},
+"03B1": {
+"ch": "α",
+"name": "GREEK SMALL LETTER ALPHA",
+"script": "Greek",
+"skeleton": "a"
+},
+"03B3": {
+"ch": "γ",
+"name": "GREEK SMALL LETTER GAMMA",
+"script": "Greek",
+"skeleton": "y"
+},
+"03B9": {
+"ch": "ι",
+"name": "GREEK SMALL LETTER IOTA",
+"script": "Greek",
+"skeleton": "i"
+},
+"03BD": {
+"ch": "ν",
+"name": "GREEK SMALL LETTER NU",
+"script": "Greek",
+"skeleton": "v"
+},
+"03BF": {
+"ch": "ο",
+"name": "GREEK SMALL LETTER OMICRON",
+"script": "Greek",
+"skeleton": "o"
+},
+"03C1": {
+"ch": "ρ",
+"name": "GREEK SMALL LETTER RHO",
+"script": "Greek",
+"skeleton": "p"
+},
+"03C3": {
+"ch": "σ",
+"name": "GREEK SMALL LETTER SIGMA",
+"script": "Greek",
+"skeleton": "o"
+},
+"03C5": {
+"ch": "υ",
+"name": "GREEK SMALL LETTER UPSILON",
+"script": "Greek",
+"skeleton": "u"
+},
+"03D2": {
+"ch": "ϒ",
+"name": "GREEK UPSILON WITH HOOK SYMBOL",
+"script": "Greek",
+"skeleton": "Y"
+},
+"03DC": {
+"ch": "Ϝ",
+"name": "GREEK LETTER DIGAMMA",
+"script": "Greek",
+"skeleton": "F"
+},
+"03ED": {
+"ch": "ϭ",
+"name": "COPTIC SMALL LETTER SHIMA",
+"script": "Coptic",
+"skeleton": "o"
+},
+"03F1": {
+"ch": "ϱ",
+"name": "GREEK RHO SYMBOL",
+"script": "Greek",
+"skeleton": "p"
+},
+"03F2": {
+"ch": "ϲ",
+"name": "GREEK LUNATE SIGMA SYMBOL",
+"script": "Greek",
+"skeleton": "c"
+},
+"03F3": {
+"ch": "ϳ",
+"name": "GREEK LETTER YOT",
+"script": "Greek",
+"skeleton": "j"
+},
+"03F8": {
+"ch": "ϸ",
+"name": "GREEK SMALL LETTER SHO",
+"script": "Greek",
+"skeleton": "p"
+},
+"03F9": {
+"ch": "Ϲ",
+"name": "GREEK CAPITAL LUNATE SIGMA SYMBOL",
+"script": "Greek",
+"skeleton": "C"
+},
+"03FA": {
+"ch": "Ϻ",
+"name": "GREEK CAPITAL LETTER SAN",
+"script": "Greek",
+"skeleton": "M"
+},
+"0405": {
+"ch": "Ѕ",
+"name": "CYRILLIC CAPITAL LETTER DZE",
+"script": "Cyrillic",
+"skeleton": "S"
+},
+"0406": {
+"ch": "І",
+"name": "CYRILLIC CAPITAL LETTER BYELORUSSIAN-UKRAINIAN I",
+"script": "Cyrillic",
+"skeleton": "l"
+},
+"0408": {
+"ch": "Ј",
+"name": "CYRILLIC CAPITAL LETTER JE",
+"script": "Cyrillic",
+"skeleton": "J"
+},
+"0410": {
+"ch": "А",
+"name": "CYRILLIC CAPITAL LETTER A",
+"script": "Cyrillic",
+"skeleton": "A"
+},
+"0412": {
+"ch": "В",
+"name": "CYRILLIC CAPITAL LETTER VE",
+"script": "Cyrillic",
+"skeleton": "B"
+},
+"0415": {
+"ch": "Е",
+"name": "CYRILLIC CAPITAL LETTER IE",
+"script": "Cyrillic",
+"skeleton": "E"
+},
+"041A": {
+"ch": "К",
+"name": "CYRILLIC CAPITAL LETTER KA",
+"script": "Cyrillic",
+"skeleton": "K"
+},
+"041C": {
+"ch": "М",
+"name": "CYRILLIC CAPITAL LETTER EM",
+"script": "Cyrillic",
+"skeleton": "M"
+},
+"041D": {
+"ch": "Н",
+"name": "CYRILLIC CAPITAL LETTER EN",
+"script": "Cyrillic",
+"skeleton": "H"
+},
+"041E": {
+"ch": "О",
+"name": "CYRILLIC CAPITAL LETTER O",
+"script": "Cyrillic",
+"skeleton": "O"
+},
+"0420": {
+"ch": "Р",
+"name": "CYRILLIC CAPITAL LETTER ER",
+"script": "Cyrillic",
+"skeleton": "P"
+},
+"0421": {
+"ch": "С",
+"name": "CYRILLIC CAPITAL LETTER ES",
+"script": "Cyrillic",
+"skeleton": "C"
+},
+"0422": {
+"ch": "Т",
+"name": "CYRILLIC CAPITAL LETTER TE",
+"script": "Cyrillic",
+"skeleton": "T"
+},
+"0423": {
+"ch": "У",
+"name": "CYRILLIC CAPITAL LETTER U",
+"script": "Cyrillic",
+"skeleton": "Y"
+},
+"0425": {
+"ch": "Х",
+"name": "CYRILLIC CAPITAL LETTER HA",
+"script": "Cyrillic",
+"skeleton": "X"
+},
+"042C": {
+"ch": "Ь",
+"name": "CYRILLIC CAPITAL LETTER SOFT SIGN",
+"script": "Cyrillic",
+"skeleton": "b"
+},
+"0430": {
+"ch": "а",
+"name": "CYRILLIC SMALL LETTER A",
+"script": "Cyrillic",
+"skeleton": "a"
+},
+"0433": {
+"ch": "г",
+"name": "CYRILLIC SMALL LETTER GHE",
+"script": "Cyrillic",
+"skeleton": "r"
+},
+"0435": {
+"ch": "е",
+"name": "CYRILLIC SMALL LETTER IE",
+"script": "Cyrillic",
+"skeleton": "e"
+},
+"043E": {
+"ch": "о",
+"name": "CYRILLIC SMALL LETTER O",
+"script": "Cyrillic",
+"skeleton": "o"
+},
+"0440": {
+"ch": "р",
+"name": "CYRILLIC SMALL LETTER ER",
+"script": "Cyrillic",
+"skeleton": "p"
+},
+"0441": {
+"ch": "с",
+"name": "CYRILLIC SMALL LETTER ES",
+"script": "Cyrillic",
+"skeleton": "c"
+},
+"0443": {
+"ch": "у",
+"name": "CYRILLIC SMALL LETTER U",
+"script": "Cyrillic",
+"skeleton": "y"
+},
+"0445": {
+"ch": "х",
+"name": "CYRILLIC SMALL LETTER HA",
+"script": "Cyrillic",
+"skeleton": "x"
+},
+"0448": {
+"ch": "ш",
+"name": "CYRILLIC SMALL LETTER SHA",
+"script": "Cyrillic",
+"skeleton": "w"
+},
+"0455": {
+"ch": "ѕ",
+"name": "CYRILLIC SMALL LETTER DZE",
+"script": "Cyrillic",
+"skeleton": "s"
+},
+"0456": {
+"ch": "і",
+"name": "CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I",
+"script": "Cyrillic",
+"skeleton": "i"
+},
+"0458": {
+"ch": "ј",
+"name": "CYRILLIC SMALL LETTER JE",
+"script": "Cyrillic",
+"skeleton": "j"
+},
+"0461": {
+"ch": "ѡ",
+"name": "CYRILLIC SMALL LETTER OMEGA",
+"script": "Cyrillic",
+"skeleton": "w"
+},
+"0474": {
+"ch": "Ѵ",
+"name": "CYRILLIC CAPITAL LETTER IZHITSA",
+"script": "Cyrillic",
+"skeleton": "V"
+},
+"0475": {
+"ch": "ѵ",
+"name": "CYRILLIC SMALL LETTER IZHITSA",
+"script": "Cyrillic",
+"skeleton": "v"
+},
+"04AE": {
+"ch": "Ү",
+"name": "CYRILLIC CAPITAL LETTER STRAIGHT U",
+"script": "Cyrillic",
+"skeleton": "Y"
+},
+"04AF": {
+"ch": "ү",
+"name": "CYRILLIC SMALL LETTER STRAIGHT U",
+"script": "Cyrillic",
+"skeleton": "y"
+},
+"04BB": {
+"ch": "һ",
+"name": "CYRILLIC SMALL LETTER SHHA",
+"script": "Cyrillic",
+"skeleton": "h"
+},
+"04BD": {
+"ch": "ҽ",
+"name": "CYRILLIC SMALL LETTER ABKHASIAN CHE",
+"script": "Cyrillic",
+"skeleton": "e"
+},
+"04C0": {
+"ch": "Ӏ",
+"name": "CYRILLIC LETTER PALOCHKA",
+"script": "Cyrillic",
+"skeleton": "l"
+},
+"04CF": {
+"ch": "ӏ",
+"name": "CYRILLIC SMALL LETTER PALOCHKA",
+"script": "Cyrillic",
+"skeleton": "l"
+},
+"0501": {
+"ch": "ԁ",
+"name": "CYRILLIC SMALL LETTER KOMI DE",
+"script": "Cyrillic",
+"skeleton": "d"
+},
+"050C": {
+"ch": "Ԍ",
+"name": "CYRILLIC CAPITAL LETTER KOMI SJE",
+"script": "Cyrillic",
+"skeleton": "G"
+},
+"051B": {
+"ch": "ԛ",
+"name": "CYRILLIC SMALL LETTER QA",
+"script": "Cyrillic",
+"skeleton": "q"
+},
+"051C": {
+"ch": "Ԝ",
+"name": "CYRILLIC CAPITAL LETTER WE",
+"script": "Cyrillic",
+"skeleton": "W"
+},
+"051D": {
+"ch": "ԝ",
+"name": "CYRILLIC SMALL LETTER WE",
+"script": "Cyrillic",
+"skeleton": "w"
+},
+"054D": {
+"ch": "Ս",
+"name": "ARMENIAN CAPITAL LETTER SEH",
+"script": "Armenian",
+"skeleton": "U"
+},
+"054F": {
+"ch": "Տ",
+"name": "ARMENIAN CAPITAL LETTER TIWN",
+"script": "Armenian",
+"skeleton": "S"
+},
+"0555": {
+"ch": "Օ",
+"name": "ARMENIAN CAPITAL LETTER OH",
+"script": "Armenian",
+"skeleton": "O"
+},
+"0561": {
+"ch": "ա",
+"name": "ARMENIAN SMALL LETTER AYB",
+"script": "Armenian",
+"skeleton": "w"
+},
+"0563": {
+"ch": "գ",
+"name": "ARMENIAN SMALL LETTER GIM",
+"script": "Armenian",
+"skeleton": "q"
+},
+"0566": {
+"ch": "զ",
+"name": "ARMENIAN SMALL LETTER ZA",
+"script": "Armenian",
+"skeleton": "q"
+},
+"0570": {
+"ch": "հ",
+"name": "ARMENIAN SMALL LETTER HO",
+"script": "Armenian",
+"skeleton": "h"
+},
+"0578": {
+"ch": "ո",
+"name": "ARMENIAN SMALL LETTER VO",
+"script": "Armenian",
+"skeleton": "n"
+},
+"057C": {
+"ch": "ռ",
+"name": "ARMENIAN SMALL LETTER RA",
+"script": "Armenian",
+"skeleton": "n"
+},
+"057D": {
+"ch": "ս",
+"name": "ARMENIAN SMALL LETTER SEH",
+"script": "Armenian",
+"skeleton": "u"
+},
+"0581": {
+"ch": "ց",
+"name": "ARMENIAN SMALL LETTER CO",
+"script": "Armenian",
+"skeleton": "g"
+},
+"0582": {
+"ch": "ւ",
+"name": "ARMENIAN SMALL LETTER YIWN",
+"script": "Armenian",
+"skeleton": "i"
+},
+"0584": {
+"ch": "ք",
+"name": "ARMENIAN SMALL LETTER KEH",
+"script": "Armenian",
+"skeleton": "f"
+},
+"0585": {
+"ch": "օ",
+"name": "ARMENIAN SMALL LETTER OH",
+"script": "Armenian",
+"skeleton": "o"
+},
+"05D5": {
+"ch": "ו",
+"name": "HEBREW LETTER VAV",
+"script": "Hebrew",
+"skeleton": "l"
+},
+"05D8": {
+"ch": "ט",
+"name": "HEBREW LETTER TET",
+"script": "Hebrew",
+"skeleton": "v"
+},
+"05DF": {
+"ch": "ן",
+"name": "HEBREW LETTER FINAL NUN",
+"script": "Hebrew",
+"skeleton": "l"
+},
+"05E1": {
+"ch": "ס",
+"name": "HEBREW LETTER SAMEKH",
+"script": "Hebrew",
+"skeleton": "o"
+},
+"0627": {
+"ch": "ا",
+"name": "ARABIC LETTER ALEF",
+"script": "Arabic",
+"skeleton": "l"
+},
+"0647": {
+"ch": "ه",
+"name": "ARABIC LETTER HEH",
+"script": "Arabic",
+"skeleton": "o"
+},
+"06BE": {
+"ch": "ھ",
+"name": "ARABIC LETTER HEH DOACHASHMEE",
+"script": "Arabic",
+"skeleton": "o"
+},
+"06C1": {
+"ch": "ہ",
+"name": "ARABIC LETTER HEH GOAL",
+"script": "Arabic",
+"skeleton": "o"
+},
+"06D5": {
+"ch": "ە",
+"name": "ARABIC LETTER AE",
+"script": "Arabic",
+"skeleton": "o"
+},
+"07CA": {
+"ch": "ߊ",
+"name": "NKO LETTER A",
+"script": "Nko",
+"skeleton": "l"
+},
+"0B20": {
+"ch": "ଠ",
+"name": "ORIYA LETTER TTHA",
+"script": "Oriya",
+"skeleton": "O"
+},
+"0D1F": {
+"ch": "ട",
+"name": "MALAYALAM LETTER TTA",
+"script": "Malayalam",
+"skeleton": "s"
+},
+"0D20": {
+"ch": "ഠ",
+"name": "MALAYALAM LETTER TTHA",
+"script": "Malayalam",
+"skeleton": "o"
+},
+"1004": {
+"ch": "င",
+"name": "MYANMAR LETTER NGA",
+"script": "Myanmar",
+"skeleton": "c"
+},
+"101D": {
+"ch": "ဝ",
+"name": "MYANMAR LETTER WA",
+"script": "Myanmar",
+"skeleton": "o"
+},
+"10282": {
+"ch": "𐊂",
+"name": "LYCIAN LETTER B",
+"script": "Lycian",
+"skeleton": "B"
+},
+"10286": {
+"ch": "𐊆",
+"name": "LYCIAN LETTER I",
+"script": "Lycian",
+"skeleton": "E"
+},
+"10287": {
+"ch": "𐊇",
+"name": "LYCIAN LETTER W",
+"script": "Lycian",
+"skeleton": "F"
+},
+"1028A": {
+"ch": "𐊊",
+"name": "LYCIAN LETTER J",
+"script": "Lycian",
+"skeleton": "l"
+},
+"10290": {
+"ch": "𐊐",
+"name": "LYCIAN LETTER MM",
+"script": "Lycian",
+"skeleton": "X"
+},
+"10292": {
+"ch": "𐊒",
+"name": "LYCIAN LETTER U",
+"script": "Lycian",
+"skeleton": "O"
+},
+"10295": {
+"ch": "𐊕",
+"name": "LYCIAN LETTER R",
+"script": "Lycian",
+"skeleton": "P"
+},
+"10296": {
+"ch": "𐊖",
+"name": "LYCIAN LETTER S",
+"script": "Lycian",
+"skeleton": "S"
+},
+"10297": {
+"ch": "𐊗",
+"name": "LYCIAN LETTER T",
+"script": "Lycian",
+"skeleton": "T"
+},
+"102A0": {
+"ch": "𐊠",
+"name": "CARIAN LETTER A",
+"script": "Carian",
+"skeleton": "A"
+},
+"102A1": {
+"ch": "𐊡",
+"name": "CARIAN LETTER P2",
+"script": "Carian",
+"skeleton": "B"
+},
+"102A2": {
+"ch": "𐊢",
+"name": "CARIAN LETTER D",
+"script": "Carian",
+"skeleton": "C"
+},
+"102A5": {
+"ch": "𐊥",
+"name": "CARIAN LETTER R",
+"script": "Carian",
+"skeleton": "F"
+},
+"102AB": {
+"ch": "𐊫",
+"name": "CARIAN LETTER O",
+"script": "Carian",
+"skeleton": "O"
+},
+"102B0": {
+"ch": "𐊰",
+"name": "CARIAN LETTER S",
+"script": "Carian",
+"skeleton": "M"
+},
+"102B1": {
+"ch": "𐊱",
+"name": "CARIAN LETTER C-18",
+"script": "Carian",
+"skeleton": "T"
+},
+"102B2": {
+"ch": "𐊲",
+"name": "CARIAN LETTER U",
+"script": "Carian",
+"skeleton": "Y"
+},
+"102B4": {
+"ch": "𐊴",
+"name": "CARIAN LETTER X",
+"script": "Carian",
+"skeleton": "X"
+},
+"102CF": {
+"ch": "𐋏",
+"name": "CARIAN LETTER E2",
+"script": "Carian",
+"skeleton": "H"
+},
+"10301": {
+"ch": "𐌁",
+"name": "OLD ITALIC LETTER BE",
+"script": "Old_Italic",
+"skeleton": "B"
+},
+"10302": {
+"ch": "𐌂",
+"name": "OLD ITALIC LETTER KE",
+"script": "Old_Italic",
+"skeleton": "C"
+},
+"10309": {
+"ch": "𐌉",
+"name": "OLD ITALIC LETTER I",
+"script": "Old_Italic",
+"skeleton": "l"
+},
+"10311": {
+"ch": "𐌑",
+"name": "OLD ITALIC LETTER SHE",
+"script": "Old_Italic",
+"skeleton": "M"
+},
+"10315": {
+"ch": "𐌕",
+"name": "OLD ITALIC LETTER TE",
+"script": "Old_Italic",
+"skeleton": "T"
+},
+"10317": {
+"ch": "𐌗",
+"name": "OLD ITALIC LETTER EKS",
+"script": "Old_Italic",
+"skeleton": "X"
+},
+"10404": {
+"ch": "𐐄",
+"name": "DESERET CAPITAL LETTER LONG O",
+"script": "Deseret",
+"skeleton": "O"
+},
+"10415": {
+"ch": "𐐕",
+"name": "DESERET CAPITAL LETTER CHEE",
+"script": "Deseret",
+"skeleton": "C"
+},
+"1041B": {
+"ch": "𐐛",
+"name": "DESERET CAPITAL LETTER ETH",
+"script": "Deseret",
+"skeleton": "L"
+},
+"10420": {
+"ch": "𐐠",
+"name": "DESERET CAPITAL LETTER ZHEE",
+"script": "Deseret",
+"skeleton": "S"
+},
+"1042C": {
+"ch": "𐐬",
+"name": "DESERET SMALL LETTER LONG O",
+"script": "Deseret",
+"skeleton": "o"
+},
+"1043D": {
+"ch": "𐐽",
+"name": "DESERET SMALL LETTER CHEE",
+"script": "Deseret",
+"skeleton": "c"
+},
+"10448": {
+"ch": "𐑈",
+"name": "DESERET SMALL LETTER ZHEE",
+"script": "Deseret",
+"skeleton": "s"
+},
+"104B4": {
+"ch": "𐒴",
+"name": "OSAGE CAPITAL LETTER BRA",
+"script": "Osage",
+"skeleton": "R"
+},
+"104C2": {
+"ch": "𐓂",
+"name": "OSAGE CAPITAL LETTER O",
+"script": "Osage",
+"skeleton": "O"
+},
+"104CE": {
+"ch": "𐓎",
+"name": "OSAGE CAPITAL LETTER U",
+"script": "Osage",
+"skeleton": "U"
+},
+"104EA": {
+"ch": "𐓪",
+"name": "OSAGE SMALL LETTER O",
+"script": "Osage",
+"skeleton": "o"
+},
+"104F6": {
+"ch": "𐓶",
+"name": "OSAGE SMALL LETTER U",
+"script": "Osage",
+"skeleton": "u"
+},
+"10513": {
+"ch": "𐔓",
+"name": "ELBASAN LETTER NE",
+"script": "Elbasan",
+"skeleton": "N"
+},
+"10516": {
+"ch": "𐔖",
+"name": "ELBASAN LETTER O",
+"script": "Elbasan",
+"skeleton": "O"
+},
+"10518": {
+"ch": "𐔘",
+"name": "ELBASAN LETTER QE",
+"script": "Elbasan",
+"skeleton": "K"
+},
+"1051C": {
+"ch": "𐔜",
+"name": "ELBASAN LETTER SHE",
+"script": "Elbasan",
+"skeleton": "C"
+},
+"1051D": {
+"ch": "𐔝",
+"name": "ELBASAN LETTER TE",
+"script": "Elbasan",
+"skeleton": "V"
+},
+"10525": {
+"ch": "𐔥",
+"name": "ELBASAN LETTER GHE",
+"script": "Elbasan",
+"skeleton": "F"
+},
+"10526": {
+"ch": "𐔦",
+"name": "ELBASAN LETTER GHAMMA",
+"script": "Elbasan",
+"skeleton": "L"
+},
+"10527": {
+"ch": "𐔧",
+"name": "ELBASAN LETTER KHE",
+"script": "Elbasan",
+"skeleton": "X"
+},
+"105A": {
+"ch": "ၚ",
+"name": "MYANMAR LETTER MON NGA",
+"script": "Myanmar",
+"skeleton": "c"
+},
+"10E7": {
+"ch": "ყ",
+"name": "GEORGIAN LETTER QAR",
+"script": "Georgian",
+"skeleton": "y"
+},
+"10FF": {
+"ch": "ჿ",
+"name": "GEORGIAN LETTER LABIAL SIGN",
+"script": "Georgian",
+"skeleton": "o"
+},
+"11706": {
+"ch": "𑜆",
+"name": "AHOM LETTER PA",
+"script": "Ahom",
+"skeleton": "v"
+},
+"1170A": {
+"ch": "𑜊",
+"name": "AHOM LETTER JA",
+"script": "Ahom",
+"skeleton": "w"
+},
+"1170E": {
+"ch": "𑜎",
+"name": "AHOM LETTER LA",
+"script": "Ahom",
+"skeleton": "w"
+},
+"1170F": {
+"ch": "𑜏",
+"name": "AHOM LETTER SA",
+"script": "Ahom",
+"skeleton": "w"
+},
+"118A0": {
+"ch": "𑢠",
+"name": "WARANG CITI CAPITAL LETTER NGAA",
+"script": "Warang_Citi",
+"skeleton": "V"
+},
+"118A2": {
+"ch": "𑢢",
+"name": "WARANG CITI CAPITAL LETTER WI",
+"script": "Warang_Citi",
+"skeleton": "F"
+},
+"118A3": {
+"ch": "𑢣",
+"name": "WARANG CITI CAPITAL LETTER YU",
+"script": "Warang_Citi",
+"skeleton": "L"
+},
+"118A4": {
+"ch": "𑢤",
+"name": "WARANG CITI CAPITAL LETTER YA",
+"script": "Warang_Citi",
+"skeleton": "Y"
+},
+"118A6": {
+"ch": "𑢦",
+"name": "WARANG CITI CAPITAL LETTER II",
+"script": "Warang_Citi",
+"skeleton": "E"
+},
+"118A9": {
+"ch": "𑢩",
+"name": "WARANG CITI CAPITAL LETTER O",
+"script": "Warang_Citi",
+"skeleton": "Z"
+},
+"118AE": {
+"ch": "𑢮",
+"name": "WARANG CITI CAPITAL LETTER YUJ",
+"script": "Warang_Citi",
+"skeleton": "E"
+},
+"118B2": {
+"ch": "𑢲",
+"name": "WARANG CITI CAPITAL LETTER TTE",
+"script": "Warang_Citi",
+"skeleton": "L"
+},
+"118B5": {
+"ch": "𑢵",
+"name": "WARANG CITI CAPITAL LETTER AT",
+"script": "Warang_Citi",
+"skeleton": "O"
+},
+"118B8": {
+"ch": "𑢸",
+"name": "WARANG CITI CAPITAL LETTER PU",
+"script": "Warang_Citi",
+"skeleton": "U"
+},
+"118BC": {
+"ch": "𑢼",
+"name": "WARANG CITI CAPITAL LETTER HAR",
+"script": "Warang_Citi",
+"skeleton": "T"
+},
+"118C0": {
+"ch": "𑣀",
+"name": "WARANG CITI SMALL LETTER NGAA",
+"script": "Warang_Citi",
+"skeleton": "v"
+},
+"118C1": {
+"ch": "𑣁",
+"name": "WARANG CITI SMALL LETTER A",
+"script": "Warang_Citi",
+"skeleton": "s"
+},
+"118C2": {
+"ch": "𑣂",
+"name": "WARANG CITI SMALL LETTER WI",
+"script": "Warang_Citi",
+"skeleton": "F"
+},
+"118C3": {
+"ch": "𑣃",
+"name": "WARANG CITI SMALL LETTER YU",
+"script": "Warang_Citi",
+"skeleton": "i"
+},
+"118C4": {
+"ch": "𑣄",
+"name": "WARANG CITI SMALL LETTER YA",
+"script": "Warang_Citi",
+"skeleton": "z"
+},
+"118C8": {
+"ch": "𑣈",
+"name": "WARANG CITI SMALL LETTER E",
+"script": "Warang_Citi",
+"skeleton": "o"
+},
+"118D7": {
+"ch": "𑣗",
+"name": "WARANG CITI SMALL LETTER BU",
+"script": "Warang_Citi",
+"skeleton": "o"
+},
+"118D8": {
+"ch": "𑣘",
+"name": "WARANG CITI SMALL LETTER PU",
+"script": "Warang_Citi",
+"skeleton": "u"
+},
+"118DC": {
+"ch": "𑣜",
+"name": "WARANG CITI SMALL LETTER HAR",
+"script": "Warang_Citi",
+"skeleton": "y"
+},
+"1200": {
+"ch": "ሀ",
+"name": "ETHIOPIC SYLLABLE HA",
+"script": "Ethiopic",
+"skeleton": "U"
+},
+"12D0": {
+"ch": "ዐ",
+"name": "ETHIOPIC SYLLABLE PHARYNGEAL A",
+"script": "Ethiopic",
+"skeleton": "O"
+},
+"13A0": {
+"ch": "Ꭰ",
+"name": "CHEROKEE LETTER A",
+"script": "Cherokee",
+"skeleton": "D"
+},
+"13A1": {
+"ch": "Ꭱ",
+"name": "CHEROKEE LETTER E",
+"script": "Cherokee",
+"skeleton": "R"
+},
+"13A2": {
+"ch": "Ꭲ",
+"name": "CHEROKEE LETTER I",
+"script": "Cherokee",
+"skeleton": "T"
+},
+"13A5": {
+"ch": "Ꭵ",
+"name": "CHEROKEE LETTER V",
+"script": "Cherokee",
+"skeleton": "i"
+},
+"13A9": {
+"ch": "Ꭹ",
+"name": "CHEROKEE LETTER GI",
+"script": "Cherokee",
+"skeleton": "Y"
+},
+"13AA": {
+"ch": "Ꭺ",
+"name": "CHEROKEE LETTER GO",
+"script": "Cherokee",
+"skeleton": "A"
+},
+"13AB": {
+"ch": "Ꭻ",
+"name": "CHEROKEE LETTER GU",
+"script": "Cherokee",
+"skeleton": "J"
+},
+"13AC": {
+"ch": "Ꭼ",
+"name": "CHEROKEE LETTER GV",
+"script": "Cherokee",
+"skeleton": "E"
+},
+"13B3": {
+"ch": "Ꮃ",
+"name": "CHEROKEE LETTER LA",
+"script": "Cherokee",
+"skeleton": "W"
+},
+"13B7": {
+"ch": "Ꮇ",
+"name": "CHEROKEE LETTER LU",
+"script": "Cherokee",
+"skeleton": "M"
+},
+"13BB": {
+"ch": "Ꮋ",
+"name": "CHEROKEE LETTER MI",
+"script": "Cherokee",
+"skeleton": "H"
+},
+"13BD": {
+"ch": "Ꮍ",
+"name": "CHEROKEE LETTER MU",
+"script": "Cherokee",
+"skeleton": "Y"
+},
+"13C0": {
+"ch": "Ꮐ",
+"name": "CHEROKEE LETTER NAH",
+"script": "Cherokee",
+"skeleton": "G"
+},
+"13C2": {
+"ch": "Ꮒ",
+"name": "CHEROKEE LETTER NI",
+"script": "Cherokee",
+"skeleton": "h"
+},
+"13C3": {
+"ch": "Ꮓ",
+"name": "CHEROKEE LETTER NO",
+"script": "Cherokee",
+"skeleton": "Z"
+},
+"13CF": {
+"ch": "Ꮟ",
+"name": "CHEROKEE LETTER SI",
+"script": "Cherokee",
+"skeleton": "b"
+},
+"13D2": {
+"ch": "Ꮢ",
+"name": "CHEROKEE LETTER SV",
+"script": "Cherokee",
+"skeleton": "R"
+},
+"13D4": {
+"ch": "Ꮤ",
+"name": "CHEROKEE LETTER TA",
+"script": "Cherokee",
+"skeleton": "W"
+},
+"13D5": {
+"ch": "Ꮥ",
+"name": "CHEROKEE LETTER DE",
+"script": "Cherokee",
+"skeleton": "S"
+},
+"13D9": {
+"ch": "Ꮩ",
+"name": "CHEROKEE LETTER DO",
+"script": "Cherokee",
+"skeleton": "V"
+},
+"13DA": {
+"ch": "Ꮪ",
+"name": "CHEROKEE LETTER DU",
+"script": "Cherokee",
+"skeleton": "S"
+},
+"13DE": {
+"ch": "Ꮮ",
+"name": "CHEROKEE LETTER TLE",
+"script": "Cherokee",
+"skeleton": "L"
+},
+"13DF": {
+"ch": "Ꮯ",
+"name": "CHEROKEE LETTER TLI",
+"script": "Cherokee",
+"skeleton": "C"
+},
+"13E2": {
+"ch": "Ꮲ",
+"name": "CHEROKEE LETTER TLV",
+"script": "Cherokee",
+"skeleton": "P"
+},
+"13E6": {
+"ch": "Ꮶ",
+"name": "CHEROKEE LETTER TSO",
+"script": "Cherokee",
+"skeleton": "K"
+},
+"13E7": {
+"ch": "Ꮷ",
+"name": "CHEROKEE LETTER TSU",
+"script": "Cherokee",
+"skeleton": "d"
+},
+"13F3": {
+"ch": "Ᏻ",
+"name": "CHEROKEE LETTER YU",
+"script": "Cherokee",
+"skeleton": "G"
+},
+"13F4": {
+"ch": "Ᏼ",
+"name": "CHEROKEE LETTER YV",
+"script": "Cherokee",
+"skeleton": "B"
+},
+"142F": {
+"ch": "ᐯ",
+"name": "CANADIAN SYLLABICS PE",
+"script": "Canadian_Aboriginal",
+"skeleton": "V"
+},
+"144C": {
+"ch": "ᑌ",
+"name": "CANADIAN SYLLABICS TE",
+"script": "Canadian_Aboriginal",
+"skeleton": "U"
+},
+"146D": {
+"ch": "ᑭ",
+"name": "CANADIAN SYLLABICS KI",
+"script": "Canadian_Aboriginal",
+"skeleton": "P"
+},
+"146F": {
+"ch": "ᑯ",
+"name": "CANADIAN SYLLABICS KO",
+"script": "Canadian_Aboriginal",
+"skeleton": "d"
+},
+"1472": {
+"ch": "ᑲ",
+"name": "CANADIAN SYLLABICS KA",
+"script": "Canadian_Aboriginal",
+"skeleton": "b"
+},
+"148D": {
+"ch": "ᒍ",
+"name": "CANADIAN SYLLABICS CO",
+"script": "Canadian_Aboriginal",
+"skeleton": "J"
+},
+"14AA": {
+"ch": "ᒪ",
+"name": "CANADIAN SYLLABICS MA",
+"script": "Canadian_Aboriginal",
+"skeleton": "L"
+},
+"1541": {
+"ch": "ᕁ",
+"name": "CANADIAN SYLLABICS SAYISI YI",
+"script": "Canadian_Aboriginal",
+"skeleton": "x"
+},
+"157C": {
+"ch": "ᕼ",
+"name": "CANADIAN SYLLABICS NUNAVUT H",
+"script": "Canadian_Aboriginal",
+"skeleton": "H"
+},
+"157D": {
+"ch": "ᕽ",
+"name": "CANADIAN SYLLABICS HK",
+"script": "Canadian_Aboriginal",
+"skeleton": "x"
+},
+"1587": {
+"ch": "ᖇ",
+"name": "CANADIAN SYLLABICS TLHI",
+"script": "Canadian_Aboriginal",
+"skeleton": "R"
+},
+"15AF": {
+"ch": "ᖯ",
+"name": "CANADIAN SYLLABICS AIVILIK B",
+"script": "Canadian_Aboriginal",
+"skeleton": "b"
+},
+"15B4": {
+"ch": "ᖴ",
+"name": "CANADIAN SYLLABICS BLACKFOOT WE",
+"script": "Canadian_Aboriginal",
+"skeleton": "F"
+},
+"15C5": {
+"ch": "ᗅ",
+"name": "CANADIAN SYLLABICS CARRIER GHO",
+"script": "Canadian_Aboriginal",
+"skeleton": "A"
+},
+"15DE": {
+"ch": "ᗞ",
+"name": "CANADIAN SYLLABICS CARRIER THE",
+"script": "Canadian_Aboriginal",
+"skeleton": "D"
+},
+"15EA": {
+"ch": "ᗪ",
+"name": "CANADIAN SYLLABICS CARRIER PE",
+"script": "Canadian_Aboriginal",
+"skeleton": "D"
+},
+"15F0": {
+"ch": "ᗰ",
+"name": "CANADIAN SYLLABICS CARRIER GO",
+"script": "Canadian_Aboriginal",
+"skeleton": "M"
+},
+"15F7": {
+"ch": "ᗷ",
+"name": "CANADIAN SYLLABICS CARRIER KHE",
+"script": "Canadian_Aboriginal",
+"skeleton": "B"
+},
+"16B7": {
+"ch": "ᚷ",
+"name": "RUNIC LETTER GEBO GYFU G",
+"script": "Runic",
+"skeleton": "X"
+},
+"16C1": {
+"ch": "ᛁ",
+"name": "RUNIC LETTER ISAZ IS ISS I",
+"script": "Runic",
+"skeleton": "l"
+},
+"16D5": {
+"ch": "ᛕ",
+"name": "RUNIC LETTER OPEN-P",
+"script": "Runic",
+"skeleton": "K"
+},
+"16D6": {
+"ch": "ᛖ",
+"name": "RUNIC LETTER EHWAZ EH E",
+"script": "Runic",
+"skeleton": "M"
+},
+"16F08": {
+"ch": "𖼈",
+"name": "MIAO LETTER VA",
+"script": "Miao",
+"skeleton": "V"
+},
+"16F0A": {
+"ch": "𖼊",
+"name": "MIAO LETTER TA",
+"script": "Miao",
+"skeleton": "T"
+},
+"16F16": {
+"ch": "𖼖",
+"name": "MIAO LETTER LA",
+"script": "Miao",
+"skeleton": "L"
+},
+"16F28": {
+"ch": "𖼨",
+"name": "MIAO LETTER GHA",
+"script": "Miao",
+"skeleton": "l"
+},
+"16F35": {
+"ch": "𖼵",
+"name": "MIAO LETTER ZHA",
+"script": "Miao",
+"skeleton": "R"
+},
+"16F3A": {
+"ch": "𖼺",
+"name": "MIAO LETTER SA",
+"script": "Miao",
+"skeleton": "S"
+},
+"16F40": {
+"ch": "𖽀",
+"name": "MIAO LETTER ZZYA",
+"script": "Miao",
+"skeleton": "A"
+},
+"16F42": {
+"ch": "𖽂",
+"name": "MIAO LETTER WA",
+"script": "Miao",
+"skeleton": "U"
+},
+"16F43": {
+"ch": "𖽃",
+"name": "MIAO LETTER AH",
+"script": "Miao",
+"skeleton": "Y"
+},
+"1D04": {
+"ch": "ᴄ",
+"name": "LATIN LETTER SMALL CAPITAL C",
+"script": "Latin",
+"skeleton": "c"
+},
+"1D0F": {
+"ch": "ᴏ",
+"name": "LATIN LETTER SMALL CAPITAL O",
+"script": "Latin",
+"skeleton": "o"
+},
+"1D11": {
+"ch": "ᴑ",
+"name": "LATIN SMALL LETTER SIDEWAYS O",
+"script": "Latin",
+"skeleton": "o"
+},
+"1D1C": {
+"ch": "ᴜ",
+"name": "LATIN LETTER SMALL CAPITAL U",
+"script": "Latin",
+"skeleton": "u"
+},
+"1D20": {
+"ch": "ᴠ",
+"name": "LATIN LETTER SMALL CAPITAL V",
+"script": "Latin",
+"skeleton": "v"
+},
+"1D21": {
+"ch": "ᴡ",
+"name": "LATIN LETTER SMALL CAPITAL W",
+"script": "Latin",
+"skeleton": "w"
+},
+"1D22": {
+"ch": "ᴢ",
+"name": "LATIN LETTER SMALL CAPITAL Z",
+"script": "Latin",
+"skeleton": "z"
+},
+"1D26": {
+"ch": "ᴦ",
+"name": "GREEK LETTER SMALL CAPITAL GAMMA",
+"script": "Greek",
+"skeleton": "r"
+},
+"1D400": {
+"ch": "𝐀",
+"name": "MATHEMATICAL BOLD CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D401": {
+"ch": "𝐁",
+"name": "MATHEMATICAL BOLD CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D402": {
+"ch": "𝐂",
+"name": "MATHEMATICAL BOLD CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D403": {
+"ch": "𝐃",
+"name": "MATHEMATICAL BOLD CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D404": {
+"ch": "𝐄",
+"name": "MATHEMATICAL BOLD CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D405": {
+"ch": "𝐅",
+"name": "MATHEMATICAL BOLD CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D406": {
+"ch": "𝐆",
+"name": "MATHEMATICAL BOLD CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D407": {
+"ch": "𝐇",
+"name": "MATHEMATICAL BOLD CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D408": {
+"ch": "𝐈",
+"name": "MATHEMATICAL BOLD CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D409": {
+"ch": "𝐉",
+"name": "MATHEMATICAL BOLD CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D40A": {
+"ch": "𝐊",
+"name": "MATHEMATICAL BOLD CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D40B": {
+"ch": "𝐋",
+"name": "MATHEMATICAL BOLD CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D40C": {
+"ch": "𝐌",
+"name": "MATHEMATICAL BOLD CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D40D": {
+"ch": "𝐍",
+"name": "MATHEMATICAL BOLD CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D40E": {
+"ch": "𝐎",
+"name": "MATHEMATICAL BOLD CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D40F": {
+"ch": "𝐏",
+"name": "MATHEMATICAL BOLD CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D410": {
+"ch": "𝐐",
+"name": "MATHEMATICAL BOLD CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D411": {
+"ch": "𝐑",
+"name": "MATHEMATICAL BOLD CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D412": {
+"ch": "𝐒",
+"name": "MATHEMATICAL BOLD CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D413": {
+"ch": "𝐓",
+"name": "MATHEMATICAL BOLD CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D414": {
+"ch": "𝐔",
+"name": "MATHEMATICAL BOLD CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D415": {
+"ch": "𝐕",
+"name": "MATHEMATICAL BOLD CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D416": {
+"ch": "𝐖",
+"name": "MATHEMATICAL BOLD CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D417": {
+"ch": "𝐗",
+"name": "MATHEMATICAL BOLD CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D418": {
+"ch": "𝐘",
+"name": "MATHEMATICAL BOLD CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D419": {
+"ch": "𝐙",
+"name": "MATHEMATICAL BOLD CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D41A": {
+"ch": "𝐚",
+"name": "MATHEMATICAL BOLD SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D41B": {
+"ch": "𝐛",
+"name": "MATHEMATICAL BOLD SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D41C": {
+"ch": "𝐜",
+"name": "MATHEMATICAL BOLD SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D41D": {
+"ch": "𝐝",
+"name": "MATHEMATICAL BOLD SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D41E": {
+"ch": "𝐞",
+"name": "MATHEMATICAL BOLD SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D41F": {
+"ch": "𝐟",
+"name": "MATHEMATICAL BOLD SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D420": {
+"ch": "𝐠",
+"name": "MATHEMATICAL BOLD SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D421": {
+"ch": "𝐡",
+"name": "MATHEMATICAL BOLD SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D422": {
+"ch": "𝐢",
+"name": "MATHEMATICAL BOLD SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D423": {
+"ch": "𝐣",
+"name": "MATHEMATICAL BOLD SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D424": {
+"ch": "𝐤",
+"name": "MATHEMATICAL BOLD SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D425": {
+"ch": "𝐥",
+"name": "MATHEMATICAL BOLD SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D427": {
+"ch": "𝐧",
+"name": "MATHEMATICAL BOLD SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D428": {
+"ch": "𝐨",
+"name": "MATHEMATICAL BOLD SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D429": {
+"ch": "𝐩",
+"name": "MATHEMATICAL BOLD SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D42A": {
+"ch": "𝐪",
+"name": "MATHEMATICAL BOLD SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D42B": {
+"ch": "𝐫",
+"name": "MATHEMATICAL BOLD SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D42C": {
+"ch": "𝐬",
+"name": "MATHEMATICAL BOLD SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D42D": {
+"ch": "𝐭",
+"name": "MATHEMATICAL BOLD SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D42E": {
+"ch": "𝐮",
+"name": "MATHEMATICAL BOLD SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D42F": {
+"ch": "𝐯",
+"name": "MATHEMATICAL BOLD SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D430": {
+"ch": "𝐰",
+"name": "MATHEMATICAL BOLD SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D431": {
+"ch": "𝐱",
+"name": "MATHEMATICAL BOLD SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D432": {
+"ch": "𝐲",
+"name": "MATHEMATICAL BOLD SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D433": {
+"ch": "𝐳",
+"name": "MATHEMATICAL BOLD SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D434": {
+"ch": "𝐴",
+"name": "MATHEMATICAL ITALIC CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D435": {
+"ch": "𝐵",
+"name": "MATHEMATICAL ITALIC CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D436": {
+"ch": "𝐶",
+"name": "MATHEMATICAL ITALIC CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D437": {
+"ch": "𝐷",
+"name": "MATHEMATICAL ITALIC CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D438": {
+"ch": "𝐸",
+"name": "MATHEMATICAL ITALIC CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D439": {
+"ch": "𝐹",
+"name": "MATHEMATICAL ITALIC CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D43A": {
+"ch": "𝐺",
+"name": "MATHEMATICAL ITALIC CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D43B": {
+"ch": "𝐻",
+"name": "MATHEMATICAL ITALIC CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D43C": {
+"ch": "𝐼",
+"name": "MATHEMATICAL ITALIC CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D43D": {
+"ch": "𝐽",
+"name": "MATHEMATICAL ITALIC CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D43E": {
+"ch": "𝐾",
+"name": "MATHEMATICAL ITALIC CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D43F": {
+"ch": "𝐿",
+"name": "MATHEMATICAL ITALIC CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D440": {
+"ch": "𝑀",
+"name": "MATHEMATICAL ITALIC CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D441": {
+"ch": "𝑁",
+"name": "MATHEMATICAL ITALIC CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D442": {
+"ch": "𝑂",
+"name": "MATHEMATICAL ITALIC CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D443": {
+"ch": "𝑃",
+"name": "MATHEMATICAL ITALIC CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D444": {
+"ch": "𝑄",
+"name": "MATHEMATICAL ITALIC CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D445": {
+"ch": "𝑅",
+"name": "MATHEMATICAL ITALIC CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D446": {
+"ch": "𝑆",
+"name": "MATHEMATICAL ITALIC CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D447": {
+"ch": "𝑇",
+"name": "MATHEMATICAL ITALIC CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D448": {
+"ch": "𝑈",
+"name": "MATHEMATICAL ITALIC CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D449": {
+"ch": "𝑉",
+"name": "MATHEMATICAL ITALIC CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D44A": {
+"ch": "𝑊",
+"name": "MATHEMATICAL ITALIC CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D44B": {
+"ch": "𝑋",
+"name": "MATHEMATICAL ITALIC CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D44C": {
+"ch": "𝑌",
+"name": "MATHEMATICAL ITALIC CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D44D": {
+"ch": "𝑍",
+"name": "MATHEMATICAL ITALIC CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D44E": {
+"ch": "𝑎",
+"name": "MATHEMATICAL ITALIC SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D44F": {
+"ch": "𝑏",
+"name": "MATHEMATICAL ITALIC SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D450": {
+"ch": "𝑐",
+"name": "MATHEMATICAL ITALIC SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D451": {
+"ch": "𝑑",
+"name": "MATHEMATICAL ITALIC SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D452": {
+"ch": "𝑒",
+"name": "MATHEMATICAL ITALIC SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D453": {
+"ch": "𝑓",
+"name": "MATHEMATICAL ITALIC SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D454": {
+"ch": "𝑔",
+"name": "MATHEMATICAL ITALIC SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D456": {
+"ch": "𝑖",
+"name": "MATHEMATICAL ITALIC SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D457": {
+"ch": "𝑗",
+"name": "MATHEMATICAL ITALIC SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D458": {
+"ch": "𝑘",
+"name": "MATHEMATICAL ITALIC SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D459": {
+"ch": "𝑙",
+"name": "MATHEMATICAL ITALIC SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D45B": {
+"ch": "𝑛",
+"name": "MATHEMATICAL ITALIC SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D45C": {
+"ch": "𝑜",
+"name": "MATHEMATICAL ITALIC SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D45D": {
+"ch": "𝑝",
+"name": "MATHEMATICAL ITALIC SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D45E": {
+"ch": "𝑞",
+"name": "MATHEMATICAL ITALIC SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D45F": {
+"ch": "𝑟",
+"name": "MATHEMATICAL ITALIC SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D460": {
+"ch": "𝑠",
+"name": "MATHEMATICAL ITALIC SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D461": {
+"ch": "𝑡",
+"name": "MATHEMATICAL ITALIC SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D462": {
+"ch": "𝑢",
+"name": "MATHEMATICAL ITALIC SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D463": {
+"ch": "𝑣",
+"name": "MATHEMATICAL ITALIC SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D464": {
+"ch": "𝑤",
+"name": "MATHEMATICAL ITALIC SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D465": {
+"ch": "𝑥",
+"name": "MATHEMATICAL ITALIC SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D466": {
+"ch": "𝑦",
+"name": "MATHEMATICAL ITALIC SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D467": {
+"ch": "𝑧",
+"name": "MATHEMATICAL ITALIC SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D468": {
+"ch": "𝑨",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D469": {
+"ch": "𝑩",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D46A": {
+"ch": "𝑪",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D46B": {
+"ch": "𝑫",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D46C": {
+"ch": "𝑬",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D46D": {
+"ch": "𝑭",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D46E": {
+"ch": "𝑮",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D46F": {
+"ch": "𝑯",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D470": {
+"ch": "𝑰",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D471": {
+"ch": "𝑱",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D472": {
+"ch": "𝑲",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D473": {
+"ch": "𝑳",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D474": {
+"ch": "𝑴",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D475": {
+"ch": "𝑵",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D476": {
+"ch": "𝑶",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D477": {
+"ch": "𝑷",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D478": {
+"ch": "𝑸",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D479": {
+"ch": "𝑹",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D47A": {
+"ch": "𝑺",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D47B": {
+"ch": "𝑻",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D47C": {
+"ch": "𝑼",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D47D": {
+"ch": "𝑽",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D47E": {
+"ch": "𝑾",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D47F": {
+"ch": "𝑿",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D480": {
+"ch": "𝒀",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D481": {
+"ch": "𝒁",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D482": {
+"ch": "𝒂",
+"name": "MATHEMATICAL BOLD ITALIC SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D483": {
+"ch": "𝒃",
+"name": "MATHEMATICAL BOLD ITALIC SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D484": {
+"ch": "𝒄",
+"name": "MATHEMATICAL BOLD ITALIC SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D485": {
+"ch": "𝒅",
+"name": "MATHEMATICAL BOLD ITALIC SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D486": {
+"ch": "𝒆",
+"name": "MATHEMATICAL BOLD ITALIC SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D487": {
+"ch": "𝒇",
+"name": "MATHEMATICAL BOLD ITALIC SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D488": {
+"ch": "𝒈",
+"name": "MATHEMATICAL BOLD ITALIC SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D489": {
+"ch": "𝒉",
+"name": "MATHEMATICAL BOLD ITALIC SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D48A": {
+"ch": "𝒊",
+"name": "MATHEMATICAL BOLD ITALIC SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D48B": {
+"ch": "𝒋",
+"name": "MATHEMATICAL BOLD ITALIC SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D48C": {
+"ch": "𝒌",
+"name": "MATHEMATICAL BOLD ITALIC SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D48D": {
+"ch": "𝒍",
+"name": "MATHEMATICAL BOLD ITALIC SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D48F": {
+"ch": "𝒏",
+"name": "MATHEMATICAL BOLD ITALIC SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D490": {
+"ch": "𝒐",
+"name": "MATHEMATICAL BOLD ITALIC SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D491": {
+"ch": "𝒑",
+"name": "MATHEMATICAL BOLD ITALIC SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D492": {
+"ch": "𝒒",
+"name": "MATHEMATICAL BOLD ITALIC SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D493": {
+"ch": "𝒓",
+"name": "MATHEMATICAL BOLD ITALIC SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D494": {
+"ch": "𝒔",
+"name": "MATHEMATICAL BOLD ITALIC SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D495": {
+"ch": "𝒕",
+"name": "MATHEMATICAL BOLD ITALIC SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D496": {
+"ch": "𝒖",
+"name": "MATHEMATICAL BOLD ITALIC SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D497": {
+"ch": "𝒗",
+"name": "MATHEMATICAL BOLD ITALIC SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D498": {
+"ch": "𝒘",
+"name": "MATHEMATICAL BOLD ITALIC SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D499": {
+"ch": "𝒙",
+"name": "MATHEMATICAL BOLD ITALIC SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D49A": {
+"ch": "𝒚",
+"name": "MATHEMATICAL BOLD ITALIC SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D49B": {
+"ch": "𝒛",
+"name": "MATHEMATICAL BOLD ITALIC SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D49C": {
+"ch": "𝒜",
+"name": "MATHEMATICAL SCRIPT CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D49E": {
+"ch": "𝒞",
+"name": "MATHEMATICAL SCRIPT CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D49F": {
+"ch": "𝒟",
+"name": "MATHEMATICAL SCRIPT CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D4A2": {
+"ch": "𝒢",
+"name": "MATHEMATICAL SCRIPT CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D4A5": {
+"ch": "𝒥",
+"name": "MATHEMATICAL SCRIPT CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D4A6": {
+"ch": "𝒦",
+"name": "MATHEMATICAL SCRIPT CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D4A9": {
+"ch": "𝒩",
+"name": "MATHEMATICAL SCRIPT CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D4AA": {
+"ch": "𝒪",
+"name": "MATHEMATICAL SCRIPT CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D4AB": {
+"ch": "𝒫",
+"name": "MATHEMATICAL SCRIPT CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D4AC": {
+"ch": "𝒬",
+"name": "MATHEMATICAL SCRIPT CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D4AE": {
+"ch": "𝒮",
+"name": "MATHEMATICAL SCRIPT CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D4AF": {
+"ch": "𝒯",
+"name": "MATHEMATICAL SCRIPT CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D4B0": {
+"ch": "𝒰",
+"name": "MATHEMATICAL SCRIPT CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D4B1": {
+"ch": "𝒱",
+"name": "MATHEMATICAL SCRIPT CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D4B2": {
+"ch": "𝒲",
+"name": "MATHEMATICAL SCRIPT CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D4B3": {
+"ch": "𝒳",
+"name": "MATHEMATICAL SCRIPT CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D4B4": {
+"ch": "𝒴",
+"name": "MATHEMATICAL SCRIPT CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D4B5": {
+"ch": "𝒵",
+"name": "MATHEMATICAL SCRIPT CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D4B6": {
+"ch": "𝒶",
+"name": "MATHEMATICAL SCRIPT SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D4B7": {
+"ch": "𝒷",
+"name": "MATHEMATICAL SCRIPT SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D4B8": {
+"ch": "𝒸",
+"name": "MATHEMATICAL SCRIPT SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D4B9": {
+"ch": "𝒹",
+"name": "MATHEMATICAL SCRIPT SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D4BB": {
+"ch": "𝒻",
+"name": "MATHEMATICAL SCRIPT SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D4BD": {
+"ch": "𝒽",
+"name": "MATHEMATICAL SCRIPT SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D4BE": {
+"ch": "𝒾",
+"name": "MATHEMATICAL SCRIPT SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D4BF": {
+"ch": "𝒿",
+"name": "MATHEMATICAL SCRIPT SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D4C0": {
+"ch": "𝓀",
+"name": "MATHEMATICAL SCRIPT SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D4C1": {
+"ch": "𝓁",
+"name": "MATHEMATICAL SCRIPT SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D4C3": {
+"ch": "𝓃",
+"name": "MATHEMATICAL SCRIPT SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D4C5": {
+"ch": "𝓅",
+"name": "MATHEMATICAL SCRIPT SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D4C6": {
+"ch": "𝓆",
+"name": "MATHEMATICAL SCRIPT SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D4C7": {
+"ch": "𝓇",
+"name": "MATHEMATICAL SCRIPT SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D4C8": {
+"ch": "𝓈",
+"name": "MATHEMATICAL SCRIPT SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D4C9": {
+"ch": "𝓉",
+"name": "MATHEMATICAL SCRIPT SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D4CA": {
+"ch": "𝓊",
+"name": "MATHEMATICAL SCRIPT SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D4CB": {
+"ch": "𝓋",
+"name": "MATHEMATICAL SCRIPT SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D4CC": {
+"ch": "𝓌",
+"name": "MATHEMATICAL SCRIPT SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D4CD": {
+"ch": "𝓍",
+"name": "MATHEMATICAL SCRIPT SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D4CE": {
+"ch": "𝓎",
+"name": "MATHEMATICAL SCRIPT SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D4CF": {
+"ch": "𝓏",
+"name": "MATHEMATICAL SCRIPT SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D4D0": {
+"ch": "𝓐",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D4D1": {
+"ch": "𝓑",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D4D2": {
+"ch": "𝓒",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D4D3": {
+"ch": "𝓓",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D4D4": {
+"ch": "𝓔",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D4D5": {
+"ch": "𝓕",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D4D6": {
+"ch": "𝓖",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D4D7": {
+"ch": "𝓗",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D4D8": {
+"ch": "𝓘",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D4D9": {
+"ch": "𝓙",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D4DA": {
+"ch": "𝓚",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D4DB": {
+"ch": "𝓛",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D4DC": {
+"ch": "𝓜",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D4DD": {
+"ch": "𝓝",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D4DE": {
+"ch": "𝓞",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D4DF": {
+"ch": "𝓟",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D4E0": {
+"ch": "𝓠",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D4E1": {
+"ch": "𝓡",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D4E2": {
+"ch": "𝓢",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D4E3": {
+"ch": "𝓣",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D4E4": {
+"ch": "𝓤",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D4E5": {
+"ch": "𝓥",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D4E6": {
+"ch": "𝓦",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D4E7": {
+"ch": "𝓧",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D4E8": {
+"ch": "𝓨",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D4E9": {
+"ch": "𝓩",
+"name": "MATHEMATICAL BOLD SCRIPT CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D4EA": {
+"ch": "𝓪",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D4EB": {
+"ch": "𝓫",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D4EC": {
+"ch": "𝓬",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D4ED": {
+"ch": "𝓭",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D4EE": {
+"ch": "𝓮",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D4EF": {
+"ch": "𝓯",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D4F0": {
+"ch": "𝓰",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D4F1": {
+"ch": "𝓱",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D4F2": {
+"ch": "𝓲",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D4F3": {
+"ch": "𝓳",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D4F4": {
+"ch": "𝓴",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D4F5": {
+"ch": "𝓵",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D4F7": {
+"ch": "𝓷",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D4F8": {
+"ch": "𝓸",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D4F9": {
+"ch": "𝓹",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D4FA": {
+"ch": "𝓺",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D4FB": {
+"ch": "𝓻",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D4FC": {
+"ch": "𝓼",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D4FD": {
+"ch": "𝓽",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D4FE": {
+"ch": "𝓾",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D4FF": {
+"ch": "𝓿",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D500": {
+"ch": "𝔀",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D501": {
+"ch": "𝔁",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D502": {
+"ch": "𝔂",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D503": {
+"ch": "𝔃",
+"name": "MATHEMATICAL BOLD SCRIPT SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D504": {
+"ch": "𝔄",
+"name": "MATHEMATICAL FRAKTUR CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D505": {
+"ch": "𝔅",
+"name": "MATHEMATICAL FRAKTUR CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D507": {
+"ch": "𝔇",
+"name": "MATHEMATICAL FRAKTUR CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D508": {
+"ch": "𝔈",
+"name": "MATHEMATICAL FRAKTUR CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D509": {
+"ch": "𝔉",
+"name": "MATHEMATICAL FRAKTUR CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D50A": {
+"ch": "𝔊",
+"name": "MATHEMATICAL FRAKTUR CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D50D": {
+"ch": "𝔍",
+"name": "MATHEMATICAL FRAKTUR CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D50E": {
+"ch": "𝔎",
+"name": "MATHEMATICAL FRAKTUR CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D50F": {
+"ch": "𝔏",
+"name": "MATHEMATICAL FRAKTUR CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D510": {
+"ch": "𝔐",
+"name": "MATHEMATICAL FRAKTUR CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D511": {
+"ch": "𝔑",
+"name": "MATHEMATICAL FRAKTUR CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D512": {
+"ch": "𝔒",
+"name": "MATHEMATICAL FRAKTUR CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D513": {
+"ch": "𝔓",
+"name": "MATHEMATICAL FRAKTUR CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D514": {
+"ch": "𝔔",
+"name": "MATHEMATICAL FRAKTUR CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D516": {
+"ch": "𝔖",
+"name": "MATHEMATICAL FRAKTUR CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D517": {
+"ch": "𝔗",
+"name": "MATHEMATICAL FRAKTUR CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D518": {
+"ch": "𝔘",
+"name": "MATHEMATICAL FRAKTUR CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D519": {
+"ch": "𝔙",
+"name": "MATHEMATICAL FRAKTUR CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D51A": {
+"ch": "𝔚",
+"name": "MATHEMATICAL FRAKTUR CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D51B": {
+"ch": "𝔛",
+"name": "MATHEMATICAL FRAKTUR CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D51C": {
+"ch": "𝔜",
+"name": "MATHEMATICAL FRAKTUR CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D51E": {
+"ch": "𝔞",
+"name": "MATHEMATICAL FRAKTUR SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D51F": {
+"ch": "𝔟",
+"name": "MATHEMATICAL FRAKTUR SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D520": {
+"ch": "𝔠",
+"name": "MATHEMATICAL FRAKTUR SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D521": {
+"ch": "𝔡",
+"name": "MATHEMATICAL FRAKTUR SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D522": {
+"ch": "𝔢",
+"name": "MATHEMATICAL FRAKTUR SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D523": {
+"ch": "𝔣",
+"name": "MATHEMATICAL FRAKTUR SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D524": {
+"ch": "𝔤",
+"name": "MATHEMATICAL FRAKTUR SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D525": {
+"ch": "𝔥",
+"name": "MATHEMATICAL FRAKTUR SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D526": {
+"ch": "𝔦",
+"name": "MATHEMATICAL FRAKTUR SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D527": {
+"ch": "𝔧",
+"name": "MATHEMATICAL FRAKTUR SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D528": {
+"ch": "𝔨",
+"name": "MATHEMATICAL FRAKTUR SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D529": {
+"ch": "𝔩",
+"name": "MATHEMATICAL FRAKTUR SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D52B": {
+"ch": "𝔫",
+"name": "MATHEMATICAL FRAKTUR SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D52C": {
+"ch": "𝔬",
+"name": "MATHEMATICAL FRAKTUR SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D52D": {
+"ch": "𝔭",
+"name": "MATHEMATICAL FRAKTUR SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D52E": {
+"ch": "𝔮",
+"name": "MATHEMATICAL FRAKTUR SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D52F": {
+"ch": "𝔯",
+"name": "MATHEMATICAL FRAKTUR SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D530": {
+"ch": "𝔰",
+"name": "MATHEMATICAL FRAKTUR SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D531": {
+"ch": "𝔱",
+"name": "MATHEMATICAL FRAKTUR SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D532": {
+"ch": "𝔲",
+"name": "MATHEMATICAL FRAKTUR SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D533": {
+"ch": "𝔳",
+"name": "MATHEMATICAL FRAKTUR SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D534": {
+"ch": "𝔴",
+"name": "MATHEMATICAL FRAKTUR SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D535": {
+"ch": "𝔵",
+"name": "MATHEMATICAL FRAKTUR SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D536": {
+"ch": "𝔶",
+"name": "MATHEMATICAL FRAKTUR SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D537": {
+"ch": "𝔷",
+"name": "MATHEMATICAL FRAKTUR SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D538": {
+"ch": "𝔸",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D539": {
+"ch": "𝔹",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D53B": {
+"ch": "𝔻",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D53C": {
+"ch": "𝔼",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D53D": {
+"ch": "𝔽",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D53E": {
+"ch": "𝔾",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D540": {
+"ch": "𝕀",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D541": {
+"ch": "𝕁",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D542": {
+"ch": "𝕂",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D543": {
+"ch": "𝕃",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D544": {
+"ch": "𝕄",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D546": {
+"ch": "𝕆",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D54A": {
+"ch": "𝕊",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D54B": {
+"ch": "𝕋",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D54C": {
+"ch": "𝕌",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D54D": {
+"ch": "𝕍",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D54E": {
+"ch": "𝕎",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D54F": {
+"ch": "𝕏",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D550": {
+"ch": "𝕐",
+"name": "MATHEMATICAL DOUBLE-STRUCK CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D552": {
+"ch": "𝕒",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D553": {
+"ch": "𝕓",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D554": {
+"ch": "𝕔",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D555": {
+"ch": "𝕕",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D556": {
+"ch": "𝕖",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D557": {
+"ch": "𝕗",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D558": {
+"ch": "𝕘",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D559": {
+"ch": "𝕙",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D55A": {
+"ch": "𝕚",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D55B": {
+"ch": "𝕛",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D55C": {
+"ch": "𝕜",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D55D": {
+"ch": "𝕝",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D55F": {
+"ch": "𝕟",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D560": {
+"ch": "𝕠",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D561": {
+"ch": "𝕡",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D562": {
+"ch": "𝕢",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D563": {
+"ch": "𝕣",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D564": {
+"ch": "𝕤",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D565": {
+"ch": "𝕥",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D566": {
+"ch": "𝕦",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D567": {
+"ch": "𝕧",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D568": {
+"ch": "𝕨",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D569": {
+"ch": "𝕩",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D56A": {
+"ch": "𝕪",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D56B": {
+"ch": "𝕫",
+"name": "MATHEMATICAL DOUBLE-STRUCK SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D56C": {
+"ch": "𝕬",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D56D": {
+"ch": "𝕭",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D56E": {
+"ch": "𝕮",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D56F": {
+"ch": "𝕯",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D570": {
+"ch": "𝕰",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D571": {
+"ch": "𝕱",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D572": {
+"ch": "𝕲",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D573": {
+"ch": "𝕳",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D574": {
+"ch": "𝕴",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D575": {
+"ch": "𝕵",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D576": {
+"ch": "𝕶",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D577": {
+"ch": "𝕷",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D578": {
+"ch": "𝕸",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D579": {
+"ch": "𝕹",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D57A": {
+"ch": "𝕺",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D57B": {
+"ch": "𝕻",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D57C": {
+"ch": "𝕼",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D57D": {
+"ch": "𝕽",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D57E": {
+"ch": "𝕾",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D57F": {
+"ch": "𝕿",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D580": {
+"ch": "𝖀",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D581": {
+"ch": "𝖁",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D582": {
+"ch": "𝖂",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D583": {
+"ch": "𝖃",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D584": {
+"ch": "𝖄",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D585": {
+"ch": "𝖅",
+"name": "MATHEMATICAL BOLD FRAKTUR CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D586": {
+"ch": "𝖆",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D587": {
+"ch": "𝖇",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D588": {
+"ch": "𝖈",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D589": {
+"ch": "𝖉",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D58A": {
+"ch": "𝖊",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D58B": {
+"ch": "𝖋",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D58C": {
+"ch": "𝖌",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D58D": {
+"ch": "𝖍",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D58E": {
+"ch": "𝖎",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D58F": {
+"ch": "𝖏",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D590": {
+"ch": "𝖐",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D591": {
+"ch": "𝖑",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D593": {
+"ch": "𝖓",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D594": {
+"ch": "𝖔",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D595": {
+"ch": "𝖕",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D596": {
+"ch": "𝖖",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D597": {
+"ch": "𝖗",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D598": {
+"ch": "𝖘",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D599": {
+"ch": "𝖙",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D59A": {
+"ch": "𝖚",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D59B": {
+"ch": "𝖛",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D59C": {
+"ch": "𝖜",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D59D": {
+"ch": "𝖝",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D59E": {
+"ch": "𝖞",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D59F": {
+"ch": "𝖟",
+"name": "MATHEMATICAL BOLD FRAKTUR SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D5A0": {
+"ch": "𝖠",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D5A1": {
+"ch": "𝖡",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D5A2": {
+"ch": "𝖢",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D5A3": {
+"ch": "𝖣",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D5A4": {
+"ch": "𝖤",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D5A5": {
+"ch": "𝖥",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D5A6": {
+"ch": "𝖦",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D5A7": {
+"ch": "𝖧",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D5A8": {
+"ch": "𝖨",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D5A9": {
+"ch": "𝖩",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D5AA": {
+"ch": "𝖪",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D5AB": {
+"ch": "𝖫",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D5AC": {
+"ch": "𝖬",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D5AD": {
+"ch": "𝖭",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D5AE": {
+"ch": "𝖮",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D5AF": {
+"ch": "𝖯",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D5B0": {
+"ch": "𝖰",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D5B1": {
+"ch": "𝖱",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D5B2": {
+"ch": "𝖲",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D5B3": {
+"ch": "𝖳",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D5B4": {
+"ch": "𝖴",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D5B5": {
+"ch": "𝖵",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D5B6": {
+"ch": "𝖶",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D5B7": {
+"ch": "𝖷",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D5B8": {
+"ch": "𝖸",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D5B9": {
+"ch": "𝖹",
+"name": "MATHEMATICAL SANS-SERIF CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D5BA": {
+"ch": "𝖺",
+"name": "MATHEMATICAL SANS-SERIF SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D5BB": {
+"ch": "𝖻",
+"name": "MATHEMATICAL SANS-SERIF SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D5BC": {
+"ch": "𝖼",
+"name": "MATHEMATICAL SANS-SERIF SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D5BD": {
+"ch": "𝖽",
+"name": "MATHEMATICAL SANS-SERIF SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D5BE": {
+"ch": "𝖾",
+"name": "MATHEMATICAL SANS-SERIF SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D5BF": {
+"ch": "𝖿",
+"name": "MATHEMATICAL SANS-SERIF SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D5C0": {
+"ch": "𝗀",
+"name": "MATHEMATICAL SANS-SERIF SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D5C1": {
+"ch": "𝗁",
+"name": "MATHEMATICAL SANS-SERIF SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D5C2": {
+"ch": "𝗂",
+"name": "MATHEMATICAL SANS-SERIF SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D5C3": {
+"ch": "𝗃",
+"name": "MATHEMATICAL SANS-SERIF SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D5C4": {
+"ch": "𝗄",
+"name": "MATHEMATICAL SANS-SERIF SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D5C5": {
+"ch": "𝗅",
+"name": "MATHEMATICAL SANS-SERIF SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D5C7": {
+"ch": "𝗇",
+"name": "MATHEMATICAL SANS-SERIF SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D5C8": {
+"ch": "𝗈",
+"name": "MATHEMATICAL SANS-SERIF SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D5C9": {
+"ch": "𝗉",
+"name": "MATHEMATICAL SANS-SERIF SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D5CA": {
+"ch": "𝗊",
+"name": "MATHEMATICAL SANS-SERIF SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D5CB": {
+"ch": "𝗋",
+"name": "MATHEMATICAL SANS-SERIF SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D5CC": {
+"ch": "𝗌",
+"name": "MATHEMATICAL SANS-SERIF SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D5CD": {
+"ch": "𝗍",
+"name": "MATHEMATICAL SANS-SERIF SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D5CE": {
+"ch": "𝗎",
+"name": "MATHEMATICAL SANS-SERIF SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D5CF": {
+"ch": "𝗏",
+"name": "MATHEMATICAL SANS-SERIF SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D5D0": {
+"ch": "𝗐",
+"name": "MATHEMATICAL SANS-SERIF SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D5D1": {
+"ch": "𝗑",
+"name": "MATHEMATICAL SANS-SERIF SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D5D2": {
+"ch": "𝗒",
+"name": "MATHEMATICAL SANS-SERIF SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D5D3": {
+"ch": "𝗓",
+"name": "MATHEMATICAL SANS-SERIF SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D5D4": {
+"ch": "𝗔",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D5D5": {
+"ch": "𝗕",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D5D6": {
+"ch": "𝗖",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D5D7": {
+"ch": "𝗗",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D5D8": {
+"ch": "𝗘",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D5D9": {
+"ch": "𝗙",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D5DA": {
+"ch": "𝗚",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D5DB": {
+"ch": "𝗛",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D5DC": {
+"ch": "𝗜",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D5DD": {
+"ch": "𝗝",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D5DE": {
+"ch": "𝗞",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D5DF": {
+"ch": "𝗟",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D5E0": {
+"ch": "𝗠",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D5E1": {
+"ch": "𝗡",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D5E2": {
+"ch": "𝗢",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D5E3": {
+"ch": "𝗣",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D5E4": {
+"ch": "𝗤",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D5E5": {
+"ch": "𝗥",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D5E6": {
+"ch": "𝗦",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D5E7": {
+"ch": "𝗧",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D5E8": {
+"ch": "𝗨",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D5E9": {
+"ch": "𝗩",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D5EA": {
+"ch": "𝗪",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D5EB": {
+"ch": "𝗫",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D5EC": {
+"ch": "𝗬",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D5ED": {
+"ch": "𝗭",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D5EE": {
+"ch": "𝗮",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D5EF": {
+"ch": "𝗯",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D5F0": {
+"ch": "𝗰",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D5F1": {
+"ch": "𝗱",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D5F2": {
+"ch": "𝗲",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D5F3": {
+"ch": "𝗳",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D5F4": {
+"ch": "𝗴",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D5F5": {
+"ch": "𝗵",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D5F6": {
+"ch": "𝗶",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D5F7": {
+"ch": "𝗷",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D5F8": {
+"ch": "𝗸",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D5F9": {
+"ch": "𝗹",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D5FB": {
+"ch": "𝗻",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D5FC": {
+"ch": "𝗼",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D5FD": {
+"ch": "𝗽",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D5FE": {
+"ch": "𝗾",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D5FF": {
+"ch": "𝗿",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D600": {
+"ch": "𝘀",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D601": {
+"ch": "𝘁",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D602": {
+"ch": "𝘂",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D603": {
+"ch": "𝘃",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D604": {
+"ch": "𝘄",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D605": {
+"ch": "𝘅",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D606": {
+"ch": "𝘆",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D607": {
+"ch": "𝘇",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D608": {
+"ch": "𝘈",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D609": {
+"ch": "𝘉",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D60A": {
+"ch": "𝘊",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D60B": {
+"ch": "𝘋",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D60C": {
+"ch": "𝘌",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D60D": {
+"ch": "𝘍",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D60E": {
+"ch": "𝘎",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D60F": {
+"ch": "𝘏",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D610": {
+"ch": "𝘐",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D611": {
+"ch": "𝘑",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D612": {
+"ch": "𝘒",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D613": {
+"ch": "𝘓",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D614": {
+"ch": "𝘔",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D615": {
+"ch": "𝘕",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D616": {
+"ch": "𝘖",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D617": {
+"ch": "𝘗",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D618": {
+"ch": "𝘘",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D619": {
+"ch": "𝘙",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D61A": {
+"ch": "𝘚",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D61B": {
+"ch": "𝘛",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D61C": {
+"ch": "𝘜",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D61D": {
+"ch": "𝘝",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D61E": {
+"ch": "𝘞",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D61F": {
+"ch": "𝘟",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D620": {
+"ch": "𝘠",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D621": {
+"ch": "𝘡",
+"name": "MATHEMATICAL SANS-SERIF ITALIC CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D622": {
+"ch": "𝘢",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D623": {
+"ch": "𝘣",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D624": {
+"ch": "𝘤",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D625": {
+"ch": "𝘥",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D626": {
+"ch": "𝘦",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D627": {
+"ch": "𝘧",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D628": {
+"ch": "𝘨",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D629": {
+"ch": "𝘩",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D62A": {
+"ch": "𝘪",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D62B": {
+"ch": "𝘫",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D62C": {
+"ch": "𝘬",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D62D": {
+"ch": "𝘭",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D62F": {
+"ch": "𝘯",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D630": {
+"ch": "𝘰",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D631": {
+"ch": "𝘱",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D632": {
+"ch": "𝘲",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D633": {
+"ch": "𝘳",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D634": {
+"ch": "𝘴",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D635": {
+"ch": "𝘵",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D636": {
+"ch": "𝘶",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D637": {
+"ch": "𝘷",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D638": {
+"ch": "𝘸",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D639": {
+"ch": "𝘹",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D63A": {
+"ch": "𝘺",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D63B": {
+"ch": "𝘻",
+"name": "MATHEMATICAL SANS-SERIF ITALIC SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D63C": {
+"ch": "𝘼",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D63D": {
+"ch": "𝘽",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D63E": {
+"ch": "𝘾",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D63F": {
+"ch": "𝘿",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D640": {
+"ch": "𝙀",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D641": {
+"ch": "𝙁",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D642": {
+"ch": "𝙂",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D643": {
+"ch": "𝙃",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D644": {
+"ch": "𝙄",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D645": {
+"ch": "𝙅",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D646": {
+"ch": "𝙆",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D647": {
+"ch": "𝙇",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D648": {
+"ch": "𝙈",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D649": {
+"ch": "𝙉",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D64A": {
+"ch": "𝙊",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D64B": {
+"ch": "𝙋",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D64C": {
+"ch": "𝙌",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D64D": {
+"ch": "𝙍",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D64E": {
+"ch": "𝙎",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D64F": {
+"ch": "𝙏",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D650": {
+"ch": "𝙐",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D651": {
+"ch": "𝙑",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D652": {
+"ch": "𝙒",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D653": {
+"ch": "𝙓",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D654": {
+"ch": "𝙔",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D655": {
+"ch": "𝙕",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D656": {
+"ch": "𝙖",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D657": {
+"ch": "𝙗",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D658": {
+"ch": "𝙘",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D659": {
+"ch": "𝙙",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D65A": {
+"ch": "𝙚",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D65B": {
+"ch": "𝙛",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D65C": {
+"ch": "𝙜",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D65D": {
+"ch": "𝙝",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D65E": {
+"ch": "𝙞",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D65F": {
+"ch": "𝙟",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D660": {
+"ch": "𝙠",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D661": {
+"ch": "𝙡",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D663": {
+"ch": "𝙣",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D664": {
+"ch": "𝙤",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D665": {
+"ch": "𝙥",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D666": {
+"ch": "𝙦",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D667": {
+"ch": "𝙧",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D668": {
+"ch": "𝙨",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D669": {
+"ch": "𝙩",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D66A": {
+"ch": "𝙪",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D66B": {
+"ch": "𝙫",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D66C": {
+"ch": "𝙬",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D66D": {
+"ch": "𝙭",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D66E": {
+"ch": "𝙮",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D66F": {
+"ch": "𝙯",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D670": {
+"ch": "𝙰",
+"name": "MATHEMATICAL MONOSPACE CAPITAL A",
+"script": "Common",
+"skeleton": "A"
+},
+"1D671": {
+"ch": "𝙱",
+"name": "MATHEMATICAL MONOSPACE CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"1D672": {
+"ch": "𝙲",
+"name": "MATHEMATICAL MONOSPACE CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"1D673": {
+"ch": "𝙳",
+"name": "MATHEMATICAL MONOSPACE CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"1D674": {
+"ch": "𝙴",
+"name": "MATHEMATICAL MONOSPACE CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"1D675": {
+"ch": "𝙵",
+"name": "MATHEMATICAL MONOSPACE CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"1D676": {
+"ch": "𝙶",
+"name": "MATHEMATICAL MONOSPACE CAPITAL G",
+"script": "Common",
+"skeleton": "G"
+},
+"1D677": {
+"ch": "𝙷",
+"name": "MATHEMATICAL MONOSPACE CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"1D678": {
+"ch": "𝙸",
+"name": "MATHEMATICAL MONOSPACE CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"1D679": {
+"ch": "𝙹",
+"name": "MATHEMATICAL MONOSPACE CAPITAL J",
+"script": "Common",
+"skeleton": "J"
+},
+"1D67A": {
+"ch": "𝙺",
+"name": "MATHEMATICAL MONOSPACE CAPITAL K",
+"script": "Common",
+"skeleton": "K"
+},
+"1D67B": {
+"ch": "𝙻",
+"name": "MATHEMATICAL MONOSPACE CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"1D67C": {
+"ch": "𝙼",
+"name": "MATHEMATICAL MONOSPACE CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"1D67D": {
+"ch": "𝙽",
+"name": "MATHEMATICAL MONOSPACE CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"1D67E": {
+"ch": "𝙾",
+"name": "MATHEMATICAL MONOSPACE CAPITAL O",
+"script": "Common",
+"skeleton": "O"
+},
+"1D67F": {
+"ch": "𝙿",
+"name": "MATHEMATICAL MONOSPACE CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"1D680": {
+"ch": "𝚀",
+"name": "MATHEMATICAL MONOSPACE CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"1D681": {
+"ch": "𝚁",
+"name": "MATHEMATICAL MONOSPACE CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"1D682": {
+"ch": "𝚂",
+"name": "MATHEMATICAL MONOSPACE CAPITAL S",
+"script": "Common",
+"skeleton": "S"
+},
+"1D683": {
+"ch": "𝚃",
+"name": "MATHEMATICAL MONOSPACE CAPITAL T",
+"script": "Common",
+"skeleton": "T"
+},
+"1D684": {
+"ch": "𝚄",
+"name": "MATHEMATICAL MONOSPACE CAPITAL U",
+"script": "Common",
+"skeleton": "U"
+},
+"1D685": {
+"ch": "𝚅",
+"name": "MATHEMATICAL MONOSPACE CAPITAL V",
+"script": "Common",
+"skeleton": "V"
+},
+"1D686": {
+"ch": "𝚆",
+"name": "MATHEMATICAL MONOSPACE CAPITAL W",
+"script": "Common",
+"skeleton": "W"
+},
+"1D687": {
+"ch": "𝚇",
+"name": "MATHEMATICAL MONOSPACE CAPITAL X",
+"script": "Common",
+"skeleton": "X"
+},
+"1D688": {
+"ch": "𝚈",
+"name": "MATHEMATICAL MONOSPACE CAPITAL Y",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D689": {
+"ch": "𝚉",
+"name": "MATHEMATICAL MONOSPACE CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D68A": {
+"ch": "𝚊",
+"name": "MATHEMATICAL MONOSPACE SMALL A",
+"script": "Common",
+"skeleton": "a"
+},
+"1D68B": {
+"ch": "𝚋",
+"name": "MATHEMATICAL MONOSPACE SMALL B",
+"script": "Common",
+"skeleton": "b"
+},
+"1D68C": {
+"ch": "𝚌",
+"name": "MATHEMATICAL MONOSPACE SMALL C",
+"script": "Common",
+"skeleton": "c"
+},
+"1D68D": {
+"ch": "𝚍",
+"name": "MATHEMATICAL MONOSPACE SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"1D68E": {
+"ch": "𝚎",
+"name": "MATHEMATICAL MONOSPACE SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"1D68F": {
+"ch": "𝚏",
+"name": "MATHEMATICAL MONOSPACE SMALL F",
+"script": "Common",
+"skeleton": "f"
+},
+"1D690": {
+"ch": "𝚐",
+"name": "MATHEMATICAL MONOSPACE SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"1D691": {
+"ch": "𝚑",
+"name": "MATHEMATICAL MONOSPACE SMALL H",
+"script": "Common",
+"skeleton": "h"
+},
+"1D692": {
+"ch": "𝚒",
+"name": "MATHEMATICAL MONOSPACE SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D693": {
+"ch": "𝚓",
+"name": "MATHEMATICAL MONOSPACE SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"1D694": {
+"ch": "𝚔",
+"name": "MATHEMATICAL MONOSPACE SMALL K",
+"script": "Common",
+"skeleton": "k"
+},
+"1D695": {
+"ch": "𝚕",
+"name": "MATHEMATICAL MONOSPACE SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"1D697": {
+"ch": "𝚗",
+"name": "MATHEMATICAL MONOSPACE SMALL N",
+"script": "Common",
+"skeleton": "n"
+},
+"1D698": {
+"ch": "𝚘",
+"name": "MATHEMATICAL MONOSPACE SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"1D699": {
+"ch": "𝚙",
+"name": "MATHEMATICAL MONOSPACE SMALL P",
+"script": "Common",
+"skeleton": "p"
+},
+"1D69A": {
+"ch": "𝚚",
+"name": "MATHEMATICAL MONOSPACE SMALL Q",
+"script": "Common",
+"skeleton": "q"
+},
+"1D69B": {
+"ch": "𝚛",
+"name": "MATHEMATICAL MONOSPACE SMALL R",
+"script": "Common",
+"skeleton": "r"
+},
+"1D69C": {
+"ch": "𝚜",
+"name": "MATHEMATICAL MONOSPACE SMALL S",
+"script": "Common",
+"skeleton": "s"
+},
+"1D69D": {
+"ch": "𝚝",
+"name": "MATHEMATICAL MONOSPACE SMALL T",
+"script": "Common",
+"skeleton": "t"
+},
+"1D69E": {
+"ch": "𝚞",
+"name": "MATHEMATICAL MONOSPACE SMALL U",
+"script": "Common",
+"skeleton": "u"
+},
+"1D69F": {
+"ch": "𝚟",
+"name": "MATHEMATICAL MONOSPACE SMALL V",
+"script": "Common",
+"skeleton": "v"
+},
+"1D6A0": {
+"ch": "𝚠",
+"name": "MATHEMATICAL MONOSPACE SMALL W",
+"script": "Common",
+"skeleton": "w"
+},
+"1D6A1": {
+"ch": "𝚡",
+"name": "MATHEMATICAL MONOSPACE SMALL X",
+"script": "Common",
+"skeleton": "x"
+},
+"1D6A2": {
+"ch": "𝚢",
+"name": "MATHEMATICAL MONOSPACE SMALL Y",
+"script": "Common",
+"skeleton": "y"
+},
+"1D6A3": {
+"ch": "𝚣",
+"name": "MATHEMATICAL MONOSPACE SMALL Z",
+"script": "Common",
+"skeleton": "z"
+},
+"1D6A4": {
+"ch": "𝚤",
+"name": "MATHEMATICAL ITALIC SMALL DOTLESS I",
+"script": "Common",
+"skeleton": "i"
+},
+"1D6A8": {
+"ch": "𝚨",
+"name": "MATHEMATICAL BOLD CAPITAL ALPHA",
+"script": "Common",
+"skeleton": "A"
+},
+"1D6A9": {
+"ch": "𝚩",
+"name": "MATHEMATICAL BOLD CAPITAL BETA",
+"script": "Common",
+"skeleton": "B"
+},
+"1D6AC": {
+"ch": "𝚬",
+"name": "MATHEMATICAL BOLD CAPITAL EPSILON",
+"script": "Common",
+"skeleton": "E"
+},
+"1D6AD": {
+"ch": "𝚭",
+"name": "MATHEMATICAL BOLD CAPITAL ZETA",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D6AE": {
+"ch": "𝚮",
+"name": "MATHEMATICAL BOLD CAPITAL ETA",
+"script": "Common",
+"skeleton": "H"
+},
+"1D6B0": {
+"ch": "𝚰",
+"name": "MATHEMATICAL BOLD CAPITAL IOTA",
+"script": "Common",
+"skeleton": "l"
+},
+"1D6B1": {
+"ch": "𝚱",
+"name": "MATHEMATICAL BOLD CAPITAL KAPPA",
+"script": "Common",
+"skeleton": "K"
+},
+"1D6B3": {
+"ch": "𝚳",
+"name": "MATHEMATICAL BOLD CAPITAL MU",
+"script": "Common",
+"skeleton": "M"
+},
+"1D6B4": {
+"ch": "𝚴",
+"name": "MATHEMATICAL BOLD CAPITAL NU",
+"script": "Common",
+"skeleton": "N"
+},
+"1D6B6": {
+"ch": "𝚶",
+"name": "MATHEMATICAL BOLD CAPITAL OMICRON",
+"script": "Common",
+"skeleton": "O"
+},
+"1D6B8": {
+"ch": "𝚸",
+"name": "MATHEMATICAL BOLD CAPITAL RHO",
+"script": "Common",
+"skeleton": "P"
+},
+"1D6BB": {
+"ch": "𝚻",
+"name": "MATHEMATICAL BOLD CAPITAL TAU",
+"script": "Common",
+"skeleton": "T"
+},
+"1D6BC": {
+"ch": "𝚼",
+"name": "MATHEMATICAL BOLD CAPITAL UPSILON",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D6BE": {
+"ch": "𝚾",
+"name": "MATHEMATICAL BOLD CAPITAL CHI",
+"script": "Common",
+"skeleton": "X"
+},
+"1D6C2": {
+"ch": "𝛂",
+"name": "MATHEMATICAL BOLD SMALL ALPHA",
+"script": "Common",
+"skeleton": "a"
+},
+"1D6C4": {
+"ch": "𝛄",
+"name": "MATHEMATICAL BOLD SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"1D6CA": {
+"ch": "𝛊",
+"name": "MATHEMATICAL BOLD SMALL IOTA",
+"script": "Common",
+"skeleton": "i"
+},
+"1D6CE": {
+"ch": "𝛎",
+"name": "MATHEMATICAL BOLD SMALL NU",
+"script": "Common",
+"skeleton": "v"
+},
+"1D6D0": {
+"ch": "𝛐",
+"name": "MATHEMATICAL BOLD SMALL OMICRON",
+"script": "Common",
+"skeleton": "o"
+},
+"1D6D2": {
+"ch": "𝛒",
+"name": "MATHEMATICAL BOLD SMALL RHO",
+"script": "Common",
+"skeleton": "p"
+},
+"1D6D4": {
+"ch": "𝛔",
+"name": "MATHEMATICAL BOLD SMALL SIGMA",
+"script": "Common",
+"skeleton": "o"
+},
+"1D6D6": {
+"ch": "𝛖",
+"name": "MATHEMATICAL BOLD SMALL UPSILON",
+"script": "Common",
+"skeleton": "u"
+},
+"1D6E0": {
+"ch": "𝛠",
+"name": "MATHEMATICAL BOLD RHO SYMBOL",
+"script": "Common",
+"skeleton": "p"
+},
+"1D6E2": {
+"ch": "𝛢",
+"name": "MATHEMATICAL ITALIC CAPITAL ALPHA",
+"script": "Common",
+"skeleton": "A"
+},
+"1D6E3": {
+"ch": "𝛣",
+"name": "MATHEMATICAL ITALIC CAPITAL BETA",
+"script": "Common",
+"skeleton": "B"
+},
+"1D6E6": {
+"ch": "𝛦",
+"name": "MATHEMATICAL ITALIC CAPITAL EPSILON",
+"script": "Common",
+"skeleton": "E"
+},
+"1D6E7": {
+"ch": "𝛧",
+"name": "MATHEMATICAL ITALIC CAPITAL ZETA",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D6E8": {
+"ch": "𝛨",
+"name": "MATHEMATICAL ITALIC CAPITAL ETA",
+"script": "Common",
+"skeleton": "H"
+},
+"1D6EA": {
+"ch": "𝛪",
+"name": "MATHEMATICAL ITALIC CAPITAL IOTA",
+"script": "Common",
+"skeleton": "l"
+},
+"1D6EB": {
+"ch": "𝛫",
+"name": "MATHEMATICAL ITALIC CAPITAL KAPPA",
+"script": "Common",
+"skeleton": "K"
+},
+"1D6ED": {
+"ch": "𝛭",
+"name": "MATHEMATICAL ITALIC CAPITAL MU",
+"script": "Common",
+"skeleton": "M"
+},
+"1D6EE": {
+"ch": "𝛮",
+"name": "MATHEMATICAL ITALIC CAPITAL NU",
+"script": "Common",
+"skeleton": "N"
+},
+"1D6F0": {
+"ch": "𝛰",
+"name": "MATHEMATICAL ITALIC CAPITAL OMICRON",
+"script": "Common",
+"skeleton": "O"
+},
+"1D6F2": {
+"ch": "𝛲",
+"name": "MATHEMATICAL ITALIC CAPITAL RHO",
+"script": "Common",
+"skeleton": "P"
+},
+"1D6F5": {
+"ch": "𝛵",
+"name": "MATHEMATICAL ITALIC CAPITAL TAU",
+"script": "Common",
+"skeleton": "T"
+},
+"1D6F6": {
+"ch": "𝛶",
+"name": "MATHEMATICAL ITALIC CAPITAL UPSILON",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D6F8": {
+"ch": "𝛸",
+"name": "MATHEMATICAL ITALIC CAPITAL CHI",
+"script": "Common",
+"skeleton": "X"
+},
+"1D6FC": {
+"ch": "𝛼",
+"name": "MATHEMATICAL ITALIC SMALL ALPHA",
+"script": "Common",
+"skeleton": "a"
+},
+"1D6FE": {
+"ch": "𝛾",
+"name": "MATHEMATICAL ITALIC SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"1D704": {
+"ch": "𝜄",
+"name": "MATHEMATICAL ITALIC SMALL IOTA",
+"script": "Common",
+"skeleton": "i"
+},
+"1D708": {
+"ch": "𝜈",
+"name": "MATHEMATICAL ITALIC SMALL NU",
+"script": "Common",
+"skeleton": "v"
+},
+"1D70A": {
+"ch": "𝜊",
+"name": "MATHEMATICAL ITALIC SMALL OMICRON",
+"script": "Common",
+"skeleton": "o"
+},
+"1D70C": {
+"ch": "𝜌",
+"name": "MATHEMATICAL ITALIC SMALL RHO",
+"script": "Common",
+"skeleton": "p"
+},
+"1D70E": {
+"ch": "𝜎",
+"name": "MATHEMATICAL ITALIC SMALL SIGMA",
+"script": "Common",
+"skeleton": "o"
+},
+"1D710": {
+"ch": "𝜐",
+"name": "MATHEMATICAL ITALIC SMALL UPSILON",
+"script": "Common",
+"skeleton": "u"
+},
+"1D71A": {
+"ch": "𝜚",
+"name": "MATHEMATICAL ITALIC RHO SYMBOL",
+"script": "Common",
+"skeleton": "p"
+},
+"1D71C": {
+"ch": "𝜜",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL ALPHA",
+"script": "Common",
+"skeleton": "A"
+},
+"1D71D": {
+"ch": "𝜝",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL BETA",
+"script": "Common",
+"skeleton": "B"
+},
+"1D720": {
+"ch": "𝜠",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL EPSILON",
+"script": "Common",
+"skeleton": "E"
+},
+"1D721": {
+"ch": "𝜡",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL ZETA",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D722": {
+"ch": "𝜢",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL ETA",
+"script": "Common",
+"skeleton": "H"
+},
+"1D724": {
+"ch": "𝜤",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL IOTA",
+"script": "Common",
+"skeleton": "l"
+},
+"1D725": {
+"ch": "𝜥",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL KAPPA",
+"script": "Common",
+"skeleton": "K"
+},
+"1D727": {
+"ch": "𝜧",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL MU",
+"script": "Common",
+"skeleton": "M"
+},
+"1D728": {
+"ch": "𝜨",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL NU",
+"script": "Common",
+"skeleton": "N"
+},
+"1D72A": {
+"ch": "𝜪",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL OMICRON",
+"script": "Common",
+"skeleton": "O"
+},
+"1D72C": {
+"ch": "𝜬",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL RHO",
+"script": "Common",
+"skeleton": "P"
+},
+"1D72F": {
+"ch": "𝜯",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL TAU",
+"script": "Common",
+"skeleton": "T"
+},
+"1D730": {
+"ch": "𝜰",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL UPSILON",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D732": {
+"ch": "𝜲",
+"name": "MATHEMATICAL BOLD ITALIC CAPITAL CHI",
+"script": "Common",
+"skeleton": "X"
+},
+"1D736": {
+"ch": "𝜶",
+"name": "MATHEMATICAL BOLD ITALIC SMALL ALPHA",
+"script": "Common",
+"skeleton": "a"
+},
+"1D738": {
+"ch": "𝜸",
+"name": "MATHEMATICAL BOLD ITALIC SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"1D73E": {
+"ch": "𝜾",
+"name": "MATHEMATICAL BOLD ITALIC SMALL IOTA",
+"script": "Common",
+"skeleton": "i"
+},
+"1D742": {
+"ch": "𝝂",
+"name": "MATHEMATICAL BOLD ITALIC SMALL NU",
+"script": "Common",
+"skeleton": "v"
+},
+"1D744": {
+"ch": "𝝄",
+"name": "MATHEMATICAL BOLD ITALIC SMALL OMICRON",
+"script": "Common",
+"skeleton": "o"
+},
+"1D746": {
+"ch": "𝝆",
+"name": "MATHEMATICAL BOLD ITALIC SMALL RHO",
+"script": "Common",
+"skeleton": "p"
+},
+"1D748": {
+"ch": "𝝈",
+"name": "MATHEMATICAL BOLD ITALIC SMALL SIGMA",
+"script": "Common",
+"skeleton": "o"
+},
+"1D74A": {
+"ch": "𝝊",
+"name": "MATHEMATICAL BOLD ITALIC SMALL UPSILON",
+"script": "Common",
+"skeleton": "u"
+},
+"1D754": {
+"ch": "𝝔",
+"name": "MATHEMATICAL BOLD ITALIC RHO SYMBOL",
+"script": "Common",
+"skeleton": "p"
+},
+"1D756": {
+"ch": "𝝖",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL ALPHA",
+"script": "Common",
+"skeleton": "A"
+},
+"1D757": {
+"ch": "𝝗",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL BETA",
+"script": "Common",
+"skeleton": "B"
+},
+"1D75A": {
+"ch": "𝝚",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL EPSILON",
+"script": "Common",
+"skeleton": "E"
+},
+"1D75B": {
+"ch": "𝝛",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL ZETA",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D75C": {
+"ch": "𝝜",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL ETA",
+"script": "Common",
+"skeleton": "H"
+},
+"1D75E": {
+"ch": "𝝞",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL IOTA",
+"script": "Common",
+"skeleton": "l"
+},
+"1D75F": {
+"ch": "𝝟",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL KAPPA",
+"script": "Common",
+"skeleton": "K"
+},
+"1D761": {
+"ch": "𝝡",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL MU",
+"script": "Common",
+"skeleton": "M"
+},
+"1D762": {
+"ch": "𝝢",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL NU",
+"script": "Common",
+"skeleton": "N"
+},
+"1D764": {
+"ch": "𝝤",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL OMICRON",
+"script": "Common",
+"skeleton": "O"
+},
+"1D766": {
+"ch": "𝝦",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL RHO",
+"script": "Common",
+"skeleton": "P"
+},
+"1D769": {
+"ch": "𝝩",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL TAU",
+"script": "Common",
+"skeleton": "T"
+},
+"1D76A": {
+"ch": "𝝪",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL UPSILON",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D76C": {
+"ch": "𝝬",
+"name": "MATHEMATICAL SANS-SERIF BOLD CAPITAL CHI",
+"script": "Common",
+"skeleton": "X"
+},
+"1D770": {
+"ch": "𝝰",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL ALPHA",
+"script": "Common",
+"skeleton": "a"
+},
+"1D772": {
+"ch": "𝝲",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"1D778": {
+"ch": "𝝸",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL IOTA",
+"script": "Common",
+"skeleton": "i"
+},
+"1D77C": {
+"ch": "𝝼",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL NU",
+"script": "Common",
+"skeleton": "v"
+},
+"1D77E": {
+"ch": "𝝾",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL OMICRON",
+"script": "Common",
+"skeleton": "o"
+},
+"1D780": {
+"ch": "𝞀",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL RHO",
+"script": "Common",
+"skeleton": "p"
+},
+"1D782": {
+"ch": "𝞂",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL SIGMA",
+"script": "Common",
+"skeleton": "o"
+},
+"1D784": {
+"ch": "𝞄",
+"name": "MATHEMATICAL SANS-SERIF BOLD SMALL UPSILON",
+"script": "Common",
+"skeleton": "u"
+},
+"1D78E": {
+"ch": "𝞎",
+"name": "MATHEMATICAL SANS-SERIF BOLD RHO SYMBOL",
+"script": "Common",
+"skeleton": "p"
+},
+"1D790": {
+"ch": "𝞐",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL ALPHA",
+"script": "Common",
+"skeleton": "A"
+},
+"1D791": {
+"ch": "𝞑",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL BETA",
+"script": "Common",
+"skeleton": "B"
+},
+"1D794": {
+"ch": "𝞔",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL EPSILON",
+"script": "Common",
+"skeleton": "E"
+},
+"1D795": {
+"ch": "𝞕",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL ZETA",
+"script": "Common",
+"skeleton": "Z"
+},
+"1D796": {
+"ch": "𝞖",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL ETA",
+"script": "Common",
+"skeleton": "H"
+},
+"1D798": {
+"ch": "𝞘",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL IOTA",
+"script": "Common",
+"skeleton": "l"
+},
+"1D799": {
+"ch": "𝞙",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL KAPPA",
+"script": "Common",
+"skeleton": "K"
+},
+"1D79B": {
+"ch": "𝞛",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL MU",
+"script": "Common",
+"skeleton": "M"
+},
+"1D79C": {
+"ch": "𝞜",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL NU",
+"script": "Common",
+"skeleton": "N"
+},
+"1D79E": {
+"ch": "𝞞",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL OMICRON",
+"script": "Common",
+"skeleton": "O"
+},
+"1D7A0": {
+"ch": "𝞠",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL RHO",
+"script": "Common",
+"skeleton": "P"
+},
+"1D7A3": {
+"ch": "𝞣",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL TAU",
+"script": "Common",
+"skeleton": "T"
+},
+"1D7A4": {
+"ch": "𝞤",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL UPSILON",
+"script": "Common",
+"skeleton": "Y"
+},
+"1D7A6": {
+"ch": "𝞦",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC CAPITAL CHI",
+"script": "Common",
+"skeleton": "X"
+},
+"1D7AA": {
+"ch": "𝞪",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL ALPHA",
+"script": "Common",
+"skeleton": "a"
+},
+"1D7AC": {
+"ch": "𝞬",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"1D7B2": {
+"ch": "𝞲",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL IOTA",
+"script": "Common",
+"skeleton": "i"
+},
+"1D7B6": {
+"ch": "𝞶",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL NU",
+"script": "Common",
+"skeleton": "v"
+},
+"1D7B8": {
+"ch": "𝞸",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL OMICRON",
+"script": "Common",
+"skeleton": "o"
+},
+"1D7BA": {
+"ch": "𝞺",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL RHO",
+"script": "Common",
+"skeleton": "p"
+},
+"1D7BC": {
+"ch": "𝞼",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL SIGMA",
+"script": "Common",
+"skeleton": "o"
+},
+"1D7BE": {
+"ch": "𝞾",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC SMALL UPSILON",
+"script": "Common",
+"skeleton": "u"
+},
+"1D7C8": {
+"ch": "𝟈",
+"name": "MATHEMATICAL SANS-SERIF BOLD ITALIC RHO SYMBOL",
+"script": "Common",
+"skeleton": "p"
+},
+"1D7CA": {
+"ch": "𝟊",
+"name": "MATHEMATICAL BOLD CAPITAL DIGAMMA",
+"script": "Common",
+"skeleton": "F"
+},
+"1D83": {
+"ch": "ᶃ",
+"name": "LATIN SMALL LETTER G WITH PALATAL HOOK",
+"script": "Latin",
+"skeleton": "g"
+},
+"1D8C": {
+"ch": "ᶌ",
+"name": "LATIN SMALL LETTER V WITH PALATAL HOOK",
+"script": "Latin",
+"skeleton": "y"
+},
+"1E9D": {
+"ch": "ẝ",
+"name": "LATIN SMALL LETTER LONG S WITH HIGH STROKE",
+"script": "Latin",
+"skeleton": "f"
+},
+"1EE00": {
+"ch": "𞸀",
+"name": "ARABIC MATHEMATICAL ALEF",
+"script": "Arabic",
+"skeleton": "l"
+},
+"1EE24": {
+"ch": "𞸤",
+"name": "ARABIC MATHEMATICAL INITIAL HEH",
+"script": "Arabic",
+"skeleton": "o"
+},
+"1EE64": {
+"ch": "𞹤",
+"name": "ARABIC MATHEMATICAL STRETCHED HEH",
+"script": "Arabic",
+"skeleton": "o"
+},
+"1EE80": {
+"ch": "𞺀",
+"name": "ARABIC MATHEMATICAL LOOPED ALEF",
+"script": "Arabic",
+"skeleton": "l"
+},
+"1EE84": {
+"ch": "𞺄",
+"name": "ARABIC MATHEMATICAL LOOPED HEH",
+"script": "Arabic",
+"skeleton": "o"
+},
+"1EFF": {
+"ch": "ỿ",
+"name": "LATIN SMALL LETTER Y WITH LOOP",
+"script": "Latin",
+"skeleton": "y"
+},
+"1FBE": {
+"ch": "ι",
+"name": "GREEK PROSGEGRAMMENI",
+"script": "Greek",
+"skeleton": "i"
+},
+"2102": {
+"ch": "ℂ",
+"name": "DOUBLE-STRUCK CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"210A": {
+"ch": "ℊ",
+"name": "SCRIPT SMALL G",
+"script": "Common",
+"skeleton": "g"
+},
+"210B": {
+"ch": "ℋ",
+"name": "SCRIPT CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"210C": {
+"ch": "ℌ",
+"name": "BLACK-LETTER CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"210D": {
+"ch": "ℍ",
+"name": "DOUBLE-STRUCK CAPITAL H",
+"script": "Common",
+"skeleton": "H"
+},
+"210E": {
+"ch": "ℎ",
+"name": "PLANCK CONSTANT",
+"script": "Common",
+"skeleton": "h"
+},
+"2110": {
+"ch": "ℐ",
+"name": "SCRIPT CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"2111": {
+"ch": "ℑ",
+"name": "BLACK-LETTER CAPITAL I",
+"script": "Common",
+"skeleton": "l"
+},
+"2112": {
+"ch": "ℒ",
+"name": "SCRIPT CAPITAL L",
+"script": "Common",
+"skeleton": "L"
+},
+"2113": {
+"ch": "ℓ",
+"name": "SCRIPT SMALL L",
+"script": "Common",
+"skeleton": "l"
+},
+"2115": {
+"ch": "ℕ",
+"name": "DOUBLE-STRUCK CAPITAL N",
+"script": "Common",
+"skeleton": "N"
+},
+"2119": {
+"ch": "ℙ",
+"name": "DOUBLE-STRUCK CAPITAL P",
+"script": "Common",
+"skeleton": "P"
+},
+"211A": {
+"ch": "ℚ",
+"name": "DOUBLE-STRUCK CAPITAL Q",
+"script": "Common",
+"skeleton": "Q"
+},
+"211B": {
+"ch": "ℛ",
+"name": "SCRIPT CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"211C": {
+"ch": "ℜ",
+"name": "BLACK-LETTER CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"211D": {
+"ch": "ℝ",
+"name": "DOUBLE-STRUCK CAPITAL R",
+"script": "Common",
+"skeleton": "R"
+},
+"2124": {
+"ch": "ℤ",
+"name": "DOUBLE-STRUCK CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"2128": {
+"ch": "ℨ",
+"name": "BLACK-LETTER CAPITAL Z",
+"script": "Common",
+"skeleton": "Z"
+},
+"212A": {
+"ch": "K",
+"name": "KELVIN SIGN",
+"script": "Latin",
+"skeleton": "K"
+},
+"212C": {
+"ch": "ℬ",
+"name": "SCRIPT CAPITAL B",
+"script": "Common",
+"skeleton": "B"
+},
+"212D": {
+"ch": "ℭ",
+"name": "BLACK-LETTER CAPITAL C",
+"script": "Common",
+"skeleton": "C"
+},
+"212F": {
+"ch": "ℯ",
+"name": "SCRIPT SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"2130": {
+"ch": "ℰ",
+"name": "SCRIPT CAPITAL E",
+"script": "Common",
+"skeleton": "E"
+},
+"2131": {
+"ch": "ℱ",
+"name": "SCRIPT CAPITAL F",
+"script": "Common",
+"skeleton": "F"
+},
+"2133": {
+"ch": "ℳ",
+"name": "SCRIPT CAPITAL M",
+"script": "Common",
+"skeleton": "M"
+},
+"2134": {
+"ch": "ℴ",
+"name": "SCRIPT SMALL O",
+"script": "Common",
+"skeleton": "o"
+},
+"2139": {
+"ch": "ℹ",
+"name": "INFORMATION SOURCE",
+"script": "Common",
+"skeleton": "i"
+},
+"213D": {
+"ch": "ℽ",
+"name": "DOUBLE-STRUCK SMALL GAMMA",
+"script": "Common",
+"skeleton": "y"
+},
+"2145": {
+"ch": "ⅅ",
+"name": "DOUBLE-STRUCK ITALIC CAPITAL D",
+"script": "Common",
+"skeleton": "D"
+},
+"2146": {
+"ch": "ⅆ",
+"name": "DOUBLE-STRUCK ITALIC SMALL D",
+"script": "Common",
+"skeleton": "d"
+},
+"2147": {
+"ch": "ⅇ",
+"name": "DOUBLE-STRUCK ITALIC SMALL E",
+"script": "Common",
+"skeleton": "e"
+},
+"2148": {
+"ch": "ⅈ",
+"name": "DOUBLE-STRUCK ITALIC SMALL I",
+"script": "Common",
+"skeleton": "i"
+},
+"2149": {
+"ch": "ⅉ",
+"name": "DOUBLE-STRUCK ITALIC SMALL J",
+"script": "Common",
+"skeleton": "j"
+},
+"2C82": {
+"ch": "Ⲃ",
+"name": "COPTIC CAPITAL LETTER VIDA",
+"script": "Coptic",
+"skeleton": "B"
+},
+"2C85": {
+"ch": "ⲅ",
+"name": "COPTIC SMALL LETTER GAMMA",
+"script": "Coptic",
+"skeleton": "r"
+},
+"2C8E": {
+"ch": "Ⲏ",
+"name": "COPTIC CAPITAL LETTER HATE",
+"script": "Coptic",
+"skeleton": "H"
+},
+"2C92": {
+"ch": "Ⲓ",
+"name": "COPTIC CAPITAL LETTER IAUDA",
+"script": "Coptic",
+"skeleton": "l"
+},
+"2C93": {
+"ch": "ⲓ",
+"name": "COPTIC SMALL LETTER IAUDA",
+"script": "Coptic",
+"skeleton": "i"
+},
+"2C94": {
+"ch": "Ⲕ",
+"name": "COPTIC CAPITAL LETTER KAPA",
+"script": "Coptic",
+"skeleton": "K"
+},
+"2C98": {
+"ch": "Ⲙ",
+"name": "COPTIC CAPITAL LETTER MI",
+"script": "Coptic",
+"skeleton": "M"
+},
+"2C9A": {
+"ch": "Ⲛ",
+"name": "COPTIC CAPITAL LETTER NI",
+"script": "Coptic",
+"skeleton": "N"
+},
+"2C9E": {
+"ch": "Ⲟ",
+"name": "COPTIC CAPITAL LETTER O",
+"script": "Coptic",
+"skeleton": "O"
+},
+"2C9F": {
+"ch": "ⲟ",
+"name": "COPTIC SMALL LETTER O",
+"script": "Coptic",
+"skeleton": "o"
+},
+"2CA2": {
+"ch": "Ⲣ",
+"name": "COPTIC CAPITAL LETTER RO",
+"script": "Coptic",
+"skeleton": "P"
+},
+"2CA3": {
+"ch": "ⲣ",
+"name": "COPTIC SMALL LETTER RO",
+"script": "Coptic",
+"skeleton": "p"
+},
+"2CA4": {
+"ch": "Ⲥ",
+"name": "COPTIC CAPITAL LETTER SIMA",
+"script": "Coptic",
+"skeleton": "C"
+},
+"2CA5": {
+"ch": "ⲥ",
+"name": "COPTIC SMALL LETTER SIMA",
+"script": "Coptic",
+"skeleton": "c"
+},
+"2CA6": {
+"ch": "Ⲧ",
+"name": "COPTIC CAPITAL LETTER TAU",
+"script": "Coptic",
+"skeleton": "T"
+},
+"2CA8": {
+"ch": "Ⲩ",
+"name": "COPTIC CAPITAL LETTER UA",
+"script": "Coptic",
+"skeleton": "Y"
+},
+"2CA9": {
+"ch": "ⲩ",
+"name": "COPTIC SMALL LETTER UA",
+"script": "Coptic",
+"skeleton": "y"
+},
+"2CAC": {
+"ch": "Ⲭ",
+"name": "COPTIC CAPITAL LETTER KHI",
+"script": "Coptic",
+"skeleton": "X"
+},
+"2CBD": {
+"ch": "ⲽ",
+"name": "COPTIC SMALL LETTER CRYPTOGRAMMIC NI",
+"script": "Coptic",
+"skeleton": "w"
+},
+"2CCE": {
+"ch": "Ⳏ",
+"name": "COPTIC CAPITAL LETTER OLD COPTIC HA",
+"script": "Coptic",
+"skeleton": "P"
+},
+"2CCF": {
+"ch": "ⳏ",
+"name": "COPTIC SMALL LETTER OLD COPTIC HA",
+"script": "Coptic",
+"skeleton": "p"
+},
+"2CD0": {
+"ch": "Ⳑ",
+"name": "COPTIC CAPITAL LETTER L-SHAPED HA",
+"script": "Coptic",
+"skeleton": "L"
+},
+"2D38": {
+"ch": "ⴸ",
+"name": "TIFINAGH LETTER YADH",
+"script": "Tifinagh",
+"skeleton": "V"
+},
+"2D39": {
+"ch": "ⴹ",
+"name": "TIFINAGH LETTER YADD",
+"script": "Tifinagh",
+"skeleton": "E"
+},
+"2D4F": {
+"ch": "ⵏ",
+"name": "TIFINAGH LETTER YAN",
+"script": "Tifinagh",
+"skeleton": "l"
+},
+"2D54": {
+"ch": "ⵔ",
+"name": "TIFINAGH LETTER YAR",
+"script": "Tifinagh",
+"skeleton": "O"
+},
+"2D55": {
+"ch": "ⵕ",
+"name": "TIFINAGH LETTER YARR",
+"script": "Tifinagh",
+"skeleton": "Q"
+},
+"2D5D": {
+"ch": "ⵝ",
+"name": "TIFINAGH LETTER YATH",
+"script": "Tifinagh",
+"skeleton": "X"
+},
+"A4D0": {
+"ch": "ꓐ",
+"name": "LISU LETTER BA",
+"script": "Lisu",
+"skeleton": "B"
+},
+"A4D1": {
+"ch": "ꓑ",
+"name": "LISU LETTER PA",
+"script": "Lisu",
+"skeleton": "P"
+},
+"A4D2": {
+"ch": "ꓒ",
+"name": "LISU LETTER PHA",
+"script": "Lisu",
+"skeleton": "d"
+},
+"A4D3": {
+"ch": "ꓓ",
+"name": "LISU LETTER DA",
+"script": "Lisu",
+"skeleton": "D"
+},
+"A4D4": {
+"ch": "ꓔ",
+"name": "LISU LETTER TA",
+"script": "Lisu",
+"skeleton": "T"
+},
+"A4D6": {
+"ch": "ꓖ",
+"name": "LISU LETTER GA",
+"script": "Lisu",
+"skeleton": "G"
+},
+"A4D7": {
+"ch": "ꓗ",
+"name": "LISU LETTER KA",
+"script": "Lisu",
+"skeleton": "K"
+},
+"A4D9": {
+"ch": "ꓙ",
+"name": "LISU LETTER JA",
+"script": "Lisu",
+"skeleton": "J"
+},
+"A4DA": {
+"ch": "ꓚ",
+"name": "LISU LETTER CA",
+"script": "Lisu",
+"skeleton": "C"
+},
+"A4DC": {
+"ch": "ꓜ",
+"name": "LISU LETTER DZA",
+"script": "Lisu",
+"skeleton": "Z"
+},
+"A4DD": {
+"ch": "ꓝ",
+"name": "LISU LETTER TSA",
+"script": "Lisu",
+"skeleton": "F"
+},
+"A4DF": {
+"ch": "ꓟ",
+"name": "LISU LETTER MA",
+"script": "Lisu",
+"skeleton": "M"
+},
+"A4E0": {
+"ch": "ꓠ",
+"name": "LISU LETTER NA",
+"script": "Lisu",
+"skeleton": "N"
+},
+"A4E1": {
+"ch": "ꓡ",
+"name": "LISU LETTER LA",
+"script": "Lisu",
+"skeleton": "L"
+},
+"A4E2": {
+"ch": "ꓢ",
+"name": "LISU LETTER SA",
+"script": "Lisu",
+"skeleton": "S"
+},
+"A4E3": {
+"ch": "ꓣ",
+"name": "LISU LETTER ZHA",
+"script": "Lisu",
+"skeleton": "R"
+},
+"A4E6": {
+"ch": "ꓦ",
+"name": "LISU LETTER HA",
+"script": "Lisu",
+"skeleton": "V"
+},
+"A4E7": {
+"ch": "ꓧ",
+"name": "LISU LETTER XA",
+"script": "Lisu",
+"skeleton": "H"
+},
+"A4EA": {
+"ch": "ꓪ",
+"name": "LISU LETTER WA",
+"script": "Lisu",
+"skeleton": "W"
+},
+"A4EB": {
+"ch": "ꓫ",
+"name": "LISU LETTER SHA",
+"script": "Lisu",
+"skeleton": "X"
+},
+"A4EC": {
+"ch": "ꓬ",
+"name": "LISU LETTER YA",
+"script": "Lisu",
+"skeleton": "Y"
+},
+"A4EE": {
+"ch": "ꓮ",
+"name": "LISU LETTER A",
+"script": "Lisu",
+"skeleton": "A"
+},
+"A4F0": {
+"ch": "ꓰ",
+"name": "LISU LETTER E",
+"script": "Lisu",
+"skeleton": "E"
+},
+"A4F2": {
+"ch": "ꓲ",
+"name": "LISU LETTER I",
+"script": "Lisu",
+"skeleton": "l"
+},
+"A4F3": {
+"ch": "ꓳ",
+"name": "LISU LETTER O",
+"script": "Lisu",
+"skeleton": "O"
+},
+"A4F4": {
+"ch": "ꓴ",
+"name": "LISU LETTER U",
+"script": "Lisu",
+"skeleton": "U"
+},
+"A647": {
+"ch": "ꙇ",
+"name": "CYRILLIC SMALL LETTER IOTA",
+"script": "Cyrillic",
+"skeleton": "i"
+},
+"A6DF": {
+"ch": "ꛟ",
+"name": "BAMUM LETTER KO",
+"script": "Bamum",
+"skeleton": "V"
+},
+"A731": {
+"ch": "ꜱ",
+"name": "LATIN LETTER SMALL CAPITAL S",
+"script": "Latin",
+"skeleton": "s"
+},
+"A798": {
+"ch": "Ꞙ",
+"name": "LATIN CAPITAL LETTER F WITH STROKE",
+"script": "Latin",
+"skeleton": "F"
+},
+"A799": {
+"ch": "ꞙ",
+"name": "LATIN SMALL LETTER F WITH STROKE",
+"script": "Latin",
+"skeleton": "f"
+},
+"A79F": {
+"ch": "ꞟ",
+"name": "LATIN SMALL LETTER VOLAPUK UE",
+"script": "Latin",
+"skeleton": "u"
+},
+"A7B2": {
+"ch": "Ʝ",
+"name": "LATIN CAPITAL LETTER J WITH CROSSED-TAIL",
+"script": "Latin",
+"skeleton": "J"
+},
+"A7B3": {
+"ch": "Ꭓ",
+"name": "LATIN CAPITAL LETTER CHI",
+"script": "Latin",
+"skeleton": "X"
+},
+"A7B4": {
+"ch": "Ꞵ",
+"name": "LATIN CAPITAL LETTER BETA",
+"script": "Latin",
+"skeleton": "B"
+},
+"AB32": {
+"ch": "ꬲ",
+"name": "LATIN SMALL LETTER BLACKLETTER E",
+"script": "Latin",
+"skeleton": "e"
+},
+"AB35": {
+"ch": "ꬵ",
+"name": "LATIN SMALL LETTER LENIS F",
+"script": "Latin",
+"skeleton": "f"
+},
+"AB3D": {
+"ch": "ꬽ",
+"name": "LATIN SMALL LETTER BLACKLETTER O",
+"script": "Latin",
+"skeleton": "o"
+},
+"AB47": {
+"ch": "ꭇ",
+"name": "LATIN SMALL LETTER R WITHOUT HANDLE",
+"script": "Latin",
+"skeleton": "r"
+},
+"AB48": {
+"ch": "ꭈ",
+"name": "LATIN SMALL LETTER DOUBLE R",
+"script": "Latin",
+"skeleton": "r"
+},
+"AB4E": {
+"ch": "ꭎ",
+"name": "LATIN SMALL LETTER U WITH SHORT RIGHT LEG",
+"script": "Latin",
+"skeleton": "u"
+},
+"AB52": {
+"ch": "ꭒ",
+"name": "LATIN SMALL LETTER U WITH LEFT HOOK",
+"script": "Latin",
+"skeleton": "u"
+},
+"AB5A": {
+"ch": "ꭚ",
+"name": "LATIN SMALL LETTER Y WITH SHORT RIGHT LEG",
+"script": "Latin",
+"skeleton": "y"
+},
+"AB75": {
+"ch": "ꭵ",
+"name": "CHEROKEE SMALL LETTER V",
+"script": "Cherokee",
+"skeleton": "i"
+},
+"AB81": {
+"ch": "ꮁ",
+"name": "CHEROKEE SMALL LETTER HU",
+"script": "Cherokee",
+"skeleton": "r"
+},
+"AB83": {
+"ch": "ꮃ",
+"name": "CHEROKEE SMALL LETTER LA",
+"script": "Cherokee",
+"skeleton": "w"
+},
+"AB93": {
+"ch": "ꮓ",
+"name": "CHEROKEE SMALL LETTER NO",
+"script": "Cherokee",
+"skeleton": "z"
+},
+"ABA9": {
+"ch": "ꮩ",
+"name": "CHEROKEE SMALL LETTER DO",
+"script": "Cherokee",
+"skeleton": "v"
+},
+"ABAA": {
+"ch": "ꮪ",
+"name": "CHEROKEE SMALL LETTER DU",
+"script": "Cherokee",
+"skeleton": "s"
+},
+"ABAF": {
+"ch": "ꮯ",
+"name": "CHEROKEE SMALL LETTER TLI",
+"script": "Cherokee",
+"skeleton": "c"
+},
+"FBA6": {
+"ch": "ﮦ",
+"name": "ARABIC LETTER HEH GOAL ISOLATED FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBA7": {
+"ch": "ﮧ",
+"name": "ARABIC LETTER HEH GOAL FINAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBA8": {
+"ch": "ﮨ",
+"name": "ARABIC LETTER HEH GOAL INITIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBA9": {
+"ch": "ﮩ",
+"name": "ARABIC LETTER HEH GOAL MEDIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBAA": {
+"ch": "ﮪ",
+"name": "ARABIC LETTER HEH DOACHASHMEE ISOLATED FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBAB": {
+"ch": "ﮫ",
+"name": "ARABIC LETTER HEH DOACHASHMEE FINAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBAC": {
+"ch": "ﮬ",
+"name": "ARABIC LETTER HEH DOACHASHMEE INITIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FBAD": {
+"ch": "ﮭ",
+"name": "ARABIC LETTER HEH DOACHASHMEE MEDIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FE8D": {
+"ch": "ﺍ",
+"name": "ARABIC LETTER ALEF ISOLATED FORM",
+"script": "Arabic",
+"skeleton": "l"
+},
+"FE8E": {
+"ch": "ﺎ",
+"name": "ARABIC LETTER ALEF FINAL FORM",
+"script": "Arabic",
+"skeleton": "l"
+},
+"FEE9": {
+"ch": "ﻩ",
+"name": "ARABIC LETTER HEH ISOLATED FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FEEA": {
+"ch": "ﻪ",
+"name": "ARABIC LETTER HEH FINAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FEEB": {
+"ch": "ﻫ",
+"name": "ARABIC LETTER HEH INITIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FEEC": {
+"ch": "ﻬ",
+"name": "ARABIC LETTER HEH MEDIAL FORM",
+"script": "Arabic",
+"skeleton": "o"
+},
+"FF21": {
+"ch": "Ａ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER A",
+"script": "Latin",
+"skeleton": "A"
+},
+"FF22": {
+"ch": "Ｂ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER B",
+"script": "Latin",
+"skeleton": "B"
+},
+"FF23": {
+"ch": "Ｃ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER C",
+"script": "Latin",
+"skeleton": "C"
+},
+"FF25": {
+"ch": "Ｅ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER E",
+"script": "Latin",
+"skeleton": "E"
+},
+"FF28": {
+"ch": "Ｈ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER H",
+"script": "Latin",
+"skeleton": "H"
+},
+"FF29": {
+"ch": "Ｉ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER I",
+"script": "Latin",
+"skeleton": "l"
+},
+"FF2A": {
+"ch": "Ｊ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER J",
+"script": "Latin",
+"skeleton": "J"
+},
+"FF2B": {
+"ch": "Ｋ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER K",
+"script": "Latin",
+"skeleton": "K"
+},
+"FF2D": {
+"ch": "Ｍ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER M",
+"script": "Latin",
+"skeleton": "M"
+},
+"FF2E": {
+"ch": "Ｎ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER N",
+"script": "Latin",
+"skeleton": "N"
+},
+"FF2F": {
+"ch": "Ｏ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER O",
+"script": "Latin",
+"skeleton": "O"
+},
+"FF30": {
+"ch": "Ｐ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER P",
+"script": "Latin",
+"skeleton": "P"
+},
+"FF33": {
+"ch": "Ｓ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER S",
+"script": "Latin",
+"skeleton": "S"
+},
+"FF34": {
+"ch": "Ｔ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER T",
+"script": "Latin",
+"skeleton": "T"
+},
+"FF38": {
+"ch": "Ｘ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER X",
+"script": "Latin",
+"skeleton": "X"
+},
+"FF39": {
+"ch": "Ｙ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER Y",
+"script": "Latin",
+"skeleton": "Y"
+},
+"FF3A": {
+"ch": "Ｚ",
+"name": "FULLWIDTH LATIN CAPITAL LETTER Z",
+"script": "Latin",
+"skeleton": "Z"
+},
+"FF41": {
+"ch": "ａ",
+"name": "FULLWIDTH LATIN SMALL LETTER A",
+"script": "Latin",
+"skeleton": "a"
+},
+"FF43": {
+"ch": "ｃ",
+"name": "FULLWIDTH LATIN SMALL LETTER C",
+"script": "Latin",
+"skeleton": "c"
+},
+"FF45": {
+"ch": "ｅ",
+"name": "FULLWIDTH LATIN SMALL LETTER E",
+"script": "Latin",
+"skeleton": "e"
+},
+"FF47": {
+"ch": "ｇ",
+"name": "FULLWIDTH LATIN SMALL LETTER G",
+"script": "Latin",
+"skeleton": "g"
+},
+"FF48": {
+"ch": "ｈ",
+"name": "FULLWIDTH LATIN SMALL LETTER H",
+"script": "Latin",
+"skeleton": "h"
+},
+"FF49": {
+"ch": "ｉ",
+"name": "FULLWIDTH LATIN SMALL LETTER I",
+"script": "Latin",
+"skeleton": "i"
+},
+"FF4A": {
+"ch": "ｊ",
+"name": "FULLWIDTH LATIN SMALL LETTER J",
+"script": "Latin",
+"skeleton": "j"
+},
+"FF4C": {
+"ch": "ｌ",
+"name": "FULLWIDTH LATIN SMALL LETTER L",
+"script": "Latin",
+"skeleton": "l"
+},
+"FF4F": {
+"ch": "ｏ",
+"name": "FULLWIDTH LATIN SMALL LETTER O",
+"script": "Latin",
+"skeleton": "o"
+},
+"FF50": {
+"ch": "ｐ",
+"name": "FULLWIDTH LATIN SMALL LETTER P",
+"script": "Latin",
+"skeleton": "p"
+},
+"FF53": {
+"ch": "ｓ",
+"name": "FULLWIDTH LATIN SMALL LETTER S",
+"script": "Latin",
+"skeleton": "s"
+},
+"FF56": {
+"ch": "ｖ",
+"name": "FULLWIDTH LATIN SMALL LETTER V",
+"script": "Latin",
+"skeleton": "v"
+},
+"FF58": {
+"ch": "ｘ",
+"name": "FULLWIDTH LATIN SMALL LETTER X",
+"script": "Latin",
+"skeleton": "x"
+},
+"FF59": {
+"ch": "ｙ",
+"name": "FULLWIDTH LATIN SMALL LETTER Y",
+"script": "Latin",
+"skeleton": "y"
+}
+},
+"version": "17.0.0"
+}

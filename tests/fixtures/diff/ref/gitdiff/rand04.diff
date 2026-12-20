@@ -1,0 +1,93 @@
+diff --git a/rand04 b/rand04
+index 2193506..b031143 100644
+--- a/rand04
++++ b/rand04
+@@ -1,72 +1,74 @@
+     return
+   "str" value ( )
++return 서버
+     id
+-  "str" value ( )
++  // ( alpha
+     "str" value ) = value
+ return 서버
+   } if 주석 ; ; 42
+   서버 alpha = ==
+   주석 beta user } 주석
+     설정 { return { ; alpha
+-0
+-  == } ( beta beta
+-  name 😀 alpha 42
++0  
+     gamma
+-    ; 주석 beta ;
++beta
+   { value alpha delta return
+   1 delta
+-    설정 2 id value user
++            설정   2   id   value   user  
+ name = 0 return else
+     delta id //
+   1 id "str" 😀
+     alpha
+ alpha
+-beta
++beta  
+   ) 서버 alpha user beta
+   } 42 gamma
+   "str" value ( )
+     for value id for
++  0 포트 { else 주석
+ return 😀
++==
+ 42 value
+   delta 42 if
+   // 42 설정 user ; user
+   1 주석 == 2 주석 name
+   { value alpha delta return
+     😀 ( ( //
+ beta
+ else
+   { value alpha delta return
+ 42
++    gamma
+ beta
+ return 서버
+-    beta for
+   "str" value ( )
+ "str" 서버 =
+-  { value alpha delta return
+-  ( 42 42 return
++      {   value   alpha   delta   return  
++  포트
+     gamma
+ } 1 user return if
+     ( name { alpha if
+-    id if ==
++return 서버
+   포트
+-    id 서버 1 0 if
++포트
+   서버
+ 0 } return delta 설정
++  return 주석 (
+   == 0 =
+-  gamma for } value "str"
++  GAMMA FOR } VALUE "STR"
+ beta =
+     gamma
+ beta
+   서버 alpha = ==
+     } 1 서버 주석 == id
+   42 42
+   "str" value ( )
+   while 0 1 2 ( 1
+     beta ; // delta 😀
+   😀 0 42 42 ( return
+ 😀 ; 포트 서버
+-beta
++    gamma
+   return else if 서버 ;
+     주석 2 for alpha 1 ==
+   "str" value ( )
+ return 서버

@@ -1,0 +1,164 @@
+[
+ {
+  "line": "pat = re.compile(r\"\\d+\\.\\d+\")",
+  "pattern": "\\d+\\.\\d+",
+  "flags": [],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r'^\\s*(\\w+)\\s*=\\s*\"([^\"]*)\"$', re.MULTILINE)",
+  "pattern": "^\\s*(\\w+)\\s*=\\s*\"([^\"]*)\"$",
+  "flags": [
+   "M"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r\"[a-z]+\", re.I | re.S)",
+  "pattern": "[a-z]+",
+  "flags": [
+   "I",
+   "S"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "m = re.search(r\"a.b\", text, flags=re.DOTALL)",
+  "pattern": "a.b",
+  "flags": [
+   "S"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "out = re.sub(r\"\\s+\", \" \", text, flags=re.IGNORECASE)",
+  "pattern": "\\s+",
+  "flags": [
+   "I"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "out = re.sub(r\"x\", \"y\", text, re.I)",
+  "pattern": "x",
+  "flags": [],
+  "misplaced": [
+   "re.I"
+  ],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "parts = re.split(r\",\\s*\", text)",
+  "pattern": ",\\s*",
+  "flags": [],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "ok = re.fullmatch(r\"[A-Z]{3}\", text, re.I)",
+  "pattern": "[A-Z]{3}",
+  "flags": [
+   "I"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "found = re.findall(r\"(?P<k>\\w+)=(?P<v>\\w+)\", text)",
+  "pattern": "(?P<k>\\w+)=(?P<v>\\w+)",
+  "flags": [],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r'C:\\\\Users\\\\(\\w+)')",
+  "pattern": "C:\\\\Users\\\\(\\w+)",
+  "flags": [],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r\"a b # 주석\", re.X)",
+  "pattern": "a b # 주석",
+  "flags": [
+   "X"
+  ],
+  "misplaced": [],
+  "samePattern": false,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(R\"\\bword\\b\", re.M)",
+  "pattern": "\\bword\\b",
+  "flags": [
+   "M"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r'it\\'s')",
+  "pattern": "it\\'s",
+  "flags": [],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "out = re.subn(r\"x\", \"y\", text, 0, re.I)",
+  "pattern": "x",
+  "flags": [
+   "I"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "parts = re.split(r\"x\", text, re.I)",
+  "pattern": "x",
+  "flags": [],
+  "misplaced": [
+   "re.I"
+  ],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "parts = re.split(r\"x\", text, 0, re.I | re.M)",
+  "pattern": "x",
+  "flags": [
+   "I",
+   "M"
+  ],
+  "misplaced": [],
+  "samePattern": true,
+  "sameMatches": true
+ },
+ {
+  "line": "pat = re.compile(r\"[a b]+ # 공백 \\# 은 글자\", re.VERBOSE)",
+  "pattern": "[a b]+ # 공백 \\# 은 글자",
+  "flags": [
+   "X"
+  ],
+  "misplaced": [],
+  "samePattern": false,
+  "sameMatches": true
+ }
+]
