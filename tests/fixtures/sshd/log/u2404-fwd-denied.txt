@@ -1,0 +1,7 @@
+2026-12-20T01:28:45.417971+00:00 srv01 sshd[262]: Accepted publickey for pw from 203.0.113.32 port 34970 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:28:45.418820+00:00 srv01 sshd[262]: pam_unix(sshd:session): session opened for user pw(uid=1002) by pw(uid=0)
+2026-12-20T01:28:45.418963+00:00 srv01 sshd[262]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:28:47.349126+00:00 srv01 sshd[273]: refused local port forward: originator 127.0.0.1 port 60778, target web.example.test port 80
+2026-12-20T01:28:48.354893+00:00 srv01 sshd[273]: Received disconnect from 203.0.113.32 port 34970:11: disconnected by user
+2026-12-20T01:28:48.355010+00:00 srv01 sshd[273]: Disconnected from user pw 203.0.113.32 port 34970
+2026-12-20T01:28:48.356214+00:00 srv01 sshd[262]: pam_unix(sshd:session): session closed for user pw

@@ -1,0 +1,6 @@
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36606 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36610 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36612 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:29 srv01 auth.info sshd-session[268]: Connection closed by 203.0.113.36 port 36582
+Dec 20 01:33:29 srv01 auth.info sshd-session[267]: Connection closed by 203.0.113.36 port 36576
+Dec 20 01:33:29 srv01 auth.info sshd-session[269]: Connection closed by 203.0.113.36 port 36590

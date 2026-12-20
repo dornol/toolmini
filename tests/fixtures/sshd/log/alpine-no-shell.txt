@@ -1,0 +1,2 @@
+Dec 20 01:32:51 srv01 auth.info sshd-session[150]: User nosh not allowed because shell /bin/nonexistent does not exist
+Dec 20 01:32:51 srv01 auth.info sshd-session[150]: Connection closed by invalid user nosh 203.0.113.24 port 43796 [preauth]

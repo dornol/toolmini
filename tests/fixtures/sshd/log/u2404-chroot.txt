@@ -1,0 +1,5 @@
+2026-12-20T01:28:34.019224+00:00 srv01 sshd[207]: Accepted publickey for sftp from 203.0.113.27 port 60244 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:28:34.020056+00:00 srv01 sshd[207]: pam_unix(sshd:session): session opened for user sftp(uid=1010) by sftp(uid=0)
+2026-12-20T01:28:34.020187+00:00 srv01 sshd[207]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:28:34.024089+00:00 srv01 sshd[218]: fatal: bad ownership or modes for chroot directory "/srv/sftp"
+2026-12-20T01:28:34.024225+00:00 srv01 sshd[207]: pam_unix(sshd:session): session closed for user sftp

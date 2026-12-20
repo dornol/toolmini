@@ -1,0 +1,4 @@
+Dec 20 01:30:11 srv01 unix_chkpwd[56]: password check failed for user (pw)
+Dec 20 01:30:11 srv01 sshd-session[54]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.13  user=pw
+Dec 20 01:30:13 srv01 sshd-session[54]: Failed password for pw from 203.0.113.13 port 42012 ssh2
+Dec 20 01:30:13 srv01 sshd-session[54]: Connection closed by authenticating user pw 203.0.113.13 port 42012 [preauth]

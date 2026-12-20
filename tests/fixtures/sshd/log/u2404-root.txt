@@ -1,0 +1,3 @@
+2026-12-20T01:28:20.099098+00:00 srv01 sshd[141]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 38836
+2026-12-20T01:28:20.106986+00:00 srv01 sshd[141]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 38836 [preauth]
+2026-12-20T01:28:20.107600+00:00 srv01 sshd[141]: Connection closed by authenticating user root 203.0.113.21 port 38836 [preauth]

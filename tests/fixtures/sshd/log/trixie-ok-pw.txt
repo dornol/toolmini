@@ -1,0 +1,7 @@
+2026-12-20T01:25:29.214553+00:00 srv01 sshd-session[45]: Accepted password for pw from 203.0.113.12 port 54102 ssh2
+2026-12-20T01:25:29.215199+00:00 srv01 sshd-session[45]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+2026-12-20T01:25:29.215340+00:00 srv01 sshd-session[45]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:25:29.216888+00:00 srv01 sshd-session[45]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:25:29.218253+00:00 srv01 sshd-session[53]: Received disconnect from 203.0.113.12 port 54102:11: disconnected by user
+2026-12-20T01:25:29.218317+00:00 srv01 sshd-session[53]: Disconnected from user pw 203.0.113.12 port 54102
+2026-12-20T01:25:29.218464+00:00 srv01 sshd-session[45]: pam_unix(sshd:session): session closed for user pw

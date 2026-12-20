@@ -1,0 +1,2 @@
+2026-12-20T01:25:37.207193+00:00 srv01 sshd-session[72]: error: maximum authentication attempts exceeded for app from 203.0.113.14 port 55018 ssh2 [preauth]
+2026-12-20T01:25:37.207214+00:00 srv01 sshd-session[72]: Disconnecting authenticating user app 203.0.113.14 port 55018: Too many authentication failures [preauth]

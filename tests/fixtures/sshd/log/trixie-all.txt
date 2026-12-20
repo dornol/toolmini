@@ -1,0 +1,189 @@
+2026-12-20T01:25:26.878356+00:00 srv01 sshd-session[29]: Accepted publickey for app from 203.0.113.11 port 53106 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:25:26.879036+00:00 srv01 sshd-session[29]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+2026-12-20T01:25:26.879215+00:00 srv01 sshd-session[29]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:25:26.880752+00:00 srv01 sshd-session[29]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:25:26.882066+00:00 srv01 sshd-session[36]: Received disconnect from 203.0.113.11 port 53106:11: disconnected by user
+2026-12-20T01:25:26.882139+00:00 srv01 sshd-session[36]: Disconnected from user app 203.0.113.11 port 53106
+2026-12-20T01:25:26.882301+00:00 srv01 sshd-session[29]: pam_unix(sshd:session): session closed for user app
+2026-12-20T01:25:29.214553+00:00 srv01 sshd-session[45]: Accepted password for pw from 203.0.113.12 port 54102 ssh2
+2026-12-20T01:25:29.215199+00:00 srv01 sshd-session[45]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+2026-12-20T01:25:29.215340+00:00 srv01 sshd-session[45]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:25:29.216888+00:00 srv01 sshd-session[45]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:25:29.218253+00:00 srv01 sshd-session[53]: Received disconnect from 203.0.113.12 port 54102:11: disconnected by user
+2026-12-20T01:25:29.218317+00:00 srv01 sshd-session[53]: Disconnected from user pw 203.0.113.12 port 54102
+2026-12-20T01:25:29.218464+00:00 srv01 sshd-session[45]: pam_unix(sshd:session): session closed for user pw
+2026-12-20T01:25:31.554329+00:00 srv01 unix_chkpwd[64]: password check failed for user (pw)
+2026-12-20T01:25:31.554555+00:00 srv01 sshd-session[62]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.13  user=pw
+2026-12-20T01:25:33.579494+00:00 srv01 sshd-session[62]: Failed password for pw from 203.0.113.13 port 38084 ssh2
+2026-12-20T01:25:34.895789+00:00 srv01 sshd-session[62]: Connection closed by authenticating user pw 203.0.113.13 port 38084 [preauth]
+2026-12-20T01:25:37.207193+00:00 srv01 sshd-session[72]: error: maximum authentication attempts exceeded for app from 203.0.113.14 port 55018 ssh2 [preauth]
+2026-12-20T01:25:37.207214+00:00 srv01 sshd-session[72]: Disconnecting authenticating user app 203.0.113.14 port 55018: Too many authentication failures [preauth]
+2026-12-20T01:25:39.526161+00:00 srv01 sshd-session[81]: Invalid user admin from 203.0.113.15 port 40100
+2026-12-20T01:25:39.527564+00:00 srv01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:25:39.527580+00:00 srv01 sshd-session[81]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.15 
+2026-12-20T01:25:41.849972+00:00 srv01 sshd-session[81]: Failed password for invalid user admin from 203.0.113.15 port 40100 ssh2
+2026-12-20T01:25:42.807843+00:00 srv01 sshd-session[81]: Connection closed by invalid user admin 203.0.113.15 port 40100 [preauth]
+2026-12-20T01:25:45.153082+00:00 srv01 sshd-session[90]: Connection closed by authenticating user app 203.0.113.16 port 39036 [preauth]
+2026-12-20T01:25:47.473810+00:00 srv01 sshd-session[99]: Failed publickey for app from 203.0.113.17 port 33098 ssh2: ED25519 SHA256:ZGdor5TfY7S8KNvoC71a1nEPim6rbhIeqKLjdx2wDXk
+2026-12-20T01:25:47.479036+00:00 srv01 sshd-session[99]: Connection closed by authenticating user app 203.0.113.17 port 33098 [preauth]
+2026-12-20T01:25:49.813329+00:00 srv01 sshd-session[108]: User bob from 203.0.113.18 not allowed because listed in DenyUsers
+2026-12-20T01:25:49.822732+00:00 srv01 sshd-session[108]: Connection closed by invalid user bob 203.0.113.18 port 34302 [preauth]
+2026-12-20T01:25:52.145827+00:00 srv01 sshd-session[117]: User carol from 203.0.113.19 not allowed because a group is listed in DenyGroups
+2026-12-20T01:25:52.152465+00:00 srv01 sshd-session[117]: Connection closed by invalid user carol 203.0.113.19 port 38920 [preauth]
+2026-12-20T01:25:54.466631+00:00 srv01 sshd-session[126]: User pw from 203.0.113.20 not allowed because not listed in AllowUsers
+2026-12-20T01:25:54.475203+00:00 srv01 sshd-session[126]: Connection closed by invalid user pw 203.0.113.20 port 53556 [preauth]
+2026-12-20T01:25:56.784170+00:00 srv01 sshd-session[135]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 39630
+2026-12-20T01:25:56.788551+00:00 srv01 sshd-session[135]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 39630 [preauth]
+2026-12-20T01:25:56.789271+00:00 srv01 sshd-session[135]: Connection closed by authenticating user root 203.0.113.21 port 39630 [preauth]
+2026-12-20T01:25:59.084605+00:00 srv01 sshd-session[144]: Authentication refused: bad ownership or modes for directory /home/lax
+2026-12-20T01:25:59.094812+00:00 srv01 sshd-session[144]: Connection closed by authenticating user lax 203.0.113.22 port 59866 [preauth]
+2026-12-20T01:26:01.394554+00:00 srv01 sshd-session[153]: Authentication refused: bad ownership or modes for file /home/lax2/.ssh/authorized_keys
+2026-12-20T01:26:01.403090+00:00 srv01 sshd-session[153]: Connection closed by authenticating user lax2 203.0.113.23 port 53474 [preauth]
+2026-12-20T01:26:03.695397+00:00 srv01 sshd-session[162]: User nosh not allowed because shell /bin/nonexistent does not exist
+2026-12-20T01:26:03.704168+00:00 srv01 sshd-session[162]: Connection closed by invalid user nosh 203.0.113.24 port 50788 [preauth]
+2026-12-20T01:26:06.032661+00:00 srv01 sshd-session[171]: Accepted publickey for locked from 203.0.113.25 port 57272 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:06.033342+00:00 srv01 sshd-session[171]: pam_unix(sshd:session): session opened for user locked(uid=1007) by locked(uid=0)
+2026-12-20T01:26:06.033472+00:00 srv01 sshd-session[171]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:06.034933+00:00 srv01 sshd-session[171]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:06.036298+00:00 srv01 sshd-session[178]: Received disconnect from 203.0.113.25 port 57272:11: disconnected by user
+2026-12-20T01:26:06.036375+00:00 srv01 sshd-session[178]: Disconnected from user locked 203.0.113.25 port 57272
+2026-12-20T01:26:06.036707+00:00 srv01 sshd-session[171]: pam_unix(sshd:session): session closed for user locked
+2026-12-20T01:26:08.363425+00:00 srv01 sshd-session[187]: pam_unix(sshd:account): account expired has expired (account expired)
+2026-12-20T01:26:08.363580+00:00 srv01 sshd-session[187]: fatal: Access denied for user expired by PAM account configuration [preauth]
+2026-12-20T01:26:10.700900+00:00 srv01 sshd-session[197]: Accepted publickey for sftp from 203.0.113.27 port 54450 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:10.701548+00:00 srv01 sshd-session[197]: pam_unix(sshd:session): session opened for user sftp(uid=1009) by sftp(uid=0)
+2026-12-20T01:26:10.701674+00:00 srv01 sshd-session[197]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:10.703203+00:00 srv01 sshd-session[197]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:10.703619+00:00 srv01 sshd-session[204]: fatal: bad ownership or modes for chroot directory "/srv/sftp"
+2026-12-20T01:26:10.703761+00:00 srv01 sshd-session[197]: pam_unix(sshd:session): session closed for user sftp
+2026-12-20T01:26:12.951086+00:00 srv01 sshd-session[212]: Unable to negotiate with 203.0.113.28 port 60214: no matching key exchange method found. Their offer: diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com [preauth]
+2026-12-20T01:26:15.176333+00:00 srv01 sshd-session[221]: Unable to negotiate with 203.0.113.29 port 49290: no matching host key type found. Their offer: rsa-sha2-512 [preauth]
+2026-12-20T01:26:17.431399+00:00 srv01 sshd-session[230]: Unable to negotiate with 203.0.113.30 port 52424: no matching cipher found. Their offer: aes128-cbc [preauth]
+2026-12-20T01:26:19.745005+00:00 srv01 sshd-session[239]: Connection closed by authenticating user app 203.0.113.31 port 37528 [preauth]
+2026-12-20T01:26:22.063283+00:00 srv01 sshd-session[248]: Accepted publickey for pw from 203.0.113.32 port 57860 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:22.064010+00:00 srv01 sshd-session[248]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+2026-12-20T01:26:22.064163+00:00 srv01 sshd-session[248]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:22.065689+00:00 srv01 sshd-session[248]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:23.990849+00:00 srv01 sshd-session[255]: refused local port forward: originator 127.0.0.1 port 41758, target web.example.test port 80
+2026-12-20T01:26:24.993848+00:00 srv01 sshd-session[255]: Received disconnect from 203.0.113.32 port 57860:11: disconnected by user
+2026-12-20T01:26:24.993896+00:00 srv01 sshd-session[255]: Disconnected from user pw 203.0.113.32 port 57860
+2026-12-20T01:26:24.996687+00:00 srv01 sshd-session[248]: pam_unix(sshd:session): session closed for user pw
+2026-12-20T01:26:27.331494+00:00 srv01 sshd-session[263]: Accepted publickey for app from 203.0.113.33 port 39540 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:27.332191+00:00 srv01 sshd-session[263]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+2026-12-20T01:26:27.332325+00:00 srv01 sshd-session[263]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:27.333862+00:00 srv01 sshd-session[263]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:29.267780+00:00 srv01 sshd-session[270]: Received request from 203.0.113.33 port 39540 to connect to host db.example.test port 5432, but the request was denied.
+2026-12-20T01:26:30.275188+00:00 srv01 sshd-session[270]: Received disconnect from 203.0.113.33 port 39540:11: disconnected by user
+2026-12-20T01:26:30.275301+00:00 srv01 sshd-session[270]: Disconnected from user app 203.0.113.33 port 39540
+2026-12-20T01:26:30.276621+00:00 srv01 sshd-session[263]: pam_unix(sshd:session): session closed for user app
+2026-12-20T01:26:32.518438+00:00 srv01 sshd-session[278]: banner exchange: Connection from 203.0.113.34 port 45326: invalid format
+2026-12-20T01:26:32.522267+00:00 srv01 sshd-session[279]: Connection closed by 203.0.113.34 port 45332
+2026-12-20T01:26:34.837188+00:00 srv01 sshd-session[287]: Connection closed by authenticating user app 203.0.113.35 port 58500 [preauth]
+2026-12-20T01:26:34.899809+00:00 srv01 sshd-session[289]: Connection closed by authenticating user app 203.0.113.35 port 58516 [preauth]
+2026-12-20T01:26:34.962358+00:00 srv01 sshd-session[291]: Connection closed by authenticating user app 203.0.113.35 port 58532 [preauth]
+2026-12-20T01:26:35.029944+00:00 srv01 sshd-session[293]: Connection closed by authenticating user app 203.0.113.35 port 58534 [preauth]
+2026-12-20T01:26:35.032136+00:00 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:58544 on [203.0.113.2]:22 penalty: failed authentication
+2026-12-20T01:26:35.034407+00:00 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:58548 on [203.0.113.2]:22 penalty: failed authentication
+2026-12-20T01:26:35.036571+00:00 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:58560 on [203.0.113.2]:22 penalty: failed authentication
+2026-12-20T01:26:35.038472+00:00 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:58576 on [203.0.113.2]:22 penalty: failed authentication
+2026-12-20T01:26:37.281291+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43480 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:37.281831+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43496 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:37.282039+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43510 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:42.287973+00:00 srv01 sshd-session[302]: Connection closed by 203.0.113.36 port 43448
+2026-12-20T01:26:42.288280+00:00 srv01 sshd-session[303]: Connection closed by 203.0.113.36 port 43464
+2026-12-20T01:26:42.289755+00:00 srv01 sshd-session[304]: Connection closed by 203.0.113.36 port 43470
+2026-12-20T01:26:44.622052+00:00 srv01 sshd-session[312]: Invalid user admin from 203.0.113.37 port 34056
+2026-12-20T01:26:44.623018+00:00 srv01 sshd-session[312]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:26:44.623032+00:00 srv01 sshd-session[312]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37 
+2026-12-20T01:26:46.147749+00:00 srv01 sshd-session[312]: Failed password for invalid user admin from 203.0.113.37 port 34056 ssh2
+2026-12-20T01:26:46.262107+00:00 srv01 sshd-session[312]: Connection closed by invalid user admin 203.0.113.37 port 34056 [preauth]
+2026-12-20T01:26:46.325394+00:00 srv01 sshd-session[314]: Invalid user test from 203.0.113.37 port 34070
+2026-12-20T01:26:46.327023+00:00 srv01 sshd-session[314]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:26:46.327040+00:00 srv01 sshd-session[314]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37 
+2026-12-20T01:26:48.271755+00:00 srv01 sshd-session[314]: Failed password for invalid user test from 203.0.113.37 port 34070 ssh2
+2026-12-20T01:26:48.377763+00:00 srv01 sshd-session[314]: Connection closed by invalid user test 203.0.113.37 port 34070 [preauth]
+2026-12-20T01:26:48.442789+00:00 srv01 sshd-session[316]: Invalid user oracle from 203.0.113.37 port 34080
+2026-12-20T01:26:48.444333+00:00 srv01 sshd-session[316]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:26:48.444349+00:00 srv01 sshd-session[316]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37 
+2026-12-20T01:26:50.461317+00:00 srv01 sshd-session[316]: Failed password for invalid user oracle from 203.0.113.37 port 34080 ssh2
+2026-12-20T01:26:51.297657+00:00 srv01 sshd-session[316]: Connection closed by invalid user oracle 203.0.113.37 port 34080 [preauth]
+2026-12-20T01:26:51.369585+00:00 srv01 unix_chkpwd[320]: password check failed for user (root)
+2026-12-20T01:26:51.369712+00:00 srv01 sshd-session[318]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37  user=root
+2026-12-20T01:26:53.437285+00:00 srv01 sshd-session[318]: Failed password for root from 203.0.113.37 port 34082 ssh2
+2026-12-20T01:26:54.261057+00:00 srv01 sshd-session[318]: Connection closed by authenticating user root 203.0.113.37 port 34082 [preauth]
+2026-12-20T01:26:54.364472+00:00 srv01 unix_chkpwd[323]: password check failed for user (pw)
+2026-12-20T01:26:54.364690+00:00 srv01 sshd-session[321]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37  user=pw
+2026-12-20T01:26:56.721462+00:00 srv01 sshd-session[321]: Failed password for pw from 203.0.113.37 port 45666 ssh2
+2026-12-20T01:26:57.700487+00:00 srv01 sshd-session[321]: Connection closed by authenticating user pw 203.0.113.37 port 45666 [preauth]
+2026-12-20T01:26:57.763425+00:00 srv01 sshd-session[324]: Invalid user ubuntu from 203.0.113.37 port 45682
+2026-12-20T01:26:57.764750+00:00 srv01 sshd-session[324]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:26:57.764770+00:00 srv01 sshd-session[324]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.37 
+2026-12-20T01:27:00.166360+00:00 srv01 sshd-session[324]: Failed password for invalid user ubuntu from 203.0.113.37 port 45682 ssh2
+2026-12-20T01:27:01.833232+00:00 srv01 sshd-session[324]: Connection closed by invalid user ubuntu 203.0.113.37 port 45682 [preauth]
+2026-12-20T01:27:02.086145+00:00 srv01 sshd-session[326]: Invalid user admin from 203.0.113.38 port 57514
+2026-12-20T01:27:02.087184+00:00 srv01 sshd-session[326]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:02.087227+00:00 srv01 sshd-session[326]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38 
+2026-12-20T01:27:04.119615+00:00 srv01 sshd-session[326]: Failed password for invalid user admin from 203.0.113.38 port 57514 ssh2
+2026-12-20T01:27:05.367948+00:00 srv01 sshd-session[326]: Connection closed by invalid user admin 203.0.113.38 port 57514 [preauth]
+2026-12-20T01:27:05.439679+00:00 srv01 sshd-session[328]: Invalid user test from 203.0.113.38 port 33758
+2026-12-20T01:27:05.441485+00:00 srv01 sshd-session[328]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:05.441508+00:00 srv01 sshd-session[328]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38 
+2026-12-20T01:27:07.380951+00:00 srv01 sshd-session[328]: Failed password for invalid user test from 203.0.113.38 port 33758 ssh2
+2026-12-20T01:27:07.493538+00:00 srv01 sshd-session[328]: Connection closed by invalid user test 203.0.113.38 port 33758 [preauth]
+2026-12-20T01:27:07.556445+00:00 srv01 sshd-session[330]: Invalid user oracle from 203.0.113.38 port 33774
+2026-12-20T01:27:07.558376+00:00 srv01 sshd-session[330]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:07.558402+00:00 srv01 sshd-session[330]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38 
+2026-12-20T01:27:09.419512+00:00 srv01 sshd-session[330]: Failed password for invalid user oracle from 203.0.113.38 port 33774 ssh2
+2026-12-20T01:27:10.409288+00:00 srv01 sshd-session[330]: Connection closed by invalid user oracle 203.0.113.38 port 33774 [preauth]
+2026-12-20T01:27:10.483149+00:00 srv01 unix_chkpwd[334]: password check failed for user (root)
+2026-12-20T01:27:10.483349+00:00 srv01 sshd-session[332]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38  user=root
+2026-12-20T01:27:12.347439+00:00 srv01 sshd-session[332]: Failed password for root from 203.0.113.38 port 33782 ssh2
+2026-12-20T01:27:13.378301+00:00 srv01 sshd-session[332]: Connection closed by authenticating user root 203.0.113.38 port 33782 [preauth]
+2026-12-20T01:27:13.476711+00:00 srv01 unix_chkpwd[337]: password check failed for user (pw)
+2026-12-20T01:27:13.476988+00:00 srv01 sshd-session[335]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38  user=pw
+2026-12-20T01:27:15.387992+00:00 srv01 sshd-session[335]: Failed password for pw from 203.0.113.38 port 58840 ssh2
+2026-12-20T01:27:16.812300+00:00 srv01 sshd-session[335]: Connection closed by authenticating user pw 203.0.113.38 port 58840 [preauth]
+2026-12-20T01:27:16.885847+00:00 srv01 sshd-session[338]: Invalid user ubuntu from 203.0.113.38 port 58852
+2026-12-20T01:27:16.888373+00:00 srv01 sshd-session[338]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:16.888421+00:00 srv01 sshd-session[338]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.38 
+2026-12-20T01:27:18.972447+00:00 srv01 sshd-session[338]: Failed password for invalid user ubuntu from 203.0.113.38 port 58852 ssh2
+2026-12-20T01:27:20.956143+00:00 srv01 sshd-session[338]: Connection closed by invalid user ubuntu 203.0.113.38 port 58852 [preauth]
+2026-12-20T01:27:21.219238+00:00 srv01 sshd-session[340]: Invalid user admin from 203.0.113.39 port 53184
+2026-12-20T01:27:21.220377+00:00 srv01 sshd-session[340]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:21.220393+00:00 srv01 sshd-session[340]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39 
+2026-12-20T01:27:23.527137+00:00 srv01 sshd-session[340]: Failed password for invalid user admin from 203.0.113.39 port 53184 ssh2
+2026-12-20T01:27:24.498039+00:00 srv01 sshd-session[340]: Connection closed by invalid user admin 203.0.113.39 port 53184 [preauth]
+2026-12-20T01:27:24.567519+00:00 srv01 sshd-session[342]: Invalid user test from 203.0.113.39 port 53566
+2026-12-20T01:27:24.569105+00:00 srv01 sshd-session[342]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:24.569125+00:00 srv01 sshd-session[342]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39 
+2026-12-20T01:27:26.742996+00:00 srv01 sshd-session[342]: Failed password for invalid user test from 203.0.113.39 port 53566 ssh2
+2026-12-20T01:27:28.669459+00:00 srv01 sshd-session[342]: Connection closed by invalid user test 203.0.113.39 port 53566 [preauth]
+2026-12-20T01:27:28.739977+00:00 srv01 sshd-session[344]: Invalid user oracle from 203.0.113.39 port 53572
+2026-12-20T01:27:28.741228+00:00 srv01 sshd-session[344]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:28.741254+00:00 srv01 sshd-session[344]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39 
+2026-12-20T01:27:30.408605+00:00 srv01 sshd-session[344]: Failed password for invalid user oracle from 203.0.113.39 port 53572 ssh2
+2026-12-20T01:27:31.596447+00:00 srv01 sshd-session[344]: Connection closed by invalid user oracle 203.0.113.39 port 53572 [preauth]
+2026-12-20T01:27:31.671194+00:00 srv01 unix_chkpwd[348]: password check failed for user (root)
+2026-12-20T01:27:31.671372+00:00 srv01 sshd-session[346]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39  user=root
+2026-12-20T01:27:33.960947+00:00 srv01 sshd-session[346]: Failed password for root from 203.0.113.39 port 53578 ssh2
+2026-12-20T01:27:34.565784+00:00 srv01 sshd-session[346]: Connection closed by authenticating user root 203.0.113.39 port 53578 [preauth]
+2026-12-20T01:27:34.668214+00:00 srv01 unix_chkpwd[351]: password check failed for user (pw)
+2026-12-20T01:27:34.668403+00:00 srv01 sshd-session[349]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39  user=pw
+2026-12-20T01:27:36.822553+00:00 srv01 sshd-session[349]: Failed password for pw from 203.0.113.39 port 43658 ssh2
+2026-12-20T01:27:38.000059+00:00 srv01 sshd-session[349]: Connection closed by authenticating user pw 203.0.113.39 port 43658 [preauth]
+2026-12-20T01:27:38.071475+00:00 srv01 sshd-session[352]: Invalid user ubuntu from 203.0.113.39 port 43660
+2026-12-20T01:27:38.073199+00:00 srv01 sshd-session[352]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:27:38.073219+00:00 srv01 sshd-session[352]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.39 
+2026-12-20T01:27:40.311595+00:00 srv01 sshd-session[352]: Failed password for invalid user ubuntu from 203.0.113.39 port 43660 ssh2
+2026-12-20T01:27:42.139613+00:00 srv01 sshd-session[352]: Connection closed by invalid user ubuntu 203.0.113.39 port 43660 [preauth]
+2026-12-20T01:27:44.516832+00:00 srv01 sshd[371]: error: Bind to port 2223 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516853+00:00 srv01 sshd[371]: error: Bind to port 2223 on :: failed: Address already in use.
+2026-12-20T01:27:44.516863+00:00 srv01 sshd[371]: error: Bind to port 2222 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516871+00:00 srv01 sshd[371]: error: Bind to port 2222 on :: failed: Address already in use.
+2026-12-20T01:27:44.516881+00:00 srv01 sshd[371]: error: Bind to port 22 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516893+00:00 srv01 sshd[371]: error: Bind to port 22 on :: failed: Address already in use.
+2026-12-20T01:27:44.516901+00:00 srv01 sshd[371]: fatal: Cannot bind any address.
+2026-12-20T01:27:44.519444+00:00 srv01 sshd: Unable to load host key: /etc/ssh/nonexistent_key
+2026-12-20T01:27:44.519451+00:00 srv01 sshd: sshd: no hostkeys available -- exiting.
+2026-12-20T01:27:44.521149+00:00 srv01 sshd: /tmp/typo.conf: line 3: Bad configuration option: PasswordAuthentification
+2026-12-20T01:27:44.521153+00:00 srv01 sshd: /tmp/typo.conf: terminating, 1 bad configuration options

@@ -1,0 +1,11 @@
+2026-12-20T01:27:44.516832+00:00 srv01 sshd[371]: error: Bind to port 2223 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516853+00:00 srv01 sshd[371]: error: Bind to port 2223 on :: failed: Address already in use.
+2026-12-20T01:27:44.516863+00:00 srv01 sshd[371]: error: Bind to port 2222 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516871+00:00 srv01 sshd[371]: error: Bind to port 2222 on :: failed: Address already in use.
+2026-12-20T01:27:44.516881+00:00 srv01 sshd[371]: error: Bind to port 22 on 0.0.0.0 failed: Address already in use.
+2026-12-20T01:27:44.516893+00:00 srv01 sshd[371]: error: Bind to port 22 on :: failed: Address already in use.
+2026-12-20T01:27:44.516901+00:00 srv01 sshd[371]: fatal: Cannot bind any address.
+2026-12-20T01:27:44.519444+00:00 srv01 sshd: Unable to load host key: /etc/ssh/nonexistent_key
+2026-12-20T01:27:44.519451+00:00 srv01 sshd: sshd: no hostkeys available -- exiting.
+2026-12-20T01:27:44.521149+00:00 srv01 sshd: /tmp/typo.conf: line 3: Bad configuration option: PasswordAuthentification
+2026-12-20T01:27:44.521153+00:00 srv01 sshd: /tmp/typo.conf: terminating, 1 bad configuration options

@@ -1,0 +1,2 @@
+Dec 20 01:32:39 srv01 auth.info sshd-session[105]: User carol from 203.0.113.19 not allowed because a group is listed in DenyGroups
+Dec 20 01:32:39 srv01 auth.info sshd-session[105]: Connection closed by invalid user carol 203.0.113.19 port 43118 [preauth]

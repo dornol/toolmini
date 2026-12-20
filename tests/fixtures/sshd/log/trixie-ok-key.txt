@@ -1,0 +1,7 @@
+2026-12-20T01:25:26.878356+00:00 srv01 sshd-session[29]: Accepted publickey for app from 203.0.113.11 port 53106 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:25:26.879036+00:00 srv01 sshd-session[29]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+2026-12-20T01:25:26.879215+00:00 srv01 sshd-session[29]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:25:26.880752+00:00 srv01 sshd-session[29]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:25:26.882066+00:00 srv01 sshd-session[36]: Received disconnect from 203.0.113.11 port 53106:11: disconnected by user
+2026-12-20T01:25:26.882139+00:00 srv01 sshd-session[36]: Disconnected from user app 203.0.113.11 port 53106
+2026-12-20T01:25:26.882301+00:00 srv01 sshd-session[29]: pam_unix(sshd:session): session closed for user app

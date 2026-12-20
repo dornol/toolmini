@@ -1,0 +1,4 @@
+Dec 20 01:33:09 srv01 auth.info sshd-session[223]: Accepted publickey for pw from 203.0.113.32 port 35976 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:33:11 srv01 auth.info sshd-session[225]: refused local port forward: originator 127.0.0.1 port 60458, target web.example.test port 80
+Dec 20 01:33:12 srv01 auth.info sshd-session[225]: Received disconnect from 203.0.113.32 port 35976:11: disconnected by user
+Dec 20 01:33:12 srv01 auth.info sshd-session[225]: Disconnected from user pw 203.0.113.32 port 35976

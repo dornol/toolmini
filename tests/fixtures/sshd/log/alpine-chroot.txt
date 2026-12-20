@@ -1,0 +1,2 @@
+Dec 20 01:32:58 srv01 auth.info sshd-session[177]: Accepted publickey for sftp from 203.0.113.27 port 43996 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:32:58 srv01 auth.crit sshd-session[179]: fatal: bad ownership or modes for chroot directory "/srv/sftp"

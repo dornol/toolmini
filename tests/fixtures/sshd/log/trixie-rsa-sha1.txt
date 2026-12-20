@@ -1,0 +1,1 @@
+2026-12-20T01:26:19.745005+00:00 srv01 sshd-session[239]: Connection closed by authenticating user app 203.0.113.31 port 37528 [preauth]

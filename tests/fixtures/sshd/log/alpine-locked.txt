@@ -1,0 +1,2 @@
+Dec 20 01:32:53 srv01 auth.info sshd-session[159]: User locked not allowed because account is locked
+Dec 20 01:32:53 srv01 auth.info sshd-session[159]: Connection closed by invalid user locked 203.0.113.25 port 54584 [preauth]

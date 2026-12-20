@@ -1,0 +1,6 @@
+2026-12-20T01:28:29.349195+00:00 srv01 sshd[177]: Accepted publickey for locked from 203.0.113.25 port 44308 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:28:29.350080+00:00 srv01 sshd[177]: pam_unix(sshd:session): session opened for user locked(uid=1008) by locked(uid=0)
+2026-12-20T01:28:29.350215+00:00 srv01 sshd[177]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:28:29.397285+00:00 srv01 sshd[188]: Received disconnect from 203.0.113.25 port 44308:11: disconnected by user
+2026-12-20T01:28:29.397365+00:00 srv01 sshd[188]: Disconnected from user locked 203.0.113.25 port 44308
+2026-12-20T01:28:29.397676+00:00 srv01 sshd[177]: pam_unix(sshd:session): session closed for user locked

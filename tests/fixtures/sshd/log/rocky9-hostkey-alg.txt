@@ -1,0 +1,1 @@
+Dec 20 01:30:52 srv01 sshd-session[205]: Unable to negotiate with 203.0.113.29 port 39084: no matching host key type found. Their offer: rsa-sha2-512 [preauth]

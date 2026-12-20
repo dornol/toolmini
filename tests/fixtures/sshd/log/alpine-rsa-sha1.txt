@@ -1,0 +1,1 @@
+Dec 20 01:33:07 srv01 auth.info sshd-session[214]: Connection closed by authenticating user app 203.0.113.31 port 37108 [preauth]

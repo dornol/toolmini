@@ -1,0 +1,2 @@
+Dec 20 01:30:24 srv01 sshd-session[91]: Failed publickey for app from 203.0.113.17 port 35326 ssh2: ED25519 SHA256:ZGdor5TfY7S8KNvoC71a1nEPim6rbhIeqKLjdx2wDXk
+Dec 20 01:30:24 srv01 sshd-session[91]: Connection closed by authenticating user app 203.0.113.17 port 35326 [preauth]

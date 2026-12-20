@@ -103,7 +103,7 @@ export type Finding = {
 	checks: { label: string; cmd: string }[];
 	lines: number[];
 	/** 이어서 볼 탭 (터널 풀이, 서버 sshd_config 점검) */
-	tab?: 'tunnel' | 'sshd';
+	tab?: 'tunnel' | 'sshd' | 'slog';
 };
 
 export type Cmd = { raw: string; line: number; target?: string; user?: string; port?: number; identities: string[]; jump?: string; options: Record<string, string>; verbose: number; forwards: { kind: 'L' | 'R' | 'D'; spec: string }[]; flags: string };
@@ -1126,7 +1126,7 @@ function authFinding(h: Hop, a: Analysis, base: { level: 'error'; hop: number; s
 	if (offered.length) checks.push({ label: '보낸 키의 지문 (서버 authorized_keys 지문과 비교)', cmd: `ssh-keygen -lf ${offered[0].path}.pub` }, { label: '서버에서: 등록된 키 지문', cmd: `ssh-keygen -lf ~${user ?? ''}/.ssh/authorized_keys` });
 	checks.push({ label: '서버에서: 권한 확인', cmd: `ls -ld ~${user ?? ''} ~${user ?? ''}/.ssh ~${user ?? ''}/.ssh/authorized_keys   # 홈·.ssh 는 go-w, authorized_keys 는 600` }, { label: '서버에서: 거부 이유 (가장 정확)', cmd: 'sudo journalctl -u ssh -n 30   # 또는 tail /var/log/auth.log, /var/log/secure' });
 	if (!offered.length && a.verbose > 0) checks.push({ label: '쓸 키 지정', cmd: `ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes ${user ? user + '@' : ''}${host}` });
-	return { ...base, title: f.kind === 'auth-too-many' ? `${hn}: 인증 시도 횟수 초과 (Too many authentication failures)` : `${hn}: 인증 거부 (${f.reason})`, facts, causes, checks, lines: [...base.lines, ...offered.flatMap((k) => k.lines.slice(-1)), ...loadErr.flatMap((k) => k.lines.slice(-1))] };
+	return { ...base, title: f.kind === 'auth-too-many' ? `${hn}: 인증 시도 횟수 초과 (Too many authentication failures)` : `${hn}: 인증 거부 (${f.reason})`, facts, causes, checks, lines: [...base.lines, ...offered.flatMap((k) => k.lines.slice(-1)), ...loadErr.flatMap((k) => k.lines.slice(-1))], tab: 'slog' };
 }
 
 // ---- 가리기: IP·호스트 이름·사용자·지문·홈 경로를 일관된 가짜 값으로 바꾼다 (같은 값은 같은 가짜로)

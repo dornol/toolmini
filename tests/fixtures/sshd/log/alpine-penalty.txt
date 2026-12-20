@@ -1,0 +1,8 @@
+Dec 20 01:33:22 srv01 auth.info sshd-session[252]: Connection closed by authenticating user app 203.0.113.35 port 44652 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[254]: Connection closed by authenticating user app 203.0.113.35 port 44658 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[256]: Connection closed by authenticating user app 203.0.113.35 port 47872 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[258]: Connection closed by authenticating user app 203.0.113.35 port 47882 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47898 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47914 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47922 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47932 on [203.0.113.2]:22 penalty: failed authentication

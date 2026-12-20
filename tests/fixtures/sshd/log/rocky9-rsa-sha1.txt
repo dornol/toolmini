@@ -1,0 +1,1 @@
+Dec 20 01:30:57 srv01 sshd-session[223]: Connection closed by authenticating user app 203.0.113.31 port 48614 [preauth]

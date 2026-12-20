@@ -1,0 +1,2 @@
+2026-12-20T01:28:22.398659+00:00 srv01 sshd[150]: Authentication refused: bad ownership or modes for directory /home/lax
+2026-12-20T01:28:22.405671+00:00 srv01 sshd[150]: Connection closed by authenticating user lax 203.0.113.22 port 34270 [preauth]

@@ -1,0 +1,3 @@
+2026-12-20T01:27:54.870051+00:00 srv01 sshd[69]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.13  user=pw
+2026-12-20T01:27:56.891352+00:00 srv01 sshd[69]: Failed password for pw from 203.0.113.13 port 42732 ssh2
+2026-12-20T01:27:56.913769+00:00 srv01 sshd[69]: Connection closed by authenticating user pw 203.0.113.13 port 42732 [preauth]

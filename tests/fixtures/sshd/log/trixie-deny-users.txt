@@ -1,0 +1,2 @@
+2026-12-20T01:25:49.813329+00:00 srv01 sshd-session[108]: User bob from 203.0.113.18 not allowed because listed in DenyUsers
+2026-12-20T01:25:49.822732+00:00 srv01 sshd-session[108]: Connection closed by invalid user bob 203.0.113.18 port 34302 [preauth]

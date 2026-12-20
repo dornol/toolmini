@@ -1,0 +1,7 @@
+Dec 20 01:30:59 srv01 sshd-session[232]: Accepted publickey for pw from 203.0.113.32 port 58946 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:30:59 srv01 sshd-session[232]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+Dec 20 01:30:59 srv01 sshd-session[232]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+Dec 20 01:31:01 srv01 sshd-session[235]: refused local port forward: originator 127.0.0.1 port 42088, target web.example.test port 80
+Dec 20 01:31:02 srv01 sshd-session[235]: Received disconnect from 203.0.113.32 port 58946:11: disconnected by user
+Dec 20 01:31:02 srv01 sshd-session[235]: Disconnected from user pw 203.0.113.32 port 58946
+Dec 20 01:31:02 srv01 sshd-session[232]: pam_unix(sshd:session): session closed for user pw

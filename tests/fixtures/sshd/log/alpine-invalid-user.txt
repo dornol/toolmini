@@ -1,0 +1,4 @@
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Invalid user admin from 203.0.113.15 port 50684
+Dec 20 01:32:30 srv01 auth.err sshd-session[68]: error: Could not get shadow information for NOUSER
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Failed password for invalid user admin from 203.0.113.15 port 50684 ssh2
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Connection closed by invalid user admin 203.0.113.15 port 50684 [preauth]

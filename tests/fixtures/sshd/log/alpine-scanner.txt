@@ -1,0 +1,2 @@
+Dec 20 01:33:19 srv01 auth.info sshd-session[243]: banner exchange: Connection from 203.0.113.34 port 59024: invalid format
+Dec 20 01:33:19 srv01 auth.info sshd-session[244]: Connection closed by 203.0.113.34 port 59030

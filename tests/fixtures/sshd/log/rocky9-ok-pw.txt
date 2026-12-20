@@ -1,0 +1,6 @@
+Dec 20 01:30:08 srv01 sshd-session[41]: Accepted password for pw from 203.0.113.12 port 60638 ssh2
+Dec 20 01:30:08 srv01 sshd-session[41]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+Dec 20 01:30:08 srv01 sshd-session[41]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+Dec 20 01:30:08 srv01 sshd-session[45]: Received disconnect from 203.0.113.12 port 60638:11: disconnected by user
+Dec 20 01:30:08 srv01 sshd-session[45]: Disconnected from user pw 203.0.113.12 port 60638
+Dec 20 01:30:08 srv01 sshd-session[41]: pam_unix(sshd:session): session closed for user pw

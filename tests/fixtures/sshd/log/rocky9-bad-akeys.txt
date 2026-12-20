@@ -1,0 +1,2 @@
+Dec 20 01:30:38 srv01 sshd-session[145]: Authentication refused: bad ownership or modes for file /home/lax2/.ssh/authorized_keys
+Dec 20 01:30:38 srv01 sshd-session[145]: Connection closed by authenticating user lax2 203.0.113.23 port 56314 [preauth]

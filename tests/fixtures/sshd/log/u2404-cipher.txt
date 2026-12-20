@@ -1,0 +1,1 @@
+2026-12-20T01:28:40.803335+00:00 srv01 sshd[244]: Unable to negotiate with 203.0.113.30 port 39462: no matching cipher found. Their offer: aes128-cbc [preauth]

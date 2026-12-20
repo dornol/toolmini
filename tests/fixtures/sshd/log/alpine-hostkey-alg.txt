@@ -1,0 +1,1 @@
+Dec 20 01:33:02 srv01 auth.info sshd-session[196]: Unable to negotiate with 203.0.113.29 port 46652: no matching host key type found. Their offer: rsa-sha2-512 [preauth]

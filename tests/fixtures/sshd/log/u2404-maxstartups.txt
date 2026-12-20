@@ -1,0 +1,5 @@
+2026-12-20T01:29:00.950517+00:00 srv01 sshd[22]: error: beginning MaxStartups throttling
+2026-12-20T01:29:00.950543+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:39598 on [203.0.113.2]:22 past MaxStartups
+2026-12-20T01:29:05.953405+00:00 srv01 sshd[334]: Connection closed by 203.0.113.36 port 39594
+2026-12-20T01:29:05.953405+00:00 srv01 sshd[333]: Connection closed by 203.0.113.36 port 39590
+2026-12-20T01:29:05.953741+00:00 srv01 sshd[332]: Connection closed by 203.0.113.36 port 39582

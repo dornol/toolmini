@@ -1,0 +1,2 @@
+Dec 20 01:32:27 srv01 auth.err sshd-session[59]: error: maximum authentication attempts exceeded for app from 203.0.113.14 port 41834 ssh2 [preauth]
+Dec 20 01:32:27 srv01 auth.info sshd-session[59]: Disconnecting authenticating user app 203.0.113.14 port 41834: Too many authentication failures [preauth]

@@ -1,0 +1,6 @@
+Dec 20 01:30:06 srv01 sshd-session[29]: Accepted publickey for app from 203.0.113.11 port 36248 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:30:06 srv01 sshd-session[29]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+Dec 20 01:30:06 srv01 sshd-session[29]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+Dec 20 01:30:06 srv01 sshd-session[32]: Received disconnect from 203.0.113.11 port 36248:11: disconnected by user
+Dec 20 01:30:06 srv01 sshd-session[32]: Disconnected from user app 203.0.113.11 port 36248
+Dec 20 01:30:06 srv01 sshd-session[29]: pam_unix(sshd:session): session closed for user app

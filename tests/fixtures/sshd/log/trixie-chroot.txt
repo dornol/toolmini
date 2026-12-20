@@ -1,0 +1,6 @@
+2026-12-20T01:26:10.700900+00:00 srv01 sshd-session[197]: Accepted publickey for sftp from 203.0.113.27 port 54450 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:10.701548+00:00 srv01 sshd-session[197]: pam_unix(sshd:session): session opened for user sftp(uid=1009) by sftp(uid=0)
+2026-12-20T01:26:10.701674+00:00 srv01 sshd-session[197]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:10.703203+00:00 srv01 sshd-session[197]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:10.703619+00:00 srv01 sshd-session[204]: fatal: bad ownership or modes for chroot directory "/srv/sftp"
+2026-12-20T01:26:10.703761+00:00 srv01 sshd-session[197]: pam_unix(sshd:session): session closed for user sftp

@@ -1,0 +1,7 @@
+Dec 20 01:31:04 srv01 sshd-session[243]: Accepted publickey for app from 203.0.113.33 port 33034 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:31:04 srv01 sshd-session[243]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+Dec 20 01:31:04 srv01 sshd-session[243]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+Dec 20 01:31:06 srv01 sshd-session[246]: Received request from 203.0.113.33 port 33034 to connect to host db.example.test port 5432, but the request was denied.
+Dec 20 01:31:07 srv01 sshd-session[246]: Received disconnect from 203.0.113.33 port 33034:11: disconnected by user
+Dec 20 01:31:07 srv01 sshd-session[246]: Disconnected from user app 203.0.113.33 port 33034
+Dec 20 01:31:07 srv01 sshd-session[243]: pam_unix(sshd:session): session closed for user app

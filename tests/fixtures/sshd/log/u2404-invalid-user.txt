@@ -1,0 +1,5 @@
+2026-12-20T01:28:01.569253+00:00 srv01 sshd[87]: Invalid user admin from 203.0.113.15 port 55604
+2026-12-20T01:28:01.570093+00:00 srv01 sshd[87]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-20T01:28:01.570106+00:00 srv01 sshd[87]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.15 
+2026-12-20T01:28:03.886879+00:00 srv01 sshd[87]: Failed password for invalid user admin from 203.0.113.15 port 55604 ssh2
+2026-12-20T01:28:06.200740+00:00 srv01 sshd[87]: Connection closed by invalid user admin 203.0.113.15 port 55604 [preauth]

@@ -1,0 +1,3 @@
+Dec 20 01:30:33 srv01 sshd-session[127]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 53256
+Dec 20 01:30:33 srv01 sshd-session[127]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 53256 [preauth]
+Dec 20 01:30:33 srv01 sshd-session[127]: Connection closed by authenticating user root 203.0.113.21 port 53256 [preauth]

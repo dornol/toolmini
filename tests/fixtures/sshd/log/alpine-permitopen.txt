@@ -1,0 +1,4 @@
+Dec 20 01:33:14 srv01 auth.info sshd-session[233]: Accepted publickey for app from 203.0.113.33 port 59396 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:33:16 srv01 auth.info sshd-session[235]: Received request from 203.0.113.33 port 59396 to connect to host db.example.test port 5432, but the request was denied.
+Dec 20 01:33:17 srv01 auth.info sshd-session[235]: Received disconnect from 203.0.113.33 port 59396:11: disconnected by user
+Dec 20 01:33:17 srv01 auth.info sshd-session[235]: Disconnected from user app 203.0.113.33 port 59396

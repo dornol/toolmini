@@ -1,0 +1,6 @@
+2026-12-20T01:26:37.281291+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43480 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:37.281831+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43496 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:37.282039+00:00 srv01 sshd[22]: drop connection #3 from [203.0.113.36]:43510 on [203.0.113.2]:22 Maxstartups
+2026-12-20T01:26:42.287973+00:00 srv01 sshd-session[302]: Connection closed by 203.0.113.36 port 43448
+2026-12-20T01:26:42.288280+00:00 srv01 sshd-session[303]: Connection closed by 203.0.113.36 port 43464
+2026-12-20T01:26:42.289755+00:00 srv01 sshd-session[304]: Connection closed by 203.0.113.36 port 43470

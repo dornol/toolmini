@@ -48,6 +48,8 @@ t('로그·출력 고정 자료가 제 도구로 감', () => {
 	// 터널 명령은 터널 탭, ssh -vvv 로그는 그대로 로그 탭
 	for (const c of ['ssh -fN -L 15432:db.internal:5432 ops@bastion.example.com', '$ ssh -N -R 8080:localhost:3000 deploy@dev.example.com', 'autossh -M 0 -f -N -D 1080 ops@bastion', 'ssh -o LocalForward="8080 localhost:80" web'])
 		assert.deepEqual([detect(c)[0].slug, detect(c)[0].target], ['ssh', 'tunnel'], c);
+	// sshd 서버 로그 (rsyslog ISO·전통 형식·busybox): 서버 로그 탭
+	for (const f of files('sshd/log', /\.txt$/).filter((f) => !/versions/.test(f))) assert.deepEqual([detect(read(f))[0].slug, detect(read(f))[0].target], ['ssh', 'slog'], f);
 	for (const f of [...files('ssh', /\.txt$/), ...files('ssh/tunnel', /\.txt$/)]) assert.deepEqual([detect(read(f))[0].slug, detect(read(f))[0].target], ['ssh', undefined], f);
 	expectTop(['csv/orders-utf8.csv', 'csv/damaged.csv'], 'csv');
 	const mm = detect('sequenceDiagram\n  A->>B: hi\n');

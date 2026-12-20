@@ -1,0 +1,2 @@
+Dec 20 01:32:25 srv01 auth.info sshd-session[50]: Failed password for pw from 203.0.113.13 port 56336 ssh2
+Dec 20 01:32:25 srv01 auth.info sshd-session[50]: Connection closed by authenticating user pw 203.0.113.13 port 56336 [preauth]

@@ -1,0 +1,9 @@
+Dec 20 01:31:12 srv01 sshd-session[263]: Connection closed by authenticating user app 203.0.113.35 port 55328 [preauth]
+Dec 20 01:31:12 srv01 sshd-session[265]: Connection closed by authenticating user app 203.0.113.35 port 55336 [preauth]
+Dec 20 01:31:12 srv01 sshd-session[267]: Connection closed by authenticating user app 203.0.113.35 port 55342 [preauth]
+Dec 20 01:31:12 srv01 sshd-session[269]: Connection closed by authenticating user app 203.0.113.35 port 55350 [preauth]
+Dec 20 01:31:12 srv01 sshd[22]: srclimit_penalise: 203.0.113.35/32: activating ipv4 penalty of 20 seconds for penalty: failed authentication
+Dec 20 01:31:12 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:57820 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:31:12 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:57834 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:31:12 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:57840 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:31:12 srv01 sshd[22]: drop connection #0 from [203.0.113.35]:57842 on [203.0.113.2]:22 penalty: failed authentication

@@ -1,0 +1,11 @@
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2223 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2223 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2222 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2222 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 22 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 22 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.crit sshd[319]: fatal: Cannot bind any address.
+Dec 20 01:33:35 srv01 auth.err sshd: Unable to load host key: /etc/ssh/nonexistent_key
+Dec 20 01:33:35 srv01 auth.err sshd: sshd: no hostkeys available -- exiting.
+Dec 20 01:33:35 srv01 auth.err sshd: /tmp/typo.conf: line 3: Bad configuration option: PasswordAuthentification
+Dec 20 01:33:35 srv01 auth.err sshd: /tmp/typo.conf: terminating, 1 bad configuration options

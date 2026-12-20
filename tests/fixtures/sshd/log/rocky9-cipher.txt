@@ -1,0 +1,1 @@
+Dec 20 01:30:54 srv01 sshd-session[214]: Unable to negotiate with 203.0.113.30 port 42260: no matching cipher found. Their offer: aes128-cbc [preauth]

@@ -166,8 +166,12 @@ const RULES: Rule[] = [
 	},
 	({ t, lines }, add) => {
 		const d = count(lines, /^debug[123]: /);
+		let sl = 0;
 		if (d >= 3 || /^OpenSSH_[\d.]+p?\d*,/m.test(t)) add({ slug: 'ssh', score: d >= 3 ? 96 : 70, reason: `ssh -v 출력 (debug 줄 ${d}개)` });
 		else if (lines.length <= 8 && /^\s*(\$\s*)?(sudo\s+)?(ssh|autossh)\s/.test(t) && /\s-[a-zA-Z]*[LRD]\s*\S|\b(Local|Remote|Dynamic)Forward[= ]/.test(t)) add({ slug: 'ssh', target: 'tunnel', score: 90, reason: 'ssh 터널 명령 (-L·-R·-D 풀어 보기)', note: '터널 탭' });
+		// sshd 서버 로그 (journalctl -u ssh, auth.log, secure): ssh -v 출력이 아닌데 sshd 프로세스 줄이 있음
+		else if ((sl = count(lines, /^(\S+:)?(\d{4}-\d\d-\d\dT\S+|[A-Z][a-z]{2}\s+\d+ [\d:.]+)\s+\S+\s+(\w+\.\w+\s+)?sshd(-session|-auth)?(\[\d+\])?: /, 2000)) >= 1) add({ slug: 'ssh', target: 'slog', score: 94, reason: `sshd 서버 로그 (sshd 줄 ${sl}개)`, note: '서버 로그 탭' });
+		else if (count(lines, /^(Accepted \S+ for \S+ from|Failed (password|publickey) for|Invalid user \S* ?from|Connection closed by (authenticating|invalid) user|Authentication refused: |User \S+ (from \S+ )?not allowed because|Server listening on \S+ port)/, 2000) >= 1) add({ slug: 'ssh', target: 'slog', score: 88, reason: 'sshd 로그 (sshd -D -e·docker logs)', note: '서버 로그 탭' });
 		else if (/Permission denied \((publickey|password|keyboard-interactive)|Host key verification failed|REMOTE HOST IDENTIFICATION HAS CHANGED|^ssh: connect to host|^ssh: Could not resolve hostname|kex_exchange_identification/m.test(t)) add({ slug: 'ssh', score: 80, reason: 'ssh 오류 메시지 (ssh -vvv 로 다시 실행하면 단계별로 봄)' });
 	},
 	({ t }, add) => {

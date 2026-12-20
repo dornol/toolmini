@@ -1,0 +1,126 @@
+Dec 20 01:32:20 srv01 auth.info sshd-session[28]: Accepted publickey for app from 203.0.113.11 port 50320 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:32:20 srv01 auth.info sshd-session[30]: Received disconnect from 203.0.113.11 port 50320:11: disconnected by user
+Dec 20 01:32:20 srv01 auth.info sshd-session[30]: Disconnected from user app 203.0.113.11 port 50320
+Dec 20 01:32:23 srv01 auth.info sshd-session[39]: Accepted password for pw from 203.0.113.12 port 35576 ssh2
+Dec 20 01:32:23 srv01 auth.info sshd-session[41]: Received disconnect from 203.0.113.12 port 35576:11: disconnected by user
+Dec 20 01:32:23 srv01 auth.info sshd-session[41]: Disconnected from user pw 203.0.113.12 port 35576
+Dec 20 01:32:25 srv01 auth.info sshd-session[50]: Failed password for pw from 203.0.113.13 port 56336 ssh2
+Dec 20 01:32:25 srv01 auth.info sshd-session[50]: Connection closed by authenticating user pw 203.0.113.13 port 56336 [preauth]
+Dec 20 01:32:27 srv01 auth.err sshd-session[59]: error: maximum authentication attempts exceeded for app from 203.0.113.14 port 41834 ssh2 [preauth]
+Dec 20 01:32:27 srv01 auth.info sshd-session[59]: Disconnecting authenticating user app 203.0.113.14 port 41834: Too many authentication failures [preauth]
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Invalid user admin from 203.0.113.15 port 50684
+Dec 20 01:32:30 srv01 auth.err sshd-session[68]: error: Could not get shadow information for NOUSER
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Failed password for invalid user admin from 203.0.113.15 port 50684 ssh2
+Dec 20 01:32:30 srv01 auth.info sshd-session[68]: Connection closed by invalid user admin 203.0.113.15 port 50684 [preauth]
+Dec 20 01:32:32 srv01 auth.info sshd-session[78]: Connection closed by authenticating user app 203.0.113.16 port 59610 [preauth]
+Dec 20 01:32:34 srv01 auth.info sshd-session[87]: Failed publickey for app from 203.0.113.17 port 36236 ssh2: ED25519 SHA256:ZGdor5TfY7S8KNvoC71a1nEPim6rbhIeqKLjdx2wDXk
+Dec 20 01:32:34 srv01 auth.info sshd-session[87]: Connection closed by authenticating user app 203.0.113.17 port 36236 [preauth]
+Dec 20 01:32:37 srv01 auth.info sshd-session[96]: User bob from 203.0.113.18 not allowed because listed in DenyUsers
+Dec 20 01:32:37 srv01 auth.info sshd-session[96]: Connection closed by invalid user bob 203.0.113.18 port 32876 [preauth]
+Dec 20 01:32:39 srv01 auth.info sshd-session[105]: User carol from 203.0.113.19 not allowed because a group is listed in DenyGroups
+Dec 20 01:32:39 srv01 auth.info sshd-session[105]: Connection closed by invalid user carol 203.0.113.19 port 43118 [preauth]
+Dec 20 01:32:41 srv01 auth.info sshd-session[114]: User pw from 203.0.113.20 not allowed because not listed in AllowUsers
+Dec 20 01:32:41 srv01 auth.info sshd-session[114]: Connection closed by invalid user pw 203.0.113.20 port 59546 [preauth]
+Dec 20 01:32:44 srv01 auth.info sshd-session[123]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 38494
+Dec 20 01:32:44 srv01 auth.info sshd-session[123]: ROOT LOGIN REFUSED FROM 203.0.113.21 port 38494 [preauth]
+Dec 20 01:32:44 srv01 auth.info sshd-session[123]: Connection closed by authenticating user root 203.0.113.21 port 38494 [preauth]
+Dec 20 01:32:46 srv01 auth.info sshd-session[132]: Authentication refused: bad ownership or modes for directory /home/lax
+Dec 20 01:32:46 srv01 auth.info sshd-session[132]: Connection closed by authenticating user lax 203.0.113.22 port 40064 [preauth]
+Dec 20 01:32:48 srv01 auth.info sshd-session[141]: Authentication refused: bad ownership or modes for file /home/lax2/.ssh/authorized_keys
+Dec 20 01:32:48 srv01 auth.info sshd-session[141]: Connection closed by authenticating user lax2 203.0.113.23 port 33916 [preauth]
+Dec 20 01:32:51 srv01 auth.info sshd-session[150]: User nosh not allowed because shell /bin/nonexistent does not exist
+Dec 20 01:32:51 srv01 auth.info sshd-session[150]: Connection closed by invalid user nosh 203.0.113.24 port 43796 [preauth]
+Dec 20 01:32:53 srv01 auth.info sshd-session[159]: User locked not allowed because account is locked
+Dec 20 01:32:53 srv01 auth.info sshd-session[159]: Connection closed by invalid user locked 203.0.113.25 port 54584 [preauth]
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: Account expired has expired
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: User expired not allowed because account is locked
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: Connection closed by invalid user expired 203.0.113.26 port 58434 [preauth]
+Dec 20 01:32:58 srv01 auth.info sshd-session[177]: Accepted publickey for sftp from 203.0.113.27 port 43996 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:32:58 srv01 auth.crit sshd-session[179]: fatal: bad ownership or modes for chroot directory "/srv/sftp"
+Dec 20 01:33:00 srv01 auth.info sshd-session[187]: Unable to negotiate with 203.0.113.28 port 41266: no matching key exchange method found. Their offer: diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com [preauth]
+Dec 20 01:33:02 srv01 auth.info sshd-session[196]: Unable to negotiate with 203.0.113.29 port 46652: no matching host key type found. Their offer: rsa-sha2-512 [preauth]
+Dec 20 01:33:04 srv01 auth.info sshd-session[205]: Unable to negotiate with 203.0.113.30 port 36998: no matching cipher found. Their offer: aes128-cbc [preauth]
+Dec 20 01:33:07 srv01 auth.info sshd-session[214]: Connection closed by authenticating user app 203.0.113.31 port 37108 [preauth]
+Dec 20 01:33:09 srv01 auth.info sshd-session[223]: Accepted publickey for pw from 203.0.113.32 port 35976 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:33:11 srv01 auth.info sshd-session[225]: refused local port forward: originator 127.0.0.1 port 60458, target web.example.test port 80
+Dec 20 01:33:12 srv01 auth.info sshd-session[225]: Received disconnect from 203.0.113.32 port 35976:11: disconnected by user
+Dec 20 01:33:12 srv01 auth.info sshd-session[225]: Disconnected from user pw 203.0.113.32 port 35976
+Dec 20 01:33:14 srv01 auth.info sshd-session[233]: Accepted publickey for app from 203.0.113.33 port 59396 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:33:16 srv01 auth.info sshd-session[235]: Received request from 203.0.113.33 port 59396 to connect to host db.example.test port 5432, but the request was denied.
+Dec 20 01:33:17 srv01 auth.info sshd-session[235]: Received disconnect from 203.0.113.33 port 59396:11: disconnected by user
+Dec 20 01:33:17 srv01 auth.info sshd-session[235]: Disconnected from user app 203.0.113.33 port 59396
+Dec 20 01:33:19 srv01 auth.info sshd-session[243]: banner exchange: Connection from 203.0.113.34 port 59024: invalid format
+Dec 20 01:33:19 srv01 auth.info sshd-session[244]: Connection closed by 203.0.113.34 port 59030
+Dec 20 01:33:22 srv01 auth.info sshd-session[252]: Connection closed by authenticating user app 203.0.113.35 port 44652 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[254]: Connection closed by authenticating user app 203.0.113.35 port 44658 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[256]: Connection closed by authenticating user app 203.0.113.35 port 47872 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd-session[258]: Connection closed by authenticating user app 203.0.113.35 port 47882 [preauth]
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47898 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47914 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47922 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:22 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.35]:47932 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36606 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36610 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:24 srv01 auth.info sshd[21]: drop connection #3 from [203.0.113.36]:36612 on [203.0.113.2]:22 Maxstartups
+Dec 20 01:33:29 srv01 auth.info sshd-session[268]: Connection closed by 203.0.113.36 port 36582
+Dec 20 01:33:29 srv01 auth.info sshd-session[267]: Connection closed by 203.0.113.36 port 36576
+Dec 20 01:33:29 srv01 auth.info sshd-session[269]: Connection closed by 203.0.113.36 port 36590
+Dec 20 01:33:32 srv01 auth.info sshd-session[277]: Invalid user admin from 203.0.113.37 port 35474
+Dec 20 01:33:32 srv01 auth.err sshd-session[277]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[277]: Failed password for invalid user admin from 203.0.113.37 port 35474 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[277]: Connection closed by invalid user admin 203.0.113.37 port 35474 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[279]: Invalid user test from 203.0.113.37 port 35490
+Dec 20 01:33:32 srv01 auth.err sshd-session[279]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[279]: Failed password for invalid user test from 203.0.113.37 port 35490 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[279]: Connection closed by invalid user test 203.0.113.37 port 35490 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[281]: Invalid user oracle from 203.0.113.37 port 35502
+Dec 20 01:33:32 srv01 auth.err sshd-session[281]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[281]: Failed password for invalid user oracle from 203.0.113.37 port 35502 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[281]: Connection closed by invalid user oracle 203.0.113.37 port 35502 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[283]: Failed password for root from 203.0.113.37 port 35516 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[283]: Connection closed by authenticating user root 203.0.113.37 port 35516 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.37]:35520 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:32 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.37]:35536 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:32 srv01 auth.info sshd-session[285]: Invalid user admin from 203.0.113.38 port 43584
+Dec 20 01:33:32 srv01 auth.err sshd-session[285]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[285]: Failed password for invalid user admin from 203.0.113.38 port 43584 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[285]: Connection closed by invalid user admin 203.0.113.38 port 43584 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[287]: Invalid user test from 203.0.113.38 port 43586
+Dec 20 01:33:32 srv01 auth.err sshd-session[287]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[287]: Failed password for invalid user test from 203.0.113.38 port 43586 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[287]: Connection closed by invalid user test 203.0.113.38 port 43586 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[289]: Invalid user oracle from 203.0.113.38 port 43600
+Dec 20 01:33:32 srv01 auth.err sshd-session[289]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[289]: Failed password for invalid user oracle from 203.0.113.38 port 43600 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[289]: Connection closed by invalid user oracle 203.0.113.38 port 43600 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd-session[291]: Failed password for root from 203.0.113.38 port 43616 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[291]: Connection closed by authenticating user root 203.0.113.38 port 43616 [preauth]
+Dec 20 01:33:32 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.38]:43628 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:32 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.38]:43634 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:32 srv01 auth.info sshd-session[293]: Invalid user admin from 203.0.113.39 port 36286
+Dec 20 01:33:32 srv01 auth.err sshd-session[293]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:32 srv01 auth.info sshd-session[293]: Failed password for invalid user admin from 203.0.113.39 port 36286 ssh2
+Dec 20 01:33:32 srv01 auth.info sshd-session[293]: Connection closed by invalid user admin 203.0.113.39 port 36286 [preauth]
+Dec 20 01:33:33 srv01 auth.info sshd-session[295]: Invalid user test from 203.0.113.39 port 36302
+Dec 20 01:33:33 srv01 auth.err sshd-session[295]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:33 srv01 auth.info sshd-session[295]: Failed password for invalid user test from 203.0.113.39 port 36302 ssh2
+Dec 20 01:33:33 srv01 auth.info sshd-session[295]: Connection closed by invalid user test 203.0.113.39 port 36302 [preauth]
+Dec 20 01:33:33 srv01 auth.info sshd-session[297]: Invalid user oracle from 203.0.113.39 port 36310
+Dec 20 01:33:33 srv01 auth.err sshd-session[297]: error: Could not get shadow information for NOUSER
+Dec 20 01:33:33 srv01 auth.info sshd-session[297]: Failed password for invalid user oracle from 203.0.113.39 port 36310 ssh2
+Dec 20 01:33:33 srv01 auth.info sshd-session[297]: Connection closed by invalid user oracle 203.0.113.39 port 36310 [preauth]
+Dec 20 01:33:33 srv01 auth.info sshd-session[299]: Failed password for root from 203.0.113.39 port 36322 ssh2
+Dec 20 01:33:33 srv01 auth.info sshd-session[299]: Connection closed by authenticating user root 203.0.113.39 port 36322 [preauth]
+Dec 20 01:33:33 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.39]:36338 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:33 srv01 auth.info sshd[21]: drop connection #0 from [203.0.113.39]:36346 on [203.0.113.2]:22 penalty: failed authentication
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2223 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2223 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2222 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 2222 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 22 on 0.0.0.0 failed: Address in use.
+Dec 20 01:33:35 srv01 auth.err sshd[319]: error: Bind to port 22 on :: failed: Address in use.
+Dec 20 01:33:35 srv01 auth.crit sshd[319]: fatal: Cannot bind any address.
+Dec 20 01:33:35 srv01 auth.err sshd: Unable to load host key: /etc/ssh/nonexistent_key
+Dec 20 01:33:35 srv01 auth.err sshd: sshd: no hostkeys available -- exiting.
+Dec 20 01:33:35 srv01 auth.err sshd: /tmp/typo.conf: line 3: Bad configuration option: PasswordAuthentification
+Dec 20 01:33:35 srv01 auth.err sshd: /tmp/typo.conf: terminating, 1 bad configuration options

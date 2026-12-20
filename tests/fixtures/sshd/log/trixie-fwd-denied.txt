@@ -1,0 +1,8 @@
+2026-12-20T01:26:22.063283+00:00 srv01 sshd-session[248]: Accepted publickey for pw from 203.0.113.32 port 57860 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:22.064010+00:00 srv01 sshd-session[248]: pam_unix(sshd:session): session opened for user pw(uid=1001) by pw(uid=0)
+2026-12-20T01:26:22.064163+00:00 srv01 sshd-session[248]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:22.065689+00:00 srv01 sshd-session[248]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:23.990849+00:00 srv01 sshd-session[255]: refused local port forward: originator 127.0.0.1 port 41758, target web.example.test port 80
+2026-12-20T01:26:24.993848+00:00 srv01 sshd-session[255]: Received disconnect from 203.0.113.32 port 57860:11: disconnected by user
+2026-12-20T01:26:24.993896+00:00 srv01 sshd-session[255]: Disconnected from user pw 203.0.113.32 port 57860
+2026-12-20T01:26:24.996687+00:00 srv01 sshd-session[248]: pam_unix(sshd:session): session closed for user pw

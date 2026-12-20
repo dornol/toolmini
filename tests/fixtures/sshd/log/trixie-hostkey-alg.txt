@@ -1,0 +1,1 @@
+2026-12-20T01:26:15.176333+00:00 srv01 sshd-session[221]: Unable to negotiate with 203.0.113.29 port 49290: no matching host key type found. Their offer: rsa-sha2-512 [preauth]

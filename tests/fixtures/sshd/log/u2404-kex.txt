@@ -1,0 +1,1 @@
+2026-12-20T01:28:36.283881+00:00 srv01 sshd[226]: Unable to negotiate with 203.0.113.28 port 39892: no matching key exchange method found. Their offer: diffie-hellman-group14-sha256,ext-info-c,kex-strict-c-v00@openssh.com [preauth]

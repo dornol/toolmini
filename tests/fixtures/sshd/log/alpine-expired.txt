@@ -1,0 +1,3 @@
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: Account expired has expired
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: User expired not allowed because account is locked
+Dec 20 01:32:55 srv01 auth.info sshd-session[168]: Connection closed by invalid user expired 203.0.113.26 port 58434 [preauth]

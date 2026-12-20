@@ -1,0 +1,6 @@
+2026-12-20T01:27:52.510286+00:00 srv01 sshd[49]: Accepted password for pw from 203.0.113.12 port 57808 ssh2
+2026-12-20T01:27:52.511112+00:00 srv01 sshd[49]: pam_unix(sshd:session): session opened for user pw(uid=1002) by pw(uid=0)
+2026-12-20T01:27:52.511250+00:00 srv01 sshd[49]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:27:52.557776+00:00 srv01 sshd[60]: Received disconnect from 203.0.113.12 port 57808:11: disconnected by user
+2026-12-20T01:27:52.557832+00:00 srv01 sshd[60]: Disconnected from user pw 203.0.113.12 port 57808
+2026-12-20T01:27:52.558016+00:00 srv01 sshd[49]: pam_unix(sshd:session): session closed for user pw

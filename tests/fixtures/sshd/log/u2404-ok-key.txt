@@ -1,0 +1,6 @@
+2026-12-20T01:27:50.148273+00:00 srv01 sshd[29]: Accepted publickey for app from 203.0.113.11 port 59700 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:27:50.149037+00:00 srv01 sshd[29]: pam_unix(sshd:session): session opened for user app(uid=1001) by app(uid=0)
+2026-12-20T01:27:50.149193+00:00 srv01 sshd[29]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:27:50.195953+00:00 srv01 sshd[40]: Received disconnect from 203.0.113.11 port 59700:11: disconnected by user
+2026-12-20T01:27:50.196033+00:00 srv01 sshd[40]: Disconnected from user app 203.0.113.11 port 59700
+2026-12-20T01:27:50.196347+00:00 srv01 sshd[29]: pam_unix(sshd:session): session closed for user app

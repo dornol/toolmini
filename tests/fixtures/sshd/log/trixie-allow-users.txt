@@ -1,0 +1,2 @@
+2026-12-20T01:25:54.466631+00:00 srv01 sshd-session[126]: User pw from 203.0.113.20 not allowed because not listed in AllowUsers
+2026-12-20T01:25:54.475203+00:00 srv01 sshd-session[126]: Connection closed by invalid user pw 203.0.113.20 port 53556 [preauth]

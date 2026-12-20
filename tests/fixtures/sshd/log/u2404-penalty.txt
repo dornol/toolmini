@@ -1,0 +1,8 @@
+2026-12-20T01:28:58.265233+00:00 srv01 sshd[309]: Connection closed by authenticating user app 203.0.113.35 port 45932 [preauth]
+2026-12-20T01:28:58.328530+00:00 srv01 sshd[311]: Connection closed by authenticating user app 203.0.113.35 port 45934 [preauth]
+2026-12-20T01:28:58.389098+00:00 srv01 sshd[313]: Connection closed by authenticating user app 203.0.113.35 port 45936 [preauth]
+2026-12-20T01:28:58.450071+00:00 srv01 sshd[315]: Connection closed by authenticating user app 203.0.113.35 port 45940 [preauth]
+2026-12-20T01:28:58.511327+00:00 srv01 sshd[317]: Connection closed by authenticating user app 203.0.113.35 port 45946 [preauth]
+2026-12-20T01:28:58.572421+00:00 srv01 sshd[319]: Connection closed by authenticating user app 203.0.113.35 port 45950 [preauth]
+2026-12-20T01:28:58.635008+00:00 srv01 sshd[321]: Connection closed by authenticating user app 203.0.113.35 port 45962 [preauth]
+2026-12-20T01:28:58.695366+00:00 srv01 sshd[323]: Connection closed by authenticating user app 203.0.113.35 port 45974 [preauth]

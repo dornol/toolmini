@@ -1,0 +1,1 @@
+Dec 20 01:30:22 srv01 sshd-session[82]: Connection closed by authenticating user app 203.0.113.16 port 56752 [preauth]

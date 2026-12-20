@@ -1,0 +1,2 @@
+Dec 20 01:30:45 srv01 sshd-session[175]: pam_unix(sshd:account): account expired has expired (account expired)
+Dec 20 01:30:45 srv01 sshd-session[175]: fatal: Access denied for user expired by PAM account configuration [preauth]

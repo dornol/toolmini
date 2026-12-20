@@ -1,0 +1,6 @@
+Dec 20 01:30:43 srv01 sshd-session[163]: Accepted publickey for locked from 203.0.113.25 port 52204 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+Dec 20 01:30:43 srv01 sshd-session[163]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+Dec 20 01:30:43 srv01 sshd-session[163]: pam_unix(sshd:session): session opened for user locked(uid=1007) by locked(uid=0)
+Dec 20 01:30:43 srv01 sshd-session[166]: Received disconnect from 203.0.113.25 port 52204:11: disconnected by user
+Dec 20 01:30:43 srv01 sshd-session[166]: Disconnected from user locked 203.0.113.25 port 52204
+Dec 20 01:30:43 srv01 sshd-session[163]: pam_unix(sshd:session): session closed for user locked

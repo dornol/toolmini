@@ -1,0 +1,2 @@
+2026-12-20T01:28:55.938325+00:00 srv01 sshd[300]: banner exchange: Connection from 203.0.113.34 port 54910: invalid format
+2026-12-20T01:28:55.941083+00:00 srv01 sshd[301]: Connection closed by 203.0.113.34 port 54922

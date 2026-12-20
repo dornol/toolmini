@@ -1,0 +1,8 @@
+2026-12-20T01:26:27.331494+00:00 srv01 sshd-session[263]: Accepted publickey for app from 203.0.113.33 port 39540 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:27.332191+00:00 srv01 sshd-session[263]: pam_unix(sshd:session): session opened for user app(uid=1000) by app(uid=0)
+2026-12-20T01:26:27.332325+00:00 srv01 sshd-session[263]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:27.333862+00:00 srv01 sshd-session[263]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:29.267780+00:00 srv01 sshd-session[270]: Received request from 203.0.113.33 port 39540 to connect to host db.example.test port 5432, but the request was denied.
+2026-12-20T01:26:30.275188+00:00 srv01 sshd-session[270]: Received disconnect from 203.0.113.33 port 39540:11: disconnected by user
+2026-12-20T01:26:30.275301+00:00 srv01 sshd-session[270]: Disconnected from user app 203.0.113.33 port 39540
+2026-12-20T01:26:30.276621+00:00 srv01 sshd-session[263]: pam_unix(sshd:session): session closed for user app

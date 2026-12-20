@@ -1,0 +1,2 @@
+2026-12-20T01:25:47.473810+00:00 srv01 sshd-session[99]: Failed publickey for app from 203.0.113.17 port 33098 ssh2: ED25519 SHA256:ZGdor5TfY7S8KNvoC71a1nEPim6rbhIeqKLjdx2wDXk
+2026-12-20T01:25:47.479036+00:00 srv01 sshd-session[99]: Connection closed by authenticating user app 203.0.113.17 port 33098 [preauth]

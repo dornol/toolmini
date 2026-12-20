@@ -1,0 +1,7 @@
+2026-12-20T01:26:06.032661+00:00 srv01 sshd-session[171]: Accepted publickey for locked from 203.0.113.25 port 57272 ssh2: ED25519 SHA256:FS8JaMN28j6T7YYP1ARW6BvkTtUDuMddL6focDfD4F8
+2026-12-20T01:26:06.033342+00:00 srv01 sshd-session[171]: pam_unix(sshd:session): session opened for user locked(uid=1007) by locked(uid=0)
+2026-12-20T01:26:06.033472+00:00 srv01 sshd-session[171]: pam_systemd(sshd:session): Failed to connect to system bus: No such file or directory
+2026-12-20T01:26:06.034933+00:00 srv01 sshd-session[171]: pam_env(sshd:session): Unable to open env file: /etc/default/locale
+2026-12-20T01:26:06.036298+00:00 srv01 sshd-session[178]: Received disconnect from 203.0.113.25 port 57272:11: disconnected by user
+2026-12-20T01:26:06.036375+00:00 srv01 sshd-session[178]: Disconnected from user locked 203.0.113.25 port 57272
+2026-12-20T01:26:06.036707+00:00 srv01 sshd-session[171]: pam_unix(sshd:session): session closed for user locked
