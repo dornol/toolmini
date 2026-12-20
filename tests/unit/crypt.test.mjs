@@ -30,7 +30,7 @@ it('실제 도구가 만든 해시 136개: 형식 알아보기·맞는 비밀번
 		n++;
 	}
 	assert.ok(n >= 120, String(n));
-});
+}, 120000); // bcrypt·scrypt·argon2 를 136개 검증: 로컬 10초, CI 러너에서 30초를 넘기도 함
 
 it('같은 salt·설정이면 실제 도구와 같은 해시 (openssl·crypt(3)·argon2-cffi·hashlib scrypt·Django PBKDF2)', async () => {
 	let n = 0;
