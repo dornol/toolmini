@@ -190,7 +190,7 @@
 				{#if decoded.tokens.length}
 					<div class="flex flex-wrap gap-1" id="conv-tokens">
 						{#each decoded.tokens.slice(0, 200) as t, i (i)}
-							<span class="badge badge-sm {t.error ? 'badge-error' : 'badge-ghost'} font-mono" title={t.error ?? ''}>{t.src} → {t.cp !== undefined ? A.codeLabel(t.cp) : '?'}</span>
+							<span class="badge badge-sm {t.error ? 'badge-error' : 'badge-ghost'} font-mono" title={t.error ?? t.note ?? ''}>{t.src} → {t.cp !== undefined ? A.codeLabel(t.cp) : '?'}</span>
 						{/each}
 					</div>
 				{/if}

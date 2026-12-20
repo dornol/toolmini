@@ -1,0 +1,290 @@
+{
+ "chromium": {
+  "version": "161.0.8219.4",
+  "cases": {
+   "crop-fractional": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-cw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-ccw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "flip-h": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 49.428
+   },
+   "flip-v": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 61.758
+   },
+   "rotate-crop-flip": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "redact": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 3.392
+   },
+   "mosaic": {
+    "max": 1,
+    "mean": 0.005,
+    "alphaNot255": 0,
+    "meanFromSource": 13.582
+   },
+   "blur-inside": {
+    "max": 3,
+    "mean": 0.034,
+    "alphaNot255": 0,
+    "meanFromSource": 2.602
+   },
+   "blur-edge": {
+    "max": 27,
+    "mean": 0.503,
+    "alphaNot255": 0,
+    "meanFromSource": 4.832
+   },
+   "brightness": {
+    "max": 1,
+    "mean": 0.064,
+    "alphaNot255": 0,
+    "meanFromSource": 31.088
+   },
+   "contrast": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 19.527
+   },
+   "saturate": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 22.261
+   },
+   "grayscale": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 37.116
+   },
+   "adjust-all": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 20.142
+   }
+  },
+  "ctxFilter": true
+ },
+ "firefox": {
+  "version": "162.0.1",
+  "cases": {
+   "crop-fractional": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-cw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-ccw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "flip-h": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 49.428
+   },
+   "flip-v": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 61.758
+   },
+   "rotate-crop-flip": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "redact": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 3.392
+   },
+   "mosaic": {
+    "max": 1,
+    "mean": 0.005,
+    "alphaNot255": 0,
+    "meanFromSource": 13.582
+   },
+   "blur-inside": {
+    "max": 3,
+    "mean": 0.034,
+    "alphaNot255": 0,
+    "meanFromSource": 2.602
+   },
+   "blur-edge": {
+    "max": 27,
+    "mean": 0.503,
+    "alphaNot255": 0,
+    "meanFromSource": 4.832
+   },
+   "brightness": {
+    "max": 1,
+    "mean": 0.064,
+    "alphaNot255": 0,
+    "meanFromSource": 31.088
+   },
+   "contrast": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 19.527
+   },
+   "saturate": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 22.261
+   },
+   "grayscale": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 37.116
+   },
+   "adjust-all": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 20.142
+   }
+  },
+  "ctxFilter": true
+ },
+ "webkit": {
+  "version": "27.2",
+  "cases": {
+   "crop-fractional": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-cw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "rotate-ccw": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "flip-h": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 49.428
+   },
+   "flip-v": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 61.758
+   },
+   "rotate-crop-flip": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 0
+   },
+   "redact": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 3.392
+   },
+   "mosaic": {
+    "max": 1,
+    "mean": 0.005,
+    "alphaNot255": 0,
+    "meanFromSource": 13.582
+   },
+   "blur-inside": {
+    "max": 3,
+    "mean": 0.034,
+    "alphaNot255": 0,
+    "meanFromSource": 2.602
+   },
+   "blur-edge": {
+    "max": 27,
+    "mean": 0.503,
+    "alphaNot255": 0,
+    "meanFromSource": 4.832
+   },
+   "brightness": {
+    "max": 1,
+    "mean": 0.064,
+    "alphaNot255": 0,
+    "meanFromSource": 31.088
+   },
+   "contrast": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 19.527
+   },
+   "saturate": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 22.261
+   },
+   "grayscale": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 37.116
+   },
+   "adjust-all": {
+    "max": 0,
+    "mean": 0,
+    "alphaNot255": 0,
+    "meanFromSource": 20.142
+   }
+  },
+  "ctxFilter": false
+ }
+}

@@ -1,13 +1,8 @@
 <script lang="ts">
 	import CopyButton from '#lib/CopyButton.svelte';
+	import * as P from '#lib/password.js';
 
-	const SETS = {
-		upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-		lower: 'abcdefghijklmnopqrstuvwxyz',
-		digits: '0123456789'
-	};
-	const DEFAULT_SYMBOLS = '!@#$%^&*()-_=+[]{};:,.?/~';
-	const AMBIGUOUS = new Set('0O1lI|`\'"');
+	const DEFAULT_SYMBOLS = P.DEFAULT_SYMBOLS;
 
 	let length = $state(20);
 	let count = $state(5);
@@ -20,49 +15,11 @@
 	let list = $state<string[]>([]);
 
 	/** 활성화된 문자 그룹 (각 그룹에서 최소 1자 보장) */
-	let groups = $derived.by(() => {
-		const raw = [
-			useUpper && SETS.upper,
-			useLower && SETS.lower,
-			useDigits && SETS.digits,
-			useSymbols && symbols
-		].filter((g): g is string => !!g);
-		return raw
-			.map((g) => [...new Set(g)].filter((c) => !(noAmbiguous && AMBIGUOUS.has(c))).join(''))
-			.filter((g) => g.length > 0);
-	});
-	let pool = $derived([...new Set(groups.join(''))].join(''));
+	let groups = $derived(P.groupsFor({ upper: useUpper, lower: useLower, digits: useDigits, symbols: useSymbols && symbols, noAmbiguous }));
+	let pool = $derived(P.poolOf(groups));
 	let len = $derived(Math.min(Math.max(Number(length) || 0, 4), 256));
-	let entropy = $derived(pool.length > 1 ? len * Math.log2(pool.length) : 0);
-	let strength = $derived(
-		entropy < 40
-			? { label: '약함', cls: 'progress-error', pct: 25 }
-			: entropy < 60
-				? { label: '보통', cls: 'progress-warning', pct: 50 }
-				: entropy < 100
-					? { label: '강함', cls: 'progress-success', pct: 75 }
-					: { label: '매우 강함', cls: 'progress-success', pct: 100 }
-	);
-
-	/** 0 ≤ n < max 균등 난수 (rejection sampling으로 modulo bias 제거) */
-	function randomInt(max: number): number {
-		const limit = Math.floor(0x1_0000_0000 / max) * max;
-		const buf = new Uint32Array(1);
-		do crypto.getRandomValues(buf);
-		while (buf[0] >= limit);
-		return buf[0] % max;
-	}
-
-	function generateOne(): string {
-		// 각 그룹에서 1자씩 먼저 뽑고 나머지는 전체 풀에서 → 셔플
-		const chars = groups.slice(0, len).map((g) => g[randomInt(g.length)]);
-		while (chars.length < len) chars.push(pool[randomInt(pool.length)]);
-		for (let i = chars.length - 1; i > 0; i--) {
-			const j = randomInt(i + 1);
-			[chars[i], chars[j]] = [chars[j], chars[i]];
-		}
-		return chars.join('');
-	}
+	let entropy = $derived(pool.length > 1 ? P.entropyBits(groups, len) : 0);
+	let strength = $derived(P.strength(entropy));
 
 	function generate() {
 		if (pool.length < 2) {
@@ -70,7 +27,7 @@
 			return;
 		}
 		const n = Math.min(Math.max(Number(count) || 1, 1), 100);
-		list = Array.from({ length: n }, generateOne);
+		list = Array.from({ length: n }, () => P.generate(groups, len));
 	}
 
 	// 옵션이 바뀌면 즉시 다시 생성

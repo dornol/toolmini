@@ -157,6 +157,8 @@ function units(s: string, unit: Unit): number[] {
 	if (unit === 'utf16') return Array.from({ length: s.length }, (_, i) => s.charCodeAt(i));
 	return [...s].map((c) => c.codePointAt(0)!);
 }
+const SHORT_ESC: Record<string, number> = { n: 10, r: 13, t: 9, v: 11, f: 12, a: 7, b: 8, e: 27, '"': 34, "'": 39, '\\': 92 };
+const JAVA_SHORT: Record<number, string> = { 0x0a: '\\n', 0x0d: '\\r', 0x22: '\\"', 0x5c: '\\\\' };
 const hx = (n: number, w = 2) => n.toString(16).toUpperCase().padStart(w, '0');
 const join = (xs: number[], f: (n: number) => string, sep = ' ') => xs.map(f).join(sep);
 
@@ -167,33 +169,46 @@ export const FORMATS: Fmt[] = [
 	{ key: 'oct', label: '8진수', units: ['cp', 'utf8', 'utf16'], fn: (s, u) => join(units(s, u), (n) => n.toString(8)) },
 	{ key: 'bin', label: '2진수', units: ['cp', 'utf8', 'utf16'], fn: (s, u) => join(units(s, u), (n) => n.toString(2).padStart(u === 'utf8' ? 8 : n > 0xff ? 16 : 8, '0')) },
 	{ key: 'U+', label: 'U+ 코드포인트', units: ['cp'], fn: (s) => join(units(s, 'cp'), (n) => 'U+' + hx(n, 4)) },
-	{ key: '\\u', label: 'Java · JS \\u', units: ['utf16'], fn: (s) => join(units(s, 'utf16'), (n) => '\\u' + hx(n, 4).toLowerCase(), '') },
+	// Java 는 소스를 읽기 전에 \u 부터 풀므로 따옴표·역슬래시·줄바꿈은 \u 로 쓰면 컴파일이 안 된다: 짧은 이스케이프로 (JS 도 같음)
+	{ key: '\\u', label: 'Java · JS \\u', units: ['utf16'], fn: (s) => join(units(s, 'utf16'), (n) => JAVA_SHORT[n] ?? '\\u' + hx(n, 4).toLowerCase(), '') },
 	{ key: '\\u{}', label: 'JS \\u{…} · Rust', units: ['cp'], fn: (s) => join(units(s, 'cp'), (n) => `\\u{${hx(n, 1).toLowerCase()}}`, '') },
 	{ key: '\\U', label: 'Python \\U', units: ['cp'], fn: (s) => join(units(s, 'cp'), (n) => (n > 0xffff ? '\\U' + hx(n, 8).toLowerCase() : n > 0xff ? '\\u' + hx(n, 4).toLowerCase() : n < 0x20 || n > 0x7e ? '\\x' + hx(n).toLowerCase() : n === 0x5c || n === 0x27 || n === 0x22 ? '\\' + String.fromCharCode(n) : String.fromCharCode(n)), '') },
 	{ key: '\\x', label: 'C · Python 바이트 \\x', units: ['utf8'], fn: (s) => join(units(s, 'utf8'), (n) => '\\x' + hx(n).toLowerCase(), '') },
 	{ key: '%', label: '퍼센트 인코딩', units: ['utf8'], fn: (s) => join(units(s, 'utf8'), (n) => '%' + hx(n), '') },
 	{ key: '&#', label: 'HTML 10진 &#…;', units: ['cp'], fn: (s) => join(units(s, 'cp'), (n) => `&#${n};`, ''), note: htmlNote },
 	{ key: '&#x', label: 'HTML 16진 &#x…;', units: ['cp'], fn: (s) => join(units(s, 'cp'), (n) => `&#x${hx(n, 1)};`, ''), note: htmlNote },
-	{ key: 'css', label: 'CSS content', units: ['cp'], fn: (s) => '"' + join(units(s, 'cp'), (n) => '\\' + hx(n, 1).toLowerCase() + ' ', '').trimEnd() + '"' }
+	{ key: 'css', label: 'CSS content', units: ['cp'], fn: (s) => '"' + join(units(s, 'cp'), (n) => '\\' + hx(n, 1).toLowerCase() + ' ', '').trimEnd() + '"', note: (s) => (s.includes('\0') ? 'CSS 는 \\0 을 U+FFFD 로 읽습니다' : null) }
 ];
 
 // ── 코드 → 문자 ──
 
-export type Decoded = { text: string; tokens: { src: string; cp?: number; bytes?: number[]; error?: string }[]; error?: string };
+export type Decoded = { text: string; tokens: { src: string; cp?: number; bytes?: number[]; error?: string; note?: string }[]; error?: string };
 
-/** 섞여 있어도 되는 표기들을 차례로 읽는다. 숫자만 있으면 base 진법의 코드포인트(또는 bytes 면 UTF-8 바이트) */
+/** 섞여 있어도 되는 표기들을 차례로 읽는다. 숫자만 있으면 base 진법의 코드포인트(또는 bytes 면 UTF-8 바이트).
+ * \ooo 8진은 C·git(core.quotepath)처럼 UTF-8 바이트로 읽는다 ("\355\225\234" → 한) */
 export function decode(input: string, opts: { base: 10 | 16 | 8 | 2; bytes: boolean } = { base: 10, bytes: false }): Decoded {
 	const tokens: Decoded['tokens'] = [];
 	const re =
-		/U\+([0-9a-f]{1,6})|\\u\{([0-9a-f]{1,6})\}|\\U([0-9a-f]{8})|\\u([0-9a-f]{4})|\\x\{?([0-9a-f]{1,2})\}?|%([0-9a-f]{2})|&#x([0-9a-f]+);?|&#(\d+);?|&([a-z][a-z0-9]*);|0x([0-9a-f]+)|0b([01]+)|\\([0-7]{1,3})|([0-9a-f]+)/giy;
+		/U\+([0-9a-f]{1,6})|\\u\{([0-9a-f]{1,6})\}|\\U([0-9a-f]{8})|\\u([0-9a-f]{4})|\\x\{?([0-9a-f]{1,2})\}?|%([0-9a-f]{2})|&#x([0-9a-f]+);?|&#(\d+);?|&([a-z][a-z0-9]*);|0x([0-9a-f]+)|0b([01]+)|\\([0-7]{1,3})|\\([nrtvfabe"'\\])|([0-9a-f]+)/giy;
 	let pending: number[] = []; // UTF-8 바이트 모으기
+	let pendingAllX = true; // 모은 바이트가 모두 \x 에서 왔는지 (% 는 언제나 바이트)
 	let surrogate: number | null = null;
 	let text = '';
 	const flushBytes = () => {
 		if (!pending.length) return;
 		const bytes = pending;
+		const allX = pendingAllX;
 		pending = [];
+		pendingAllX = true;
 		const s = new TextDecoder('utf-8', { fatal: false }).decode(new Uint8Array(bytes));
+		// UTF-8 이 아닌 \x 는 Python·JS 문자열의 \xe9 (= U+00E9) 로: 바이트마다 코드포인트
+		if (s.includes('�') && allX && !bytes.some((b, i) => b === 0xef && bytes[i + 1] === 0xbf && bytes[i + 2] === 0xbd)) {
+			for (const b of bytes) {
+				text += String.fromCharCode(b);
+				tokens.push({ src: '\\x' + hx(b).toLowerCase(), cp: b, note: 'UTF-8 이 아니라 Python·JS 문자열의 \\x(코드포인트)로 읽음' });
+			}
+			return;
+		}
 		text += s;
 		tokens.push({ src: bytes.map((b) => hx(b)).join(' '), bytes, cp: s.codePointAt(0), error: s.includes('�') ? '올바른 UTF-8 이 아님' : undefined });
 	};
@@ -234,26 +249,37 @@ export function decode(input: string, opts: { base: 10 | 16 | 8 | 2; bytes: bool
 		const m = re.exec(input);
 		if (!m) return { text, tokens, error: `${i + 1}번째 글자 "${input.slice(i, i + 12)}" 를 읽을 수 없습니다` };
 		i = re.lastIndex;
-		const [src, up, ub, bigU, u4, bx, pct, ex, ed, name, h0x, b0b, oct, plain] = m;
+		const [src, up, ub, bigU, u4, bx, pct, ex, ed, name, h0x, b0b, oct, short, plain] = m;
 		if (up) pushCp(parseInt(up, 16), src);
 		else if (ub) pushCp(parseInt(ub, 16), src);
 		else if (bigU) pushCp(parseInt(bigU, 16), src);
 		else if (u4) pushCp(parseInt(u4, 16), src);
 		else if (bx) pending.push(parseInt(bx, 16));
-		else if (pct) pending.push(parseInt(pct, 16));
+		else if (short) pushCp(SHORT_ESC[short], src);
+		else if (oct) {
+			const n = parseInt(oct, 8);
+			if (n > 255) return { text, tokens, error: `\\${oct} 는 바이트(0–377)가 아닙니다` };
+			pending.push(n);
+			pendingAllX = false;
+		}
+		else if (pct) {
+			pending.push(parseInt(pct, 16));
+			pendingAllX = false;
+		}
 		else if (ex) pushCp(parseInt(ex, 16), src);
 		else if (ed) pushCp(parseInt(ed, 10), src);
 		else if (name) {
 			const cp = ENTITY_CP.get(name);
 			if (cp === undefined) return { text, tokens, error: `알 수 없는 HTML 엔티티 &${name};` };
 			pushCp(cp, src);
-		} else if (h0x || b0b || oct || plain) {
-			const n = h0x ? parseInt(h0x, 16) : b0b ? parseInt(b0b, 2) : oct ? parseInt(oct, 8) : parseInt(plain, opts.base);
+		} else if (h0x || b0b || plain) {
+			const n = h0x ? parseInt(h0x, 16) : b0b ? parseInt(b0b, 2) : parseInt(plain, opts.base);
 			if (Number.isNaN(n) || (plain && opts.base !== 16 && !new RegExp(`^[0-${Math.min(opts.base, 10) - 1}]+$`).test(plain)))
 				return { text, tokens, error: `"${src}" 는 ${opts.base}진수가 아닙니다` };
 			if (opts.bytes) {
 				if (n > 255) return { text, tokens, error: `${src} 는 바이트(0–255)가 아닙니다` };
 				pending.push(n);
+				pendingAllX = false;
 			} else pushCp(n, src);
 		}
 	}

@@ -10,6 +10,7 @@
  */
 import type { Column, ForeignKey, Table } from './ddl';
 import { camel, entityName, JAVA_KEYWORDS, javaIdent, KOTLIN_KEYWORDS, kotlinIdent, pascal } from './naming';
+import { isReserved, type ReservedDb } from './sql-reserved';
 
 export type EntityLang = 'kotlin' | 'java';
 export type EntityOptions = {
@@ -145,11 +146,10 @@ const UPDATED_NAME = /^(updated|modified|last_modified|last_updated|changed)_?(a
 const UUID_FN = /^(gen_random_uuid|uuid_generate_v[14]|newid|newsequentialid|uuid|sys_guid)\s*\(/i;
 const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
-/** MySQL·PostgreSQL·Oracle 에서 예약어라 따옴표 없이 쓰면 Hibernate 가 만든 SQL 이 깨지는 이름 */
-const SQL_RESERVED = new Set('add all alter and any as asc between both by case cast check column comment condition constraint create cross current current_date current_time current_timestamp current_user database date default delete desc describe distinct div drop else end except exists false fetch file for foreign from full grant group having in index inner insert intersect interval into is join key keys leading left level like limit lock match minus mode natural not null number of offset on option or order outer partition primary range rank read references release rename repeat replace require resource return revoke right row rows schema select session set share show size start table then to trailing trigger true union unique update usage use user using values when where window with'.split(' '));
-
 /** 예약어이거나 영문·숫자·_ 밖의 글자가 있으면 `이름` 으로 (Hibernate 가 DB 에 맞는 따옴표로 바꾼다) */
-const sqlName = (n: string) => (SQL_RESERVED.has(n.toLowerCase()) || !IDENT.test(n) ? '`' + n + '`' : n);
+// 예약어: 5개 DB(PostgreSQL·MySQL·MariaDB·SQL Server·Oracle)가 실제로 거부한 단어 (sql-reserved.ts)
+const ALL_DBS: ReservedDb[] = ['postgresql', 'mysql', 'mariadb', 'sqlserver', 'oracle'];
+const sqlName = (n: string) => (isReserved(n, ALL_DBS) || !IDENT.test(n) ? '`' + n + '`' : n);
 
 type Prop = {
 	field: string;

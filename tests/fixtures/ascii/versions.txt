@@ -1,0 +1,3 @@
+Python 3.13.18 tinycss2 1.4.0
+Java: openjdk version "21.0.13.1" 2026-11-17 LTS
+git version 2.47.2

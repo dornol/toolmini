@@ -1,6 +1,7 @@
 // CSV·엑셀(xlsx) 읽기와 변환. 외부 라이브러리 없이: xlsx 는 zip.ts 로 풀어 XML 몇 개만 읽는다.
 // 정답 확인: tests/fixtures/csv/make.sh (openpyxl·LibreOffice 가 쓴 xlsx 와 openpyxl 이 읽은 값, LibreOffice 가 내보낸 CSV)
 import { isZip, listEntries, readText, type ZipEntry } from './zip';
+import { isReserved, type ReservedDb } from './sql-reserved';
 
 export type CellType = 's' | 'n' | 'b' | 'd' | 'e' | 'f' | '';
 export type Table = {
@@ -368,49 +369,92 @@ export function toJson(t: Table, o: { header: boolean; infer: boolean }): string
 
 export type Dialect = 'mysql' | 'postgresql' | 'oracle' | 'sqlserver';
 const qid = (s: string, d: Dialect) => (d === 'mysql' ? `\`${s.replace(/`/g, '``')}\`` : d === 'sqlserver' ? `[${s.replace(/]/g, ']]')}]` : `"${s.replace(/"/g, '""')}"`);
-const plainId = (s: string) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(s);
-function sqlLit(v: string | number | boolean | null, d: Dialect, ty?: CellType): string {
+const RESERVED_IN: Record<Dialect, ReservedDb[]> = { mysql: ['mysql', 'mariadb'], postgresql: ['postgresql'], oracle: ['oracle'], sqlserver: ['sqlserver'] };
+/** 따옴표 없이 써도 되는 이름: 영문·숫자·_ 이고 그 DB 의 예약어(실제 DB 로 확인한 목록)가 아님 */
+const plainId = (s: string, d: Dialect) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(s) && !isReserved(s, RESERVED_IN[d]);
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const DATETIME_RE = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/;
+const validDate = (y: string, m: string, d: string) => {
+	const t = new Date(Date.UTC(+y, +m - 1, +d));
+	return t.getUTCFullYear() === +y && t.getUTCMonth() === +m - 1 && t.getUTCDate() === +d;
+};
+const isDate = (v: string) => {
+	const m = DATE_RE.exec(v);
+	return !!m && validDate(m[1], m[2], m[3]);
+};
+const isDateTime = (v: string) => {
+	const m = DATETIME_RE.exec(v);
+	return !!m && validDate(m[1], m[2], m[3]) && +m[4] < 24 && +m[5] < 60 && +(m[6] ?? 0) < 60;
+};
+/** 시각 열은 DB 마다 받는 꼴이 같도록 'YYYY-MM-DD HH:MM:SS' 로 (T·초 없음도) */
+const normDateTime = (v: string) => {
+	const m = DATETIME_RE.exec(v);
+	return m ? `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6] ?? '00'}` : v;
+};
+const utf8Len = (s: string) => new TextEncoder().encode(s).length;
+type ColType = { sql: string; kind: 'num' | 'bool' | 'date' | 'datetime' | 'str' | 'lob' };
+
+function sqlLit(v: string | number | boolean | null, d: Dialect, ty?: CellType, col?: ColType): string {
 	if (v === null) return 'NULL';
 	if (typeof v === 'number') return String(v);
 	if (typeof v === 'boolean') return d === 'postgresql' ? String(v).toUpperCase() : v ? '1' : '0';
-	let s = v.replace(/'/g, "''");
-	if (d === 'mysql') s = s.replace(/\\/g, '\\\\');
-	if (ty === 'd' && d === 'oracle') return /\d{2}:\d{2}/.test(v) ? `TIMESTAMP '${s}'` : `DATE '${s}'`;
-	return d === 'sqlserver' && /[^\x00-\x7f]/.test(v) ? `N'${s}'` : `'${s}'`;
+	if (col?.kind === 'datetime') v = normDateTime(v);
+	const esc = (x: string) => {
+		const q = x.replace(/'/g, "''");
+		return d === 'mysql' ? q.replace(/\\/g, '\\\\') : q;
+	};
+	// Oracle 은 글자를 NLS 날짜 형식으로 읽으므로 날짜 리터럴로 (엑셀 날짜 셀이든 CSV 의 글자든)
+	if (d === 'oracle' && (col?.kind === 'date' || col?.kind === 'datetime' || ty === 'd')) return /\d{2}:\d{2}/.test(v) ? `TIMESTAMP '${esc(v)}'` : `DATE '${esc(v)}'`;
+	// Oracle 문자열 리터럴은 4000바이트까지: 긴 글은 1000자(최대 4000바이트) 조각을 TO_CLOB 으로 이어 붙인다
+	if (d === 'oracle' && utf8Len(v) > 4000) {
+		const cps = [...v];
+		const parts: string[] = [];
+		for (let i = 0; i < cps.length; i += 1000) parts.push(`TO_CLOB('${esc(cps.slice(i, i + 1000).join(''))}')`);
+		return parts.join(' || ');
+	}
+	// SQL Server: ASCII 밖 글자는 N'' 이 아니면 ? 로, 4000자 넘는 글은 N'' 이 아니면 nvarchar(4000) 로 바뀌며 아무 말 없이 잘린다
+	return d === 'sqlserver' && (/[^\x00-\x7f]/.test(v) || v.length > 4000) ? `N'${esc(v)}'` : `'${esc(v)}'`;
 }
-export function columnTypes(t: Table, header: boolean, d: Dialect): string[] {
+function colTypes(t: Table, header: boolean, d: Dialect): ColType[] {
 	const hs = headers(t);
 	const rows = bodyRows(t, header);
-	return hs.map((_, c) => {
+	return hs.map((_, c): ColType => {
 		const vs = rows.map(({ r, ty }) => [r[c] ?? '', ty?.[c]] as const).filter(([v]) => v !== '');
 		const tv = vs.map(([v, ty]) => typed(v, ty));
-		if (!vs.length) return d === 'oracle' ? 'VARCHAR2(255)' : 'VARCHAR(255)';
-		if (tv.every((x) => typeof x === 'boolean')) return d === 'oracle' ? 'NUMBER(1)' : d === 'sqlserver' ? 'BIT' : 'BOOLEAN';
-		if (tv.every((x) => typeof x === 'number' && Number.isInteger(x))) return d === 'oracle' ? 'NUMBER(19)' : 'BIGINT';
+		if (!vs.length) return { sql: d === 'oracle' ? 'VARCHAR2(255)' : 'VARCHAR(255)', kind: 'str' };
+		if (tv.every((x) => typeof x === 'boolean')) return { sql: d === 'oracle' ? 'NUMBER(1)' : d === 'sqlserver' ? 'BIT' : 'BOOLEAN', kind: 'bool' };
+		if (tv.every((x) => typeof x === 'number' && Number.isInteger(x))) return { sql: d === 'oracle' ? 'NUMBER(19)' : 'BIGINT', kind: 'num' };
 		if (tv.every((x) => typeof x === 'number')) {
+			// 정수부 자릿수 + 소수 자릿수: 123456789012345 와 0.12345678901234 가 한 열이면 DECIMAL(29,14)
 			const scale = Math.max(...vs.map(([v]) => (v.split('.')[1] ?? '').length));
-			return d === 'oracle' ? `NUMBER(18,${scale})` : `DECIMAL(18,${scale})`;
+			const int = Math.max(1, ...vs.map(([v]) => v.replace(/^-/, '').split('.')[0].length));
+			const p = Math.max(18, int + scale);
+			return { sql: d === 'oracle' ? `NUMBER(${p},${scale})` : `DECIMAL(${p},${scale})`, kind: 'num' };
 		}
-		if (vs.every(([v]) => /^\d{4}-\d{2}-\d{2}$/.test(v))) return 'DATE';
-		if (vs.every(([v]) => /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(v))) return d === 'sqlserver' ? 'DATETIME2' : d === 'mysql' ? 'DATETIME' : 'TIMESTAMP';
+		if (vs.every(([v]) => isDate(v))) return { sql: 'DATE', kind: 'date' };
+		if (vs.every(([v]) => isDateTime(v))) return { sql: d === 'sqlserver' ? 'DATETIME2' : d === 'mysql' ? 'DATETIME' : 'TIMESTAMP', kind: 'datetime' };
 		const max = Math.max(...vs.map(([v]) => [...v].length));
+		const bytes = Math.max(...vs.map(([v]) => utf8Len(v)));
+		// 긴 글: Oracle VARCHAR2 는 4000바이트, SQL Server NVARCHAR 는 4000자까지
+		if (max > 4000 || (d === 'oracle' && bytes > 4000)) return { sql: d === 'oracle' ? 'CLOB' : d === 'sqlserver' ? 'NVARCHAR(MAX)' : d === 'mysql' ? (bytes > 65535 ? 'MEDIUMTEXT' : 'TEXT') : 'TEXT', kind: 'lob' };
 		const n = max <= 10 ? 10 : max <= 50 ? 50 : max <= 255 ? 255 : 4000;
-		return d === 'oracle' ? `VARCHAR2(${n} CHAR)` : d === 'sqlserver' ? `NVARCHAR(${n})` : `VARCHAR(${n})`;
+		return { sql: d === 'oracle' ? `VARCHAR2(${n} CHAR)` : d === 'sqlserver' ? `NVARCHAR(${n})` : `VARCHAR(${n})`, kind: 'str' };
 	});
 }
+export const columnTypes = (t: Table, header: boolean, d: Dialect): string[] => colTypes(t, header, d).map((c) => c.sql);
 export function toSql(t: Table, o: { header: boolean; table: string; dialect: Dialect; batch: number; create: boolean }): string {
 	const d = o.dialect;
 	const hs = headers(t);
-	const id = (s: string) => (plainId(s) && d !== 'mysql' ? s : qid(s, d));
+	// 예약어라 따옴표를 칠 때는 DB 가 따옴표 없는 이름을 접듯이 (Oracle 대문자, PostgreSQL 소문자): "ORDER" 는 Oracle 의 다른 열 이름들과 같은 꼴
+	const fold = (s: string) => (/^[A-Za-z_][A-Za-z0-9_]*$/.test(s) ? (d === 'oracle' ? s.toUpperCase() : d === 'postgresql' ? s.toLowerCase() : s) : s);
+	const id = (s: string) => (d === 'mysql' ? qid(s, d) : plainId(s, d) ? s : qid(fold(s), d));
 	const tname = o.table.split('.').map(id).join('.');
 	const cols = hs.map(id).join(', ');
 	const kinds = columnKinds(t, o.header);
-	const rows = bodyRows(t, o.header).map(({ r, ty }) => `(${hs.map((_, i) => sqlLit(cellValue(r[i] ?? '', ty?.[i], kinds[i]), d, ty?.[i])).join(', ')})`);
+	const ts = colTypes(t, o.header, d);
+	const rows = bodyRows(t, o.header).map(({ r, ty }) => `(${hs.map((_, i) => sqlLit(cellValue(r[i] ?? '', ty?.[i], kinds[i]), d, ty?.[i], ts[i])).join(', ')})`);
 	const out: string[] = [];
-	if (o.create) {
-		const ts = columnTypes(t, o.header, d);
-		out.push(`CREATE TABLE ${tname} (\n${hs.map((h, i) => `  ${id(h)} ${ts[i]}`).join(',\n')}\n);`);
-	}
+	if (o.create) out.push(`CREATE TABLE ${tname} (\n${hs.map((h, i) => `  ${id(h)} ${ts[i].sql}`).join(',\n')}\n);`);
 	// Oracle(23ai 전)은 여러 줄 VALUES 가 안 되므로 한 줄씩
 	const size = d === 'oracle' ? 1 : Math.max(1, o.batch);
 	for (let i = 0; i < rows.length; i += size) {
@@ -421,8 +465,11 @@ export function toSql(t: Table, o: { header: boolean; table: string; dialect: Di
 }
 
 export function toMarkdown(t: Table, header: boolean): string {
-	const esc = (s: string) => s.replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
-	const hs = header ? headers(t) : headers({ ...t, rows: [[]] });
+	// 보이는 글자가 원래 값과 같도록: 칸을 끊는 | 와 강조·코드·링크·HTML·엔티티가 되는 기호를 \ 로, 줄바꿈은 <br>
+	const esc = (s: string) => s.replace(/[\\`*_[\]<>&~|]/g, '\\$&').replace(/\r\n|\r|\n/g, '<br>');
+	const width = Math.max(0, ...t.rows.map((r) => r.length));
+	// GFM 표는 머리글 줄이 있어야 하므로, 머리글이 없으면 A, B, C…
+	const hs = header ? headers(t) : Array.from({ length: width }, (_, i) => colName(i));
 	const rows = bodyRows(t, header);
 	const num = hs.map((_, c) => rows.length > 0 && rows.every(({ r }) => r[c] === '' || /^-?(0|[1-9][\d,]*)(\.\d+)?%?$/.test(r[c] ?? '')));
 	return [`| ${hs.map(esc).join(' | ')} |`, `| ${num.map((n) => (n ? '---:' : '---')).join(' | ')} |`, ...rows.map(({ r }) => `| ${hs.map((_, i) => esc(r[i] ?? '')).join(' | ')} |`)].join('\n');
@@ -433,6 +480,8 @@ export function toCsv(t: Table, o: { delimiter: string; header: boolean; keepZer
 	const q = (v: string, isHeader: boolean) => {
 		// 엑셀에서 열어도 앞자리 0·긴 숫자가 그대로 보이도록 ="00123"
 		if (o.keepZeros && !isHeader && (/^0\d+$/.test(v) || /^\d{16,}$/.test(v))) return `="${v}"`;
+		// 같은 엑셀용 설정에서 = + - @ 로 시작하는 글자(숫자 아님)는 수식으로 계산되므로 글자를 돌려주는 수식으로 (="=1+1")
+		if (o.keepZeros && !isHeader && /^[=+\-@]/.test(v) && !/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)) return `"=""${v.replace(/"/g, '""""')}"""`;
 		return v.includes(o.delimiter) || /["\r\n]/.test(v) || /^\s|\s$/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 	};
 	return rows.map((r, i) => r.map((v) => q(v, o.header && i === 0)).join(o.delimiter)).join(o.crlf ? '\r\n' : '\n') + (o.crlf ? '\r\n' : '\n');

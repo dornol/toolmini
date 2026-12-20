@@ -1,0 +1,515 @@
+{
+ "header-param-became-required": [
+  {
+   "id": "request-parameter-became-required",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "op-added": [
+  {
+   "id": "endpoint-added",
+   "level": 1,
+   "operation": "PUT",
+   "path": "/items/{id}"
+  }
+ ],
+ "op-deprecated": [
+  {
+   "id": "endpoint-deprecated",
+   "level": 1,
+   "operation": "DELETE",
+   "path": "/items/{id}"
+  }
+ ],
+ "op-deprecated-then-removed": [
+  {
+   "id": "api-removed-with-deprecation",
+   "level": 1,
+   "operation": "DELETE",
+   "path": "/items/{id}"
+  }
+ ],
+ "op-removed": [
+  {
+   "id": "api-removed-without-deprecation",
+   "level": 3,
+   "operation": "DELETE",
+   "path": "/items/{id}"
+  }
+ ],
+ "operation-id-changed": [
+  {
+   "id": "api-operation-id-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  }
+ ],
+ "path-param-renamed": [],
+ "path-removed": [
+  {
+   "id": "api-path-removed-without-deprecation",
+   "level": 3,
+   "operation": "DELETE",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "api-path-removed-without-deprecation",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  }
+ ],
+ "query-param-added-optional": [
+  {
+   "id": "new-optional-request-parameter",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-added-required": [
+  {
+   "id": "new-required-request-parameter",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-became-required": [
+  {
+   "id": "request-parameter-became-required",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-enum-value-added": [
+  {
+   "id": "request-parameter-enum-value-added",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-enum-value-removed": [
+  {
+   "id": "request-parameter-enum-value-removed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-format-widened": [
+  {
+   "id": "request-parameter-type-generalized",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-min-increased": [
+  {
+   "id": "request-parameter-min-increased",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-removed": [
+  {
+   "id": "request-parameter-removed",
+   "level": 2,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "query-param-type-changed": [
+  {
+   "id": "request-parameter-min-unset",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "request-parameter-type-generalized",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  }
+ ],
+ "request-body-became-optional": [
+  {
+   "id": "request-body-became-optional",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-enum-value-added": [
+  {
+   "id": "request-property-enum-value-added",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-enum-value-removed": [
+  {
+   "id": "request-property-enum-value-removed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-maxlength-decreased": [
+  {
+   "id": "request-property-max-length-decreased",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-maxlength-increased": [
+  {
+   "id": "request-property-max-length-increased",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-media-type-removed": [
+  {
+   "id": "request-body-media-type-added",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  },
+  {
+   "id": "request-body-media-type-removed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-minimum-increased": [
+  {
+   "id": "request-property-min-increased",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-optional-prop-added": [
+  {
+   "id": "new-optional-request-property",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-prop-became-optional": [
+  {
+   "id": "request-property-became-optional",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-prop-became-required": [
+  {
+   "id": "request-property-became-required",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-prop-removed": [
+  {
+   "id": "request-property-removed",
+   "level": 2,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-prop-type-changed": [
+  {
+   "id": "request-property-min-unset",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  },
+  {
+   "id": "request-property-type-changed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "request-required-prop-added": [
+  {
+   "id": "new-required-request-property",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-array-items-type-changed": [
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-became-nullable": [
+  {
+   "id": "response-property-became-nullable",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-became-nullable",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-became-nullable",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-code-added": [
+  {
+   "id": "response-non-success-status-added",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  }
+ ],
+ "response-code-removed": [
+  {
+   "id": "response-non-success-status-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  }
+ ],
+ "response-enum-value-added": [
+  {
+   "id": "response-property-enum-value-added",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-enum-value-added",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-enum-value-added",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-enum-value-removed": [
+  {
+   "id": "response-property-enum-value-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-enum-value-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-enum-value-removed",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-media-type-removed": [
+  {
+   "id": "response-media-type-added",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-media-type-removed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  }
+ ],
+ "response-prop-added": [
+  {
+   "id": "response-optional-property-added",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-optional-property-added",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-optional-property-added",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-prop-became-optional": [
+  {
+   "id": "response-property-became-optional",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-became-optional",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-became-optional",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-prop-format-widened": [
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-prop-removed-optional": [
+  {
+   "id": "response-optional-property-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-optional-property-removed",
+   "level": 1,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-optional-property-removed",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-prop-removed-required": [
+  {
+   "id": "response-required-property-removed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-required-property-removed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-required-property-removed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-prop-type-changed": [
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "response-property-type-changed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "response-success-code-changed": [
+  {
+   "id": "response-success-status-added",
+   "level": 1,
+   "operation": "POST",
+   "path": "/items"
+  },
+  {
+   "id": "response-success-status-removed",
+   "level": 3,
+   "operation": "POST",
+   "path": "/items"
+  }
+ ],
+ "security-added": [
+  {
+   "id": "api-security-anonymous-access-removed",
+   "level": 3,
+   "operation": "GET",
+   "path": "/items/{id}"
+  },
+  {
+   "id": "api-security-component-added",
+   "level": 1
+  }
+ ]
+}

@@ -6,6 +6,7 @@
  *   (가입자 번호 체계에서 쓰지 않는 형태), 이름·회사명은 음절 조합. 사업자등록번호는 체크섬만 맞춘 무작위 값
  */
 import { uuidString, ulidFromBytes } from './ids.js';
+import { isReserved } from './sql-reserved';
 
 // ── 난수 ──
 
@@ -356,15 +357,14 @@ export const DIALECTS: [Dialect, string][] = [['mysql', 'MySQL·MariaDB'], ['pos
 
 export function quoteIdent(name: string, d: Dialect, exact = false): string {
 	const simple = /^[a-z_][a-z0-9_]*$/i.test(name) && !exact;
-	if (simple && !RESERVED.has(name.toUpperCase())) return name;
+	// 어느 DB 로 바꿔 넣어도 되도록 5개 DB 중 하나라도 예약어면 따옴표 (실제 DB 로 확인한 목록, sql-reserved.ts)
+	if (simple && !isReserved(name, ['postgresql', 'mysql', 'mariadb', 'sqlserver', 'oracle'])) return name;
 	if (d === 'mysql') return '`' + name.replace(/`/g, '``') + '`';
 	if (d === 'sqlserver') return '[' + name.replace(/]/g, ']]') + ']';
 	// 따옴표로 감싸면 대소문자를 가린다: 따옴표 없이 만든 테이블과 맞도록 Oracle 은 대문자, PostgreSQL 은 소문자로
 	const n = simple ? (d === 'oracle' ? name.toUpperCase() : name.toLowerCase()) : name;
 	return '"' + n.replace(/"/g, '""') + '"';
 }
-/** 네 DB 중 어디서든 예약어라 컬럼 이름으로 쓰면 따옴표가 필요한 단어 */
-const RESERVED = new Set('ACCESS ADD ALL ALTER AND ANY AS ASC BETWEEN BY CASE CHECK COLUMN COMMENT CREATE CROSS CURRENT DATE DEFAULT DELETE DESC DISTINCT DROP ELSE END EXISTS FETCH FILE FOR FOREIGN FROM FULL GRANT GROUP HAVING IN INDEX INNER INSERT INTO IS JOIN KEY LEFT LEVEL LIKE LIMIT MODE NOT NULL NUMBER OF OFFSET ON OPTION OR ORDER OUTER PERCENT PRIMARY PUBLIC RANK REFERENCES RESOURCE RIGHT ROW ROWS SELECT SESSION SET SHARE SIZE TABLE THEN TO UID UNION UNIQUE UPDATE USER VALUES WHEN WHERE WITH'.split(' '));
 
 function sqlValue(c: Column, v: Value, d: Dialect): string {
 	if (v == null) return 'NULL';

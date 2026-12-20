@@ -126,7 +126,8 @@ function v2Schema(p: J): J {
 
 // ── 스키마 비교 ──
 
-type Dir = 'req' | 'res';
+/** param: 경로·query·헤더·쿠키 값 (글자로 오가므로 string 으로 넓히는 것은 문제없음) */
+type Dir = 'req' | 'res' | 'param';
 
 function typesOf(s: J): { types: string[]; nullable: boolean } {
 	let types: string[] = Array.isArray(s.type) ? s.type : s.type ? [s.type] : [];
@@ -196,10 +197,11 @@ function diffSchema(c: Ctx, dir: Dir, where: string, s0a: unknown, s0b: unknown,
 
 	const ta = typesOf(sa);
 	const tb = typesOf(sb);
-	const req = dir === 'req';
+	const req = dir !== 'res';
 	if (ta.types.length && tb.types.length && ta.types.join('|') !== tb.types.join('|')) {
-		// integer → number 는 요청에선 넓어지는 것 (응답이면 정수를 기대하던 클라이언트가 깨짐)
-		const widen = ta.types.join() === 'integer' && tb.types.join() === 'number';
+		// integer → number 는 요청에선 넓어지는 것 (응답이면 정수를 기대하던 클라이언트가 깨짐).
+		// 파라미터는 글자로 오가므로 무엇이든 → string 도 넓어지는 것 (JSON 본문은 3 과 "3" 이 달라 깨짐)
+		const widen = (ta.types.join() === 'integer' && tb.types.join() === 'number') || (dir === 'param' && tb.types.join() === 'string' && ['integer', 'number', 'boolean'].includes(ta.types.join()));
 		add(c, widen && req ? 'info' : 'breaking', where, `타입이 바뀜: ${ta.types.join('|')} → ${tb.types.join('|')}`);
 		return;
 	}
@@ -298,11 +300,12 @@ function diffContent(c: Ctx, dir: Dir, where: string, ma: Media, mb: Media) {
 	for (const [t, s] of ma) if (mb.has(t)) diffSchema(c, dir, where, s, mb.get(t));
 	if (left.length === 1 && right.length === 1) {
 		const generic = (t: string) => t === '*/*' || t === 'application/*';
-		if (!generic(left[0]) && !generic(right[0])) add(c, dir === 'req' ? 'breaking' : 'warning', where, `미디어 타입이 바뀜: ${left[0]} → ${right[0]}`);
+		// 응답도: application/json 을 기대(Accept)하던 클라이언트는 406 이나 해석 실패
+		if (!generic(left[0]) && !generic(right[0])) add(c, 'breaking', where, `미디어 타입이 바뀜: ${left[0]} → ${right[0]}`);
 		diffSchema(c, dir, where, ma.get(left[0]), mb.get(right[0]));
 		return;
 	}
-	for (const t of left) add(c, dir === 'req' ? 'breaking' : 'warning', where, `${t} 를 더는 ${dir === 'req' ? '받지' : '주지'} 않음`);
+	for (const t of left) add(c, 'breaking', where, `${t} 를 더는 ${dir === 'req' ? '받지' : '주지'} 않음`);
 	for (const t of right) add(c, 'info', where, `${t} 도 ${dir === 'req' ? '받음' : '줄 수 있음'}`);
 }
 
@@ -332,7 +335,7 @@ function diffOp(c: Ctx, a: Op, b: Op) {
 		if (!pa.required && pb.required) add(c, 'breaking', w, '필수가 됨');
 		if (pa.required && !pb.required) add(c, 'info', w, '선택이 됨');
 		if (!pa.deprecated && pb.deprecated) add(c, 'info', w, 'deprecated 가 됨');
-		diffSchema(c, 'req', w, pa.schema, pb.schema);
+		diffSchema(c, 'param', w, pa.schema, pb.schema);
 	}
 	for (const [k, pb] of b.params) {
 		if (a.params.has(k) || pb.in === 'path') continue;
@@ -350,6 +353,7 @@ function diffOp(c: Ctx, a: Op, b: Op) {
 	else if (a.body && !b.body) add(c, 'warning', '요청 본문', '본문을 더는 받지 않음');
 	else if (a.body && b.body) {
 		if (!a.body.required && b.body.required) add(c, 'breaking', '요청 본문', '본문이 필수가 됨');
+		if (a.body.required && !b.body.required) add(c, 'info', '요청 본문', '본문이 선택이 됨');
 		diffContent(c, 'req', '요청 본문', a.body.content, b.body.content);
 	}
 
