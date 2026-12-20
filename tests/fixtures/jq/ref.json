@@ -1,0 +1,1008 @@
+{
+ "jq-1.7": {
+  "bash": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): boom\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file (Unix shell quoting issues?) at <top-level>, line 1:\n.[ \njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  },
+  "dash": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): boom\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file (Unix shell quoting issues?) at <top-level>, line 1:\n.[ \njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  },
+  "zsh": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): boom\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file (Unix shell quoting issues?) at <top-level>, line 1:\n.[ \njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  }
+ },
+ "jq-1.8": {
+  "bash": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): startswith() requires string inputs\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file at <top-level>, line 1, column 2:\n    .[\n     ^\njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  },
+  "dash": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): startswith() requires string inputs\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file at <top-level>, line 1, column 2:\n    .[\n     ^\njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  },
+  "zsh": {
+   "backslash": {
+    "out": "a\\b\tc\n\n",
+    "err": "",
+    "code": 0
+   },
+   "bang": {
+    "out": "true\n",
+    "err": "",
+    "code": 0
+   },
+   "dash-filter": {
+    "out": "-1\n",
+    "err": "",
+    "code": 0
+   },
+   "dollar": {
+    "out": "\"$HOME `id` 76900\"\n",
+    "err": "",
+    "code": 0
+   },
+   "empty": {
+    "out": "",
+    "err": "",
+    "code": 0
+   },
+   "error": {
+    "out": "",
+    "err": "jq: error (at data.json:53): startswith() requires string inputs\n",
+    "code": 5
+   },
+   "example-0": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-1": {
+    "out": "{\n  \"id\": 1,\n  \"status\": \"PAID\",\n  \"price\": 12000,\n  \"qty\": 2,\n  \"customer\": {\n    \"name\": \"김민준\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": [\n    \"new\",\n    \"mobile\"\n  ]\n}\n{\n  \"id\": 3,\n  \"status\": \"PAID\",\n  \"price\": 8900,\n  \"qty\": 5,\n  \"customer\": {\n    \"name\": \"박지호\",\n    \"city\": \"서울특별시\"\n  },\n  \"tags\": []\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "example-10": {
+    "out": "[\n  \"0={\\\"id\\\":1,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":12000,\\\"qty\\\":2,\\\"customer\\\":{\\\"name\\\":\\\"김민준\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[\\\"new\\\",\\\"mobile\\\"]}\",\n  \"1={\\\"id\\\":2,\\\"status\\\":\\\"SHIPPED\\\",\\\"price\\\":35000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"이서연\\\",\\\"city\\\":\\\"부산광역시\\\"},\\\"tags\\\":[\\\"vip\\\"]}\",\n  \"2={\\\"id\\\":3,\\\"status\\\":\\\"PAID\\\",\\\"price\\\":8900,\\\"qty\\\":5,\\\"customer\\\":{\\\"name\\\":\\\"박지호\\\",\\\"city\\\":\\\"서울특별시\\\"},\\\"tags\\\":[]}\",\n  \"3={\\\"id\\\":4,\\\"status\\\":\\\"CANCEL\\\",\\\"price\\\":21000,\\\"qty\\\":1,\\\"customer\\\":{\\\"name\\\":\\\"최수아\\\",\\\"city\\\":\\\"대구광역시\\\"},\\\"tags\\\":[\\\"mobile\\\",\\\"coupon\\\"]}\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-11": {
+    "out": "1\n12000\n2\n2\n35000\n1\n3\n8900\n5\n4\n21000\n1\n",
+    "err": "",
+    "code": 0
+   },
+   "example-2": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"total\": 24000\n  },\n  {\n    \"id\": 2,\n    \"total\": 35000\n  },\n  {\n    \"id\": 3,\n    \"total\": 44500\n  },\n  {\n    \"id\": 4,\n    \"total\": 21000\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-3": {
+    "out": "124500\n",
+    "err": "",
+    "code": 0
+   },
+   "example-4": {
+    "out": "[\n  {\n    \"status\": \"CANCEL\",\n    \"count\": 1\n  },\n  {\n    \"status\": \"PAID\",\n    \"count\": 2\n  },\n  {\n    \"status\": \"SHIPPED\",\n    \"count\": 1\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-5": {
+    "out": "[\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-6": {
+    "out": "[\n  \"coupon\",\n  \"mobile\",\n  \"new\",\n  \"vip\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-7": {
+    "out": "1,\"김민준\",12000\n2,\"이서연\",35000\n3,\"박지호\",8900\n4,\"최수아\",21000\n",
+    "err": "",
+    "code": 0
+   },
+   "example-8": {
+    "out": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  }\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "example-9": {
+    "out": "[\n  \"0.id\",\n  \"0.status\",\n  \"0.price\",\n  \"0.qty\",\n  \"0.customer.name\",\n  \"0.customer.city\",\n  \"0.tags.0\",\n  \"0.tags.1\",\n  \"1.id\",\n  \"1.status\",\n  \"1.price\",\n  \"1.qty\",\n  \"1.customer.name\",\n  \"1.customer.city\",\n  \"1.tags.0\",\n  \"2.id\",\n  \"2.status\",\n  \"2.price\",\n  \"2.qty\",\n  \"2.customer.name\",\n  \"2.customer.city\",\n  \"3.id\",\n  \"3.status\",\n  \"3.price\",\n  \"3.qty\",\n  \"3.customer.name\",\n  \"3.customer.city\",\n  \"3.tags.0\",\n  \"3.tags.1\"\n]\n",
+    "err": "",
+    "code": 0
+   },
+   "halt": {
+    "out": "",
+    "err": "bye",
+    "code": 3
+   },
+   "ndjson": {
+    "out": "x\ny\nz\n",
+    "err": "",
+    "code": 0
+   },
+   "newline": {
+    "out": "10\n",
+    "err": "",
+    "code": 0
+   },
+   "null-input": {
+    "out": "[0,2,4]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers": {
+    "out": "[1,1.0,1.5,100000000000000000001,1E+1000,-0,3.141592653589793238462643383279]\n",
+    "err": "",
+    "code": 0
+   },
+   "numbers-math": {
+    "out": "[1,1,1.5,1e+20,1.7976931348623157e+308,0,3.141592653589793]\n",
+    "err": "",
+    "code": 0
+   },
+   "quote": {
+    "out": "\"it's 1\"\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-compact": {
+    "out": "{\"id\":1,\"tags\":[\"new\",\"mobile\"]}\n{\"id\":2,\"tags\":[\"vip\"]}\n{\"id\":3,\"tags\":[]}\n{\"id\":4,\"tags\":[\"mobile\",\"coupon\"]}\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input": {
+    "out": "3\n11\n0\n4\n",
+    "err": "",
+    "code": 0
+   },
+   "raw-input-slurp": {
+    "out": "[\"첫 줄\",\"second line\",\"last\"]\n",
+    "err": "",
+    "code": 0
+   },
+   "slurp": {
+    "out": "6\n",
+    "err": "",
+    "code": 0
+   },
+   "sort-tab": {
+    "out": "{\n\t\"a\": [\n\t\t1\n\t],\n\t\"b\": 1,\n\t\"k\": \"한글 é 😀 \\u0000 tab\\t\"\n}\n",
+    "err": "",
+    "code": 0
+   },
+   "syntax": {
+    "out": "",
+    "err": "jq: error: syntax error, unexpected end of file at <top-level>, line 1, column 2:\n    .[\n     ^\njq: 1 compile error\n",
+    "code": 3
+   },
+   "unicode": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n",
+    "err": "",
+    "code": 0
+   },
+   "unicode-raw": {
+    "out": "\"한글 é 😀 \\u0000 tab\\t\"\n7ZWc6riAIMOpIPCfmIAgACB0YWIJ\n%ED%95%9C%EA%B8%80%20%C3%A9%20%F0%9F%98%80%20%00%20tab%09\n",
+    "err": "",
+    "code": 0
+   }
+  }
+ }
+}

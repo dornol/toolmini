@@ -1,0 +1,228 @@
+{
+ "spf": {
+  "spf-basic": {
+   "valid": true,
+   "record": "v=spf1 ip4:192.0.2.0/24 include:_spf.example.test ~all",
+   "lookups": 1,
+   "error": null,
+   "all": "softfail",
+   "warnings": []
+  },
+  "spf-multi": {
+   "valid": false,
+   "record": null,
+   "lookups": null,
+   "error": "The domain has multiple SPF TXT records",
+   "all": null,
+   "warnings": []
+  },
+  "spf-plusall": {
+   "valid": true,
+   "record": "v=spf1 +all",
+   "lookups": 0,
+   "error": null,
+   "all": "pass",
+   "warnings": []
+  },
+  "spf-noall": {
+   "valid": true,
+   "record": "v=spf1 a mx",
+   "lookups": 2,
+   "error": null,
+   "all": "neutral",
+   "warnings": [
+    "Error when processing spf-noall.example.test: An a mechanism points to spf-noall.example.test, but that domain/subdomain does not have any A/AAAA records.",
+    "Error when processing spf-noall.example.test: An mx mechanism points to spf-noall.example.test, but that domain/subdomain does not have any MX records."
+   ]
+  },
+  "spf-redirect": {
+   "valid": true,
+   "record": "v=spf1 redirect=_spf.example.test",
+   "lookups": 1,
+   "error": null,
+   "all": "fail",
+   "warnings": []
+  },
+  "spf-ptr": {
+   "valid": true,
+   "record": "v=spf1 ptr -all",
+   "lookups": 1,
+   "error": null,
+   "all": "fail",
+   "warnings": [
+    "Error when processing spf-ptr.example.test: A ptr mechanism points to spf-ptr.example.test, but that domain/subdomain does not have any A/AAAA records."
+   ]
+  },
+  "spf-lookups10": {
+   "valid": true,
+   "record": "v=spf1 a mx include:i1.example.test include:i2.example.test include:i3.example.test include:i4.example.test include:i5.example.test include:i6.example.test include:i7.example.test exists:x.example.test -all",
+   "lookups": 10,
+   "error": null,
+   "all": "fail",
+   "warnings": [
+    "Error when processing spf-lookups10.example.test: An a mechanism points to spf-lookups10.example.test, but that domain/subdomain does not have any A/AAAA records.",
+    "Error when processing spf-lookups10.example.test: An mx mechanism points to spf-lookups10.example.test, but that domain/subdomain does not have any MX records."
+   ]
+  },
+  "spf-lookups11": {
+   "valid": false,
+   "record": "v=spf1 a mx include:i1.example.test include:i2.example.test include:i3.example.test include:i4.example.test include:i5.example.test include:i6.example.test include:i7.example.test include:i8.example.test a:host.example.test -all",
+   "lookups": 11,
+   "error": "Parsing the SPF record requires 11/10 maximum DNS lookups (RFC 7208 § 4.6.4)",
+   "all": "fail",
+   "warnings": [
+    "Error when processing spf-lookups11.example.test: An a mechanism points to spf-lookups11.example.test, but that domain/subdomain does not have any A/AAAA records.",
+    "Error when processing spf-lookups11.example.test: An mx mechanism points to spf-lookups11.example.test, but that domain/subdomain does not have any MX records."
+   ]
+  },
+  "spf-other": {
+   "valid": true,
+   "record": "v=spf1 mx -all",
+   "lookups": 1,
+   "error": null,
+   "all": "fail",
+   "warnings": [
+    "Error when processing spf-other.example.test: An mx mechanism points to spf-other.example.test, but that domain/subdomain does not have any MX records."
+   ]
+  }
+ },
+ "dmarc": {
+  "_dmarc.d-reject": {
+   "valid": true,
+   "tags": {
+    "v": "DMARC1",
+    "p": "reject",
+    "rua": [
+     {
+      "scheme": "mailto",
+      "address": "dmarc@example.test",
+      "size_limit": null
+     }
+    ],
+    "adkim": "r",
+    "aspf": "r",
+    "fo": "0",
+    "psd": "u",
+    "t": "n",
+    "sp": "reject",
+    "np": "reject"
+   },
+   "warnings": [
+    "Support for the pct tag was removed in RFC 9989"
+   ]
+  },
+  "_dmarc.d-none": {
+   "valid": true,
+   "tags": {
+    "v": "DMARC1",
+    "p": "none",
+    "adkim": "r",
+    "aspf": "r",
+    "fo": "0",
+    "psd": "u",
+    "t": "n",
+    "sp": "none",
+    "np": "none"
+   },
+   "warnings": [
+    "A p tag value of none makes DMARC unenforced on email sent as d-none.example.test.",
+    "rua tag (destination for aggregate reports) not found."
+   ]
+  },
+  "_dmarc.d-nop": {
+   "valid": true,
+   "tags": {
+    "v": "DMARC1",
+    "rua": [
+     {
+      "scheme": "mailto",
+      "address": "dmarc@example.test",
+      "size_limit": null
+     }
+    ],
+    "adkim": "r",
+    "aspf": "r",
+    "fo": "0",
+    "psd": "u",
+    "t": "n",
+    "p": "none",
+    "sp": "none",
+    "np": "none"
+   },
+   "warnings": [
+    "A missing p tag is equivalent to p=none in RFC 9989, but a p tag is required in older versions of DMARC.",
+    "A p tag value of none makes DMARC unenforced on email sent as d-nop.example.test."
+   ]
+  },
+  "_dmarc.d-pct": {
+   "valid": true,
+   "tags": {
+    "v": "DMARC1",
+    "p": "quarantine",
+    "rua": [
+     {
+      "scheme": "mailto",
+      "address": "a@example.test",
+      "size_limit": null
+     },
+     {
+      "scheme": "mailto",
+      "address": "b@example.test",
+      "size_limit": null
+     }
+    ],
+    "sp": "reject",
+    "adkim": "s",
+    "aspf": "r",
+    "fo": "0",
+    "psd": "u",
+    "t": "n",
+    "np": "reject"
+   },
+   "warnings": [
+    "Support for the pct tag was removed in RFC 9989"
+   ]
+  },
+  "_dmarc.d-spaces": {
+   "valid": true,
+   "tags": {
+    "v": "DMARC1",
+    "p": "reject",
+    "rua": [
+     {
+      "scheme": "mailto",
+      "address": "dmarc@example.test",
+      "size_limit": null
+     }
+    ],
+    "fo": "1",
+    "adkim": "r",
+    "aspf": "r",
+    "psd": "u",
+    "t": "n",
+    "sp": "reject",
+    "np": "reject"
+   },
+   "warnings": []
+  }
+ },
+ "ptr": {
+  "192.0.2.1": "1.2.0.192.in-addr.arpa",
+  "10.0.0.255": "255.0.0.10.in-addr.arpa",
+  "0.0.0.0": "0.0.0.0.in-addr.arpa",
+  "255.255.255.255": "255.255.255.255.in-addr.arpa",
+  "2001:db8::1": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+  "::1": "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+  "::": "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+  "fe80::1:2:3:4": "4.0.0.0.3.0.0.0.2.0.0.0.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.e.f.ip6.arpa",
+  "2001:db8:0:0:1:0:0:1": "1.0.0.0.0.0.0.0.0.0.0.0.1.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+  "2001:DB8::ABCD": "d.c.b.a.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa",
+  "1:2:3:4:5:6:7:8": "8.0.0.0.7.0.0.0.6.0.0.0.5.0.0.0.4.0.0.0.3.0.0.0.2.0.0.0.1.0.0.0.ip6.arpa",
+  "::ffff:192.0.2.1": "1.0.2.0.0.0.0.c.f.f.f.f.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
+  "01.2.3.4": null,
+  "1.2.3": null,
+  "2001:db8:::1": null,
+  "1:2:3:4:5:6:7:8:9": null,
+  "gggg::1": null
+ }
+}

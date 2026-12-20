@@ -1,0 +1,41 @@
+{
+  "_": "aes.ts 시험 사례. 값은 모두 시험용으로 만든 것. key·iv·salt 는 hex, pt 는 UTF-8 글(ptHex 면 바이트)",
+  "raw": [
+    { "id": "gcm-256", "mode": "gcm", "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "iv": "cafebabefacedbaddecaf888", "pt": "안녕하세요, AES!" },
+    { "id": "gcm-128-aad", "mode": "gcm", "key": "feffe9928665731c6d6a8f9467308308", "iv": "cafebabefacedbaddecaf888", "aad": "order-42", "pt": "amount=1000&currency=KRW" },
+    { "id": "gcm-192-empty", "mode": "gcm", "key": "000102030405060708090a0b0c0d0e0f1011121314151617", "iv": "000000000000000000000000", "pt": "" },
+    { "id": "gcm-nonce16", "mode": "gcm", "key": "000102030405060708090a0b0c0d0e0f", "iv": "00112233445566778899aabbccddeeff", "pt": "16바이트 nonce" },
+    { "id": "gcm-nonce8", "mode": "gcm", "key": "000102030405060708090a0b0c0d0e0f", "iv": "0011223344556677", "pt": "8바이트 nonce" },
+    { "id": "cbc-256", "mode": "cbc", "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4", "iv": "000102030405060708090a0b0c0d0e0f", "pt": "Hello, CBC" },
+    { "id": "cbc-128-16", "mode": "cbc", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "000102030405060708090a0b0c0d0e0f", "pt": "exactly16bytes!!" },
+    { "id": "cbc-192-17", "mode": "cbc", "key": "8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b", "iv": "0f0e0d0c0b0a09080706050403020100", "pt": "seventeen bytes!!" },
+    { "id": "cbc-empty", "mode": "cbc", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "000102030405060708090a0b0c0d0e0f", "pt": "" },
+    { "id": "cbc-nopad", "mode": "cbc", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "000102030405060708090a0b0c0d0e0f", "padding": false, "ptHex": "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e51" },
+    { "id": "ctr-256", "mode": "ctr", "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4", "iv": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff", "pt": "카운터 모드는 길이가 그대로입니다" },
+    { "id": "ctr-wrap", "mode": "ctr", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "ffffffffffffffffffffffffffffffff", "pt": "counter wraps past 2^128 here......" },
+    { "id": "ctr-wrap64", "mode": "ctr", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "0000000000000000ffffffffffffffff", "pt": "carry into the upper 64 bits......" },
+    { "id": "ecb-128", "mode": "ecb", "key": "2b7e151628aed2a6abf7158809cf4f3c", "iv": "", "pt": "same block same block same block" },
+    { "id": "ecb-256-nopad", "mode": "ecb", "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4", "iv": "", "padding": false, "ptHex": "6bc1bee22e409f96e93d7e117393172a" },
+    { "id": "chacha", "mode": "chacha20-poly1305", "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f", "iv": "070000004041424344454647", "pt": "ChaCha20-Poly1305 시험" },
+    { "id": "chacha-aad", "mode": "chacha20-poly1305", "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f", "iv": "070000004041424344454647", "aad": "header", "pt": "with aad" }
+  ],
+  "openssl": [
+    { "id": "pbkdf2-256-cbc", "mode": "cbc", "bits": 256, "kdf": "pbkdf2-sha256", "iter": 10000, "password": "secret", "salt": "0102030405060708", "pt": "openssl과 호환되는 암호문입니다." },
+    { "id": "pbkdf2-128-cbc-iter", "mode": "cbc", "bits": 128, "kdf": "pbkdf2-sha256", "iter": 1000, "password": "secret", "salt": "a1a2a3a4a5a6a7a8", "pt": "iter 1000" },
+    { "id": "pbkdf2-192-ctr", "mode": "ctr", "bits": 192, "kdf": "pbkdf2-sha256", "iter": 10000, "password": "한글 비밀번호", "salt": "1122334455667788", "pt": "CTR 모드" },
+    { "id": "pbkdf2-512-cbc", "mode": "cbc", "bits": 256, "kdf": "pbkdf2-sha512", "iter": 20000, "password": "pw-512", "salt": "0f0e0d0c0b0a0908", "pt": "sha512 로 키 만들기" },
+    { "id": "pbkdf2-ecb", "mode": "ecb", "bits": 256, "kdf": "pbkdf2-sha256", "iter": 10000, "password": "ecb", "salt": "deadbeefdeadbeef", "pt": "ECB 는 IV 가 없습니다" },
+    { "id": "pbkdf2-empty", "mode": "cbc", "bits": 256, "kdf": "pbkdf2-sha256", "iter": 10000, "password": "secret", "salt": "0000000000000000", "pt": "" },
+    { "id": "pbkdf2-quote", "mode": "cbc", "bits": 256, "kdf": "pbkdf2-sha256", "iter": 10000, "password": "it's $HOME `id` \"q\" !x", "salt": "1020304050607080", "pt": "셸 인용" },
+    { "id": "evp-md5-256-cbc", "mode": "cbc", "bits": 256, "kdf": "evp-md5", "iter": 1, "password": "legacy", "salt": "8877665544332211", "pt": "OpenSSL 1.0 기본값" },
+    { "id": "evp-md5-128-cbc", "mode": "cbc", "bits": 128, "kdf": "evp-md5", "iter": 1, "password": "legacy", "salt": "8877665544332211", "pt": "128" },
+    { "id": "evp-sha256-cbc", "mode": "cbc", "bits": 256, "kdf": "evp-sha256", "iter": 1, "password": "legacy", "salt": "0102030405060708", "pt": "1.1 에서 -pbkdf2 없이" },
+    { "id": "evp-sha256-ctr", "mode": "ctr", "bits": 128, "kdf": "evp-sha256", "iter": 1, "password": "legacy", "salt": "0102030405060708", "pt": "evp ctr" },
+    { "id": "evp-md5-192-ecb", "mode": "ecb", "bits": 192, "kdf": "evp-md5", "iter": 1, "password": "legacy", "salt": "0102030405060708", "pt": "long text that spans several AES blocks for ECB with md5 key derivation" }
+  ],
+  "cryptojs": [
+    { "id": "cjs-pass", "password": "secret", "pt": "CryptoJS.AES.encrypt(msg, \"password\")" },
+    { "id": "cjs-pass-ko", "password": "비밀번호", "pt": "한글 평문" },
+    { "id": "cjs-key", "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f", "iv": "0f0e0d0c0b0a09080706050403020100", "pt": "CryptoJS 키·IV 직접 지정" }
+  ]
+}

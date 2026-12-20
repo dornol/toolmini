@@ -137,7 +137,7 @@ export function opensslEncrypt(p: OsslParams, password: string, plaintext: Uint8
 }
 
 export function opensslDecrypt(p: OsslParams, password: string, data: Uint8Array) {
-	if (data.length < 16 || !MAGIC.every((b, i) => data[i] === b)) throw new Error('"Salted__" 헤더가 없습니다 — openssl enc -salt로 만든 데이터가 아닙니다');
+	if (data.length < 16 || !MAGIC.every((b, i) => data[i] === b)) throw new Error('"Salted__" 헤더가 없습니다 — salt 가 들어 있지 않아 비밀번호만으로는 풀 수 없습니다. -nosalt 로 만들었거나, OpenSSL 3 에서 -S 로 salt 를 직접 주면 헤더 없이 씁니다 (그때는 openssl 이 -P 로 보여 주는 key·iv 를 키 직접 지정 탭에 넣으세요)');
 	const salt = data.slice(8, 16);
 	const ivLen = p.mode === 'ecb' ? 0 : 16;
 	const { key, iv } = deriveKeyIv(new TextEncoder().encode(password), salt, p.keyBits / 8, ivLen, p.kdf, p.iter);

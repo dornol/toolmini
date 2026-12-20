@@ -1,0 +1,34 @@
+{
+  "_": "jqrun.ts 시험 사례 (합성 자료). input 은 inputs 의 이름, flags 는 JqFlags 중 켤 것. examples:true 는 JQ_EXAMPLES 를 sample 에 모두 돌린다",
+  "inputs": {
+    "sample": "@SAMPLE_JSON",
+    "ndjson": "{\"a\":1,\"s\":\"x\"}\n{\"a\":2,\"s\":\"y\"}\n{\"a\":3,\"s\":\"z\"}\n",
+    "text": "첫 줄\nsecond line\n\nlast\n",
+    "numbers": "[1, 1.0, 1.5, 100000000000000000001, 1e1000, -0, 3.141592653589793238462643383279]",
+    "unicode": "{\"k\":\"한글 \\u00e9 \\ud83d\\ude00 \\u0000 tab\\t\"}"
+  },
+  "examples": true,
+  "cases": [
+    { "id": "quote", "input": "sample", "filter": ".[] | select(.customer.name == \"김민준\") | \"it's \\(.id)\"" },
+    { "id": "dollar", "input": "sample", "filter": "[.[] | .price] as $p | $p | add | \"$HOME `id` \\(.)\"" },
+    { "id": "backslash", "input": "sample", "filter": "\"a\\\\b\\tc\\n\"", "flags": ["raw"] },
+    { "id": "newline", "input": "sample", "filter": "map(.id)\n| add  # 합계\n" },
+    { "id": "bang", "input": "sample", "filter": ".[0] | (.id != 1) | not" },
+    { "id": "raw-compact", "input": "sample", "filter": ".[] | {id, tags}", "flags": ["raw", "compact"] },
+    { "id": "slurp", "input": "ndjson", "filter": "map(.a) | add", "flags": ["slurp"] },
+    { "id": "ndjson", "input": "ndjson", "filter": ".s", "flags": ["raw"] },
+    { "id": "sort-tab", "input": "unicode", "filter": ". + {b: 1, a: [1]}", "flags": ["sortKeys", "tab"] },
+    { "id": "null-input", "input": "sample", "filter": "[range(3)] | map(. * 2)", "flags": ["nullInput", "compact"] },
+    { "id": "raw-input", "input": "text", "filter": "length", "flags": ["rawInput"] },
+    { "id": "raw-input-slurp", "input": "text", "filter": "split(\"\\n\") | map(select(length > 0))", "flags": ["rawInput", "slurp", "compact"] },
+    { "id": "numbers", "input": "numbers", "filter": ".", "flags": ["compact"] },
+    { "id": "numbers-math", "input": "numbers", "filter": "map(. + 0)", "flags": ["compact"] },
+    { "id": "unicode", "input": "unicode", "filter": ".k", "flags": [] },
+    { "id": "unicode-raw", "input": "unicode", "filter": ".k | @json, @base64, @uri", "flags": ["raw"] },
+    { "id": "error", "input": "sample", "filter": ".[0].price | ltrimstr(1) | error(\"boom\")" },
+    { "id": "syntax", "input": "sample", "filter": ".[" },
+    { "id": "halt", "input": "sample", "filter": "\"bye\" | halt_error(3)" },
+    { "id": "empty", "input": "sample", "filter": "empty" },
+    { "id": "dash-filter", "input": "sample", "filter": "-1" }
+  ]
+}

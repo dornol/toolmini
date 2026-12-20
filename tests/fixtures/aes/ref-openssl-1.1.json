@@ -1,0 +1,14 @@
+{
+ "pbkdf2-256-cbc": "U2FsdGVkX18BAgMEBQYHCAeY/CzL4FYi5zygSwtAqDcjMp6HO/0UmARTcZYPnhJJI62bG69ZiKX2wyNnXOa4zw==",
+ "pbkdf2-128-cbc-iter": "U2FsdGVkX1+hoqOkpaanqFzKtEbkQuPcSMLTBo3VJfA=",
+ "pbkdf2-192-ctr": "U2FsdGVkX18RIjNEVWZ3iJOkFWF652pf+kE=",
+ "pbkdf2-512-cbc": "U2FsdGVkX18PDg0MCwoJCMpWIoEemHKqNq97tGlf61jKKUoKl7f14Tddg0ZU3JsS",
+ "pbkdf2-ecb": "U2FsdGVkX1/erb7v3q2+7zzFlyzF16VGZgvUvQsUe0EbeZLFpg87GcbPuFTvwn/J",
+ "pbkdf2-empty": "U2FsdGVkX18AAAAAAAAAAPwUJ5rIkLBpKVxMG2VabsA=",
+ "pbkdf2-quote": "U2FsdGVkX18QIDBAUGBwgA27ojAWcApTPKD1osVPK6Q=",
+ "evp-md5-256-cbc": "U2FsdGVkX1+Id2ZVRDMiEaIy/IFAAH8ute3wY8Xbsl5NLNF5bLVhioZcFVctfcvp",
+ "evp-md5-128-cbc": "U2FsdGVkX1+Id2ZVRDMiEbtqxhUwlRwQNwZ9P38zB2w=",
+ "evp-sha256-cbc": "U2FsdGVkX18BAgMEBQYHCAXZkHura6QzHc15LlXG3NFMXld+KR+Jc6/5DISByUUb",
+ "evp-sha256-ctr": "U2FsdGVkX18BAgMEBQYHCPX5WUFQuOs=",
+ "evp-md5-192-ecb": "U2FsdGVkX18BAgMEBQYHCJp2bZ+c0nEEi2736+5Ww74un8+z88rhuvrt4Bi6aEinusUQTNxwlp46lIJOmtsavzgQudFVg9eyyG4RiUikVwO5hW1LHGibXqgSpcchJCsh"
+}

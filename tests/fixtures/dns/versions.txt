@@ -1,0 +1,5 @@
+DiG 9.20.30-1~deb13u1-Debian
+idn2 (Libidn2) 2.3.8
+checkdmarc 6.0.4
+BIND 9.20.32 (Stable Release) <id:1d7ea6e>
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)

@@ -1,0 +1,21 @@
+{
+ "example.com": "example.com",
+ "Example.COM": "example.com",
+ "https://www.example.com/path?q=1": "https://www.example.com/path?q=1",
+ "user@example.com": "user@example.com",
+ "example.com:8443": "example.com:8443",
+ "example.com.": "example.com.",
+ "한국.kr": "xn--3e0b707e.kr",
+ "도메인.테스트.한국": "xn--hq1bm8jm9l.xn--9t4b11yi5a.xn--3e0b707e",
+ "bücher.de": "xn--bcher-kva.de",
+ "faß.de": "xn--fa-hia.de",
+ "ΣΊΣΥΦΟΣ.gr": "xn--kxa6akbbkh.gr",
+ "xn--3e0b707e.kr": "xn--3e0b707e.kr",
+ "ＥＸＡＭＰＬＥ.com": "example.com",
+ "example。com": "example.com",
+ "a_b.example.com": "a_b.example.com",
+ "localhost": "localhost",
+ "-bad.example.com": null,
+ "exa mple.com": "exa mple.com",
+ "☕.example": null
+}

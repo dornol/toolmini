@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "status": "PAID",
+    "price": 12000,
+    "qty": 2,
+    "customer": {
+      "name": "김민준",
+      "city": "서울특별시"
+    },
+    "tags": [
+      "new",
+      "mobile"
+    ]
+  },
+  {
+    "id": 2,
+    "status": "SHIPPED",
+    "price": 35000,
+    "qty": 1,
+    "customer": {
+      "name": "이서연",
+      "city": "부산광역시"
+    },
+    "tags": [
+      "vip"
+    ]
+  },
+  {
+    "id": 3,
+    "status": "PAID",
+    "price": 8900,
+    "qty": 5,
+    "customer": {
+      "name": "박지호",
+      "city": "서울특별시"
+    },
+    "tags": []
+  },
+  {
+    "id": 4,
+    "status": "CANCEL",
+    "price": 21000,
+    "qty": 1,
+    "customer": {
+      "name": "최수아",
+      "city": "대구광역시"
+    },
+    "tags": [
+      "mobile",
+      "coupon"
+    ]
+  }
+]

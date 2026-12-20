@@ -46,15 +46,20 @@ export const RESOLVERS: Record<Resolver, { label: string; url: (name: string, ty
 export type RR = { name: string; type: string; ttl: number; data: string };
 export type DnsResult = { status: number; ad: boolean; answers: RR[]; authority: RR[]; comment: string; ms: number };
 
-/** "a" "b" (Cloudflare) 와 ab (Google) 를 같은 값으로 */
+/** "a" "b" (Cloudflare·dig 표시 형식) 와 ab (Google) 를 같은 값으로. \DDD 는 바이트라 모아서 UTF-8 로 푼다 (한글 TXT) */
 export function txtValue(data: string): string {
 	const s = data.trim();
 	if (!s.startsWith('"')) return s;
-	const parts: string[] = [];
+	const bytes: number[] = [];
+	const enc = new TextEncoder();
 	const re = /"((?:[^"\\]|\\.)*)"/g;
 	let m: RegExpExecArray | null;
-	while ((m = re.exec(s))) parts.push(m[1].replace(/\\(\d{3})/g, (_, d) => String.fromCharCode(Number(d))).replace(/\\(.)/g, '$1'));
-	return parts.join('');
+	while ((m = re.exec(s)))
+		for (const t of m[1].matchAll(/\\(\d{3})|\\([^])|([^\\]+)/g)) {
+			if (t[1]) bytes.push(Number(t[1]) & 0xff);
+			else bytes.push(...enc.encode(t[2] ?? t[3]));
+		}
+	return new TextDecoder().decode(new Uint8Array(bytes));
 }
 
 const stripDot = (s: string) => (s.length > 1 ? s.replace(/\.$/, '') : s);
@@ -92,10 +97,18 @@ export async function query(resolver: Resolver, name: string, type: string, dnss
 // ── 입력 정규화 ───────────────────────────────
 
 export function isIPv4(s: string) {
-	return /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/.test(s);
+	// 앞자리 0(01.2.3.4)은 8진수로 읽는 구현이 있어 Python ipaddress 처럼 받지 않는다
+	return /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/.test(s);
 }
 
 export function expandIPv6(s: string): string | null {
+	// 끝이 IPv4 꼴(::ffff:192.0.2.1)이면 16진 두 묶음으로
+	const v4 = /^(.*:)(\d+\.\d+\.\d+\.\d+)$/.exec(s);
+	if (v4) {
+		if (!isIPv4(v4[2])) return null;
+		const b = v4[2].split('.').map(Number);
+		s = v4[1] + ((b[0] << 8) | b[1]).toString(16) + ':' + ((b[2] << 8) | b[3]).toString(16);
+	}
 	if (!/^[0-9a-f:]+$/i.test(s) || !s.includes(':')) return null;
 	const halves = s.split('::');
 	if (halves.length > 2) return null;
@@ -174,16 +187,17 @@ export function parseDmarc(records: string[]): DmarcInfo | null {
 		if (k.trim()) tags[k.trim().toLowerCase()] = v.join('=').trim();
 	}
 	const warnings: string[] = [];
-	if (!tags.p) warnings.push('p 태그(정책)가 없습니다');
+	if (!tags.p) warnings.push('p 태그(정책)가 없습니다 — RFC 9989(DMARCbis)는 none 으로 보지만, 이전 규격(RFC 7489)을 따르는 수신 서버는 레코드를 무시합니다');
 	else if (tags.p === 'none') warnings.push('p=none은 모니터링만 하고 위조 메일을 막지 않습니다');
 	if (!tags.rua) warnings.push('rua(집계 보고서 주소)가 없어 결과를 받아볼 수 없습니다');
-	if (tags.pct && tags.pct !== '100') warnings.push(`pct=${tags.pct} — 일부 메일에만 정책이 적용됩니다`);
+	if (tags.pct && tags.pct !== '100') warnings.push(`pct=${tags.pct} — 일부 메일에만 정책이 적용됩니다. pct 는 RFC 9989(DMARCbis)에서 빠졌습니다 (시험 중이면 t=y)`);
+	else if (tags.pct) warnings.push('pct 는 RFC 9989(DMARCbis)에서 빠진 태그라 지워도 됩니다 (100 은 기본값)');
 	return { record: rec, tags, warnings };
 }
 
 export const DMARC_POLICY: Record<string, string> = { none: '모니터링만', quarantine: '스팸함으로 격리', reject: '거부' };
 
-/** DKIM p= 공개키(SPKI DER, base64)에서 RSA 키 길이를 추정 */
+/** DKIM p= 공개키(SPKI DER 또는 RFC 6376 이 적은 PKCS#1 RSAPublicKey, base64)에서 RSA 키 길이를 추정 */
 export function dkimKeyBits(record: string): { alg: string; bits: number | null; revoked: boolean } {
 	const tags: Record<string, string> = {};
 	for (const part of record.split(';')) {
@@ -210,12 +224,14 @@ export function dkimKeyBits(record: string): { alg: string; bits: number | null;
 			if (der[i++] !== tag) throw new Error();
 			return readLen();
 		};
-		enter(0x30); // SPKI
-		const algLen = enter(0x30);
-		i += algLen; // AlgorithmIdentifier 건너뜀
-		enter(0x03); // BIT STRING
-		i++; // unused bits
-		enter(0x30); // RSAPublicKey
+		enter(0x30); // SPKI 또는 RSAPublicKey
+		if (der[i] === 0x30) {
+			const algLen = enter(0x30);
+			i += algLen; // AlgorithmIdentifier 건너뜀
+			enter(0x03); // BIT STRING
+			i++; // unused bits
+			enter(0x30); // RSAPublicKey
+		}
 		let modLen = enter(0x02);
 		while (der[i] === 0 && modLen > 0) {
 			i++;

@@ -1,0 +1,33 @@
+quote	sample	jq '.[] | select(.customer.name == "김민준") | "it'\''s \(.id)"' data.json
+dollar	sample	jq '[.[] | .price] as $p | $p | add | "$HOME `id` \(.)"' data.json
+backslash	sample	jq -r '"a\\b\tc\n"' data.json
+newline	sample	jq 'map(.id)| add  # 합계' data.json
+bang	sample	jq '.[0] | (.id != 1) | not' data.json
+raw-compact	sample	jq -r -c '.[] | {id, tags}' data.json
+slurp	ndjson	jq -s 'map(.a) | add' data.json
+ndjson	ndjson	jq -r '.s' data.json
+sort-tab	unicode	jq -S --tab '. + {b: 1, a: [1]}' data.json
+null-input	sample	jq -c -n '[range(3)] | map(. * 2)'
+raw-input	text	jq -R 'length' data.json
+raw-input-slurp	text	jq -c -s -R 'split("\n") | map(select(length > 0))' data.json
+numbers	numbers	jq -c '.' data.json
+numbers-math	numbers	jq -c 'map(. + 0)' data.json
+unicode	unicode	jq '.k' data.json
+unicode-raw	unicode	jq -r '.k | @json, @base64, @uri' data.json
+error	sample	jq '.[0].price | ltrimstr(1) | error("boom")' data.json
+syntax	sample	jq '.[' data.json
+halt	sample	jq '"bye" | halt_error(3)' data.json
+empty	sample	jq 'empty' data.json
+dash-filter	sample	jq '-1' data.json
+example-0	sample	jq '.' data.json
+example-1	sample	jq '.[] | select(.status == "PAID")' data.json
+example-2	sample	jq 'map({id, total: (.price * .qty)})' data.json
+example-3	sample	jq 'map(.price * .qty) | add' data.json
+example-4	sample	jq 'group_by(.status) | map({status: .[0].status, count: length})' data.json
+example-5	sample	jq 'sort_by(-.price) | .[0:3]' data.json
+example-6	sample	jq '[.[].tags[]] | unique' data.json
+example-7	sample	jq -r '.[] | [.id, .customer.name, .price] | @csv' data.json
+example-8	sample	jq 'map(select(.customer.city | test("^서울")))' data.json
+example-9	sample	jq '[paths(scalars) | map(tostring) | join(".")]' data.json
+example-10	sample	jq 'to_entries | map("\(.key)=\(.value)")' data.json
+example-11	sample	jq '.. | numbers' data.json

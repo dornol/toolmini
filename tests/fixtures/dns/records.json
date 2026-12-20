@@ -1,0 +1,26 @@
+{
+  "_": "dns.ts 시험용 합성 영역 example.test. txt 는 레코드 하나의 값 (255 바이트가 넘으면 make 가 문자열 여러 개로 나눔). 키는 keys/ 에서",
+  "txt": [
+    { "name": "spf-basic", "spf": true, "txt": ["v=spf1 ip4:192.0.2.0/24 include:_spf.example.test ~all"] },
+    { "name": "_spf", "txt": ["v=spf1 ip4:198.51.100.0/24 -all"] },
+    { "name": "spf-multi", "spf": true, "txt": ["v=spf1 ip4:192.0.2.1 -all", "v=spf1 ip4:192.0.2.2 -all"] },
+    { "name": "spf-plusall", "spf": true, "txt": ["v=spf1 +all"] },
+    { "name": "spf-noall", "spf": true, "txt": ["v=spf1 a mx"] },
+    { "name": "spf-redirect", "spf": true, "txt": ["v=spf1 redirect=_spf.example.test"] },
+    { "name": "spf-ptr", "spf": true, "txt": ["v=spf1 ptr -all"] },
+    { "name": "spf-lookups10", "spf": true, "txt": ["v=spf1 a mx include:i1.example.test include:i2.example.test include:i3.example.test include:i4.example.test include:i5.example.test include:i6.example.test include:i7.example.test exists:x.example.test -all"] },
+    { "name": "spf-lookups11", "spf": true, "txt": ["v=spf1 a mx include:i1.example.test include:i2.example.test include:i3.example.test include:i4.example.test include:i5.example.test include:i6.example.test include:i7.example.test include:i8.example.test a:host.example.test -all"] },
+    { "name": "spf-other", "spf": true, "txt": ["google-site-verification=abc123", "v=spf1 mx -all"] },
+    { "name": "_dmarc.d-reject", "dmarc": true, "txt": ["v=DMARC1; p=reject; rua=mailto:dmarc@example.test; pct=100"] },
+    { "name": "_dmarc.d-none", "dmarc": true, "txt": ["v=DMARC1; p=none"] },
+    { "name": "_dmarc.d-nop", "dmarc": true, "txt": ["v=DMARC1; rua=mailto:dmarc@example.test"] },
+    { "name": "_dmarc.d-pct", "dmarc": true, "txt": ["v=DMARC1; p=quarantine; pct=50; rua=mailto:a@example.test,mailto:b@example.test; sp=reject; adkim=s; aspf=r"] },
+    { "name": "_dmarc.d-spaces", "dmarc": true, "txt": ["v=DMARC1;p=reject;  rua = mailto:dmarc@example.test ; fo=1"] },
+    { "name": "utf8", "txt": ["설명: 한글 TXT 레코드 ✓"] },
+    { "name": "escape", "txt": ["quote \" backslash \\ semicolon ; tab\tend"] },
+    { "name": "long", "txt": ["0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz"] }
+  ],
+  "includes": ["i1", "i2", "i3", "i4", "i5", "i6", "i7", "i8"],
+  "ips": ["192.0.2.1", "10.0.0.255", "0.0.0.0", "255.255.255.255", "2001:db8::1", "::1", "::", "fe80::1:2:3:4", "2001:db8:0:0:1:0:0:1", "2001:DB8::ABCD", "1:2:3:4:5:6:7:8", "::ffff:192.0.2.1", "01.2.3.4", "1.2.3", "2001:db8:::1", "1:2:3:4:5:6:7:8:9", "gggg::1"],
+  "domains": ["example.com", "Example.COM", "https://www.example.com/path?q=1", "user@example.com", "example.com:8443", "example.com.", "한국.kr", "도메인.테스트.한국", "bücher.de", "faß.de", "ΣΊΣΥΦΟΣ.gr", "xn--3e0b707e.kr", "ＥＸＡＭＰＬＥ.com", "example。com", "a_b.example.com", "localhost", "-bad.example.com", "exa mple.com", "☕.example"]
+}
