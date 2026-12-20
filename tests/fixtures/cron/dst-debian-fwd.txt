@@ -1,0 +1,23 @@
+mode fwd, change at 07:20:00 UTC, TZ=UTC0FWD-0:07,J354/07:20:00,J365/23:59
+wall now 07:16:30, crontab:
+  23 7 * * * echo $(date -u +\%T) fixed-in >> /tmp/log
+  23 * * * * echo $(date -u +\%T) hourstar-in >> /tmp/log
+  29 7 * * * echo $(date -u +\%T) fixed-after >> /tmp/log
+  * * * * * echo $(date -u +\%T) every >> /tmp/log
+runs:
+  07:17:01 every
+  07:18:01 every
+  07:19:01 every
+  07:20:01 every
+  07:20:01 fixed-in
+  07:21:01 every
+  07:22:01 every
+  07:22:01 fixed-after
+  07:23:01 every
+  07:24:01 every
+  07:25:01 every
+  07:26:01 every
+  07:27:01 every
+  07:28:01 every
+  07:29:01 every
+  07:30:01 every

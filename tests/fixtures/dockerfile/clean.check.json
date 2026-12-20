@@ -1,0 +1,41 @@
+{
+  "warnings": null,
+  "sources": [
+    {
+      "filename": "clean.Dockerfile",
+      "data": "IyBzeW50YXg9ZG9ja2VyL2RvY2tlcmZpbGU6MQpBUkcgSkRLPTIxCkZST00gZWNsaXBzZS10ZW11cmluOiR7SkRLfS1qZGsgQVMgYnVpbGQKV09SS0RJUiAvc3JjCkNPUFkgLiAuClJVTiAtLW1vdW50PXR5cGU9Y2FjaGUsdGFyZ2V0PS9yb290Ly5ncmFkbGUgLi9ncmFkbGV3IGJvb3RKYXIKRlJPTSBlY2xpcHNlLXRlbXVyaW46JHtKREt9LWpyZQpBUkcgQVBQX0hPTUU9L2FwcApFTlYgQVBQX0hPTUU9JHtBUFBfSE9NRX0gSkFWQV9PUFRTPSIiCldPUktESVIgJHtBUFBfSE9NRX0KQ09QWSAtLWZyb209YnVpbGQgL3NyYy9idWlsZC9saWJzLyouamFyIGFwcC5qYXIKQ09QWSA8PEVPVCAvZXRjL21vdGQKaGVsbG8KRU9UClJVTiA8PEVPVAplY2hvICRub3RkZWZpbmVkCkVPVApVU0VSIDEwMDAKRVhQT1NFIDgwODAKRU5UUllQT0lOVCBbImphdmEiLCAiLWphciIsICJhcHAuamFyIl0K",
+      "definition": {
+        "def": [
+          "WgAaxAEKEmxvY2FsOi8vZG9ja2VyZmlsZRIUCgxsb2NhbC5kaWZmZXISBG5vbmUSSQoRbG9jYWwuZm9sbG93cGF0aHMSNFsiY2xlYW4uRG9ja2VyZmlsZSIsImNsZWFuLkRvY2tlcmZpbGUuZG9ja2VyaWdub3JlIl0SKgoNbG9jYWwuc2Vzc2lvbhIZYTVobGc0enZ5N3R2Nm1yaXMxMm9sZ2RieBIhChNsb2NhbC5zaGFyZWRrZXloaW50Egpkb2NrZXJmaWxl",
+          "CkkKR3NoYTI1Njo3NTgwZDM5NWFhY2Y3ODZkYTg3OGUzNGQ3YzZkMGFmNWRiMDM3ZGVlYTIyMjgwMWJkZmMxMDJmMDY0NmViOGFj"
+        ],
+        "metadata": {
+          "sha256:7580d395aacf786da878e34d7c6d0af5db037deea222801bdfc102f0646eb8ac": {
+            "description": {
+              "llb.customname": "[internal] load build definition from clean.Dockerfile"
+            },
+            "caps": {
+              "source.local": true,
+              "source.local.followpaths": true,
+              "source.local.sessionid": true,
+              "source.local.sharedkeyhint": true
+            }
+          },
+          "sha256:a128e0fdf233becdd6e5f692dee3e58465231b0d4ef2b87d5b611ce7b25342f6": {
+            "caps": {
+              "constraints": true,
+              "meta.description": true,
+              "platform": true
+            }
+          }
+        },
+        "Source": {
+          "locations": {
+            "sha256:7580d395aacf786da878e34d7c6d0af5db037deea222801bdfc102f0646eb8ac": {}
+          }
+        }
+      },
+      "language": "Dockerfile"
+    }
+  ]
+}

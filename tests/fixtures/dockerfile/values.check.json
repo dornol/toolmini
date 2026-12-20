@@ -1,0 +1,384 @@
+{
+  "warnings": [
+    {
+      "ruleName": "SecretsUsedInArgOrEnv",
+      "description": "Sensitive data should not be used in the ARG or ENV commands",
+      "url": "https://docs.docker.com/go/dockerfile/rule/secrets-used-in-arg-or-env/",
+      "detail": "Do not use ARG or ENV instructions for sensitive data (ARG \"API_TOKEN\")",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 3
+            },
+            "end": {
+              "line": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "SecretsUsedInArgOrEnv",
+      "description": "Sensitive data should not be used in the ARG or ENV commands",
+      "url": "https://docs.docker.com/go/dockerfile/rule/secrets-used-in-arg-or-env/",
+      "detail": "Do not use ARG or ENV instructions for sensitive data (ENV \"AUTH_TOKEN\")",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 5
+            },
+            "end": {
+              "line": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "SecretsUsedInArgOrEnv",
+      "description": "Sensitive data should not be used in the ARG or ENV commands",
+      "url": "https://docs.docker.com/go/dockerfile/rule/secrets-used-in-arg-or-env/",
+      "detail": "Do not use ARG or ENV instructions for sensitive data (ENV \"SECRET_KEY\")",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 6
+            },
+            "end": {
+              "line": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "SecretsUsedInArgOrEnv",
+      "description": "Sensitive data should not be used in the ARG or ENV commands",
+      "url": "https://docs.docker.com/go/dockerfile/rule/secrets-used-in-arg-or-env/",
+      "detail": "Do not use ARG or ENV instructions for sensitive data (ENV \"DB_PASSWORD\")",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 6
+            },
+            "end": {
+              "line": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "LegacyKeyValueFormat",
+      "description": "Legacy key/value format with whitespace separator should not be used",
+      "url": "https://docs.docker.com/go/dockerfile/rule/legacy-key-value-format/",
+      "detail": "\"ENV key=value\" should be used instead of legacy \"ENV key value\" format",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 8
+            },
+            "end": {
+              "line": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "LegacyKeyValueFormat",
+      "description": "Legacy key/value format with whitespace separator should not be used",
+      "url": "https://docs.docker.com/go/dockerfile/rule/legacy-key-value-format/",
+      "detail": "\"ENV key=value\" should be used instead of legacy \"ENV key value\" format",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 9
+            },
+            "end": {
+              "line": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "LegacyKeyValueFormat",
+      "description": "Legacy key/value format with whitespace separator should not be used",
+      "url": "https://docs.docker.com/go/dockerfile/rule/legacy-key-value-format/",
+      "detail": "\"LABEL key=value\" should be used instead of legacy \"LABEL key value\" format",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 10
+            },
+            "end": {
+              "line": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "WorkdirRelativePath",
+      "description": "Relative workdir without an absolute workdir declared within the build can have unexpected results if the base image changes",
+      "url": "https://docs.docker.com/go/dockerfile/rule/workdir-relative-path/",
+      "detail": "Relative workdir \"relative/dir\" can have unexpected results if the base image changes",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 11
+            },
+            "end": {
+              "line": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ExposeProtoCasing",
+      "description": "Protocol in EXPOSE instruction should be lowercase",
+      "url": "https://docs.docker.com/go/dockerfile/rule/expose-proto-casing/",
+      "detail": "Defined protocol '8080/Udp' in EXPOSE instruction should be lowercase",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 12
+            },
+            "end": {
+              "line": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ExposeInvalidFormat",
+      "description": "IP address and host-port mapping should not be used in EXPOSE instruction. This will become an error in a future release",
+      "url": "https://docs.docker.com/go/dockerfile/rule/expose-invalid-format/",
+      "detail": "EXPOSE instruction should not define an IP address or host-port mapping, found '80:80'",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 13
+            },
+            "end": {
+              "line": 13
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ExposeProtoCasing",
+      "description": "Protocol in EXPOSE instruction should be lowercase",
+      "url": "https://docs.docker.com/go/dockerfile/rule/expose-proto-casing/",
+      "detail": "Defined protocol '443/TCP' in EXPOSE instruction should be lowercase",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 14
+            },
+            "end": {
+              "line": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedVar",
+      "description": "Variables should be defined before their use",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-var/",
+      "detail": "Usage of undefined variable '$BAR'",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 15
+            },
+            "end": {
+              "line": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedVar",
+      "description": "Variables should be defined before their use",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-var/",
+      "detail": "Usage of undefined variable '$HOME'",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 17
+            },
+            "end": {
+              "line": 17
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedVar",
+      "description": "Variables should be defined before their use",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-var/",
+      "detail": "Usage of undefined variable '$NOT_SET'",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 17
+            },
+            "end": {
+              "line": 17
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedVar",
+      "description": "Variables should be defined before their use",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-var/",
+      "detail": "Usage of undefined variable '$NOT_DECLARED'",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 18
+            },
+            "end": {
+              "line": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "JSONArgsRecommended",
+      "description": "JSON arguments recommended for ENTRYPOINT/CMD to prevent unintended behavior related to OS signals",
+      "url": "https://docs.docker.com/go/dockerfile/rule/json-args-recommended/",
+      "detail": "JSON arguments recommended for ENTRYPOINT to prevent unintended behavior related to OS signals",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 19
+            },
+            "end": {
+              "line": 19
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "JSONArgsRecommended",
+      "description": "JSON arguments recommended for ENTRYPOINT/CMD to prevent unintended behavior related to OS signals",
+      "url": "https://docs.docker.com/go/dockerfile/rule/json-args-recommended/",
+      "detail": "JSON arguments recommended for CMD to prevent unintended behavior related to OS signals",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 20
+            },
+            "end": {
+              "line": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "MultipleInstructionsDisallowed",
+      "description": "Multiple instructions of the same type should not be used in the same stage",
+      "url": "https://docs.docker.com/go/dockerfile/rule/multiple-instructions-disallowed/",
+      "detail": "Multiple CMD instructions should not be used in the same stage because only the last one will be used",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 20
+            },
+            "end": {
+              "line": 20
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "MultipleInstructionsDisallowed",
+      "description": "Multiple instructions of the same type should not be used in the same stage",
+      "url": "https://docs.docker.com/go/dockerfile/rule/multiple-instructions-disallowed/",
+      "detail": "Multiple HEALTHCHECK instructions should not be used in the same stage because only the last one will be used",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 22
+            },
+            "end": {
+              "line": 22
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "filename": "values.Dockerfile",
+      "data": "RlJPTSBhbHBpbmU6My4yMQpBUkcgUEFTU1dPUkRfRklMRQpBUkcgQVBJX1RPS0VOCkFSRyBIVFRQX1BST1hZCkVOViBBVVRIX1RPS0VOPXgKRU5WIFNFQ1JFVF9LRVk9YWJjIERCX1BBU1NXT1JEPXgKRU5WIFBVQkxJQ19LRVk9b2sgVE9LRU5JWkVSPW9rCkVOViBMRUdBQ1kgdmFsdWUgd2l0aCBzcGFjZXMKRU5WIGZvbyBiYXIKTEFCRUwgYSBiCldPUktESVIgcmVsYXRpdmUvZGlyCkVYUE9TRSA4MDgwL1VkcApFWFBPU0UgODA6ODAKRVhQT1NFIDQ0My9UQ1AgNTMvdWRwCkVOViBGT089JEJBUgpBUkcgQkFSCkVOViBCQVo9JHtCQVJ9LSR7SE9NRX0tJHtQQVRIfS0ke05PVF9TRVQ6LWR9CkNPUFkgJE5PVF9ERUNMQVJFRCAveApFTlRSWVBPSU5UIGphdmEgLWphciBhcHAuamFyCkNNRCBlY2hvIGhpCkNNRCBbInNoIl0KSEVBTFRIQ0hFQ0sgQ01EIHRydWUKSEVBTFRIQ0hFQ0sgQ01EIGZhbHNlClNUT1BTSUdOQUwgU0lHVEVSTQo=",
+      "definition": {
+        "def": [
+          "WgAaxgEKEmxvY2FsOi8vZG9ja2VyZmlsZRIUCgxsb2NhbC5kaWZmZXISBG5vbmUSSwoRbG9jYWwuZm9sbG93cGF0aHMSNlsidmFsdWVzLkRvY2tlcmZpbGUiLCJ2YWx1ZXMuRG9ja2VyZmlsZS5kb2NrZXJpZ25vcmUiXRIqCg1sb2NhbC5zZXNzaW9uEhl2YWg3anl2cGtlbWVzeHI4cGlwdDAxNDJoEiEKE2xvY2FsLnNoYXJlZGtleWhpbnQSCmRvY2tlcmZpbGU=",
+          "CkkKR3NoYTI1Njo4NTdjZjJiYjdlZTA1ZWYxOWEyODEzODFjYzZjMWI2MzcwMTlmZWJiM2UxMWMxNDZmYmMxZGI5ZmQ4NWU2NThh"
+        ],
+        "metadata": {
+          "sha256:4acaa1f8e2504042ea7193473b938a093b758be9150feca73a156a050208c61d": {
+            "caps": {
+              "constraints": true,
+              "meta.description": true,
+              "platform": true
+            }
+          },
+          "sha256:857cf2bb7ee05ef19a281381cc6c1b637019febb3e11c146fbc1db9fd85e658a": {
+            "description": {
+              "llb.customname": "[internal] load build definition from values.Dockerfile"
+            },
+            "caps": {
+              "source.local": true,
+              "source.local.followpaths": true,
+              "source.local.sessionid": true,
+              "source.local.sharedkeyhint": true
+            }
+          }
+        },
+        "Source": {
+          "locations": {
+            "sha256:857cf2bb7ee05ef19a281381cc6c1b637019febb3e11c146fbc1db9fd85e658a": {}
+          }
+        }
+      },
+      "language": "Dockerfile"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+ARG VERSION
+ARG OTHER=3.21
+FROM alpine:${OTHER}
+RUN echo ok
+FROM alpine:${VERSION} AS last

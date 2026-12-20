@@ -1,0 +1,54 @@
+# k8s.ts 변환 시험용 compose: busybox 로 TCP 서버·헬스체크·볼륨·시크릿·설정을 흉내 낸다 (k3s 에 올려 Ready 가 되는지 본다)
+services:
+  db:
+    image: busybox:1.37
+    command: ["sh", "-c", "mkdir -p /data/www && echo ok > /data/www/ready && exec httpd -f -p 5432 -h /data/www"]
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: s3cret-pass
+    volumes:
+      - pgdata:/data
+    expose: ["5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /data/www/ready"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+  api:
+    image: busybox:1.37
+    command: sh -c 'mkdir -p /www && cp /run/secrets/api_key /www/key && cp /etc/app/app.conf /www/conf && echo "$$GREETING" > /www/index.html && exec httpd -f -p 8080 -h /www'
+    ports:
+      - "18080:8080"
+    environment:
+      DB_URL: http://db:5432/ready
+      GREETING: hello k8s
+    secrets: [api_key]
+    configs:
+      - source: app_conf
+        target: /etc/app/app.conf
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+    deploy:
+      replicas: 2
+      resources:
+        limits: { memory: 64m, cpus: "0.25" }
+        reservations: { memory: 16m }
+    restart: unless-stopped
+  worker:
+    image: busybox:1.37
+    command: ["sh", "-c", "while true; do wget -q -O /tmp/db http://db:5432/ready && wget -q -O /tmp/api http://api:8080/ && touch /tmp/ok; sleep 3; done"]
+    tmpfs: /tmp
+    user: "1000:1000"
+    read_only: true
+volumes:
+  pgdata:
+secrets:
+  api_key:
+    file: ./api_key.txt
+configs:
+  app_conf:
+    file: ./app.conf

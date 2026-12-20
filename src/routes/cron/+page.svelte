@@ -2,7 +2,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
-	import { parseCron, nextRuns, describe, fieldMeanings, convert, detectDialect, hasDst, toWall, CronError, DIALECTS, DOW_KO, FIELD_LABEL, type Dialect, type Cron } from '#lib/cron.js';
+	import { parseCron, nextRuns, describe, fieldMeanings, convert, detectDialect, hasDst, isWildcardJob, toWall, CronError, DIALECTS, DOW_KO, FIELD_LABEL, type Dialect, type Cron } from '#lib/cron.js';
 
 	let expr = $state('0 0 9 * * MON-FRI');
 	let dialectSel = $state<Dialect | 'auto'>('auto');
@@ -33,6 +33,7 @@
 	let description = $derived(parsed.ok ? describe(parsed.cron) : '');
 	let meanings = $derived(parsed.ok ? fieldMeanings(parsed.cron) : []);
 	let dst = $derived(tzValid && hasDst(tz));
+	let wildJob = $derived(parsed.ok && isWildcardJob(parsed.cron));
 
 	/** 일·요일 조합에 대한 주의 */
 	let combineNote = $derived.by(() => {
@@ -198,7 +199,7 @@
 						{#each [5, 10, 20, 50] as n (n)}<option value={n}>{n}개</option>{/each}
 					</select>
 				</div>
-				{#if dst}<p class="text-base-content/70 text-xs">이 시간대는 서머타임이 있습니다. 없는 시각은 건너뛰고, 두 번 오는 시각은 {dialect === 'spring' ? 'Spring처럼 두 번' : dialect === 'quartz' ? 'Quartz처럼 나중 한 번' : '처음 한 번'} 실행하는 것으로 계산했습니다.</p>{/if}
+				{#if dst}<p class="text-base-content/70 text-xs">이 시간대는 서머타임이 있습니다. {dialect === 'unix' ? (wildJob ? '분이나 시가 * 로 시작하는 작업이라 crontab 은 벽시계대로 돕니다: 없는 시각은 건너뛰고, 두 번 오는 시각은 두 번 실행합니다.' : '시각을 정한 작업이라 crontab 은 없는 시각의 실행을 시계가 건너뛰는 순간 한 번 하고, 두 번 오는 시각은 처음 한 번만 실행합니다.') : `없는 시각은 건너뛰고, 두 번 오는 시각은 ${dialect === 'spring' ? 'Spring처럼 두 번(전환 폭이 1시간 단위일 때)' : 'Quartz처럼 나중 한 번'} 실행합니다.`} 실제 구현을 돌려 확인한 동작입니다.</p>{/if}
 				{#if runs && runs.times.length}
 					<table class="table table-xs" id="runs">
 						<tbody>

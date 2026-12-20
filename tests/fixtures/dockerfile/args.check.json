@@ -1,0 +1,114 @@
+{
+  "warnings": [
+    {
+      "ruleName": "FromPlatformFlagConstDisallowed",
+      "description": "FROM --platform flag should not use a constant value",
+      "url": "https://docs.docker.com/go/dockerfile/rule/from-platform-flag-const-disallowed/",
+      "detail": "FROM --platform flag should not use constant value \"linux/amd64\"",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 6
+            },
+            "end": {
+              "line": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "RedundantTargetPlatform",
+      "description": "Setting platform to predefined $TARGETPLATFORM in FROM is redundant as this is the default behavior",
+      "url": "https://docs.docker.com/go/dockerfile/rule/redundant-target-platform/",
+      "detail": "Setting platform to predefined $TARGETPLATFORM in FROM is redundant as this is the default behavior",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 7
+            },
+            "end": {
+              "line": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedArgInFrom",
+      "description": "FROM command must use declared ARGs",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-arg-in-from/",
+      "detail": "FROM argument 'MISSING' is not declared",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 9
+            },
+            "end": {
+              "line": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "UndefinedArgInFrom",
+      "description": "FROM command must use declared ARGs",
+      "url": "https://docs.docker.com/go/dockerfile/rule/undefined-arg-in-from/",
+      "detail": "FROM argument 'UNDECL' is not declared",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 10
+            },
+            "end": {
+              "line": 10
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "filename": "args.Dockerfile",
+      "data": "QVJHIElNRz1hbHBpbmUKQVJHIFRBRwpBUkcgRU1QVFk9CkZST00gJHtJTUd9OiR7VEFHOi0zLjIxfSBBUyBvbmUKRlJPTSAke0lNR30gQVMgdHdvCkZST00gLS1wbGF0Zm9ybT1saW51eC9hbWQ2NCBhbHBpbmU6My4yMSBBUyB0aHJlZQpGUk9NIC0tcGxhdGZvcm09JFRBUkdFVFBMQVRGT1JNIGFscGluZTozLjIxIEFTIGZvdXIKRlJPTSAke0lNR30ke0VNUFRZfTozLjIxIEFTIGZpdmUKRlJPTSAke01JU1NJTkc6LWFscGluZX0gQVMgc2l4CkZST00gJHtJTUc6LXh9OiR7VEFHOi0zLjIxfSR7VU5ERUNMOi19IEFTIHNldmVuCg==",
+      "definition": {
+        "def": [
+          "WgAawgEKEmxvY2FsOi8vZG9ja2VyZmlsZRIUCgxsb2NhbC5kaWZmZXISBG5vbmUSRwoRbG9jYWwuZm9sbG93cGF0aHMSMlsiYXJncy5Eb2NrZXJmaWxlIiwiYXJncy5Eb2NrZXJmaWxlLmRvY2tlcmlnbm9yZSJdEioKDWxvY2FsLnNlc3Npb24SGXBjaDJlMmp6dWVnemR4YWdmZ2syZHo1cGESIQoTbG9jYWwuc2hhcmVka2V5aGludBIKZG9ja2VyZmlsZQ==",
+          "CkkKR3NoYTI1NjpjMjMwMThiN2E2ZWRhNWNmZWE3MjAzODZkOTAwMTAyNzNjOWNiZDFjZGE1YjlmZTM3YWIzNTQyZTdiOGJjMDEy"
+        ],
+        "metadata": {
+          "sha256:99ecd3ae527738dbcf69a1d32682d04e34f82bd9b8a2ac401e37d50f964bd92d": {
+            "caps": {
+              "constraints": true,
+              "meta.description": true,
+              "platform": true
+            }
+          },
+          "sha256:c23018b7a6eda5cfea720386d90010273c9cbd1cda5b9fe37ab3542e7b8bc012": {
+            "description": {
+              "llb.customname": "[internal] load build definition from args.Dockerfile"
+            },
+            "caps": {
+              "source.local": true,
+              "source.local.followpaths": true,
+              "source.local.sessionid": true,
+              "source.local.sharedkeyhint": true
+            }
+          }
+        },
+        "Source": {
+          "locations": {
+            "sha256:c23018b7a6eda5cfea720386d90010273c9cbd1cda5b9fe37ab3542e7b8bc012": {}
+          }
+        }
+      },
+      "language": "Dockerfile"
+    }
+  ]
+}

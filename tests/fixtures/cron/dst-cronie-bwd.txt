@@ -1,0 +1,19 @@
+mode bwd, change at 07:20:00 UTC, TZ=UTC0BWD-0:03,J1/0,J354/07:23:00
+wall now 07:19:30, crontab:
+  21 7 * * * echo $(date -u +\%T) fixed-in >> /tmp/log
+  21 * * * * echo $(date -u +\%T) hourstar-in >> /tmp/log
+  * * * * * echo $(date -u +\%T) every >> /tmp/log
+/var/spool/cron: No such file or directory
+/var/spool/cron: created
+runs:
+  07:17:01 every
+  07:18:01 every
+  07:18:01 fixed-in
+  07:18:01 hourstar-in
+  07:19:01 every
+  07:20:01 every
+  07:21:01 every
+  07:21:01 hourstar-in
+  07:22:01 every
+  07:23:01 every
+  07:24:01 every

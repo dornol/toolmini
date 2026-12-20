@@ -1,0 +1,204 @@
+{
+  "warnings": [
+    {
+      "ruleName": "NoEmptyContinuation",
+      "description": "Empty continuation lines will become errors in a future release",
+      "url": "https://docs.docker.com/go/dockerfile/rule/no-empty-continuation/",
+      "detail": "Empty continuation line",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 6
+            },
+            "end": {
+              "line": 6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "StageNameCasing",
+      "description": "Stage names should be lowercase",
+      "url": "https://docs.docker.com/go/dockerfile/rule/stage-name-casing/",
+      "detail": "Stage name 'Builder' should be lowercase",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 3
+            },
+            "end": {
+              "line": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "MaintainerDeprecated",
+      "description": "The MAINTAINER instruction is deprecated, use a label instead to define an image author",
+      "url": "https://docs.docker.com/go/dockerfile/rule/maintainer-deprecated/",
+      "detail": "Maintainer instruction is deprecated in favor of using label",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 8
+            },
+            "end": {
+              "line": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "FromAsCasing",
+      "description": "The 'as' keyword should match the case of the 'from' keyword",
+      "url": "https://docs.docker.com/go/dockerfile/rule/from-as-casing/",
+      "detail": "'As' and 'FROM' keywords' casing do not match",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 11
+            },
+            "end": {
+              "line": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "DuplicateStageName",
+      "description": "Stage names should be unique",
+      "url": "https://docs.docker.com/go/dockerfile/rule/duplicate-stage-name/",
+      "detail": "Duplicate stage name \"builder\", stage names should be unique",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 10
+            },
+            "end": {
+              "line": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ReservedStageName",
+      "description": "Reserved words should not be used as stage names",
+      "url": "https://docs.docker.com/go/dockerfile/rule/reserved-stage-name/",
+      "detail": "Stage name should not use the same name as reserved stage \"scratch\"",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 12
+            },
+            "end": {
+              "line": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ConsistentInstructionCasing",
+      "description": "All commands within the Dockerfile should use the same casing (either upper or lower)",
+      "url": "https://docs.docker.com/go/dockerfile/rule/consistent-instruction-casing/",
+      "detail": "Command 'from' should match the case of the command majority (uppercase)",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 3
+            },
+            "end": {
+              "line": 3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ConsistentInstructionCasing",
+      "description": "All commands within the Dockerfile should use the same casing (either upper or lower)",
+      "url": "https://docs.docker.com/go/dockerfile/rule/consistent-instruction-casing/",
+      "detail": "Command 'workdir' should match the case of the command majority (uppercase)",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 7
+            },
+            "end": {
+              "line": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "ruleName": "ConsistentInstructionCasing",
+      "description": "All commands within the Dockerfile should use the same casing (either upper or lower)",
+      "url": "https://docs.docker.com/go/dockerfile/rule/consistent-instruction-casing/",
+      "detail": "Command 'Healthcheck' should match the case of the command majority (uppercase)",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 9
+            },
+            "end": {
+              "line": 9
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "filename": "casing.Dockerfile",
+      "data": "IyBzeW50YXg9ZG9ja2VyL2RvY2tlcmZpbGU6MQpBUkcgQkFTRT1hbHBpbmU6My4yMQpmcm9tICRCQVNFIGFzIEJ1aWxkZXIKUlVOIGVjaG8gYnVpbGQgXAoKICAgICYmIGVjaG8gZG9uZQp3b3JrZGlyIC9hcHAKTUFJTlRBSU5FUiBzb21lb25lQGV4YW1wbGUudGVzdApIZWFsdGhjaGVjayBDTUQgdHJ1ZQpGUk9NIGFscGluZTozLjIxIEFTIGJ1aWxkZXIKRlJPTSBhbHBpbmU6My4yMSBBcyBtaXhlZApGUk9NIC0tcGxhdGZvcm09JEJVSUxEUExBVEZPUk0gYWxwaW5lOjMuMjEgQVMgc2NyYXRjaAo=",
+      "definition": {
+        "def": [
+          "WgAaxgEKEmxvY2FsOi8vZG9ja2VyZmlsZRIUCgxsb2NhbC5kaWZmZXISBG5vbmUSSwoRbG9jYWwuZm9sbG93cGF0aHMSNlsiY2FzaW5nLkRvY2tlcmZpbGUiLCJjYXNpbmcuRG9ja2VyZmlsZS5kb2NrZXJpZ25vcmUiXRIqCg1sb2NhbC5zZXNzaW9uEhlubzl2bmpsa3lxdXk1MGlvemZ4eHUxNWQ5EiEKE2xvY2FsLnNoYXJlZGtleWhpbnQSCmRvY2tlcmZpbGU=",
+          "CkkKR3NoYTI1NjplZGJiNmY4ZjU0Mjk4M2VhMWViYjk2NTU0YTgwYTMxZTEzOWI2ZGY3ZGJmNzQ2NGJlM2JmMjgzNDg1ZTFiMmFk"
+        ],
+        "metadata": {
+          "sha256:1db9023d90f24258d49aee1b9198468cb2454e0ffbb27d23a9ba3cf54b6e30b6": {
+            "caps": {
+              "constraints": true,
+              "meta.description": true,
+              "platform": true
+            }
+          },
+          "sha256:edbb6f8f542983ea1ebb96554a80a31e139b6df7dbf7464be3bf283485e1b2ad": {
+            "description": {
+              "llb.customname": "[internal] load build definition from casing.Dockerfile"
+            },
+            "caps": {
+              "source.local": true,
+              "source.local.followpaths": true,
+              "source.local.sessionid": true,
+              "source.local.sharedkeyhint": true
+            }
+          }
+        },
+        "Source": {
+          "locations": {
+            "sha256:edbb6f8f542983ea1ebb96554a80a31e139b6df7dbf7464be3bf283485e1b2ad": {}
+          }
+        }
+      },
+      "language": "Dockerfile"
+    }
+  ]
+}

@@ -273,12 +273,10 @@ export function parseCron(expr: string, dialect: Dialect): Cron {
 const daysIn = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 const weekday = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 
-function nearestWeekday(y: number, m: number, n: number, clamp = false): number | null {
+function nearestWeekday(y: number, m: number, n: number): number | null {
 	const last = daysIn(y, m);
-	if (n > last) {
-		if (!clamp) return null;
-		n = last; // Quartz: 그 달에 없는 날(31W in 6월)은 말일 기준
-	}
+	// 그 달에 없는 날(6월의 31W)은 실행하지 않는다 (Spring·Quartz 모두, 실제 구현으로 확인)
+	if (n > last) return null;
 	const w = weekday(y, m, n);
 	if (w === 6) return n === 1 ? 3 : n - 1;
 	if (w === 0) return n === last ? n - 2 : n + 1;
@@ -302,7 +300,7 @@ function domMatches(s: DomSpec, y: number, m: number, d: number, dialect: Dialec
 		// Spring: 지정일이 말일이면서 일요일이면 다음 달로 넘어갔다가 버려져 그 달은 실행되지 않는다
 		return s.nearest.some((n) => !(n === last && weekday(y, m, n) === 0) && nearestWeekday(y, m, n) === d);
 	}
-	return s.nearest.some((n) => nearestWeekday(y, m, n, true) === d);
+	return s.nearest.some((n) => nearestWeekday(y, m, n) === d);
 }
 
 function dowMatches(s: DowSpec, y: number, m: number, d: number) {
@@ -355,13 +353,45 @@ export function fromWall(w: Wall, tz: string): number | null {
 }
 
 /**
- * 두 번 오는 시각: Quartz는 나중 것, Unix(cronie)는 처음 것.
- * Spring은 순간 기준으로 1시간씩 넘기며 찾으므로 전환 폭이 1시간의 배수일 때만 두 번 실행된다.
+ * crontab 의 "와일드카드 작업": 분이나 시 필드가 * 로 시작 (vixie cron·cronie 의 MIN_STAR·HR_STAR).
+ * 서머타임 전환 때 이런 작업은 벽시계 그대로 돌고, 나머지(시각을 정한 작업)는 한 번만 돈다.
  */
-function pickInstants(c: Cron, ts: number[]): number[] {
+export function isWildcardJob(c: Cron) {
+	const raw = (k: string) => c.fields.find((f) => f.key === k)?.raw ?? '';
+	return raw('minute').startsWith('*') || raw('hour').startsWith('*');
+}
+
+/** 시계가 앞으로 건너뛰는 순간 (없는 벽시계 시각 w 를 지나는 때) */
+function jumpInstant(w: Wall, tz: string): number {
+	const u = wallUtc(w);
+	let lo = u - offsetAt(u + 864e5 / 2, tz); // 전환 전 (나중 오프셋으로 계산하면 더 이른 순간)
+	let hi = u - offsetAt(u - 864e5 / 2, tz); // 전환 후
+	const before = offsetAt(lo, tz);
+	while (hi - lo > 1000) {
+		const mid = Math.floor((lo + hi) / 2000) * 1000;
+		if (offsetAt(mid, tz) === before) lo = mid;
+		else hi = mid;
+	}
+	return hi;
+}
+
+/**
+ * 서머타임 전환 때 실제 구현의 동작 (모두 실제로 돌려 확인):
+ * - Quartz 2.5: 두 번 오는 시각은 나중 한 번, 없는 시각은 건너뜀
+ * - Spring 7: 순간 기준으로 1시간씩 넘기며 찾으므로 전환 폭이 1시간의 배수일 때만 두 번 실행, 없는 시각은 건너뜀
+ * - crontab(Debian cron·cronie): 두 번 오는 시각은 시각을 정한 작업은 처음 한 번, 와일드카드 작업은 두 번.
+ *   없는 시각은 시각을 정한 작업은 시계가 건너뛰는 순간 한 번 몰아서 실행, 와일드카드 작업은 건너뜀
+ */
+function pickInstants(c: Cron, ts: number[], w: Wall, tz: string): number[] {
+	if (c.dialect === 'unix') {
+		const wild = isWildcardJob(c);
+		if (ts.length === 0) return wild ? [] : [jumpInstant(w, tz)];
+		if (ts.length === 2) return wild ? ts : [ts[0]];
+		return ts;
+	}
 	if (ts.length < 2) return ts;
 	if (c.dialect === 'spring') return (ts[1] - ts[0]) % 3_600_000 === 0 ? ts : [ts[0]];
-	return c.dialect === 'quartz' ? [ts[1]] : [ts[0]];
+	return [ts[1]];
 }
 
 /** 시간대에 서머타임이 있는지 (올해 1월·7월 오프셋 비교) */
@@ -389,17 +419,21 @@ export function nextRuns(c: Cron, after: number, count: number, tz: string): { t
 			continue;
 		}
 		if (dayMatches(c, y, m, d)) {
+			// 서머타임이 끝나는 날은 한 벽시계 시각이 두 순간이 되므로, 하루치를 모아 순간 순서로 낸다
+			const day: number[] = [];
 			outer: for (const h of hours) {
 				if (first && h < start.h) continue;
 				for (const mi of mins) {
 					if (first && h === start.h && mi < start.mi) continue;
 					for (const s of secs) {
 						if (first && h === start.h && mi === start.mi && s < start.s) continue;
-						for (const t of pickInstants(c, wallInstants({ y, mo: m, d, h, mi, s }, tz))) if (t > after && times.length < count) times.push(t);
-						if (times.length >= count) break outer;
+						const w = { y, mo: m, d, h, mi, s };
+						for (const t of pickInstants(c, wallInstants(w, tz), w, tz)) if (t > after) day.push(t);
+						if (day.length >= count * 2) break outer;
 					}
 				}
 			}
+			for (const t of day.sort((a, b) => a - b)) if (times.length < count) times.push(t);
 		}
 		first = false;
 		d++;

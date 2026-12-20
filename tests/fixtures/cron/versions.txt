@@ -1,0 +1,3 @@
+spring-context 7.1.1, quartz 2.5.2, openjdk version "21.0.13.1" 2026-11-17 LTS
+croniter 6.0.0
+robfig/cron v3.0.1, go version go1.24.13 linux/arm64

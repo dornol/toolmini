@@ -1,0 +1,75 @@
+{
+  "warnings": [
+    {
+      "ruleName": "InvalidDefaultArgInFrom",
+      "description": "Default value for global ARG results in an empty or invalid base image name",
+      "url": "https://docs.docker.com/go/dockerfile/rule/invalid-default-arg-in-from/",
+      "detail": "Default value for ARG alpine:${VERSION} results in empty or invalid base image name",
+      "location": {
+        "ranges": [
+          {
+            "start": {
+              "line": 5
+            },
+            "end": {
+              "line": 5
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "filename": "fatal-default-arg.Dockerfile",
+      "data": "QVJHIFZFUlNJT04KQVJHIE9USEVSPTMuMjEKRlJPTSBhbHBpbmU6JHtPVEhFUn0KUlVOIGVjaG8gb2sKRlJPTSBhbHBpbmU6JHtWRVJTSU9OfSBBUyBsYXN0Cg==",
+      "definition": {
+        "def": [
+          "WgAa3AEKEmxvY2FsOi8vZG9ja2VyZmlsZRIUCgxsb2NhbC5kaWZmZXISBG5vbmUSYQoRbG9jYWwuZm9sbG93cGF0aHMSTFsiZmF0YWwtZGVmYXVsdC1hcmcuRG9ja2VyZmlsZSIsImZhdGFsLWRlZmF1bHQtYXJnLkRvY2tlcmZpbGUuZG9ja2VyaWdub3JlIl0SKgoNbG9jYWwuc2Vzc2lvbhIZeW9ndjRnMHg0NnlrMnJ2bmE0aTltbHkzZRIhChNsb2NhbC5zaGFyZWRrZXloaW50Egpkb2NrZXJmaWxl",
+          "CkkKR3NoYTI1Njo2MmZjMGZjZGExYWE3YTJlODRjODU5NzQ0YTI5MjZiMDQxMmRjNTEzOGM0ZTQ0MmRiZTlkYjU1Mjg1YTUwMWUx"
+        ],
+        "metadata": {
+          "sha256:3787d179643bdccf54feaa8128aff8360a5f8f9c6702d8b16821cf5ce1950e51": {
+            "caps": {
+              "constraints": true,
+              "meta.description": true,
+              "platform": true
+            }
+          },
+          "sha256:62fc0fcda1aa7a2e84c859744a2926b0412dc5138c4e442dbe9db55285a501e1": {
+            "description": {
+              "llb.customname": "[internal] load build definition from fatal-default-arg.Dockerfile"
+            },
+            "caps": {
+              "source.local": true,
+              "source.local.followpaths": true,
+              "source.local.sessionid": true,
+              "source.local.sharedkeyhint": true
+            }
+          }
+        },
+        "Source": {
+          "locations": {
+            "sha256:62fc0fcda1aa7a2e84c859744a2926b0412dc5138c4e442dbe9db55285a501e1": {}
+          }
+        }
+      },
+      "language": "Dockerfile"
+    }
+  ],
+  "buildError": {
+    "message": "failed to parse stage name \"alpine:\": invalid reference format",
+    "location": {
+      "ranges": [
+        {
+          "start": {
+            "line": 5
+          },
+          "end": {
+            "line": 5
+          }
+        }
+      ]
+    }
+  }
+}

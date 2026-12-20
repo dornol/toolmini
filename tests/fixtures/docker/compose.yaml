@@ -1,0 +1,85 @@
+# docker.ts 변환 시험용 compose (이미지는 모두 busybox: 옵션 변환만 본다)
+name: tmy
+services:
+  db:
+    image: busybox:1.37
+    command: ["sleep", "1d"]
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: "pa$$word"
+      LIST: "a b c"
+    volumes:
+      - pgdata:/var/lib/data
+      - type: bind
+        source: /tmp
+        target: /host-tmp
+        read_only: true
+    healthcheck:
+      test: ["CMD", "sh", "-c", "test -d /"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+      start_period: 1m
+    restart: unless-stopped
+    networks:
+      backend:
+        aliases: [database]
+  api:
+    image: busybox:1.37
+    entrypoint: ["/bin/sh", "-c"]
+    command: 'echo "it''s $$HOME" && sleep 1d'
+    ports:
+      - "18080:8080"
+      - target: 9090
+        published: "19090"
+        host_ip: 127.0.0.1
+        protocol: tcp
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - JAVA_TOOL_OPTIONS=-Xmx256m -Dfile.encoding=UTF-8
+    env_file: worker.env
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: "0.5"
+          pids: 64
+        reservations:
+          memory: 128m
+    user: "1000"
+    working_dir: /app
+    labels:
+      tier: api
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: ["no-new-privileges:true"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "db2=10.0.0.2"
+    tmpfs: /run
+    ulimits:
+      nproc: 512
+      nofile: { soft: 1024, hard: 4096 }
+    logging:
+      driver: json-file
+      options: { max-size: 5m }
+    stop_grace_period: 1m30s
+    init: true
+    read_only: true
+    networks: [backend, front]
+  worker:
+    image: busybox:1.37
+    command: sleep 1d
+    network_mode: "service:api"
+    shm_size: 32m
+    volumes_from: ["db:ro"]
+    restart: "no"
+volumes:
+  pgdata:
+networks:
+  backend:
+  front:
+    name: tmy-public

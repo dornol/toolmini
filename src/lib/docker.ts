@@ -7,6 +7,9 @@ import { shellSplit, shellQuote } from './curl.js';
 
 export class DockerError extends Error {}
 
+/** 실제 docker compose(v5.6)로 확인: volumes_from 의 :ro 를 무시하고 쓰기 가능하게 붙인다 */
+const ROFROM = 'volumes_from 의 :ro 는 docker compose(5.6 기준)가 무시해 쓰기 가능하게 붙습니다. compose 로 옮겨도 읽기 전용이 되지 않으니, 읽기 전용이어야 하면 volumes 에 그 볼륨을 직접 :ro 로 적으세요';
+
 type Obj = Record<string, unknown>;
 export type Note = { level: 'warn' | 'info'; text: string };
 export type Service = { name: string; svc: Obj; notes: Note[] };
@@ -282,7 +285,10 @@ const OPTS: Opt[] = [
 		listPush(c.svc, 'links', v);
 		c.notes.push({ level: 'info', text: '--link 는 오래된 방식입니다. compose 에서는 같은 네트워크의 서비스 이름으로 찾을 수 있습니다' });
 	}),
-	O('--volumes-from', true, (c, v) => listPush(c.svc, 'volumes_from', `container:${v}`)),
+	O('--volumes-from', true, (c, v) => {
+		listPush(c.svc, 'volumes_from', `container:${v}`);
+		if (/:ro$/.test(v)) c.notes.push({ level: 'warn', text: ROFROM });
+	}),
 	O('--cidfile --detach-keys', true, () => {}),
 	O('-a --attach', true, () => {}),
 	O('--sig-proxy', false, () => {}),
@@ -471,6 +477,7 @@ export function composeToRun(src: string, project = 'app'): ComposeToRunResult {
 	if (typeof doc.name === 'string') project = doc.name;
 	const notes: Note[] = [];
 	const services = doc.services as Record<string, Obj>;
+	const containerOf = (svc: string) => String(services[svc]?.container_name ?? `${project}-${svc}-1`);
 	const topNets = (doc.networks ?? {}) as Record<string, Obj | null>;
 	const topVols = (doc.volumes ?? {}) as Record<string, Obj | null>;
 	const topSecrets = (doc.secrets ?? {}) as Record<string, Obj | null>;
@@ -541,15 +548,18 @@ export function composeToRun(src: string, project = 'app'): ComposeToRunResult {
 		a.push('-d');
 		a.push(`--name ${shellQuote(String(s.container_name ?? `${project}-${name}-1`))}`);
 		// 네트워크
-		if (s.network_mode) a.push(`--network ${shellQuote(String(s.network_mode).replace(/^service:/, 'container:'))}`);
+		// service:x 는 그 서비스의 컨테이너 이름(container_name 또는 <프로젝트>-x-1)으로
+		if (s.network_mode) a.push(`--network ${shellQuote(String(s.network_mode).replace(/^service:(.*)$/, (_, x) => `container:${containerOf(x)}`))}`);
 		else {
 			const nets = s.networks ?? { default: null };
 			const entries = (Array.isArray(nets) ? nets.map((n) => [String(n), null]) : Object.entries(nets as Obj)).map(([k, v]) => ({
+				key: String(k),
 				full: k === 'default' ? `${project}_default` : netName(String(k)),
 				cfg: v as Obj | null
 			}));
 			// compose 는 priority 큰 순, 같으면 이름 순으로 붙인다 (첫 번째가 기본 네트워크)
-			entries.sort((x, y) => Number(y.cfg?.priority ?? 0) - Number(x.cfg?.priority ?? 0) || (x.full < y.full ? -1 : x.full > y.full ? 1 : 0));
+			// 이름은 compose 파일의 키로 비교한다 (실제 docker compose 로 확인: name: 으로 바꾼 이름이 아님)
+			entries.sort((x, y) => Number(y.cfg?.priority ?? 0) - Number(x.cfg?.priority ?? 0) || (x.key < y.key ? -1 : x.key > y.key ? 1 : 0));
 			if (entries.length === 1) {
 				const { full, cfg } = entries[0];
 				a.push(`--network ${shellQuote(full)}`);
@@ -621,7 +631,12 @@ export function composeToRun(src: string, project = 'app'): ComposeToRunResult {
 			}
 		}
 		for (const t of asList(s.tmpfs)) a.push(`--tmpfs ${shellQuote(String(t))}`);
-		for (const vf of asList(s.volumes_from)) a.push(`--volumes-from ${shellQuote(String(vf).replace(/^container:/, ''))}`);
+		// volumes_from: 서비스 이름[:ro] 또는 container:이름[:ro]
+		for (const vf of asList(s.volumes_from)) {
+			const v = String(vf);
+			if (/:ro$/.test(v)) info('volumes_from 의 :ro 를 docker compose(5.6 기준)는 무시하지만 docker run 은 지켜 읽기 전용으로 붙입니다. compose 로 돌릴 때와 달리 쓰기가 막힙니다');
+			a.push(`--volumes-from ${shellQuote(v.startsWith('container:') ? v.slice(10) : v.replace(/^[^:]+/, (x) => containerOf(x)))}`);
+		}
 		if (s.working_dir) a.push(`-w ${shellQuote(String(s.working_dir))}`);
 		if (s.user != null) a.push(`-u ${shellQuote(String(s.user))}`);
 		for (const h of Array.isArray(s.extra_hosts) ? (s.extra_hosts as string[]) : kvList(s.extra_hosts, ':')) a.push(`--add-host ${shellQuote(String(h))}`);
