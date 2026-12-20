@@ -2,6 +2,7 @@
 import { parse, parseAll, content, raw, kids, isCtx, oid, hex, uintBytes, bigint, int, bool, bitString, str, time, Asn1Error, type Node } from './asn1.js';
 import { sha1 as sha1Legacy, md5 } from '@noble/hashes/legacy.js';
 import { sha224, sha256, sha384, sha512 } from '@noble/hashes/sha2.js';
+import * as R from './rsa.js';
 import { p256, p384, p521 } from '@noble/curves/nist.js';
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { ed25519 } from '@noble/curves/ed25519.js';
@@ -510,74 +511,26 @@ export function toPem(der: Uint8Array, label = 'CERTIFICATE') {
 // ── 서명 검증 ──
 
 const HASHES: Record<string, (b: Uint8Array) => Uint8Array> = { 'SHA-1': sha1Legacy, 'SHA-224': sha224, 'SHA-256': sha256, 'SHA-384': sha384, 'SHA-512': sha512, MD5: md5 };
-const DIGEST_INFO_PREFIX: Record<string, string> = {
-	MD5: '3020300c06082a864886f70d020505000410', 'SHA-1': '3021300906052b0e03021a05000414', 'SHA-224': '302d300d06096086480165030402040500041c',
-	'SHA-256': '3031300d060960864801650304020105000420', 'SHA-384': '3041300d060960864801650304020205000430', 'SHA-512': '3051300d060960864801650304020305000440'
-};
-
-function modPow(b: bigint, e: bigint, m: bigint) {
-	let r = 1n;
-	b %= m;
-	while (e > 0n) {
-		if (e & 1n) r = (r * b) % m;
-		e >>= 1n;
-		b = (b * b) % m;
-	}
-	return r;
-}
-function i2osp(x: bigint, len: number) {
-	const h = x.toString(16).padStart(len * 2, '0');
-	if (h.length > len * 2) return null;
-	return Uint8Array.from(h.match(/../g)!.map((v) => parseInt(v, 16)));
-}
 const eq = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 function rsaKey(pk: PublicKeyInfo) {
 	const [n, e] = kids(parseAll(pk.keyBytes));
-	return { n: bigint(n), e: bigint(e), k: uintBytes(n).length };
+	return { n: bigint(n), e: bigint(e) };
 }
 
 function rsaPkcs1Verify(pk: PublicKeyInfo, hash: string, msg: Uint8Array, sig: Uint8Array) {
-	const { n, e, k } = rsaKey(pk);
-	const em = i2osp(modPow(bigint(sig), e, n), k);
-	if (!em) return false;
-	const t = Uint8Array.from((DIGEST_INFO_PREFIX[hash] + hex(HASHES[hash](msg))).match(/../g)!.map((v) => parseInt(v, 16)));
-	if (em[0] !== 0 || em[1] !== 1 || k < t.length + 11) return false;
-	const ps = em.subarray(2, k - t.length - 1);
-	return ps.every((x) => x === 0xff) && em[k - t.length - 1] === 0 && eq(em.subarray(k - t.length), t);
-}
-
-function mgf1(seed: Uint8Array, len: number, h: (b: Uint8Array) => Uint8Array) {
-	const out = new Uint8Array(len);
-	for (let c = 0, off = 0; off < len; c++) {
-		const blk = h(Uint8Array.from([...seed, c >>> 24, (c >>> 16) & 255, (c >>> 8) & 255, c & 255]));
-		out.set(blk.subarray(0, Math.min(blk.length, len - off)), off);
-		off += blk.length;
-	}
-	return out;
+	const H = HASHES[hash];
+	if (!H || !(hash in R.DIGEST_INFO)) return false;
+	const { n, e } = rsaKey(pk);
+	return R.pkcs1Verify(n, e, hash as R.HashName, H(msg), sig);
 }
 
 function rsaPssVerify(pk: PublicKeyInfo, pss: { hash: string; mgfHash: string; saltLen: number }, msg: Uint8Array, sig: Uint8Array) {
-	const { n, e } = rsaKey(pk);
-	const H = HASHES[pss.hash], MH = HASHES[pss.mgfHash];
+	const H = HASHES[pss.hash],
+		MH = HASHES[pss.mgfHash];
 	if (!H || !MH) return false;
-	const emBits = n.toString(2).length - 1;
-	const emLen = Math.ceil(emBits / 8);
-	const em = i2osp(modPow(bigint(sig), e, n), emLen);
-	if (!em) return false;
-	const mHash = H(msg);
-	const hLen = mHash.length, sLen = pss.saltLen;
-	if (emLen < hLen + sLen + 2 || em[emLen - 1] !== 0xbc) return false;
-	const masked = em.subarray(0, emLen - hLen - 1);
-	const h = em.subarray(emLen - hLen - 1, emLen - 1);
-	const zeroBits = 8 * emLen - emBits;
-	if (masked[0] >> (8 - zeroBits)) return false;
-	const db = mgf1(h, masked.length, MH).map((x, i) => x ^ masked[i]);
-	db[0] &= 0xff >> zeroBits;
-	const psLen = emLen - hLen - sLen - 2;
-	if (!db.subarray(0, psLen).every((x) => x === 0) || db[psLen] !== 1) return false;
-	const salt = db.subarray(db.length - sLen);
-	return eq(H(Uint8Array.from([...new Uint8Array(8), ...mHash, ...salt])), h);
+	const { n, e } = rsaKey(pk);
+	return R.pssVerify(n, e, H, H(msg), sig, pss.saltLen, MH);
 }
 
 export type Verify = { ok: boolean | null; reason?: string };
@@ -587,21 +540,25 @@ export function verifySignature(item: Certificate | Csr, issuerKey: PublicKeyInf
 	const { sigAlg: alg, tbs, signature } = item;
 	try {
 		const k = issuerKey.algorithm;
-		if (alg.pss) return { ok: k === 'RSA' || k === 'RSASSA-PSS' ? rsaPssVerify(issuerKey, alg.pss, tbs, signature) : false };
+		if (alg.pss) return k === 'RSA' || k === 'RSASSA-PSS' ? { ok: rsaPssVerify(issuerKey, alg.pss, tbs, signature) } : { ok: false, reason: '서명 알고리즘과 키 종류가 다릅니다' };
 		if (/RSAEncryption$/.test(alg.name)) {
 			if (k !== 'RSA') return { ok: false, reason: '서명 알고리즘과 키 종류가 다릅니다' };
 			return { ok: rsaPkcs1Verify(issuerKey, alg.hash!, tbs, signature) };
 		}
+		const mismatch = { ok: false, reason: '서명 알고리즘과 키 종류가 다릅니다' };
 		if (alg.name.startsWith('ecdsa-with-')) {
+			if (issuerKey.algOid !== '1.2.840.10045.2.1') return mismatch;
 			const curve = { 'P-256': p256, 'P-384': p384, 'P-521': p521, secp256k1 }[issuerKey.curve ?? ''];
 			if (!curve) return { ok: null, reason: `${issuerKey.curve ?? k} 곡선 검증은 지원하지 않습니다` };
 			const digest = HASHES[alg.hash!](tbs);
 			return { ok: curve.verify(signature, digest, issuerKey.keyBytes, { prehash: false, format: 'der', lowS: false }) };
 		}
-		if (alg.oid === '1.3.101.112') return { ok: ed25519.verify(signature, tbs, issuerKey.keyBytes) };
-		if (alg.oid === '1.3.101.113') return { ok: ed448.verify(signature, tbs, issuerKey.keyBytes) };
+		if (alg.oid === '1.3.101.112' || alg.oid === '1.3.101.113') {
+			if (issuerKey.algOid !== alg.oid) return mismatch;
+			return { ok: (alg.oid === '1.3.101.112' ? ed25519 : ed448).verify(signature, tbs, issuerKey.keyBytes) };
+		}
 		const mldsa = { '2.16.840.1.101.3.4.3.17': ml_dsa44, '2.16.840.1.101.3.4.3.18': ml_dsa65, '2.16.840.1.101.3.4.3.19': ml_dsa87 }[alg.oid];
-		if (mldsa) return { ok: mldsa.verify(signature, tbs, issuerKey.keyBytes) };
+		if (mldsa) return issuerKey.algOid !== alg.oid ? mismatch : { ok: mldsa.verify(signature, tbs, issuerKey.keyBytes) };
 		return { ok: null, reason: `${alg.name} 서명 검증은 지원하지 않습니다` };
 	} catch (e) {
 		return { ok: false, reason: (e as Error).message };

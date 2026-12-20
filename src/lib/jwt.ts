@@ -6,6 +6,7 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import { ed448 } from '@noble/curves/ed448.js';
 import * as A from './asn1.js';
 import { sequence, tlv, oid as derOid, bitString } from './der.js';
+import * as R from './rsa.js';
 
 export class JwtError extends Error {}
 
@@ -33,23 +34,13 @@ const utf8 = (s: string) => new TextEncoder().encode(s);
 
 // ── BigInt 도우미 ──
 
-const toBig = (b: Uint8Array) => (b.length ? BigInt('0x' + A.hex(b)) : 0n);
+const toBig = R.os2ip;
 function toBytes(n: bigint, len: number): Uint8Array {
-	const h = n.toString(16).padStart(len * 2, '0');
-	if (h.length > len * 2) throw new JwtError('수가 너무 큽니다');
-	return Uint8Array.from(h.match(/../g)!, (x) => parseInt(x, 16));
+	const b = R.i2osp(n, len);
+	if (!b) throw new JwtError('수가 너무 큽니다');
+	return b;
 }
-function modPow(b: bigint, e: bigint, m: bigint): bigint {
-	let r = 1n;
-	b %= m;
-	while (e > 0n) {
-		if (e & 1n) r = (r * b) % m;
-		b = (b * b) % m;
-		e >>= 1n;
-	}
-	return r;
-}
-const byteLen = (n: bigint) => Math.ceil(n.toString(16).length / 2);
+const byteLen = R.byteLen;
 
 // ── 키 모델 ──
 
@@ -273,80 +264,10 @@ export function publicPem(k: Key): string {
 	return pem('PUBLIC KEY', spki);
 }
 
-// ── RSA ──
+// ── RSA (rsa.ts) ──
 
-const DIGEST_INFO: Record<Bits, string> = {
-	'256': '3031300d060960864801650304020105000420',
-	'384': '3041300d060960864801650304020205000430',
-	'512': '3051300d060960864801650304020305000440'
-};
-const fromHex = (h: string) => Uint8Array.from(h.match(/../g)!, (x) => parseInt(x, 16));
-
-function rsaPrivate(k: Extract<Key, { kty: 'RSA' }>, m: bigint): bigint {
-	if (k.d === undefined) throw new JwtError('RSA 개인 키가 필요합니다');
-	if (k.p && k.q && k.dp && k.dq && k.qi) {
-		// CRT
-		const m1 = modPow(m, k.dp, k.p);
-		const m2 = modPow(m, k.dq, k.q);
-		const h = (k.qi * (((m1 - m2) % k.p) + k.p)) % k.p;
-		return m2 + h * k.q;
-	}
-	return modPow(m, k.d, k.n);
-}
-
-function emsaPkcs1(hash: Uint8Array, bits: Bits, emLen: number): Uint8Array {
-	const t = new Uint8Array([...fromHex(DIGEST_INFO[bits]), ...hash]);
-	if (emLen < t.length + 11) throw new JwtError('RSA 키가 너무 작습니다');
-	const em = new Uint8Array(emLen);
-	em[1] = 1;
-	em.fill(0xff, 2, emLen - t.length - 1);
-	em.set(t, emLen - t.length);
-	return em;
-}
-
-function mgf1(seed: Uint8Array, len: number, H: (b: Uint8Array) => Uint8Array): Uint8Array {
-	const out = new Uint8Array(len);
-	let off = 0;
-	for (let c = 0; off < len; c++) {
-		const h = H(new Uint8Array([...seed, c >>> 24, (c >>> 16) & 255, (c >>> 8) & 255, c & 255]));
-		out.set(h.subarray(0, Math.min(h.length, len - off)), off);
-		off += h.length;
-	}
-	return out;
-}
-
-function pssEncode(mHash: Uint8Array, emBits: number, H: (b: Uint8Array) => Uint8Array, salt: Uint8Array): Uint8Array {
-	const hLen = mHash.length;
-	const emLen = Math.ceil(emBits / 8);
-	if (emLen < hLen + salt.length + 2) throw new JwtError('RSA 키가 너무 작습니다');
-	const h = H(new Uint8Array([...new Uint8Array(8), ...mHash, ...salt]));
-	const db = new Uint8Array(emLen - hLen - 1);
-	db[emLen - salt.length - hLen - 2] = 1;
-	db.set(salt, emLen - salt.length - hLen - 1);
-	const mask = mgf1(h, db.length, H);
-	for (let i = 0; i < db.length; i++) db[i] ^= mask[i];
-	db[0] &= 0xff >> (8 * emLen - emBits);
-	return new Uint8Array([...db, ...h, 0xbc]);
-}
-
-function pssVerify(mHash: Uint8Array, em: Uint8Array, emBits: number, H: (b: Uint8Array) => Uint8Array): boolean {
-	const hLen = mHash.length;
-	const emLen = Math.ceil(emBits / 8);
-	if (em.length !== emLen || em[emLen - 1] !== 0xbc) return false;
-	const db = em.slice(0, emLen - hLen - 1);
-	const h = em.subarray(emLen - hLen - 1, emLen - 1);
-	if (db[0] & ~(0xff >> (8 * emLen - emBits)) & 0xff) return false;
-	const mask = mgf1(h, db.length, H);
-	for (let i = 0; i < db.length; i++) db[i] ^= mask[i];
-	db[0] &= 0xff >> (8 * emLen - emBits);
-	// JWS는 salt 길이 = 해시 길이로 정해져 있다
-	const sLen = hLen;
-	const ps = db.subarray(0, emLen - hLen - sLen - 2);
-	if (ps.some((x) => x !== 0) || db[emLen - hLen - sLen - 2] !== 1) return false;
-	const salt = db.subarray(db.length - sLen);
-	return eq(H(new Uint8Array([...new Uint8Array(8), ...mHash, ...salt])), h);
-}
-
+const HASH_NAME = { '256': 'SHA-256', '384': 'SHA-384', '512': 'SHA-512' } as const;
+const fromHex = (h: string) => Uint8Array.from(h.match(/../g) ?? [], (x) => parseInt(x, 16));
 const eq = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 // ── 서명 · 검증 ──
@@ -359,12 +280,14 @@ export function sign(alg: Alg, key: Key, input: Uint8Array): Uint8Array {
 	}
 	if (alg.startsWith('RS') || alg.startsWith('PS')) {
 		if (key.kty !== 'RSA') throw new JwtError(`${alg}는 RSA 키가 필요합니다`);
-		const k = byteLen(key.n);
+		if (key.d === undefined) throw new JwtError('RSA 개인 키가 필요합니다');
 		const H = HASH[bits];
-		const em = alg.startsWith('RS')
-			? emsaPkcs1(H(input), bits, k)
-			: pssEncode(H(input), key.n.toString(2).length - 1, H, crypto.getRandomValues(new Uint8Array(H.outputLen)));
-		return toBytes(rsaPrivate(key, toBig(em)), k);
+		try {
+			// JWS PS 는 솔트 길이 = 해시 길이, MGF1 도 같은 해시 (RFC 7518 3.5)
+			return alg.startsWith('RS') ? R.pkcs1Sign(key, HASH_NAME[bits], H(input)) : R.pssSign(key, H, H(input), crypto.getRandomValues(new Uint8Array(H.outputLen)));
+		} catch (e) {
+			throw new JwtError((e as Error).message);
+		}
 	}
 	if (alg.startsWith('ES')) {
 		const crv = ({ '256': 'P-256', '384': 'P-384', '512': 'P-521' } as const)[bits];
@@ -388,15 +311,9 @@ export function verify(alg: string, key: Key, input: Uint8Array, sig: Uint8Array
 	}
 	if (/^(RS|PS)(256|384|512)$/.test(alg)) {
 		if (key.kty !== 'RSA') throw new JwtError(`${alg}는 RSA 공개 키로 검증합니다`);
-		const k = byteLen(key.n);
-		if (sig.length !== k) return false;
-		const s = toBig(sig);
-		if (s >= key.n) return false;
-		const em = toBytes(modPow(s, key.e, key.n), k);
 		const H = HASH[bits];
-		if (alg.startsWith('RS')) return eq(em, emsaPkcs1(H(input), bits, k));
-		const emBits = key.n.toString(2).length - 1;
-		return pssVerify(H(input), Math.ceil(emBits / 8) < k ? em.subarray(1) : em, emBits, H);
+		// JWS 서명은 모듈러스 바이트 수와 정확히 같은 길이 (RFC 7518 3.3)
+		return alg.startsWith('RS') ? R.pkcs1Verify(key.n, key.e, HASH_NAME[bits], H(input), sig, true) : R.pssVerify(key.n, key.e, H, H(input), sig, H(input).length, H, true);
 	}
 	if (/^ES(256|384|512)$/.test(alg)) {
 		const crv = ({ '256': 'P-256', '384': 'P-384', '512': 'P-521' } as const)[bits];
