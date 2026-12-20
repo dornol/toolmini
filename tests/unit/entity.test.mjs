@@ -160,9 +160,16 @@ it('Oracle·SQL Server 엔티티: NUMBER 대응, schema, 대소문자 컬럼 이
 	assert.ok(o.includes('    @Lob\n    var note: String? = null,'));
 	const s = files('sqlserver')['Invoice.kt'];
 	assert.ok(s.includes('    @Column(name = "InvoiceNo", nullable = false, length = 30)\n    var invoiceNo: String,'));
-	assert.ok(s.includes('    var memo: String? = null,'), 'nvarchar(max) 는 길이 없음');
-	assert.ok(s.includes('    @Column(nullable = false)\n    var paid: Boolean = false,'));
+	// PascalCase 이름은 Spring Boot 기본 이름 규칙이 바꿔 버려(InvoiceId → invoice_id) 모든 이름을 적고, 이름을 그대로 쓰는 규칙을 안내한다
+	assert.ok(s.includes('    @Column(name = "Memo")\n    var memo: String? = null,'), 'nvarchar(max) 는 길이 없음');
+	assert.ok(s.includes('    @Column(name = "Paid", nullable = false)\n    var paid: Boolean = false,'));
 	assert.ok(s.includes('    @CreationTimestamp\n    @Column(name = "IssuedAt", updatable = false, nullable = false)'));
+	const r = E.generateEntities(load('sqlserver').tables);
+	assert.deepEqual(r.springProperties, [E.STANDARD_NAMING]);
+	assert.ok(r.notes.some((n) => n.includes('Invoices → invoices') || n.includes('InvoiceId → invoice_id')));
+	// 소문자 snake_case·대문자(Oracle)·대소문자만 다른 이름(userUUID → useruuid)은 기본 규칙으로 맞는다 (실제 DB validate 로 확인)
+	for (const db of ['postgres', 'mysql', 'oracle']) assert.deepEqual(E.generateEntities(load(db).tables).springProperties, [], db);
+	assert.deepEqual(['InvoiceId', 'userUUID', 'ORDER_NO', 'a.b', 'createdAt', 'HTTPStatus'].map(E.bootPhysicalName), ['invoice_id', 'useruuid', 'order_no', 'a_b', 'created_at', 'httpstatus']);
 });
 
 it('안내: 기본 키 없음, 입력에 없는 참조, 복합 키 FK', () => {

@@ -1,0 +1,5 @@
+8: OpenJDK Runtime Environment (Temurin)(build 1.8.0_514-b01)
+11: OpenJDK Runtime Environment Temurin-11.0.33.1+1 (build 11.0.33.1+1)
+17: OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+21: OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+25: OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)

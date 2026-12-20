@@ -642,14 +642,18 @@ export function toFetch(r: Req, o: GenOptions): string {
 		for (const p of r.body.parts) {
 			if (p.file) {
 				fs = true;
-				const opts = p.type ? `, { type: ${js(p.type)} }` : '';
+				// 타입을 안 주면 fetch 는 application/octet-stream 으로 보낸다 → curl 처럼 확장자로 정한 타입
+				const opts = `, { type: ${js(p.type ?? curlFileType(p.filename ?? p.value))} }`;
 				pre.push(`form.append(${js(p.name)}, new Blob([await readFile(${js(p.value)})]${opts}), ${js(p.filename ?? p.value.replace(/^.*[\\/]/, ''))});`);
 			} else if (p.type) pre.push(`form.append(${js(p.name)}, new Blob([${js(p.value)}], { type: ${js(p.type)} }));`);
 			else pre.push(`form.append(${js(p.name)}, ${js(p.value)});`);
 		}
+		if (r.body.parts.some((p) => !p.file && p.type)) pre.unshift('// 주의: 타입을 붙인 글 값은 Blob 으로 넣어야 해서 FormData 가 filename="blob" 을 붙입니다 (curl 은 파일 이름 없이 보냄)');
 		if (fs) pre.unshift(`import { readFile } from 'node:fs/promises';`);
 		init.push('body: form');
 	}
+	// curl 은 -L 이 없으면 리다이렉트를 따라가지 않는다 (fetch 기본은 따라감)
+	if (!r.follow) init.push(`redirect: "manual"`);
 	if (r.timeout) init.push(`signal: AbortSignal.timeout(${Math.round(r.timeout * 1000)})`);
 	if (r.body && (r.method === 'GET' || r.method === 'HEAD')) lines.push(`// 주의: fetch는 ${r.method} 요청에 본문을 실을 수 없어 오류가 납니다 (curl -X ${r.method} -d … 는 가능)`);
 	if (allHeaders(r).some(([, v]) => /[^\x00-\x7f]/.test(v))) lines.push('// 주의: fetch는 헤더 값의 한글은 오류, é 같은 문자는 Latin-1 바이트로 보내 curl(UTF-8)과 달라집니다 — encodeURIComponent 등으로 인코딩하세요');
@@ -827,12 +831,19 @@ export function toSpringRestClient(r: Req, o: GenOptions): string {
 		});
 		chain.push('.contentType(MediaType.MULTIPART_FORM_DATA)', '.body(form)');
 	}
+	if (r.follow) {
+		// RestClient 기본(JDK HttpClient)은 리다이렉트를 따라가지 않는다
+		imp.add('java.net.http.HttpClient');
+		imp.add('org.springframework.http.client.JdkClientHttpRequestFactory');
+	}
 	L.push(...[...imp].sort().map((x) => `import ${x};`), '');
 	const notes: string[] = [];
 	if (r.insecure) notes.push('// -k: 인증서 검사를 끄려면 requestFactory에 SSL 설정을 따로 해야 합니다 (권장하지 않음)');
 	if (r.timeout || r.connectTimeout || r.proxy) notes.push('// 타임아웃·프록시는 RestClient.builder().requestFactory(...)에서 설정합니다');
 	L.push(...notes);
-	L.push('RestClient client = RestClient.create();', ...pre);
+	if (r.follow) {
+		L.push('RestClient client = RestClient.builder()', '        .requestFactory(new JdkClientHttpRequestFactory(HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build()))', '        .build();', ...pre);
+	} else L.push('RestClient client = RestClient.create();', ...pre);
 	L.push(`ResponseEntity<String> response = client${method}\n        ${chain.join('\n        ')}\n        .retrieve()\n        .toEntity(String.class);`);
 	L.push('System.out.println(response.getStatusCode() + " " + response.getBody());');
 	return L.join('\n');
@@ -854,8 +865,8 @@ function pyValue(v: unknown, depth = 0): string {
 
 export function toPythonRequests(r: Req, o: GenOptions): string {
 	const L = ['import requests', ''];
-	if (r.headers.some(([, v]) => /[^\x00-\x7f]/.test(v)) || (r.user && /[^\x00-\x7f]/.test(r.user.join(''))))
-		L.push('# 주의: requests는 헤더·인증 값을 Latin-1로 보내서 ASCII 밖 문자는 오류가 나거나 curl과 다른 바이트가 됩니다 — 인코딩해서 넣으세요', '');
+	if (r.headers.some(([, v]) => /[^\x00-\x7f]/.test(v)))
+		L.push('# 주의: requests는 헤더 값을 Latin-1로 보내서 ASCII 밖 문자는 오류가 나거나 curl과 다른 바이트가 됩니다 — 인코딩해서 넣으세요', '');
 	const args: string[] = [py(r.url)];
 	const h = r.headers.filter(([k]) => !(r.body?.kind === 'multipart' && k.toLowerCase() === 'content-type'));
 	let jsonArg: unknown;
@@ -887,7 +898,14 @@ export function toPythonRequests(r: Req, o: GenOptions): string {
 		L.push(`files = [\n${files.join('\n')}\n]`, '');
 		args.push('files=files');
 	}
-	if (r.user && !header(r, 'Authorization')) args.push(`auth=(${py(r.user[0])}, ${py(r.user[1])})`);
+	if (r.user && !header(r, 'Authorization')) {
+		// 문자열이면 requests 가 Latin-1 로 바꾸다 한글에서 오류가 난다. curl 처럼 UTF-8 바이트로
+		if (/[^\x00-\x7f]/.test(r.user.join(''))) args.push(`auth=(${py(r.user[0])}.encode("utf-8"), ${py(r.user[1])}.encode("utf-8"))`);
+		else args.push(`auth=(${py(r.user[0])}, ${py(r.user[1])})`);
+	}
+	// requests 는 HEAD 말고는 리다이렉트를 따라간다. curl 은 -L 이 있어야 따라간다
+	if (!r.follow && r.method !== 'HEAD') args.push('allow_redirects=False');
+	else if (r.follow && r.method === 'HEAD') args.push('allow_redirects=True');
 	if (r.timeout || r.connectTimeout) args.push(`timeout=${r.connectTimeout && r.timeout ? `(${r.connectTimeout}, ${r.timeout})` : r.timeout ?? r.connectTimeout}`);
 	if (r.insecure) args.push('verify=False');
 	if (r.proxy) args.push(`proxies={"http": ${py(r.proxy)}, "https": ${py(r.proxy)}}`);

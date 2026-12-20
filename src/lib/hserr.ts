@@ -121,8 +121,10 @@ export function parseHsErr(text: string): HsErr {
 			bytes: num(a?.[2]),
 			detail: a?.[3]?.trim(),
 			where: where?.[0],
-			heapBlocking: /Java Heap may be blocking the growth of the native heap/.test(t),
-			thread: /Cannot create (?:GC|worker GC) thread|pthread_create|unable to create (?:new )?native thread|JavaThread::run|os::create_thread|thread stack/i.test(t)
+			// "may be blocking" 은 Compressed Oops 면 늘 쓰는 문구라, 힙이 낮은 주소에 놓였다는 안내가 함께 있을 때만
+			heapBlocking: /Java Heap may be blocking the growth of the native heap/.test(t) && /placed in the first (?:4|32)GB address space/.test(t),
+			// "Decrease Java thread stack sizes (-Xss)" 같은 늘 붙는 안내문은 빼고, 오류 줄·위치로만 본다
+			thread: /^#\s+Cannot create (?:GC|worker GC) thread|pthread_create failed|unable to create (?:new )?native thread/im.test(t) || /thread|os_linux|os_windows/i.test(where?.[0] ?? '')
 		};
 		if (where?.[1]) h.pid = Number(where[1]);
 		if (/^#\s+Cannot create (?:GC|worker GC) thread/m.test(t)) h.oom.detail ??= 'GC 스레드를 만들지 못함';
@@ -146,7 +148,8 @@ export function parseHsErr(text: string): HsErr {
 	const pf = lines.findIndex((l) => /^#\s+Problematic frame:/.test(l));
 	if (pf >= 0) h.problematic = parseFrame(lines[pf + 1]?.replace(/^#\s*/, '') ?? '');
 	if (/^# Core dump will be written|^# Core dumps may be processed/m.test(t)) h.coreDump = 'written';
-	else if (/^# No core dump will be written/m.test(t)) h.coreDump = 'disabled';
+	// JDK 8 은 ulimit -c 0 일 때도 "Failed to write core dump. Core dumps have been disabled." 라고 쓴다
+	else if (/^# No core dump will be written|^# Failed to write core dump\. Core dumps have been disabled/m.test(t)) h.coreDump = 'disabled';
 	else if (/^# Failed to write core dump/m.test(t)) h.coreDump = 'failed';
 
 	// ── 요약·스레드 ──
@@ -173,14 +176,16 @@ export function parseHsErr(text: string): HsErr {
 	}
 
 	// ── 프로세스 ──
-	const heap = pick(t, /^Heap address: 0x[0-9a-f]+, size: (\d+) MB/m)?.[0];
-	if (heap) h.heapMaxMB = Number(heap);
+	// 시작하다 죽으면 힙을 아직 안 잡아 size: 0 MB → 플래그 목록의 MaxHeapSize
+	const heap = Number(pick(t, /^Heap address: 0x[0-9a-f]+, size: (\d+) MB/m)?.[0] ?? 0) || Number(pick(t, /^\s*size_t MaxHeapSize\s+= (\d+)/m)?.[0] ?? 0) / 1048576;
+	if (heap) h.heapMaxMB = heap;
 	const hb = block(lines, /^Heap:\s*$/);
 	let totalK = 0;
 	let usedK = 0;
 	const names: string[] = [];
 	for (const l of hb) {
-		const g = /^ (\S.*?)\s+total (\d+)K, used (\d+)K/.exec(l);
+		// JDK 25: "garbage-first heap   total reserved 2031616K, committed 129024K, used 1167K"
+		const g = /^ (\S.*?)\s+total (?:reserved \d+K, committed )?(\d+)K, used (\d+)K/.exec(l);
 		if (g && !/Metaspace|class space/.test(g[1])) {
 			names.push(g[1].trim());
 			totalK += Number(g[2]);
@@ -233,7 +238,8 @@ export function parseHsErr(text: string): HsErr {
 	h.libc = pick(t, /^libc:\s*(.+)$/m)?.[0].trim();
 	// OS: 한 줄(Windows·옛 JDK) 이거나, 다음 줄부터 /etc/os-release·lsb-release 내용
 	const q = (k: string) => pick(t, new RegExp(`^${k}="?([^"\\n]+?)"?\\s*$`, 'm'))?.[0];
-	h.os = pick(t, /^OS:[ \t]*(\S.*)$/m)?.[0].trim() ?? q('PRETTY_NAME') ?? (q('NAME') ? `${q('NAME')}${q('VERSION_ID') ? ` ${q('VERSION_ID')}` : ''}` : undefined) ?? q('DISTRIB_DESCRIPTION') ?? (q('DISTRIB_ID') ? `${q('DISTRIB_ID')}${q('DISTRIB_RELEASE') ? ` ${q('DISTRIB_RELEASE')}` : ''}` : undefined);
+	// JDK 8·11 은 "OS:DISTRIB_ID=Ubuntu" 처럼 OS: 바로 뒤에 lsb-release 첫 줄을 붙인다
+	h.os = pick(t, /^OS:[ \t]*(\S(?![A-Z_]+=).*|(?![A-Z_]+=)\S.*)$/m)?.[0].trim() ?? q('PRETTY_NAME') ?? (q('NAME') ? `${q('NAME')}${q('VERSION_ID') ? ` ${q('VERSION_ID')}` : ''}` : undefined) ?? q('DISTRIB_DESCRIPTION') ?? (q('DISTRIB_ID') ? `${q('DISTRIB_ID')}${q('DISTRIB_RELEASE') ? ` ${q('DISTRIB_RELEASE')}` : ''}` : undefined);
 	// JDK 9+ 는 마지막에 END. 를 쓴다 (JDK 8 은 쓰지 않음)
 	if ((h.javaMajor ?? 9) < 9) h.truncated = false;
 	return h;
@@ -416,23 +422,54 @@ export function analyzeHsErr(h: HsErr): Report {
 		if (lim !== undefined) facts.push(`컨테이너 메모리 한도 ${fmtMB(lim)}${h.container?.usageK !== undefined ? `, 그때 사용 ${fmtMB(h.container.usageK)} (${Math.round((h.container.usageK / lim) * 100)}%)` : ''}`);
 		if (xmx !== undefined) facts.push(`최대 힙 ${Math.round(xmx)}MB${lim ? ` (컨테이너 한도의 ${Math.round(((xmx * 1024) / lim) * 100)}%)` : ''}`);
 		if (h.metaspace) facts.push(`Metaspace 확보 ${fmtMB(h.metaspace.committedK)}`);
-		if (h.threads !== undefined) facts.push(`Java 스레드 ${h.threads.toLocaleString()}개`);
+		if (h.threads) facts.push(`Java 스레드 ${h.threads.toLocaleString()}개`);
 		if (h.memory?.freeK !== undefined) facts.push(`물리 메모리 남은 것 ${fmtMB(h.memory.freeK)}${h.memory.swapK !== undefined ? `, 스왑 ${h.memory.swapK ? fmtMB(h.memory.swapK) : '없음'}` : ''}`);
 		const causes: string[] = [];
+		const ml = /-XX:MallocLimit=(\S+)/.exec(`${h.commandLine ?? ''} ${h.jvmArgs ?? ''}`)?.[1];
+		if (ml) {
+			facts.push(`-XX:MallocLimit=${ml} 이 켜져 있음`);
+			causes.push(`-XX:MallocLimit=${ml} 한도에 걸림: 실제 메모리가 모자란 것이 아니라 JVM 이 정한 한도를 넘어 멈춘 것. 한도를 늘리거나 NMT 로 어느 영역이 늘었는지 보세요`);
+		}
 		if (lim !== undefined && xmx !== undefined && (xmx * 1024) / lim >= 0.75)
 			causes.push(`컨테이너 한도(${fmtMB(lim)})에 비해 힙(${Math.round(xmx)}MB)이 너무 큼: 힙 밖(Metaspace·스레드 스택·코드 캐시·다이렉트 버퍼·GC 자료구조)에 쓸 자리가 모자람. 보통 힙은 한도의 50~75%`);
-		if ((h.threads ?? 0) >= 500 || o.thread) causes.push(`스레드가 많음${h.threads !== undefined ? ` (${h.threads.toLocaleString()}개)` : ''}: 스레드마다 스택(-Xss, 기본 1MB)을 잡음. 무한히 늘어나는 스레드 풀·요청마다 새 스레드`);
+		if ((h.threads ?? 0) >= 500) causes.push(`스레드가 많음 (${h.threads!.toLocaleString()}개): 스레드마다 스택(-Xss, 기본 1MB)을 잡음. 무한히 늘어나는 스레드 풀·요청마다 새 스레드`);
+		else if (o.thread)
+			causes.push(`스레드를 새로 만들지 못함${h.threads ? '' : ' (시작하는 중)'}: 프로세스·컨테이너의 스레드 수 제한(ulimit -u, docker --pids-limit, K8s 파드 PID 제한)에 걸렸거나 스택(-Xss)을 잡을 메모리가 없음. GC·JIT 스레드 수(-XX:ParallelGCThreads·ConcGCThreads·CICompilerCount)는 CPU 수를 따름`);
 		if (o.heapBlocking) causes.push('Compressed Oops 로 힙이 낮은 주소(4GB 아래)를 차지해 네이티브 힙이 자랄 자리가 없음 (힙이 32GB 보다 훨씬 작은데 주소 공간이 막힐 때)');
 		causes.push('다이렉트 버퍼·JNI 라이브러리·스레드 등 힙 밖 메모리가 계속 늚 (누수)', '같은 서버·노드의 다른 프로세스가 메모리를 다 씀, 스왑 없음');
 		const checks = [
 			{ label: '힙 밖 메모리를 나눠 보기 (재시작할 때 켜고, 늘어나는 항목 비교)', cmd: '-XX:NativeMemoryTracking=summary\njcmd <pid> VM.native_memory summary' },
 			{ label: '컨테이너에서는 힙을 비율로 낮게 (한도의 50~75%)', cmd: '-XX:MaxRAMPercentage=70.0' },
 			{ label: '스레드 수 보기 (스레드 덤프)', cmd: 'jcmd <pid> Thread.print | grep -c "^\\""' },
+			...(o.thread ? [{ label: '스레드 수 제한 보기 (프로세스·컨테이너)', cmd: 'ulimit -u\ncat /sys/fs/cgroup/pids.max /sys/fs/cgroup/pids.current' }] : []),
 			...(o.heapBlocking ? [{ label: '힙을 4GB 위 주소에 두기', cmd: '-XX:HeapBaseMinAddress=4g' }] : []),
 			{ label: '커널 OOM Killer 기록도 함께 (리눅스)', cmd: 'dmesg -T | grep -i -E "oom|killed process"' }
 		];
 		F.push({ level: 'error', title: '네이티브 메모리 부족으로 JVM 이 끝남 (힙 OutOfMemoryError 가 아님)', facts, causes, checks: [...checks, ...coreCheck] });
 		headline = `네이티브 메모리 부족${o.detail ? ` — ${o.detail}` : ''}`;
+	} else if (h.kind === 'internal' && /OutOfMemory encountered: (.+)/.test(h.internal!.message ?? '')) {
+		// -XX:+CrashOnOutOfMemoryError: 힙 OutOfMemoryError 가 나면 JVM 이 일부러 멈추며 debug.cpp 의 fatal 로 남긴다
+		const what = /OutOfMemory encountered: (.+)/.exec(h.internal!.message!)![1].trim();
+		const facts = [`OutOfMemoryError: ${what}`, '-XX:+CrashOnOutOfMemoryError 가 켜져 있어 JVM 이 일부러 멈춤 (JVM 버그가 아님)'];
+		if (h.heap) facts.push(`힙 ${h.heap.name}: ${fmtMB(h.heap.usedK)} / ${fmtMB(h.heap.totalK)} 사용`);
+		if (xmx !== undefined) facts.push(`최대 힙 ${Math.round(xmx)}MB`);
+		if (h.thread) facts.push(`스레드: ${h.thread.type}${h.thread.name ? ` "${h.thread.name}"` : ''}`);
+		const heapSpace = /Java heap space|GC overhead/.test(what);
+		F.push({
+			level: 'error',
+			title: `힙 부족(OutOfMemoryError: ${what})으로 JVM 을 멈춤`,
+			facts,
+			causes: heapSpace
+				? ['힙(-Xmx)이 처리량에 비해 작음', '메모리 누수: 컬렉션·캐시·세션에 객체가 계속 쌓임', '한 번에 큰 데이터(파일·쿼리 결과 전체)를 메모리에 올림']
+				: [`${what} 은 힙이 아닌 영역(Metaspace·스레드·다이렉트 메모리)이 모자란 것`],
+			checks: [
+				{ label: '다음에 힙 덤프를 남기기 (멈추기 전에 씀)', cmd: '-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp' },
+				{ label: '살아 있을 때 많이 차지한 클래스 보기', cmd: 'jcmd <pid> GC.class_histogram' },
+				...coreCheck
+			],
+			link: { slug: 'heap-histo', label: '힙 히스토그램 분석' }
+		});
+		headline = `힙 부족 — OutOfMemoryError: ${what} (CrashOnOutOfMemoryError)`;
 	} else if (h.kind === 'internal') {
 		const ie = h.internal!;
 		const facts = [`JVM 내부 검사 실패: ${ie.where}`, ...(ie.message ? [ie.message] : []), ...(h.thread ? [`스레드: ${h.thread.type}${h.thread.name ? ` "${h.thread.name}"` : ''}`] : [])];
@@ -497,6 +534,9 @@ export function analyzeHsErr(h: HsErr): Report {
 			} else if (gcThread) {
 				causes.push(`GC${h.gc ? `(${h.gc})` : ''} 중 망가진 객체를 만남: Unsafe·JNI·에이전트가 힙을 잘못 씀`, 'GC 버그: 같은 메이저 버전의 최신 업데이트로, 또는 다른 GC 로 재현되는지', '메모리(RAM) 하드웨어 불량: 같은 서버에서만 나면 의심');
 				checks.push({ label: '힙 검증을 켜고 재현 (매우 느림, 테스트 환경에서)', cmd: '-XX:+UnlockDiagnosticVMOptions -XX:+VerifyBeforeGC -XX:+VerifyAfterGC' });
+			} else if (/^Unsafe_/.test(f.symbol ?? '')) {
+				// Unsafe_PutLong·Unsafe_SetNativeAddress 등: JVM 이 Unsafe 호출을 대신 하다 넘겨받은 주소에서 죽음 (실제로 재현해 확인)
+				causes.push(`Unsafe 로 잘못된 주소에 읽고 씀 (JVM 버그가 아님): ${own ? `부른 쪽 ${own.method ?? own.text}` : 'Unsafe 를 부른 코드'} 가 넘긴 주소·길이를 보세요`, '이미 해제한 다이렉트 메모리(freeMemory·Cleaner 로 풀린 DirectByteBuffer)를 다시 씀', 'Netty·Kryo·Chronicle 처럼 Unsafe 를 쓰는 라이브러리가 JDK 버전과 맞지 않음');
 			} else causes.push('JVM 버그: 같은 메이저 버전의 최신 업데이트에서 고쳐졌을 수 있음', 'Unsafe·JNI·에이전트가 JVM 자료구조를 망가뜨림', '메모리(RAM) 하드웨어 불량');
 			if (ags.length) causes.push(`Java 에이전트(${ags.map((a) => basename(a.replace(/^-\w+:/, ''))).join(', ')})가 바이트코드·JVM 을 건드림: 빼고 재현되는지`);
 			if (f.symbol) checks.push({ label: '문제 함수로 JDK 버그 찾기 (bugs.openjdk.org 검색어)', cmd: f.symbol.replace(/\(.*$/, '') });

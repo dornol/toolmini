@@ -1,0 +1,618 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x0000ffff87b08084, pid=7, tid=0x0000ffff8701f1a0
+#
+# JRE version: OpenJDK Runtime Environment (8.0_514-b01) (build 1.8.0_514-b01)
+# Java VM: OpenJDK 64-Bit Server VM (25.514-b01 mixed mode linux-aarch64 compressed oops)
+# Problematic frame:
+# V  [libjvm.so+0xa18084]  Unsafe_SetNativeAddress+0xcc
+#
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000ffff8000a000):  JavaThread "order-worker-1" [_thread_in_vm, id=8, stack(0x0000ffff86e22000,0x0000ffff87020000)]
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+R0=0x0000000000000006
+R1=0x000000000000deab
+R2=0x0000000000000000
+R3=0x000000000000002a
+R4=0x0000ffff84a7f328
+R5=0x0000ffff84a7f328
+R6=0x0000ffff84a7f328
+R7=0x0000000000000004
+R8=0x0000000000000004
+R9=0x0000ffff8000a2d8
+R10=0x0000ffff87b07fb8
+R11=0x0000000000000001
+R12=0x0000ffff84a7f328
+R13=0x0000ffff8701e200
+R14=0x0000ffff80180a50
+R15=0x0000ffff80180000
+R16=0x0000ffff87c801d0
+R17=0x0000000000000101
+R18=0x0000ffff80183ca0
+R19=0x0000ffff8000a000
+R20=0x0000000000000000
+R21=0x0000ffff8000a2d8
+R22=0x0000ffff87c79000
+R23=0x0000ffff87c7b000
+R24=0x000000000000002a
+R25=0x000000000000000a
+R26=0x0000ffff84aad4e0
+R27=0x0000000000000000
+R28=0x0000ffff8000a000
+R29=0x0000ffff8701e150
+R30=0x0000ffff780158a8
+
+Top of Stack: (sp=0x0000ffff8701e150)
+0x0000ffff8701e150:   0000ffff8701e200 0000ffff780158a8
+0x0000ffff8701e160:   0000ffff78010eb0 0000ffff8701e198
+0x0000ffff8701e170:   0000ffff87cfdfd0 0000000000000000
+0x0000ffff8701e180:   0000ffff8701e6a8 0000ffff8701e248
+0x0000ffff8701e190:   0000ffff87cfdfd0 0000000000000000
+0x0000ffff8701e1a0:   0000ffff8701e6a8 000000010000df30
+0x0000ffff8701e1b0:   0000ffff780156b0 0000ffff84a7f328
+0x0000ffff8701e1c0:   0000ffff8701e1c0 0000000000000000
+0x0000ffff8701e1d0:   0000ffff8701e248 0000ffff84aad4e0
+0x0000ffff8701e1e0:   0000000000000000 0000ffff84a7f328
+0x0000ffff8701e1f0:   0000000000000000 0000ffff8701e200
+0x0000ffff8701e200:   0000ffff8701e290 0000ffff78008498
+0x0000ffff8701e210:   0000000000000000 0000000000000000
+0x0000ffff8701e220:   0000000000000000 000000000000002a
+0x0000ffff8701e230:   0000ffff8701e290 0000000000000000
+0x0000ffff8701e240:   00000000f8715558 00000000f87089d0
+0x0000ffff8701e250:   0000ffff8701e250 0000ffff84e00973
+0x0000ffff8701e260:   0000ffff8701e2e8 0000ffff84e00aa8
+0x0000ffff8701e270:   0000000000000000 0000ffff84e00a08
+0x0000ffff8701e280:   0000ffff8701e228 0000ffff8701e2e0
+0x0000ffff8701e290:   0000ffff8701e3c0 0000ffff78000404
+0x0000ffff8701e2a0:   0000000000000000 0000000000000000
+0x0000ffff8701e2b0:   0000000000000000 0000000000000000
+0x0000ffff8701e2c0:   0000000000000000 0000000000000000
+0x0000ffff8701e2d0:   0000000000000000 00000000f875a770
+0x0000ffff8701e2e0:   00000000f875a770 00000000f875a740
+0x0000ffff8701e2f0:   0000000000000000 0000000000000000
+0x0000ffff8701e300:   0000000000000000 0000000000000000
+0x0000ffff8701e310:   0000000000000000 0000000000000000
+0x0000ffff8701e320:   0000000000000000 0000000000000000
+0x0000ffff8701e330:   0000ffff8701e460 0000ffff84e00a08
+0x0000ffff8701e340:   0000000000000001 000000000000000a 
+
+Instructions: (pc=0x0000ffff87b08084)
+0x0000ffff87b08064:   80 00 00 35 60 32 40 b9 1f 04 04 72 60 00 00 54
+0x0000ffff87b08074:   e0 03 13 aa 44 54 ff 97 c0 00 80 52 a0 fe 9f 88
+0x0000ffff87b08084:   98 02 00 f9 74 26 40 f9 98 82 40 a9 01 00 40 f9
+0x0000ffff87b08094:   e1 00 00 b4 81 16 40 f9 e0 03 18 aa e0 e0 e0 97 
+
+Register to memory mapping:
+
+R0=0x0000000000000006
+R1=0x000000000000deab
+R2=0x0000000000000000
+R3=0x000000000000002a
+R4=0x0000ffff84a7f328
+R5=0x0000ffff84a7f328
+R6=0x0000ffff84a7f328
+R7=0x0000000000000004
+R8=0x0000000000000004
+R9=0x0000ffff8000a2d8
+R10=0x0000ffff87b07fb8
+R11=0x0000000000000001
+R12=0x0000ffff84a7f328
+R13=0x0000ffff8701e200
+R14=0x0000ffff80180a50
+R15=0x0000ffff80180000
+R16=0x0000ffff87c801d0
+R17=0x0000000000000101
+R18=0x0000ffff80183ca0
+R19=0x0000ffff8000a000
+R20=0x0000000000000000
+R21=0x0000ffff8000a2d8
+R22=0x0000ffff87c79000
+R23=0x0000ffff87c7b000
+R24=0x000000000000002a
+R25=0x000000000000000a
+R26=0x0000ffff84aad4e0
+R27=0x0000000000000000
+R28=0x0000ffff8000a000
+R29=0x0000ffff8701e150
+R30=0x0000ffff780158a8
+
+
+Stack: [0x0000ffff86e22000,0x0000ffff87020000],  sp=0x0000ffff8701e150,  free space=2032k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0xa18084]  Unsafe_SetNativeAddress+0xcc
+j  sun.misc.Unsafe.putAddress(JJ)V+0
+j  Crash.main([Ljava/lang/String;)V+155
+v  ~StubRoutines::call_stub
+V  [libjvm.so+0x5f0c94]  JavaCalls::call_helper(JavaValue*, methodHandle*, JavaCallArguments*, Thread*)+0xdfc
+V  [libjvm.so+0x66d138]  jni_invoke_static(JNIEnv_*, JavaValue*, _jobject*, JNICallType, _jmethodID*, JNI_ArgumentPusher*, Thread*) [clone .isra.82] [clone .constprop.127]+0x1d0
+V  [libjvm.so+0x66f3ec]  jni_CallStaticVoidMethod+0x134
+C  [libjli.so+0x823c]  JavaMain+0xaec
+C  [libc.so.6+0x8c208]
+C  [libc.so.6+0xf68ec]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  sun.misc.Unsafe.putAddress(JJ)V+0
+j  Crash.main([Ljava/lang/String;)V+155
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x0000ffff8028b000 JavaThread "Service Thread" daemon [_thread_blocked, id=23, stack(0x0000ffff5d5ea000,0x0000ffff5d7e8000)]
+  0x0000ffff8026d800 JavaThread "C1 CompilerThread1" daemon [_thread_blocked, id=22, stack(0x0000ffff5d7f8000,0x0000ffff5d9f6000)]
+  0x0000ffff8026b800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=21, stack(0x0000ffff5da06000,0x0000ffff5dc04000)]
+  0x0000ffff80268000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=20, stack(0x0000ffff5dc04000,0x0000ffff5de02000)]
+  0x0000ffff80264000 JavaThread "Surrogate Locker Thread (Concurrent GC)" daemon [_thread_blocked, id=19, stack(0x0000ffff5de02000,0x0000ffff5e000000)]
+  0x0000ffff80233800 JavaThread "Finalizer" daemon [_thread_blocked, id=18, stack(0x0000ffff843a8000,0x0000ffff845a6000)]
+  0x0000ffff8022f000 JavaThread "Reference Handler" daemon [_thread_blocked, id=17, stack(0x0000ffff845a6000,0x0000ffff847a4000)]
+=>0x0000ffff8000a000 JavaThread "order-worker-1" [_thread_in_vm, id=8, stack(0x0000ffff86e22000,0x0000ffff87020000)]
+
+Other Threads:
+  0x0000ffff80225000 VMThread [stack: 0x0000ffff847b4000,0x0000ffff849b2000] [id=16]
+  0x0000ffff8028e000 WatcherThread [stack: 0x0000ffff5d3ec000,0x0000ffff5d5ea000] [id=24]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x00000000f8000000, size: 128 MB, Compressed Oops mode: 32-bit
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x0000000100000000
+
+Heap:
+ garbage-first heap   total 8192K, used 0K [0x00000000f8000000, 0x00000000f8100040, 0x0000000100000000)
+  region size 1024K, 1 young (1024K), 0 survivors (0K)
+ Metaspace       used 2689K, capacity 4486K, committed 4864K, reserved 1056768K
+  class space    used 282K, capacity 386K, committed 512K, reserved 1048576K
+
+Heap Regions: (E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TS=gc time stamp, PTAMS=previous top-at-mark-start, NTAMS=next top-at-mark-start)
+AC   0  F    TS     0 PTAMS 0x00000000f8000000 NTAMS 0x00000000f8000000 space 1024K,   0% used [0x00000000f8000000, 0x00000000f8100000)
+AC   0  F    TS     0 PTAMS 0x00000000f8100000 NTAMS 0x00000000f8100000 space 1024K,   0% used [0x00000000f8100000, 0x00000000f8200000)
+AC   0  F    TS     0 PTAMS 0x00000000f8200000 NTAMS 0x00000000f8200000 space 1024K,   0% used [0x00000000f8200000, 0x00000000f8300000)
+AC   0  F    TS     0 PTAMS 0x00000000f8300000 NTAMS 0x00000000f8300000 space 1024K,   0% used [0x00000000f8300000, 0x00000000f8400000)
+AC   0  F    TS     0 PTAMS 0x00000000f8400000 NTAMS 0x00000000f8400000 space 1024K,   0% used [0x00000000f8400000, 0x00000000f8500000)
+AC   0  F    TS     0 PTAMS 0x00000000f8500000 NTAMS 0x00000000f8500000 space 1024K,   0% used [0x00000000f8500000, 0x00000000f8600000)
+AC   0  F    TS     0 PTAMS 0x00000000f8600000 NTAMS 0x00000000f8600000 space 1024K,   0% used [0x00000000f8600000, 0x00000000f8700000)
+AC   0  E    TS     0 PTAMS 0x00000000f8700000 NTAMS 0x00000000f8700000 space 1024K,  41% used [0x00000000f8700000, 0x00000000f8800000)
+
+Card table byte_map: [0x0000ffff85efa000,0x0000ffff85f3a000] byte_map_base: 0x0000ffff8573a000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x0000ffff8012d6b8, (CMBitMap*) 0x0000ffff8012d710
+ Prev Bits: [0x0000ffff85c00000, 0x0000ffff85e00000)
+ Next Bits: [0x0000ffff85a00000, 0x0000ffff85c00000)
+
+Polling page: 0x0000ffff87fb0000
+
+CodeCache: size=131072Kb used=1031Kb max_used=1031Kb free=130040Kb
+ bounds [0x0000ffff78000000, 0x0000ffff78270000, 0x0000ffff80000000]
+ total_blobs=255 nmethods=11 adapters=161
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 0.017 Thread 0x0000ffff8026d800    7       3       java.lang.String::length (6 bytes)
+Event: 0.017 Thread 0x0000ffff8026d800 nmethod 7 0x0000ffff780f5e90 code [0x0000ffff780f6000, 0x0000ffff780f6110]
+Event: 0.017 Thread 0x0000ffff8026d800    8       3       java.lang.String::indexOf (70 bytes)
+Event: 0.018 Thread 0x0000ffff8026d800 nmethod 8 0x0000ffff780f5790 code [0x0000ffff780f5940, 0x0000ffff780f5c68]
+Event: 0.018 Thread 0x0000ffff8026d800    9       3       java.lang.AbstractStringBuilder::ensureCapacityInternal (27 bytes)
+Event: 0.018 Thread 0x0000ffff8026d800 nmethod 9 0x0000ffff780ffb10 code [0x0000ffff780ffcc0, 0x0000ffff78100108]
+Event: 0.018 Thread 0x0000ffff8026d800   10       1       java.lang.Object::<init> (1 bytes)
+Event: 0.018 Thread 0x0000ffff8026d800 nmethod 10 0x0000ffff780f3650 code [0x0000ffff780f3780, 0x0000ffff780f3850]
+Event: 0.021 Thread 0x0000ffff8026d800   11       1       java.lang.ThreadLocal::access$400 (5 bytes)
+Event: 0.021 Thread 0x0000ffff8026d800 nmethod 11 0x0000ffff78101e50 code [0x0000ffff78101f80, 0x0000ffff78102010]
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (2 events):
+Event: 0.009 Thread 0x0000ffff8000a000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.defineClass(Ljava/lang/String;[BII)Ljava/lang/Class; name or signature does not match> (0x00000000f8707cd8) thrown at [/home/jenkins/workspace/build-scripts/jobs/release/jobs/jdk8u/jdk8u-r
+Event: 0.009 Thread 0x0000ffff8000a000 Exception <a 'java/lang/NoSuchMethodError': Method sun.misc.Unsafe.prefetchRead(Ljava/lang/Object;J)V name or signature does not match> (0x00000000f8707fc0) thrown at [/home/jenkins/workspace/build-scripts/jobs/release/jobs/jdk8u/jdk8u-release-linux-aarch
+
+Events (10 events):
+Event: 0.024 loading class sun/reflect/UnsafeQualifiedStaticObjectFieldAccessorImpl
+Event: 0.024 loading class sun/reflect/UnsafeQualifiedStaticFieldAccessorImpl
+Event: 0.024 loading class sun/reflect/UnsafeQualifiedStaticFieldAccessorImpl done
+Event: 0.024 loading class sun/reflect/UnsafeQualifiedStaticObjectFieldAccessorImpl done
+Event: 0.024 loading class java/util/HashMap$EntrySet
+Event: 0.024 loading class java/util/HashMap$EntrySet done
+Event: 0.024 loading class java/util/HashMap$EntryIterator
+Event: 0.024 loading class java/util/HashMap$HashIterator
+Event: 0.024 loading class java/util/HashMap$HashIterator done
+Event: 0.024 loading class java/util/HashMap$EntryIterator done
+
+
+Dynamic libraries:
+f8000000-f8800000 rw-p 00000000 00:00 0 
+f8800000-100000000 ---p 00000000 00:00 0 
+100000000-100080000 rw-p 00000000 00:00 0 
+100080000-140000000 ---p 00000000 00:00 0 
+aaaabd910000-aaaabd911000 r-xp 00000000 00:42 234117                     /opt/java/openjdk/bin/java
+aaaabd92f000-aaaabd930000 r--p 0000f000 00:42 234117                     /opt/java/openjdk/bin/java
+aaaabd930000-aaaabd931000 rw-p 00010000 00:42 234117                     /opt/java/openjdk/bin/java
+aaaaeab52000-aaaaeac00000 rw-p 00000000 00:00 0                          [heap]
+ffff30000000-ffff30200000 rw-p 00000000 00:00 0 
+ffff30200000-ffff34000000 ---p 00000000 00:00 0 
+ffff38000000-ffff38200000 rw-p 00000000 00:00 0 
+ffff38200000-ffff3c000000 ---p 00000000 00:00 0 
+ffff3c000000-ffff3c200000 rw-p 00000000 00:00 0 
+ffff3c200000-ffff40000000 ---p 00000000 00:00 0 
+ffff40000000-ffff40200000 rw-p 00000000 00:00 0 
+ffff40200000-ffff44000000 ---p 00000000 00:00 0 
+ffff44000000-ffff44200000 rw-p 00000000 00:00 0 
+ffff44200000-ffff48000000 ---p 00000000 00:00 0 
+ffff48000000-ffff48200000 rw-p 00000000 00:00 0 
+ffff48200000-ffff4c000000 ---p 00000000 00:00 0 
+ffff4c000000-ffff4c200000 rw-p 00000000 00:00 0 
+ffff4c200000-ffff50000000 ---p 00000000 00:00 0 
+ffff50000000-ffff50200000 rw-p 00000000 00:00 0 
+ffff50200000-ffff54000000 ---p 00000000 00:00 0 
+ffff54000000-ffff54200000 rw-p 00000000 00:00 0 
+ffff54200000-ffff58000000 ---p 00000000 00:00 0 
+ffff58000000-ffff58200000 rw-p 00000000 00:00 0 
+ffff58200000-ffff5c000000 ---p 00000000 00:00 0 
+ffff5d125000-ffff5d3dc000 rw-p 00000000 00:00 0 
+ffff5d3dc000-ffff5d5ea000 rw-p 00000000 00:00 0 
+ffff5d5ea000-ffff5d5ed000 ---p 00000000 00:00 0 
+ffff5d5ed000-ffff5d7f8000 rw-p 00000000 00:00 0 
+ffff5d7f8000-ffff5d7fb000 ---p 00000000 00:00 0 
+ffff5d7fb000-ffff5da06000 rw-p 00000000 00:00 0 
+ffff5da06000-ffff5da09000 ---p 00000000 00:00 0 
+ffff5da09000-ffff5dc04000 rw-p 00000000 00:00 0 
+ffff5dc04000-ffff5dc07000 ---p 00000000 00:00 0 
+ffff5dc07000-ffff5de02000 rw-p 00000000 00:00 0 
+ffff5de02000-ffff5de05000 ---p 00000000 00:00 0 
+ffff5de05000-ffff5e000000 rw-p 00000000 00:00 0 
+ffff5e000000-ffff60000000 rw-p 00000000 00:00 0 
+ffff60000000-ffff60200000 rw-p 00000000 00:00 0 
+ffff60200000-ffff64000000 ---p 00000000 00:00 0 
+ffff64000000-ffff64200000 rw-p 00000000 00:00 0 
+ffff64200000-ffff68000000 ---p 00000000 00:00 0 
+ffff68000000-ffff68200000 rw-p 00000000 00:00 0 
+ffff68200000-ffff6c000000 ---p 00000000 00:00 0 
+ffff6c000000-ffff6c200000 rw-p 00000000 00:00 0 
+ffff6c200000-ffff70000000 ---p 00000000 00:00 0 
+ffff70000000-ffff70200000 rw-p 00000000 00:00 0 
+ffff70200000-ffff74000000 ---p 00000000 00:00 0 
+ffff74000000-ffff74200000 rw-p 00000000 00:00 0 
+ffff74200000-ffff78000000 ---p 00000000 00:00 0 
+ffff78000000-ffff78270000 rwxp 00000000 00:00 0 
+ffff78270000-ffff80000000 ---p 00000000 00:00 0 
+ffff80000000-ffff80200000 rw-p 00000000 00:00 0 
+ffff80200000-ffff80400000 rw-p 00000000 00:00 0 
+ffff80400000-ffff84000000 ---p 00000000 00:00 0 
+ffff84080000-ffff84096000 r-xp 00000000 00:42 234210                     /opt/java/openjdk/jre/lib/aarch64/libnet.so
+ffff84096000-ffff840af000 ---p 00016000 00:42 234210                     /opt/java/openjdk/jre/lib/aarch64/libnet.so
+ffff840af000-ffff840b0000 r--p 0001f000 00:42 234210                     /opt/java/openjdk/jre/lib/aarch64/libnet.so
+ffff840b0000-ffff840b1000 rw-p 00020000 00:42 234210                     /opt/java/openjdk/jre/lib/aarch64/libnet.so
+ffff840bb000-ffff843a8000 r--p 00000000 00:42 232203                     /usr/lib/locale/locale-archive
+ffff843a8000-ffff843ab000 ---p 00000000 00:00 0 
+ffff843ab000-ffff845a6000 rw-p 00000000 00:00 0 
+ffff845a6000-ffff845a9000 ---p 00000000 00:00 0 
+ffff845a9000-ffff849b2000 rw-p 00000000 00:00 0 
+ffff849b2000-ffff84e40000 rw-p 00000000 00:00 0 
+ffff84e40000-ffff85200000 ---p 00000000 00:00 0 
+ffff8520f000-ffff853e2000 r--s 03ce8000 00:42 234279                     /opt/java/openjdk/jre/lib/rt.jar
+ffff853e2000-ffff855e4000 rw-p 00000000 00:00 0 
+ffff855e4000-ffff85a00000 rw-p 00000000 00:00 0 
+ffff85a00000-ffff85a20000 rw-p 00000000 00:00 0 
+ffff85a20000-ffff85c00000 ---p 00000000 00:00 0 
+ffff85c00000-ffff85c20000 rw-p 00000000 00:00 0 
+ffff85c20000-ffff85e00000 ---p 00000000 00:00 0 
+ffff85e20000-ffff85e2f000 r-xp 00000000 00:42 234211                     /opt/java/openjdk/jre/lib/aarch64/libnio.so
+ffff85e2f000-ffff85e3f000 ---p 0000f000 00:42 234211                     /opt/java/openjdk/jre/lib/aarch64/libnio.so
+ffff85e3f000-ffff85e40000 r--p 0000f000 00:42 234211                     /opt/java/openjdk/jre/lib/aarch64/libnio.so
+ffff85e40000-ffff85e41000 rw-p 00010000 00:42 234211                     /opt/java/openjdk/jre/lib/aarch64/libnio.so
+ffff85e44000-ffff85ebe000 rw-p 00000000 00:00 0 
+ffff85ebe000-ffff85efa000 ---p 00000000 00:00 0 
+ffff85efa000-ffff85efe000 rw-p 00000000 00:00 0 
+ffff85efe000-ffff85f7a000 ---p 00000000 00:00 0 
+ffff85f7a000-ffff85f7e000 rw-p 00000000 00:00 0 
+ffff85f7e000-ffff85fba000 ---p 00000000 00:00 0 
+ffff85fba000-ffff86a00000 rw-p 00000000 00:00 0 
+ffff86a00000-ffff86a0a000 rw-p 00000000 00:00 0 
+ffff86a0a000-ffff86c00000 ---p 00000000 00:00 0 
+ffff86c2f000-ffff86d30000 rw-p 00000000 00:00 0 
+ffff86d30000-ffff86d48000 r-xp 00000000 00:42 234219                     /opt/java/openjdk/jre/lib/aarch64/libzip.so
+ffff86d48000-ffff86d5f000 ---p 00018000 00:42 234219                     /opt/java/openjdk/jre/lib/aarch64/libzip.so
+ffff86d5f000-ffff86d60000 r--p 0001f000 00:42 234219                     /opt/java/openjdk/jre/lib/aarch64/libzip.so
+ffff86d60000-ffff86d61000 rw-p 00020000 00:42 234219                     /opt/java/openjdk/jre/lib/aarch64/libzip.so
+ffff86d70000-ffff86d96000 r-xp 00000000 00:42 234198                     /opt/java/openjdk/jre/lib/aarch64/libjava.so
+ffff86d96000-ffff86daf000 ---p 00026000 00:42 234198                     /opt/java/openjdk/jre/lib/aarch64/libjava.so
+ffff86daf000-ffff86db0000 r--p 0002f000 00:42 234198                     /opt/java/openjdk/jre/lib/aarch64/libjava.so
+ffff86db0000-ffff86db2000 rw-p 00030000 00:42 234198                     /opt/java/openjdk/jre/lib/aarch64/libjava.so
+ffff86dc0000-ffff86dcc000 r-xp 00000000 00:42 234218                     /opt/java/openjdk/jre/lib/aarch64/libverify.so
+ffff86dcc000-ffff86dde000 ---p 0000c000 00:42 234218                     /opt/java/openjdk/jre/lib/aarch64/libverify.so
+ffff86dde000-ffff86de0000 r--p 0000e000 00:42 234218                     /opt/java/openjdk/jre/lib/aarch64/libverify.so
+ffff86de0000-ffff86de1000 rw-p 00010000 00:42 234218                     /opt/java/openjdk/jre/lib/aarch64/libverify.so
+ffff86df0000-ffff86df1000 r-xp 00000000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff86df1000-ffff86e0f000 ---p 00001000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff86e0f000-ffff86e10000 r--p 0000f000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff86e10000-ffff86e11000 rw-p 00010000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff86e12000-ffff86e22000 rw-p 00000000 00:00 0 
+ffff86e22000-ffff86e25000 ---p 00000000 00:00 0 
+ffff86e25000-ffff87020000 rw-p 00000000 00:00 0 
+ffff87020000-ffff870cf000 r-xp 00000000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff870cf000-ffff870df000 ---p 000af000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff870df000-ffff870e0000 r--p 000af000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff870e0000-ffff870e1000 rw-p 000b0000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff870f0000-ffff87bea000 r-xp 00000000 00:42 234223                     /opt/java/openjdk/jre/lib/aarch64/server/libjvm.so
+ffff87bea000-ffff87bfb000 ---p 00afa000 00:42 234223                     /opt/java/openjdk/jre/lib/aarch64/server/libjvm.so
+ffff87bfb000-ffff87c80000 r--p 00afb000 00:42 234223                     /opt/java/openjdk/jre/lib/aarch64/server/libjvm.so
+ffff87c80000-ffff87caa000 rw-p 00b80000 00:42 234223                     /opt/java/openjdk/jre/lib/aarch64/server/libjvm.so
+ffff87caa000-ffff87d0f000 rw-p 00000000 00:00 0 
+ffff87d10000-ffff87eb9000 r-xp 00000000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff87eb9000-ffff87ecd000 ---p 001a9000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff87ecd000-ffff87ed0000 r--p 001ad000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff87ed0000-ffff87ed2000 rw-p 001b0000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff87ed2000-ffff87ede000 rw-p 00000000 00:00 0 
+ffff87ee0000-ffff87ee1000 r-xp 00000000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff87ee1000-ffff87eff000 ---p 00001000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff87eff000-ffff87f00000 r--p 0000f000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff87f00000-ffff87f01000 rw-p 00010000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff87f10000-ffff87f27000 r-xp 00000000 00:42 234297                     /opt/java/openjdk/lib/aarch64/jli/libjli.so
+ffff87f27000-ffff87f3f000 ---p 00017000 00:42 234297                     /opt/java/openjdk/lib/aarch64/jli/libjli.so
+ffff87f3f000-ffff87f40000 r--p 0001f000 00:42 234297                     /opt/java/openjdk/lib/aarch64/jli/libjli.so
+ffff87f40000-ffff87f41000 rw-p 00020000 00:42 234297                     /opt/java/openjdk/lib/aarch64/jli/libjli.so
+ffff87f50000-ffff87f51000 r-xp 00000000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff87f51000-ffff87f6f000 ---p 00001000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff87f6f000-ffff87f70000 r--p 0000f000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff87f70000-ffff87f71000 rw-p 00010000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff87f74000-ffff87f7b000 r--s 000d3000 00:42 234264                     /opt/java/openjdk/jre/lib/jfr.jar
+ffff87f7b000-ffff87fa5000 r-xp 00000000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff87fa5000-ffff87fad000 rw-s 00000000 00:42 1166992                    /tmp/hsperfdata_root/7
+ffff87fad000-ffff87faf000 rw-p 00000000 00:00 0 
+ffff87fb0000-ffff87fb1000 r--p 00000000 00:00 0 
+ffff87fb1000-ffff87fb3000 rw-p 00000000 00:00 0 
+ffff87fb3000-ffff87fb7000 r--p 00000000 00:00 0                          [vvar]
+ffff87fb7000-ffff87fb9000 r-xp 00000000 00:00 0                          [vdso]
+ffff87fb9000-ffff87fbb000 r--p 0002e000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff87fbb000-ffff87fbc000 rw-p 00030000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff87fbc000-ffff87fbd000 rw-p 00000000 00:00 0 
+ffffc656b000-ffffc658c000 rw-p 00000000 00:00 0                          [stack]
+
+VM Arguments:
+jvm_args: -XX:ErrorFile=/work/hs_err_%p.log -XX:+UseG1GC -Xmx128m 
+java_command: Crash unsafe
+java_class_path (initial): /work
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=/opt/java/openjdk
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xa4acb0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xa4acb0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x88bc18], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x88bc18], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x88bc18], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x88bc18], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x88ba50], sa_mask[0]=00000000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0x88bb88], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0x88bb88], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x88bb88], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x88bb88], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=26.04
+DISTRIB_CODENAME=resolute
+DISTRIB_DESCRIPTION="Ubuntu 26.04.1 LTS"
+
+uname:Linux 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64
+libc:glibc 2.43 NPTL 2.43 
+rlimit: STACK 8192k, CORE 0k, NPROC infinity, NOFILE 1048576, AS infinity
+load average:0.68 0.61 0.31
+
+/proc/meminfo:
+MemTotal:        8124192 kB
+MemFree:          670940 kB
+MemAvailable:    6904536 kB
+Buffers:         1090100 kB
+Cached:          4180980 kB
+SwapCached:        12380 kB
+Active:          3376268 kB
+Inactive:        2609992 kB
+Active(anon):     338964 kB
+Inactive(anon):   426964 kB
+Active(file):    3037304 kB
+Inactive(file):  2183028 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:       1048572 kB
+SwapFree:         994648 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:               196 kB
+Writeback:             0 kB
+AnonPages:        663348 kB
+Mapped:           155708 kB
+Shmem:             50812 kB
+KReclaimable:    1216632 kB
+Slab:            1380784 kB
+SReclaimable:    1216632 kB
+SUnreclaim:       164152 kB
+KernelStack:        6388 kB
+PageTables:         6980 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     5110668 kB
+Committed_AS:    2589008 kB
+VmallocTotal:   135288315904 kB
+VmallocUsed:       14352 kB
+VmallocChunk:          0 kB
+Percpu:             9648 kB
+AnonHugePages:    522240 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    362496 kB
+FilePmdMapped:         0 kB
+Balloon:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+
+container (cgroup) information:
+container_type: cgroupv2
+cpu_cpuset_cpus: not supported
+cpu_memory_nodes: not supported
+active_processor_count: 2
+cpu_quota: 150000
+cpu_period: 100000
+cpu_shares: no shares
+memory_limit_in_bytes: 524288 k
+memory_and_swap_limit_in_bytes: 1048576 k
+memory_soft_limit_in_bytes: unlimited
+memory_usage_in_bytes: 50256 k
+memory_max_usage_in_bytes: not supported
+rss_usage_in_bytes: 47160 k
+cache_usage_in_bytes: 60 k
+memory_swap_current_in_bytes: unlimited
+memory_swap_max_limit_in_bytes: 524288 k
+
+
+CPU:total 12 (initial active 2) simd, crc, aes, sha1, sha256, lse
+
+/proc/cpuinfo:
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 1
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 2
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 3
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 4
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 5
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 6
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 7
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 8
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 9
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 10
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 11
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+
+
+Memory: 4k page, physical 524288k(474032k free), swap 1048572k(994648k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.514-b01) for linux-aarch64 JRE (1.8.0_514-b01), built on Nov 18 2026 05:34:26 by "jenkins" with gcc 7.5.0
+
+time: Sun Dec 20 08:45:33 2026
+timezone: UTC
+elapsed time: 0.058627 seconds (0d 0h 0m 0s)
+

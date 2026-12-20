@@ -27,7 +27,19 @@ export type EntityOptions = {
 export const DEFAULT_ENTITY: EntityOptions = { lang: 'kotlin', jakarta: true, relations: true, lombok: true, columnNames: false, packageName: '' };
 
 export type GenFile = { name: string; code: string };
-export type EntityResult = { files: GenFile[]; notes: string[] };
+export type EntityResult = { files: GenFile[]; notes: string[]; /** 이 엔티티를 쓰려면 함께 넣을 Spring Boot 설정 */ springProperties: string[] };
+
+/** Spring Boot 기본 이름 규칙(CamelCaseToUnderscoresNamingStrategy): @Table·@Column 에 적은 이름까지 소문자 뒤 대문자(뒤가 소문자)에 _ 를 넣고 소문자로 */
+export function bootPhysicalName(name: string): string {
+	const b = name.replace(/\./g, '_').split('');
+	const lower = (c: string) => c !== c.toUpperCase() && c === c.toLowerCase();
+	const upper = (c: string) => c !== c.toLowerCase() && c === c.toUpperCase();
+	for (let i = 1; i < b.length - 1; i++) if (lower(b[i - 1]) && upper(b[i]) && lower(b[i + 1])) b.splice(i++, 0, '_');
+	return b.join('').toLowerCase();
+}
+export const STANDARD_NAMING = 'spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl';
+/** 기본 이름 규칙을 거치면 DB 이름과 달라지는 이름 (InvoiceId → invoice_id). 대소문자만 다른 것은 DB 가 맞춰 준다 */
+const renamedByBoot = (n: string) => bootPhysicalName(n) !== n.toLowerCase();
 
 type Mapped = {
 	kt: string;
@@ -174,10 +186,19 @@ export function generateEntities(tables: Table[], o: EntityOptions = DEFAULT_ENT
 	const names = entityNames(tables);
 	const files: GenFile[] = [];
 	const notes: string[] = [];
+	const springProperties: string[] = [];
+	// DB 이름이 PascalCase 등이라 Spring Boot 기본 이름 규칙이 바꿔 버리면: 모든 이름을 적고 이름을 그대로 쓰는 규칙으로 (실제 SQL Server 에서 validate 실패로 확인)
+	const renamed = tables.flatMap((t) => [t.name, ...t.columns.map((c) => c.name)]).filter(renamedByBoot);
+	if (renamed.length) {
+		o = { ...o, columnNames: true };
+		springProperties.push(STANDARD_NAMING);
+		const ex = [...new Set(renamed)].slice(0, 3).map((n) => `${n} → ${bootPhysicalName(n)}`);
+		notes.push(`DB 이름(${ex.join(', ')})은 Spring Boot 기본 이름 규칙이 @Table·@Column 에 적은 이름까지 바꿔 맞지 않습니다. 모든 이름을 적었으니 application.properties 에 ${STANDARD_NAMING} 를 넣으세요`);
+	}
 	for (const t of tables) files.push(...entityFiles(t, tables, names, o, notes));
 	if (o.lang === 'kotlin' && tables.length) notes.push('Kotlin 엔티티는 build.gradle.kts 에 kotlin("plugin.jpa")(기본 생성자)와 allOpen(Entity·MappedSuperclass·Embeddable, 지연 로딩용) 설정이 필요합니다');
 	if (o.relations && tables.some((t) => t.fks.length)) notes.push('FK 는 @ManyToOne(fetch = LAZY) 단방향으로 만들었습니다. 반대쪽 @OneToMany 는 필요할 때 추가하세요');
-	return { files, notes: [...new Set(notes)] };
+	return { files, notes: [...new Set(notes)], springProperties };
 }
 
 function entityFiles(t: Table, all: Table[], names: Map<string, string>, o: EntityOptions, notes: string[]): GenFile[] {

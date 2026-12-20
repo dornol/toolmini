@@ -1,0 +1,43 @@
+# 한 줄에 curl 명령 하나 (id|명령, 명령 안에는 | 를 따옴표 안에서만). 가상 요청이며 서버는 capture.py. 파일은 /data 에 있다
+get|curl 'http://capture:8080/items?page=2&size=10'
+headers|curl -H 'X-Request-Id: abc-123' -H 'Accept: application/json' -A 'toolmini-test/1.0' -e http://capture:8080/from http://capture:8080/h
+bundled|curl -sSL -XDELETE http://capture:8080/items/7
+post-form|curl -d 'name=kim&age=30' http://capture:8080/form
+post-multi-d|curl -d a=1 -d b=2 -d '' http://capture:8080/form
+post-urlencode|curl --data-urlencode 'q=hello world & 한글/?' --data-urlencode '=raw value' -d x=y http://capture:8080/search
+post-raw|curl --data-raw '@not-a-file' http://capture:8080/raw
+post-json|curl -X POST -H 'Content-Type: application/json' -d '{"name":"kim","tags":["a","b"],"n":1.50,"big":12345678901234567890}' http://capture:8080/json
+post-json-unicode|curl -H 'Content-Type: application/json; charset=utf-8' --data '{"msg":"안녕 é é"}' http://capture:8080/json
+json-flag|curl --json '{"k":"v"}' http://capture:8080/json
+json-file|curl --json @/data/body.json http://capture:8080/json
+data-binary-file|curl --data-binary @/data/blob.bin -H 'Content-Type: application/octet-stream' http://capture:8080/bin
+put|curl -X PUT -H 'Content-Type: text/plain' -d 'plain body' http://capture:8080/doc/1
+patch|curl -X PATCH -H 'Content-Type: application/merge-patch+json' -d '{"a":null}' http://capture:8080/doc/1
+upload-T|curl -T /data/note.txt http://capture:8080/upload/note.txt
+get-with-G|curl -G -d q=java -d page=1 http://capture:8080/search
+head|curl -I http://capture:8080/h
+options|curl -X OPTIONS http://capture:8080/opt
+custom-method|curl -X PURGE http://capture:8080/cache/k
+delete-body|curl -X DELETE -H 'Content-Type: application/json' -d '{"ids":[1,2]}' http://capture:8080/items
+basic|curl -u alice:s3cr3t http://capture:8080/auth
+basic-utf8|curl -u '사용자:비밀' http://capture:8080/auth
+bearer|curl --oauth2-bearer tok.en.value http://capture:8080/auth
+cookie|curl -b 'sid=abc; theme=dark' http://capture:8080/c
+form-text|curl -F name=kim -F 'msg=hello world' http://capture:8080/upload
+form-file|curl -F 'file=@/data/note.txt' -F 'img=@/data/dot.png' http://capture:8080/upload
+form-file-type-name|curl -F 'file=@/data/blob.bin;type=application/x-custom;filename=renamed.dat' -F 'meta={"a":1};type=application/json' http://capture:8080/upload
+form-string|curl --form-string 'raw=@not-file;type=x' -F 'trail=value   ' http://capture:8080/upload
+form-quoted|curl -F 'q="a;b \"c\""' http://capture:8080/upload
+form-korean|curl -F '이름=홍길동' -F 'file=@/data/note.txt;filename=보고서.txt' http://capture:8080/upload
+url-encoded-path|curl 'http://capture:8080/p/a%2Fb/c?x=%E2%9C%93&y=a+b'
+url-raw-chars|curl -g 'http://capture:8080/p/한글?q=한글&r=[1]&s="x"&t=a|b'
+url-dup-query|curl 'http://capture:8080/q?a=1&b=2&a=3'
+url-fragment|curl 'http://capture:8080/frag?x=1#section'
+no-scheme|curl capture:8080/plain
+compressed|curl --compressed http://capture:8080/z
+redirect-nofollow|curl http://capture:8080/redirect/302
+redirect-follow-get|curl -L http://capture:8080/redirect/301
+redirect-follow-post-302|curl -L -d a=1 http://capture:8080/redirect/302
+redirect-follow-post-307|curl -L -d a=1 http://capture:8080/redirect/307
+redirect-follow-post-303|curl -L -d a=1 http://capture:8080/redirect/303
+header-empty|curl -H 'X-Empty;' -H 'X-Remove:' http://capture:8080/h

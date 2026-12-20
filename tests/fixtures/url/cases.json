@@ -1,0 +1,6 @@
+{
+ "encode": ["hello world", "a+b=c&d", "한글", "똠방각하", "~!*'()", "café", "😀 smile", "/path/to?x=1#frag", "%41", "tab\there\nnl", "nbsp x", "-._", "$&,/:;=?@", "[]{}|\\^`\"<>", "ㄱㅏ", "샾", "펲", "日本語"],
+ "decode": ["%ED%95%9C%EA%B8%80", "%C7%D1%B1%DB", "%8C%63%B9%E6", "a+b%20c", "%", "%zz", "100%", "%E9", "%ED%95", "%2B%2b", "%41%42%43", "abc%ED%95%9Cdef%", "%C3%A9t%C3%A9", "%FF%FE", "%A4%A1", "%EC%95%88%EB%85%95+%ED%95%98%EC%84%B8%EC%9A%94"],
+ "punycode": ["xn--3e0b707e", "xn--bj0bj06e", "xn--9t4b11yi5a", "xn--mnchen-3ya", "xn--fiqs8s", "xn--wgv71a119e", "xn--80akhbyknj4f", "xn--ls8h"],
+ "query": ["a=1&b=2&a=3", "q=%ED%95%9C%EA%B8%80&x=a+b", "empty=&noeq&=v&&", "k%3D=v%26w", "q=%C7%D1%B1%DB", "a=%zz&b=%"]
+}

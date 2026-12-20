@@ -1,0 +1,502 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 1048576 bytes. Error detail: AllocateHeap
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process has exceeded the maximum number of memory mappings (check below
+#     for `/proc/sys/vm/max_map_count` and `Total number of mappings`)
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (allocation.cpp:44), pid=7, tid=8
+#
+# JRE version:  (21.0.13.1+2) (build )
+# Java VM: OpenJDK 64-Bit Server VM (21.0.13.1+2-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:ErrorFile=/work/hs_err_%p.log -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:MallocLimit=8m:oom Crash unsafe
+
+Host: AArch64, 12 cores, 7G, Ubuntu 26.04.1 LTS
+Time: Sun Dec 20 08:46:36 2026 UTC elapsed time: 0.004091 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000ffff8802c990):  JavaThread "Unknown thread" [_thread_in_vm, id=8, stack(0x0000ffff8e782000,0x0000ffff8e980000) (2040K)]
+
+Stack: [0x0000ffff8e782000,0x0000ffff8e980000],  sp=0x0000ffff8e97c170,  free space=2024k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0xe88eb8]  VMError::report_and_die(int, char const*, char const*, std::__va_list, Thread*, unsigned char*, void*, void*, char const*, int, unsigned long)+0x284  (allocation.cpp:44)
+V  [libjvm.so+0xe898dc]
+V  [libjvm.so+0x611d9c]
+V  [libjvm.so+0x40b268]
+V  [libjvm.so+0x40b32c]
+V  [libjvm.so+0x6fbd28]  G1CollectedHeap::G1CollectedHeap()+0x3f8
+V  [libjvm.so+0x6e5d34]  G1Arguments::create_heap()+0x24
+V  [libjvm.so+0xe34df0]  universe_init()+0x90
+V  [libjvm.so+0x80cfc0]  init_globals()+0x30
+V  [libjvm.so+0xe14f00]  Threads::create_vm(JavaVMInitArgs*, bool*)+0x280
+V  [libjvm.so+0x8d1674]  JNI_CreateJavaVM+0x80
+C  [libjli.so+0x8c2c]  JavaMain+0x7c
+C  [libjli.so+0xc23c]  ThreadJavaMain+0xc
+C  [libc.so.6+0x8c208]
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x0000ffff8fecabb8, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+
+=>0x0000ffff8802c990 (exited) JavaThread "Unknown thread"    [_thread_in_vm, id=8, stack(0x0000ffff8e782000,0x0000ffff8e980000) (2040K)]
+Total: 1
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x0000000000000000, size: 0 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 12 size 40 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (2 events):
+Event: 0.001 Attempting to load shared library /opt/java/openjdk/lib/libjava.so
+Event: 0.001 Loaded shared library /opt/java/openjdk/lib/libjava.so
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (1 events):
+Event: 0.001 Protecting memory [0x0000ffff8e782000,0x0000ffff8e786000] with protection modes 0
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+aaaacbd00000-aaaacbd01000 r-xp 00000000 00:42 231145                     /opt/java/openjdk/bin/java
+aaaacbd1f000-aaaacbd20000 r--p 0000f000 00:42 231145                     /opt/java/openjdk/bin/java
+aaaacbd20000-aaaacbd21000 rw-p 00010000 00:42 231145                     /opt/java/openjdk/bin/java
+aaab09c65000-aaab09e00000 rw-p 00000000 00:00 0                          [heap]
+ffff70600000-ffff70870000 rwxp 00000000 00:00 0 
+ffff70870000-ffff77b37000 ---p 00000000 00:00 0 
+ffff77b37000-ffff77da7000 rwxp 00000000 00:00 0 
+ffff77da7000-ffff780c9000 ---p 00000000 00:00 0 
+ffff780c9000-ffff78339000 rwxp 00000000 00:00 0 
+ffff78339000-ffff7f600000 ---p 00000000 00:00 0 
+ffff7f7f0000-ffff88000000 r--s 00000000 00:42 231640                     /opt/java/openjdk/lib/modules
+ffff88000000-ffff88200000 rw-p 00000000 00:00 0 
+ffff88200000-ffff8c000000 ---p 00000000 00:00 0 
+ffff8da54000-ffff8df24000 rw-p 00000000 00:00 0 
+ffff8df24000-ffff8e52f000 rw-p 00000000 00:00 0 
+ffff8e52f000-ffff8e615000 ---p 00000000 00:00 0 
+ffff8e615000-ffff8e61a000 rw-p 00000000 00:00 0 
+ffff8e61a000-ffff8e700000 ---p 00000000 00:00 0 
+ffff8e700000-ffff8e722000 r-xp 00000000 00:42 231611                     /opt/java/openjdk/lib/libjava.so
+ffff8e722000-ffff8e73f000 ---p 00022000 00:42 231611                     /opt/java/openjdk/lib/libjava.so
+ffff8e73f000-ffff8e740000 r--p 0002f000 00:42 231611                     /opt/java/openjdk/lib/libjava.so
+ffff8e740000-ffff8e741000 rw-p 00030000 00:42 231611                     /opt/java/openjdk/lib/libjava.so
+ffff8e741000-ffff8e742000 rw-p 00000000 00:00 0 
+ffff8e750000-ffff8e76b000 r-xp 00000000 00:42 231615                     /opt/java/openjdk/lib/libjimage.so
+ffff8e76b000-ffff8e77e000 ---p 0001b000 00:42 231615                     /opt/java/openjdk/lib/libjimage.so
+ffff8e77e000-ffff8e780000 r--p 0001e000 00:42 231615                     /opt/java/openjdk/lib/libjimage.so
+ffff8e780000-ffff8e781000 rw-p 00020000 00:42 231615                     /opt/java/openjdk/lib/libjimage.so
+ffff8e782000-ffff8e786000 ---p 00000000 00:00 0 
+ffff8e786000-ffff8e980000 rw-p 00000000 00:00 0 
+ffff8e980000-ffff8ea2f000 r-xp 00000000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff8ea2f000-ffff8ea3f000 ---p 000af000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff8ea3f000-ffff8ea40000 r--p 000af000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff8ea40000-ffff8ea41000 rw-p 000b0000 00:42 78435                      /usr/lib/aarch64-linux-gnu/libm.so.6
+ffff8ea50000-ffff8ea51000 r-xp 00000000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff8ea51000-ffff8ea6f000 ---p 00001000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff8ea6f000-ffff8ea70000 r--p 0000f000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff8ea70000-ffff8ea71000 rw-p 00010000 00:42 78466                      /usr/lib/aarch64-linux-gnu/librt.so.1
+ffff8ea80000-ffff8fd30000 r-xp 00000000 00:42 231648                     /opt/java/openjdk/lib/server/libjvm.so
+ffff8fd30000-ffff8fd42000 ---p 012b0000 00:42 231648                     /opt/java/openjdk/lib/server/libjvm.so
+ffff8fd42000-ffff8fe20000 r--p 012b2000 00:42 231648                     /opt/java/openjdk/lib/server/libjvm.so
+ffff8fe20000-ffff8fe52000 rw-p 01390000 00:42 231648                     /opt/java/openjdk/lib/server/libjvm.so
+ffff8fe52000-ffff8fed7000 rw-p 00000000 00:00 0 
+ffff8fee0000-ffff90089000 r-xp 00000000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff90089000-ffff9009d000 ---p 001a9000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff9009d000-ffff900a0000 r--p 001ad000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff900a0000-ffff900a2000 rw-p 001b0000 00:42 78403                      /usr/lib/aarch64-linux-gnu/libc.so.6
+ffff900a2000-ffff900ae000 rw-p 00000000 00:00 0 
+ffff900b0000-ffff900b1000 r-xp 00000000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff900b1000-ffff900cf000 ---p 00001000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff900cf000-ffff900d0000 r--p 0000f000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff900d0000-ffff900d1000 rw-p 00010000 00:42 78415                      /usr/lib/aarch64-linux-gnu/libdl.so.2
+ffff900e0000-ffff900e1000 r-xp 00000000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff900e1000-ffff900ff000 ---p 00001000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff900ff000-ffff90100000 r--p 0000f000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff90100000-ffff90101000 rw-p 00010000 00:42 78464                      /usr/lib/aarch64-linux-gnu/libpthread.so.0
+ffff90104000-ffff90109000 rw-p 00000000 00:00 0 
+ffff90109000-ffff90110000 ---p 00000000 00:00 0 
+ffff90110000-ffff90128000 r-xp 00000000 00:42 231616                     /opt/java/openjdk/lib/libjli.so
+ffff90128000-ffff9013f000 ---p 00018000 00:42 231616                     /opt/java/openjdk/lib/libjli.so
+ffff9013f000-ffff90140000 r--p 0001f000 00:42 231616                     /opt/java/openjdk/lib/libjli.so
+ffff90140000-ffff90141000 rw-p 00020000 00:42 231616                     /opt/java/openjdk/lib/libjli.so
+ffff90148000-ffff90150000 rw-s 00000000 00:42 1166992                    /tmp/hsperfdata_root/7
+ffff90150000-ffff9017a000 r-xp 00000000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff90181000-ffff90183000 rw-p 00000000 00:00 0 
+ffff90183000-ffff90184000 ---p 00000000 00:00 0 
+ffff90184000-ffff90185000 r--p 00000000 00:00 0 
+ffff90185000-ffff90186000 ---p 00000000 00:00 0 
+ffff90186000-ffff90188000 rw-p 00000000 00:00 0 
+ffff90188000-ffff9018c000 r--p 00000000 00:00 0                          [vvar]
+ffff9018c000-ffff9018e000 r-xp 00000000 00:00 0                          [vdso]
+ffff9018e000-ffff90190000 r--p 0002e000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff90190000-ffff90191000 rw-p 00030000 00:42 78383                      /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+ffff90191000-ffff90192000 rw-p 00000000 00:00 0 
+ffffe06fe000-ffffe071f000 rw-p 00000000 00:00 0                          [stack]
+Total number of mappings: 74
+
+JVMTI agents: none
+
+
+VM Arguments:
+jvm_args: -XX:ErrorFile=/work/hs_err_%p.log -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:MallocLimit=8m:oom 
+java_command: Crash unsafe
+java_class_path (initial): /work
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+    ccstr ErrorFile                                = /work/hs_err_%p.log                       {product} {command line}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 130023424                                 {product} {ergonomic}
+    ccstr MallocLimit                              = 8m:oom                                 {diagnostic} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2080374784                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    ccstr NativeMemoryTracking                     = summary                                   {product} {command line}
+    uintx NonNMethodCodeHeapSize                   = 5839564                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909338                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909338                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2080374784                             {manageable} {ergonomic}
+     bool UnlockDiagnosticVMOptions                = true                                   {diagnostic} {command line}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=/opt/java/openjdk
+PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+LANG=en_US.UTF-8
+LC_ALL=en_US.UTF-8
+
+Active Locale:
+LC_ALL=C
+LC_COLLATE=C
+LC_CTYPE=C
+LC_MESSAGES=C
+LC_MONETARY=C
+LC_NUMERIC=C
+LC_TIME=C
+
+Signal Handlers:
+   SIGSEGV: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGBUS: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGFPE: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGPIPE: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGXFSZ: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGILL: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGUSR2: SR_handler in libjvm.so, mask=00000000000000000000000000000000, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGHUP: SIG_DFL, mask=00000000000000000000000000000000, flags=none, unblocked
+    SIGINT: SIG_DFL, mask=00000000000000000000000000000000, flags=none, unblocked
+   SIGTERM: SIG_DFL, mask=00000000000000000000000000000000, flags=none, unblocked
+   SIGQUIT: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTRAP: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+
+
+[error occurred during error reporting (Native Memory Tracking), id 0xb, SIGSEGV (0xb) at pc=0x0000ffff8f6eaac0]
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=26.04
+DISTRIB_CODENAME=resolute
+DISTRIB_DESCRIPTION="Ubuntu 26.04.1 LTS"
+uname: Linux 7.0.14-linuxkit #1 SMP PREEMPT Fri Oct 30 13:45:20 UTC 2026 aarch64
+OS uptime: 35 days 4:34 hours
+libc: glibc 2.43 NPTL 2.43 
+rlimit (soft/hard): STACK 8192k/infinity , CORE 0k/0k , NPROC infinity/infinity , NOFILE 1048576/1048576 , AS infinity/infinity , CPU infinity/infinity , DATA infinity/infinity , FSIZE infinity/infinity , MEMLOCK infinity/infinity
+load average: 0.90 0.71 0.36
+
+/proc/meminfo:
+MemTotal:        8124192 kB
+MemFree:          640608 kB
+MemAvailable:    6892624 kB
+Buffers:         1115296 kB
+Cached:          4174468 kB
+SwapCached:        12380 kB
+Active:          3431632 kB
+Inactive:        2543500 kB
+Active(anon):     309264 kB
+Inactive(anon):   426892 kB
+Active(file):    3122368 kB
+Inactive(file):  2116608 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:       1048572 kB
+SwapFree:         994648 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:               172 kB
+Writeback:             0 kB
+AnonPages:        631428 kB
+Mapped:           152440 kB
+Shmem:             50812 kB
+KReclaimable:    1216408 kB
+Slab:            1380304 kB
+SReclaimable:    1216408 kB
+SUnreclaim:       163896 kB
+KernelStack:        6080 kB
+PageTables:         6648 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     5110668 kB
+Committed_AS:    2484692 kB
+VmallocTotal:   135288315904 kB
+VmallocUsed:       14176 kB
+VmallocChunk:          0 kB
+Percpu:             9648 kB
+AnonHugePages:    487424 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    360448 kB
+FilePmdMapped:         0 kB
+Balloon:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+
+/sys/kernel/mm/transparent_hugepage/enabled: [always] madvise never
+/sys/kernel/mm/transparent_hugepage/hpage_pmd_size: 2097152
+/sys/kernel/mm/transparent_hugepage/defrag (defrag/compaction efforts parameter): always defer defer+madvise [madvise] never
+
+Process Memory:
+Virtual Size: 492244K (peak: 492244K)
+Resident Set Size: 21060K (peak: 21060K) (anon: 8904K, file: 12156K, shmem: 0K)
+Swapped out: 0K
+C-Heap outstanding allocations: 12738K, retained: 2049K
+glibc malloc tunables: (default)
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads): 63757
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have): 262144
+/proc/sys/vm/swappiness (control to define how aggressively the kernel swaps out anonymous memory): 60
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers): 4194304
+
+container (cgroup) information:
+container_type: cgroupv2
+cpu_cpuset_cpus: 
+cpu_memory_nodes: 
+active_processor_count: 12
+cpu_quota: no quota
+cpu_period: 100000
+cpu_shares: no shares
+cpu_usage_in_micros: 24023
+memory_limit_in_bytes: unlimited
+memory_and_swap_limit_in_bytes: unlimited
+memory_soft_limit_in_bytes: 0
+memory_throttle_limit_in_bytes: unlimited
+memory_usage_in_bytes: 10856 k
+memory_max_usage_in_bytes: 11116 k
+rss_usage_in_bytes: 8988 k
+cache_usage_in_bytes: 44 k
+memory_swap_current_in_bytes: 0
+memory_swap_max_limit_in_bytes: unlimited
+maximum number of tasks: unlimited
+current number of tasks: 3
+
+Steal ticks since vm start: 0
+Steal ticks percentage since vm start:  0.000
+
+CPU: total 12 (initial active 12) 0x61:0x0:0x000:0, fp, asimd, evtstrm, aes, pmull, sha1, sha256, crc32, lse, dcpop, sha3, sha512, paca
+/proc/cpuinfo:
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 1
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 2
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 3
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 4
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 5
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 6
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 7
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 8
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 9
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 10
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+processor	: 11
+BogoMIPS	: 48.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres
+CPU implementer	: 0x61
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0x000
+CPU revision	: 0
+
+
+Online cpus: 0-11
+Offline cpus: 
+
+Memory: 4k page, physical 8124192k(6892492k free), swap 1048572k(994648k free)
+Page Sizes: 4k
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.13.1+2-LTS) for linux-aarch64 JRE (21.0.13.1+2-LTS), built on 2026-11-17T00:00:00Z by "admin" with gcc 11.3.0
+
+END.

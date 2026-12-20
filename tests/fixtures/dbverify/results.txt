@@ -1,0 +1,24 @@
+pg-default	OK	CHECK-OK PostgreSQL | PostgreSQL JDBC Driver 42.7.11
+pg-opts	OK	CHECK-OK PostgreSQL | PostgreSQL JDBC Driver 42.7.11
+mysql-default	OK	CHECK-OK MySQL | MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)
+mysql-nossl	OK	CHECK-OK MySQL | MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)
+mysql-opts	OK	CHECK-OK MySQL | MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)
+mariadb-default	OK	CHECK-OK MariaDB | MariaDB Connector/J 3.5.8
+mariadb-opts	OK	CHECK-OK MariaDB | MariaDB Connector/J 3.5.8
+mssql-default	FAIL	Caused by: com.microsoft.sqlserver.jdbc.SQLServerException: "encrypt" property is set to "true" and "trustServerCertificate" property is set to "false" but the driver could not establish a secure connection to SQL Server by using Secure Sockets Layer (SSL) encryption: Error: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find 
+mssql-trust	OK	CHECK-OK Microsoft SQL Server | Microsoft JDBC Driver 12.10 for SQL Server 12.10.2.0
+mssql-noenc	OK	CHECK-OK Microsoft SQL Server | Microsoft JDBC Driver 12.10 for SQL Server 12.10.2.0
+oracle-service	OK	CHECK-OK Oracle | Oracle JDBC driver 23.7.0.25.01
+oracle-tns	OK	CHECK-OK Oracle | Oracle JDBC driver 23.7.0.25.01
+h2-mem	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-mode-MySQL	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-mode-MariaDB	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-mode-PostgreSQL	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-mode-Oracle	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-mode-MSSQLServer	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+h2-file	OK	CHECK-OK H2 | H2 JDBC Driver 2.3.232 (2024-08-11)
+ent-pg	OK	CHECK-OK PostgreSQL | PostgreSQL JDBC Driver 42.7.11
+ent-pg-plain	OK	CHECK-OK PostgreSQL | PostgreSQL JDBC Driver 42.7.11
+ent-mysql	OK	CHECK-OK MySQL | MySQL Connector/J mysql-connector-j-9.7.0 (Revision: 0aade1f13bcc98faf7dda5c02e782481eb291f62)
+ent-mssql	OK	CHECK-OK Microsoft SQL Server | Microsoft JDBC Driver 12.10 for SQL Server 12.10.2.0
+ent-oracle	OK	CHECK-OK Oracle | Oracle JDBC driver 23.7.0.25.01
