@@ -1,0 +1,323 @@
+{
+ "case": {
+  "userID": {
+   "words": [
+    "user",
+    "ID"
+   ],
+   "camel": "userId",
+   "pascal": "UserId",
+   "snake": "user_id",
+   "constant": "USER_ID",
+   "kebab": "user-id",
+   "train": "User-Id",
+   "dot": "user.id"
+  },
+  "HTTPServer": {
+   "words": [
+    "HTTP",
+    "Server"
+   ],
+   "camel": "httpServer",
+   "pascal": "HttpServer",
+   "snake": "http_server",
+   "constant": "HTTP_SERVER",
+   "kebab": "http-server",
+   "train": "Http-Server",
+   "dot": "http.server"
+  },
+  "v2Api": {
+   "words": [
+    "v2",
+    "Api"
+   ],
+   "camel": "v2Api",
+   "pascal": "V2Api",
+   "snake": "v2_api",
+   "constant": "V2_API",
+   "kebab": "v2-api",
+   "train": "V2-Api",
+   "dot": "v2.api"
+  },
+  "getHTTPResponseCode": {
+   "words": [
+    "get",
+    "HTTP",
+    "Response",
+    "Code"
+   ],
+   "camel": "getHttpResponseCode",
+   "pascal": "GetHttpResponseCode",
+   "snake": "get_http_response_code",
+   "constant": "GET_HTTP_RESPONSE_CODE",
+   "kebab": "get-http-response-code",
+   "train": "Get-Http-Response-Code",
+   "dot": "get.http.response.code"
+  },
+  "XMLHttpRequest": {
+   "words": [
+    "XML",
+    "Http",
+    "Request"
+   ],
+   "camel": "xmlHttpRequest",
+   "pascal": "XmlHttpRequest",
+   "snake": "xml_http_request",
+   "constant": "XML_HTTP_REQUEST",
+   "kebab": "xml-http-request",
+   "train": "Xml-Http-Request",
+   "dot": "xml.http.request"
+  },
+  "snake_case_name": {
+   "words": [
+    "snake",
+    "case",
+    "name"
+   ],
+   "camel": "snakeCaseName",
+   "pascal": "SnakeCaseName",
+   "snake": "snake_case_name",
+   "constant": "SNAKE_CASE_NAME",
+   "kebab": "snake-case-name",
+   "train": "Snake-Case-Name",
+   "dot": "snake.case.name"
+  },
+  "kebab-case-name": {
+   "words": [
+    "kebab",
+    "case",
+    "name"
+   ],
+   "camel": "kebabCaseName",
+   "pascal": "KebabCaseName",
+   "snake": "kebab_case_name",
+   "constant": "KEBAB_CASE_NAME",
+   "kebab": "kebab-case-name",
+   "train": "Kebab-Case-Name",
+   "dot": "kebab.case.name"
+  },
+  "CONSTANT_CASE": {
+   "words": [
+    "CONSTANT",
+    "CASE"
+   ],
+   "camel": "constantCase",
+   "pascal": "ConstantCase",
+   "snake": "constant_case",
+   "constant": "CONSTANT_CASE",
+   "kebab": "constant-case",
+   "train": "Constant-Case",
+   "dot": "constant.case"
+  },
+  "Hello World": {
+   "words": [
+    "Hello",
+    "World"
+   ],
+   "camel": "helloWorld",
+   "pascal": "HelloWorld",
+   "snake": "hello_world",
+   "constant": "HELLO_WORLD",
+   "kebab": "hello-world",
+   "train": "Hello-World",
+   "dot": "hello.world"
+  },
+  "  leading and trailing  ": {
+   "words": [
+    "leading",
+    "and",
+    "trailing"
+   ],
+   "camel": "leadingAndTrailing",
+   "pascal": "LeadingAndTrailing",
+   "snake": "leading_and_trailing",
+   "constant": "LEADING_AND_TRAILING",
+   "kebab": "leading-and-trailing",
+   "train": "Leading-And-Trailing",
+   "dot": "leading.and.trailing"
+  },
+  "already.dot.case": {
+   "words": [
+    "already",
+    "dot",
+    "case"
+   ],
+   "camel": "alreadyDotCase",
+   "pascal": "AlreadyDotCase",
+   "snake": "already_dot_case",
+   "constant": "ALREADY_DOT_CASE",
+   "kebab": "already-dot-case",
+   "train": "Already-Dot-Case",
+   "dot": "already.dot.case"
+  },
+  "iPhone 15 Pro": {
+   "words": [
+    "i",
+    "Phone",
+    "15",
+    "Pro"
+   ],
+   "camel": "iPhone_15Pro",
+   "pascal": "IPhone_15Pro",
+   "snake": "i_phone_15_pro",
+   "constant": "I_PHONE_15_PRO",
+   "kebab": "i-phone-15-pro",
+   "train": "I-Phone-15-Pro",
+   "dot": "i.phone.15.pro"
+  },
+  "parseJSON2Map": {
+   "words": [
+    "parse",
+    "JSON2",
+    "Map"
+   ],
+   "camel": "parseJson2Map",
+   "pascal": "ParseJson2Map",
+   "snake": "parse_json2_map",
+   "constant": "PARSE_JSON2_MAP",
+   "kebab": "parse-json2-map",
+   "train": "Parse-Json2-Map",
+   "dot": "parse.json2.map"
+  },
+  "SQLQuery": {
+   "words": [
+    "SQL",
+    "Query"
+   ],
+   "camel": "sqlQuery",
+   "pascal": "SqlQuery",
+   "snake": "sql_query",
+   "constant": "SQL_QUERY",
+   "kebab": "sql-query",
+   "train": "Sql-Query",
+   "dot": "sql.query"
+  },
+  "x": {
+   "words": [
+    "x"
+   ],
+   "camel": "x",
+   "pascal": "X",
+   "snake": "x",
+   "constant": "X",
+   "kebab": "x",
+   "train": "X",
+   "dot": "x"
+  },
+  "ABC": {
+   "words": [
+    "ABC"
+   ],
+   "camel": "abc",
+   "pascal": "Abc",
+   "snake": "abc",
+   "constant": "ABC",
+   "kebab": "abc",
+   "train": "Abc",
+   "dot": "abc"
+  },
+  "mixed-Separators_here now": {
+   "words": [
+    "mixed",
+    "Separators",
+    "here",
+    "now"
+   ],
+   "camel": "mixedSeparatorsHereNow",
+   "pascal": "MixedSeparatorsHereNow",
+   "snake": "mixed_separators_here_now",
+   "constant": "MIXED_SEPARATORS_HERE_NOW",
+   "kebab": "mixed-separators-here-now",
+   "train": "Mixed-Separators-Here-Now",
+   "dot": "mixed.separators.here.now"
+  },
+  "version10Beta": {
+   "words": [
+    "version10",
+    "Beta"
+   ],
+   "camel": "version10Beta",
+   "pascal": "Version10Beta",
+   "snake": "version10_beta",
+   "constant": "VERSION10_BETA",
+   "kebab": "version10-beta",
+   "train": "Version10-Beta",
+   "dot": "version10.beta"
+  }
+ },
+ "qwerty": {
+  "dkssudgktpdy": "안녕하세요",
+  "gksrmf": "한글",
+  "rkqt": "값",
+  "dhkswjsgks": "완전한",
+  "QKQh": "빠뽀",
+  "zhemfmf": "코드를",
+  "akfrdms": "맑은",
+  "goqtkf": "햅살",
+  "dkssud gktpdy!": "안녕 하세요!",
+  "rjs": "건",
+  "dlfrdj": "읽어",
+  "aksgdmswldk": "많은지아",
+  "tkfkd": "사랑",
+  "ehfrnrrhk": "돌국과",
+  "dkfvk": "알파",
+  "qnfrhrl": "불고기",
+  "dmlwk": "의자",
+  "dho": "왜",
+  "Tkdgo": "쌍해",
+  "dbfb": "유류"
+ },
+ "toQwerty": {
+  "안녕하세요": "dkssudgktpdy",
+  "값어치": "rkqtdjcl",
+  "읽어요": "dlfrdjdy",
+  "닭볶음탕": "ekfrqhRdmaxkd",
+  "뷁": "qnpfr",
+  "의자 위에": "dmlwk dnldp",
+  "ㄱㄴㄷ 한글": "rse gksrmf",
+  "Hello 세계": "Hello tprP",
+  "앉아": "dkswdk",
+  "쌍쌍바": "TkdTkdqk",
+  "괜찮아": "rhoscksgdk"
+ },
+ "disassemble": {
+  "안녕하세요": "ㅇㅏㄴㄴㅕㅇㅎㅏㅅㅔㅇㅛ",
+  "값어치": "ㄱㅏㅂㅅㅇㅓㅊㅣ",
+  "읽어요": "ㅇㅣㄹㄱㅇㅓㅇㅛ",
+  "닭볶음탕": "ㄷㅏㄹㄱㅂㅗㄲㅇㅡㅁㅌㅏㅇ",
+  "뷁": "ㅂㅜㅔㄹㄱ",
+  "의자 위에": "ㅇㅡㅣㅈㅏ ㅇㅜㅣㅇㅔ",
+  "ㄱㄴㄷ 한글": "ㄱㄴㄷ ㅎㅏㄴㄱㅡㄹ",
+  "Hello 세계": "Hello ㅅㅔㄱㅖ",
+  "앉아": "ㅇㅏㄴㅈㅇㅏ",
+  "쌍쌍바": "ㅆㅏㅇㅆㅏㅇㅂㅏ",
+  "괜찮아": "ㄱㅗㅐㄴㅊㅏㄴㅎㅇㅏ"
+ },
+ "choseong": {
+  "안녕하세요": "ㅇㄴㅎㅅㅇ",
+  "값어치": "ㄱㅇㅊ",
+  "읽어요": "ㅇㅇㅇ",
+  "닭볶음탕": "ㄷㅂㅇㅌ",
+  "뷁": "ㅂ",
+  "의자 위에": "ㅇㅈ ㅇㅇ",
+  "ㄱㄴㄷ 한글": "ㄱㄴㄷ ㅎㄱ",
+  "Hello 세계": " ㅅㄱ",
+  "앉아": "ㅇㅇ",
+  "쌍쌍바": "ㅆㅆㅂ",
+  "괜찮아": "ㄱㅊㅇ"
+ },
+ "assemble": {
+  "ㅇㅏㄴㄴㅕㅇ": "안녕",
+  "ㄷㅏㄹㄱㅇㅡㄴ": "닭은",
+  "ㄱㅏㅂㅅㅇㅓㅊㅣ": "값어치",
+  "ㅂㅜㅔㄹㄱ": "뷁",
+  "ㅇㅡㅣㅈㅏ": "의자",
+  "ㄱㄱㄱ": "ㄱㄱㄱ",
+  "ㅏㅏㅏ": "ㅏㅏㅏ",
+  "ㅎㅏㄴㄱㅡㄹ ㅁㅏㄹ": "한글 말",
+  "ㄲㅗㅊㅇㅣ": "꽃이",
+  "ㅇㅏㄴㅈㅇㅏ": "앉아",
+  "ㄴㅓㄹㅂㅇㅓ": "넓어",
+  "ㅇㅗㅐㅇㅛ": "왜요"
+ }
+}

@@ -1,0 +1,21 @@
+CREATE TABLE fake_member (
+  id NUMBER(19) PRIMARY KEY,
+  name VARCHAR2(10) NOT NULL,
+  email VARCHAR2(100) UNIQUE,
+  phone VARCHAR2(13),
+  gender CHAR(1),
+  birth_date DATE,
+  address VARCHAR2(200),
+  biz_no VARCHAR2(12),
+  title VARCHAR2(20),
+  memo CLOB,
+  status VARCHAR2(10),
+  is_active NUMBER(1),
+  amount NUMBER(12,2),
+  score NUMBER(5),
+  created_at TIMESTAMP,
+  updated_at NUMBER(19),
+  "order" NUMBER(10),
+  "UserNote" VARCHAR2(30),
+  raw_text CLOB
+);

@@ -1,0 +1,22 @@
+CREATE TABLE fake_member (
+  id BIGINT PRIMARY KEY,
+  name VARCHAR(10) NOT NULL,
+  email VARCHAR(100) UNIQUE,
+  phone VARCHAR(13),
+  gender CHAR(1),
+  birth_date DATE,
+  address VARCHAR(200),
+  biz_no VARCHAR(12),
+  title VARCHAR(20),
+  memo TEXT,
+  status VARCHAR(10),
+  is_active BOOLEAN,
+  amount NUMERIC(12,2),
+  score SMALLINT,
+  start_time TIME,
+  created_at TIMESTAMP,
+  updated_at BIGINT,
+  "order" INTEGER,
+  "UserNote" VARCHAR(30),
+  raw_text TEXT
+);

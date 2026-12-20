@@ -151,6 +151,8 @@ export function toHsl(c: Rgb): V3 {
 	return [h, s * 100, l * 100];
 }
 export function fromHsl([h, s, l]: V3, alpha = 1): Rgb {
+	// 음수 각도(-90deg = 270deg): JS 의 % 는 음수를 남기므로 CSS 명세 예제처럼 먼저 0~360 으로
+	h = ((h % 360) + 360) % 360;
 	s /= 100;
 	l /= 100;
 	const f = (n: number) => {

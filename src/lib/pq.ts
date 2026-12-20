@@ -63,9 +63,11 @@ function pem(label: string, der: Uint8Array): string {
 
 const b64u = (b: Uint8Array) => toUrlSafe(bytesToBase64(b));
 
-export function generatePqKey(name: string): PqKey {
+/** seed 를 주면 그 seed 로 (시험에서 OpenSSL `genpkey -pkeyopt hexseed:` 와 맞추려고) */
+export function generatePqKey(name: string, givenSeed?: Uint8Array): PqKey {
 	const def = findAlg(name);
-	const seed = crypto.getRandomValues(new Uint8Array(def.impl.lengths.seed!));
+	const seed = givenSeed ?? crypto.getRandomValues(new Uint8Array(def.impl.lengths.seed!));
+	if (seed.length !== def.impl.lengths.seed) throw new Error(`${name} seed 는 ${def.impl.lengths.seed}바이트입니다`);
 	const { publicKey, secretKey } = def.impl.keygen(seed);
 
 	// ML-KEM / ML-DSA: seed 형식 [0] IMPLICIT OCTET STRING (가장 작고 상호운용성이 좋음)

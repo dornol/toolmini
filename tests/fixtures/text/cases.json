@@ -1,0 +1,7 @@
+{
+  "_": "text.ts 시험 입력. es-hangul·change-case·Python 과 비교",
+  "idents": ["userID", "HTTPServer", "v2Api", "getHTTPResponseCode", "XMLHttpRequest", "snake_case_name", "kebab-case-name", "CONSTANT_CASE", "Hello World", "  leading and trailing  ", "already.dot.case", "iPhone 15 Pro", "parseJSON2Map", "SQLQuery", "x", "ABC", "mixed-Separators_here now", "version10Beta"],
+  "qwerty": ["dkssudgktpdy", "gksrmf", "rkqt", "dhkswjsgks", "QKQh", "zhemfmf", "akfrdms", "goqtkf", "dkssud gktpdy!", "rjs", "dlfrdj", "aksgdmswldk", "tkfkd", "ehfrnrrhk", "dkfvk", "qnfrhrl", "dmlwk", "dho", "Tkdgo", "dbfb"],
+  "hangul": ["안녕하세요", "값어치", "읽어요", "닭볶음탕", "뷁", "의자 위에", "ㄱㄴㄷ 한글", "Hello 세계", "앉아", "쌍쌍바", "괜찮아"],
+  "jamo": ["ㅇㅏㄴㄴㅕㅇ", "ㄷㅏㄹㄱㅇㅡㄴ", "ㄱㅏㅂㅅㅇㅓㅊㅣ", "ㅂㅜㅔㄹㄱ", "ㅇㅡㅣㅈㅏ", "ㄱㄱㄱ", "ㅏㅏㅏ", "ㅎㅏㄴㄱㅡㄹ ㅁㅏㄹ", "ㄲㅗㅊㅇㅣ", "ㅇㅏㄴㅈㅇㅏ", "ㄴㅓㄹㅂㅇㅓ", "ㅇㅗㅐㅇㅛ"]
+}

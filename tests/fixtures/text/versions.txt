@@ -1,0 +1,4 @@
+es-hangul 2.4.0
+change-case 5.4.4
+python 3.13.18 unicodedata 15.1.0
+GraphemeBreakTest-17.0.0.txt

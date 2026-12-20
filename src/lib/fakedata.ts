@@ -370,6 +370,13 @@ function sqlValue(c: Column, v: Value, d: Dialect): string {
 	if (v == null) return 'NULL';
 	const k = kindOf(c);
 	const str = (s: string) => {
+		// Oracle: SQL*Plus·SQL Developer 는 & 를 치환 변수로 읽어 값을 물어보고, 문장 안 빈 줄에서 문장을 끊는다 → & 와 줄바꿈은 CHR() 로 잇는다
+		if (d === 'oracle' && /[&\r\n]/.test(s))
+			return s
+				.split(/([&\r\n])/)
+				.filter((p) => p !== '')
+				.map((p) => (p === '&' || p === '\r' || p === '\n' ? `CHR(${p.charCodeAt(0)})` : "'" + p.replace(/'/g, "''") + "'"))
+				.join(' || ');
 		const body = "'" + s.replace(/'/g, "''") + "'";
 		// MySQL 은 기본 설정(NO_BACKSLASH_ESCAPES 꺼짐)에서 \ 를 이스케이프로 읽는다
 		const escaped = d === 'mysql' ? body.replace(/\\/g, '\\\\') : body;
@@ -532,6 +539,8 @@ export function inferColumn(name: string, type: string, comment = '', oracle = f
 
 	if (isTime) return col('time');
 	if (isDate) return /(^|_)(birth|dob|brthdy)/.test(n) || /생년|생일/.test(comment) ? col('birth') : col('date');
+	// Oracle DATE 는 시각까지 담지만 생년월일 이름이면 날짜만 (DATE '1990-01-01' 로 넣는다)
+	if (isDateTime && oracle && /^date$/.test(t) && (/(^|_)(birth|dob|brthdy)/.test(n) || /생년|생일/.test(comment))) return col('birth');
 	if (isDateTime) return col('datetime');
 	if (enumVals) return col('choice', { values: enumVals.split(',').map((s) => unq(s).replace(/^'|'$/g, '')).join(',') });
 	if (/uuid|uniqueidentifier/.test(t) || /(^|_)uuid$/.test(n)) return col('uuid4');

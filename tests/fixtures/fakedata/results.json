@@ -1,0 +1,30 @@
+{
+ "postgresql": {
+  "rows": 1200,
+  "sha256": "ec5cd2994b2a347bf7ca01a1193350196179898b1491f67645830f0e1eb661b1"
+ },
+ "mysql": {
+  "rows": 1200,
+  "sha256": "ec5cd2994b2a347bf7ca01a1193350196179898b1491f67645830f0e1eb661b1"
+ },
+ "mariadb": {
+  "rows": 1200,
+  "sha256": "ec5cd2994b2a347bf7ca01a1193350196179898b1491f67645830f0e1eb661b1"
+ },
+ "sqlserver": {
+  "rows": 1200,
+  "sha256": "ec5cd2994b2a347bf7ca01a1193350196179898b1491f67645830f0e1eb661b1"
+ },
+ "oracle": {
+  "rows": 1200,
+  "sha256": "fa01c4f29a3a874023aa2235ca9bfe48dfc645d7825fbdbd54274843668f604e"
+ },
+ "csv": {
+  "rows": 1201,
+  "sha256": "c8d90a93f481622ebe976ec468800ae69b8ac2ded7c2a3efd1dff3c8e8166449"
+ },
+ "bizno": {
+  "total": 1200,
+  "valid": 1200
+ }
+}

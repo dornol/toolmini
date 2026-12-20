@@ -1,0 +1,2 @@
+GraphemeBreakTest.txt: https://www.unicode.org/Public/17.0.0/ucd/auxiliary/GraphemeBreakTest.txt
+© Unicode, Inc. Unicode License v3 (https://www.unicode.org/license.txt). 고치지 않고 그대로 둔다.
