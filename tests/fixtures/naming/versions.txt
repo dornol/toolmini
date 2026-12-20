@@ -1,0 +1,4 @@
+java 21.0.13.1, hibernate 7.1.10.Final
+java 21.0.13.1, hibernate 6.6.33.Final
+info: kotlinc-jvm 2.5.0 (JRE 21.0.13.1+2-LTS)
+inflection 0.5.1, staticcheck 2025.1.1 config.go

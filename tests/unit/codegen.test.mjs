@@ -20,8 +20,6 @@ it('이름: 낱말 나누기·PascalCase·camelCase·Go 약어', () => {
 	assert.equal(N.goName('user_id'), 'UserID');
 	assert.equal(N.goName('api_url'), 'APIURL');
 	assert.equal(N.goName('2fa'), 'X2fa');
-	assert.equal(N.snake('createdAt'), 'created_at');
-	assert.equal(N.snake('userUUID'), 'user_uuid');
 });
 
 it('단수형·엔티티 이름', () => {

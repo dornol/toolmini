@@ -1,0 +1,98 @@
+[
+    {
+        "child": "account",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "emp",
+        "required": false,
+        "unique": true
+    },
+    {
+        "child": "assignment",
+        "cols": "emp_id",
+        "identifying": true,
+        "parent": "emp",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "assignment",
+        "cols": "project_id",
+        "identifying": true,
+        "parent": "project",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "badge",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "emp",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "emp",
+        "cols": "dept_id",
+        "identifying": false,
+        "parent": "dept",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "emp",
+        "cols": "manager_id",
+        "identifying": false,
+        "parent": "emp",
+        "required": false,
+        "unique": false
+    },
+    {
+        "child": "emp_profile",
+        "cols": "emp_id",
+        "identifying": true,
+        "parent": "emp",
+        "required": true,
+        "unique": true
+    },
+    {
+        "child": "order_item",
+        "cols": "order_id",
+        "identifying": true,
+        "parent": "orders",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "orders",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "emp",
+        "required": false,
+        "unique": false
+    },
+    {
+        "child": "seat",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "emp",
+        "required": true,
+        "unique": true
+    },
+    {
+        "child": "shipment",
+        "cols": "line_no,order_id",
+        "identifying": false,
+        "parent": "order_item",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "\uace0\uac1d",
+        "cols": "\ub2f4\ub2f9\uc790",
+        "identifying": false,
+        "parent": "emp",
+        "required": false,
+        "unique": false
+    }
+]

@@ -1,0 +1,72 @@
+erDiagram
+    account {
+        bigint id PK
+        bigint emp_id FK,UK "null"
+        varchar(30) login
+    }
+    assignment {
+        bigint emp_id PK,FK
+        bigint project_id PK,FK
+        varchar(20) role "null"
+    }
+    badge {
+        bigint id PK
+        bigint emp_id FK
+        varchar(10) kind
+    }
+    dept["dept (부서 본부 포함)"] {
+        bigint id PK
+        varchar(50) name
+    }
+    emp {
+        bigint id PK
+        bigint dept_id FK
+        bigint manager_id FK "null"
+        varchar(255) email UK
+        decimal(12,2) salary "연봉 (원)"
+        datetime(6) hired_at "null"
+    }
+    emp_profile {
+        bigint emp_id PK,FK
+        text bio "null"
+    }
+    order_item {
+        bigint order_id PK,FK
+        int line_no PK
+        int qty
+    }
+    orders {
+        bigint id PK
+        int order
+        bigint emp_id FK "null"
+    }
+    project {
+        bigint id PK
+        varchar(100) title "null"
+    }
+    seat {
+        bigint id PK
+        bigint emp_id FK,UK
+    }
+    shipment {
+        bigint id PK
+        bigint order_id FK
+        int line_no FK
+    }
+    고객 {
+        bigint 고객번호 PK
+        bigint 담당자 FK "null"
+        varchar(40) 이름
+    }
+    emp |o..o| account : "emp_id"
+    emp ||--o{ assignment : "emp_id"
+    project ||--o{ assignment : "project_id"
+    emp ||..o{ badge : "emp_id"
+    dept ||..o{ emp : "dept_id"
+    emp |o..o{ emp : "manager_id"
+    emp ||--o| emp_profile : "emp_id"
+    orders ||--o{ order_item : "order_id"
+    emp |o..o{ orders : "emp_id"
+    emp ||..o| seat : "emp_id"
+    order_item ||..o{ shipment : "order_id, line_no"
+    emp |o..o{ 고객 : "담당자"

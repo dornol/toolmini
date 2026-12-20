@@ -1,0 +1,3 @@
+stackwalk.json 의 rust-minidump 시험 덤프(test·invalid-parameter·full-dump·simple-crashpad·linux-mini) 결과는
+https://github.com/rust-minidump/rust-minidump (MIT) testdata, 커밋 f20c235c65b26f05c2f77b1f05cc04c377bb9906 의 덤프를 minidump-stackwalk 0.28.1 로 읽은 것.
+덤프 파일 자체는 남의 컴퓨터에서 만든 것이라 저장소에 두지 않고 download.sh 로 받는다.

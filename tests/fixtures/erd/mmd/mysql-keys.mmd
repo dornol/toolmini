@@ -1,0 +1,61 @@
+erDiagram
+    direction LR
+    account {
+        bigint id PK
+        bigint emp_id FK,UK
+    }
+    assignment {
+        bigint emp_id PK,FK
+        bigint project_id PK,FK
+    }
+    badge {
+        bigint id PK
+        bigint emp_id FK
+    }
+    dept {
+        bigint id PK
+    }
+    emp {
+        bigint id PK
+        bigint dept_id FK
+        bigint manager_id FK
+    }
+    emp_profile {
+        bigint emp_id PK,FK
+    }
+    order_item {
+        bigint order_id PK,FK
+        int line_no PK
+    }
+    orders {
+        bigint id PK
+        bigint emp_id FK
+    }
+    project {
+        bigint id PK
+    }
+    seat {
+        bigint id PK
+        bigint emp_id FK,UK
+    }
+    shipment {
+        bigint id PK
+        bigint order_id FK
+        int line_no FK
+    }
+    고객 {
+        bigint 고객번호 PK
+        bigint 담당자 FK
+    }
+    emp |o..o| account : "emp_id"
+    emp ||--o{ assignment : "emp_id"
+    project ||--o{ assignment : "project_id"
+    emp ||..o{ badge : "emp_id"
+    dept ||..o{ emp : "dept_id"
+    emp |o..o{ emp : "manager_id"
+    emp ||--o| emp_profile : "emp_id"
+    orders ||--o{ order_item : "order_id"
+    emp |o..o{ orders : "emp_id"
+    emp ||..o| seat : "emp_id"
+    order_item ||..o{ shipment : "order_id, line_no"
+    emp |o..o{ 고객 : "담당자"

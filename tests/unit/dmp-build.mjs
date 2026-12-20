@@ -107,6 +107,7 @@ export function buildDump(o) {
 			if (m.version) {
 				const [a, bb, c, d] = m.version;
 				v.setUint32(p + 24, 0xfeef04bd, true);
+				v.setUint32(p + 28, 0x00010000, true); // dwStrucVersion (rust-minidump 는 이것까지 맞아야 판을 읽는다)
 				v.setUint32(p + 32, (a << 16) | bb, true);
 				v.setUint32(p + 36, (c << 16) | d, true);
 				v.setUint32(p + 40, (a << 16) | bb, true);

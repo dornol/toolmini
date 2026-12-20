@@ -1,0 +1,1415 @@
+{
+ "full-dump": {
+  "cpu_arch": "amd64",
+  "cpu_count": 16,
+  "crash": {
+   "address": "0x00007ffb604806b0",
+   "thread": 8124,
+   "type": "EXCEPTION_BREAKPOINT"
+  },
+  "crash_frames": [
+   [
+    "0x00007ffb604806b0",
+    "context"
+   ],
+   [
+    "0x00007ffb60483ba1",
+    "scan"
+   ],
+   [
+    "0x00007ffb604e1a8f",
+    "scan"
+   ],
+   [
+    "0x00007ffb604e1a8f",
+    "scan"
+   ],
+   [
+    "0x00007ffb604e1a8f",
+    "scan"
+   ],
+   [
+    "0x00007ff6e7c400ef",
+    "scan"
+   ],
+   [
+    "0x00007ffb603b00e7",
+    "scan"
+   ],
+   [
+    "0x00007ffb5eeac71f",
+    "scan"
+   ],
+   [
+    "0x00007ffb604e1a27",
+    "scan"
+   ],
+   [
+    "0x00007ffb603b00e7",
+    "scan"
+   ],
+   [
+    "0x00007ffb5e173e0f",
+    "scan"
+   ],
+   [
+    "0x00007ffb604cd33f",
+    "scan"
+   ],
+   [
+    "0x00007ffb6051a3ef",
+    "scan"
+   ],
+   [
+    "0x00007ffb6051a3ef",
+    "scan"
+   ],
+   [
+    "0x00007ff6e7c5bfff",
+    "scan"
+   ],
+   [
+    "0x00007ff6e7c631fb",
+    "scan"
+   ],
+   [
+    "0x00007ffb60424cda",
+    "scan"
+   ],
+   [
+    "0x00007ffb60480310",
+    "scan"
+   ],
+   [
+    "0x00007ffb60424b62",
+    "scan"
+   ],
+   [
+    "0x00007ffb60424b0d",
+    "scan"
+   ],
+   [
+    "0x00007ff6e7c59f33",
+    "scan"
+   ],
+   [
+    "0x00007ffb6040262f",
+    "scan"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x00007ff6e7c40000",
+    "code_id": "6205aa2928000",
+    "debug_file": "hello_world.pdb",
+    "debug_id": "87D4B19259BC495BA50CC01B85A574641",
+    "end_addr": "0x00007ff6e7c68000",
+    "filename": "hello-world.exe",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007ffb603b0000",
+    "code_id": "e2f8ca761f5000",
+    "debug_file": "ntdll.pdb",
+    "debug_id": "23E72AA7E3873AC79882BF6E394DA71E1",
+    "end_addr": "0x00007ffb605a5000",
+    "filename": "ntdll.dll",
+    "version": "10.0.19041.1466"
+   },
+   {
+    "base_addr": "0x00007ffb5ee90000",
+    "code_id": "1a965747be000",
+    "debug_file": "kernel32.pdb",
+    "debug_id": "8AAE72729CFDA47746AF1909AF5B2D6D1",
+    "end_addr": "0x00007ffb5ef4e000",
+    "filename": "kernel32.dll",
+    "version": "10.0.19041.1466"
+   },
+   {
+    "base_addr": "0x00007ffb5e120000",
+    "code_id": "e01c76502c8000",
+    "debug_file": "kernelbase.pdb",
+    "debug_id": "161142E68AA891658207CDC9E845CFB91",
+    "end_addr": "0x00007ffb5e3e8000",
+    "filename": "KERNELBASE.dll",
+    "version": "10.0.19041.1466"
+   },
+   {
+    "base_addr": "0x00007ffb5dbd0000",
+    "code_id": "2bd748bf100000",
+    "debug_file": "ucrtbase.pdb",
+    "debug_id": "152B3C4F5E1CE0FE6BC36E9F0F2B10E61",
+    "end_addr": "0x00007ffb5dcd0000",
+    "filename": "ucrtbase.dll",
+    "version": "10.0.19041.789"
+   },
+   {
+    "base_addr": "0x00007ffb4a5c0000",
+    "code_id": "615a92151b000",
+    "debug_file": "vcruntime140.amd64.pdb",
+    "debug_id": "3B64AF3A024949B4946FE01287FA1EF71",
+    "end_addr": "0x00007ffb4a5db000",
+    "filename": "VCRUNTIME140.dll",
+    "version": "14.30.30704.0"
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "10.0.19042",
+  "pid": 544,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 8124,
+    "ip": "0x00007ffb604806b0",
+    "name": null
+   },
+   {
+    "id": 18128,
+    "ip": "0x00007ffb604507c4",
+    "name": null
+   },
+   {
+    "id": 13256,
+    "ip": "0x00007ffb604507c4",
+    "name": null
+   },
+   {
+    "id": 11364,
+    "ip": "0x00007ffb604507c4",
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "invalid-parameter": {
+  "cpu_arch": "amd64",
+  "cpu_count": 16,
+  "crash": {
+   "address": "0x0000000000000000",
+   "thread": 5896,
+   "type": "STATUS_INVALID_PARAMETER"
+  },
+  "crash_frames": [
+   [
+    "0x00007ff61bcfa9a3",
+    "context"
+   ],
+   [
+    "0x00007ff61bdc4dd7",
+    "scan"
+   ],
+   [
+    "0x00007ff61bdcbb6f",
+    "scan"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x00007ff61bc80000",
+    "code_id": "5ba523af191000",
+    "debug_file": "CrashTest.pdb",
+    "debug_id": "368A7C3A63A644D9BF659B2F4799A1C23",
+    "end_addr": "0x00007ff61be11000",
+    "filename": "CrashTest.exe",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007ff806ab0000",
+    "code_id": "a5a334d41e1000",
+    "debug_file": "ntdll.pdb",
+    "debug_id": "5BADA6763A2DF568BAEAC8F70DA0DF3C1",
+    "end_addr": "0x00007ff806c91000",
+    "filename": "ntdll.dll",
+    "version": "6.2.17134.254"
+   },
+   {
+    "base_addr": "0x00007ff805450000",
+    "code_id": "5f488a51b2000",
+    "debug_file": "kernel32.pdb",
+    "debug_id": "63816243EC704DC091BC31470BAC48A31",
+    "end_addr": "0x00007ff805502000",
+    "filename": "kernel32.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff803ab0000",
+    "code_id": "b0bb231d273000",
+    "debug_file": "kernelbase.pdb",
+    "debug_id": "47DE67DFDF6D821583356451F8546F4C1",
+    "end_addr": "0x00007ff803d23000",
+    "filename": "KERNELBASE.dll",
+    "version": "6.2.17134.165"
+   },
+   {
+    "base_addr": "0x00007ff800a20000",
+    "code_id": "7f77a5441c9000",
+    "debug_file": "dbghelp.pdb",
+    "debug_id": "37C6CC052A072EE72A5556F653C20E841",
+    "end_addr": "0x00007ff800be9000",
+    "filename": "dbghelp.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff803000000",
+    "code_id": "ea85cc89fa000",
+    "debug_file": "ucrtbase.pdb",
+    "debug_id": "1C53BB2C2F5D54A655C8CEE1F4CCBD4B1",
+    "end_addr": "0x00007ff8030fa000",
+    "filename": "ucrtbase.dll",
+    "version": "6.2.17134.254"
+   },
+   {
+    "base_addr": "0x00007ffffbd70000",
+    "code_id": "acfb60e929000",
+    "debug_file": "dbgcore.pdb",
+    "debug_id": "EAB5595633C2BF713DD7D083455D69591",
+    "end_addr": "0x00007ffffbd99000",
+    "filename": "dbgcore.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff805dd0000",
+    "code_id": "a1f1190d124000",
+    "debug_file": "rpcrt4.pdb",
+    "debug_id": "1497F21EB01D8667CECC525E64C190B41",
+    "end_addr": "0x00007ff805ef4000",
+    "filename": "rpcrt4.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007ff802f80000",
+    "code_id": "df1abf1c7a000",
+    "debug_file": "bcryptprimitives.pdb",
+    "debug_id": "9073C692D9EE2BEE45CC18CA75A83C291",
+    "end_addr": "0x00007ff802ffa000",
+    "filename": "bcryptPrimitives.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff802de0000",
+    "code_id": "f0a997a711000",
+    "debug_file": "Kernel.Appcore.pdb",
+    "debug_id": "A54FD7A14C0693B16AD97CAC040380A01",
+    "end_addr": "0x00007ff802df1000",
+    "filename": "kernel.appcore.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007ff805cf0000",
+    "code_id": "5cbba6fd9e000",
+    "debug_file": "msvcrt.pdb",
+    "debug_id": "D6265247309A824B989B0487E235D7431",
+    "end_addr": "0x00007ff805d8e000",
+    "filename": "msvcrt.dll",
+    "version": "7.0.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff806890000",
+    "code_id": "fd9a9c22190000",
+    "debug_file": "user32.pdb",
+    "debug_id": "6A97C08BB7F912D6625AAA5C8EB5AC961",
+    "end_addr": "0x00007ff806a20000",
+    "filename": "user32.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff803d30000",
+    "code_id": "b8eb0e3220000",
+    "debug_file": "win32u.pdb",
+    "debug_id": "E7B63B3D79E4637F1D13D11EDAFB4C151",
+    "end_addr": "0x00007ff803d50000",
+    "filename": "win32u.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff805420000",
+    "code_id": "bc6a500b28000",
+    "debug_file": "gdi32.pdb",
+    "debug_id": "EE331F0F8FDA1EDE0BCB411F0E939BAC1",
+    "end_addr": "0x00007ff805448000",
+    "filename": "gdi32.dll",
+    "version": "6.2.17134.285"
+   },
+   {
+    "base_addr": "0x00007ff803870000",
+    "code_id": "bff1bfcf192000",
+    "debug_file": "gdi32full.pdb",
+    "debug_id": "026D0E3F8F2F5625BE40B76D9FA567691",
+    "end_addr": "0x00007ff803a02000",
+    "filename": "gdi32full.dll",
+    "version": "6.2.17134.285"
+   },
+   {
+    "base_addr": "0x00007ff803a10000",
+    "code_id": "b8c3e7189f000",
+    "debug_file": "msvcp_win.pdb",
+    "debug_id": "8CF89F1DA3F455A7498FB459E9AAED1A1",
+    "end_addr": "0x00007ff803aaf000",
+    "filename": "msvcp_win.dll",
+    "version": "6.2.17134.137"
+   },
+   {
+    "base_addr": "0x00007ff805d90000",
+    "code_id": "7a45968f2d000",
+    "debug_file": "imm32.pdb",
+    "debug_id": "968315971AA439C4C892E45B5591CB361",
+    "end_addr": "0x00007ff805dbd000",
+    "filename": "imm32.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff800ec0000",
+    "code_id": "66e9286198000",
+    "debug_file": "UxTheme.pdb",
+    "debug_id": "B390C1F71BF3F009212E16D3F7CC9EAF1",
+    "end_addr": "0x00007ff800f58000",
+    "filename": "uxtheme.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff805f00000",
+    "code_id": "fad18dc5323000",
+    "debug_file": "combase.pdb",
+    "debug_id": "8BD819B4B577CBB5053ADA5ED7AA29E91",
+    "end_addr": "0x00007ff806223000",
+    "filename": "combase.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007ff805860000",
+    "code_id": "7cd940c6175000",
+    "debug_file": "msctf.pdb",
+    "debug_id": "3E0C6F3423D255CA23D8DF4BE4D7E77B1",
+    "end_addr": "0x00007ff8059d5000",
+    "filename": "msctf.dll",
+    "version": "6.2.17134.285"
+   },
+   {
+    "base_addr": "0x00007ff805c10000",
+    "code_id": "aa4b708f5b000",
+    "debug_file": "sechost.pdb",
+    "debug_id": "FB62AF008F37EA34DE688BA2DAD333021",
+    "end_addr": "0x00007ff805c6b000",
+    "filename": "sechost.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff805a90000",
+    "code_id": "ebd737a3c2000",
+    "debug_file": "oleaut32.pdb",
+    "debug_id": "B534355C17B0430C329F468320A29E131",
+    "end_addr": "0x00007ff805b52000",
+    "filename": "oleaut32.dll",
+    "version": "6.2.17134.48"
+   },
+   {
+    "base_addr": "0x00007ff801240000",
+    "code_id": "2b687cf529000",
+    "debug_file": "dwmapi.pdb",
+    "debug_id": "7E7346993EE8001915CC714DCAE658DA1",
+    "end_addr": "0x00007ff801269000",
+    "filename": "dwmapi.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ffff2560000",
+    "code_id": "2d10f1be97000",
+    "debug_file": "TextInputFramework.pdb",
+    "debug_id": "254BC542A169A61C13E2BC060C0BFDE71",
+    "end_addr": "0x00007ffff25f7000",
+    "filename": "TextInputFramework.dll",
+    "version": "6.2.17134.191"
+   },
+   {
+    "base_addr": "0x00007ffff27c0000",
+    "code_id": "ad17445431e000",
+    "debug_file": "CoreUIComponents.pdb",
+    "debug_id": "4770854B52518951A3B16976509D3F191",
+    "end_addr": "0x00007ffff2ade000",
+    "filename": "CoreUIComponents.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007fffff360000",
+    "code_id": "78198f3ada000",
+    "debug_file": "CoreMessaging.pdb",
+    "debug_id": "768415947A7363B8CDBA48776E709EAF1",
+    "end_addr": "0x00007fffff43a000",
+    "filename": "CoreMessaging.dll",
+    "version": "6.2.17134.286"
+   },
+   {
+    "base_addr": "0x00007ff8059e0000",
+    "code_id": "73a7f60da9000",
+    "debug_file": "shcore.pdb",
+    "debug_id": "AF966677D35DE4C89F6C5DE55415DF611",
+    "end_addr": "0x00007ff805a89000",
+    "filename": "SHCore.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007ff801e70000",
+    "code_id": "3d7b94f931000",
+    "debug_file": "ntmarta.pdb",
+    "debug_id": "B7E4CBD17DC640FDA01E1E28D9D9DEDA1",
+    "end_addr": "0x00007ff801ea1000",
+    "filename": "ntmarta.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007ff805b60000",
+    "code_id": "3b4fb211a1000",
+    "debug_file": "advapi32.pdb",
+    "debug_id": "18926C6D04C691FB6C45690C5393F2DB1",
+    "end_addr": "0x00007ff805c01000",
+    "filename": "advapi32.dll",
+    "version": "6.2.17134.1"
+   },
+   {
+    "base_addr": "0x00007fffffd30000",
+    "code_id": "fa824cee14d000",
+    "debug_file": "WinTypes.pdb",
+    "debug_id": "F2E5D413A0704823FB777AC28A9505D41",
+    "end_addr": "0x00007fffffe7d000",
+    "filename": "WinTypes.dll",
+    "version": "6.2.17134.112"
+   },
+   {
+    "base_addr": "0x00007ff806240000",
+    "code_id": "f6d21073151000",
+    "debug_file": "ole32.pdb",
+    "debug_id": "D2FED7444D0591D4EF4F97AED736C3D11",
+    "end_addr": "0x00007ff806391000",
+    "filename": "ole32.dll",
+    "version": "6.2.17134.137"
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "10.0.17134",
+  "pid": 6256,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 5896,
+    "ip": "0x00007ff61bcfa9a3",
+    "name": null
+   },
+   {
+    "id": 4944,
+    "ip": null,
+    "name": null
+   },
+   {
+    "id": 14112,
+    "ip": "0x00007ff806b4d844",
+    "name": null
+   },
+   {
+    "id": 11744,
+    "ip": "0x00007ff806b4d844",
+    "name": null
+   },
+   {
+    "id": 12044,
+    "ip": "0x00007ff806b4d844",
+    "name": null
+   },
+   {
+    "id": 13188,
+    "ip": "0x00007ff806b4d844",
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "linux-mini": {
+  "cpu_arch": "amd64",
+  "cpu_count": 4,
+  "crash": {
+   "address": "0x0000000000000045",
+   "thread": 1304,
+   "type": "SIGSEGV"
+  },
+  "crash_frames": [
+   [
+    "0x0000000000401d72",
+    "context"
+   ],
+   [
+    "0x00007f514025002d",
+    "scan"
+   ],
+   [
+    "0x00007f51401e47ff",
+    "scan"
+   ],
+   [
+    "0x00007f5140cebac5",
+    "scan"
+   ],
+   [
+    "0x0000000000401ebf",
+    "scan"
+   ],
+   [
+    "0x0000000000414c2f",
+    "scan"
+   ],
+   [
+    "0x00007f514017d82f",
+    "scan"
+   ],
+   [
+    "0x0000000000401c6f",
+    "scan"
+   ],
+   [
+    "0x0000000000401dbf",
+    "scan"
+   ],
+   [
+    "0x0000000000401c6f",
+    "scan"
+   ],
+   [
+    "0x0000000000414c9f",
+    "scan"
+   ],
+   [
+    "0x0000000000401dbf",
+    "scan"
+   ],
+   [
+    "0x0000000000401de8",
+    "scan"
+   ],
+   [
+    "0x000000000040003f",
+    "scan"
+   ],
+   [
+    "0x0000000000401dbf",
+    "scan"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x0000000000400000",
+    "code_id": "f1c3bcc0279865fe3058404b2831d9e64135386c",
+    "debug_file": "crash",
+    "debug_id": "C0BCC3F19827FE653058404B2831D9E60",
+    "end_addr": "0x000000000041a000",
+    "filename": "crash",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f513fe54000",
+    "code_id": "dfb85de42daffd09640c8fe377d572de3e168920",
+    "debug_file": "libm-2.23.so",
+    "debug_id": "E45DB8DFAF2D09FD640C8FE377D572DE0",
+    "end_addr": "0x00007f513ff5c000",
+    "filename": "libm-2.23.so",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f514015d000",
+    "code_id": "b5381a457906d279073822a5ceb24c4bfef94ddb",
+    "debug_file": "libc-2.23.so",
+    "debug_id": "451A38B5067979D2073822A5CEB24C4B0",
+    "end_addr": "0x00007f514031d000",
+    "filename": "libc-2.23.so",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f5140527000",
+    "code_id": "68220ae2c65d65c1b6aaa12fa6765a6ec2f5f434",
+    "debug_file": "libgcc_s.so.1",
+    "debug_id": "E20A22685DC6C165B6AAA12FA6765A6E0",
+    "end_addr": "0x00007f514053d000",
+    "filename": "libgcc_s.so.1",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f514073d000",
+    "code_id": "cb93c881929b523c01acef171b52d5261f026029",
+    "debug_file": "libstdc++.so.6.0.21",
+    "debug_id": "81C893CB9B923C5201ACEF171B52D5260",
+    "end_addr": "0x00007f51408af000",
+    "filename": "libstdc++.so.6.0.21",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f5140abf000",
+    "code_id": "ce17e023542265fc11d9bc8f534bb4f070493d30",
+    "debug_file": "libpthread-2.23.so",
+    "debug_id": "23E017CE2254FC6511D9BC8F534BB4F00",
+    "end_addr": "0x00007f5140ad7000",
+    "filename": "libpthread-2.23.so",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007f5140cdc000",
+    "code_id": "5d7b6259552275a3c17bd4c3fd05f5a6bf40caa5",
+    "debug_file": "ld-2.23.so",
+    "debug_id": "59627B5D2255A375C17BD4C3FD05F5A60",
+    "end_addr": "0x00007f5140d02000",
+    "filename": "ld-2.23.so",
+    "version": null
+   },
+   {
+    "base_addr": "0x00007fff5aef1000",
+    "code_id": "6c5f1875b9048fb4b8dfd832e74ad31a9aafb38f",
+    "debug_file": "linux-gate.so",
+    "debug_id": "75185F6C04B9B48FB8DFD832E74AD31A0",
+    "end_addr": "0x00007fff5aef3000",
+    "filename": "linux-gate.so",
+    "version": null
+   }
+  ],
+  "os": "Linux",
+  "os_ver": "4.9.60-linuxkit-aufs #1 SMP Mon Nov 6 16:00:12 UTC 2017",
+  "pid": 1304,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 1304,
+    "ip": "0x0000000000401d72",
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "simple-crashpad": {
+  "cpu_arch": "amd64",
+  "cpu_count": 12,
+  "crash": {
+   "address": "0x00007fff6f41333a",
+   "thread": 927532,
+   "type": "unknown 0x00000000 / 0x00000000"
+  },
+  "crash_frames": [
+   [
+    "0x00007fff6f41333a",
+    "context"
+   ],
+   [
+    "0x00007fff6f39a807",
+    "frame_pointer"
+   ],
+   [
+    "0x000000010dfebf8a",
+    "frame_pointer"
+   ],
+   [
+    "0x00007fff6f2cbcc8",
+    "frame_pointer"
+   ],
+   [
+    "0x00007fff6f2cbcc8",
+    "scan"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x000000010dfe8000",
+    "code_id": "ef1091e381da369b9039ea1591d07e0b",
+    "debug_file": "crashy",
+    "debug_id": "EF1091E381DA369B9039EA1591D07E0B0",
+    "end_addr": "0x000000010dfec000",
+    "filename": "crashy",
+    "version": "0.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6c2b2000",
+    "code_id": "8e6ad41291e736fca6fdc13b06a4952a",
+    "debug_file": "libSystem.B.dylib",
+    "debug_id": "8E6AD41291E736FCA6FDC13B06A4952A0",
+    "end_addr": "0x00007fff6c2b4000",
+    "filename": "libSystem.B.dylib",
+    "version": "1281.100.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f0ad000",
+    "code_id": "af488d139e8935e0b078be37cc5b8586",
+    "debug_file": "libcache.dylib",
+    "debug_id": "AF488D139E8935E0B078BE37CC5B85860",
+    "end_addr": "0x00007fff6f0b3000",
+    "filename": "libcache.dylib",
+    "version": "83.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f0b3000",
+    "code_id": "c7912be5993e3581b2a06aabdc8c5562",
+    "debug_file": "libcommonCrypto.dylib",
+    "debug_id": "C7912BE5993E3581B2A06AABDC8C55620",
+    "end_addr": "0x00007fff6f0bf000",
+    "filename": "libcommonCrypto.dylib",
+    "version": "60165.120.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f0bf000",
+    "code_id": "49b8f64457053f16bbe06fff9b17c36e",
+    "debug_file": "libcompiler_rt.dylib",
+    "debug_id": "49B8F64457053F16BBE06FFF9B17C36E0",
+    "end_addr": "0x00007fff6f0c7000",
+    "filename": "libcompiler_rt.dylib",
+    "version": "101.2.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f0c7000",
+    "code_id": "3c48122521e7370aa30e0ccfdd64a92c",
+    "debug_file": "libcopyfile.dylib",
+    "debug_id": "3C48122521E7370AA30E0CCFDD64A92C0",
+    "end_addr": "0x00007fff6f0d1000",
+    "filename": "libcopyfile.dylib",
+    "version": "1.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f0d1000",
+    "code_id": "60567bf880fa359ab2f3a3baefb288fd",
+    "debug_file": "libcorecrypto.dylib",
+    "debug_id": "60567BF880FA359AB2F3A3BAEFB288FD0",
+    "end_addr": "0x00007fff6f164000",
+    "filename": "libcorecrypto.dylib",
+    "version": "866.140.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f270000",
+    "code_id": "cd9c059c91d930e889265b9cd0d5d4f5",
+    "debug_file": "libdispatch.dylib",
+    "debug_id": "CD9C059C91D930E889265B9CD0D5D4F50",
+    "end_addr": "0x00007fff6f2b1000",
+    "filename": "libdispatch.dylib",
+    "version": "1173.100.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f2b1000",
+    "code_id": "789a18c28ac73c88813dcd674376585d",
+    "debug_file": "libdyld.dylib",
+    "debug_id": "789A18C28AC73C88813DCD674376585D0",
+    "end_addr": "0x00007fff6f2e8000",
+    "filename": "libdyld.dylib",
+    "version": "750.6.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f2e8000",
+    "code_id": "db3337be01ca3425bd0c87774fc0cdc0",
+    "debug_file": "libkeymgr.dylib",
+    "debug_id": "DB3337BE01CA3425BD0C87774FC0CDC00",
+    "end_addr": "0x00007fff6f2e9000",
+    "filename": "libkeymgr.dylib",
+    "version": "30.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f2f6000",
+    "code_id": "7200e2149b4d3b2298444c7892fc890b",
+    "debug_file": "liblaunch.dylib",
+    "debug_id": "7200E2149B4D3B2298444C7892FC890B0",
+    "end_addr": "0x00007fff6f2f7000",
+    "filename": "liblaunch.dylib",
+    "version": "1738.140.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f2f7000",
+    "code_id": "aa613a9c961a3b67b6964622fa59fc4e",
+    "debug_file": "libmacho.dylib",
+    "debug_id": "AA613A9C961A3B67B6964622FA59FC4E0",
+    "end_addr": "0x00007fff6f2fd000",
+    "filename": "libmacho.dylib",
+    "version": "959.0.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f2fd000",
+    "code_id": "f234e51dfd0b3ee4b679ae3ee9c536c3",
+    "debug_file": "libquarantine.dylib",
+    "debug_id": "F234E51DFD0B3EE4B679AE3EE9C536C30",
+    "end_addr": "0x00007fff6f300000",
+    "filename": "libquarantine.dylib",
+    "version": "110.40.3.0"
+   },
+   {
+    "base_addr": "0x00007fff6f300000",
+    "code_id": "7c7efc79bd2433efb07306aed234593e",
+    "debug_file": "libremovefile.dylib",
+    "debug_id": "7C7EFC79BD2433EFB07306AED234593E0",
+    "end_addr": "0x00007fff6f302000",
+    "filename": "libremovefile.dylib",
+    "version": "48.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f302000",
+    "code_id": "1563ee0206573b7899bea947c24122ef",
+    "debug_file": "libsystem_asl.dylib",
+    "debug_id": "1563EE0206573B7899BEA947C24122EF0",
+    "end_addr": "0x00007fff6f31a000",
+    "filename": "libsystem_asl.dylib",
+    "version": "377.60.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f31a000",
+    "code_id": "0d53847eaf5f3acfb51fa15dea4dec58",
+    "debug_file": "libsystem_blocks.dylib",
+    "debug_id": "0D53847EAF5F3ACFB51FA15DEA4DEC580",
+    "end_addr": "0x00007fff6f31b000",
+    "filename": "libsystem_blocks.dylib",
+    "version": "74.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f31b000",
+    "code_id": "bbded5e6a6463eedb33a91e4331ea063",
+    "debug_file": "libsystem_c.dylib",
+    "debug_id": "BBDED5E6A6463EEDB33A91E4331EA0630",
+    "end_addr": "0x00007fff6f3a3000",
+    "filename": "libsystem_c.dylib",
+    "version": "1353.100.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3a3000",
+    "code_id": "0ee84c3364fd372b974aaf7a136f2068",
+    "debug_file": "libsystem_configuration.dylib",
+    "debug_id": "0EE84C3364FD372B974AAF7A136F20680",
+    "end_addr": "0x00007fff6f3a7000",
+    "filename": "libsystem_configuration.dylib",
+    "version": "1061.141.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3a7000",
+    "code_id": "a199156e058d3abbbce94b9f20dced0f",
+    "debug_file": "libsystem_coreservices.dylib",
+    "debug_id": "A199156E058D3ABBBCE94B9F20DCED0F0",
+    "end_addr": "0x00007fff6f3ab000",
+    "filename": "libsystem_coreservices.dylib",
+    "version": "114.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3ab000",
+    "code_id": "5b12b5db3f3037c18ecc49a66b1f2864",
+    "debug_file": "libsystem_darwin.dylib",
+    "debug_id": "5B12B5DB3F3037C18ECC49A66B1F28640",
+    "end_addr": "0x00007fff6f3b4000",
+    "filename": "libsystem_darwin.dylib",
+    "version": "1.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3b4000",
+    "code_id": "ebb4c2c2e0313094b40ae67bf261d295",
+    "debug_file": "libsystem_dnssd.dylib",
+    "debug_id": "EBB4C2C2E0313094B40AE67BF261D2950",
+    "end_addr": "0x00007fff6f3bc000",
+    "filename": "libsystem_dnssd.dylib",
+    "version": "1096.100.3.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3bc000",
+    "code_id": "29fd922aec2c3f25bcccb58d716e60ec",
+    "debug_file": "libsystem_featureflags.dylib",
+    "debug_id": "29FD922AEC2C3F25BCCCB58D716E60EC0",
+    "end_addr": "0x00007fff6f3be000",
+    "filename": "libsystem_featureflags.dylib",
+    "version": "17.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f3be000",
+    "code_id": "8a3216055480330baf9e64e65de61747",
+    "debug_file": "libsystem_info.dylib",
+    "debug_id": "8A3216055480330BAF9E64E65DE617470",
+    "end_addr": "0x00007fff6f40c000",
+    "filename": "libsystem_info.dylib",
+    "version": "1.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f439000",
+    "code_id": "00f331f10d0939b387361fe90e64e903",
+    "debug_file": "libsystem_m.dylib",
+    "debug_id": "00F331F10D0939B387361FE90E64E9030",
+    "end_addr": "0x00007fff6f481000",
+    "filename": "libsystem_m.dylib",
+    "version": "3178.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f481000",
+    "code_id": "8549294e4c5336eb99f3584a7393d8d5",
+    "debug_file": "libsystem_malloc.dylib",
+    "debug_id": "8549294E4C5336EB99F3584A7393D8D50",
+    "end_addr": "0x00007fff6f4a9000",
+    "filename": "libsystem_malloc.dylib",
+    "version": "283.100.6.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4a9000",
+    "code_id": "f06c65c52cbe313c96e1a09240f9fe57",
+    "debug_file": "libsystem_networkextension.dylib",
+    "debug_id": "F06C65C52CBE313C96E1A09240F9FE570",
+    "end_addr": "0x00007fff6f4b7000",
+    "filename": "libsystem_networkextension.dylib",
+    "version": "1.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4b7000",
+    "code_id": "fa22f928d91b3aa596bb3186ac0fb264",
+    "debug_file": "libsystem_notify.dylib",
+    "debug_id": "FA22F928D91B3AA596BB3186AC0FB2640",
+    "end_addr": "0x00007fff6f4c1000",
+    "filename": "libsystem_notify.dylib",
+    "version": "241.100.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4d5000",
+    "code_id": "051c401843453034ac986de42fb8273b",
+    "debug_file": "libsystem_sandbox.dylib",
+    "debug_id": "051C401843453034AC986DE42FB8273B0",
+    "end_addr": "0x00007fff6f4da000",
+    "filename": "libsystem_sandbox.dylib",
+    "version": "1217.141.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4da000",
+    "code_id": "f80872aae1fd3d7e8729467656ec6561",
+    "debug_file": "libsystem_secinit.dylib",
+    "debug_id": "F80872AAE1FD3D7E8729467656EC65610",
+    "end_addr": "0x00007fff6f4dd000",
+    "filename": "libsystem_secinit.dylib",
+    "version": "62.100.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6f40c000",
+    "code_id": "ff092ee85bee3b9a8749f0a067115c7e",
+    "debug_file": "libsystem_kernel.dylib",
+    "debug_id": "FF092EE85BEE3B9A8749F0A067115C7E0",
+    "end_addr": "0x00007fff6f439000",
+    "filename": "libsystem_kernel.dylib",
+    "version": "6153.141.10.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4c1000",
+    "code_id": "009a7c1f313a318eb9f230f4c06fea5c",
+    "debug_file": "libsystem_platform.dylib",
+    "debug_id": "009A7C1F313A318EB9F230F4C06FEA5C0",
+    "end_addr": "0x00007fff6f4ca000",
+    "filename": "libsystem_platform.dylib",
+    "version": "220.100.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4ca000",
+    "code_id": "62cb1a980b8f31e7a02ba1139927f61d",
+    "debug_file": "libsystem_pthread.dylib",
+    "debug_id": "62CB1A980B8F31E7A02BA1139927F61D0",
+    "end_addr": "0x00007fff6f4d5000",
+    "filename": "libsystem_pthread.dylib",
+    "version": "416.100.3.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4dd000",
+    "code_id": "702d09105c343d4396318bd215de4fe1",
+    "debug_file": "libsystem_symptoms.dylib",
+    "debug_id": "702D09105C343D4396318BD215DE4FE10",
+    "end_addr": "0x00007fff6f4e5000",
+    "filename": "libsystem_symptoms.dylib",
+    "version": "1.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4e5000",
+    "code_id": "bc14178366d93137a783211b38e49adb",
+    "debug_file": "libsystem_trace.dylib",
+    "debug_id": "BC14178366D93137A783211B38E49ADB0",
+    "end_addr": "0x00007fff6f4fc000",
+    "filename": "libsystem_trace.dylib",
+    "version": "1147.120.1.0"
+   },
+   {
+    "base_addr": "0x00007fff6f4fd000",
+    "code_id": "42b7b509bafe365b893a72414c92f5bf",
+    "debug_file": "libunwind.dylib",
+    "debug_id": "42B7B509BAFE365B893A72414C92F5BF0",
+    "end_addr": "0x00007fff6f503000",
+    "filename": "libunwind.dylib",
+    "version": "35.4.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6f503000",
+    "code_id": "54eef40242c73995bade93c48efc4452",
+    "debug_file": "libxpc.dylib",
+    "debug_id": "54EEF40242C73995BADE93C48EFC44520",
+    "end_addr": "0x00007fff6f539000",
+    "filename": "libxpc.dylib",
+    "version": "1738.140.2.0"
+   },
+   {
+    "base_addr": "0x00007fff6e110000",
+    "code_id": "6df811605e7f3e31aa1ec875e3b98af6",
+    "debug_file": "libobjc.A.dylib",
+    "debug_id": "6DF811605E7F3E31AA1EC875E3B98AF60",
+    "end_addr": "0x00007fff6e144000",
+    "filename": "libobjc.A.dylib",
+    "version": "228.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6c5eb000",
+    "code_id": "e692f14fc65e303b9921bb7e97d77855",
+    "debug_file": "libc++abi.dylib",
+    "debug_id": "E692F14FC65E303B9921BB7E97D778550",
+    "end_addr": "0x00007fff6c601000",
+    "filename": "libc++abi.dylib",
+    "version": "902.0.0.0"
+   },
+   {
+    "base_addr": "0x00007fff6c598000",
+    "code_id": "59a8239fc28a3b59b8fa11340dc85edc",
+    "debug_file": "libc++.1.dylib",
+    "debug_id": "59A8239FC28A3B59B8FA11340DC85EDC0",
+    "end_addr": "0x00007fff6c5eb000",
+    "filename": "libc++.1.dylib",
+    "version": "902.1.0.0"
+   },
+   {
+    "base_addr": "0x000000011125a000",
+    "code_id": "f58ddecd315c3b7c8162a5e8e1d62fe3",
+    "debug_file": "dyld",
+    "debug_id": "F58DDECD315C3B7C8162A5E8E1D62FE30",
+    "end_addr": "0x00000001112ec000",
+    "filename": "dyld",
+    "version": "0.0.0.0"
+   }
+  ],
+  "os": "Mac OS X",
+  "os_ver": "10.15.7 19H114",
+  "pid": 56685,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 927532,
+    "ip": "0x00007fff6f41333a",
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "syn-x64-av": {
+  "cpu_arch": "amd64",
+  "cpu_count": 16,
+  "crash": {
+   "address": "0x0000000000000018",
+   "thread": 11040,
+   "type": "EXCEPTION_ACCESS_VIOLATION_WRITE"
+  },
+  "crash_frames": [
+   [
+    "0x00007ff61001a2b3",
+    "context"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x00007ff610000000",
+    "code_id": "65000000200000",
+    "debug_file": "demo.pdb",
+    "debug_id": "78563412BC9AF0DE11223344556677883",
+    "end_addr": "0x00007ff610200000",
+    "filename": "demo.exe",
+    "version": "2.4.1.7"
+   },
+   {
+    "base_addr": "0x00007ff620000000",
+    "code_id": "5f00000080000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x00007ff620080000",
+    "filename": "render.dll",
+    "version": "2.4.0.0"
+   },
+   {
+    "base_addr": "0x00007ffb20000000",
+    "code_id": "5f0000001f8000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x00007ffb201f8000",
+    "filename": "ntdll.dll",
+    "version": "10.0.26100.1"
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "10.0.26100",
+  "pid": 4242,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 6672,
+    "ip": "0x00007ffb20000100",
+    "name": null
+   },
+   {
+    "id": 11040,
+    "ip": "0x00007ff61001a2b3",
+    "name": "worker-io"
+   }
+  ],
+  "unloaded": [
+   {
+    "base_addr": "0x00007ffb60000000",
+    "end_addr": "0x00007ffb60010000",
+    "filename": "C:\\Windows\\System32\\oldplugin.dll"
+   }
+  ]
+ },
+ "syn-x64-stackoverflow": {
+  "cpu_arch": "amd64",
+  "cpu_count": 8,
+  "crash": {
+   "address": "0x00007ff610003000",
+   "thread": 153,
+   "type": "EXCEPTION_STACK_OVERFLOW"
+  },
+  "crash_frames": [
+   [
+    "0x00007ff610003000",
+    "context"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x00007ff610000000",
+    "code_id": "65000000200000",
+    "debug_file": "demo.pdb",
+    "debug_id": "78563412BC9AF0DE11223344556677883",
+    "end_addr": "0x00007ff610200000",
+    "filename": "demo.exe",
+    "version": "2.4.1.7"
+   },
+   {
+    "base_addr": "0x00007ff620000000",
+    "code_id": "5f00000080000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x00007ff620080000",
+    "filename": "render.dll",
+    "version": "2.4.0.0"
+   },
+   {
+    "base_addr": "0x00007ffb20000000",
+    "code_id": "5f0000001f8000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x00007ffb201f8000",
+    "filename": "ntdll.dll",
+    "version": "10.0.26100.1"
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "10.0.22631",
+  "pid": null,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 153,
+    "ip": "0x00007ff610003000",
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "syn-x86-cpp": {
+  "cpu_arch": "x86",
+  "cpu_count": 4,
+  "crash": {
+   "address": "0x77001234",
+   "thread": 16,
+   "type": "Unhandled C++ Exception"
+  },
+  "crash_frames": [],
+  "modules": [
+   {
+    "base_addr": "0x00400000",
+    "code_id": "5f001234100000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x00500000",
+    "filename": "legacy.exe",
+    "version": "1.0.0.1"
+   },
+   {
+    "base_addr": "0x77000000",
+    "code_id": "5f0000001a0000",
+    "debug_file": "",
+    "debug_id": "000000000000000000000000000000000",
+    "end_addr": "0x771a0000",
+    "filename": "ntdll.dll",
+    "version": null
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "10.0.19045",
+  "pid": 77,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 16,
+    "ip": null,
+    "name": null
+   }
+  ],
+  "unloaded": []
+ },
+ "test": {
+  "cpu_arch": "x86",
+  "cpu_count": 1,
+  "crash": {
+   "address": "0x00000045",
+   "thread": 3060,
+   "type": "EXCEPTION_ACCESS_VIOLATION_WRITE"
+  },
+  "crash_frames": [
+   [
+    "0x0040429e",
+    "context"
+   ],
+   [
+    "0x004041ff",
+    "frame_pointer"
+   ],
+   [
+    "0x004053eb",
+    "frame_pointer"
+   ],
+   [
+    "0x7c816fd6",
+    "frame_pointer"
+   ]
+  ],
+  "modules": [
+   {
+    "base_addr": "0x00400000",
+    "code_id": "45d35f6c2d000",
+    "debug_file": "test_app.pdb",
+    "debug_id": "5A9832E5287241C1838ED98914E9B7FF1",
+    "end_addr": "0x0042d000",
+    "filename": "test_app.exe",
+    "version": null
+   },
+   {
+    "base_addr": "0x7c900000",
+    "code_id": "411096b4b0000",
+    "debug_file": "ntdll.pdb",
+    "debug_id": "36515FB5D04345E491F672FA2E2878C02",
+    "end_addr": "0x7c9b0000",
+    "filename": "ntdll.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x7c800000",
+    "code_id": "44ab9a84f4000",
+    "debug_file": "kernel32.pdb",
+    "debug_id": "BCE8785C57B44245A669896B6A19B9542",
+    "end_addr": "0x7c8f4000",
+    "filename": "kernel32.dll",
+    "version": "5.1.2600.2945"
+   },
+   {
+    "base_addr": "0x774e0000",
+    "code_id": "42e5be9313d000",
+    "debug_file": "ole32.pdb",
+    "debug_id": "683B65B246F4418796D2EE6D4C55EB112",
+    "end_addr": "0x7761d000",
+    "filename": "ole32.dll",
+    "version": "5.1.2600.2726"
+   },
+   {
+    "base_addr": "0x77dd0000",
+    "code_id": "411096a79b000",
+    "debug_file": "advapi32.pdb",
+    "debug_id": "455D6C5F184D45BBB5C5F30F829751142",
+    "end_addr": "0x77e6b000",
+    "filename": "advapi32.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x77e70000",
+    "code_id": "411096ae91000",
+    "debug_file": "rpcrt4.pdb",
+    "debug_id": "BEA45A721DA141DAA3BA86B3A20311532",
+    "end_addr": "0x77f01000",
+    "filename": "rpcrt4.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x77f10000",
+    "code_id": "43b34feb47000",
+    "debug_file": "gdi32.pdb",
+    "debug_id": "C0EA66BE00A64BD7AEF79E443A91869C2",
+    "end_addr": "0x77f57000",
+    "filename": "gdi32.dll",
+    "version": "5.1.2600.2818"
+   },
+   {
+    "base_addr": "0x77d40000",
+    "code_id": "4226015990000",
+    "debug_file": "user32.pdb",
+    "debug_id": "EE2B714D83A34C9D88027621272F83262",
+    "end_addr": "0x77dd0000",
+    "filename": "user32.dll",
+    "version": "5.1.2600.2622"
+   },
+   {
+    "base_addr": "0x77c10000",
+    "code_id": "4110975258000",
+    "debug_file": "msvcrt.pdb",
+    "debug_id": "A678F3C30DED426B839032B996987E381",
+    "end_addr": "0x77c68000",
+    "filename": "msvcrt.dll",
+    "version": "7.0.2600.2180"
+   },
+   {
+    "base_addr": "0x76390000",
+    "code_id": "411096ae1d000",
+    "debug_file": "imm32.pdb",
+    "debug_id": "2C17A49C251B4C8EB9E2AD13D7D9EA162",
+    "end_addr": "0x763ad000",
+    "filename": "imm32.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x59a60000",
+    "code_id": "4110969aa1000",
+    "debug_file": "dbghelp.pdb",
+    "debug_id": "39559573E21B46F28E286923BE9E6A761",
+    "end_addr": "0x59b01000",
+    "filename": "dbghelp.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x77c00000",
+    "code_id": "411096b78000",
+    "debug_file": "version.pdb",
+    "debug_id": "180A90C40384463E82DDC45B2C8AB76E2",
+    "end_addr": "0x77c08000",
+    "filename": "version.dll",
+    "version": "5.1.2600.2180"
+   },
+   {
+    "base_addr": "0x76bf0000",
+    "code_id": "411096cab000",
+    "debug_file": "psapi.pdb",
+    "debug_id": "A5C3A1F9689F43D8AD228A09293889702",
+    "end_addr": "0x76bfb000",
+    "filename": "psapi.dll",
+    "version": "5.1.2600.2180"
+   }
+  ],
+  "os": "Windows NT",
+  "os_ver": "5.1.2600 Service Pack 2",
+  "pid": 3932,
+  "status": "OK",
+  "threads": [
+   {
+    "id": 3060,
+    "ip": "0x0040429e",
+    "name": null
+   },
+   {
+    "id": 4544,
+    "ip": null,
+    "name": null
+   }
+  ],
+  "unloaded": []
+ }
+}

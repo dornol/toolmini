@@ -6,7 +6,7 @@ export type Kind = 'privkey' | 'jwt' | 'apikey' | 'auth' | 'password' | 'urlcred
 export const KINDS: { kind: Kind; label: string; on: boolean; hint: string }[] = [
 	{ kind: 'privkey', label: '개인키 (PEM)', on: true, hint: '-----BEGIN … PRIVATE KEY----- 블록 전체' },
 	{ kind: 'jwt', label: 'JWT', on: true, hint: 'eyJ… 로 시작하는 토큰' },
-	{ kind: 'apikey', label: 'API 키', on: true, hint: 'AWS·GitHub·Slack·Google·OpenAI·Anthropic·Stripe 등 형식이 정해진 키' },
+	{ kind: 'apikey', label: 'API 키', on: true, hint: 'AWS·GitHub·GitLab·Slack·Google·OpenAI·Anthropic·Stripe·SendGrid·npm·Hugging Face·Twilio·DigitalOcean·Shopify 등 형식이 정해진 키' },
 	{ kind: 'auth', label: 'Authorization·쿠키', on: true, hint: 'Bearer·Basic 값, Cookie·Set-Cookie 값' },
 	{ kind: 'password', label: '비밀번호·secret 값', on: true, hint: 'password=… secret: … "token": "…" 의 값' },
 	{ kind: 'urlcred', label: 'URL 속 계정', on: true, hint: 'https://user:pass@host 의 비밀번호' },
@@ -96,7 +96,8 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 	if (on('jwt')) each(/\beyJ[\w-]{5,}\.eyJ[\w-]{5,}\.[\w-]*/g, (m) => push('jwt', m.index!, m[0]));
 	if (on('apikey'))
 		each(
-			/\b(AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_\w{60,}|glpat-[\w-]{20}|xox[abposr]-[\w-]{10,}|AIza[\w-]{35}|sk-ant-[\w-]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,}|[sr]k_(?:live|test)_[A-Za-z0-9]{20,}|SG\.[\w-]{22}\.[\w-]{43}|npm_[A-Za-z0-9]{36})\b/g,
+			// 끝은 \b 가 아니라 (?![\w-]): - 로 끝나는 키(OpenAI·Anthropic 등)도 끝까지 가린다
+			/(?<![\w-])(AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_\w{60,}|glpat-[\w-]{20}|xox[abposr]-[\w-]{10,}|AIza[\w-]{35}|sk-ant-[\w-]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{32,}|[sr]k_(?:live|test)_[A-Za-z0-9]{20,}|SG\.[\w-]{22}\.[\w-]{43}|npm_[A-Za-z0-9]{36}|hf_[A-Za-z]{34}|dop_v1_[a-f0-9]{64}|shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}|SK[0-9a-fA-F]{32})(?![\w-])/g,
 			(m) => push('apikey', m.index!, m[0])
 		);
 	if (on('auth')) {
@@ -142,11 +143,14 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 			push('ipv4', m.index!, m[0]);
 		});
 	if (on('ipv6'))
-		each(/(?<![\w:.])[0-9a-f:]*:[0-9a-f:]*:[0-9a-f:]*(?:%\w+)?(?![\w:])/gi, (m) => {
+		// 끝에 IPv4 가 붙은 꼴(::ffff:10.1.2.3)도 한 주소로 잡는다
+		each(/(?<![\w:.])[0-9a-f:]*:[0-9a-f:]*:[0-9a-f:]*(?:(?<=:)\d{1,3}(?:\.\d{1,3}){3})?(?:%\w+)?(?![\w:]|\.\d)/gi, (m) => {
 			const v = m[0].replace(/%\w+$/, '');
 			const norm = ipv6Norm(v);
 			// 값이 있는 칸이 둘 이상 (1::, ::2 같은 것은 빼고)
 			if (!norm || norm === '::1' || norm === '::' || v.split(':').filter(Boolean).length < 2 || /^2001:db8:/i.test(norm)) return;
+			// 문서용 IPv4 를 품은 것(::ffff:192.0.2.1)은 둔다
+			if (/(?:^|:)(?:127\.0\.0\.1|0\.0\.0\.0|192\.0\.2\.\d+|198\.51\.100\.\d+|203\.0\.113\.\d+)$/.test(v)) return;
 			push('ipv6', m.index!, m[0]);
 		});
 	if (on('mac')) each(/(?<![\w:-])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![\w:-])/gi, (m) => push('mac', m.index!, m[0]));
@@ -219,7 +223,7 @@ function fake(kind: Kind, v: string, n: number): string {
 		case 'jwt':
 			return `<JWT-${n}>`;
 		case 'apikey':
-			return `${/^(AKIA|ASIA|gh[pousr]_|github_pat_|glpat-|xox[abposr]-|AIza|sk-ant-|sk-|[sr]k_(?:live|test)_|SG\.|npm_)/.exec(v)?.[0] ?? ''}<가림-${n}>`;
+			return `${/^(AKIA|ASIA|gh[pousr]_|github_pat_|glpat-|xox[abposr]-|AIza|sk-ant-|sk-proj-|sk-|[sr]k_(?:live|test)_|SG\.|npm_|hf_|dop_v1_|shp(?:at|ca|pa|ss)_|SK)/.exec(v)?.[0] ?? ''}<가림-${n}>`;
 		case 'auth':
 		case 'password':
 		case 'urlcred':

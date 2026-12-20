@@ -1,0 +1,61 @@
+erDiagram
+    direction LR
+    public_account["public.account"] {
+        bigint id PK
+        bigint emp_id FK,UK
+    }
+    public_assignment["public.assignment"] {
+        bigint emp_id PK,FK
+        bigint project_id PK,FK
+    }
+    public_badge["public.badge"] {
+        bigint id PK
+        bigint emp_id FK
+    }
+    public_dept["public.dept"] {
+        bigint id PK
+    }
+    public_emp["public.emp"] {
+        bigint id PK
+        bigint dept_id FK
+        bigint manager_id FK
+    }
+    public_emp_profile["public.emp_profile"] {
+        bigint emp_id PK,FK
+    }
+    public_project["public.project"] {
+        bigint id PK
+    }
+    public_seat["public.seat"] {
+        bigint id PK
+        bigint emp_id FK,UK
+    }
+    public_고객["public.고객"] {
+        bigint 고객번호 PK
+        bigint 담당자 FK
+    }
+    sales_order_item["sales.order_item"] {
+        bigint order_id PK,FK
+        integer line_no PK
+    }
+    sales_orders["sales.orders"] {
+        bigint id PK
+        bigint emp_id FK
+    }
+    sales_shipment["sales.shipment"] {
+        bigint id PK
+        bigint order_id FK
+        integer line_no FK
+    }
+    public_emp |o..o| public_account : "emp_id"
+    public_emp ||--o{ public_assignment : "emp_id"
+    public_project ||--o{ public_assignment : "project_id"
+    public_emp ||..o{ public_badge : "emp_id"
+    public_dept ||..o{ public_emp : "dept_id"
+    public_emp |o..o{ public_emp : "manager_id"
+    public_emp ||--o| public_emp_profile : "emp_id"
+    public_emp ||..o| public_seat : "emp_id"
+    public_emp |o..o{ public_고객 : "담당자"
+    sales_orders ||--o{ sales_order_item : "order_id"
+    public_emp |o..o{ sales_orders : "emp_id"
+    sales_order_item ||..o{ sales_shipment : "order_id, line_no"

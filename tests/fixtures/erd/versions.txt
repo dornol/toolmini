@@ -1,0 +1,3 @@
+postgres (PostgreSQL) 17.12 (Debian 17.12-1.pgdg13+1)
+/usr/sbin/mysqld  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL)
+mermaid 12.4.1

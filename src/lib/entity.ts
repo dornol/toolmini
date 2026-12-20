@@ -9,7 +9,7 @@
  * - Hibernate 가 schema validate 에서 통과하도록 text 류는 columnDefinition, clob·blob 은 @Lob, json 은 @JdbcTypeCode(JSON).
  */
 import type { Column, ForeignKey, Table } from './ddl';
-import { camel, entityName, JAVA_KEYWORDS, javaIdent, KOTLIN_KEYWORDS, kotlinIdent, pascal, snake } from './naming';
+import { camel, entityName, JAVA_KEYWORDS, javaIdent, KOTLIN_KEYWORDS, kotlinIdent, pascal } from './naming';
 
 export type EntityLang = 'kotlin' | 'java';
 export type EntityOptions = {
@@ -29,17 +29,23 @@ export const DEFAULT_ENTITY: EntityOptions = { lang: 'kotlin', jakarta: true, re
 export type GenFile = { name: string; code: string };
 export type EntityResult = { files: GenFile[]; notes: string[]; /** 이 엔티티를 쓰려면 함께 넣을 Spring Boot 설정 */ springProperties: string[] };
 
-/** Spring Boot 기본 이름 규칙(CamelCaseToUnderscoresNamingStrategy): @Table·@Column 에 적은 이름까지 소문자 뒤 대문자(뒤가 소문자)에 _ 를 넣고 소문자로 */
-export function bootPhysicalName(name: string): string {
+/**
+ * Spring Boot 기본 이름 규칙(CamelCaseToUnderscoresNamingStrategy, Hibernate 7 에서는 PhysicalNamingStrategySnakeCaseImpl): @Table·@Column 에
+ * 적은 이름까지 앞뒤가 소문자인 대문자 앞에 _ 를 넣고 소문자로. Hibernate 7(Spring Boot 4)은 숫자도 소문자처럼 본다
+ * (address1Line: 6 → address1line, 7 → address1_line). 마지막 글자 앞에는 넣지 않는다 (userIdX → user_idx)
+ */
+export function bootPhysicalName(name: string, hibernate: 6 | 7 = 7): string {
 	const b = name.replace(/\./g, '_').split('');
-	const lower = (c: string) => c !== c.toUpperCase() && c === c.toLowerCase();
+	const lower = (c: string) => (c !== c.toUpperCase() && c === c.toLowerCase()) || (hibernate === 7 && /\p{Nd}/u.test(c));
 	const upper = (c: string) => c !== c.toLowerCase() && c === c.toUpperCase();
 	for (let i = 1; i < b.length - 1; i++) if (lower(b[i - 1]) && upper(b[i]) && lower(b[i + 1])) b.splice(i++, 0, '_');
 	return b.join('').toLowerCase();
 }
+/** Spring Boot 3(Hibernate 6)·4(Hibernate 7) 어느 쪽 기본 이름 규칙으로든 DB 이름(대소문자 무시)과 달라지는지 */
+const bootRenames = (name: string, db: string) => bootPhysicalName(name, 6) !== db.toLowerCase() || bootPhysicalName(name, 7) !== db.toLowerCase();
 export const STANDARD_NAMING = 'spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl';
 /** 기본 이름 규칙을 거치면 DB 이름과 달라지는 이름 (InvoiceId → invoice_id). 대소문자만 다른 것은 DB 가 맞춰 준다 */
-const renamedByBoot = (n: string) => bootPhysicalName(n) !== n.toLowerCase();
+const renamedByBoot = (n: string) => bootRenames(n, n);
 
 type Mapped = {
 	kt: string;
@@ -192,7 +198,7 @@ export function generateEntities(tables: Table[], o: EntityOptions = DEFAULT_ENT
 	if (renamed.length) {
 		o = { ...o, columnNames: true };
 		springProperties.push(STANDARD_NAMING);
-		const ex = [...new Set(renamed)].slice(0, 3).map((n) => `${n} → ${bootPhysicalName(n)}`);
+		const ex = [...new Set(renamed)].slice(0, 3).map((n) => `${n} → ${bootPhysicalName(n) !== n.toLowerCase() ? bootPhysicalName(n) : bootPhysicalName(n, 6)}`);
 		notes.push(`DB 이름(${ex.join(', ')})은 Spring Boot 기본 이름 규칙이 @Table·@Column 에 적은 이름까지 바꿔 맞지 않습니다. 모든 이름을 적었으니 application.properties 에 ${STANDARD_NAMING} 를 넣으세요`);
 	}
 	for (const t of tables) files.push(...entityFiles(t, tables, names, o, notes));
@@ -358,7 +364,8 @@ function columnProp(c: Column, t: Table, entity: string, enums: EnumDef[], ctx: 
 		body = true;
 	}
 
-	if (o.columnNames || snake(field) !== c.name.toLowerCase() || sqlName(c.name) !== c.name) colArgs.unshift(`name = ${q(sqlName(c.name))}`);
+	// 필드 이름을 Spring Boot 3·4 의 기본 규칙으로 바꾼 것이 컬럼 이름과 다르면 이름을 적는다 (userIdX → user_idx 라 user_id_x 와 다르다)
+	if (o.columnNames || bootRenames(field, c.name) || sqlName(c.name) !== c.name) colArgs.unshift(`name = ${q(sqlName(c.name))}`);
 	if (c.notNull && !c.pk) colArgs.push('nullable = false');
 	if (c.unique && !c.pk) colArgs.push('unique = true');
 	if (m.length) colArgs.push(`length = ${m.length}`);

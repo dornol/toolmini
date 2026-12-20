@@ -1,0 +1,73 @@
+erDiagram
+    direction LR
+    public_account["public.account"] {
+        col id PK
+        col emp_id FK,UK "null"
+        col login
+    }
+    public_assignment["public.assignment"] {
+        col emp_id PK,FK
+        col project_id PK,FK
+        col role "null"
+    }
+    public_badge["public.badge"] {
+        col id PK
+        col emp_id FK
+        col kind
+    }
+    public_dept["public.dept (부서 본부 포함)"] {
+        col id PK
+        col name
+    }
+    public_emp["public.emp"] {
+        col id PK
+        col dept_id FK
+        col manager_id FK "null"
+        col email UK
+        col salary "연봉 (원)"
+        col hired_at "null"
+    }
+    public_emp_profile["public.emp_profile"] {
+        col emp_id PK,FK
+        col bio "null"
+    }
+    public_project["public.project"] {
+        col id PK
+        col title "null"
+    }
+    public_seat["public.seat"] {
+        col id PK
+        col emp_id FK,UK
+    }
+    public_고객["public.고객"] {
+        col 고객번호 PK
+        col 담당자 FK "null"
+        col 이름
+    }
+    sales_order_item["sales.order_item"] {
+        col order_id PK,FK
+        col line_no PK
+        col qty
+    }
+    sales_orders["sales.orders"] {
+        col id PK
+        col order
+        col emp_id FK "null"
+    }
+    sales_shipment["sales.shipment"] {
+        col id PK
+        col order_id FK
+        col line_no FK
+    }
+    public_emp |o..o| public_account : "emp_id"
+    public_emp ||--o{ public_assignment : "emp_id"
+    public_project ||--o{ public_assignment : "project_id"
+    public_emp ||..o{ public_badge : "emp_id"
+    public_dept ||..o{ public_emp : "dept_id"
+    public_emp |o..o{ public_emp : "manager_id"
+    public_emp ||--o| public_emp_profile : "emp_id"
+    public_emp ||..o| public_seat : "emp_id"
+    public_emp |o..o{ public_고객 : "담당자"
+    sales_orders ||--o{ sales_order_item : "order_id"
+    public_emp |o..o{ sales_orders : "emp_id"
+    sales_order_item ||..o{ sales_shipment : "order_id, line_no"

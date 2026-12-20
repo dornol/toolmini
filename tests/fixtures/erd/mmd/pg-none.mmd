@@ -1,0 +1,37 @@
+erDiagram
+    public_account["public.account"] {
+    }
+    public_assignment["public.assignment"] {
+    }
+    public_badge["public.badge"] {
+    }
+    public_dept["public.dept"] {
+    }
+    public_emp["public.emp"] {
+    }
+    public_emp_profile["public.emp_profile"] {
+    }
+    public_project["public.project"] {
+    }
+    public_seat["public.seat"] {
+    }
+    public_고객["public.고객"] {
+    }
+    sales_order_item["sales.order_item"] {
+    }
+    sales_orders["sales.orders"] {
+    }
+    sales_shipment["sales.shipment"] {
+    }
+    public_emp |o..o| public_account : "emp_id"
+    public_emp ||--o{ public_assignment : "emp_id"
+    public_project ||--o{ public_assignment : "project_id"
+    public_emp ||..o{ public_badge : "emp_id"
+    public_dept ||..o{ public_emp : "dept_id"
+    public_emp |o..o{ public_emp : "manager_id"
+    public_emp ||--o| public_emp_profile : "emp_id"
+    public_emp ||..o| public_seat : "emp_id"
+    public_emp |o..o{ public_고객 : "담당자"
+    sales_orders ||--o{ sales_order_item : "order_id"
+    public_emp |o..o{ sales_orders : "emp_id"
+    sales_order_item ||..o{ sales_shipment : "order_id, line_no"

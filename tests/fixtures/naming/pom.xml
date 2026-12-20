@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ref.java 가 쓰는 hibernate-core 를 받으려고만 쓰는 pom (Spring Boot 4.0 이 쓰는 Hibernate 7) -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>t</groupId><artifactId>naming-ref</artifactId><version>1</version>
+  <dependencies>
+    <dependency><groupId>org.hibernate.orm</groupId><artifactId>hibernate-core</artifactId><version>7.1.10.Final</version></dependency>
+  </dependencies>
+</project>

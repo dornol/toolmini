@@ -1,0 +1,200 @@
+{
+ "java": {
+  "_": [
+   true,
+   false
+  ],
+  "assert": [
+   true,
+   false
+  ],
+  "class": [
+   true,
+   false
+  ],
+  "const": [
+   true,
+   false
+  ],
+  "enum": [
+   true,
+   false
+  ],
+  "exports": [
+   false,
+   true
+  ],
+  "goto": [
+   true,
+   false
+  ],
+  "module": [
+   false,
+   true
+  ],
+  "non-sealed": [
+   false,
+   false
+  ],
+  "null": [
+   true,
+   false
+  ],
+  "open": [
+   false,
+   true
+  ],
+  "permits": [
+   false,
+   true
+  ],
+  "record": [
+   false,
+   true
+  ],
+  "sealed": [
+   false,
+   true
+  ],
+  "strictfp": [
+   true,
+   false
+  ],
+  "true": [
+   true,
+   false
+  ],
+  "value": [
+   false,
+   true
+  ],
+  "var": [
+   false,
+   true
+  ],
+  "when": [
+   false,
+   true
+  ],
+  "yield": [
+   false,
+   true
+  ]
+ },
+ "javaKeywords": [
+  "abstract",
+  "assert",
+  "boolean",
+  "break",
+  "byte",
+  "case",
+  "catch",
+  "char",
+  "class",
+  "const",
+  "continue",
+  "default",
+  "do",
+  "double",
+  "else",
+  "enum",
+  "extends",
+  "final",
+  "finally",
+  "float",
+  "for",
+  "goto",
+  "if",
+  "implements",
+  "import",
+  "instanceof",
+  "int",
+  "interface",
+  "long",
+  "native",
+  "new",
+  "package",
+  "private",
+  "protected",
+  "public",
+  "return",
+  "short",
+  "static",
+  "strictfp",
+  "super",
+  "switch",
+  "synchronized",
+  "this",
+  "throw",
+  "throws",
+  "transient",
+  "try",
+  "void",
+  "volatile",
+  "while",
+  "true",
+  "false",
+  "null",
+  "_"
+ ],
+ "physical": {
+  "URLValue": "urlvalue",
+  "a1B2c3": "a1_b2c3",
+  "aB": "ab",
+  "abcD": "abcd",
+  "address1Line": "address1_line",
+  "apiKey2": "api_key2",
+  "createdAt": "created_at",
+  "getHTTPResponse": "gethttpresponse",
+  "html5Ok": "html5_ok",
+  "httpStatus": "http_status",
+  "id": "id",
+  "ipV4Addr": "ip_v4_addr",
+  "isActive": "is_active",
+  "line2": "line2",
+  "myURL": "myurl",
+  "myUrl": "my_url",
+  "oauth2ClientId": "oauth2_client_id",
+  "orderNo": "order_no",
+  "priceKrw": "price_krw",
+  "s3Bucket": "s3_bucket",
+  "sku9": "sku9",
+  "twoFactorA": "two_factora",
+  "userId": "user_id",
+  "userIdX": "user_idx",
+  "userName": "user_name",
+  "v2Api": "v2_api",
+  "x": "x",
+  "xYZ": "xyz"
+ },
+ "physical6": {
+  "URLValue": "urlvalue",
+  "a1B2c3": "a1b2c3",
+  "aB": "ab",
+  "abcD": "abcd",
+  "address1Line": "address1line",
+  "apiKey2": "api_key2",
+  "createdAt": "created_at",
+  "getHTTPResponse": "gethttpresponse",
+  "html5Ok": "html5ok",
+  "httpStatus": "http_status",
+  "id": "id",
+  "ipV4Addr": "ipv4addr",
+  "isActive": "is_active",
+  "line2": "line2",
+  "myURL": "myurl",
+  "myUrl": "my_url",
+  "oauth2ClientId": "oauth2client_id",
+  "orderNo": "order_no",
+  "priceKrw": "price_krw",
+  "s3Bucket": "s3bucket",
+  "sku9": "sku9",
+  "twoFactorA": "two_factora",
+  "userId": "user_id",
+  "userIdX": "user_idx",
+  "userName": "user_name",
+  "v2Api": "v2api",
+  "x": "x",
+  "xYZ": "xyz"
+ }
+}

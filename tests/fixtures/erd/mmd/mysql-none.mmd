@@ -1,0 +1,37 @@
+erDiagram
+    account {
+    }
+    assignment {
+    }
+    badge {
+    }
+    dept {
+    }
+    emp {
+    }
+    emp_profile {
+    }
+    order_item {
+    }
+    orders {
+    }
+    project {
+    }
+    seat {
+    }
+    shipment {
+    }
+    고객 {
+    }
+    emp |o..o| account : "emp_id"
+    emp ||--o{ assignment : "emp_id"
+    project ||--o{ assignment : "project_id"
+    emp ||..o{ badge : "emp_id"
+    dept ||..o{ emp : "dept_id"
+    emp |o..o{ emp : "manager_id"
+    emp ||--o| emp_profile : "emp_id"
+    orders ||--o{ order_item : "order_id"
+    emp |o..o{ orders : "emp_id"
+    emp ||..o| seat : "emp_id"
+    order_item ||..o{ shipment : "order_id, line_no"
+    emp |o..o{ 고객 : "담당자"

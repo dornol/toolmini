@@ -602,7 +602,8 @@ export async function parseMinidump(src: Source): Promise<Dump> {
 	if (st) {
 		d.crashStackThread = st.id;
 		d.crashStack = await walkStack(src, d, st, d.exception?.ctx);
-		if (d.exception && d.crashStack[0]) d.crashStack[0].addr = d.exception.address;
+		// 예외 주소가 0 인 것(STATUS_INVALID_PARAMETER 같은 소프트웨어 예외)은 문맥의 IP 를 그대로 둔다
+		if (d.exception && d.crashStack[0] && d.exception.address) d.crashStack[0].addr = d.exception.address;
 	}
 	// 스레드 표의 "첫 앱 코드" (스레드가 아주 많으면 앞 256개만)
 	for (const t of d.threads.slice(0, 256)) {
@@ -627,6 +628,23 @@ export async function readMemory(src: Source, d: Dump, addr: bigint, len: number
 			return src.read(r.rva + off, n);
 		}
 	}
+}
+
+/** 이어진 메모리 범위 여러 개에 걸친 영역을 읽는다 (중간에 빠진 곳이 있으면 거기까지) */
+async function readSpan(src: Source, d: Dump, addr: bigint, len: number): Promise<Uint8Array> {
+	const parts: Uint8Array[] = [];
+	let got = 0;
+	while (got < len) {
+		const b = await readMemory(src, d, addr + BigInt(got), len - got);
+		if (!b?.length) break;
+		parts.push(b);
+		got += b.length;
+	}
+	if (parts.length === 1) return parts[0];
+	const out = new Uint8Array(got);
+	let o = 0;
+	for (const p of parts) out.set(p, o), (o += p.length);
+	return out;
 }
 
 async function readCString(src: Source, d: Dump, addr: bigint, max = 512): Promise<string | undefined> {
@@ -702,8 +720,10 @@ export async function walkStack(src: Source, d: Dump, t: Thread, ctx?: Regs, max
 	ctx ??= t.ctx;
 	if (!ctx) return [];
 	const frames: Frame[] = [{ addr: ctx.ip, how: 'ip', sp: ctx.sp }];
-	if (!t.stackSize || !t.stackRva) return frames;
-	const mem = await src.read(t.stackRva, Math.min(t.stackSize, 4 << 20));
+	if (!t.stackSize) return frames;
+	// 전체 덤프(Memory64List)는 스레드 목록의 스택 Rva 가 0 이고 스택은 메모리 목록에만 있다
+	const mem = t.stackRva ? await src.read(t.stackRva, Math.min(t.stackSize, 4 << 20)) : await readSpan(src, d, t.stackStart, Math.min(t.stackSize, 4 << 20));
+	if (!mem.length) return frames;
 	const ptr = BigInt(d.ptr);
 	const lo = t.stackStart;
 	const hi = t.stackStart + BigInt(mem.length);

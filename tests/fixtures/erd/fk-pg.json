@@ -1,0 +1,98 @@
+[
+    {
+        "child": "public.account",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": false,
+        "unique": true
+    },
+    {
+        "child": "public.assignment",
+        "cols": "emp_id",
+        "identifying": true,
+        "parent": "public.emp",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "public.assignment",
+        "cols": "project_id",
+        "identifying": true,
+        "parent": "public.project",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "public.badge",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "public.emp",
+        "cols": "dept_id",
+        "identifying": false,
+        "parent": "public.dept",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "public.emp",
+        "cols": "manager_id",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": false,
+        "unique": false
+    },
+    {
+        "child": "public.emp_profile",
+        "cols": "emp_id",
+        "identifying": true,
+        "parent": "public.emp",
+        "required": true,
+        "unique": true
+    },
+    {
+        "child": "public.seat",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": true,
+        "unique": true
+    },
+    {
+        "child": "public.\uace0\uac1d",
+        "cols": "\ub2f4\ub2f9\uc790",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": false,
+        "unique": false
+    },
+    {
+        "child": "sales.order_item",
+        "cols": "order_id",
+        "identifying": true,
+        "parent": "sales.orders",
+        "required": true,
+        "unique": false
+    },
+    {
+        "child": "sales.orders",
+        "cols": "emp_id",
+        "identifying": false,
+        "parent": "public.emp",
+        "required": false,
+        "unique": false
+    },
+    {
+        "child": "sales.shipment",
+        "cols": "line_no,order_id",
+        "identifying": false,
+        "parent": "sales.order_item",
+        "required": true,
+        "unique": false
+    }
+]

@@ -29,8 +29,8 @@ export function camel(s: string): string {
 	return safeStart(w[0] + w.slice(1).map(cap).join(''));
 }
 
-/** Go 의 관례: ID·URL 같은 약어는 모두 대문자 */
-const INITIALISMS = new Set(['id', 'url', 'uri', 'api', 'http', 'https', 'json', 'xml', 'html', 'sql', 'ip', 'uuid', 'ui', 'cpu', 'ttl', 'tls', 'ssh', 'dns', 'tcp', 'udp', 'jwt', 'os', 'db', 'ascii', 'utf8', 'eof', 'acl', 'rpc', 'sla', 'smtp', 'vm', 'xss', 'csrf', 'cidr']);
+/** Go 의 관례: ID·URL 같은 약어는 모두 대문자. staticcheck(ST1003) 2025.1.1 의 기본 목록 전부와 jwt·os·csrf·cidr */
+const INITIALISMS = new Set(['acl', 'amqp', 'api', 'ascii', 'cpu', 'css', 'db', 'dns', 'eof', 'gid', 'guid', 'html', 'http', 'https', 'id', 'ip', 'json', 'qps', 'ram', 'rpc', 'rtp', 'sip', 'sla', 'smtp', 'sql', 'ssh', 'tcp', 'tls', 'ts', 'ttl', 'udp', 'ui', 'uid', 'uri', 'url', 'utf8', 'uuid', 'vm', 'xml', 'xmpp', 'xsrf', 'xss', 'jwt', 'os', 'csrf', 'cidr']);
 export function goName(s: string): string {
 	const w = words(s);
 	if (!w.length) return 'Value';
@@ -38,9 +38,19 @@ export function goName(s: string): string {
 	return /^[0-9]/.test(out) ? 'X' + out : out;
 }
 
-const IRREGULAR: Record<string, string> = { people: 'person', children: 'child', men: 'man', women: 'woman', mice: 'mouse', geese: 'goose', feet: 'foot', teeth: 'tooth', indices: 'index', matrices: 'matrix', vertices: 'vertex', criteria: 'criterion', analyses: 'analysis', statuses: 'status', aliases: 'alias' };
+const IRREGULAR: Record<string, string> = {
+	people: 'person', children: 'child', men: 'man', women: 'woman', mice: 'mouse', geese: 'goose', feet: 'foot', teeth: 'tooth', oxen: 'ox', quizzes: 'quiz',
+	indices: 'index', matrices: 'matrix', vertices: 'vertex', criteria: 'criterion', statuses: 'status',
+	analyses: 'analysis', axes: 'axis', crises: 'crisis', theses: 'thesis', diagnoses: 'diagnosis', synopses: 'synopsis', hypotheses: 'hypothesis', parentheses: 'parenthesis',
+	aliases: 'alias', gases: 'gas', canvases: 'canvas', biases: 'bias', atlases: 'atlas',
+	halves: 'half', knives: 'knife', wives: 'wife', lives: 'life', leaves: 'leaf', wolves: 'wolf', shelves: 'shelf', selves: 'self', thieves: 'thief', loaves: 'loaf', calves: 'calf',
+	heroes: 'hero', potatoes: 'potato', tomatoes: 'tomato', echoes: 'echo', vetoes: 'veto', torpedoes: 'torpedo'
+};
 /** 셀 수 없거나 단수·복수가 같은 낱말 */
-const SAME = new Set(['data', 'news', 'series', 'species', 'info', 'information', 'metadata', 'media', 'equipment', 'feedback', 'settings', 'status', 'analysis', 'address', 'access', 'process', 'class', 'business', 'canvas', 'bus', 'gas', 'alias', 'corpus', 'campus', 'virus', 'bonus', 'census', 'plus', 'chassis', 'axis', 'basis', 'thesis', 'crisis']);
+const SAME = new Set(['data', 'news', 'series', 'species', 'info', 'information', 'metadata', 'media', 'equipment', 'feedback', 'settings', 'status', 'analysis', 'address', 'access', 'process', 'class', 'business', 'canvas', 'gas', 'alias', 'chassis', 'axis', 'basis', 'thesis', 'crisis']);
+/** -us 로 끝나는 단수 (나머지 -us 는 menus·skus 처럼 복수로 본다). -ous·-ius·-eus 는 늘 단수 */
+const US_SINGULAR = new Set(['bus', 'plus', 'minus', 'onus', 'opus', 'corpus', 'campus', 'virus', 'bonus', 'census', 'cactus', 'focus', 'nexus', 'consensus', 'prospectus', 'syllabus', 'apparatus', 'octopus', 'fungus', 'chorus', 'lotus', 'abacus', 'exodus', 'sinus', 'thesaurus', 'circus', 'citrus', 'walrus', 'hiatus', 'impetus', 'platypus', 'uterus', 'stimulus', 'surplus', 'bogus', 'versus', 'stylus']);
+const usSingular = (w: string) => US_SINGULAR.has(w) || /(ous|ius|eus)$/.test(w);
 
 /** -ie 로 끝나는 낱말 (movies → movie, categories → category 와 다르게) */
 const IE_WORDS = new Set(['movies', 'cookies', 'zombies', 'rookies', 'calories', 'pies', 'ties', 'lies', 'selfies', 'genies', 'prairies', 'aunties', 'goalies', 'hoodies', 'freebies', 'newbies', 'techies', 'smoothies']);
@@ -54,11 +64,12 @@ export function singular(word: string): string {
 	const keepCase = (s: string) => (last[0] === last[0].toUpperCase() ? cap(s) : s);
 	let one: string;
 	if (IRREGULAR[lower]) one = IRREGULAR[lower];
-	else if (SAME.has(lower) || lower.length < 3) one = lower;
+	// 모음 없는 약어(sms·gps·dns)도 그대로
+	else if (SAME.has(lower) || usSingular(lower) || lower.length < 3 || !/[aeiouy]/.test(lower)) one = lower;
 	else if (IE_WORDS.has(lower)) one = lower.slice(0, -1);
 	else if (/ies$/.test(lower) && lower.length > 4) one = lower.slice(0, -3) + 'y';
-	else if (/(ss|x|z|ch|sh|us)es$/.test(lower)) one = lower.slice(0, -2);
-	else if (/[^su]s$/.test(lower) && !/(ss|is)$/.test(lower)) one = lower.slice(0, -1);
+	else if (/(ss|x|z|ch|sh)es$/.test(lower) || (/uses$/.test(lower) && US_SINGULAR.has(lower.slice(0, -2)))) one = lower.slice(0, -2);
+	else if (/[^s]s$/.test(lower) && !/(ss|is)$/.test(lower)) one = lower.slice(0, -1);
 	else one = lower;
 	return head + keepCase(one);
 }
@@ -72,16 +83,10 @@ export function entityName(table: string): string {
 	return pascal(w.join('_'));
 }
 
-/** camelCase → snake_case (Spring 의 기본 이름 규칙 CamelCaseToUnderscoresNamingStrategy 와 같은 결과) */
-export function snake(s: string): string {
-	return s
-		.replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-		.replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
-		.toLowerCase();
-}
-
+/** Kotlin 의 하드 키워드: 생성자 프로퍼티 이름으로 못 쓰는 말 (Kotlin 2.5 컴파일러로 확인. open·data·value 같은 소프트 키워드는 쓸 수 있다) */
 export const KOTLIN_KEYWORDS = new Set(['as', 'break', 'class', 'continue', 'do', 'else', 'false', 'for', 'fun', 'if', 'in', 'interface', 'is', 'null', 'object', 'package', 'return', 'super', 'this', 'throw', 'true', 'try', 'typealias', 'typeof', 'val', 'var', 'when', 'while']);
-export const JAVA_KEYWORDS = new Set(['abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null', 'var', 'record', 'yield', 'sealed', 'permits', '_']);
+/** Java 예약어와 리터럴 (javax.lang.model.SourceVersion.isKeyword). var·record·yield·sealed·permits 는 문맥 키워드라 필드·변수 이름으로 쓸 수 있다 */
+export const JAVA_KEYWORDS = new Set(['abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private', 'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null', '_']);
 
 /** 언어의 예약어와 겹치면 쓸 수 있는 이름으로 (Kotlin 은 `백틱`, Java 는 뒤에 _) */
 export function kotlinIdent(name: string): string {

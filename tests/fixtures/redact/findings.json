@@ -1,0 +1,337 @@
+{
+ "python": {
+  "cards": {
+   "4111111111111111": true,
+   "4111111111111112": false,
+   "5500000000000004": true,
+   "378282246310005": true,
+   "6011111111111117": true,
+   "3530111333300000": true,
+   "4222222222222": true,
+   "79927398713": true,
+   "1234567812345670": true,
+   "0000000000000000": true
+  },
+  "ipv6": {
+   "2406:da12:1:2::3": true,
+   "fe80::1%eth0": true,
+   "::ffff:192.0.2.1": true,
+   "2001:db8::1": true,
+   "1::": true,
+   "::2": true,
+   "fe80:0:0:0:0:0:0:1": true,
+   "12:34:56": false,
+   "a:b:c:d:e:f:1:2": true,
+   "2406:da12::ab::1": false,
+   "gggg::1": false,
+   "1:2:3:4:5:6:7:8:9": false
+  }
+ },
+ "orig": {
+  "gitleaks": [
+   [
+    ".env",
+    1,
+    14,
+    53,
+    "github-pat"
+   ],
+   [
+    ".env",
+    2,
+    15,
+    40,
+    "gitlab-pat"
+   ],
+   [
+    ".env",
+    3,
+    18,
+    73,
+    "slack-bot-token"
+   ],
+   [
+    ".env",
+    4,
+    17,
+    55,
+    "gcp-api-key"
+   ],
+   [
+    ".env",
+    5,
+    2,
+    128,
+    "generic-api-key"
+   ],
+   [
+    ".env",
+    6,
+    20,
+    127,
+    "anthropic-api-key"
+   ],
+   [
+    ".env",
+    7,
+    20,
+    51,
+    "stripe-access-token"
+   ],
+   [
+    ".env",
+    8,
+    19,
+    87,
+    "sendgrid-api-token"
+   ],
+   [
+    ".env",
+    9,
+    12,
+    51,
+    "npm-access-token"
+   ],
+   [
+    ".env",
+    10,
+    11,
+    47,
+    "huggingface-access-token"
+   ],
+   [
+    ".env",
+    11,
+    17,
+    50,
+    "twilio-api-key"
+   ],
+   [
+    ".env",
+    12,
+    21,
+    91,
+    "digitalocean-pat"
+   ],
+   [
+    ".env",
+    13,
+    23,
+    60,
+    "shopify-access-token"
+   ],
+   [
+    ".env",
+    14,
+    9,
+    101,
+    "github-fine-grained-pat"
+   ],
+   [
+    "app.log",
+    2,
+    34,
+    160,
+    "jwt"
+   ],
+   [
+    "app.log",
+    5,
+    92,
+    125,
+    "twilio-api-key"
+   ],
+   [
+    "app.log",
+    5,
+    212,
+    249,
+    "shopify-access-token"
+   ],
+   [
+    "application.yml",
+    16,
+    8,
+    39,
+    "generic-api-key"
+   ],
+   [
+    "application.yml",
+    17,
+    8,
+    59,
+    "generic-api-key"
+   ],
+   [
+    "config.json",
+    2,
+    15,
+    54,
+    "gcp-api-key"
+   ],
+   [
+    "config.json",
+    3,
+    5,
+    53,
+    "generic-api-key"
+   ],
+   [
+    "config.json",
+    5,
+    22,
+    61,
+    "github-pat"
+   ],
+   [
+    "id_rsa",
+    1,
+    1,
+    30,
+    "private-key"
+   ]
+  ],
+  "detect-secrets": [
+   [
+    ".env",
+    1,
+    "GitHub Token"
+   ],
+   [
+    ".env",
+    2,
+    "GitLab Token"
+   ],
+   [
+    ".env",
+    8,
+    "SendGrid API Key"
+   ],
+   [
+    ".env",
+    11,
+    "Twilio API Key"
+   ],
+   [
+    "app.log",
+    1,
+    "Basic Auth Credentials"
+   ],
+   [
+    "app.log",
+    2,
+    "JSON Web Token"
+   ],
+   [
+    "app.log",
+    5,
+    "Twilio API Key"
+   ],
+   [
+    "application.yml",
+    5,
+    "Secret Keyword"
+   ],
+   [
+    "application.yml",
+    12,
+    "Hex High Entropy String"
+   ],
+   [
+    "application.yml",
+    12,
+    "Secret Keyword"
+   ],
+   [
+    "application.yml",
+    16,
+    "AWS Access Key"
+   ],
+   [
+    "application.yml",
+    17,
+    "Base64 High Entropy String"
+   ],
+   [
+    "config.json",
+    2,
+    "Secret Keyword"
+   ],
+   [
+    "config.json",
+    3,
+    "Hex High Entropy String"
+   ],
+   [
+    "config.json",
+    3,
+    "Secret Keyword"
+   ],
+   [
+    "config.json",
+    5,
+    "Base64 High Entropy String"
+   ],
+   [
+    "config.json",
+    5,
+    "GitHub Token"
+   ],
+   [
+    "config.json",
+    6,
+    "Secret Keyword"
+   ],
+   [
+    "id_rsa",
+    1,
+    "Private Key"
+   ]
+  ]
+ },
+ "masked": {
+  "gitleaks": [],
+  "detect-secrets": [
+   [
+    ".env",
+    4,
+    "Secret Keyword"
+   ],
+   [
+    ".env",
+    5,
+    "Secret Keyword"
+   ],
+   [
+    ".env",
+    6,
+    "Secret Keyword"
+   ],
+   [
+    ".env",
+    7,
+    "Secret Keyword"
+   ],
+   [
+    ".env",
+    8,
+    "Secret Keyword"
+   ],
+   [
+    ".env",
+    11,
+    "Secret Keyword"
+   ],
+   [
+    "config.json",
+    2,
+    "Secret Keyword"
+   ],
+   [
+    "id_rsa",
+    1,
+    "Private Key"
+   ]
+  ]
+ }
+}

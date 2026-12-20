@@ -1,0 +1,73 @@
+erDiagram
+    direction LR
+    account {
+        col id PK
+        col emp_id FK,UK "null"
+        col login
+    }
+    assignment {
+        col emp_id PK,FK
+        col project_id PK,FK
+        col role "null"
+    }
+    badge {
+        col id PK
+        col emp_id FK
+        col kind
+    }
+    dept["dept (부서 본부 포함)"] {
+        col id PK
+        col name
+    }
+    emp {
+        col id PK
+        col dept_id FK
+        col manager_id FK "null"
+        col email UK
+        col salary "연봉 (원)"
+        col hired_at "null"
+    }
+    emp_profile {
+        col emp_id PK,FK
+        col bio "null"
+    }
+    order_item {
+        col order_id PK,FK
+        col line_no PK
+        col qty
+    }
+    orders {
+        col id PK
+        col order
+        col emp_id FK "null"
+    }
+    project {
+        col id PK
+        col title "null"
+    }
+    seat {
+        col id PK
+        col emp_id FK,UK
+    }
+    shipment {
+        col id PK
+        col order_id FK
+        col line_no FK
+    }
+    고객 {
+        col 고객번호 PK
+        col 담당자 FK "null"
+        col 이름
+    }
+    emp |o..o| account : "emp_id"
+    emp ||--o{ assignment : "emp_id"
+    project ||--o{ assignment : "project_id"
+    emp ||..o{ badge : "emp_id"
+    dept ||..o{ emp : "dept_id"
+    emp |o..o{ emp : "manager_id"
+    emp ||--o| emp_profile : "emp_id"
+    orders ||--o{ order_item : "order_id"
+    emp |o..o{ orders : "emp_id"
+    emp ||..o| seat : "emp_id"
+    order_item ||..o{ shipment : "order_id, line_no"
+    emp |o..o{ 고객 : "담당자"
