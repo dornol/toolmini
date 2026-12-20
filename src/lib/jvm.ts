@@ -228,11 +228,11 @@ export function ergonomics(e: Ergo): ErgoResult {
 			notes.push(`기본 비율(25%)이면 compressed oops 를 지키려고 힙을 ${fmtMem(coop)} 로 줄입니다`);
 		}
 	}
-	// 정렬: 2MiB, G1 은 영역 크기 (힙/2048 을 2의 거듭제곱으로 내림, 1~32MiB)
+	// 정렬: 2MiB, G1 은 영역 크기 (힙/2048 을 1~32MiB 로 자르고 2의 거듭제곱으로 올림: HotSpot round_up_power_of_2, 실측 확인)
 	let align = 2 * Mi;
 	if (gc === 'G1') {
-		let region = Math.max(reasonableMax / 2048, Mi);
-		region = 2 ** Math.floor(Math.log2(region));
+		let region = Math.min(Math.max(reasonableMax / 2048, Mi), 32 * Mi);
+		region = 2 ** Math.ceil(Math.log2(region));
 		region = Math.min(Math.max(region, Mi), 32 * Mi);
 		align = Math.max(align, region);
 	}

@@ -1,0 +1,1041 @@
+{
+ "versions": {
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "bcrypt": "4.3.0",
+  "argon2": "25.1.0",
+  "htpasswd": "Version: 2.4.72-1~deb13u1",
+  "libxcrypt": "Version: 1:4.4.38-1"
+ },
+ "cases": [
+  {
+   "algo": "md5crypt",
+   "password": "password",
+   "hash": "$1$saltSALT$LleoMf/aZhN0x40MTz7v5.",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "password",
+   "hash": "$apr1$saltSALT$G31S4Dn51jQfG/OkZFZuv.",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "password",
+   "hash": "$5$saltSALT$s9ViC5xA/dYwyCUMBCc15YtCeAr8sTEjzDN0BLR3Uu1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "password",
+   "hash": "$6$saltSALT$wHU3cShdmYK.cqsC/ub0laAN/cdpQjAbhoD0zIxsoi0H4K7muNQDNdDrnrqnr7f.XVqcTyaA9OLatkt8Kd2NG1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "password",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$H63QSNUfgCNHOTAJE3YeJSw1BXHGtOJASQniMlOPiSA",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "password",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "password",
+   "hash": "$6$rounds=5000$explicit$CMAGO3ahryQnPxa6aFcNX6NJiLMd9usHxAf344iWw0ZoD69d.EVQXKg.ZM/gtFbDuhmhK30i4EDz4dV/XCmBV1",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "password",
+   "hash": "$6$a$cDF29/4rxkZzke7MDbxA5QugGKNXjz8kkJgmZT.KmMruKzBbS9DbFa09GnKP6G5OyNipfZwCBHbrAJRPb5aAR1",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "password",
+   "hash": "$2y$05$fjiAjtHQvM9k3uOjFsNSVOasMn0B674EvxJRsKUgsJbuhhg4zAGUW",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "password",
+   "hash": "$apr1$nQUePF/L$AWTQb9LIsvZSNY4KqHgk0/",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "password",
+   "hash": "{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "password",
+   "hash": "$2b$04$S1ybX.u/IIlN6S5f6aw.LeXPqS1hq5BSvSwbLU6Nz1YRwaqgilICy",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "password",
+   "hash": "$2a$04$CKI5NPDtXa90d5av4z3p6.Vr3qF0EhGnVpwm4bNipbwuYXHUjfZ9W",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "password",
+   "hash": "$2y$04$nZ8XL8WommZX6XD/T0/d5uwDECSmSzfzKpVqAhAWs1S/iHx4GF9py",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "password",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$6T3KGISusxAtdnNYbK+/iHegvOwye47vJyKFleJuGXw",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "password",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$Kf+2wKh1Twrrag6lJjIcGxHbzTYIawIwsG9bdH0Y33A",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "password",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$AxAuwlcJl5m5tHJnUnFWC0suxZg5PeB+E4g+Cx4Fl6Y",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "password",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$1rRJoKHJM2mCUUX7Mgzsyg$4IZM5YQjJ0zEvXjZTsp4av1mMXOapfw9Py1eLOiq9S0",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "password",
+   "hash": "$scrypt$ln=10,r=8,p=1$qzXGOKfU2tsboxRirHXOmQ$Ms7CmuQAikSUdjD2V5mYzgGeiXlEXYjQBPIfevPiVTk",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "password",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$s5clm7hcwJ3M8fyMB/UHiYEOQQamNSi3xbjoYqoel30=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "password",
+   "hash": "pbkdf2_sha256$600000$pVOLOquiKdhB$PKrj6W9c6weT95evUZ6B+f8GUa9TGBjnWSTVfDj3EIE=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "password",
+   "hash": "{SHA}W6ph5Mm5Pz8GgiULbPgzG37mj9g=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "password",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$HOzGCikjA8MMi9qWgPSsy6QNMCWB9Wf2Eci9YW41aAE",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "md5crypt",
+   "password": "",
+   "hash": "$1$saltSALT$t6Bl8zoUZW3vgPaTPH0CX0",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "",
+   "hash": "$apr1$saltSALT$hbZ8QQy0/1Fqlawoc3eYJ0",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$iZoaP/vTFrXxD9ZS4UbQ7ZgglDvuHQ6bkduDvslXw9B",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "",
+   "hash": "$6$rounds=5000$explicit$HTr.TDFLqcdLr6btLjTdcHF.Sv22DJT40I9IXZhpgWjqkbkmSVDrKQ8EJATDfbOauOGaDV8kmFeqkU582yVDW0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "",
+   "hash": "$6$a$Z6IPkDduHdwavesVY2NFMpOHkigshxPYdhfLg0D3A7/XFQcso9RV2E8qczyJ2su.dj6RRLaTpvgwN1rZfK0I9.",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "",
+   "hash": "$2y$05$T5EtkzvmZX4e4z4NZ0YGzuy6vBDaYYf3jt.xJGNgofszbsYr0GGmK",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "",
+   "hash": "$apr1$InckLrqR$bvMtXWFhVTL2589wSdpmn0",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "",
+   "hash": "{SHA}2jmj7l5rSw0yVb/vlWAYkK/YBwk=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "",
+   "hash": "$2b$04$QvhtgagS33kTGME7VS6QxubMpjuWDKB9c6uX63iBSFpMsAOlaJeOy",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "",
+   "hash": "$2a$04$IBi50niltlkWG5YYxkx7aO2UuBOMRJhn8CRds8qK8gtyjWVWc0ipe",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "",
+   "hash": "$2y$04$5IEB/8g7GoxFnin63TxlbOmTVxlgX8pIcDp8aShiAEcbnf4PoHiMa",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$fhsS0/QDF1l822TK4kNhOwoHF3hkq1GIJlvfyJyBZMc",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$zQodvIvUT/H4ELyvQetheo+dya9gJQiAimN5NsrZoPE",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$CYN+ZX3It+hOXS/oDlyAR7nc9RcY1iUA2gtSuYsN8oo",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$F7XcfsrFdy4m0Z8BjIhB/w$2xBmf1FnyMEGCHhBNe5Rxo3Hhr7il8pnEP+t4YwXFts",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "",
+   "hash": "$scrypt$ln=10,r=8,p=1$613rfc+517o35vy/t1YKoQ$ilwX8Nqc5pVbhMRyuEA7w6UjYrrB7QYmbb69pk3sCOk",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$fZUz9lwXtDdrQlqAciLXO0oOzztk62iGSztn6R4uw6k=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "",
+   "hash": "pbkdf2_sha256$600000$gM1uDhS67lsX$X9s2336zN0rWf6MXigJXl4llwwXB20EwamJD+v6N9+Q=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "",
+   "hash": "{SHA}2jmj7l5rSw0yVb/vlWAYkK/YBwk=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$YoV+Kw1fTc+5ZSAmcnzyrF7VdD3nFhQv46tums1/N8A",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "md5crypt",
+   "password": "한글 비밀번호",
+   "hash": "$1$saltSALT$PFXikJZeSCXCW5tpzljyp0",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "한글 비밀번호",
+   "hash": "$apr1$saltSALT$NS5gT8cc1HcBy/1xrKB0m0",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "한글 비밀번호",
+   "hash": "$5$saltSALT$w5qdwgB8XZqkaSteG87WtmkTfL.4MTBda4VL96dzYf6",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "한글 비밀번호",
+   "hash": "$6$saltSALT$gBKy3oiJ3QJwyvx8AdLk8JeSkR.dQu0LNLbxkgjPpS2IrpOfk4DqITy8dkUxdlU5YGB2Ey0Ua.8umZijepW3Y/",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "한글 비밀번호",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$CI3Ml/ZlVM5T.sYxlc.p1DnNQMNxqTY.3Fe9uXddaGB",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "한글 비밀번호",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "한글 비밀번호",
+   "hash": "$6$rounds=5000$explicit$lba9oEcvmmHDlKyGPytKGMwjsYGfx26paHAawAYCiL5VozLye8QoYcY9cHPSmy1KQGWMx9PqPGUIAgHnO8nEz/",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "한글 비밀번호",
+   "hash": "$6$a$ov.T5/syTJ3JiAEpzJT7JRqHse7sk/H2bHxslv99FYghjEBfbjKHg52MZ3FRbFNElAyACwq13bz93o1ijjv0.0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "한글 비밀번호",
+   "hash": "$2y$05$Ii/ZVMnKIVbv8E0Ie463V.KjkchMRgZS4n8WMCHSj8L8.SDqyobQq",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "한글 비밀번호",
+   "hash": "$apr1$LriearjO$jyswCMUiOHMvgMjc65EDM.",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "한글 비밀번호",
+   "hash": "{SHA}q1vK9YHZGC9B98+P3+3jriB0/lE=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "한글 비밀번호",
+   "hash": "$2b$04$dJUxbcslFxUThmvziEhzle4xXSW6FPecGj8SlDoDBRMt9YfBVERja",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "한글 비밀번호",
+   "hash": "$2a$04$/EfK/Ym0KPXUQAw7nzvEF.tDGaw1wcVLjpfZexFDzYeoKaiu1GzZi",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "한글 비밀번호",
+   "hash": "$2y$04$Degtzz23zh17dA7TOM9qf.k5YzjfynWejlb0QvTEyo5dyb5ZLyvtW",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "한글 비밀번호",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$qc6ww7630XLhfnm8D0qblWTWfReng8Ks4gbPf39E9T8",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "한글 비밀번호",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$RvskCI/2aTSIKsW8ucCdXJf0QFedcbfniQGQffdc0Jc",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "한글 비밀번호",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$H96HsQzS39ScNFTrlbmNutDN1cjygzXSogxMEo2w11E",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "한글 비밀번호",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$N4ceDdqgBF7Y2m/r5sIwlw$RSnKR8HpUA5rN5zJ49uDDYJLvSCqkG978YlJfpI4gVk",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "한글 비밀번호",
+   "hash": "$scrypt$ln=10,r=8,p=1$8h5jDCHkvPc+5/w/p9Qa4w$aymdFz0tW3jRT9hfJNpA+UU0QX7iBbRyEkLjl11dDUI",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "한글 비밀번호",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$S03X+Gd2+V6lJFFddL2KTjsYnXO11aiUsXs7fhxyiRo=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "한글 비밀번호",
+   "hash": "pbkdf2_sha256$600000$MrXi9xX1h6PD$gCvepLpjrv73TrTLKjeAMVvV0nHhgpzaM9RtoQWmslQ=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "한글 비밀번호",
+   "hash": "{SHA}q1vK9YHZGC9B98+P3+3jriB0/lE=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "한글 비밀번호",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$+WXTnLb+ASh2g7kuVH9vgmsBmMYfmondH+zCQVhPvyo",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "md5crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$1$saltSALT$4.YO0auuuOBi2tPZWDCe./",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$apr1$saltSALT$FuqtjZ0QlCp1c9m.5lOcr1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$5$saltSALT$x.MNOIaKXHHQPcSC4RG3HLLbaNq5Pirg6S3H.np0RG7",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$6$saltSALT$Rig.X8udsn0kuG1Cv0lyW9TfItNZBT4Wa0wsc0LHXDKRzn8KR7hQv0uJP81dmSmqF0r1MXM/pCTr7.GsTOSLy.",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$va98H4e4ebN9F7.kdy71os/dMDPVAWOwzV1zQmx75S7",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$6$rounds=5000$explicit$L3ZnaMmIbMaWwOPpZ3OR1vCMiT5fR8IlHDFMv.Y0opctFOqvBZ.lfk5bkuS3yqNyQ7vCgiUBfjefGyRUzu.aV/",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$6$a$POLvNh7MDn88V6cpnD6Hrii32KqP9J5StTvKZuGr9xiHxsPjeGRRZCKXjkOlWBGY3OZweSbpgsTf8KWCC4oSU1",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$2y$05$xI8IcVdhiOSwg8do.IYmFORlwczXAdPE9w5OWhZoRrez/oPnb7RUC",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$apr1$t1BQOm5X$yJA.6nMowJCSkaIUFM7AF.",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "{SHA}uwUjlolZJOBC1ltqKL6fekBuRCI=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$2b$04$zaAVrTRFyF6cxR2to2dDpeem6M1jA8wsfHhFJy3oYwt/WOAfCH0Tu",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$2a$04$YJoRMDpaaT9w2H/I0vxbTeGXgX/WqoViTDJeu6XIW2f9L1Qt30gYy",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$2y$04$74iIv.ksdOXqGErd4F0Obu1BrMAnne1oaLyiZEY8kTEuL7Wgtii7K",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$XLA8nni/2Zo3chTL9SO6qg+DUVRzyiDTXP6O0sOQnpQ",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$38lVFsHkOwEftQYNvhN74fvoelzng2WcOedEeHr9l0s",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$WvGNJpcsLHCBTr9t29a4+hnG7WCOjWt833UdC2WOtDQ",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$lRkj6erDSgwbiV17NHALZw$O87soBIxAvRQmpn+WLLcVT5C4QQ9wXmcesIeZQ6oIYA",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$scrypt$ln=10,r=8,p=1$iJEyJoTQOicEQGhNKcUYgw$ES8dtIBLM93D/71vBS+BB2wu3kNQMwN98Z59v0v0VzM",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$1NUfJ1Ahk69teWw9knHRuXy/6dJZx+Amir+xpgwl0V4=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "pbkdf2_sha256$600000$ZoxCjrjEfSZR$fphl9uE67rdOcd87Ny53xJ6eTIl51/A3IisDtsVEhJg=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "{SHA}uwUjlolZJOBC1ltqKL6fekBuRCI=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "p@$$ w0rd!\"'\\",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$uciUqN8VntCTNtW3nKQ6Qgffye0U3m4HUTa6XFweHMQ",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "md5crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$1$saltSALT$REZV9QJBXyk2Xgi5Zea8g0",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$apr1$saltSALT$9ciIudKDsx3XSFkxIx19q1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$5$saltSALT$rwBCE/43VEAY.Zd1.KWyPcVDsbYP1GyONuyQ09tBiG.",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$6$saltSALT$Qc4SM1N.COskjMIn65ycPRySPT1gfg4sP2dzFGUkxcWlwF84AW0MYnq/FkrMUqiqUCoV.Q8np/.vt.TPdq9ZY/",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$5dttVeWhw/.CEZqorJi5EJ5.sDiSONBxxZwQnaBHOl6",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$6$rounds=5000$explicit$7LIHVBVdYkBhQOl25kBhNMmmU0/2N2E8zHLMnd4ARMNG2dBjSNZy3tPcwD1odvTg.dJA5PP3hb7lDJc8aHNRD0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$6$a$Wmoq4f0GI/MWq3.A9DkIht9n3ztd/hw.cmFbP2ggHahTRvGFj0qQJNvaxuSLbeIEi9AcQVPQmzLicdYA7ZgL81",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$2y$05$F/H813lxSePYfBKgUB28weeIpL3dLCwPg8JcvL21AOtxMqGM2my7e",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$apr1$KkTU2p0D$dlHVQoPx7HepghKT5hVti/",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "{SHA}mhYxdXId8MC8tCysqx+LZq6VXc8=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$2b$04$8AaHwX1pcvF0kjpZEIwbV.gx5krcpNok3i6DTvJhf8kRPqzU0lvZq",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$2a$04$Xw98aMKbOq49HSQhjlbqouzmyM9XFATDoJqiTMmySEiNWp3nDmQ2i",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$2y$04$ZJ5xau6D6WWVfXctissHN.Dd1d0GJaiz4T5Dy0HVayFqF7hA48CLy",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$86qcx1Vz7jkpYx+nP1dhoEsSxcwF5deTA/li+LRRpo4",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$RGw08eYEyG+vwpjlhNPdbPm0e6i3254kFVSj/1JfXl8",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$bbvtTixx99whoq/Z80SJLpmHh6fqoYtQbRpuH5YnkV0",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$SFGocylh9GAc1FoC8wVshw$SUXP0Dk+ehraw7MDrTjGjplJT6V1d1Hu8CY6jrwLI1c",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$scrypt$ln=10,r=8,p=1$IKR07t17L6X0XivFeM+Z0w$iSFAOYJYAIv31qpzQqfB5ASGUbe7NMhJbIUXf2RP97g",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$om1LKNiivNJffRi2RFH68jHo7U8A5ezRiyPOHQb4GDc=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "pbkdf2_sha256$600000$jYwoS3oNgGVp$cca23kdfEPh8TSpzO2GGzC1t3wa82eQ+ZdDnzKbYv/c=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "{SHA}mhYxdXId8MC8tCysqx+LZq6VXc8=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$LLeDzBlVi3BOFeddfiBK6tr5b1JlDUfRBS0G6shhIlM",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "md5crypt",
+   "password": "é",
+   "hash": "$1$saltSALT$QsXOV1u3Gk22OO3OZCne5.",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "apr1",
+   "password": "é",
+   "hash": "$apr1$saltSALT$2QUUtg0VrClp6ANL0.wXq1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "é",
+   "hash": "$5$saltSALT$LiXh.oDqxQXolO54C8SEVBTEis/D3ErKg5N4lwABPO/",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "é",
+   "hash": "$6$saltSALT$zfsHyT.ylG3mO2fFqaynbcN3Q1rr9YjW2anz/rmX2WdZDhoyLiOQIPXN5XKg9OfmV4aWaIpv0U70SAxZHfCmo1",
+   "tool": "openssl passwd",
+   "salt": "saltSALT"
+  },
+  {
+   "algo": "sha256crypt",
+   "password": "é",
+   "hash": "$5$rounds=12345$abcdefghijklmnop$YWoek4JWP/YZfw4.wqfOpysv9uuz4MLhqawFkPdOfy6",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$5$rounds=12345$abcdefghijklmnopXYZ"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "é",
+   "hash": "*0",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=999$shortsalt"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "é",
+   "hash": "$6$rounds=5000$explicit$JXoZw0c4.ICQ1wZDWpJ9qAlDSjRNFA96FqdD7uF.dtIdWhayOEwQGgVyPOwQuVDJr1p8KcT0CIUa5mF7Q3bS11",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$rounds=5000$explicit"
+  },
+  {
+   "algo": "sha512crypt",
+   "password": "é",
+   "hash": "$6$a$/FeE8luVTGa22vmZysapGKVnE4EiXYApTNeXPoAfyFvgo4fcQGpujz5g1cudz851lWADpMiOMUT7yf5qYRlJy1",
+   "tool": "libxcrypt crypt(3)",
+   "setting": "$6$a$"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "é",
+   "hash": "$2y$05$NpoKs81Y.s5XzJ6cX4EI4uDjvUfmAIbHLO71SYtK6SuWMuFc4wCQy",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "apr1",
+   "password": "é",
+   "hash": "$apr1$Ibm7aQhQ$lC1kRQ0rzAeflQ2dDpBKc.",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "é",
+   "hash": "{SHA}vxW+cXrBsIC08cRWaSgliR/1Bz0=",
+   "tool": "htpasswd"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "é",
+   "hash": "$2b$04$M/T4/ojZOhjGnH13nbwV4.P42TNn2VentSO.IE4urn06QWvk4aBay",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "é",
+   "hash": "$2a$04$3TEGSgYAcXr2xtjeLCIfQ.cPSMf0a1CzZps9yXQE/DERALAAGpXCS",
+   "tool": "python bcrypt"
+  },
+  {
+   "algo": "bcrypt",
+   "password": "é",
+   "hash": "$2y$04$qs063eZt5nxuM8MQu3Rs7uGEum.7P18I5cY6LbgPmZ7bgvv8xSTRS",
+   "tool": "python bcrypt ($2y$ 표기)"
+  },
+  {
+   "algo": "argon2id",
+   "password": "é",
+   "hash": "$argon2id$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$Vl2vdK5fqT3hmKuV3AnS2CQ/eZbqeyC3FY3cE+1/ey4",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2i",
+   "password": "é",
+   "hash": "$argon2i$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$/0hCjhL7pHJeS0trSjH/EHI0sAEkHe+XPLWPgdvMTKA",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2d",
+   "password": "é",
+   "hash": "$argon2d$v=19$m=19456,t=2,p=1$Zml4ZWRzYWx0MDEyMzQ1Ng$6Qmvy+A3leSwRDtoVEjArlt0XqZV4m0HY25WggRbXxE",
+   "tool": "argon2-cffi",
+   "salt": "fixedsalt0123456",
+   "params": {
+    "iterations": 2,
+    "memory": 19456,
+    "parallelism": 1
+   }
+  },
+  {
+   "algo": "argon2id",
+   "password": "é",
+   "hash": "$argon2id$v=19$m=65536,t=3,p=4$tHSqZgnwyFGvQvU2SO6EQA$acKF5Sdn0EhwoStqa+MLJ690rSXl9Kz2RAZovfztzzE",
+   "tool": "argon2-cffi PasswordHasher"
+  },
+  {
+   "algo": "scrypt",
+   "password": "é",
+   "hash": "$scrypt$ln=10,r=8,p=1$QEip9R7j/H+Psfbem1NK6Q$AjF6i2030yeQxWgkiVv3Db8PdvMaGaFfMu+JzKK/ai8",
+   "tool": "passlib scrypt"
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "é",
+   "hash": "pbkdf2_sha256$1000$fixedsalt$KINAcDcva1VjKlO0yU/6JMcCD9y1wp6q4uqujqXaBKc=",
+   "tool": "passlib django_pbkdf2_sha256",
+   "salt": "fixedsalt",
+   "params": {
+    "pbkdf2Iterations": 1000
+   }
+  },
+  {
+   "algo": "pbkdf2-django",
+   "password": "é",
+   "hash": "pbkdf2_sha256$600000$pVQGV2CADZr3$5IK0cvfvvD2pxtfJqFFERdXMkAMJ8z1EvAf7Qrzjxz8=",
+   "tool": "passlib django_pbkdf2_sha256"
+  },
+  {
+   "algo": "sha1-htpasswd",
+   "password": "é",
+   "hash": "{SHA}vxW+cXrBsIC08cRWaSgliR/1Bz0=",
+   "tool": "passlib ldap_sha1"
+  },
+  {
+   "algo": "scrypt",
+   "password": "é",
+   "hash": "$scrypt$ln=10,r=8,p=1$Zml4ZWRzYWx0$+DaArsnYhvp3YhzS1SMxIkf9fVCaueKSbLMR/3r3G8I",
+   "tool": "hashlib scrypt",
+   "salt": "fixedsalt",
+   "params": {
+    "ln": 10,
+    "r": 8,
+    "parallelism": 1
+   }
+  }
+ ]
+}

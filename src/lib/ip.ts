@@ -75,6 +75,7 @@ export function parseAddr(input: string): Addr {
 		if (z >= 0) {
 			zone = s.slice(z + 1);
 			s = s.slice(0, z);
+			if (!zone) throw new IpError('"%" 뒤 영역(zone) 이름이 비어 있습니다 (예: fe80::1%eth0)');
 		}
 		return { v: 6, n: parseV6(s), zone };
 	}
@@ -229,6 +230,11 @@ export function classify(x: Net): Kind {
 		if (s.parsed.v === x.v && s.parsed.len <= x.len && contains(s.parsed, x.n) && (!best || s.parsed.len > best.parsed.len)) best = s;
 	}
 	if (best) return { name: best.name, rfc: best.rfc, net: best.net, global: best.global };
+	// 어느 특수 블록에도 들지 않지만 안에 특수 블록을 품은 범위 (0.0.0.0/0, 172.16.0.0/11 …)는 한쪽으로 단정하지 않는다
+	if (x.len < BITS[x.v]) {
+		const inside = SPECIAL_PARSED.find((s) => s.parsed.v === x.v && s.parsed.len > x.len && contains(x, s.parsed.n));
+		if (inside) return { name: `여러 용도가 섞인 범위 (${inside.net} ${inside.name} 등을 포함)`, rfc: '', net: '', global: null };
+	}
 	if (x.v === 6 && !contains(parseNet('2000::/3').net, x.n)) return { name: '아직 할당되지 않은 공간 (글로벌 유니캐스트는 2000::/3)', rfc: 'RFC 4291', net: '', global: null };
 	return { name: '공인 주소 (인터넷 라우팅)', rfc: '', net: '', global: true };
 }

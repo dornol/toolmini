@@ -1,0 +1,17 @@
+1073741824|250|0|-|21787|0|||-XX:MaxDirectMemorySize=10M -Xmx479715K -XX:MaxMetaspaceSize=56860K -XX:ReservedCodeCacheSize=240M -Xss1M
+536870912|250|0|-|21787|0|||ERR unable to calculate memory configuration fixed memory regions require 568860K which is greater than 512M available for allocation: -XX:MaxDirectMemorySize=10M, -XX:MaxMetaspaceSize=56860K, -XX:ReservedCodeCacheSize=240M, -Xss1M * 250 threads
+805306368|250|0|-|20589|5000|||-XX:MaxDirectMemorySize=10M -Xmx210032K -XX:MaxMetaspaceSize=64399K -XX:ReservedCodeCacheSize=240M -Xss1M
+2147483648|250|0|-|21787|5000|||-XX:MaxDirectMemorySize=10M -Xmx1518379K -XX:MaxMetaspaceSize=66772K -XX:ReservedCodeCacheSize=240M -Xss1M
+4294967296|250|10|-|20837|5000|||-XX:MaxDirectMemorySize=10M -Xmx3197987K -XX:MaxMetaspaceSize=64886K -XX:ReservedCodeCacheSize=240M -Xss1M
+4294967296|50|0|-|21787|12000|120%||-XX:MaxDirectMemorySize=10M -Xmx3793059K -XX:MaxMetaspaceSize=94044K -XX:ReservedCodeCacheSize=240M -Xss1M
+2147483648|250|0|-|21787|3000|1000||-XX:MaxDirectMemorySize=10M -Xmx1520361K -XX:MaxMetaspaceSize=64790K -XX:ReservedCodeCacheSize=240M -Xss1M
+1073741824|250|0|12000|21787|0|||-XX:MaxDirectMemorySize=10M -Xmx454935K -XX:MaxMetaspaceSize=81640K -XX:ReservedCodeCacheSize=240M -Xss1M
+-|250|0|-|21787|0|||-XX:MaxDirectMemorySize=10M -Xmx479715K -XX:MaxMetaspaceSize=56860K -XX:ReservedCodeCacheSize=240M -Xss1M
+109951162777600|250|0|-|21787|0|||-XX:MaxDirectMemorySize=10M -Xmx68718907875K -XX:MaxMetaspaceSize=56860K -XX:ReservedCodeCacheSize=240M -Xss1M
+1073741824|250|0|-|21787|0||-Xmx300M|-Xmx300M -XX:MaxDirectMemorySize=10M -XX:MaxMetaspaceSize=56860K -XX:ReservedCodeCacheSize=240M -Xss1M
+1073741824|250|0|-|21787|0||-Xss512k -XX:MaxMetaspaceSize=200M|-Xss512k -XX:MaxMetaspaceSize=200M -XX:MaxDirectMemorySize=10M -Xmx449M -XX:ReservedCodeCacheSize=240M
+2147483648|100|5|-|21787|2000||-XX:ReservedCodeCacheSize=100M -XX:MaxDirectMemorySize=50M|-XX:ReservedCodeCacheSize=100M -XX:MaxDirectMemorySize=50M -Xmx1675469K -XX:MaxMetaspaceSize=60825K -Xss1M
+1073741824|250|0|-|21787|0||-Xmx2G|ERR unable to calculate memory configuration all memory regions require 2666012K which is greater than 1G available for allocation: -Xmx2G, 0 headroom, -XX:MaxDirectMemorySize=10M, -XX:MaxMetaspaceSize=56860K, -XX:ReservedCodeCacheSize=240M, -Xss1M * 250 threads
+268435456|250|0|-|21787|0|||ERR unable to calculate memory configuration fixed memory regions require 568860K which is greater than 256M available for allocation: -XX:MaxDirectMemorySize=10M, -XX:MaxMetaspaceSize=56860K, -XX:ReservedCodeCacheSize=240M, -Xss1M * 250 threads
+402653184|250|0|-|21787|0|||ERR unable to calculate memory configuration fixed memory regions require 568860K which is greater than 384M available for allocation: -XX:MaxDirectMemorySize=10M, -XX:MaxMetaspaceSize=56860K, -XX:ReservedCodeCacheSize=240M, -Xss1M * 250 threads
+536870912|300|25|-|21787|8000|||ERR unable to calculate memory configuration fixed memory regions require 635919K which is greater than 512M available for allocation: -XX:MaxDirectMemorySize=10M, -XX:MaxMetaspaceSize=72719K, -XX:ReservedCodeCacheSize=240M, -Xss1M * 300 threads

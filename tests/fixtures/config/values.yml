@@ -1,0 +1,92 @@
+# config.ts 시험: 따옴표 없는 값이 SnakeYAML(YAML 1.1)에서 무엇이 되는지
+app:
+  flags: { a: yes, b: No, c: on, d: OFF, e: y, f: "yes", g: n, h: TRUE, i: True, j: tRUE }
+  nums:
+    oct: 0123
+    oct2: 0o17
+    neg-oct: -010
+    hex: 0x1F
+    bin: 0b101
+    under: 1_000
+    sexa: 1:30
+    sexa2: 190:20:30
+    float: 1e3
+    f2: 1.5e-3
+    f3: .5
+    f4: 1.
+    f5: 1.10
+    f6: 6.8523015e+5
+    f7: 685.230_15e+03
+    inf: .inf
+    ninf: -.Inf
+    nan: .NaN
+    big: 12345678901234567890
+    long: 9223372036854775807
+    int-max: 2147483647
+    over-int: 2147483648
+    zero: 0
+    plus: +12
+    ip: 10.0.0.1
+    time: 12:30:45
+    sexa-float: 20:30.15
+    version: 1.2.3
+    leading-zero-dec: 09
+  nulls: { a: ~, b: null, c: , d: "", e: NULL, f: Null }
+  strs:
+    q1: 'it''s'
+    q2: "tab\tnew\nline"
+    unicode: "é\U0001F600"
+    colon: "a: b"
+    hash: a#b
+    url: http://x/y?a=1#f
+    date: 2024-01-02
+    datetime: 2024-01-02T10:20:30Z
+    lit: |
+      line1
+      line2
+    fold: >
+      folded
+      text
+    keep: |+
+      kept
+
+    strip: |-
+      stripped
+  tagged:
+    s: !!str 0123
+    i: !!int "10"
+    f: !!float 1
+    b: !!bool "yes"
+  list: [a, b, 0x10]
+  objs:
+    - name: x
+      port: 8080
+    - name: y
+      tags: [t1, t2]
+  nested-list:
+    - - 1
+      - 2
+    - [3]
+  "[a.b]": dotted
+  a.b.c: flat
+  "x/y": slash
+  key with space: sp
+  Upper-Case: up
+  empty-list: []
+  empty-map: {}
+base: &base
+  host: localhost
+  port: 5432
+db:
+  <<: *base
+  port: 6543
+---
+spring.config.activate.on-profile: prod
+server.port: 9090
+app.list:
+  - p1
+---
+# 빈 문서
+
+---
+last: 1

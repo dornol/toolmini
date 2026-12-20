@@ -1,0 +1,14 @@
+server.port
+spring.datasource.url
+my-app.some-value
+spring.main.banner-mode
+list[0]
+list[0].name
+my.list[12].sub-item
+map[key]
+map[key.with.dots]
+map[x-y]
+spring.jpa.properties[hibernate.format_sql]
+a.b-c[2].d
+fooBar.bazQux
+logging.level.org.springframework

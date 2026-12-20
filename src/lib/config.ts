@@ -212,7 +212,8 @@ export function parseYaml(text: string): ParseResult {
 			const msg = e.message.split('\n')[0].replace(/ at line \d+, column \d+:?$/, '');
 			throw new ConfigError(ko[e.code] ? `${ko[e.code]} (${msg})` : msg, e.linePos?.[0]?.line);
 		}
-		for (const w of d.warnings) warnings.push(w.message.split('\n')[0]);
+		// !!int·!!float·!!bool 같은 YAML 1.1 태그는 아래에서 SnakeYAML 처럼 직접 푼다 (yaml 라이브러리의 '모르는 태그' 경고는 버림)
+		for (const w of d.warnings) if (!/^Unresolved tag: tag:yaml\.org,2002:(int|float|bool|str|null)\b/.test(w.message)) warnings.push(w.message.split('\n')[0]);
 		// 병합 키(<<)와 별칭을 먼저 풀어 둔다
 		const notes = new Map<object, string>();
 		const resolvedDoc = resolveAliases(d.contents as Node | null);
@@ -303,6 +304,10 @@ export function parseProperties(text: string): ParseResult {
 	const warnings: string[] = [];
 	const docs: ConfigDoc[] = [{ entries: [] }];
 	const lines = text.split(/\r\n|\r|\n/);
+	// Spring Boot 는 .properties 를 ISO-8859-1 로 읽는다 (3.5·4.2 로 확인). UTF-8 로 저장한 한글·é 는 깨진다
+	const nonAscii = lines.findIndex((l) => !/^\s*[#!]/.test(l) && /[^\x00-\x7f]/.test(l));
+	if (nonAscii >= 0)
+		warnings.push(`${nonAscii + 1}행 등에 ASCII 밖의 글자가 있습니다. Spring Boot 는 .properties 를 ISO-8859-1 로 읽어 UTF-8 파일이면 글자가 깨집니다(é → Ã©). \\uXXXX 로 적거나(properties 로 내보낼 때 'ASCII 밖 문자를 \\uXXXX로') YAML 을 쓰세요`);
 	let i = 0;
 	while (i < lines.length) {
 		const startLine = i + 1;
@@ -442,7 +447,8 @@ export function propertyToEnv(key: string): string | null {
 		else {
 			const name = s.bracket ? s.name : s.name;
 			if (s.bracket && /[^A-Za-z0-9-]/.test(name)) return null;
-			parts.push(name.replace(/-/g, '').toUpperCase());
+			// 대괄호 안(맵 키)의 - 는 지우지 않고 _ 로 (Spring SystemEnvironmentPropertyMapper: map[x-y] → MAP_X_Y, MAP_XY 는 못 찾음)
+			parts.push((s.bracket ? name.replace(/-/g, '_') : name.replace(/-/g, '')).toUpperCase());
 		}
 	}
 	return parts.join('_');

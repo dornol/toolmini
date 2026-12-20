@@ -150,6 +150,9 @@ export async function shaCrypt(password: string, salt: string, rounds: number, b
 
 // ── 알고리즘 정의 ────────────────────────────
 
+/** hash-wasm 은 빈 비밀번호를 받지 않는다 (argon2-cffi·libargon2 는 받음: 실제로 만든 해시로 확인) */
+const ARGON2_EMPTY = '빈 비밀번호는 여기서 Argon2 로 해시·검증할 수 없습니다 (브라우저에서 쓰는 hash-wasm 의 제한. 서버의 argon2 라이브러리는 빈 비밀번호도 받습니다)';
+
 export type Algo =
 	| 'bcrypt'
 	| 'argon2id'
@@ -204,6 +207,7 @@ export async function hashPassword(algo: Algo, password: string, p: Params, cust
 		case 'argon2id':
 		case 'argon2i':
 		case 'argon2d': {
+			if (!password) throw new Error(ARGON2_EMPTY);
 			const fn = { argon2id, argon2i, argon2d }[algo];
 			return fn({
 				password,
@@ -286,6 +290,7 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 		case 'argon2id':
 		case 'argon2i':
 		case 'argon2d':
+			if (!password) throw new Error(ARGON2_EMPTY);
 			return argon2Verify({ password, hash: h });
 		case 'sha512crypt':
 		case 'sha256crypt': {
