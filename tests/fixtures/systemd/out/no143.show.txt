@@ -1,0 +1,4 @@
+Description=My Spring Boot app
+Result=exit-code
+ExecMainCode=1
+ExecMainStatus=143

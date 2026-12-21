@@ -303,9 +303,12 @@ export const SPRING_UNIT: UnitOptions = {
 	timeoutStopSec: 30
 };
 
+/** systemd 는 %p·%H 같은 지정자와 \t 같은 C 이스케이프를 풀어 버린다: 적은 그대로 앱에 가도록 %% · \\ 로 */
+const sdLiteral = (s: string) => s.replace(/\\/g, '\\\\').replace(/%/g, '%%');
+
 export function buildUnit(o: UnitOptions): { unit: string; commands: string; notes: string[] } {
 	const notes: string[] = [];
-	const u: string[] = ['[Unit]', `Description=${o.description}`];
+	const u: string[] = ['[Unit]', `Description=${o.description.replace(/%/g, '%%')}`];
 	if (o.after) {
 		u.push(`After=${o.after}`);
 		if (/network-online\.target/.test(o.after)) u.push('Wants=network-online.target');
@@ -314,9 +317,11 @@ export function buildUnit(o: UnitOptions): { unit: string; commands: string; not
 	if (o.group) u.push(`Group=${o.group}`);
 	if (o.workingDir) u.push(`WorkingDirectory=${o.workingDir}`);
 	if (o.environmentFile) u.push(`EnvironmentFile=-${o.environmentFile.replace(/^-/, '')}`);
-	for (const [k, v] of o.env) if (k) u.push(`Environment="${k}=${v.replace(/"/g, '\\"')}"`);
+	for (const [k, v] of o.env) if (k) u.push(`Environment="${k}=${sdLiteral(v).replace(/"/g, '\\"')}"`);
 	if (!o.execStart.startsWith('/')) notes.push('ExecStart 의 실행 파일은 절대 경로여야 합니다 (예: /usr/bin/java). which java 로 확인하세요.');
-	u.push(`ExecStart=${o.execStart}`);
+	u.push(`ExecStart=${sdLiteral(o.execStart)}`);
+	if ([o.execStart, ...o.env.map(([, v]) => v)].some((x) => /[%\\]/.test(x)))
+		notes.push('systemd 는 % 를 지정자(%p 유닛 이름, %H 호스트 이름 등)로, \\ 를 이스케이프(\\t 탭)로 풀기 때문에 적은 그대로 가도록 %%·\\\\ 로 바꿔 적었습니다. 지정자를 쓰려면 유닛 파일에서 직접 고치세요.');
 	if (o.successExit143) u.push('SuccessExitStatus=143');
 	if (o.timeoutStopSec) u.push(`TimeoutStopSec=${o.timeoutStopSec}`);
 	u.push(`Restart=${o.restart}`);

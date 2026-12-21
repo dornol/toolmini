@@ -1,0 +1,89 @@
+{
+ "version": "161.0.8219.4",
+ "status": "다이어그램 9개",
+ "diagrams": [
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  }
+ ],
+ "images": [
+  {
+   "alt": "빨강",
+   "loaded": true,
+   "w": 12
+  },
+  {
+   "alt": "shape.svg",
+   "loaded": true,
+   "w": 40
+  }
+ ],
+ "missing": [
+  "없는 그림: img/none.png"
+ ],
+ "pagebreaks": 1,
+ "codePagebreak": true,
+ "saved": {
+  "dataImages": 2,
+  "blob": false,
+  "svgs": 9
+ },
+ "savedTitle": "doc",
+ "pdf": {
+  "pages": 7,
+  "pngImage": true,
+  "svgVector": true
+ },
+ "errors": []
+}

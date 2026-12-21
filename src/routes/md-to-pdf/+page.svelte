@@ -2,9 +2,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import { untrack } from 'svelte';
 	import { browser } from '$app/env';
-	import { Marked } from 'marked';
-	import { markedHighlight } from 'marked-highlight';
-	import hljs from 'highlight.js/lib/common';
+	import { renderMarkdown } from '#lib/md-render.js';
 	import hljsCss from 'highlight.js/styles/github.css?raw';
 	import DOMPurify from 'dompurify';
 	import DropZone from '#lib/DropZone.svelte';
@@ -13,32 +11,7 @@
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
 	import { saveFile } from '#lib/download.js';
-	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, rewriteImages, toDataUrl, wikiImages, type ImageReport } from '#lib/md-images.js';
-
-	const marked = new Marked(
-		{ gfm: true, breaks: false },
-		markedHighlight({
-			emptyLangClass: 'hljs',
-			langPrefix: 'hljs language-',
-			highlight(code, lang) {
-				// mermaid는 아래 렌더러가 원문을 직접 이스케이프하므로 손대지 않는다
-				if (lang?.trim().toLowerCase() === 'mermaid') return code;
-				const language = hljs.getLanguage(lang) ? lang : 'plaintext';
-				return hljs.highlight(code, { language }).value;
-			}
-		})
-	);
-	// ```mermaid 블록은 나중에 SVG로 바꾸기 위해 원본만 담아 둔다 (false면 기본 코드 렌더러로)
-	const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-	marked.use({
-		renderer: {
-			code(token) {
-				if (token.lang?.trim().toLowerCase() !== 'mermaid') return false;
-				return `<div class="mermaid-diagram"><pre class="mermaid-src">${escapeHtml(token.text)}</pre></div>\n`;
-			}
-		}
-	});
-	marked.use(wikiImages); // ![[그림.png]] (Obsidian)
+	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, rewriteImages, toDataUrl, type ImageReport } from '#lib/md-images.js';
 
 	const SAMPLE = `# 문서 제목
 
@@ -88,8 +61,7 @@ flowchart LR
 
 	let html = $derived.by(() => {
 		if (!browser) return '';
-		const pre = source.replace(/^\s*\\pagebreak\s*$/gm, '\n<div class="pagebreak"></div>\n');
-		return DOMPurify.sanitize(marked.parse(pre, { async: false }));
+		return DOMPurify.sanitize(renderMarkdown(source));
 	});
 	let css = $derived(hljsCss + docStyle({ pageSize, margin, fontSize, pageNumbers }));
 

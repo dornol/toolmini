@@ -1,0 +1,198 @@
+diff --git a/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports b/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+new file mode 100644
+index 0000000..67a627f
+--- /dev/null
++++ b/src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+@@ -0,0 +1 @@ org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
++com.example.legacy.LegacyAutoConfiguration
+\ No newline at end of file
+
+diff --git a/pom.xml b/pom.xml
+index 4423f3f..17f87fe 100755
+--- a/pom.xml
++++ b/pom.xml
+@@ -5,26 +5,26 @@ org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+     <parent>
+         <groupId>org.springframework.boot</groupId>
+         <artifactId>spring-boot-starter-parent</artifactId>
+-        <version>2.7.18</version>
++        <version>4.0.11</version>
+     </parent>
+     <groupId>com.example</groupId>
+     <artifactId>legacy</artifactId>
+     <version>1.0.0</version>
+     <properties>
+-        <java.version>11</java.version>
++        <java.version>17</java.version>
+     </properties>
+     <dependencies>
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+-            <artifactId>spring-boot-starter-web</artifactId>
++            <artifactId>spring-boot-starter-webmvc</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+-            <artifactId>spring-boot-starter-aop</artifactId>
++            <artifactId>spring-boot-starter-security-oauth2-client</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+-            <artifactId>spring-boot-starter-oauth2-client</artifactId>
++            <artifactId>spring-boot-starter-restclient</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>org.springframework.boot</groupId>
+@@ -48,5 +48,9 @@
+             <artifactId>jsr305</artifactId>
+             <version>3.0.2</version>
+         </dependency>
++        <dependency>
++            <groupId>jakarta.servlet</groupId>
++            <artifactId>jakarta.servlet-api</artifactId>
++        </dependency>
+     </dependencies>
+ </project>
+
+diff --git a/src/main/java/com/example/legacy/LegacyConfig.java b/src/main/java/com/example/legacy/LegacyConfig.java
+index 7ad8407..6e0a70e 100755
+--- a/src/main/java/com/example/legacy/LegacyConfig.java
++++ b/src/main/java/com/example/legacy/LegacyConfig.java
+@@ -1,33 +1,35 @@ org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+ // Boot 2.7 시절 코드 (합성): 업그레이드 검사 테스트용
+ package com.example.legacy;
+ 
+-import javax.annotation.PostConstruct;
+-import javax.annotation.Nullable;
+-import javax.persistence.Entity;
+-import javax.servlet.http.HttpServletRequest;
++import jakarta.annotation.PostConstruct;
++import jakarta.annotation.Nullable;
++import jakarta.persistence.Entity;
++import jakarta.servlet.http.HttpServletRequest;
+ import javax.sql.DataSource;
+-import javax.validation.constraints.NotNull;
+-import com.fasterxml.jackson.databind.ObjectMapper;
++import jakarta.validation.constraints.NotNull;
++import tools.jackson.databind.ObjectMapper;
+ import com.fasterxml.jackson.annotation.JsonProperty;
+-import org.springframework.boot.autoconfigure.domain.EntityScan;
+-import org.springframework.boot.web.client.RestTemplateBuilder;
+-import org.springframework.boot.test.mock.mockito.MockBean;
++import org.springframework.boot.persistence.autoconfigure.EntityScan;
++import org.springframework.boot.restclient.RestTemplateBuilder;
++import org.springframework.context.annotation.Configuration;
+ import org.springframework.http.ResponseEntity;
++import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+ import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+ 
+-@EnableGlobalMethodSecurity(prePostEnabled = true)
++import static org.springframework.security.config.Customizer.withDefaults;
++
++@Configuration
++@EnableMethodSecurity
+ @EntityScan("com.example")
+ public class LegacyConfig extends WebSecurityConfigurerAdapter {
+     @Override
+-    protected void configure(HttpSecurity http) throws Exception {
+-        http.csrf().disable()
+-            .authorizeRequests()
+-            .antMatchers("/public/**").permitAll()
+-            .anyRequest().authenticated()
+-            .and()
+-            .httpBasic();
++    protected void configure(HttpSecurity http) {
++        http.csrf(csrf -> csrf.disable())
++            .authorizeHttpRequests(requests -> requests
++                .requestMatchers("/public/**").permitAll()
++                .anyRequest().authenticated())
++            .httpBasic(withDefaults());
+     }
+ 
+     int status(ResponseEntity<String> r) {
+
+diff --git a/src/main/resources/application.yml b/src/main/resources/application.yml
+index dabf84e..e09f1ca 100755
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -1,48 +1,53 @@ org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0
+ # Boot 2.7 시절 설정 (합성). make.sh 가 Boot 3.5·4.0 + properties-migrator 로 읽혀 migrator-*.txt 를 만든다
+ spring:
+-  redis:
+-    host: localhost
+-    port: 6379
+   jpa:
+-    hibernate:
+-      use-new-id-generator-mappings: false
++    # This property is deprecated: Hibernate no longer supports disabling the use of new ID generator mappings.
++    # use-new-id-generator-mappings: false
+     properties:
+       hibernate:
+-        dialect: org.hibernate.dialect.MySQL8Dialect
+-  mvc:
+-    throw-exception-if-no-handler-found: true
+-  codec:
+-    max-in-memory-size: 2MB
++        dialect: org.hibernate.dialect.MySQLDialect
+   jackson:
+-    read:
+-      allow-comments: true
++    json:
++      read:
++        allow-comments: true
+     serialization:
+       indent-output: true
+-  datasource:
+-    initialization-mode: always
+   kafka:
+     streams:
+-      cache-max-size-buffering: 10MB
++      state-store-cache-max-size: 10MB
+   profiles:
+     include: common
+-server:
+-  max-http-header-size: 16KB
+-  servlett:
+-    context-path: /app
++  sql:
++    init:
++      mode: always
++  data:
++    redis:
++      host: localhost
++      port: 6379
++  # This property is deprecated: DispatcherServlet property is deprecated for removal and should no longer need to be configured
++  # throw-exception-if-no-handler-found: true
++  http:
++    codecs:
++      max-in-memory-size: 2MB
+   servlet:
+     encoding:
+       charset: UTF-8
++server:
++  max-http-request-header-size: 16KB
++  servlett:
++    context-path: /app
+ management:
+-  metrics:
+-    export:
+-      prometheus:
+-        enabled: true
+   tracing:
+-    enabled: true
++    export:
++      enabled: true
+   endpoints:
+     web:
+       exposure:
+         include: health,info,prometheus
++  prometheus:
++    metrics:
++      export:
++        enabled: true
+ logging:
+   level:
+     com.example: debug
+

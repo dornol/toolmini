@@ -1,0 +1,3 @@
+duplicates 0
+missing<=10 yes
+app app 664

@@ -1,0 +1,5378 @@
+[
+{
+"n": 1,
+"section": "Tabs",
+"ext": "",
+"md": "\tfoo\tbaz\t\tbim\n",
+"spec": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n",
+"cmark": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n"
+},
+{
+"n": 2,
+"section": "Tabs",
+"ext": "",
+"md": "  \tfoo\tbaz\t\tbim\n",
+"spec": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n",
+"cmark": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n"
+},
+{
+"n": 3,
+"section": "Tabs",
+"ext": "",
+"md": "    a\ta\n    ὐ\ta\n",
+"spec": "<pre><code>a\ta\nὐ\ta\n</code></pre>\n",
+"cmark": "<pre><code>a\ta\nὐ\ta\n</code></pre>\n"
+},
+{
+"n": 4,
+"section": "Tabs",
+"ext": "",
+"md": "  - foo\n\n\tbar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n"
+},
+{
+"n": 5,
+"section": "Tabs",
+"ext": "",
+"md": "- foo\n\n\t\tbar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<pre><code>  bar\n</code></pre>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<pre><code>  bar\n</code></pre>\n</li>\n</ul>\n"
+},
+{
+"n": 6,
+"section": "Tabs",
+"ext": "",
+"md": ">\t\tfoo\n",
+"spec": "<blockquote>\n<pre><code>  foo\n</code></pre>\n</blockquote>\n",
+"cmark": "<blockquote>\n<pre><code>  foo\n</code></pre>\n</blockquote>\n"
+},
+{
+"n": 7,
+"section": "Tabs",
+"ext": "",
+"md": "-\t\tfoo\n",
+"spec": "<ul>\n<li>\n<pre><code>  foo\n</code></pre>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<pre><code>  foo\n</code></pre>\n</li>\n</ul>\n"
+},
+{
+"n": 8,
+"section": "Tabs",
+"ext": "",
+"md": "    foo\n\tbar\n",
+"spec": "<pre><code>foo\nbar\n</code></pre>\n",
+"cmark": "<pre><code>foo\nbar\n</code></pre>\n"
+},
+{
+"n": 9,
+"section": "Tabs",
+"ext": "",
+"md": " - foo\n   - bar\n\t - baz\n",
+"spec": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>baz</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 10,
+"section": "Tabs",
+"ext": "",
+"md": "#\tFoo\n",
+"spec": "<h1>Foo</h1>\n",
+"cmark": "<h1>Foo</h1>\n"
+},
+{
+"n": 11,
+"section": "Tabs",
+"ext": "",
+"md": "*\t*\t*\t\n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 12,
+"section": "Precedence",
+"ext": "",
+"md": "- `one\n- two`\n",
+"spec": "<ul>\n<li>`one</li>\n<li>two`</li>\n</ul>\n",
+"cmark": "<ul>\n<li>`one</li>\n<li>two`</li>\n</ul>\n"
+},
+{
+"n": 13,
+"section": "Thematic breaks",
+"ext": "",
+"md": "***\n---\n___\n",
+"spec": "<hr />\n<hr />\n<hr />\n",
+"cmark": "<hr />\n<hr />\n<hr />\n"
+},
+{
+"n": 14,
+"section": "Thematic breaks",
+"ext": "",
+"md": "+++\n",
+"spec": "<p>+++</p>\n",
+"cmark": "<p>+++</p>\n"
+},
+{
+"n": 15,
+"section": "Thematic breaks",
+"ext": "",
+"md": "===\n",
+"spec": "<p>===</p>\n",
+"cmark": "<p>===</p>\n"
+},
+{
+"n": 16,
+"section": "Thematic breaks",
+"ext": "",
+"md": "--\n**\n__\n",
+"spec": "<p>--\n**\n__</p>\n",
+"cmark": "<p>--\n**\n__</p>\n"
+},
+{
+"n": 17,
+"section": "Thematic breaks",
+"ext": "",
+"md": " ***\n  ***\n   ***\n",
+"spec": "<hr />\n<hr />\n<hr />\n",
+"cmark": "<hr />\n<hr />\n<hr />\n"
+},
+{
+"n": 18,
+"section": "Thematic breaks",
+"ext": "",
+"md": "    ***\n",
+"spec": "<pre><code>***\n</code></pre>\n",
+"cmark": "<pre><code>***\n</code></pre>\n"
+},
+{
+"n": 19,
+"section": "Thematic breaks",
+"ext": "",
+"md": "Foo\n    ***\n",
+"spec": "<p>Foo\n***</p>\n",
+"cmark": "<p>Foo\n***</p>\n"
+},
+{
+"n": 20,
+"section": "Thematic breaks",
+"ext": "",
+"md": "_____________________________________\n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 21,
+"section": "Thematic breaks",
+"ext": "",
+"md": " - - -\n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 22,
+"section": "Thematic breaks",
+"ext": "",
+"md": " **  * ** * ** * **\n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 23,
+"section": "Thematic breaks",
+"ext": "",
+"md": "-     -      -      -\n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 24,
+"section": "Thematic breaks",
+"ext": "",
+"md": "- - - -    \n",
+"spec": "<hr />\n",
+"cmark": "<hr />\n"
+},
+{
+"n": 25,
+"section": "Thematic breaks",
+"ext": "",
+"md": "_ _ _ _ a\n\na------\n\n---a---\n",
+"spec": "<p>_ _ _ _ a</p>\n<p>a------</p>\n<p>---a---</p>\n",
+"cmark": "<p>_ _ _ _ a</p>\n<p>a------</p>\n<p>---a---</p>\n"
+},
+{
+"n": 26,
+"section": "Thematic breaks",
+"ext": "",
+"md": " *-*\n",
+"spec": "<p><em>-</em></p>\n",
+"cmark": "<p><em>-</em></p>\n"
+},
+{
+"n": 27,
+"section": "Thematic breaks",
+"ext": "",
+"md": "- foo\n***\n- bar\n",
+"spec": "<ul>\n<li>foo</li>\n</ul>\n<hr />\n<ul>\n<li>bar</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n</ul>\n<hr />\n<ul>\n<li>bar</li>\n</ul>\n"
+},
+{
+"n": 28,
+"section": "Thematic breaks",
+"ext": "",
+"md": "Foo\n***\nbar\n",
+"spec": "<p>Foo</p>\n<hr />\n<p>bar</p>\n",
+"cmark": "<p>Foo</p>\n<hr />\n<p>bar</p>\n"
+},
+{
+"n": 29,
+"section": "Thematic breaks",
+"ext": "",
+"md": "Foo\n---\nbar\n",
+"spec": "<h2>Foo</h2>\n<p>bar</p>\n",
+"cmark": "<h2>Foo</h2>\n<p>bar</p>\n"
+},
+{
+"n": 30,
+"section": "Thematic breaks",
+"ext": "",
+"md": "* Foo\n* * *\n* Bar\n",
+"spec": "<ul>\n<li>Foo</li>\n</ul>\n<hr />\n<ul>\n<li>Bar</li>\n</ul>\n",
+"cmark": "<ul>\n<li>Foo</li>\n</ul>\n<hr />\n<ul>\n<li>Bar</li>\n</ul>\n"
+},
+{
+"n": 31,
+"section": "Thematic breaks",
+"ext": "",
+"md": "- Foo\n- * * *\n",
+"spec": "<ul>\n<li>Foo</li>\n<li>\n<hr />\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>Foo</li>\n<li>\n<hr />\n</li>\n</ul>\n"
+},
+{
+"n": 32,
+"section": "ATX headings",
+"ext": "",
+"md": "# foo\n## foo\n### foo\n#### foo\n##### foo\n###### foo\n",
+"spec": "<h1>foo</h1>\n<h2>foo</h2>\n<h3>foo</h3>\n<h4>foo</h4>\n<h5>foo</h5>\n<h6>foo</h6>\n",
+"cmark": "<h1>foo</h1>\n<h2>foo</h2>\n<h3>foo</h3>\n<h4>foo</h4>\n<h5>foo</h5>\n<h6>foo</h6>\n"
+},
+{
+"n": 33,
+"section": "ATX headings",
+"ext": "",
+"md": "####### foo\n",
+"spec": "<p>####### foo</p>\n",
+"cmark": "<p>####### foo</p>\n"
+},
+{
+"n": 34,
+"section": "ATX headings",
+"ext": "",
+"md": "#5 bolt\n\n#hashtag\n",
+"spec": "<p>#5 bolt</p>\n<p>#hashtag</p>\n",
+"cmark": "<p>#5 bolt</p>\n<p>#hashtag</p>\n"
+},
+{
+"n": 35,
+"section": "ATX headings",
+"ext": "",
+"md": "\\## foo\n",
+"spec": "<p>## foo</p>\n",
+"cmark": "<p>## foo</p>\n"
+},
+{
+"n": 36,
+"section": "ATX headings",
+"ext": "",
+"md": "# foo *bar* \\*baz\\*\n",
+"spec": "<h1>foo <em>bar</em> *baz*</h1>\n",
+"cmark": "<h1>foo <em>bar</em> *baz*</h1>\n"
+},
+{
+"n": 37,
+"section": "ATX headings",
+"ext": "",
+"md": "#                  foo                     \n",
+"spec": "<h1>foo</h1>\n",
+"cmark": "<h1>foo</h1>\n"
+},
+{
+"n": 38,
+"section": "ATX headings",
+"ext": "",
+"md": " ### foo\n  ## foo\n   # foo\n",
+"spec": "<h3>foo</h3>\n<h2>foo</h2>\n<h1>foo</h1>\n",
+"cmark": "<h3>foo</h3>\n<h2>foo</h2>\n<h1>foo</h1>\n"
+},
+{
+"n": 39,
+"section": "ATX headings",
+"ext": "",
+"md": "    # foo\n",
+"spec": "<pre><code># foo\n</code></pre>\n",
+"cmark": "<pre><code># foo\n</code></pre>\n"
+},
+{
+"n": 40,
+"section": "ATX headings",
+"ext": "",
+"md": "foo\n    # bar\n",
+"spec": "<p>foo\n# bar</p>\n",
+"cmark": "<p>foo\n# bar</p>\n"
+},
+{
+"n": 41,
+"section": "ATX headings",
+"ext": "",
+"md": "## foo ##\n  ###   bar    ###\n",
+"spec": "<h2>foo</h2>\n<h3>bar</h3>\n",
+"cmark": "<h2>foo</h2>\n<h3>bar</h3>\n"
+},
+{
+"n": 42,
+"section": "ATX headings",
+"ext": "",
+"md": "# foo ##################################\n##### foo ##\n",
+"spec": "<h1>foo</h1>\n<h5>foo</h5>\n",
+"cmark": "<h1>foo</h1>\n<h5>foo</h5>\n"
+},
+{
+"n": 43,
+"section": "ATX headings",
+"ext": "",
+"md": "### foo ###     \n",
+"spec": "<h3>foo</h3>\n",
+"cmark": "<h3>foo</h3>\n"
+},
+{
+"n": 44,
+"section": "ATX headings",
+"ext": "",
+"md": "### foo ### b\n",
+"spec": "<h3>foo ### b</h3>\n",
+"cmark": "<h3>foo ### b</h3>\n"
+},
+{
+"n": 45,
+"section": "ATX headings",
+"ext": "",
+"md": "# foo#\n",
+"spec": "<h1>foo#</h1>\n",
+"cmark": "<h1>foo#</h1>\n"
+},
+{
+"n": 46,
+"section": "ATX headings",
+"ext": "",
+"md": "### foo \\###\n## foo #\\##\n# foo \\#\n",
+"spec": "<h3>foo ###</h3>\n<h2>foo ###</h2>\n<h1>foo #</h1>\n",
+"cmark": "<h3>foo ###</h3>\n<h2>foo ###</h2>\n<h1>foo #</h1>\n"
+},
+{
+"n": 47,
+"section": "ATX headings",
+"ext": "",
+"md": "****\n## foo\n****\n",
+"spec": "<hr />\n<h2>foo</h2>\n<hr />\n",
+"cmark": "<hr />\n<h2>foo</h2>\n<hr />\n"
+},
+{
+"n": 48,
+"section": "ATX headings",
+"ext": "",
+"md": "Foo bar\n# baz\nBar foo\n",
+"spec": "<p>Foo bar</p>\n<h1>baz</h1>\n<p>Bar foo</p>\n",
+"cmark": "<p>Foo bar</p>\n<h1>baz</h1>\n<p>Bar foo</p>\n"
+},
+{
+"n": 49,
+"section": "ATX headings",
+"ext": "",
+"md": "## \n#\n### ###\n",
+"spec": "<h2></h2>\n<h1></h1>\n<h3></h3>\n",
+"cmark": "<h2></h2>\n<h1></h1>\n<h3></h3>\n"
+},
+{
+"n": 50,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo *bar*\n=========\n\nFoo *bar*\n---------\n",
+"spec": "<h1>Foo <em>bar</em></h1>\n<h2>Foo <em>bar</em></h2>\n",
+"cmark": "<h1>Foo <em>bar</em></h1>\n<h2>Foo <em>bar</em></h2>\n"
+},
+{
+"n": 51,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo *bar\nbaz*\n====\n",
+"spec": "<h1>Foo <em>bar\nbaz</em></h1>\n",
+"cmark": "<h1>Foo <em>bar\nbaz</em></h1>\n"
+},
+{
+"n": 52,
+"section": "Setext headings",
+"ext": "",
+"md": "  Foo *bar\nbaz*\t\n====\n",
+"spec": "<h1>Foo <em>bar\nbaz</em></h1>\n",
+"cmark": "<h1>Foo <em>bar\nbaz</em></h1>\n"
+},
+{
+"n": 53,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\n-------------------------\n\nFoo\n=\n",
+"spec": "<h2>Foo</h2>\n<h1>Foo</h1>\n",
+"cmark": "<h2>Foo</h2>\n<h1>Foo</h1>\n"
+},
+{
+"n": 54,
+"section": "Setext headings",
+"ext": "",
+"md": "   Foo\n---\n\n  Foo\n-----\n\n  Foo\n  ===\n",
+"spec": "<h2>Foo</h2>\n<h2>Foo</h2>\n<h1>Foo</h1>\n",
+"cmark": "<h2>Foo</h2>\n<h2>Foo</h2>\n<h1>Foo</h1>\n"
+},
+{
+"n": 55,
+"section": "Setext headings",
+"ext": "",
+"md": "    Foo\n    ---\n\n    Foo\n---\n",
+"spec": "<pre><code>Foo\n---\n\nFoo\n</code></pre>\n<hr />\n",
+"cmark": "<pre><code>Foo\n---\n\nFoo\n</code></pre>\n<hr />\n"
+},
+{
+"n": 56,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\n   ----      \n",
+"spec": "<h2>Foo</h2>\n",
+"cmark": "<h2>Foo</h2>\n"
+},
+{
+"n": 57,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\n    ---\n",
+"spec": "<p>Foo\n---</p>\n",
+"cmark": "<p>Foo\n---</p>\n"
+},
+{
+"n": 58,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\n= =\n\nFoo\n--- -\n",
+"spec": "<p>Foo\n= =</p>\n<p>Foo</p>\n<hr />\n",
+"cmark": "<p>Foo\n= =</p>\n<p>Foo</p>\n<hr />\n"
+},
+{
+"n": 59,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo  \n-----\n",
+"spec": "<h2>Foo</h2>\n",
+"cmark": "<h2>Foo</h2>\n"
+},
+{
+"n": 60,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\\\n----\n",
+"spec": "<h2>Foo\\</h2>\n",
+"cmark": "<h2>Foo\\</h2>\n"
+},
+{
+"n": 61,
+"section": "Setext headings",
+"ext": "",
+"md": "`Foo\n----\n`\n\n<a title=\"a lot\n---\nof dashes\"/>\n",
+"spec": "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n",
+"cmark": "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>\n"
+},
+{
+"n": 62,
+"section": "Setext headings",
+"ext": "",
+"md": "> Foo\n---\n",
+"spec": "<blockquote>\n<p>Foo</p>\n</blockquote>\n<hr />\n",
+"cmark": "<blockquote>\n<p>Foo</p>\n</blockquote>\n<hr />\n"
+},
+{
+"n": 63,
+"section": "Setext headings",
+"ext": "",
+"md": "> foo\nbar\n===\n",
+"spec": "<blockquote>\n<p>foo\nbar\n===</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo\nbar\n===</p>\n</blockquote>\n"
+},
+{
+"n": 64,
+"section": "Setext headings",
+"ext": "",
+"md": "- Foo\n---\n",
+"spec": "<ul>\n<li>Foo</li>\n</ul>\n<hr />\n",
+"cmark": "<ul>\n<li>Foo</li>\n</ul>\n<hr />\n"
+},
+{
+"n": 65,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\nBar\n---\n",
+"spec": "<h2>Foo\nBar</h2>\n",
+"cmark": "<h2>Foo\nBar</h2>\n"
+},
+{
+"n": 66,
+"section": "Setext headings",
+"ext": "",
+"md": "---\nFoo\n---\nBar\n---\nBaz\n",
+"spec": "<hr />\n<h2>Foo</h2>\n<h2>Bar</h2>\n<p>Baz</p>\n",
+"cmark": "<hr />\n<h2>Foo</h2>\n<h2>Bar</h2>\n<p>Baz</p>\n"
+},
+{
+"n": 67,
+"section": "Setext headings",
+"ext": "",
+"md": "\n====\n",
+"spec": "<p>====</p>\n",
+"cmark": "<p>====</p>\n"
+},
+{
+"n": 68,
+"section": "Setext headings",
+"ext": "",
+"md": "---\n---\n",
+"spec": "<hr />\n<hr />\n",
+"cmark": "<hr />\n<hr />\n"
+},
+{
+"n": 69,
+"section": "Setext headings",
+"ext": "",
+"md": "- foo\n-----\n",
+"spec": "<ul>\n<li>foo</li>\n</ul>\n<hr />\n",
+"cmark": "<ul>\n<li>foo</li>\n</ul>\n<hr />\n"
+},
+{
+"n": 70,
+"section": "Setext headings",
+"ext": "",
+"md": "    foo\n---\n",
+"spec": "<pre><code>foo\n</code></pre>\n<hr />\n",
+"cmark": "<pre><code>foo\n</code></pre>\n<hr />\n"
+},
+{
+"n": 71,
+"section": "Setext headings",
+"ext": "",
+"md": "> foo\n-----\n",
+"spec": "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr />\n",
+"cmark": "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr />\n"
+},
+{
+"n": 72,
+"section": "Setext headings",
+"ext": "",
+"md": "\\> foo\n------\n",
+"spec": "<h2>&gt; foo</h2>\n",
+"cmark": "<h2>&gt; foo</h2>\n"
+},
+{
+"n": 73,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\n\nbar\n---\nbaz\n",
+"spec": "<p>Foo</p>\n<h2>bar</h2>\n<p>baz</p>\n",
+"cmark": "<p>Foo</p>\n<h2>bar</h2>\n<p>baz</p>\n"
+},
+{
+"n": 74,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\nbar\n\n---\n\nbaz\n",
+"spec": "<p>Foo\nbar</p>\n<hr />\n<p>baz</p>\n",
+"cmark": "<p>Foo\nbar</p>\n<hr />\n<p>baz</p>\n"
+},
+{
+"n": 75,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\nbar\n* * *\nbaz\n",
+"spec": "<p>Foo\nbar</p>\n<hr />\n<p>baz</p>\n",
+"cmark": "<p>Foo\nbar</p>\n<hr />\n<p>baz</p>\n"
+},
+{
+"n": 76,
+"section": "Setext headings",
+"ext": "",
+"md": "Foo\nbar\n\\---\nbaz\n",
+"spec": "<p>Foo\nbar\n---\nbaz</p>\n",
+"cmark": "<p>Foo\nbar\n---\nbaz</p>\n"
+},
+{
+"n": 77,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    a simple\n      indented code block\n",
+"spec": "<pre><code>a simple\n  indented code block\n</code></pre>\n",
+"cmark": "<pre><code>a simple\n  indented code block\n</code></pre>\n"
+},
+{
+"n": 78,
+"section": "Indented code blocks",
+"ext": "",
+"md": "  - foo\n\n    bar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n"
+},
+{
+"n": 79,
+"section": "Indented code blocks",
+"ext": "",
+"md": "1.  foo\n\n    - bar\n",
+"spec": "<ol>\n<li>\n<p>foo</p>\n<ul>\n<li>bar</li>\n</ul>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>foo</p>\n<ul>\n<li>bar</li>\n</ul>\n</li>\n</ol>\n"
+},
+{
+"n": 80,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    <a/>\n    *hi*\n\n    - one\n",
+"spec": "<pre><code>&lt;a/&gt;\n*hi*\n\n- one\n</code></pre>\n",
+"cmark": "<pre><code>&lt;a/&gt;\n*hi*\n\n- one\n</code></pre>\n"
+},
+{
+"n": 81,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    chunk1\n\n    chunk2\n  \n \n \n    chunk3\n",
+"spec": "<pre><code>chunk1\n\nchunk2\n\n\n\nchunk3\n</code></pre>\n",
+"cmark": "<pre><code>chunk1\n\nchunk2\n\n\n\nchunk3\n</code></pre>\n"
+},
+{
+"n": 82,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    chunk1\n      \n      chunk2\n",
+"spec": "<pre><code>chunk1\n  \n  chunk2\n</code></pre>\n",
+"cmark": "<pre><code>chunk1\n  \n  chunk2\n</code></pre>\n"
+},
+{
+"n": 83,
+"section": "Indented code blocks",
+"ext": "",
+"md": "Foo\n    bar\n\n",
+"spec": "<p>Foo\nbar</p>\n",
+"cmark": "<p>Foo\nbar</p>\n"
+},
+{
+"n": 84,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    foo\nbar\n",
+"spec": "<pre><code>foo\n</code></pre>\n<p>bar</p>\n",
+"cmark": "<pre><code>foo\n</code></pre>\n<p>bar</p>\n"
+},
+{
+"n": 85,
+"section": "Indented code blocks",
+"ext": "",
+"md": "# Heading\n    foo\nHeading\n------\n    foo\n----\n",
+"spec": "<h1>Heading</h1>\n<pre><code>foo\n</code></pre>\n<h2>Heading</h2>\n<pre><code>foo\n</code></pre>\n<hr />\n",
+"cmark": "<h1>Heading</h1>\n<pre><code>foo\n</code></pre>\n<h2>Heading</h2>\n<pre><code>foo\n</code></pre>\n<hr />\n"
+},
+{
+"n": 86,
+"section": "Indented code blocks",
+"ext": "",
+"md": "        foo\n    bar\n",
+"spec": "<pre><code>    foo\nbar\n</code></pre>\n",
+"cmark": "<pre><code>    foo\nbar\n</code></pre>\n"
+},
+{
+"n": 87,
+"section": "Indented code blocks",
+"ext": "",
+"md": "\n    \n    foo\n    \n\n",
+"spec": "<pre><code>foo\n</code></pre>\n",
+"cmark": "<pre><code>foo\n</code></pre>\n"
+},
+{
+"n": 88,
+"section": "Indented code blocks",
+"ext": "",
+"md": "    foo  \n",
+"spec": "<pre><code>foo  \n</code></pre>\n",
+"cmark": "<pre><code>foo  \n</code></pre>\n"
+},
+{
+"n": 89,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\n<\n >\n```\n",
+"spec": "<pre><code>&lt;\n &gt;\n</code></pre>\n",
+"cmark": "<pre><code>&lt;\n &gt;\n</code></pre>\n"
+},
+{
+"n": 90,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~\n<\n >\n~~~\n",
+"spec": "<pre><code>&lt;\n &gt;\n</code></pre>\n",
+"cmark": "<pre><code>&lt;\n &gt;\n</code></pre>\n"
+},
+{
+"n": 91,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "``\nfoo\n``\n",
+"spec": "<p><code>foo</code></p>\n",
+"cmark": "<p><code>foo</code></p>\n"
+},
+{
+"n": 92,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\naaa\n~~~\n```\n",
+"spec": "<pre><code>aaa\n~~~\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n~~~\n</code></pre>\n"
+},
+{
+"n": 93,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~\naaa\n```\n~~~\n",
+"spec": "<pre><code>aaa\n```\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n```\n</code></pre>\n"
+},
+{
+"n": 94,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "````\naaa\n```\n``````\n",
+"spec": "<pre><code>aaa\n```\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n```\n</code></pre>\n"
+},
+{
+"n": 95,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~~\naaa\n~~~\n~~~~\n",
+"spec": "<pre><code>aaa\n~~~\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n~~~\n</code></pre>\n"
+},
+{
+"n": 96,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\n",
+"spec": "<pre><code></code></pre>\n",
+"cmark": "<pre><code></code></pre>\n"
+},
+{
+"n": 97,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "`````\n\n```\naaa\n",
+"spec": "<pre><code>\n```\naaa\n</code></pre>\n",
+"cmark": "<pre><code>\n```\naaa\n</code></pre>\n"
+},
+{
+"n": 98,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "> ```\n> aaa\n\nbbb\n",
+"spec": "<blockquote>\n<pre><code>aaa\n</code></pre>\n</blockquote>\n<p>bbb</p>\n",
+"cmark": "<blockquote>\n<pre><code>aaa\n</code></pre>\n</blockquote>\n<p>bbb</p>\n"
+},
+{
+"n": 99,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\n\n  \n```\n",
+"spec": "<pre><code>\n  \n</code></pre>\n",
+"cmark": "<pre><code>\n  \n</code></pre>\n"
+},
+{
+"n": 100,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\n```\n",
+"spec": "<pre><code></code></pre>\n",
+"cmark": "<pre><code></code></pre>\n"
+},
+{
+"n": 101,
+"section": "Fenced code blocks",
+"ext": "",
+"md": " ```\n aaa\naaa\n```\n",
+"spec": "<pre><code>aaa\naaa\n</code></pre>\n",
+"cmark": "<pre><code>aaa\naaa\n</code></pre>\n"
+},
+{
+"n": 102,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "  ```\naaa\n  aaa\naaa\n  ```\n",
+"spec": "<pre><code>aaa\naaa\naaa\n</code></pre>\n",
+"cmark": "<pre><code>aaa\naaa\naaa\n</code></pre>\n"
+},
+{
+"n": 103,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "   ```\n   aaa\n    aaa\n  aaa\n   ```\n",
+"spec": "<pre><code>aaa\n aaa\naaa\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n aaa\naaa\n</code></pre>\n"
+},
+{
+"n": 104,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "    ```\n    aaa\n    ```\n",
+"spec": "<pre><code>```\naaa\n```\n</code></pre>\n",
+"cmark": "<pre><code>```\naaa\n```\n</code></pre>\n"
+},
+{
+"n": 105,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\naaa\n  ```\n",
+"spec": "<pre><code>aaa\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n</code></pre>\n"
+},
+{
+"n": 106,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "   ```\naaa\n  ```\n",
+"spec": "<pre><code>aaa\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n</code></pre>\n"
+},
+{
+"n": 107,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\naaa\n    ```\n",
+"spec": "<pre><code>aaa\n    ```\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n    ```\n</code></pre>\n"
+},
+{
+"n": 108,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "``` ```\naaa\n",
+"spec": "<p><code> </code>\naaa</p>\n",
+"cmark": "<p><code> </code>\naaa</p>\n"
+},
+{
+"n": 109,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~~~~\naaa\n~~~ ~~\n",
+"spec": "<pre><code>aaa\n~~~ ~~\n</code></pre>\n",
+"cmark": "<pre><code>aaa\n~~~ ~~\n</code></pre>\n"
+},
+{
+"n": 110,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "foo\n```\nbar\n```\nbaz\n",
+"spec": "<p>foo</p>\n<pre><code>bar\n</code></pre>\n<p>baz</p>\n",
+"cmark": "<p>foo</p>\n<pre><code>bar\n</code></pre>\n<p>baz</p>\n"
+},
+{
+"n": 111,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "foo\n---\n~~~\nbar\n~~~\n# baz\n",
+"spec": "<h2>foo</h2>\n<pre><code>bar\n</code></pre>\n<h1>baz</h1>\n",
+"cmark": "<h2>foo</h2>\n<pre><code>bar\n</code></pre>\n<h1>baz</h1>\n"
+},
+{
+"n": 112,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```ruby\ndef foo(x)\n  return 3\nend\n```\n",
+"spec": "<pre><code class=\"language-ruby\">def foo(x)\n  return 3\nend\n</code></pre>\n",
+"cmark": "<pre><code class=\"language-ruby\">def foo(x)\n  return 3\nend\n</code></pre>\n"
+},
+{
+"n": 113,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~~    ruby startline=3 $%@#$\ndef foo(x)\n  return 3\nend\n~~~~~~~\n",
+"spec": "<pre><code class=\"language-ruby\">def foo(x)\n  return 3\nend\n</code></pre>\n",
+"cmark": "<pre><code class=\"language-ruby\">def foo(x)\n  return 3\nend\n</code></pre>\n"
+},
+{
+"n": 114,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "````;\n````\n",
+"spec": "<pre><code class=\"language-;\"></code></pre>\n",
+"cmark": "<pre><code class=\"language-;\"></code></pre>\n"
+},
+{
+"n": 115,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "``` aa ```\nfoo\n",
+"spec": "<p><code>aa</code>\nfoo</p>\n",
+"cmark": "<p><code>aa</code>\nfoo</p>\n"
+},
+{
+"n": 116,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "~~~ aa ``` ~~~\nfoo\n~~~\n",
+"spec": "<pre><code class=\"language-aa\">foo\n</code></pre>\n",
+"cmark": "<pre><code class=\"language-aa\">foo\n</code></pre>\n"
+},
+{
+"n": 117,
+"section": "Fenced code blocks",
+"ext": "",
+"md": "```\n``` aaa\n```\n",
+"spec": "<pre><code>``` aaa\n</code></pre>\n",
+"cmark": "<pre><code>``` aaa\n</code></pre>\n"
+},
+{
+"n": 118,
+"section": "HTML blocks",
+"ext": "",
+"md": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>\n",
+"spec": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>\n",
+"cmark": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>\n"
+},
+{
+"n": 119,
+"section": "HTML blocks",
+"ext": "",
+"md": "<table>\n  <tr>\n    <td>\n           hi\n    </td>\n  </tr>\n</table>\n\nokay.\n",
+"spec": "<table>\n  <tr>\n    <td>\n           hi\n    </td>\n  </tr>\n</table>\n<p>okay.</p>\n",
+"cmark": "<table>\n  <tr>\n    <td>\n           hi\n    </td>\n  </tr>\n</table>\n<p>okay.</p>\n"
+},
+{
+"n": 120,
+"section": "HTML blocks",
+"ext": "",
+"md": " <div>\n  *hello*\n         <foo><a>\n",
+"spec": " <div>\n  *hello*\n         <foo><a>\n",
+"cmark": " <div>\n  *hello*\n         <foo><a>\n"
+},
+{
+"n": 121,
+"section": "HTML blocks",
+"ext": "",
+"md": "</div>\n*foo*\n",
+"spec": "</div>\n*foo*\n",
+"cmark": "</div>\n*foo*\n"
+},
+{
+"n": 122,
+"section": "HTML blocks",
+"ext": "",
+"md": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>\n",
+"spec": "<DIV CLASS=\"foo\">\n<p><em>Markdown</em></p>\n</DIV>\n",
+"cmark": "<DIV CLASS=\"foo\">\n<p><em>Markdown</em></p>\n</DIV>\n"
+},
+{
+"n": 123,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div id=\"foo\"\n  class=\"bar\">\n</div>\n",
+"spec": "<div id=\"foo\"\n  class=\"bar\">\n</div>\n",
+"cmark": "<div id=\"foo\"\n  class=\"bar\">\n</div>\n"
+},
+{
+"n": 124,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div id=\"foo\" class=\"bar\n  baz\">\n</div>\n",
+"spec": "<div id=\"foo\" class=\"bar\n  baz\">\n</div>\n",
+"cmark": "<div id=\"foo\" class=\"bar\n  baz\">\n</div>\n"
+},
+{
+"n": 125,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div>\n*foo*\n\n*bar*\n",
+"spec": "<div>\n*foo*\n<p><em>bar</em></p>\n",
+"cmark": "<div>\n*foo*\n<p><em>bar</em></p>\n"
+},
+{
+"n": 126,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div id=\"foo\"\n*hi*\n",
+"spec": "<div id=\"foo\"\n*hi*\n",
+"cmark": "<div id=\"foo\"\n*hi*\n"
+},
+{
+"n": 127,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div class\nfoo\n",
+"spec": "<div class\nfoo\n",
+"cmark": "<div class\nfoo\n"
+},
+{
+"n": 128,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div *???-&&&-<---\n*foo*\n",
+"spec": "<div *???-&&&-<---\n*foo*\n",
+"cmark": "<div *???-&&&-<---\n*foo*\n"
+},
+{
+"n": 129,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div><a href=\"bar\">*foo*</a></div>\n",
+"spec": "<div><a href=\"bar\">*foo*</a></div>\n",
+"cmark": "<div><a href=\"bar\">*foo*</a></div>\n"
+},
+{
+"n": 130,
+"section": "HTML blocks",
+"ext": "",
+"md": "<table><tr><td>\nfoo\n</td></tr></table>\n",
+"spec": "<table><tr><td>\nfoo\n</td></tr></table>\n",
+"cmark": "<table><tr><td>\nfoo\n</td></tr></table>\n"
+},
+{
+"n": 131,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div></div>\n``` c\nint x = 33;\n```\n",
+"spec": "<div></div>\n``` c\nint x = 33;\n```\n",
+"cmark": "<div></div>\n``` c\nint x = 33;\n```\n"
+},
+{
+"n": 132,
+"section": "HTML blocks",
+"ext": "",
+"md": "<a href=\"foo\">\n*bar*\n</a>\n",
+"spec": "<a href=\"foo\">\n*bar*\n</a>\n",
+"cmark": "<a href=\"foo\">\n*bar*\n</a>\n"
+},
+{
+"n": 133,
+"section": "HTML blocks",
+"ext": "",
+"md": "<Warning>\n*bar*\n</Warning>\n",
+"spec": "<Warning>\n*bar*\n</Warning>\n",
+"cmark": "<Warning>\n*bar*\n</Warning>\n"
+},
+{
+"n": 134,
+"section": "HTML blocks",
+"ext": "",
+"md": "<i class=\"foo\">\n*bar*\n</i>\n",
+"spec": "<i class=\"foo\">\n*bar*\n</i>\n",
+"cmark": "<i class=\"foo\">\n*bar*\n</i>\n"
+},
+{
+"n": 135,
+"section": "HTML blocks",
+"ext": "",
+"md": "</ins>\n*bar*\n",
+"spec": "</ins>\n*bar*\n",
+"cmark": "</ins>\n*bar*\n"
+},
+{
+"n": 136,
+"section": "HTML blocks",
+"ext": "",
+"md": "<del>\n*foo*\n</del>\n",
+"spec": "<del>\n*foo*\n</del>\n",
+"cmark": "<del>\n*foo*\n</del>\n"
+},
+{
+"n": 137,
+"section": "HTML blocks",
+"ext": "",
+"md": "<del>\n\n*foo*\n\n</del>\n",
+"spec": "<del>\n<p><em>foo</em></p>\n</del>\n",
+"cmark": "<del>\n<p><em>foo</em></p>\n</del>\n"
+},
+{
+"n": 138,
+"section": "HTML blocks",
+"ext": "",
+"md": "<del>*foo*</del>\n",
+"spec": "<p><del><em>foo</em></del></p>\n",
+"cmark": "<p><del><em>foo</em></del></p>\n"
+},
+{
+"n": 139,
+"section": "HTML blocks",
+"ext": "",
+"md": "<pre language=\"haskell\"><code>\nimport Text.HTML.TagSoup\n\nmain :: IO ()\nmain = print $ parseTags tags\n</code></pre>\nokay\n",
+"spec": "<pre language=\"haskell\"><code>\nimport Text.HTML.TagSoup\n\nmain :: IO ()\nmain = print $ parseTags tags\n</code></pre>\n<p>okay</p>\n",
+"cmark": "<pre language=\"haskell\"><code>\nimport Text.HTML.TagSoup\n\nmain :: IO ()\nmain = print $ parseTags tags\n</code></pre>\n<p>okay</p>\n"
+},
+{
+"n": 140,
+"section": "HTML blocks",
+"ext": "",
+"md": "<script type=\"text/javascript\">\n// JavaScript example\n\ndocument.getElementById(\"demo\").innerHTML = \"Hello JavaScript!\";\n</script>\nokay\n",
+"spec": "<script type=\"text/javascript\">\n// JavaScript example\n\ndocument.getElementById(\"demo\").innerHTML = \"Hello JavaScript!\";\n</script>\n<p>okay</p>\n",
+"cmark": "<script type=\"text/javascript\">\n// JavaScript example\n\ndocument.getElementById(\"demo\").innerHTML = \"Hello JavaScript!\";\n</script>\n<p>okay</p>\n"
+},
+{
+"n": 141,
+"section": "HTML blocks",
+"ext": "",
+"md": "<style\n  type=\"text/css\">\nh1 {color:red;}\n\np {color:blue;}\n</style>\nokay\n",
+"spec": "<style\n  type=\"text/css\">\nh1 {color:red;}\n\np {color:blue;}\n</style>\n<p>okay</p>\n",
+"cmark": "<style\n  type=\"text/css\">\nh1 {color:red;}\n\np {color:blue;}\n</style>\n<p>okay</p>\n"
+},
+{
+"n": 142,
+"section": "HTML blocks",
+"ext": "",
+"md": "<style\n  type=\"text/css\">\n\nfoo\n",
+"spec": "<style\n  type=\"text/css\">\n\nfoo\n",
+"cmark": "<style\n  type=\"text/css\">\n\nfoo\n"
+},
+{
+"n": 143,
+"section": "HTML blocks",
+"ext": "",
+"md": "> <div>\n> foo\n\nbar\n",
+"spec": "<blockquote>\n<div>\nfoo\n</blockquote>\n<p>bar</p>\n",
+"cmark": "<blockquote>\n<div>\nfoo\n</blockquote>\n<p>bar</p>\n"
+},
+{
+"n": 144,
+"section": "HTML blocks",
+"ext": "",
+"md": "- <div>\n- foo\n",
+"spec": "<ul>\n<li>\n<div>\n</li>\n<li>foo</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<div>\n</li>\n<li>foo</li>\n</ul>\n"
+},
+{
+"n": 145,
+"section": "HTML blocks",
+"ext": "",
+"md": "<style>p{color:red;}</style>\n*foo*\n",
+"spec": "<style>p{color:red;}</style>\n<p><em>foo</em></p>\n",
+"cmark": "<style>p{color:red;}</style>\n<p><em>foo</em></p>\n"
+},
+{
+"n": 146,
+"section": "HTML blocks",
+"ext": "",
+"md": "<!-- foo -->*bar*\n*baz*\n",
+"spec": "<!-- foo -->*bar*\n<p><em>baz</em></p>\n",
+"cmark": "<!-- foo -->*bar*\n<p><em>baz</em></p>\n"
+},
+{
+"n": 147,
+"section": "HTML blocks",
+"ext": "",
+"md": "<script>\nfoo\n</script>1. *bar*\n",
+"spec": "<script>\nfoo\n</script>1. *bar*\n",
+"cmark": "<script>\nfoo\n</script>1. *bar*\n"
+},
+{
+"n": 148,
+"section": "HTML blocks",
+"ext": "",
+"md": "<!-- Foo\n\nbar\n   baz -->\nokay\n",
+"spec": "<!-- Foo\n\nbar\n   baz -->\n<p>okay</p>\n",
+"cmark": "<!-- Foo\n\nbar\n   baz -->\n<p>okay</p>\n"
+},
+{
+"n": 149,
+"section": "HTML blocks",
+"ext": "",
+"md": "<?php\n\n  echo '>';\n\n?>\nokay\n",
+"spec": "<?php\n\n  echo '>';\n\n?>\n<p>okay</p>\n",
+"cmark": "<?php\n\n  echo '>';\n\n?>\n<p>okay</p>\n"
+},
+{
+"n": 150,
+"section": "HTML blocks",
+"ext": "",
+"md": "<!DOCTYPE html>\n",
+"spec": "<!DOCTYPE html>\n",
+"cmark": "<!DOCTYPE html>\n"
+},
+{
+"n": 151,
+"section": "HTML blocks",
+"ext": "",
+"md": "<![CDATA[\nfunction matchwo(a,b)\n{\n  if (a < b && a < 0) then {\n    return 1;\n\n  } else {\n\n    return 0;\n  }\n}\n]]>\nokay\n",
+"spec": "<![CDATA[\nfunction matchwo(a,b)\n{\n  if (a < b && a < 0) then {\n    return 1;\n\n  } else {\n\n    return 0;\n  }\n}\n]]>\n<p>okay</p>\n",
+"cmark": "<![CDATA[\nfunction matchwo(a,b)\n{\n  if (a < b && a < 0) then {\n    return 1;\n\n  } else {\n\n    return 0;\n  }\n}\n]]>\n<p>okay</p>\n"
+},
+{
+"n": 152,
+"section": "HTML blocks",
+"ext": "",
+"md": "  <!-- foo -->\n\n    <!-- foo -->\n",
+"spec": "  <!-- foo -->\n<pre><code>&lt;!-- foo --&gt;\n</code></pre>\n",
+"cmark": "  <!-- foo -->\n<pre><code>&lt;!-- foo --&gt;\n</code></pre>\n"
+},
+{
+"n": 153,
+"section": "HTML blocks",
+"ext": "",
+"md": "  <div>\n\n    <div>\n",
+"spec": "  <div>\n<pre><code>&lt;div&gt;\n</code></pre>\n",
+"cmark": "  <div>\n<pre><code>&lt;div&gt;\n</code></pre>\n"
+},
+{
+"n": 154,
+"section": "HTML blocks",
+"ext": "",
+"md": "Foo\n<div>\nbar\n</div>\n",
+"spec": "<p>Foo</p>\n<div>\nbar\n</div>\n",
+"cmark": "<p>Foo</p>\n<div>\nbar\n</div>\n"
+},
+{
+"n": 155,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div>\nbar\n</div>\n*foo*\n",
+"spec": "<div>\nbar\n</div>\n*foo*\n",
+"cmark": "<div>\nbar\n</div>\n*foo*\n"
+},
+{
+"n": 156,
+"section": "HTML blocks",
+"ext": "",
+"md": "Foo\n<a href=\"bar\">\nbaz\n",
+"spec": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n",
+"cmark": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
+},
+{
+"n": 157,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div>\n\n*Emphasized* text.\n\n</div>\n",
+"spec": "<div>\n<p><em>Emphasized</em> text.</p>\n</div>\n",
+"cmark": "<div>\n<p><em>Emphasized</em> text.</p>\n</div>\n"
+},
+{
+"n": 158,
+"section": "HTML blocks",
+"ext": "",
+"md": "<div>\n*Emphasized* text.\n</div>\n",
+"spec": "<div>\n*Emphasized* text.\n</div>\n",
+"cmark": "<div>\n*Emphasized* text.\n</div>\n"
+},
+{
+"n": 159,
+"section": "HTML blocks",
+"ext": "",
+"md": "<table>\n\n<tr>\n\n<td>\nHi\n</td>\n\n</tr>\n\n</table>\n",
+"spec": "<table>\n<tr>\n<td>\nHi\n</td>\n</tr>\n</table>\n",
+"cmark": "<table>\n<tr>\n<td>\nHi\n</td>\n</tr>\n</table>\n"
+},
+{
+"n": 160,
+"section": "HTML blocks",
+"ext": "",
+"md": "<table>\n\n  <tr>\n\n    <td>\n      Hi\n    </td>\n\n  </tr>\n\n</table>\n",
+"spec": "<table>\n  <tr>\n<pre><code>&lt;td&gt;\n  Hi\n&lt;/td&gt;\n</code></pre>\n  </tr>\n</table>\n",
+"cmark": "<table>\n  <tr>\n<pre><code>&lt;td&gt;\n  Hi\n&lt;/td&gt;\n</code></pre>\n  </tr>\n</table>\n"
+},
+{
+"n": 161,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url \"title\"\n\n[foo]\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 162,
+"section": "Link reference definitions",
+"ext": "",
+"md": "   [foo]: \n      /url  \n           'the title'  \n\n[foo]\n",
+"spec": "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"the title\">foo</a></p>\n"
+},
+{
+"n": 163,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[Foo*bar\\]]:my_(url) 'title (with parens)'\n\n[Foo*bar\\]]\n",
+"spec": "<p><a href=\"my_(url)\" title=\"title (with parens)\">Foo*bar]</a></p>\n",
+"cmark": "<p><a href=\"my_(url)\" title=\"title (with parens)\">Foo*bar]</a></p>\n"
+},
+{
+"n": 164,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[Foo bar]:\n<my url>\n'title'\n\n[Foo bar]\n",
+"spec": "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>\n",
+"cmark": "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>\n"
+},
+{
+"n": 165,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url '\ntitle\nline1\nline2\n'\n\n[foo]\n",
+"spec": "<p><a href=\"/url\" title=\"\ntitle\nline1\nline2\n\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"\ntitle\nline1\nline2\n\">foo</a></p>\n"
+},
+{
+"n": 166,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url 'title\n\nwith blank line'\n\n[foo]\n",
+"spec": "<p>[foo]: /url 'title</p>\n<p>with blank line'</p>\n<p>[foo]</p>\n",
+"cmark": "<p>[foo]: /url 'title</p>\n<p>with blank line'</p>\n<p>[foo]</p>\n"
+},
+{
+"n": 167,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]:\n/url\n\n[foo]\n",
+"spec": "<p><a href=\"/url\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\">foo</a></p>\n"
+},
+{
+"n": 168,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]:\n\n[foo]\n",
+"spec": "<p>[foo]:</p>\n<p>[foo]</p>\n",
+"cmark": "<p>[foo]:</p>\n<p>[foo]</p>\n"
+},
+{
+"n": 169,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: <>\n\n[foo]\n",
+"spec": "<p><a href=\"\">foo</a></p>\n",
+"cmark": "<p><a href=\"\">foo</a></p>\n"
+},
+{
+"n": 170,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: <bar>(baz)\n\n[foo]\n",
+"spec": "<p>[foo]: <bar>(baz)</p>\n<p>[foo]</p>\n",
+"cmark": "<p>[foo]: <bar>(baz)</p>\n<p>[foo]</p>\n"
+},
+{
+"n": 171,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\\bar\\*baz \"foo\\\"bar\\baz\"\n\n[foo]\n",
+"spec": "<p><a href=\"/url%5Cbar*baz\" title=\"foo&quot;bar\\baz\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url%5Cbar*baz\" title=\"foo&quot;bar\\baz\">foo</a></p>\n"
+},
+{
+"n": 172,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]\n\n[foo]: url\n",
+"spec": "<p><a href=\"url\">foo</a></p>\n",
+"cmark": "<p><a href=\"url\">foo</a></p>\n"
+},
+{
+"n": 173,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]\n\n[foo]: first\n[foo]: second\n",
+"spec": "<p><a href=\"first\">foo</a></p>\n",
+"cmark": "<p><a href=\"first\">foo</a></p>\n"
+},
+{
+"n": 174,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[FOO]: /url\n\n[Foo]\n",
+"spec": "<p><a href=\"/url\">Foo</a></p>\n",
+"cmark": "<p><a href=\"/url\">Foo</a></p>\n"
+},
+{
+"n": 175,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[ΑΓΩ]: /φου\n\n[αγω]\n",
+"spec": "<p><a href=\"/%CF%86%CE%BF%CF%85\">αγω</a></p>\n",
+"cmark": "<p><a href=\"/%CF%86%CE%BF%CF%85\">αγω</a></p>\n"
+},
+{
+"n": 176,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\n",
+"spec": "",
+"cmark": ""
+},
+{
+"n": 177,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[\nfoo\n]: /url\nbar\n",
+"spec": "<p>bar</p>\n",
+"cmark": "<p>bar</p>\n"
+},
+{
+"n": 178,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url \"title\" ok\n",
+"spec": "<p>[foo]: /url &quot;title&quot; ok</p>\n",
+"cmark": "<p>[foo]: /url &quot;title&quot; ok</p>\n"
+},
+{
+"n": 179,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\n\"title\" ok\n",
+"spec": "<p>&quot;title&quot; ok</p>\n",
+"cmark": "<p>&quot;title&quot; ok</p>\n"
+},
+{
+"n": 180,
+"section": "Link reference definitions",
+"ext": "",
+"md": "    [foo]: /url \"title\"\n\n[foo]\n",
+"spec": "<pre><code>[foo]: /url &quot;title&quot;\n</code></pre>\n<p>[foo]</p>\n",
+"cmark": "<pre><code>[foo]: /url &quot;title&quot;\n</code></pre>\n<p>[foo]</p>\n"
+},
+{
+"n": 181,
+"section": "Link reference definitions",
+"ext": "",
+"md": "```\n[foo]: /url\n```\n\n[foo]\n",
+"spec": "<pre><code>[foo]: /url\n</code></pre>\n<p>[foo]</p>\n",
+"cmark": "<pre><code>[foo]: /url\n</code></pre>\n<p>[foo]</p>\n"
+},
+{
+"n": 182,
+"section": "Link reference definitions",
+"ext": "",
+"md": "Foo\n[bar]: /baz\n\n[bar]\n",
+"spec": "<p>Foo\n[bar]: /baz</p>\n<p>[bar]</p>\n",
+"cmark": "<p>Foo\n[bar]: /baz</p>\n<p>[bar]</p>\n"
+},
+{
+"n": 183,
+"section": "Link reference definitions",
+"ext": "",
+"md": "# [Foo]\n[foo]: /url\n> bar\n",
+"spec": "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+"cmark": "<h1><a href=\"/url\">Foo</a></h1>\n<blockquote>\n<p>bar</p>\n</blockquote>\n"
+},
+{
+"n": 184,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\nbar\n===\n[foo]\n",
+"spec": "<h1>bar</h1>\n<p><a href=\"/url\">foo</a></p>\n",
+"cmark": "<h1>bar</h1>\n<p><a href=\"/url\">foo</a></p>\n"
+},
+{
+"n": 185,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\n===\n[foo]\n",
+"spec": "<p>===\n<a href=\"/url\">foo</a></p>\n",
+"cmark": "<p>===\n<a href=\"/url\">foo</a></p>\n"
+},
+{
+"n": 186,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /foo-url \"foo\"\n[bar]: /bar-url\n  \"bar\"\n[baz]: /baz-url\n\n[foo],\n[bar],\n[baz]\n",
+"spec": "<p><a href=\"/foo-url\" title=\"foo\">foo</a>,\n<a href=\"/bar-url\" title=\"bar\">bar</a>,\n<a href=\"/baz-url\">baz</a></p>\n",
+"cmark": "<p><a href=\"/foo-url\" title=\"foo\">foo</a>,\n<a href=\"/bar-url\" title=\"bar\">bar</a>,\n<a href=\"/baz-url\">baz</a></p>\n"
+},
+{
+"n": 187,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]\n\n> [foo]: /url\n",
+"spec": "<p><a href=\"/url\">foo</a></p>\n<blockquote>\n</blockquote>\n",
+"cmark": "<p><a href=\"/url\">foo</a></p>\n<blockquote>\n</blockquote>\n"
+},
+{
+"n": 188,
+"section": "Link reference definitions",
+"ext": "",
+"md": "[foo]: /url\n",
+"spec": "",
+"cmark": ""
+},
+{
+"n": 189,
+"section": "Paragraphs",
+"ext": "",
+"md": "aaa\n\nbbb\n",
+"spec": "<p>aaa</p>\n<p>bbb</p>\n",
+"cmark": "<p>aaa</p>\n<p>bbb</p>\n"
+},
+{
+"n": 190,
+"section": "Paragraphs",
+"ext": "",
+"md": "aaa\nbbb\n\nccc\nddd\n",
+"spec": "<p>aaa\nbbb</p>\n<p>ccc\nddd</p>\n",
+"cmark": "<p>aaa\nbbb</p>\n<p>ccc\nddd</p>\n"
+},
+{
+"n": 191,
+"section": "Paragraphs",
+"ext": "",
+"md": "aaa\n\n\nbbb\n",
+"spec": "<p>aaa</p>\n<p>bbb</p>\n",
+"cmark": "<p>aaa</p>\n<p>bbb</p>\n"
+},
+{
+"n": 192,
+"section": "Paragraphs",
+"ext": "",
+"md": "  aaa\n bbb\n",
+"spec": "<p>aaa\nbbb</p>\n",
+"cmark": "<p>aaa\nbbb</p>\n"
+},
+{
+"n": 193,
+"section": "Paragraphs",
+"ext": "",
+"md": "aaa\n             bbb\n                                       ccc\n",
+"spec": "<p>aaa\nbbb\nccc</p>\n",
+"cmark": "<p>aaa\nbbb\nccc</p>\n"
+},
+{
+"n": 194,
+"section": "Paragraphs",
+"ext": "",
+"md": "   aaa\nbbb\n",
+"spec": "<p>aaa\nbbb</p>\n",
+"cmark": "<p>aaa\nbbb</p>\n"
+},
+{
+"n": 195,
+"section": "Paragraphs",
+"ext": "",
+"md": "    aaa\nbbb\n",
+"spec": "<pre><code>aaa\n</code></pre>\n<p>bbb</p>\n",
+"cmark": "<pre><code>aaa\n</code></pre>\n<p>bbb</p>\n"
+},
+{
+"n": 196,
+"section": "Paragraphs",
+"ext": "",
+"md": "aaa     \nbbb     \n",
+"spec": "<p>aaa<br />\nbbb</p>\n",
+"cmark": "<p>aaa<br />\nbbb</p>\n"
+},
+{
+"n": 197,
+"section": "Blank lines",
+"ext": "",
+"md": "  \n\naaa\n  \n\n# aaa\n\n  \n",
+"spec": "<p>aaa</p>\n<h1>aaa</h1>\n",
+"cmark": "<p>aaa</p>\n<h1>aaa</h1>\n"
+},
+{
+"n": 198,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| foo | bar |\n| --- | --- |\n| baz | bim |\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>\n"
+},
+{
+"n": 199,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | defghi |\n:-: | -----------:\nbar | baz\n",
+"spec": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>\n"
+},
+{
+"n": 200,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| f\\|oo  |\n| ------ |\n| b `\\|` az |\n| b **\\|** im |\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>\n"
+},
+{
+"n": 201,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | def |\n| --- | --- |\n| bar | baz |\n> bar\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>\n"
+},
+{
+"n": 202,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | def |\n| --- | --- |\n| bar | baz |\nbar\n\nbar\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>\n"
+},
+{
+"n": 203,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | def |\n| --- |\n| bar |\n",
+"spec": "<p>| abc | def |\n| --- |\n| bar |</p>\n",
+"cmark": "<p>| abc | def |\n| --- |\n| bar |</p>\n"
+},
+{
+"n": 204,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n"
+},
+{
+"n": 205,
+"section": "Tables (extension)",
+"ext": "table",
+"md": "| abc | def |\n| --- | --- |\n",
+"spec": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>\n",
+"cmark": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>\n"
+},
+{
+"n": 206,
+"section": "Block quotes",
+"ext": "",
+"md": "> # Foo\n> bar\n> baz\n",
+"spec": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n"
+},
+{
+"n": 207,
+"section": "Block quotes",
+"ext": "",
+"md": "># Foo\n>bar\n> baz\n",
+"spec": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n"
+},
+{
+"n": 208,
+"section": "Block quotes",
+"ext": "",
+"md": "   > # Foo\n   > bar\n > baz\n",
+"spec": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n"
+},
+{
+"n": 209,
+"section": "Block quotes",
+"ext": "",
+"md": "    > # Foo\n    > bar\n    > baz\n",
+"spec": "<pre><code>&gt; # Foo\n&gt; bar\n&gt; baz\n</code></pre>\n",
+"cmark": "<pre><code>&gt; # Foo\n&gt; bar\n&gt; baz\n</code></pre>\n"
+},
+{
+"n": 210,
+"section": "Block quotes",
+"ext": "",
+"md": "> # Foo\n> bar\nbaz\n",
+"spec": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<h1>Foo</h1>\n<p>bar\nbaz</p>\n</blockquote>\n"
+},
+{
+"n": 211,
+"section": "Block quotes",
+"ext": "",
+"md": "> bar\nbaz\n> foo\n",
+"spec": "<blockquote>\n<p>bar\nbaz\nfoo</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>bar\nbaz\nfoo</p>\n</blockquote>\n"
+},
+{
+"n": 212,
+"section": "Block quotes",
+"ext": "",
+"md": "> foo\n---\n",
+"spec": "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr />\n",
+"cmark": "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr />\n"
+},
+{
+"n": 213,
+"section": "Block quotes",
+"ext": "",
+"md": "> - foo\n- bar\n",
+"spec": "<blockquote>\n<ul>\n<li>foo</li>\n</ul>\n</blockquote>\n<ul>\n<li>bar</li>\n</ul>\n",
+"cmark": "<blockquote>\n<ul>\n<li>foo</li>\n</ul>\n</blockquote>\n<ul>\n<li>bar</li>\n</ul>\n"
+},
+{
+"n": 214,
+"section": "Block quotes",
+"ext": "",
+"md": ">     foo\n    bar\n",
+"spec": "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n<pre><code>bar\n</code></pre>\n",
+"cmark": "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n<pre><code>bar\n</code></pre>\n"
+},
+{
+"n": 215,
+"section": "Block quotes",
+"ext": "",
+"md": "> ```\nfoo\n```\n",
+"spec": "<blockquote>\n<pre><code></code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code></code></pre>\n",
+"cmark": "<blockquote>\n<pre><code></code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code></code></pre>\n"
+},
+{
+"n": 216,
+"section": "Block quotes",
+"ext": "",
+"md": "> foo\n    - bar\n",
+"spec": "<blockquote>\n<p>foo\n- bar</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo\n- bar</p>\n</blockquote>\n"
+},
+{
+"n": 217,
+"section": "Block quotes",
+"ext": "",
+"md": ">\n",
+"spec": "<blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n</blockquote>\n"
+},
+{
+"n": 218,
+"section": "Block quotes",
+"ext": "",
+"md": ">\n>  \n> \n",
+"spec": "<blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n</blockquote>\n"
+},
+{
+"n": 219,
+"section": "Block quotes",
+"ext": "",
+"md": ">\n> foo\n>  \n",
+"spec": "<blockquote>\n<p>foo</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo</p>\n</blockquote>\n"
+},
+{
+"n": 220,
+"section": "Block quotes",
+"ext": "",
+"md": "> foo\n\n> bar\n",
+"spec": "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo</p>\n</blockquote>\n<blockquote>\n<p>bar</p>\n</blockquote>\n"
+},
+{
+"n": 221,
+"section": "Block quotes",
+"ext": "",
+"md": "> foo\n> bar\n",
+"spec": "<blockquote>\n<p>foo\nbar</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo\nbar</p>\n</blockquote>\n"
+},
+{
+"n": 222,
+"section": "Block quotes",
+"ext": "",
+"md": "> foo\n>\n> bar\n",
+"spec": "<blockquote>\n<p>foo</p>\n<p>bar</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>foo</p>\n<p>bar</p>\n</blockquote>\n"
+},
+{
+"n": 223,
+"section": "Block quotes",
+"ext": "",
+"md": "foo\n> bar\n",
+"spec": "<p>foo</p>\n<blockquote>\n<p>bar</p>\n</blockquote>\n",
+"cmark": "<p>foo</p>\n<blockquote>\n<p>bar</p>\n</blockquote>\n"
+},
+{
+"n": 224,
+"section": "Block quotes",
+"ext": "",
+"md": "> aaa\n***\n> bbb\n",
+"spec": "<blockquote>\n<p>aaa</p>\n</blockquote>\n<hr />\n<blockquote>\n<p>bbb</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>aaa</p>\n</blockquote>\n<hr />\n<blockquote>\n<p>bbb</p>\n</blockquote>\n"
+},
+{
+"n": 225,
+"section": "Block quotes",
+"ext": "",
+"md": "> bar\nbaz\n",
+"spec": "<blockquote>\n<p>bar\nbaz</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<p>bar\nbaz</p>\n</blockquote>\n"
+},
+{
+"n": 226,
+"section": "Block quotes",
+"ext": "",
+"md": "> bar\n\nbaz\n",
+"spec": "<blockquote>\n<p>bar</p>\n</blockquote>\n<p>baz</p>\n",
+"cmark": "<blockquote>\n<p>bar</p>\n</blockquote>\n<p>baz</p>\n"
+},
+{
+"n": 227,
+"section": "Block quotes",
+"ext": "",
+"md": "> bar\n>\nbaz\n",
+"spec": "<blockquote>\n<p>bar</p>\n</blockquote>\n<p>baz</p>\n",
+"cmark": "<blockquote>\n<p>bar</p>\n</blockquote>\n<p>baz</p>\n"
+},
+{
+"n": 228,
+"section": "Block quotes",
+"ext": "",
+"md": "> > > foo\nbar\n",
+"spec": "<blockquote>\n<blockquote>\n<blockquote>\n<p>foo\nbar</p>\n</blockquote>\n</blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n<blockquote>\n<blockquote>\n<p>foo\nbar</p>\n</blockquote>\n</blockquote>\n</blockquote>\n"
+},
+{
+"n": 229,
+"section": "Block quotes",
+"ext": "",
+"md": ">>> foo\n> bar\n>>baz\n",
+"spec": "<blockquote>\n<blockquote>\n<blockquote>\n<p>foo\nbar\nbaz</p>\n</blockquote>\n</blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n<blockquote>\n<blockquote>\n<p>foo\nbar\nbaz</p>\n</blockquote>\n</blockquote>\n</blockquote>\n"
+},
+{
+"n": 230,
+"section": "Block quotes",
+"ext": "",
+"md": ">     code\n\n>    not code\n",
+"spec": "<blockquote>\n<pre><code>code\n</code></pre>\n</blockquote>\n<blockquote>\n<p>not code</p>\n</blockquote>\n",
+"cmark": "<blockquote>\n<pre><code>code\n</code></pre>\n</blockquote>\n<blockquote>\n<p>not code</p>\n</blockquote>\n"
+},
+{
+"n": 231,
+"section": "List items",
+"ext": "",
+"md": "A paragraph\nwith two lines.\n\n    indented code\n\n> A block quote.\n",
+"spec": "<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n",
+"cmark": "<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n"
+},
+{
+"n": 232,
+"section": "List items",
+"ext": "",
+"md": "1.  A paragraph\n    with two lines.\n\n        indented code\n\n    > A block quote.\n",
+"spec": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 233,
+"section": "List items",
+"ext": "",
+"md": "- one\n\n two\n",
+"spec": "<ul>\n<li>one</li>\n</ul>\n<p>two</p>\n",
+"cmark": "<ul>\n<li>one</li>\n</ul>\n<p>two</p>\n"
+},
+{
+"n": 234,
+"section": "List items",
+"ext": "",
+"md": "- one\n\n  two\n",
+"spec": "<ul>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ul>\n"
+},
+{
+"n": 235,
+"section": "List items",
+"ext": "",
+"md": " -    one\n\n     two\n",
+"spec": "<ul>\n<li>one</li>\n</ul>\n<pre><code> two\n</code></pre>\n",
+"cmark": "<ul>\n<li>one</li>\n</ul>\n<pre><code> two\n</code></pre>\n"
+},
+{
+"n": 236,
+"section": "List items",
+"ext": "",
+"md": " -    one\n\n      two\n",
+"spec": "<ul>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ul>\n"
+},
+{
+"n": 237,
+"section": "List items",
+"ext": "",
+"md": "   > > 1.  one\n>>\n>>     two\n",
+"spec": "<blockquote>\n<blockquote>\n<ol>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ol>\n</blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n<blockquote>\n<ol>\n<li>\n<p>one</p>\n<p>two</p>\n</li>\n</ol>\n</blockquote>\n</blockquote>\n"
+},
+{
+"n": 238,
+"section": "List items",
+"ext": "",
+"md": ">>- one\n>>\n  >  > two\n",
+"spec": "<blockquote>\n<blockquote>\n<ul>\n<li>one</li>\n</ul>\n<p>two</p>\n</blockquote>\n</blockquote>\n",
+"cmark": "<blockquote>\n<blockquote>\n<ul>\n<li>one</li>\n</ul>\n<p>two</p>\n</blockquote>\n</blockquote>\n"
+},
+{
+"n": 239,
+"section": "List items",
+"ext": "",
+"md": "-one\n\n2.two\n",
+"spec": "<p>-one</p>\n<p>2.two</p>\n",
+"cmark": "<p>-one</p>\n<p>2.two</p>\n"
+},
+{
+"n": 240,
+"section": "List items",
+"ext": "",
+"md": "- foo\n\n\n  bar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n"
+},
+{
+"n": 241,
+"section": "List items",
+"ext": "",
+"md": "1.  foo\n\n    ```\n    bar\n    ```\n\n    baz\n\n    > bam\n",
+"spec": "<ol>\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n<p>baz</p>\n<blockquote>\n<p>bam</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n<p>baz</p>\n<blockquote>\n<p>bam</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 242,
+"section": "List items",
+"ext": "",
+"md": "- Foo\n\n      bar\n\n\n      baz\n",
+"spec": "<ul>\n<li>\n<p>Foo</p>\n<pre><code>bar\n\n\nbaz\n</code></pre>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>Foo</p>\n<pre><code>bar\n\n\nbaz\n</code></pre>\n</li>\n</ul>\n"
+},
+{
+"n": 243,
+"section": "List items",
+"ext": "",
+"md": "123456789. ok\n",
+"spec": "<ol start=\"123456789\">\n<li>ok</li>\n</ol>\n",
+"cmark": "<ol start=\"123456789\">\n<li>ok</li>\n</ol>\n"
+},
+{
+"n": 244,
+"section": "List items",
+"ext": "",
+"md": "1234567890. not ok\n",
+"spec": "<p>1234567890. not ok</p>\n",
+"cmark": "<p>1234567890. not ok</p>\n"
+},
+{
+"n": 245,
+"section": "List items",
+"ext": "",
+"md": "0. ok\n",
+"spec": "<ol start=\"0\">\n<li>ok</li>\n</ol>\n",
+"cmark": "<ol start=\"0\">\n<li>ok</li>\n</ol>\n"
+},
+{
+"n": 246,
+"section": "List items",
+"ext": "",
+"md": "003. ok\n",
+"spec": "<ol start=\"3\">\n<li>ok</li>\n</ol>\n",
+"cmark": "<ol start=\"3\">\n<li>ok</li>\n</ol>\n"
+},
+{
+"n": 247,
+"section": "List items",
+"ext": "",
+"md": "-1. not ok\n",
+"spec": "<p>-1. not ok</p>\n",
+"cmark": "<p>-1. not ok</p>\n"
+},
+{
+"n": 248,
+"section": "List items",
+"ext": "",
+"md": "- foo\n\n      bar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n</li>\n</ul>\n"
+},
+{
+"n": 249,
+"section": "List items",
+"ext": "",
+"md": "  10.  foo\n\n           bar\n",
+"spec": "<ol start=\"10\">\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n</li>\n</ol>\n",
+"cmark": "<ol start=\"10\">\n<li>\n<p>foo</p>\n<pre><code>bar\n</code></pre>\n</li>\n</ol>\n"
+},
+{
+"n": 250,
+"section": "List items",
+"ext": "",
+"md": "    indented code\n\nparagraph\n\n    more code\n",
+"spec": "<pre><code>indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n",
+"cmark": "<pre><code>indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n"
+},
+{
+"n": 251,
+"section": "List items",
+"ext": "",
+"md": "1.     indented code\n\n   paragraph\n\n       more code\n",
+"spec": "<ol>\n<li>\n<pre><code>indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<pre><code>indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n</li>\n</ol>\n"
+},
+{
+"n": 252,
+"section": "List items",
+"ext": "",
+"md": "1.      indented code\n\n   paragraph\n\n       more code\n",
+"spec": "<ol>\n<li>\n<pre><code> indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<pre><code> indented code\n</code></pre>\n<p>paragraph</p>\n<pre><code>more code\n</code></pre>\n</li>\n</ol>\n"
+},
+{
+"n": 253,
+"section": "List items",
+"ext": "",
+"md": "   foo\n\nbar\n",
+"spec": "<p>foo</p>\n<p>bar</p>\n",
+"cmark": "<p>foo</p>\n<p>bar</p>\n"
+},
+{
+"n": 254,
+"section": "List items",
+"ext": "",
+"md": "-    foo\n\n  bar\n",
+"spec": "<ul>\n<li>foo</li>\n</ul>\n<p>bar</p>\n",
+"cmark": "<ul>\n<li>foo</li>\n</ul>\n<p>bar</p>\n"
+},
+{
+"n": 255,
+"section": "List items",
+"ext": "",
+"md": "-  foo\n\n   bar\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<p>bar</p>\n</li>\n</ul>\n"
+},
+{
+"n": 256,
+"section": "List items",
+"ext": "",
+"md": "-\n  foo\n-\n  ```\n  bar\n  ```\n-\n      baz\n",
+"spec": "<ul>\n<li>foo</li>\n<li>\n<pre><code>bar\n</code></pre>\n</li>\n<li>\n<pre><code>baz\n</code></pre>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li>\n<pre><code>bar\n</code></pre>\n</li>\n<li>\n<pre><code>baz\n</code></pre>\n</li>\n</ul>\n"
+},
+{
+"n": 257,
+"section": "List items",
+"ext": "",
+"md": "-   \n  foo\n",
+"spec": "<ul>\n<li>foo</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n</ul>\n"
+},
+{
+"n": 258,
+"section": "List items",
+"ext": "",
+"md": "-\n\n  foo\n",
+"spec": "<ul>\n<li></li>\n</ul>\n<p>foo</p>\n",
+"cmark": "<ul>\n<li></li>\n</ul>\n<p>foo</p>\n"
+},
+{
+"n": 259,
+"section": "List items",
+"ext": "",
+"md": "- foo\n-\n- bar\n",
+"spec": "<ul>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ul>\n"
+},
+{
+"n": 260,
+"section": "List items",
+"ext": "",
+"md": "- foo\n-   \n- bar\n",
+"spec": "<ul>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ul>\n"
+},
+{
+"n": 261,
+"section": "List items",
+"ext": "",
+"md": "1. foo\n2.\n3. bar\n",
+"spec": "<ol>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ol>\n",
+"cmark": "<ol>\n<li>foo</li>\n<li></li>\n<li>bar</li>\n</ol>\n"
+},
+{
+"n": 262,
+"section": "List items",
+"ext": "",
+"md": "*\n",
+"spec": "<ul>\n<li></li>\n</ul>\n",
+"cmark": "<ul>\n<li></li>\n</ul>\n"
+},
+{
+"n": 263,
+"section": "List items",
+"ext": "",
+"md": "foo\n*\n\nfoo\n1.\n",
+"spec": "<p>foo\n*</p>\n<p>foo\n1.</p>\n",
+"cmark": "<p>foo\n*</p>\n<p>foo\n1.</p>\n"
+},
+{
+"n": 264,
+"section": "List items",
+"ext": "",
+"md": " 1.  A paragraph\n     with two lines.\n\n         indented code\n\n     > A block quote.\n",
+"spec": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 265,
+"section": "List items",
+"ext": "",
+"md": "  1.  A paragraph\n      with two lines.\n\n          indented code\n\n      > A block quote.\n",
+"spec": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 266,
+"section": "List items",
+"ext": "",
+"md": "   1.  A paragraph\n       with two lines.\n\n           indented code\n\n       > A block quote.\n",
+"spec": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 267,
+"section": "List items",
+"ext": "",
+"md": "    1.  A paragraph\n        with two lines.\n\n            indented code\n\n        > A block quote.\n",
+"spec": "<pre><code>1.  A paragraph\n    with two lines.\n\n        indented code\n\n    &gt; A block quote.\n</code></pre>\n",
+"cmark": "<pre><code>1.  A paragraph\n    with two lines.\n\n        indented code\n\n    &gt; A block quote.\n</code></pre>\n"
+},
+{
+"n": 268,
+"section": "List items",
+"ext": "",
+"md": "  1.  A paragraph\nwith two lines.\n\n          indented code\n\n      > A block quote.\n",
+"spec": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>A paragraph\nwith two lines.</p>\n<pre><code>indented code\n</code></pre>\n<blockquote>\n<p>A block quote.</p>\n</blockquote>\n</li>\n</ol>\n"
+},
+{
+"n": 269,
+"section": "List items",
+"ext": "",
+"md": "  1.  A paragraph\n    with two lines.\n",
+"spec": "<ol>\n<li>A paragraph\nwith two lines.</li>\n</ol>\n",
+"cmark": "<ol>\n<li>A paragraph\nwith two lines.</li>\n</ol>\n"
+},
+{
+"n": 270,
+"section": "List items",
+"ext": "",
+"md": "> 1. > Blockquote\ncontinued here.\n",
+"spec": "<blockquote>\n<ol>\n<li>\n<blockquote>\n<p>Blockquote\ncontinued here.</p>\n</blockquote>\n</li>\n</ol>\n</blockquote>\n",
+"cmark": "<blockquote>\n<ol>\n<li>\n<blockquote>\n<p>Blockquote\ncontinued here.</p>\n</blockquote>\n</li>\n</ol>\n</blockquote>\n"
+},
+{
+"n": 271,
+"section": "List items",
+"ext": "",
+"md": "> 1. > Blockquote\n> continued here.\n",
+"spec": "<blockquote>\n<ol>\n<li>\n<blockquote>\n<p>Blockquote\ncontinued here.</p>\n</blockquote>\n</li>\n</ol>\n</blockquote>\n",
+"cmark": "<blockquote>\n<ol>\n<li>\n<blockquote>\n<p>Blockquote\ncontinued here.</p>\n</blockquote>\n</li>\n</ol>\n</blockquote>\n"
+},
+{
+"n": 272,
+"section": "List items",
+"ext": "",
+"md": "- foo\n  - bar\n    - baz\n      - boo\n",
+"spec": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>baz\n<ul>\n<li>boo</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>baz\n<ul>\n<li>boo</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 273,
+"section": "List items",
+"ext": "",
+"md": "- foo\n - bar\n  - baz\n   - boo\n",
+"spec": "<ul>\n<li>foo</li>\n<li>bar</li>\n<li>baz</li>\n<li>boo</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li>bar</li>\n<li>baz</li>\n<li>boo</li>\n</ul>\n"
+},
+{
+"n": 274,
+"section": "List items",
+"ext": "",
+"md": "10) foo\n    - bar\n",
+"spec": "<ol start=\"10\">\n<li>foo\n<ul>\n<li>bar</li>\n</ul>\n</li>\n</ol>\n",
+"cmark": "<ol start=\"10\">\n<li>foo\n<ul>\n<li>bar</li>\n</ul>\n</li>\n</ol>\n"
+},
+{
+"n": 275,
+"section": "List items",
+"ext": "",
+"md": "10) foo\n   - bar\n",
+"spec": "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n",
+"cmark": "<ol start=\"10\">\n<li>foo</li>\n</ol>\n<ul>\n<li>bar</li>\n</ul>\n"
+},
+{
+"n": 276,
+"section": "List items",
+"ext": "",
+"md": "- - foo\n",
+"spec": "<ul>\n<li>\n<ul>\n<li>foo</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<ul>\n<li>foo</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 277,
+"section": "List items",
+"ext": "",
+"md": "1. - 2. foo\n",
+"spec": "<ol>\n<li>\n<ul>\n<li>\n<ol start=\"2\">\n<li>foo</li>\n</ol>\n</li>\n</ul>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<ul>\n<li>\n<ol start=\"2\">\n<li>foo</li>\n</ol>\n</li>\n</ul>\n</li>\n</ol>\n"
+},
+{
+"n": 278,
+"section": "List items",
+"ext": "",
+"md": "- # Foo\n- Bar\n  ---\n  baz\n",
+"spec": "<ul>\n<li>\n<h1>Foo</h1>\n</li>\n<li>\n<h2>Bar</h2>\nbaz</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<h1>Foo</h1>\n</li>\n<li>\n<h2>Bar</h2>\nbaz</li>\n</ul>\n"
+},
+{
+"n": 279,
+"section": "Task list items (extension)",
+"ext": "disabled",
+"md": "- [ ] foo\n- [x] bar\n",
+"spec": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> foo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> bar</li>\n</ul>\n",
+"cmark": "<ul>\n<li><input type=\"checkbox\" disabled=\"\" /> foo</li>\n<li><input type=\"checkbox\" checked=\"\" disabled=\"\" /> bar</li>\n</ul>\n"
+},
+{
+"n": 280,
+"section": "Task list items (extension)",
+"ext": "disabled",
+"md": "- [x] foo\n  - [ ] bar\n  - [x] baz\n- [ ] bim\n",
+"spec": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> foo\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> bar</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> baz</li>\n</ul>\n</li>\n<li><input disabled=\"\" type=\"checkbox\"> bim</li>\n</ul>\n",
+"cmark": "<ul>\n<li><input type=\"checkbox\" checked=\"\" disabled=\"\" /> foo\n<ul>\n<li><input type=\"checkbox\" disabled=\"\" /> bar</li>\n<li><input type=\"checkbox\" checked=\"\" disabled=\"\" /> baz</li>\n</ul>\n</li>\n<li><input type=\"checkbox\" disabled=\"\" /> bim</li>\n</ul>\n"
+},
+{
+"n": 281,
+"section": "Lists",
+"ext": "",
+"md": "- foo\n- bar\n+ baz\n",
+"spec": "<ul>\n<li>foo</li>\n<li>bar</li>\n</ul>\n<ul>\n<li>baz</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li>bar</li>\n</ul>\n<ul>\n<li>baz</li>\n</ul>\n"
+},
+{
+"n": 282,
+"section": "Lists",
+"ext": "",
+"md": "1. foo\n2. bar\n3) baz\n",
+"spec": "<ol>\n<li>foo</li>\n<li>bar</li>\n</ol>\n<ol start=\"3\">\n<li>baz</li>\n</ol>\n",
+"cmark": "<ol>\n<li>foo</li>\n<li>bar</li>\n</ol>\n<ol start=\"3\">\n<li>baz</li>\n</ol>\n"
+},
+{
+"n": 283,
+"section": "Lists",
+"ext": "",
+"md": "Foo\n- bar\n- baz\n",
+"spec": "<p>Foo</p>\n<ul>\n<li>bar</li>\n<li>baz</li>\n</ul>\n",
+"cmark": "<p>Foo</p>\n<ul>\n<li>bar</li>\n<li>baz</li>\n</ul>\n"
+},
+{
+"n": 284,
+"section": "Lists",
+"ext": "",
+"md": "The number of windows in my house is\n14.  The number of doors is 6.\n",
+"spec": "<p>The number of windows in my house is\n14.  The number of doors is 6.</p>\n",
+"cmark": "<p>The number of windows in my house is\n14.  The number of doors is 6.</p>\n"
+},
+{
+"n": 285,
+"section": "Lists",
+"ext": "",
+"md": "The number of windows in my house is\n1.  The number of doors is 6.\n",
+"spec": "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n",
+"cmark": "<p>The number of windows in my house is</p>\n<ol>\n<li>The number of doors is 6.</li>\n</ol>\n"
+},
+{
+"n": 286,
+"section": "Lists",
+"ext": "",
+"md": "- foo\n\n- bar\n\n\n- baz\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n</li>\n<li>\n<p>bar</p>\n</li>\n<li>\n<p>baz</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n</li>\n<li>\n<p>bar</p>\n</li>\n<li>\n<p>baz</p>\n</li>\n</ul>\n"
+},
+{
+"n": 287,
+"section": "Lists",
+"ext": "",
+"md": "- foo\n  - bar\n    - baz\n\n\n      bim\n",
+"spec": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>\n<p>baz</p>\n<p>bim</p>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo\n<ul>\n<li>bar\n<ul>\n<li>\n<p>baz</p>\n<p>bim</p>\n</li>\n</ul>\n</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 288,
+"section": "Lists",
+"ext": "",
+"md": "- foo\n- bar\n\n<!-- -->\n\n- baz\n- bim\n",
+"spec": "<ul>\n<li>foo</li>\n<li>bar</li>\n</ul>\n<!-- -->\n<ul>\n<li>baz</li>\n<li>bim</li>\n</ul>\n",
+"cmark": "<ul>\n<li>foo</li>\n<li>bar</li>\n</ul>\n<!-- -->\n<ul>\n<li>baz</li>\n<li>bim</li>\n</ul>\n"
+},
+{
+"n": 289,
+"section": "Lists",
+"ext": "",
+"md": "-   foo\n\n    notcode\n\n-   foo\n\n<!-- -->\n\n    code\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<p>notcode</p>\n</li>\n<li>\n<p>foo</p>\n</li>\n</ul>\n<!-- -->\n<pre><code>code\n</code></pre>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<p>notcode</p>\n</li>\n<li>\n<p>foo</p>\n</li>\n</ul>\n<!-- -->\n<pre><code>code\n</code></pre>\n"
+},
+{
+"n": 290,
+"section": "Lists",
+"ext": "",
+"md": "- a\n - b\n  - c\n   - d\n  - e\n - f\n- g\n",
+"spec": "<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n<li>d</li>\n<li>e</li>\n<li>f</li>\n<li>g</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n<li>d</li>\n<li>e</li>\n<li>f</li>\n<li>g</li>\n</ul>\n"
+},
+{
+"n": 291,
+"section": "Lists",
+"ext": "",
+"md": "1. a\n\n  2. b\n\n   3. c\n",
+"spec": "<ol>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>c</p>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>c</p>\n</li>\n</ol>\n"
+},
+{
+"n": 292,
+"section": "Lists",
+"ext": "",
+"md": "- a\n - b\n  - c\n   - d\n    - e\n",
+"spec": "<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n<li>d\n- e</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n<li>d\n- e</li>\n</ul>\n"
+},
+{
+"n": 293,
+"section": "Lists",
+"ext": "",
+"md": "1. a\n\n  2. b\n\n    3. c\n",
+"spec": "<ol>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n</ol>\n<pre><code>3. c\n</code></pre>\n",
+"cmark": "<ol>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n</ol>\n<pre><code>3. c\n</code></pre>\n"
+},
+{
+"n": 294,
+"section": "Lists",
+"ext": "",
+"md": "- a\n- b\n\n- c\n",
+"spec": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>c</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>c</p>\n</li>\n</ul>\n"
+},
+{
+"n": 295,
+"section": "Lists",
+"ext": "",
+"md": "* a\n*\n\n* c\n",
+"spec": "<ul>\n<li>\n<p>a</p>\n</li>\n<li></li>\n<li>\n<p>c</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>a</p>\n</li>\n<li></li>\n<li>\n<p>c</p>\n</li>\n</ul>\n"
+},
+{
+"n": 296,
+"section": "Lists",
+"ext": "",
+"md": "- a\n- b\n\n  c\n- d\n",
+"spec": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n<p>c</p>\n</li>\n<li>\n<p>d</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n<p>c</p>\n</li>\n<li>\n<p>d</p>\n</li>\n</ul>\n"
+},
+{
+"n": 297,
+"section": "Lists",
+"ext": "",
+"md": "- a\n- b\n\n  [ref]: /url\n- d\n",
+"spec": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>d</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>a</p>\n</li>\n<li>\n<p>b</p>\n</li>\n<li>\n<p>d</p>\n</li>\n</ul>\n"
+},
+{
+"n": 298,
+"section": "Lists",
+"ext": "",
+"md": "- a\n- ```\n  b\n\n\n  ```\n- c\n",
+"spec": "<ul>\n<li>a</li>\n<li>\n<pre><code>b\n\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a</li>\n<li>\n<pre><code>b\n\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n"
+},
+{
+"n": 299,
+"section": "Lists",
+"ext": "",
+"md": "- a\n  - b\n\n    c\n- d\n",
+"spec": "<ul>\n<li>a\n<ul>\n<li>\n<p>b</p>\n<p>c</p>\n</li>\n</ul>\n</li>\n<li>d</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a\n<ul>\n<li>\n<p>b</p>\n<p>c</p>\n</li>\n</ul>\n</li>\n<li>d</li>\n</ul>\n"
+},
+{
+"n": 300,
+"section": "Lists",
+"ext": "",
+"md": "* a\n  > b\n  >\n* c\n",
+"spec": "<ul>\n<li>a\n<blockquote>\n<p>b</p>\n</blockquote>\n</li>\n<li>c</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a\n<blockquote>\n<p>b</p>\n</blockquote>\n</li>\n<li>c</li>\n</ul>\n"
+},
+{
+"n": 301,
+"section": "Lists",
+"ext": "",
+"md": "- a\n  > b\n  ```\n  c\n  ```\n- d\n",
+"spec": "<ul>\n<li>a\n<blockquote>\n<p>b</p>\n</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a\n<blockquote>\n<p>b</p>\n</blockquote>\n<pre><code>c\n</code></pre>\n</li>\n<li>d</li>\n</ul>\n"
+},
+{
+"n": 302,
+"section": "Lists",
+"ext": "",
+"md": "- a\n",
+"spec": "<ul>\n<li>a</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a</li>\n</ul>\n"
+},
+{
+"n": 303,
+"section": "Lists",
+"ext": "",
+"md": "- a\n  - b\n",
+"spec": "<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>a\n<ul>\n<li>b</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 304,
+"section": "Lists",
+"ext": "",
+"md": "1. ```\n   foo\n   ```\n\n   bar\n",
+"spec": "<ol>\n<li>\n<pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n",
+"cmark": "<ol>\n<li>\n<pre><code>foo\n</code></pre>\n<p>bar</p>\n</li>\n</ol>\n"
+},
+{
+"n": 305,
+"section": "Lists",
+"ext": "",
+"md": "* foo\n  * bar\n\n  baz\n",
+"spec": "<ul>\n<li>\n<p>foo</p>\n<ul>\n<li>bar</li>\n</ul>\n<p>baz</p>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>foo</p>\n<ul>\n<li>bar</li>\n</ul>\n<p>baz</p>\n</li>\n</ul>\n"
+},
+{
+"n": 306,
+"section": "Lists",
+"ext": "",
+"md": "- a\n  - b\n  - c\n\n- d\n  - e\n  - f\n",
+"spec": "<ul>\n<li>\n<p>a</p>\n<ul>\n<li>b</li>\n<li>c</li>\n</ul>\n</li>\n<li>\n<p>d</p>\n<ul>\n<li>e</li>\n<li>f</li>\n</ul>\n</li>\n</ul>\n",
+"cmark": "<ul>\n<li>\n<p>a</p>\n<ul>\n<li>b</li>\n<li>c</li>\n</ul>\n</li>\n<li>\n<p>d</p>\n<ul>\n<li>e</li>\n<li>f</li>\n</ul>\n</li>\n</ul>\n"
+},
+{
+"n": 307,
+"section": "Inlines",
+"ext": "",
+"md": "`hi`lo`\n",
+"spec": "<p><code>hi</code>lo`</p>\n",
+"cmark": "<p><code>hi</code>lo`</p>\n"
+},
+{
+"n": 308,
+"section": "Backslash escapes",
+"ext": "",
+"md": "\\!\\\"\\#\\$\\%\\&\\'\\(\\)\\*\\+\\,\\-\\.\\/\\:\\;\\<\\=\\>\\?\\@\\[\\\\\\]\\^\\_\\`\\{\\|\\}\\~\n",
+"spec": "<p>!&quot;#$%&amp;'()*+,-./:;&lt;=&gt;?@[\\]^_`{|}~</p>\n",
+"cmark": "<p>!&quot;#$%&amp;'()*+,-./:;&lt;=&gt;?@[\\]^_`{|}~</p>\n"
+},
+{
+"n": 309,
+"section": "Backslash escapes",
+"ext": "",
+"md": "\\\t\\A\\a\\ \\3\\φ\\«\n",
+"spec": "<p>\\\t\\A\\a\\ \\3\\φ\\«</p>\n",
+"cmark": "<p>\\\t\\A\\a\\ \\3\\φ\\«</p>\n"
+},
+{
+"n": 310,
+"section": "Backslash escapes",
+"ext": "",
+"md": "\\*not emphasized*\n\\<br/> not a tag\n\\[not a link](/foo)\n\\`not code`\n1\\. not a list\n\\* not a list\n\\# not a heading\n\\[foo]: /url \"not a reference\"\n\\&ouml; not a character entity\n",
+"spec": "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n",
+"cmark": "<p>*not emphasized*\n&lt;br/&gt; not a tag\n[not a link](/foo)\n`not code`\n1. not a list\n* not a list\n# not a heading\n[foo]: /url &quot;not a reference&quot;\n&amp;ouml; not a character entity</p>\n"
+},
+{
+"n": 311,
+"section": "Backslash escapes",
+"ext": "",
+"md": "\\\\*emphasis*\n",
+"spec": "<p>\\<em>emphasis</em></p>\n",
+"cmark": "<p>\\<em>emphasis</em></p>\n"
+},
+{
+"n": 312,
+"section": "Backslash escapes",
+"ext": "",
+"md": "foo\\\nbar\n",
+"spec": "<p>foo<br />\nbar</p>\n",
+"cmark": "<p>foo<br />\nbar</p>\n"
+},
+{
+"n": 313,
+"section": "Backslash escapes",
+"ext": "",
+"md": "`` \\[\\` ``\n",
+"spec": "<p><code>\\[\\`</code></p>\n",
+"cmark": "<p><code>\\[\\`</code></p>\n"
+},
+{
+"n": 314,
+"section": "Backslash escapes",
+"ext": "",
+"md": "    \\[\\]\n",
+"spec": "<pre><code>\\[\\]\n</code></pre>\n",
+"cmark": "<pre><code>\\[\\]\n</code></pre>\n"
+},
+{
+"n": 315,
+"section": "Backslash escapes",
+"ext": "",
+"md": "~~~\n\\[\\]\n~~~\n",
+"spec": "<pre><code>\\[\\]\n</code></pre>\n",
+"cmark": "<pre><code>\\[\\]\n</code></pre>\n"
+},
+{
+"n": 316,
+"section": "Backslash escapes",
+"ext": "",
+"md": "<http://example.com?find=\\*>\n",
+"spec": "<p><a href=\"http://example.com?find=%5C*\">http://example.com?find=\\*</a></p>\n",
+"cmark": "<p><a href=\"http://example.com?find=%5C*\">http://example.com?find=\\*</a></p>\n"
+},
+{
+"n": 317,
+"section": "Backslash escapes",
+"ext": "",
+"md": "<a href=\"/bar\\/)\">\n",
+"spec": "<a href=\"/bar\\/)\">\n",
+"cmark": "<a href=\"/bar\\/)\">\n"
+},
+{
+"n": 318,
+"section": "Backslash escapes",
+"ext": "",
+"md": "[foo](/bar\\* \"ti\\*tle\")\n",
+"spec": "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n",
+"cmark": "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n"
+},
+{
+"n": 319,
+"section": "Backslash escapes",
+"ext": "",
+"md": "[foo]\n\n[foo]: /bar\\* \"ti\\*tle\"\n",
+"spec": "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n",
+"cmark": "<p><a href=\"/bar*\" title=\"ti*tle\">foo</a></p>\n"
+},
+{
+"n": 320,
+"section": "Backslash escapes",
+"ext": "",
+"md": "``` foo\\+bar\nfoo\n```\n",
+"spec": "<pre><code class=\"language-foo+bar\">foo\n</code></pre>\n",
+"cmark": "<pre><code class=\"language-foo+bar\">foo\n</code></pre>\n"
+},
+{
+"n": 321,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&nbsp; &amp; &copy; &AElig; &Dcaron;\n&frac34; &HilbertSpace; &DifferentialD;\n&ClockwiseContourIntegral; &ngE;\n",
+"spec": "<p>  &amp; © Æ Ď\n¾ ℋ ⅆ\n∲ ≧̸</p>\n",
+"cmark": "<p>  &amp; © Æ Ď\n¾ ℋ ⅆ\n∲ ≧̸</p>\n"
+},
+{
+"n": 322,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&#35; &#1234; &#992; &#0;\n",
+"spec": "<p># Ӓ Ϡ �</p>\n",
+"cmark": "<p># Ӓ Ϡ �</p>\n"
+},
+{
+"n": 323,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&#X22; &#XD06; &#xcab;\n",
+"spec": "<p>&quot; ആ ಫ</p>\n",
+"cmark": "<p>&quot; ആ ಫ</p>\n"
+},
+{
+"n": 324,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&nbsp &x; &#; &#x;\n&#987654321;\n&#abcdef0;\n&ThisIsNotDefined; &hi?;\n",
+"spec": "<p>&amp;nbsp &amp;x; &amp;#; &amp;#x;\n&amp;#987654321;\n&amp;#abcdef0;\n&amp;ThisIsNotDefined; &amp;hi?;</p>\n",
+"cmark": "<p>&amp;nbsp &amp;x; &amp;#; &amp;#x;\n&amp;#987654321;\n&amp;#abcdef0;\n&amp;ThisIsNotDefined; &amp;hi?;</p>\n"
+},
+{
+"n": 325,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&copy\n",
+"spec": "<p>&amp;copy</p>\n",
+"cmark": "<p>&amp;copy</p>\n"
+},
+{
+"n": 326,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&MadeUpEntity;\n",
+"spec": "<p>&amp;MadeUpEntity;</p>\n",
+"cmark": "<p>&amp;MadeUpEntity;</p>\n"
+},
+{
+"n": 327,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "<a href=\"&ouml;&ouml;.html\">\n",
+"spec": "<a href=\"&ouml;&ouml;.html\">\n",
+"cmark": "<a href=\"&ouml;&ouml;.html\">\n"
+},
+{
+"n": 328,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")\n",
+"spec": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+"cmark": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n"
+},
+{
+"n": 329,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"\n",
+"spec": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+"cmark": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n"
+},
+{
+"n": 330,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "``` f&ouml;&ouml;\nfoo\n```\n",
+"spec": "<pre><code class=\"language-föö\">foo\n</code></pre>\n",
+"cmark": "<pre><code class=\"language-föö\">foo\n</code></pre>\n"
+},
+{
+"n": 331,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "`f&ouml;&ouml;`\n",
+"spec": "<p><code>f&amp;ouml;&amp;ouml;</code></p>\n",
+"cmark": "<p><code>f&amp;ouml;&amp;ouml;</code></p>\n"
+},
+{
+"n": 332,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "    f&ouml;f&ouml;\n",
+"spec": "<pre><code>f&amp;ouml;f&amp;ouml;\n</code></pre>\n",
+"cmark": "<pre><code>f&amp;ouml;f&amp;ouml;\n</code></pre>\n"
+},
+{
+"n": 333,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&#42;foo&#42;\n*foo*\n",
+"spec": "<p>*foo*\n<em>foo</em></p>\n",
+"cmark": "<p>*foo*\n<em>foo</em></p>\n"
+},
+{
+"n": 334,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&#42; foo\n\n* foo\n",
+"spec": "<p>* foo</p>\n<ul>\n<li>foo</li>\n</ul>\n",
+"cmark": "<p>* foo</p>\n<ul>\n<li>foo</li>\n</ul>\n"
+},
+{
+"n": 335,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "foo&#10;&#10;bar\n",
+"spec": "<p>foo\n\nbar</p>\n",
+"cmark": "<p>foo\n\nbar</p>\n"
+},
+{
+"n": 336,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "&#9;foo\n",
+"spec": "<p>\tfoo</p>\n",
+"cmark": "<p>\tfoo</p>\n"
+},
+{
+"n": 337,
+"section": "Entity and numeric character references",
+"ext": "",
+"md": "[a](url &quot;tit&quot;)\n",
+"spec": "<p>[a](url &quot;tit&quot;)</p>\n",
+"cmark": "<p>[a](url &quot;tit&quot;)</p>\n"
+},
+{
+"n": 338,
+"section": "Code spans",
+"ext": "",
+"md": "`foo`\n",
+"spec": "<p><code>foo</code></p>\n",
+"cmark": "<p><code>foo</code></p>\n"
+},
+{
+"n": 339,
+"section": "Code spans",
+"ext": "",
+"md": "`` foo ` bar ``\n",
+"spec": "<p><code>foo ` bar</code></p>\n",
+"cmark": "<p><code>foo ` bar</code></p>\n"
+},
+{
+"n": 340,
+"section": "Code spans",
+"ext": "",
+"md": "` `` `\n",
+"spec": "<p><code>``</code></p>\n",
+"cmark": "<p><code>``</code></p>\n"
+},
+{
+"n": 341,
+"section": "Code spans",
+"ext": "",
+"md": "`  ``  `\n",
+"spec": "<p><code> `` </code></p>\n",
+"cmark": "<p><code> `` </code></p>\n"
+},
+{
+"n": 342,
+"section": "Code spans",
+"ext": "",
+"md": "` a`\n",
+"spec": "<p><code> a</code></p>\n",
+"cmark": "<p><code> a</code></p>\n"
+},
+{
+"n": 343,
+"section": "Code spans",
+"ext": "",
+"md": "` b `\n",
+"spec": "<p><code> b </code></p>\n",
+"cmark": "<p><code> b </code></p>\n"
+},
+{
+"n": 344,
+"section": "Code spans",
+"ext": "",
+"md": "` `\n`  `\n",
+"spec": "<p><code> </code>\n<code>  </code></p>\n",
+"cmark": "<p><code> </code>\n<code>  </code></p>\n"
+},
+{
+"n": 345,
+"section": "Code spans",
+"ext": "",
+"md": "``\nfoo\nbar  \nbaz\n``\n",
+"spec": "<p><code>foo bar   baz</code></p>\n",
+"cmark": "<p><code>foo bar   baz</code></p>\n"
+},
+{
+"n": 346,
+"section": "Code spans",
+"ext": "",
+"md": "``\nfoo \n``\n",
+"spec": "<p><code>foo </code></p>\n",
+"cmark": "<p><code>foo </code></p>\n"
+},
+{
+"n": 347,
+"section": "Code spans",
+"ext": "",
+"md": "`foo   bar \nbaz`\n",
+"spec": "<p><code>foo   bar  baz</code></p>\n",
+"cmark": "<p><code>foo   bar  baz</code></p>\n"
+},
+{
+"n": 348,
+"section": "Code spans",
+"ext": "",
+"md": "`foo\\`bar`\n",
+"spec": "<p><code>foo\\</code>bar`</p>\n",
+"cmark": "<p><code>foo\\</code>bar`</p>\n"
+},
+{
+"n": 349,
+"section": "Code spans",
+"ext": "",
+"md": "``foo`bar``\n",
+"spec": "<p><code>foo`bar</code></p>\n",
+"cmark": "<p><code>foo`bar</code></p>\n"
+},
+{
+"n": 350,
+"section": "Code spans",
+"ext": "",
+"md": "` foo `` bar `\n",
+"spec": "<p><code>foo `` bar</code></p>\n",
+"cmark": "<p><code>foo `` bar</code></p>\n"
+},
+{
+"n": 351,
+"section": "Code spans",
+"ext": "",
+"md": "*foo`*`\n",
+"spec": "<p>*foo<code>*</code></p>\n",
+"cmark": "<p>*foo<code>*</code></p>\n"
+},
+{
+"n": 352,
+"section": "Code spans",
+"ext": "",
+"md": "[not a `link](/foo`)\n",
+"spec": "<p>[not a <code>link](/foo</code>)</p>\n",
+"cmark": "<p>[not a <code>link](/foo</code>)</p>\n"
+},
+{
+"n": 353,
+"section": "Code spans",
+"ext": "",
+"md": "`<a href=\"`\">`\n",
+"spec": "<p><code>&lt;a href=&quot;</code>&quot;&gt;`</p>\n",
+"cmark": "<p><code>&lt;a href=&quot;</code>&quot;&gt;`</p>\n"
+},
+{
+"n": 354,
+"section": "Code spans",
+"ext": "",
+"md": "<a href=\"`\">`\n",
+"spec": "<p><a href=\"`\">`</p>\n",
+"cmark": "<p><a href=\"`\">`</p>\n"
+},
+{
+"n": 355,
+"section": "Code spans",
+"ext": "",
+"md": "`<http://foo.bar.`baz>`\n",
+"spec": "<p><code>&lt;http://foo.bar.</code>baz&gt;`</p>\n",
+"cmark": "<p><code>&lt;http://foo.bar.</code>baz&gt;`</p>\n"
+},
+{
+"n": 356,
+"section": "Code spans",
+"ext": "",
+"md": "<http://foo.bar.`baz>`\n",
+"spec": "<p><a href=\"http://foo.bar.%60baz\">http://foo.bar.`baz</a>`</p>\n",
+"cmark": "<p><a href=\"http://foo.bar.%60baz\">http://foo.bar.`baz</a>`</p>\n"
+},
+{
+"n": 357,
+"section": "Code spans",
+"ext": "",
+"md": "```foo``\n",
+"spec": "<p>```foo``</p>\n",
+"cmark": "<p>```foo``</p>\n"
+},
+{
+"n": 358,
+"section": "Code spans",
+"ext": "",
+"md": "`foo\n",
+"spec": "<p>`foo</p>\n",
+"cmark": "<p>`foo</p>\n"
+},
+{
+"n": 359,
+"section": "Code spans",
+"ext": "",
+"md": "`foo``bar``\n",
+"spec": "<p>`foo<code>bar</code></p>\n",
+"cmark": "<p>`foo<code>bar</code></p>\n"
+},
+{
+"n": 360,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo bar*\n",
+"spec": "<p><em>foo bar</em></p>\n",
+"cmark": "<p><em>foo bar</em></p>\n"
+},
+{
+"n": 361,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "a * foo bar*\n",
+"spec": "<p>a * foo bar*</p>\n",
+"cmark": "<p>a * foo bar*</p>\n"
+},
+{
+"n": 362,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "a*\"foo\"*\n",
+"spec": "<p>a*&quot;foo&quot;*</p>\n",
+"cmark": "<p>a*&quot;foo&quot;*</p>\n"
+},
+{
+"n": 363,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "* a *\n",
+"spec": "<p>* a *</p>\n",
+"cmark": "<p>* a *</p>\n"
+},
+{
+"n": 364,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo*bar*\n",
+"spec": "<p>foo<em>bar</em></p>\n",
+"cmark": "<p>foo<em>bar</em></p>\n"
+},
+{
+"n": 365,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "5*6*78\n",
+"spec": "<p>5<em>6</em>78</p>\n",
+"cmark": "<p>5<em>6</em>78</p>\n"
+},
+{
+"n": 366,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo bar_\n",
+"spec": "<p><em>foo bar</em></p>\n",
+"cmark": "<p><em>foo bar</em></p>\n"
+},
+{
+"n": 367,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_ foo bar_\n",
+"spec": "<p>_ foo bar_</p>\n",
+"cmark": "<p>_ foo bar_</p>\n"
+},
+{
+"n": 368,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "a_\"foo\"_\n",
+"spec": "<p>a_&quot;foo&quot;_</p>\n",
+"cmark": "<p>a_&quot;foo&quot;_</p>\n"
+},
+{
+"n": 369,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo_bar_\n",
+"spec": "<p>foo_bar_</p>\n",
+"cmark": "<p>foo_bar_</p>\n"
+},
+{
+"n": 370,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "5_6_78\n",
+"spec": "<p>5_6_78</p>\n",
+"cmark": "<p>5_6_78</p>\n"
+},
+{
+"n": 371,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "пристаням_стремятся_\n",
+"spec": "<p>пристаням_стремятся_</p>\n",
+"cmark": "<p>пристаням_стремятся_</p>\n"
+},
+{
+"n": 372,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "aa_\"bb\"_cc\n",
+"spec": "<p>aa_&quot;bb&quot;_cc</p>\n",
+"cmark": "<p>aa_&quot;bb&quot;_cc</p>\n"
+},
+{
+"n": 373,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo-_(bar)_\n",
+"spec": "<p>foo-<em>(bar)</em></p>\n",
+"cmark": "<p>foo-<em>(bar)</em></p>\n"
+},
+{
+"n": 374,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo*\n",
+"spec": "<p>_foo*</p>\n",
+"cmark": "<p>_foo*</p>\n"
+},
+{
+"n": 375,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo bar *\n",
+"spec": "<p>*foo bar *</p>\n",
+"cmark": "<p>*foo bar *</p>\n"
+},
+{
+"n": 376,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo bar\n*\n",
+"spec": "<p>*foo bar\n*</p>\n",
+"cmark": "<p>*foo bar\n*</p>\n"
+},
+{
+"n": 377,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*(*foo)\n",
+"spec": "<p>*(*foo)</p>\n",
+"cmark": "<p>*(*foo)</p>\n"
+},
+{
+"n": 378,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*(*foo*)*\n",
+"spec": "<p><em>(<em>foo</em>)</em></p>\n",
+"cmark": "<p><em>(<em>foo</em>)</em></p>\n"
+},
+{
+"n": 379,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo*bar\n",
+"spec": "<p><em>foo</em>bar</p>\n",
+"cmark": "<p><em>foo</em>bar</p>\n"
+},
+{
+"n": 380,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo bar _\n",
+"spec": "<p>_foo bar _</p>\n",
+"cmark": "<p>_foo bar _</p>\n"
+},
+{
+"n": 381,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_(_foo)\n",
+"spec": "<p>_(_foo)</p>\n",
+"cmark": "<p>_(_foo)</p>\n"
+},
+{
+"n": 382,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_(_foo_)_\n",
+"spec": "<p><em>(<em>foo</em>)</em></p>\n",
+"cmark": "<p><em>(<em>foo</em>)</em></p>\n"
+},
+{
+"n": 383,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo_bar\n",
+"spec": "<p>_foo_bar</p>\n",
+"cmark": "<p>_foo_bar</p>\n"
+},
+{
+"n": 384,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_пристаням_стремятся\n",
+"spec": "<p>_пристаням_стремятся</p>\n",
+"cmark": "<p>_пристаням_стремятся</p>\n"
+},
+{
+"n": 385,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo_bar_baz_\n",
+"spec": "<p><em>foo_bar_baz</em></p>\n",
+"cmark": "<p><em>foo_bar_baz</em></p>\n"
+},
+{
+"n": 386,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_(bar)_.\n",
+"spec": "<p><em>(bar)</em>.</p>\n",
+"cmark": "<p><em>(bar)</em>.</p>\n"
+},
+{
+"n": 387,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo bar**\n",
+"spec": "<p><strong>foo bar</strong></p>\n",
+"cmark": "<p><strong>foo bar</strong></p>\n"
+},
+{
+"n": 388,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "** foo bar**\n",
+"spec": "<p>** foo bar**</p>\n",
+"cmark": "<p>** foo bar**</p>\n"
+},
+{
+"n": 389,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "a**\"foo\"**\n",
+"spec": "<p>a**&quot;foo&quot;**</p>\n",
+"cmark": "<p>a**&quot;foo&quot;**</p>\n"
+},
+{
+"n": 390,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo**bar**\n",
+"spec": "<p>foo<strong>bar</strong></p>\n",
+"cmark": "<p>foo<strong>bar</strong></p>\n"
+},
+{
+"n": 391,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo bar__\n",
+"spec": "<p><strong>foo bar</strong></p>\n",
+"cmark": "<p><strong>foo bar</strong></p>\n"
+},
+{
+"n": 392,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__ foo bar__\n",
+"spec": "<p>__ foo bar__</p>\n",
+"cmark": "<p>__ foo bar__</p>\n"
+},
+{
+"n": 393,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__\nfoo bar__\n",
+"spec": "<p>__\nfoo bar__</p>\n",
+"cmark": "<p>__\nfoo bar__</p>\n"
+},
+{
+"n": 394,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "a__\"foo\"__\n",
+"spec": "<p>a__&quot;foo&quot;__</p>\n",
+"cmark": "<p>a__&quot;foo&quot;__</p>\n"
+},
+{
+"n": 395,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo__bar__\n",
+"spec": "<p>foo__bar__</p>\n",
+"cmark": "<p>foo__bar__</p>\n"
+},
+{
+"n": 396,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "5__6__78\n",
+"spec": "<p>5__6__78</p>\n",
+"cmark": "<p>5__6__78</p>\n"
+},
+{
+"n": 397,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "пристаням__стремятся__\n",
+"spec": "<p>пристаням__стремятся__</p>\n",
+"cmark": "<p>пристаням__стремятся__</p>\n"
+},
+{
+"n": 398,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo, __bar__, baz__\n",
+"spec": "<p><strong>foo, bar, baz</strong></p>\n",
+"cmark": "<p><strong>foo, bar, baz</strong></p>\n"
+},
+{
+"n": 399,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo-__(bar)__\n",
+"spec": "<p>foo-<strong>(bar)</strong></p>\n",
+"cmark": "<p>foo-<strong>(bar)</strong></p>\n"
+},
+{
+"n": 400,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo bar **\n",
+"spec": "<p>**foo bar **</p>\n",
+"cmark": "<p>**foo bar **</p>\n"
+},
+{
+"n": 401,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**(**foo)\n",
+"spec": "<p>**(**foo)</p>\n",
+"cmark": "<p>**(**foo)</p>\n"
+},
+{
+"n": 402,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*(**foo**)*\n",
+"spec": "<p><em>(<strong>foo</strong>)</em></p>\n",
+"cmark": "<p><em>(<strong>foo</strong>)</em></p>\n"
+},
+{
+"n": 403,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**Gomphocarpus (*Gomphocarpus physocarpus*, syn.\n*Asclepias physocarpa*)**\n",
+"spec": "<p><strong>Gomphocarpus (<em>Gomphocarpus physocarpus</em>, syn.\n<em>Asclepias physocarpa</em>)</strong></p>\n",
+"cmark": "<p><strong>Gomphocarpus (<em>Gomphocarpus physocarpus</em>, syn.\n<em>Asclepias physocarpa</em>)</strong></p>\n"
+},
+{
+"n": 404,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo \"*bar*\" foo**\n",
+"spec": "<p><strong>foo &quot;<em>bar</em>&quot; foo</strong></p>\n",
+"cmark": "<p><strong>foo &quot;<em>bar</em>&quot; foo</strong></p>\n"
+},
+{
+"n": 405,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo**bar\n",
+"spec": "<p><strong>foo</strong>bar</p>\n",
+"cmark": "<p><strong>foo</strong>bar</p>\n"
+},
+{
+"n": 406,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo bar __\n",
+"spec": "<p>__foo bar __</p>\n",
+"cmark": "<p>__foo bar __</p>\n"
+},
+{
+"n": 407,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__(__foo)\n",
+"spec": "<p>__(__foo)</p>\n",
+"cmark": "<p>__(__foo)</p>\n"
+},
+{
+"n": 408,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_(__foo__)_\n",
+"spec": "<p><em>(<strong>foo</strong>)</em></p>\n",
+"cmark": "<p><em>(<strong>foo</strong>)</em></p>\n"
+},
+{
+"n": 409,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo__bar\n",
+"spec": "<p>__foo__bar</p>\n",
+"cmark": "<p>__foo__bar</p>\n"
+},
+{
+"n": 410,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__пристаням__стремятся\n",
+"spec": "<p>__пристаням__стремятся</p>\n",
+"cmark": "<p>__пристаням__стремятся</p>\n"
+},
+{
+"n": 411,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo__bar__baz__\n",
+"spec": "<p><strong>foo__bar__baz</strong></p>\n",
+"cmark": "<p><strong>foo__bar__baz</strong></p>\n"
+},
+{
+"n": 412,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__(bar)__.\n",
+"spec": "<p><strong>(bar)</strong>.</p>\n",
+"cmark": "<p><strong>(bar)</strong>.</p>\n"
+},
+{
+"n": 413,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo [bar](/url)*\n",
+"spec": "<p><em>foo <a href=\"/url\">bar</a></em></p>\n",
+"cmark": "<p><em>foo <a href=\"/url\">bar</a></em></p>\n"
+},
+{
+"n": 414,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo\nbar*\n",
+"spec": "<p><em>foo\nbar</em></p>\n",
+"cmark": "<p><em>foo\nbar</em></p>\n"
+},
+{
+"n": 415,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo __bar__ baz_\n",
+"spec": "<p><em>foo <strong>bar</strong> baz</em></p>\n",
+"cmark": "<p><em>foo <strong>bar</strong> baz</em></p>\n"
+},
+{
+"n": 416,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo _bar_ baz_\n",
+"spec": "<p><em>foo <em>bar</em> baz</em></p>\n",
+"cmark": "<p><em>foo <em>bar</em> baz</em></p>\n"
+},
+{
+"n": 417,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo_ bar_\n",
+"spec": "<p><em><em>foo</em> bar</em></p>\n",
+"cmark": "<p><em><em>foo</em> bar</em></p>\n"
+},
+{
+"n": 418,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo *bar**\n",
+"spec": "<p><em>foo <em>bar</em></em></p>\n",
+"cmark": "<p><em>foo <em>bar</em></em></p>\n"
+},
+{
+"n": 419,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo **bar** baz*\n",
+"spec": "<p><em>foo <strong>bar</strong> baz</em></p>\n",
+"cmark": "<p><em>foo <strong>bar</strong> baz</em></p>\n"
+},
+{
+"n": 420,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo**bar**baz*\n",
+"spec": "<p><em>foo<strong>bar</strong>baz</em></p>\n",
+"cmark": "<p><em>foo<strong>bar</strong>baz</em></p>\n"
+},
+{
+"n": 421,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo**bar*\n",
+"spec": "<p><em>foo**bar</em></p>\n",
+"cmark": "<p><em>foo**bar</em></p>\n"
+},
+{
+"n": 422,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "***foo** bar*\n",
+"spec": "<p><em><strong>foo</strong> bar</em></p>\n",
+"cmark": "<p><em><strong>foo</strong> bar</em></p>\n"
+},
+{
+"n": 423,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo **bar***\n",
+"spec": "<p><em>foo <strong>bar</strong></em></p>\n",
+"cmark": "<p><em>foo <strong>bar</strong></em></p>\n"
+},
+{
+"n": 424,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo**bar***\n",
+"spec": "<p><em>foo<strong>bar</strong></em></p>\n",
+"cmark": "<p><em>foo<strong>bar</strong></em></p>\n"
+},
+{
+"n": 425,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo***bar***baz\n",
+"spec": "<p>foo<em><strong>bar</strong></em>baz</p>\n",
+"cmark": "<p>foo<em><strong>bar</strong></em>baz</p>\n"
+},
+{
+"n": 426,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo******bar*********baz\n",
+"spec": "<p>foo<strong>bar</strong>***baz</p>\n",
+"cmark": "<p>foo<strong>bar</strong>***baz</p>\n"
+},
+{
+"n": 427,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo **bar *baz* bim** bop*\n",
+"spec": "<p><em>foo <strong>bar <em>baz</em> bim</strong> bop</em></p>\n",
+"cmark": "<p><em>foo <strong>bar <em>baz</em> bim</strong> bop</em></p>\n"
+},
+{
+"n": 428,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo [*bar*](/url)*\n",
+"spec": "<p><em>foo <a href=\"/url\"><em>bar</em></a></em></p>\n",
+"cmark": "<p><em>foo <a href=\"/url\"><em>bar</em></a></em></p>\n"
+},
+{
+"n": 429,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "** is not an empty emphasis\n",
+"spec": "<p>** is not an empty emphasis</p>\n",
+"cmark": "<p>** is not an empty emphasis</p>\n"
+},
+{
+"n": 430,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**** is not an empty strong emphasis\n",
+"spec": "<p>**** is not an empty strong emphasis</p>\n",
+"cmark": "<p>**** is not an empty strong emphasis</p>\n"
+},
+{
+"n": 431,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo [bar](/url)**\n",
+"spec": "<p><strong>foo <a href=\"/url\">bar</a></strong></p>\n",
+"cmark": "<p><strong>foo <a href=\"/url\">bar</a></strong></p>\n"
+},
+{
+"n": 432,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo\nbar**\n",
+"spec": "<p><strong>foo\nbar</strong></p>\n",
+"cmark": "<p><strong>foo\nbar</strong></p>\n"
+},
+{
+"n": 433,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo _bar_ baz__\n",
+"spec": "<p><strong>foo <em>bar</em> baz</strong></p>\n",
+"cmark": "<p><strong>foo <em>bar</em> baz</strong></p>\n"
+},
+{
+"n": 434,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo __bar__ baz__\n",
+"spec": "<p><strong>foo bar baz</strong></p>\n",
+"cmark": "<p><strong>foo bar baz</strong></p>\n"
+},
+{
+"n": 435,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "____foo__ bar__\n",
+"spec": "<p><strong>foo bar</strong></p>\n",
+"cmark": "<p><strong>foo bar</strong></p>\n"
+},
+{
+"n": 436,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo **bar****\n",
+"spec": "<p><strong>foo bar</strong></p>\n",
+"cmark": "<p><strong>foo bar</strong></p>\n"
+},
+{
+"n": 437,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo *bar* baz**\n",
+"spec": "<p><strong>foo <em>bar</em> baz</strong></p>\n",
+"cmark": "<p><strong>foo <em>bar</em> baz</strong></p>\n"
+},
+{
+"n": 438,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo*bar*baz**\n",
+"spec": "<p><strong>foo<em>bar</em>baz</strong></p>\n",
+"cmark": "<p><strong>foo<em>bar</em>baz</strong></p>\n"
+},
+{
+"n": 439,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "***foo* bar**\n",
+"spec": "<p><strong><em>foo</em> bar</strong></p>\n",
+"cmark": "<p><strong><em>foo</em> bar</strong></p>\n"
+},
+{
+"n": 440,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo *bar***\n",
+"spec": "<p><strong>foo <em>bar</em></strong></p>\n",
+"cmark": "<p><strong>foo <em>bar</em></strong></p>\n"
+},
+{
+"n": 441,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo *bar **baz**\nbim* bop**\n",
+"spec": "<p><strong>foo <em>bar <strong>baz</strong>\nbim</em> bop</strong></p>\n",
+"cmark": "<p><strong>foo <em>bar <strong>baz</strong>\nbim</em> bop</strong></p>\n"
+},
+{
+"n": 442,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo [*bar*](/url)**\n",
+"spec": "<p><strong>foo <a href=\"/url\"><em>bar</em></a></strong></p>\n",
+"cmark": "<p><strong>foo <a href=\"/url\"><em>bar</em></a></strong></p>\n"
+},
+{
+"n": 443,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__ is not an empty emphasis\n",
+"spec": "<p>__ is not an empty emphasis</p>\n",
+"cmark": "<p>__ is not an empty emphasis</p>\n"
+},
+{
+"n": 444,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "____ is not an empty strong emphasis\n",
+"spec": "<p>____ is not an empty strong emphasis</p>\n",
+"cmark": "<p>____ is not an empty strong emphasis</p>\n"
+},
+{
+"n": 445,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo ***\n",
+"spec": "<p>foo ***</p>\n",
+"cmark": "<p>foo ***</p>\n"
+},
+{
+"n": 446,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo *\\**\n",
+"spec": "<p>foo <em>*</em></p>\n",
+"cmark": "<p>foo <em>*</em></p>\n"
+},
+{
+"n": 447,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo *_*\n",
+"spec": "<p>foo <em>_</em></p>\n",
+"cmark": "<p>foo <em>_</em></p>\n"
+},
+{
+"n": 448,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo *****\n",
+"spec": "<p>foo *****</p>\n",
+"cmark": "<p>foo *****</p>\n"
+},
+{
+"n": 449,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo **\\***\n",
+"spec": "<p>foo <strong>*</strong></p>\n",
+"cmark": "<p>foo <strong>*</strong></p>\n"
+},
+{
+"n": 450,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo **_**\n",
+"spec": "<p>foo <strong>_</strong></p>\n",
+"cmark": "<p>foo <strong>_</strong></p>\n"
+},
+{
+"n": 451,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo*\n",
+"spec": "<p>*<em>foo</em></p>\n",
+"cmark": "<p>*<em>foo</em></p>\n"
+},
+{
+"n": 452,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo**\n",
+"spec": "<p><em>foo</em>*</p>\n",
+"cmark": "<p><em>foo</em>*</p>\n"
+},
+{
+"n": 453,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "***foo**\n",
+"spec": "<p>*<strong>foo</strong></p>\n",
+"cmark": "<p>*<strong>foo</strong></p>\n"
+},
+{
+"n": 454,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "****foo*\n",
+"spec": "<p>***<em>foo</em></p>\n",
+"cmark": "<p>***<em>foo</em></p>\n"
+},
+{
+"n": 455,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo***\n",
+"spec": "<p><strong>foo</strong>*</p>\n",
+"cmark": "<p><strong>foo</strong>*</p>\n"
+},
+{
+"n": 456,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo****\n",
+"spec": "<p><em>foo</em>***</p>\n",
+"cmark": "<p><em>foo</em>***</p>\n"
+},
+{
+"n": 457,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo ___\n",
+"spec": "<p>foo ___</p>\n",
+"cmark": "<p>foo ___</p>\n"
+},
+{
+"n": 458,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo _\\__\n",
+"spec": "<p>foo <em>_</em></p>\n",
+"cmark": "<p>foo <em>_</em></p>\n"
+},
+{
+"n": 459,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo _*_\n",
+"spec": "<p>foo <em>*</em></p>\n",
+"cmark": "<p>foo <em>*</em></p>\n"
+},
+{
+"n": 460,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo _____\n",
+"spec": "<p>foo _____</p>\n",
+"cmark": "<p>foo _____</p>\n"
+},
+{
+"n": 461,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo __\\___\n",
+"spec": "<p>foo <strong>_</strong></p>\n",
+"cmark": "<p>foo <strong>_</strong></p>\n"
+},
+{
+"n": 462,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "foo __*__\n",
+"spec": "<p>foo <strong>*</strong></p>\n",
+"cmark": "<p>foo <strong>*</strong></p>\n"
+},
+{
+"n": 463,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo_\n",
+"spec": "<p>_<em>foo</em></p>\n",
+"cmark": "<p>_<em>foo</em></p>\n"
+},
+{
+"n": 464,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo__\n",
+"spec": "<p><em>foo</em>_</p>\n",
+"cmark": "<p><em>foo</em>_</p>\n"
+},
+{
+"n": 465,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "___foo__\n",
+"spec": "<p>_<strong>foo</strong></p>\n",
+"cmark": "<p>_<strong>foo</strong></p>\n"
+},
+{
+"n": 466,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "____foo_\n",
+"spec": "<p>___<em>foo</em></p>\n",
+"cmark": "<p>___<em>foo</em></p>\n"
+},
+{
+"n": 467,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo___\n",
+"spec": "<p><strong>foo</strong>_</p>\n",
+"cmark": "<p><strong>foo</strong>_</p>\n"
+},
+{
+"n": 468,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo____\n",
+"spec": "<p><em>foo</em>___</p>\n",
+"cmark": "<p><em>foo</em>___</p>\n"
+},
+{
+"n": 469,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo**\n",
+"spec": "<p><strong>foo</strong></p>\n",
+"cmark": "<p><strong>foo</strong></p>\n"
+},
+{
+"n": 470,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*_foo_*\n",
+"spec": "<p><em><em>foo</em></em></p>\n",
+"cmark": "<p><em><em>foo</em></em></p>\n"
+},
+{
+"n": 471,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__foo__\n",
+"spec": "<p><strong>foo</strong></p>\n",
+"cmark": "<p><strong>foo</strong></p>\n"
+},
+{
+"n": 472,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_*foo*_\n",
+"spec": "<p><em><em>foo</em></em></p>\n",
+"cmark": "<p><em><em>foo</em></em></p>\n"
+},
+{
+"n": 473,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "****foo****\n",
+"spec": "<p><strong>foo</strong></p>\n",
+"cmark": "<p><strong>foo</strong></p>\n"
+},
+{
+"n": 474,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "____foo____\n",
+"spec": "<p><strong>foo</strong></p>\n",
+"cmark": "<p><strong>foo</strong></p>\n"
+},
+{
+"n": 475,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "******foo******\n",
+"spec": "<p><strong>foo</strong></p>\n",
+"cmark": "<p><strong>foo</strong></p>\n"
+},
+{
+"n": 476,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "***foo***\n",
+"spec": "<p><em><strong>foo</strong></em></p>\n",
+"cmark": "<p><em><strong>foo</strong></em></p>\n"
+},
+{
+"n": 477,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_____foo_____\n",
+"spec": "<p><em><strong>foo</strong></em></p>\n",
+"cmark": "<p><em><strong>foo</strong></em></p>\n"
+},
+{
+"n": 478,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo _bar* baz_\n",
+"spec": "<p><em>foo _bar</em> baz_</p>\n",
+"cmark": "<p><em>foo _bar</em> baz_</p>\n"
+},
+{
+"n": 479,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo __bar *baz bim__ bam*\n",
+"spec": "<p><em>foo <strong>bar *baz bim</strong> bam</em></p>\n",
+"cmark": "<p><em>foo <strong>bar *baz bim</strong> bam</em></p>\n"
+},
+{
+"n": 480,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**foo **bar baz**\n",
+"spec": "<p>**foo <strong>bar baz</strong></p>\n",
+"cmark": "<p>**foo <strong>bar baz</strong></p>\n"
+},
+{
+"n": 481,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*foo *bar baz*\n",
+"spec": "<p>*foo <em>bar baz</em></p>\n",
+"cmark": "<p>*foo <em>bar baz</em></p>\n"
+},
+{
+"n": 482,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*[bar*](/url)\n",
+"spec": "<p>*<a href=\"/url\">bar*</a></p>\n",
+"cmark": "<p>*<a href=\"/url\">bar*</a></p>\n"
+},
+{
+"n": 483,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_foo [bar_](/url)\n",
+"spec": "<p>_foo <a href=\"/url\">bar_</a></p>\n",
+"cmark": "<p>_foo <a href=\"/url\">bar_</a></p>\n"
+},
+{
+"n": 484,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*<img src=\"foo\" title=\"*\"/>\n",
+"spec": "<p>*<img src=\"foo\" title=\"*\"/></p>\n",
+"cmark": "<p>*<img src=\"foo\" title=\"*\"/></p>\n"
+},
+{
+"n": 485,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**<a href=\"**\">\n",
+"spec": "<p>**<a href=\"**\"></p>\n",
+"cmark": "<p>**<a href=\"**\"></p>\n"
+},
+{
+"n": 486,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__<a href=\"__\">\n",
+"spec": "<p>__<a href=\"__\"></p>\n",
+"cmark": "<p>__<a href=\"__\"></p>\n"
+},
+{
+"n": 487,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "*a `*`*\n",
+"spec": "<p><em>a <code>*</code></em></p>\n",
+"cmark": "<p><em>a <code>*</code></em></p>\n"
+},
+{
+"n": 488,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "_a `_`_\n",
+"spec": "<p><em>a <code>_</code></em></p>\n",
+"cmark": "<p><em>a <code>_</code></em></p>\n"
+},
+{
+"n": 489,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "**a<http://foo.bar/?q=**>\n",
+"spec": "<p>**a<a href=\"http://foo.bar/?q=**\">http://foo.bar/?q=**</a></p>\n",
+"cmark": "<p>**a<a href=\"http://foo.bar/?q=**\">http://foo.bar/?q=**</a></p>\n"
+},
+{
+"n": 490,
+"section": "Emphasis and strong emphasis",
+"ext": "",
+"md": "__a<http://foo.bar/?q=__>\n",
+"spec": "<p>__a<a href=\"http://foo.bar/?q=__\">http://foo.bar/?q=__</a></p>\n",
+"cmark": "<p>__a<a href=\"http://foo.bar/?q=__\">http://foo.bar/?q=__</a></p>\n"
+},
+{
+"n": 491,
+"section": "Strikethrough (extension)",
+"ext": "strikethrough",
+"md": "~~Hi~~ Hello, world!\n",
+"spec": "<p><del>Hi</del> Hello, world!</p>\n",
+"cmark": "<p><del>Hi</del> Hello, world!</p>\n"
+},
+{
+"n": 492,
+"section": "Strikethrough (extension)",
+"ext": "strikethrough",
+"md": "This ~~has a\n\nnew paragraph~~.\n",
+"spec": "<p>This ~~has a</p>\n<p>new paragraph~~.</p>\n",
+"cmark": "<p>This ~~has a</p>\n<p>new paragraph~~.</p>\n"
+},
+{
+"n": 493,
+"section": "Links",
+"ext": "",
+"md": "[link](/uri \"title\")\n",
+"spec": "<p><a href=\"/uri\" title=\"title\">link</a></p>\n",
+"cmark": "<p><a href=\"/uri\" title=\"title\">link</a></p>\n"
+},
+{
+"n": 494,
+"section": "Links",
+"ext": "",
+"md": "[link](/uri)\n",
+"spec": "<p><a href=\"/uri\">link</a></p>\n",
+"cmark": "<p><a href=\"/uri\">link</a></p>\n"
+},
+{
+"n": 495,
+"section": "Links",
+"ext": "",
+"md": "[link]()\n",
+"spec": "<p><a href=\"\">link</a></p>\n",
+"cmark": "<p><a href=\"\">link</a></p>\n"
+},
+{
+"n": 496,
+"section": "Links",
+"ext": "",
+"md": "[link](<>)\n",
+"spec": "<p><a href=\"\">link</a></p>\n",
+"cmark": "<p><a href=\"\">link</a></p>\n"
+},
+{
+"n": 497,
+"section": "Links",
+"ext": "",
+"md": "[link](/my uri)\n",
+"spec": "<p>[link](/my uri)</p>\n",
+"cmark": "<p>[link](/my uri)</p>\n"
+},
+{
+"n": 498,
+"section": "Links",
+"ext": "",
+"md": "[link](</my uri>)\n",
+"spec": "<p><a href=\"/my%20uri\">link</a></p>\n",
+"cmark": "<p><a href=\"/my%20uri\">link</a></p>\n"
+},
+{
+"n": 499,
+"section": "Links",
+"ext": "",
+"md": "[link](foo\nbar)\n",
+"spec": "<p>[link](foo\nbar)</p>\n",
+"cmark": "<p>[link](foo\nbar)</p>\n"
+},
+{
+"n": 500,
+"section": "Links",
+"ext": "",
+"md": "[link](<foo\nbar>)\n",
+"spec": "<p>[link](<foo\nbar>)</p>\n",
+"cmark": "<p>[link](<foo\nbar>)</p>\n"
+},
+{
+"n": 501,
+"section": "Links",
+"ext": "",
+"md": "[a](<b)c>)\n",
+"spec": "<p><a href=\"b)c\">a</a></p>\n",
+"cmark": "<p><a href=\"b)c\">a</a></p>\n"
+},
+{
+"n": 502,
+"section": "Links",
+"ext": "",
+"md": "[link](<foo\\>)\n",
+"spec": "<p>[link](&lt;foo&gt;)</p>\n",
+"cmark": "<p>[link](&lt;foo&gt;)</p>\n"
+},
+{
+"n": 503,
+"section": "Links",
+"ext": "",
+"md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)\n",
+"spec": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n",
+"cmark": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
+},
+{
+"n": 504,
+"section": "Links",
+"ext": "",
+"md": "[link](\\(foo\\))\n",
+"spec": "<p><a href=\"(foo)\">link</a></p>\n",
+"cmark": "<p><a href=\"(foo)\">link</a></p>\n"
+},
+{
+"n": 505,
+"section": "Links",
+"ext": "",
+"md": "[link](foo(and(bar)))\n",
+"spec": "<p><a href=\"foo(and(bar))\">link</a></p>\n",
+"cmark": "<p><a href=\"foo(and(bar))\">link</a></p>\n"
+},
+{
+"n": 506,
+"section": "Links",
+"ext": "",
+"md": "[link](foo\\(and\\(bar\\))\n",
+"spec": "<p><a href=\"foo(and(bar)\">link</a></p>\n",
+"cmark": "<p><a href=\"foo(and(bar)\">link</a></p>\n"
+},
+{
+"n": 507,
+"section": "Links",
+"ext": "",
+"md": "[link](<foo(and(bar)>)\n",
+"spec": "<p><a href=\"foo(and(bar)\">link</a></p>\n",
+"cmark": "<p><a href=\"foo(and(bar)\">link</a></p>\n"
+},
+{
+"n": 508,
+"section": "Links",
+"ext": "",
+"md": "[link](foo\\)\\:)\n",
+"spec": "<p><a href=\"foo):\">link</a></p>\n",
+"cmark": "<p><a href=\"foo):\">link</a></p>\n"
+},
+{
+"n": 509,
+"section": "Links",
+"ext": "",
+"md": "[link](#fragment)\n\n[link](http://example.com#fragment)\n\n[link](http://example.com?foo=3#frag)\n",
+"spec": "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n",
+"cmark": "<p><a href=\"#fragment\">link</a></p>\n<p><a href=\"http://example.com#fragment\">link</a></p>\n<p><a href=\"http://example.com?foo=3#frag\">link</a></p>\n"
+},
+{
+"n": 510,
+"section": "Links",
+"ext": "",
+"md": "[link](foo\\bar)\n",
+"spec": "<p><a href=\"foo%5Cbar\">link</a></p>\n",
+"cmark": "<p><a href=\"foo%5Cbar\">link</a></p>\n"
+},
+{
+"n": 511,
+"section": "Links",
+"ext": "",
+"md": "[link](foo%20b&auml;)\n",
+"spec": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n",
+"cmark": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n"
+},
+{
+"n": 512,
+"section": "Links",
+"ext": "",
+"md": "[link](\"title\")\n",
+"spec": "<p><a href=\"%22title%22\">link</a></p>\n",
+"cmark": "<p><a href=\"%22title%22\">link</a></p>\n"
+},
+{
+"n": 513,
+"section": "Links",
+"ext": "",
+"md": "[link](/url \"title\")\n[link](/url 'title')\n[link](/url (title))\n",
+"spec": "<p><a href=\"/url\" title=\"title\">link</a>\n<a href=\"/url\" title=\"title\">link</a>\n<a href=\"/url\" title=\"title\">link</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">link</a>\n<a href=\"/url\" title=\"title\">link</a>\n<a href=\"/url\" title=\"title\">link</a></p>\n"
+},
+{
+"n": 514,
+"section": "Links",
+"ext": "",
+"md": "[link](/url \"title \\\"&quot;\")\n",
+"spec": "<p><a href=\"/url\" title=\"title &quot;&quot;\">link</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title &quot;&quot;\">link</a></p>\n"
+},
+{
+"n": 515,
+"section": "Links",
+"ext": "",
+"md": "[link](/url \"title\")\n",
+"spec": "<p><a href=\"/url%C2%A0%22title%22\">link</a></p>\n",
+"cmark": "<p><a href=\"/url%C2%A0%22title%22\">link</a></p>\n"
+},
+{
+"n": 516,
+"section": "Links",
+"ext": "",
+"md": "[link](/url \"title \"and\" title\")\n",
+"spec": "<p>[link](/url &quot;title &quot;and&quot; title&quot;)</p>\n",
+"cmark": "<p>[link](/url &quot;title &quot;and&quot; title&quot;)</p>\n"
+},
+{
+"n": 517,
+"section": "Links",
+"ext": "",
+"md": "[link](/url 'title \"and\" title')\n",
+"spec": "<p><a href=\"/url\" title=\"title &quot;and&quot; title\">link</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title &quot;and&quot; title\">link</a></p>\n"
+},
+{
+"n": 518,
+"section": "Links",
+"ext": "",
+"md": "[link](   /uri\n  \"title\"  )\n",
+"spec": "<p><a href=\"/uri\" title=\"title\">link</a></p>\n",
+"cmark": "<p><a href=\"/uri\" title=\"title\">link</a></p>\n"
+},
+{
+"n": 519,
+"section": "Links",
+"ext": "",
+"md": "[link] (/uri)\n",
+"spec": "<p>[link] (/uri)</p>\n",
+"cmark": "<p>[link] (/uri)</p>\n"
+},
+{
+"n": 520,
+"section": "Links",
+"ext": "",
+"md": "[link [foo [bar]]](/uri)\n",
+"spec": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+"cmark": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n"
+},
+{
+"n": 521,
+"section": "Links",
+"ext": "",
+"md": "[link] bar](/uri)\n",
+"spec": "<p>[link] bar](/uri)</p>\n",
+"cmark": "<p>[link] bar](/uri)</p>\n"
+},
+{
+"n": 522,
+"section": "Links",
+"ext": "",
+"md": "[link [bar](/uri)\n",
+"spec": "<p>[link <a href=\"/uri\">bar</a></p>\n",
+"cmark": "<p>[link <a href=\"/uri\">bar</a></p>\n"
+},
+{
+"n": 523,
+"section": "Links",
+"ext": "",
+"md": "[link \\[bar](/uri)\n",
+"spec": "<p><a href=\"/uri\">link [bar</a></p>\n",
+"cmark": "<p><a href=\"/uri\">link [bar</a></p>\n"
+},
+{
+"n": 524,
+"section": "Links",
+"ext": "",
+"md": "[link *foo **bar** `#`*](/uri)\n",
+"spec": "<p><a href=\"/uri\">link <em>foo <strong>bar</strong> <code>#</code></em></a></p>\n",
+"cmark": "<p><a href=\"/uri\">link <em>foo <strong>bar</strong> <code>#</code></em></a></p>\n"
+},
+{
+"n": 525,
+"section": "Links",
+"ext": "",
+"md": "[![moon](moon.jpg)](/uri)\n",
+"spec": "<p><a href=\"/uri\"><img src=\"moon.jpg\" alt=\"moon\" /></a></p>\n",
+"cmark": "<p><a href=\"/uri\"><img src=\"moon.jpg\" alt=\"moon\" /></a></p>\n"
+},
+{
+"n": 526,
+"section": "Links",
+"ext": "",
+"md": "[foo [bar](/uri)](/uri)\n",
+"spec": "<p>[foo <a href=\"/uri\">bar</a>](/uri)</p>\n",
+"cmark": "<p>[foo <a href=\"/uri\">bar</a>](/uri)</p>\n"
+},
+{
+"n": 527,
+"section": "Links",
+"ext": "",
+"md": "[foo *[bar [baz](/uri)](/uri)*](/uri)\n",
+"spec": "<p>[foo <em>[bar <a href=\"/uri\">baz</a>](/uri)</em>](/uri)</p>\n",
+"cmark": "<p>[foo <em>[bar <a href=\"/uri\">baz</a>](/uri)</em>](/uri)</p>\n"
+},
+{
+"n": 528,
+"section": "Links",
+"ext": "",
+"md": "![[[foo](uri1)](uri2)](uri3)\n",
+"spec": "<p><img src=\"uri3\" alt=\"[foo](uri2)\" /></p>\n",
+"cmark": "<p><img src=\"uri3\" alt=\"[foo](uri2)\" /></p>\n"
+},
+{
+"n": 529,
+"section": "Links",
+"ext": "",
+"md": "*[foo*](/uri)\n",
+"spec": "<p>*<a href=\"/uri\">foo*</a></p>\n",
+"cmark": "<p>*<a href=\"/uri\">foo*</a></p>\n"
+},
+{
+"n": 530,
+"section": "Links",
+"ext": "",
+"md": "[foo *bar](baz*)\n",
+"spec": "<p><a href=\"baz*\">foo *bar</a></p>\n",
+"cmark": "<p><a href=\"baz*\">foo *bar</a></p>\n"
+},
+{
+"n": 531,
+"section": "Links",
+"ext": "",
+"md": "*foo [bar* baz]\n",
+"spec": "<p><em>foo [bar</em> baz]</p>\n",
+"cmark": "<p><em>foo [bar</em> baz]</p>\n"
+},
+{
+"n": 532,
+"section": "Links",
+"ext": "",
+"md": "[foo <bar attr=\"](baz)\">\n",
+"spec": "<p>[foo <bar attr=\"](baz)\"></p>\n",
+"cmark": "<p>[foo <bar attr=\"](baz)\"></p>\n"
+},
+{
+"n": 533,
+"section": "Links",
+"ext": "",
+"md": "[foo`](/uri)`\n",
+"spec": "<p>[foo<code>](/uri)</code></p>\n",
+"cmark": "<p>[foo<code>](/uri)</code></p>\n"
+},
+{
+"n": 534,
+"section": "Links",
+"ext": "",
+"md": "[foo<http://example.com/?search=](uri)>\n",
+"spec": "<p>[foo<a href=\"http://example.com/?search=%5D(uri)\">http://example.com/?search=](uri)</a></p>\n",
+"cmark": "<p>[foo<a href=\"http://example.com/?search=%5D(uri)\">http://example.com/?search=](uri)</a></p>\n"
+},
+{
+"n": 535,
+"section": "Links",
+"ext": "",
+"md": "[foo][bar]\n\n[bar]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 536,
+"section": "Links",
+"ext": "",
+"md": "[link [foo [bar]]][ref]\n\n[ref]: /uri\n",
+"spec": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+"cmark": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n"
+},
+{
+"n": 537,
+"section": "Links",
+"ext": "",
+"md": "[link \\[bar][ref]\n\n[ref]: /uri\n",
+"spec": "<p><a href=\"/uri\">link [bar</a></p>\n",
+"cmark": "<p><a href=\"/uri\">link [bar</a></p>\n"
+},
+{
+"n": 538,
+"section": "Links",
+"ext": "",
+"md": "[link *foo **bar** `#`*][ref]\n\n[ref]: /uri\n",
+"spec": "<p><a href=\"/uri\">link <em>foo <strong>bar</strong> <code>#</code></em></a></p>\n",
+"cmark": "<p><a href=\"/uri\">link <em>foo <strong>bar</strong> <code>#</code></em></a></p>\n"
+},
+{
+"n": 539,
+"section": "Links",
+"ext": "",
+"md": "[![moon](moon.jpg)][ref]\n\n[ref]: /uri\n",
+"spec": "<p><a href=\"/uri\"><img src=\"moon.jpg\" alt=\"moon\" /></a></p>\n",
+"cmark": "<p><a href=\"/uri\"><img src=\"moon.jpg\" alt=\"moon\" /></a></p>\n"
+},
+{
+"n": 540,
+"section": "Links",
+"ext": "",
+"md": "[foo [bar](/uri)][ref]\n\n[ref]: /uri\n",
+"spec": "<p>[foo <a href=\"/uri\">bar</a>]<a href=\"/uri\">ref</a></p>\n",
+"cmark": "<p>[foo <a href=\"/uri\">bar</a>]<a href=\"/uri\">ref</a></p>\n"
+},
+{
+"n": 541,
+"section": "Links",
+"ext": "",
+"md": "[foo *bar [baz][ref]*][ref]\n\n[ref]: /uri\n",
+"spec": "<p>[foo <em>bar <a href=\"/uri\">baz</a></em>]<a href=\"/uri\">ref</a></p>\n",
+"cmark": "<p>[foo <em>bar <a href=\"/uri\">baz</a></em>]<a href=\"/uri\">ref</a></p>\n"
+},
+{
+"n": 542,
+"section": "Links",
+"ext": "",
+"md": "*[foo*][ref]\n\n[ref]: /uri\n",
+"spec": "<p>*<a href=\"/uri\">foo*</a></p>\n",
+"cmark": "<p>*<a href=\"/uri\">foo*</a></p>\n"
+},
+{
+"n": 543,
+"section": "Links",
+"ext": "",
+"md": "[foo *bar][ref]\n\n[ref]: /uri\n",
+"spec": "<p><a href=\"/uri\">foo *bar</a></p>\n",
+"cmark": "<p><a href=\"/uri\">foo *bar</a></p>\n"
+},
+{
+"n": 544,
+"section": "Links",
+"ext": "",
+"md": "[foo <bar attr=\"][ref]\">\n\n[ref]: /uri\n",
+"spec": "<p>[foo <bar attr=\"][ref]\"></p>\n",
+"cmark": "<p>[foo <bar attr=\"][ref]\"></p>\n"
+},
+{
+"n": 545,
+"section": "Links",
+"ext": "",
+"md": "[foo`][ref]`\n\n[ref]: /uri\n",
+"spec": "<p>[foo<code>][ref]</code></p>\n",
+"cmark": "<p>[foo<code>][ref]</code></p>\n"
+},
+{
+"n": 546,
+"section": "Links",
+"ext": "",
+"md": "[foo<http://example.com/?search=][ref]>\n\n[ref]: /uri\n",
+"spec": "<p>[foo<a href=\"http://example.com/?search=%5D%5Bref%5D\">http://example.com/?search=][ref]</a></p>\n",
+"cmark": "<p>[foo<a href=\"http://example.com/?search=%5D%5Bref%5D\">http://example.com/?search=][ref]</a></p>\n"
+},
+{
+"n": 547,
+"section": "Links",
+"ext": "",
+"md": "[foo][BaR]\n\n[bar]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 548,
+"section": "Links",
+"ext": "",
+"md": "[Толпой][Толпой] is a Russian word.\n\n[ТОЛПОЙ]: /url\n",
+"spec": "<p><a href=\"/url\">Толпой</a> is a Russian word.</p>\n",
+"cmark": "<p><a href=\"/url\">Толпой</a> is a Russian word.</p>\n"
+},
+{
+"n": 549,
+"section": "Links",
+"ext": "",
+"md": "[Foo\n  bar]: /url\n\n[Baz][Foo bar]\n",
+"spec": "<p><a href=\"/url\">Baz</a></p>\n",
+"cmark": "<p><a href=\"/url\">Baz</a></p>\n"
+},
+{
+"n": 550,
+"section": "Links",
+"ext": "",
+"md": "[foo] [bar]\n\n[bar]: /url \"title\"\n",
+"spec": "<p>[foo] <a href=\"/url\" title=\"title\">bar</a></p>\n",
+"cmark": "<p>[foo] <a href=\"/url\" title=\"title\">bar</a></p>\n"
+},
+{
+"n": 551,
+"section": "Links",
+"ext": "",
+"md": "[foo]\n[bar]\n\n[bar]: /url \"title\"\n",
+"spec": "<p>[foo]\n<a href=\"/url\" title=\"title\">bar</a></p>\n",
+"cmark": "<p>[foo]\n<a href=\"/url\" title=\"title\">bar</a></p>\n"
+},
+{
+"n": 552,
+"section": "Links",
+"ext": "",
+"md": "[foo]: /url1\n\n[foo]: /url2\n\n[bar][foo]\n",
+"spec": "<p><a href=\"/url1\">bar</a></p>\n",
+"cmark": "<p><a href=\"/url1\">bar</a></p>\n"
+},
+{
+"n": 553,
+"section": "Links",
+"ext": "",
+"md": "[bar][foo\\!]\n\n[foo!]: /url\n",
+"spec": "<p>[bar][foo!]</p>\n",
+"cmark": "<p>[bar][foo!]</p>\n"
+},
+{
+"n": 554,
+"section": "Links",
+"ext": "",
+"md": "[foo][ref[]\n\n[ref[]: /uri\n",
+"spec": "<p>[foo][ref[]</p>\n<p>[ref[]: /uri</p>\n",
+"cmark": "<p>[foo][ref[]</p>\n<p>[ref[]: /uri</p>\n"
+},
+{
+"n": 555,
+"section": "Links",
+"ext": "",
+"md": "[foo][ref[bar]]\n\n[ref[bar]]: /uri\n",
+"spec": "<p>[foo][ref[bar]]</p>\n<p>[ref[bar]]: /uri</p>\n",
+"cmark": "<p>[foo][ref[bar]]</p>\n<p>[ref[bar]]: /uri</p>\n"
+},
+{
+"n": 556,
+"section": "Links",
+"ext": "",
+"md": "[[[foo]]]\n\n[[[foo]]]: /url\n",
+"spec": "<p>[[[foo]]]</p>\n<p>[[[foo]]]: /url</p>\n",
+"cmark": "<p>[[[foo]]]</p>\n<p>[[[foo]]]: /url</p>\n"
+},
+{
+"n": 557,
+"section": "Links",
+"ext": "",
+"md": "[foo][ref\\[]\n\n[ref\\[]: /uri\n",
+"spec": "<p><a href=\"/uri\">foo</a></p>\n",
+"cmark": "<p><a href=\"/uri\">foo</a></p>\n"
+},
+{
+"n": 558,
+"section": "Links",
+"ext": "",
+"md": "[bar\\\\]: /uri\n\n[bar\\\\]\n",
+"spec": "<p><a href=\"/uri\">bar\\</a></p>\n",
+"cmark": "<p><a href=\"/uri\">bar\\</a></p>\n"
+},
+{
+"n": 559,
+"section": "Links",
+"ext": "",
+"md": "[]\n\n[]: /uri\n",
+"spec": "<p>[]</p>\n<p>[]: /uri</p>\n",
+"cmark": "<p>[]</p>\n<p>[]: /uri</p>\n"
+},
+{
+"n": 560,
+"section": "Links",
+"ext": "",
+"md": "[\n ]\n\n[\n ]: /uri\n",
+"spec": "<p>[\n]</p>\n<p>[\n]: /uri</p>\n",
+"cmark": "<p>[\n]</p>\n<p>[\n]: /uri</p>\n"
+},
+{
+"n": 561,
+"section": "Links",
+"ext": "",
+"md": "[foo][]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 562,
+"section": "Links",
+"ext": "",
+"md": "[*foo* bar][]\n\n[*foo* bar]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\"><em>foo</em> bar</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\"><em>foo</em> bar</a></p>\n"
+},
+{
+"n": 563,
+"section": "Links",
+"ext": "",
+"md": "[Foo][]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">Foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">Foo</a></p>\n"
+},
+{
+"n": 564,
+"section": "Links",
+"ext": "",
+"md": "[foo] \n[]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a>\n[]</p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a>\n[]</p>\n"
+},
+{
+"n": 565,
+"section": "Links",
+"ext": "",
+"md": "[foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 566,
+"section": "Links",
+"ext": "",
+"md": "[*foo* bar]\n\n[*foo* bar]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\"><em>foo</em> bar</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\"><em>foo</em> bar</a></p>\n"
+},
+{
+"n": 567,
+"section": "Links",
+"ext": "",
+"md": "[[*foo* bar]]\n\n[*foo* bar]: /url \"title\"\n",
+"spec": "<p>[<a href=\"/url\" title=\"title\"><em>foo</em> bar</a>]</p>\n",
+"cmark": "<p>[<a href=\"/url\" title=\"title\"><em>foo</em> bar</a>]</p>\n"
+},
+{
+"n": 568,
+"section": "Links",
+"ext": "",
+"md": "[[bar [foo]\n\n[foo]: /url\n",
+"spec": "<p>[[bar <a href=\"/url\">foo</a></p>\n",
+"cmark": "<p>[[bar <a href=\"/url\">foo</a></p>\n"
+},
+{
+"n": 569,
+"section": "Links",
+"ext": "",
+"md": "[Foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><a href=\"/url\" title=\"title\">Foo</a></p>\n",
+"cmark": "<p><a href=\"/url\" title=\"title\">Foo</a></p>\n"
+},
+{
+"n": 570,
+"section": "Links",
+"ext": "",
+"md": "[foo] bar\n\n[foo]: /url\n",
+"spec": "<p><a href=\"/url\">foo</a> bar</p>\n",
+"cmark": "<p><a href=\"/url\">foo</a> bar</p>\n"
+},
+{
+"n": 571,
+"section": "Links",
+"ext": "",
+"md": "\\[foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p>[foo]</p>\n",
+"cmark": "<p>[foo]</p>\n"
+},
+{
+"n": 572,
+"section": "Links",
+"ext": "",
+"md": "[foo*]: /url\n\n*[foo*]\n",
+"spec": "<p>*<a href=\"/url\">foo*</a></p>\n",
+"cmark": "<p>*<a href=\"/url\">foo*</a></p>\n"
+},
+{
+"n": 573,
+"section": "Links",
+"ext": "",
+"md": "[foo][bar]\n\n[foo]: /url1\n[bar]: /url2\n",
+"spec": "<p><a href=\"/url2\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url2\">foo</a></p>\n"
+},
+{
+"n": 574,
+"section": "Links",
+"ext": "",
+"md": "[foo][]\n\n[foo]: /url1\n",
+"spec": "<p><a href=\"/url1\">foo</a></p>\n",
+"cmark": "<p><a href=\"/url1\">foo</a></p>\n"
+},
+{
+"n": 575,
+"section": "Links",
+"ext": "",
+"md": "[foo]()\n\n[foo]: /url1\n",
+"spec": "<p><a href=\"\">foo</a></p>\n",
+"cmark": "<p><a href=\"\">foo</a></p>\n"
+},
+{
+"n": 576,
+"section": "Links",
+"ext": "",
+"md": "[foo](not a link)\n\n[foo]: /url1\n",
+"spec": "<p><a href=\"/url1\">foo</a>(not a link)</p>\n",
+"cmark": "<p><a href=\"/url1\">foo</a>(not a link)</p>\n"
+},
+{
+"n": 577,
+"section": "Links",
+"ext": "",
+"md": "[foo][bar][baz]\n\n[baz]: /url\n",
+"spec": "<p>[foo]<a href=\"/url\">bar</a></p>\n",
+"cmark": "<p>[foo]<a href=\"/url\">bar</a></p>\n"
+},
+{
+"n": 578,
+"section": "Links",
+"ext": "",
+"md": "[foo][bar][baz]\n\n[baz]: /url1\n[bar]: /url2\n",
+"spec": "<p><a href=\"/url2\">foo</a><a href=\"/url1\">baz</a></p>\n",
+"cmark": "<p><a href=\"/url2\">foo</a><a href=\"/url1\">baz</a></p>\n"
+},
+{
+"n": 579,
+"section": "Links",
+"ext": "",
+"md": "[foo][bar][baz]\n\n[baz]: /url1\n[foo]: /url2\n",
+"spec": "<p>[foo]<a href=\"/url1\">bar</a></p>\n",
+"cmark": "<p>[foo]<a href=\"/url1\">bar</a></p>\n"
+},
+{
+"n": 580,
+"section": "Images",
+"ext": "",
+"md": "![foo](/url \"title\")\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n"
+},
+{
+"n": 581,
+"section": "Images",
+"ext": "",
+"md": "![foo *bar*]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+"spec": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+"cmark": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n"
+},
+{
+"n": 582,
+"section": "Images",
+"ext": "",
+"md": "![foo ![bar](/url)](/url2)\n",
+"spec": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+"cmark": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n"
+},
+{
+"n": 583,
+"section": "Images",
+"ext": "",
+"md": "![foo [bar](/url)](/url2)\n",
+"spec": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+"cmark": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n"
+},
+{
+"n": 584,
+"section": "Images",
+"ext": "",
+"md": "![foo *bar*][]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+"spec": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+"cmark": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n"
+},
+{
+"n": 585,
+"section": "Images",
+"ext": "",
+"md": "![foo *bar*][foobar]\n\n[FOOBAR]: train.jpg \"train & tracks\"\n",
+"spec": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+"cmark": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n"
+},
+{
+"n": 586,
+"section": "Images",
+"ext": "",
+"md": "![foo](train.jpg)\n",
+"spec": "<p><img src=\"train.jpg\" alt=\"foo\" /></p>\n",
+"cmark": "<p><img src=\"train.jpg\" alt=\"foo\" /></p>\n"
+},
+{
+"n": 587,
+"section": "Images",
+"ext": "",
+"md": "My ![foo bar](/path/to/train.jpg  \"title\"   )\n",
+"spec": "<p>My <img src=\"/path/to/train.jpg\" alt=\"foo bar\" title=\"title\" /></p>\n",
+"cmark": "<p>My <img src=\"/path/to/train.jpg\" alt=\"foo bar\" title=\"title\" /></p>\n"
+},
+{
+"n": 588,
+"section": "Images",
+"ext": "",
+"md": "![foo](<url>)\n",
+"spec": "<p><img src=\"url\" alt=\"foo\" /></p>\n",
+"cmark": "<p><img src=\"url\" alt=\"foo\" /></p>\n"
+},
+{
+"n": 589,
+"section": "Images",
+"ext": "",
+"md": "![](/url)\n",
+"spec": "<p><img src=\"/url\" alt=\"\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"\" /></p>\n"
+},
+{
+"n": 590,
+"section": "Images",
+"ext": "",
+"md": "![foo][bar]\n\n[bar]: /url\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" /></p>\n"
+},
+{
+"n": 591,
+"section": "Images",
+"ext": "",
+"md": "![foo][bar]\n\n[BAR]: /url\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" /></p>\n"
+},
+{
+"n": 592,
+"section": "Images",
+"ext": "",
+"md": "![foo][]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n"
+},
+{
+"n": 593,
+"section": "Images",
+"ext": "",
+"md": "![*foo* bar][]\n\n[*foo* bar]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n"
+},
+{
+"n": 594,
+"section": "Images",
+"ext": "",
+"md": "![Foo][]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"Foo\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"Foo\" title=\"title\" /></p>\n"
+},
+{
+"n": 595,
+"section": "Images",
+"ext": "",
+"md": "![foo] \n[]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" />\n[]</p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" />\n[]</p>\n"
+},
+{
+"n": 596,
+"section": "Images",
+"ext": "",
+"md": "![foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo\" title=\"title\" /></p>\n"
+},
+{
+"n": 597,
+"section": "Images",
+"ext": "",
+"md": "![*foo* bar]\n\n[*foo* bar]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n"
+},
+{
+"n": 598,
+"section": "Images",
+"ext": "",
+"md": "![[foo]]\n\n[[foo]]: /url \"title\"\n",
+"spec": "<p>![[foo]]</p>\n<p>[[foo]]: /url &quot;title&quot;</p>\n",
+"cmark": "<p>![[foo]]</p>\n<p>[[foo]]: /url &quot;title&quot;</p>\n"
+},
+{
+"n": 599,
+"section": "Images",
+"ext": "",
+"md": "![Foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p><img src=\"/url\" alt=\"Foo\" title=\"title\" /></p>\n",
+"cmark": "<p><img src=\"/url\" alt=\"Foo\" title=\"title\" /></p>\n"
+},
+{
+"n": 600,
+"section": "Images",
+"ext": "",
+"md": "!\\[foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p>![foo]</p>\n",
+"cmark": "<p>![foo]</p>\n"
+},
+{
+"n": 601,
+"section": "Images",
+"ext": "",
+"md": "\\![foo]\n\n[foo]: /url \"title\"\n",
+"spec": "<p>!<a href=\"/url\" title=\"title\">foo</a></p>\n",
+"cmark": "<p>!<a href=\"/url\" title=\"title\">foo</a></p>\n"
+},
+{
+"n": 602,
+"section": "Autolinks",
+"ext": "",
+"md": "<http://foo.bar.baz>\n",
+"spec": "<p><a href=\"http://foo.bar.baz\">http://foo.bar.baz</a></p>\n",
+"cmark": "<p><a href=\"http://foo.bar.baz\">http://foo.bar.baz</a></p>\n"
+},
+{
+"n": 603,
+"section": "Autolinks",
+"ext": "",
+"md": "<http://foo.bar.baz/test?q=hello&id=22&boolean>\n",
+"spec": "<p><a href=\"http://foo.bar.baz/test?q=hello&amp;id=22&amp;boolean\">http://foo.bar.baz/test?q=hello&amp;id=22&amp;boolean</a></p>\n",
+"cmark": "<p><a href=\"http://foo.bar.baz/test?q=hello&amp;id=22&amp;boolean\">http://foo.bar.baz/test?q=hello&amp;id=22&amp;boolean</a></p>\n"
+},
+{
+"n": 604,
+"section": "Autolinks",
+"ext": "",
+"md": "<irc://foo.bar:2233/baz>\n",
+"spec": "<p><a href=\"irc://foo.bar:2233/baz\">irc://foo.bar:2233/baz</a></p>\n",
+"cmark": "<p><a href=\"irc://foo.bar:2233/baz\">irc://foo.bar:2233/baz</a></p>\n"
+},
+{
+"n": 605,
+"section": "Autolinks",
+"ext": "",
+"md": "<MAILTO:FOO@BAR.BAZ>\n",
+"spec": "<p><a href=\"MAILTO:FOO@BAR.BAZ\">MAILTO:FOO@BAR.BAZ</a></p>\n",
+"cmark": "<p><a href=\"MAILTO:FOO@BAR.BAZ\">MAILTO:FOO@BAR.BAZ</a></p>\n"
+},
+{
+"n": 606,
+"section": "Autolinks",
+"ext": "",
+"md": "<a+b+c:d>\n",
+"spec": "<p><a href=\"a+b+c:d\">a+b+c:d</a></p>\n",
+"cmark": "<p><a href=\"a+b+c:d\">a+b+c:d</a></p>\n"
+},
+{
+"n": 607,
+"section": "Autolinks",
+"ext": "",
+"md": "<made-up-scheme://foo,bar>\n",
+"spec": "<p><a href=\"made-up-scheme://foo,bar\">made-up-scheme://foo,bar</a></p>\n",
+"cmark": "<p><a href=\"made-up-scheme://foo,bar\">made-up-scheme://foo,bar</a></p>\n"
+},
+{
+"n": 608,
+"section": "Autolinks",
+"ext": "",
+"md": "<http://../>\n",
+"spec": "<p><a href=\"http://../\">http://../</a></p>\n",
+"cmark": "<p><a href=\"http://../\">http://../</a></p>\n"
+},
+{
+"n": 609,
+"section": "Autolinks",
+"ext": "",
+"md": "<localhost:5001/foo>\n",
+"spec": "<p><a href=\"localhost:5001/foo\">localhost:5001/foo</a></p>\n",
+"cmark": "<p><a href=\"localhost:5001/foo\">localhost:5001/foo</a></p>\n"
+},
+{
+"n": 610,
+"section": "Autolinks",
+"ext": "",
+"md": "<http://foo.bar/baz bim>\n",
+"spec": "<p>&lt;http://foo.bar/baz bim&gt;</p>\n",
+"cmark": "<p>&lt;<a href=\"http://foo.bar/baz\">http://foo.bar/baz</a> bim&gt;</p>\n"
+},
+{
+"n": 611,
+"section": "Autolinks",
+"ext": "",
+"md": "<http://example.com/\\[\\>\n",
+"spec": "<p><a href=\"http://example.com/%5C%5B%5C\">http://example.com/\\[\\</a></p>\n",
+"cmark": "<p><a href=\"http://example.com/%5C%5B%5C\">http://example.com/\\[\\</a></p>\n"
+},
+{
+"n": 612,
+"section": "Autolinks",
+"ext": "",
+"md": "<foo@bar.example.com>\n",
+"spec": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n",
+"cmark": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
+},
+{
+"n": 613,
+"section": "Autolinks",
+"ext": "",
+"md": "<foo+special@Bar.baz-bar0.com>\n",
+"spec": "<p><a href=\"mailto:foo+special@Bar.baz-bar0.com\">foo+special@Bar.baz-bar0.com</a></p>\n",
+"cmark": "<p><a href=\"mailto:foo+special@Bar.baz-bar0.com\">foo+special@Bar.baz-bar0.com</a></p>\n"
+},
+{
+"n": 614,
+"section": "Autolinks",
+"ext": "",
+"md": "<foo\\+@bar.example.com>\n",
+"spec": "<p>&lt;foo+@bar.example.com&gt;</p>\n",
+"cmark": "<p>&lt;<a href=\"mailto:foo+@bar.example.com\">foo+@bar.example.com</a>&gt;</p>\n"
+},
+{
+"n": 615,
+"section": "Autolinks",
+"ext": "",
+"md": "<>\n",
+"spec": "<p>&lt;&gt;</p>\n",
+"cmark": "<p>&lt;&gt;</p>\n"
+},
+{
+"n": 616,
+"section": "Autolinks",
+"ext": "",
+"md": "< http://foo.bar >\n",
+"spec": "<p>&lt; http://foo.bar &gt;</p>\n",
+"cmark": "<p>&lt; <a href=\"http://foo.bar\">http://foo.bar</a> &gt;</p>\n"
+},
+{
+"n": 617,
+"section": "Autolinks",
+"ext": "",
+"md": "<m:abc>\n",
+"spec": "<p>&lt;m:abc&gt;</p>\n",
+"cmark": "<p>&lt;m:abc&gt;</p>\n"
+},
+{
+"n": 618,
+"section": "Autolinks",
+"ext": "",
+"md": "<foo.bar.baz>\n",
+"spec": "<p>&lt;foo.bar.baz&gt;</p>\n",
+"cmark": "<p>&lt;foo.bar.baz&gt;</p>\n"
+},
+{
+"n": 619,
+"section": "Autolinks",
+"ext": "",
+"md": "http://example.com\n",
+"spec": "<p>http://example.com</p>\n",
+"cmark": "<p><a href=\"http://example.com\">http://example.com</a></p>\n"
+},
+{
+"n": 620,
+"section": "Autolinks",
+"ext": "",
+"md": "foo@bar.example.com\n",
+"spec": "<p>foo@bar.example.com</p>\n",
+"cmark": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
+},
+{
+"n": 621,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "www.commonmark.org\n",
+"spec": "<p><a href=\"http://www.commonmark.org\">www.commonmark.org</a></p>\n",
+"cmark": "<p><a href=\"http://www.commonmark.org\">www.commonmark.org</a></p>\n"
+},
+{
+"n": 622,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "Visit www.commonmark.org/help for more information.\n",
+"spec": "<p>Visit <a href=\"http://www.commonmark.org/help\">www.commonmark.org/help</a> for more information.</p>\n",
+"cmark": "<p>Visit <a href=\"http://www.commonmark.org/help\">www.commonmark.org/help</a> for more information.</p>\n"
+},
+{
+"n": 623,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "Visit www.commonmark.org.\n\nVisit www.commonmark.org/a.b.\n",
+"spec": "<p>Visit <a href=\"http://www.commonmark.org\">www.commonmark.org</a>.</p>\n<p>Visit <a href=\"http://www.commonmark.org/a.b\">www.commonmark.org/a.b</a>.</p>\n",
+"cmark": "<p>Visit <a href=\"http://www.commonmark.org\">www.commonmark.org</a>.</p>\n<p>Visit <a href=\"http://www.commonmark.org/a.b\">www.commonmark.org/a.b</a>.</p>\n"
+},
+{
+"n": 624,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "www.google.com/search?q=Markup+(business)\n\nwww.google.com/search?q=Markup+(business)))\n\n(www.google.com/search?q=Markup+(business))\n\n(www.google.com/search?q=Markup+(business)\n",
+"spec": "<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>))</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>)</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n",
+"cmark": "<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>))</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>)</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n"
+},
+{
+"n": 625,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "www.google.com/search?q=(business))+ok\n",
+"spec": "<p><a href=\"http://www.google.com/search?q=(business))+ok\">www.google.com/search?q=(business))+ok</a></p>\n",
+"cmark": "<p><a href=\"http://www.google.com/search?q=(business))+ok\">www.google.com/search?q=(business))+ok</a></p>\n"
+},
+{
+"n": 626,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "www.google.com/search?q=commonmark&hl=en\n\nwww.google.com/search?q=commonmark&hl;\n",
+"spec": "<p><a href=\"http://www.google.com/search?q=commonmark&amp;hl=en\">www.google.com/search?q=commonmark&amp;hl=en</a></p>\n<p><a href=\"http://www.google.com/search?q=commonmark\">www.google.com/search?q=commonmark</a>&amp;hl;</p>\n",
+"cmark": "<p><a href=\"http://www.google.com/search?q=commonmark&amp;hl=en\">www.google.com/search?q=commonmark&amp;hl=en</a></p>\n<p><a href=\"http://www.google.com/search?q=commonmark\">www.google.com/search?q=commonmark</a>&amp;hl;</p>\n"
+},
+{
+"n": 627,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "www.commonmark.org/he<lp\n",
+"spec": "<p><a href=\"http://www.commonmark.org/he\">www.commonmark.org/he</a>&lt;lp</p>\n",
+"cmark": "<p><a href=\"http://www.commonmark.org/he\">www.commonmark.org/he</a>&lt;lp</p>\n"
+},
+{
+"n": 628,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "http://commonmark.org\n\n(Visit https://encrypted.google.com/search?q=Markup+(business))\n\nAnonymous FTP is available at ftp://foo.bar.baz.\n",
+"spec": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>\n<p>Anonymous FTP is available at <a href=\"ftp://foo.bar.baz\">ftp://foo.bar.baz</a>.</p>\n",
+"cmark": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>\n<p>Anonymous FTP is available at <a href=\"ftp://foo.bar.baz\">ftp://foo.bar.baz</a>.</p>\n"
+},
+{
+"n": 629,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "foo@bar.baz\n",
+"spec": "<p><a href=\"mailto:foo@bar.baz\">foo@bar.baz</a></p>\n",
+"cmark": "<p><a href=\"mailto:foo@bar.baz\">foo@bar.baz</a></p>\n"
+},
+{
+"n": 630,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.\n",
+"spec": "<p>hello@mail+xyz.example isn't valid, but <a href=\"mailto:hello+xyz@mail.example\">hello+xyz@mail.example</a> is.</p>\n",
+"cmark": "<p>hello@mail+xyz.example isn't valid, but <a href=\"mailto:hello+xyz@mail.example\">hello+xyz@mail.example</a> is.</p>\n"
+},
+{
+"n": 631,
+"section": "Autolinks (extension)",
+"ext": "autolink",
+"md": "a.b-c_d@a.b\n\na.b-c_d@a.b.\n\na.b-c_d@a.b-\n\na.b-c_d@a.b_\n",
+"spec": "<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a>.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>\n",
+"cmark": "<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a>.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>\n"
+},
+{
+"n": 632,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a><bab><c2c>\n",
+"spec": "<p><a><bab><c2c></p>\n",
+"cmark": "<p><a><bab><c2c></p>\n"
+},
+{
+"n": 633,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a/><b2/>\n",
+"spec": "<p><a/><b2/></p>\n",
+"cmark": "<p><a/><b2/></p>\n"
+},
+{
+"n": 634,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a  /><b2\ndata=\"foo\" >\n",
+"spec": "<p><a  /><b2\ndata=\"foo\" ></p>\n",
+"cmark": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
+},
+{
+"n": 635,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />\n",
+"spec": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n",
+"cmark": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
+},
+{
+"n": 636,
+"section": "Raw HTML",
+"ext": "",
+"md": "Foo <responsive-image src=\"foo.jpg\" />\n",
+"spec": "<p>Foo <responsive-image src=\"foo.jpg\" /></p>\n",
+"cmark": "<p>Foo <responsive-image src=\"foo.jpg\" /></p>\n"
+},
+{
+"n": 637,
+"section": "Raw HTML",
+"ext": "",
+"md": "<33> <__>\n",
+"spec": "<p>&lt;33&gt; &lt;__&gt;</p>\n",
+"cmark": "<p>&lt;33&gt; &lt;__&gt;</p>\n"
+},
+{
+"n": 638,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a h*#ref=\"hi\">\n",
+"spec": "<p>&lt;a h*#ref=&quot;hi&quot;&gt;</p>\n",
+"cmark": "<p>&lt;a h*#ref=&quot;hi&quot;&gt;</p>\n"
+},
+{
+"n": 639,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a href=\"hi'> <a href=hi'>\n",
+"spec": "<p>&lt;a href=&quot;hi'&gt; &lt;a href=hi'&gt;</p>\n",
+"cmark": "<p>&lt;a href=&quot;hi'&gt; &lt;a href=hi'&gt;</p>\n"
+},
+{
+"n": 640,
+"section": "Raw HTML",
+"ext": "",
+"md": "< a><\nfoo><bar/ >\n<foo bar=baz\nbim!bop />\n",
+"spec": "<p>&lt; a&gt;&lt;\nfoo&gt;&lt;bar/ &gt;\n&lt;foo bar=baz\nbim!bop /&gt;</p>\n",
+"cmark": "<p>&lt; a&gt;&lt;\nfoo&gt;&lt;bar/ &gt;\n&lt;foo bar=baz\nbim!bop /&gt;</p>\n"
+},
+{
+"n": 641,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a href='bar'title=title>\n",
+"spec": "<p>&lt;a href='bar'title=title&gt;</p>\n",
+"cmark": "<p>&lt;a href='bar'title=title&gt;</p>\n"
+},
+{
+"n": 642,
+"section": "Raw HTML",
+"ext": "",
+"md": "</a></foo >\n",
+"spec": "<p></a></foo ></p>\n",
+"cmark": "<p></a></foo ></p>\n"
+},
+{
+"n": 643,
+"section": "Raw HTML",
+"ext": "",
+"md": "</a href=\"foo\">\n",
+"spec": "<p>&lt;/a href=&quot;foo&quot;&gt;</p>\n",
+"cmark": "<p>&lt;/a href=&quot;foo&quot;&gt;</p>\n"
+},
+{
+"n": 644,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <!-- this is a --\ncomment - with hyphens -->\n",
+"spec": "<p>foo <!-- this is a --\ncomment - with hyphens --></p>\n",
+"cmark": "<p>foo <!-- this is a --\ncomment - with hyphens --></p>\n"
+},
+{
+"n": 645,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <!--> foo -->\n\nfoo <!---> foo -->\n",
+"spec": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!---> foo --&gt;</p>\n",
+"cmark": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!---> foo --&gt;</p>\n"
+},
+{
+"n": 646,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <?php echo $a; ?>\n",
+"spec": "<p>foo <?php echo $a; ?></p>\n",
+"cmark": "<p>foo <?php echo $a; ?></p>\n"
+},
+{
+"n": 647,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <!ELEMENT br EMPTY>\n",
+"spec": "<p>foo <!ELEMENT br EMPTY></p>\n",
+"cmark": "<p>foo <!ELEMENT br EMPTY></p>\n"
+},
+{
+"n": 648,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <![CDATA[>&<]]>\n",
+"spec": "<p>foo <![CDATA[>&<]]></p>\n",
+"cmark": "<p>foo <![CDATA[>&<]]></p>\n"
+},
+{
+"n": 649,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <a href=\"&ouml;\">\n",
+"spec": "<p>foo <a href=\"&ouml;\"></p>\n",
+"cmark": "<p>foo <a href=\"&ouml;\"></p>\n"
+},
+{
+"n": 650,
+"section": "Raw HTML",
+"ext": "",
+"md": "foo <a href=\"\\*\">\n",
+"spec": "<p>foo <a href=\"\\*\"></p>\n",
+"cmark": "<p>foo <a href=\"\\*\"></p>\n"
+},
+{
+"n": 651,
+"section": "Raw HTML",
+"ext": "",
+"md": "<a href=\"\\\"\">\n",
+"spec": "<p>&lt;a href=&quot;&quot;&quot;&gt;</p>\n",
+"cmark": "<p>&lt;a href=&quot;&quot;&quot;&gt;</p>\n"
+},
+{
+"n": 652,
+"section": "Disallowed Raw HTML (extension)",
+"ext": "tagfilter",
+"md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n",
+"spec": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>\n",
+"cmark": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n"
+},
+{
+"n": 653,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo  \nbaz\n",
+"spec": "<p>foo<br />\nbaz</p>\n",
+"cmark": "<p>foo<br />\nbaz</p>\n"
+},
+{
+"n": 654,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo\\\nbaz\n",
+"spec": "<p>foo<br />\nbaz</p>\n",
+"cmark": "<p>foo<br />\nbaz</p>\n"
+},
+{
+"n": 655,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo       \nbaz\n",
+"spec": "<p>foo<br />\nbaz</p>\n",
+"cmark": "<p>foo<br />\nbaz</p>\n"
+},
+{
+"n": 656,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo  \n     bar\n",
+"spec": "<p>foo<br />\nbar</p>\n",
+"cmark": "<p>foo<br />\nbar</p>\n"
+},
+{
+"n": 657,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo\\\n     bar\n",
+"spec": "<p>foo<br />\nbar</p>\n",
+"cmark": "<p>foo<br />\nbar</p>\n"
+},
+{
+"n": 658,
+"section": "Hard line breaks",
+"ext": "",
+"md": "*foo  \nbar*\n",
+"spec": "<p><em>foo<br />\nbar</em></p>\n",
+"cmark": "<p><em>foo<br />\nbar</em></p>\n"
+},
+{
+"n": 659,
+"section": "Hard line breaks",
+"ext": "",
+"md": "*foo\\\nbar*\n",
+"spec": "<p><em>foo<br />\nbar</em></p>\n",
+"cmark": "<p><em>foo<br />\nbar</em></p>\n"
+},
+{
+"n": 660,
+"section": "Hard line breaks",
+"ext": "",
+"md": "`code  \nspan`\n",
+"spec": "<p><code>code   span</code></p>\n",
+"cmark": "<p><code>code   span</code></p>\n"
+},
+{
+"n": 661,
+"section": "Hard line breaks",
+"ext": "",
+"md": "`code\\\nspan`\n",
+"spec": "<p><code>code\\ span</code></p>\n",
+"cmark": "<p><code>code\\ span</code></p>\n"
+},
+{
+"n": 662,
+"section": "Hard line breaks",
+"ext": "",
+"md": "<a href=\"foo  \nbar\">\n",
+"spec": "<p><a href=\"foo  \nbar\"></p>\n",
+"cmark": "<p><a href=\"foo  \nbar\"></p>\n"
+},
+{
+"n": 663,
+"section": "Hard line breaks",
+"ext": "",
+"md": "<a href=\"foo\\\nbar\">\n",
+"spec": "<p><a href=\"foo\\\nbar\"></p>\n",
+"cmark": "<p><a href=\"foo\\\nbar\"></p>\n"
+},
+{
+"n": 664,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo\\\n",
+"spec": "<p>foo\\</p>\n",
+"cmark": "<p>foo\\</p>\n"
+},
+{
+"n": 665,
+"section": "Hard line breaks",
+"ext": "",
+"md": "foo  \n",
+"spec": "<p>foo</p>\n",
+"cmark": "<p>foo</p>\n"
+},
+{
+"n": 666,
+"section": "Hard line breaks",
+"ext": "",
+"md": "### foo\\\n",
+"spec": "<h3>foo\\</h3>\n",
+"cmark": "<h3>foo\\</h3>\n"
+},
+{
+"n": 667,
+"section": "Hard line breaks",
+"ext": "",
+"md": "### foo  \n",
+"spec": "<h3>foo</h3>\n",
+"cmark": "<h3>foo</h3>\n"
+},
+{
+"n": 668,
+"section": "Soft line breaks",
+"ext": "",
+"md": "foo\nbaz\n",
+"spec": "<p>foo\nbaz</p>\n",
+"cmark": "<p>foo\nbaz</p>\n"
+},
+{
+"n": 669,
+"section": "Soft line breaks",
+"ext": "",
+"md": "foo \n baz\n",
+"spec": "<p>foo\nbaz</p>\n",
+"cmark": "<p>foo\nbaz</p>\n"
+},
+{
+"n": 670,
+"section": "Textual content",
+"ext": "",
+"md": "hello $.;'there\n",
+"spec": "<p>hello $.;'there</p>\n",
+"cmark": "<p>hello $.;'there</p>\n"
+},
+{
+"n": 671,
+"section": "Textual content",
+"ext": "",
+"md": "Foo χρῆν\n",
+"spec": "<p>Foo χρῆν</p>\n",
+"cmark": "<p>Foo χρῆν</p>\n"
+},
+{
+"n": 672,
+"section": "Textual content",
+"ext": "",
+"md": "Multiple     spaces\n",
+"spec": "<p>Multiple     spaces</p>\n",
+"cmark": "<p>Multiple     spaces</p>\n"
+}
+]

@@ -1,0 +1,4 @@
+app.log
+app.log-DATE-EPOCH
+app.log-DATE-EPOCH.gz
+app.log-DATE-EPOCH.gz

@@ -1,0 +1,2 @@
+Spring Boot 3.5.16 — Spring Framework 6.2.19
+Spring Boot 4.2.1 — Spring Framework 7.1.1

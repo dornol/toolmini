@@ -1,0 +1,4 @@
+Description=Full 100% app
+Result=success
+ExecMainCode=0
+ExecMainStatus=0

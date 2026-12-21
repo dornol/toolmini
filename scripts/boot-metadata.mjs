@@ -78,13 +78,18 @@ for (const [k, x] of [...keys].sort((a, b) => a[0].localeCompare(b[0]))) {
 	out[k] = row;
 }
 // ── 클래스 패키지 이동: 앞 버전에 있던 클래스가 다음 세대에서 다른 패키지로 갔는지 (jar 의 클래스 목록으로) ──
+const moduleOf = new Map(); // 4.x 패키지 → 그 패키지가 든 모듈 jar
 function classes(v, mods) {
 	const set = new Set();
 	for (const a of mods) {
 		const f = `${CACHE}/${a}-${v}.jar`;
 		if (!existsSync(f)) continue;
 		for (const e of execFileSync('unzip', ['-Z1', f], { maxBuffer: 64 << 20 }).toString().split('\n'))
-			if (/\.class$/.test(e) && !e.includes('$') && !/package-info|module-info/.test(e)) set.add(e.replace(/\.class$/, '').replaceAll('/', '.'));
+			if (/\.class$/.test(e) && !e.includes('$') && !/package-info|module-info/.test(e)) {
+				const c = e.replace(/\.class$/, '').replaceAll('/', '.');
+				set.add(c);
+				if (v.startsWith('4.')) moduleOf.set(c.slice(0, c.lastIndexOf('.')), a);
+			}
 	}
 	return set;
 }
@@ -124,6 +129,16 @@ for (const a of s40) {
 }
 console.error('starters', JSON.stringify(STARTERS));
 
+// ── Boot 4 에서 옮겨 간 클래스가 든 모듈과 그 모듈을 가져오는 스타터 (spring-boot-X → spring-boot-starter-X 가 BOM 에 있을 때) ──
+const MODULES = {};
+for (const row of CLASSES['4.0'])
+	for (const p of row.split('|')[1].split(',').filter(Boolean)) {
+		const mod = moduleOf.get(p);
+		if (!mod || MODULES[p]) continue;
+		const st = mod.replace(/^spring-boot-/, 'spring-boot-starter-');
+		MODULES[p] = s40.includes(st) ? [mod, st] : [mod];
+	}
+
 const src = `// scripts/boot-metadata.mjs 가 Maven Central 의 Spring Boot jar 메타데이터로 만든 파일. 직접 고치지 마세요.
 // KEYS[키] = [처음 있던 버전, 마지막으로 있던 버전, (deprecation 수준 1 warning·2 error, 대체 키, 이유, since, 표시를 처음 단 버전, error 가 된 버전 또는 -1)]
 // 버전은 VERSIONS 의 번호. error 수준 키는 메타데이터에 계속 남지만 값이 더는 쓰이지 않는다.
@@ -134,6 +149,8 @@ export const KEYS: Record<string, (string | number)[]> = ${JSON.stringify(out)};
 export const CLASSES: Record<string, string[]> = ${JSON.stringify(CLASSES)};
 // 4.0 에서 바뀐 스타터: [대신 쓸 스타터('' 면 BOM 에서 빠짐), 버전, 'deprecated' 면 아직 있음]
 export const STARTERS: Record<string, string[]> = ${JSON.stringify(STARTERS)};
+// Boot 4 패키지 → [모듈 jar, 그 모듈을 가져오는 스타터(있을 때)]
+export const MODULES: Record<string, string[]> = ${JSON.stringify(Object.fromEntries(Object.entries(MODULES).sort()))};
 `;
 writeFileSync(new URL('../src/lib/boot-meta.ts', import.meta.url), src);
 console.error('keys', keys.size, 'maps', maps.size, 'deprecated', [...keys.values()].filter((x) => x.dep).length, 'bytes', src.length);

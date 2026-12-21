@@ -1,0 +1,774 @@
+{
+ "urls": {
+  "https://adoptium.net/": {
+   "status": 200
+  },
+  "https://adoptium.net/temurin/releases/": {
+   "status": 200
+  },
+  "https://alpinelinux.org/": {
+   "status": 200
+  },
+  "https://artifacthub.io/": {
+   "status": 200
+  },
+  "https://aws.amazon.com/corretto/": {
+   "status": 200
+  },
+  "https://bell-sw.com/libericajdk/": {
+   "status": 200
+  },
+  "https://caniuse.com/": {
+   "status": 200
+  },
+  "https://central.sonatype.com/": {
+   "status": 200
+  },
+  "https://cheatsheetseries.owasp.org/": {
+   "status": 200
+  },
+  "https://crates.io/": {
+   "status": 200
+  },
+  "https://dev.mysql.com/doc/": {
+   "status": 200
+  },
+  "https://developer.mozilla.org/ko/": {
+   "status": 200
+  },
+  "https://doc.rust-lang.org/std/": {
+   "status": 200
+  },
+  "https://doc.traefik.io/traefik/": {
+   "status": 200
+  },
+  "https://docs.aws.amazon.com/corretto/": {
+   "status": 200
+  },
+  "https://docs.docker.com/": {
+   "status": 200
+  },
+  "https://docs.docker.com/reference/compose-file/": {
+   "status": 200
+  },
+  "https://docs.docker.com/reference/dockerfile/": {
+   "status": 200
+  },
+  "https://docs.github.com/actions": {
+   "status": 200
+  },
+  "https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax": {
+   "status": 200
+  },
+  "https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-container-registry": {
+   "status": 200
+  },
+  "https://docs.gradle.org/current/userguide/userguide.html": {
+   "status": 200
+  },
+  "https://docs.oracle.com/en/java/javase/": {
+   "status": 200
+  },
+  "https://docs.python.org/ko/3/": {
+   "status": 200
+  },
+  "https://docs.spring.io/spring-boot/": {
+   "status": 200
+  },
+  "https://docs.spring.io/spring-framework/reference/": {
+   "status": 200
+  },
+  "https://endoflife.date/": {
+   "status": 200
+  },
+  "https://github.com/GoogleContainerTools/distroless": {
+   "status": 200
+  },
+  "https://github.com/JetBrains/kotlin": {
+   "status": 200
+  },
+  "https://github.com/adoptium": {
+   "status": 200
+  },
+  "https://github.com/advisories": {
+   "status": 200
+  },
+  "https://github.com/apache/maven": {
+   "status": 200
+  },
+  "https://github.com/apache/tomcat": {
+   "status": 200
+  },
+  "https://github.com/corretto": {
+   "status": 200
+  },
+  "https://github.com/elastic/elasticsearch": {
+   "status": 200
+  },
+  "https://github.com/facebook/react": {
+   "status": 200
+  },
+  "https://github.com/golang/go": {
+   "status": 200
+  },
+  "https://github.com/gradle/gradle": {
+   "status": 200
+  },
+  "https://github.com/hibernate/hibernate-orm": {
+   "status": 200
+  },
+  "https://github.com/kubernetes/kubernetes": {
+   "status": 200
+  },
+  "https://github.com/marketplace?type=actions": {
+   "status": 200
+  },
+  "https://github.com/microsoft/TypeScript": {
+   "status": 200
+  },
+  "https://github.com/moby/moby": {
+   "status": 200
+  },
+  "https://github.com/nodejs/node": {
+   "status": 200
+  },
+  "https://github.com/oracle/graal": {
+   "status": 200
+  },
+  "https://github.com/redis/redis": {
+   "status": 200
+  },
+  "https://github.com/rust-lang/rust": {
+   "status": 200
+  },
+  "https://github.com/spring-projects/spring-boot": {
+   "status": 200
+  },
+  "https://github.com/spring-projects/spring-boot/wiki": {
+   "status": 200
+  },
+  "https://github.com/spring-projects/spring-framework": {
+   "status": 200
+  },
+  "https://github.com/sveltejs/svelte": {
+   "status": 200
+  },
+  "https://github.com/traefik/traefik": {
+   "status": 200
+  },
+  "https://github.com/valkey-io/valkey": {
+   "status": 200
+  },
+  "https://github.com/vitejs/vite": {
+   "status": 200
+  },
+  "https://go.dev/": {
+   "status": 200
+  },
+  "https://go.dev/doc/": {
+   "status": 200
+  },
+  "https://gradle.org/": {
+   "status": 200
+  },
+  "https://gradle.org/releases/": {
+   "status": 200
+  },
+  "https://helm.sh/": {
+   "status": 200
+  },
+  "https://hibernate.org/orm/": {
+   "status": 200
+  },
+  "https://hibernate.org/orm/documentation/": {
+   "status": 200
+  },
+  "https://httpd.apache.org/": {
+   "status": 200
+  },
+  "https://httpd.apache.org/docs/current/": {
+   "status": 200
+  },
+  "https://hub.docker.com/": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/alpine": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/amazoncorretto": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/debian": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/eclipse-temurin": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/golang": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/httpd": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/mariadb": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/mongo": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/mysql": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/nginx": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/node": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/postgres": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/python": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/rabbitmq": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/redis": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/rust": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/tomcat": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/traefik": {
+   "status": 200
+  },
+  "https://hub.docker.com/_/ubuntu": {
+   "status": 200
+  },
+  "https://hub.docker.com/r/apache/kafka": {
+   "status": 200
+  },
+  "https://hub.docker.com/r/azul/zulu-openjdk": {
+   "status": 200
+  },
+  "https://hub.docker.com/r/bellsoft/liberica-openjdk-debian": {
+   "status": 200
+  },
+  "https://hub.docker.com/r/jenkins/jenkins": {
+   "status": 200
+  },
+  "https://hub.docker.com/r/valkey/valkey": {
+   "status": 200
+  },
+  "https://kafka.apache.org/": {
+   "status": 200
+  },
+  "https://kafka.apache.org/documentation/": {
+   "status": 200
+  },
+  "https://kotlinlang.org/": {
+   "status": 200
+  },
+  "https://kotlinlang.org/docs/home.html": {
+   "status": 200
+  },
+  "https://kubernetes.io/": {
+   "status": 200
+  },
+  "https://kubernetes.io/docs/home/": {
+   "status": 200
+  },
+  "https://kubernetes.io/docs/reference/kubectl/quick-reference/": {
+   "status": 200
+  },
+  "https://learn.microsoft.com/java/openjdk/": {
+   "status": 200
+  },
+  "https://learn.microsoft.com/java/openjdk/download": {
+   "status": 200
+  },
+  "https://letsencrypt.org/": {
+   "status": 200
+  },
+  "https://letsencrypt.org/docs/": {
+   "status": 200
+  },
+  "https://mariadb.com/docs/": {
+   "status": 200
+  },
+  "https://mariadb.org/": {
+   "status": 200
+  },
+  "https://maven.apache.org/": {
+   "status": 200
+  },
+  "https://maven.apache.org/download.cgi": {
+   "status": 200
+  },
+  "https://mvnrepository.com/": {
+   "status": 403
+  },
+  "https://nginx.org/": {
+   "status": 200
+  },
+  "https://nginx.org/en/docs/": {
+   "status": 200
+  },
+  "https://nodejs.org/": {
+   "status": 200
+  },
+  "https://nodejs.org/docs/latest/api/": {
+   "status": 200
+  },
+  "https://nvd.nist.gov/": {
+   "status": 200
+  },
+  "https://openjdk.org/": {
+   "status": 200
+  },
+  "https://openjdk.org/jeps/0": {
+   "status": 200
+  },
+  "https://osv.dev/": {
+   "status": 200
+  },
+  "https://owasp.org/www-project-top-ten/": {
+   "status": 200
+  },
+  "https://packages.debian.org/": {
+   "status": 200
+  },
+  "https://pkg.go.dev/": {
+   "status": 200
+  },
+  "https://pkgs.alpinelinux.org/packages": {
+   "status": 200
+  },
+  "https://pypi.org/": {
+   "status": 200
+  },
+  "https://quay.io/": {
+   "status": 200
+  },
+  "https://react.dev/": {
+   "status": 200
+  },
+  "https://react.dev/reference/react": {
+   "status": 200
+  },
+  "https://redis.io/": {
+   "status": 200
+  },
+  "https://redis.io/docs/latest/commands/": {
+   "status": 200
+  },
+  "https://sdkman.io/": {
+   "status": 200
+  },
+  "https://semver.org/lang/ko/": {
+   "status": 200
+  },
+  "https://spring.io/projects/spring-boot": {
+   "status": 200
+  },
+  "https://spring.io/projects/spring-framework": {
+   "status": 200
+  },
+  "https://ssl-config.mozilla.org/": {
+   "status": 200
+  },
+  "https://start.spring.io/": {
+   "status": 200
+  },
+  "https://status.npmjs.org/": {
+   "status": 200
+  },
+  "https://svelte.dev/": {
+   "status": 200
+  },
+  "https://svelte.dev/docs": {
+   "status": 200
+  },
+  "https://tomcat.apache.org/": {
+   "status": 200
+  },
+  "https://tomcat.apache.org/whichversion.html": {
+   "status": 200
+  },
+  "https://traefik.io/traefik/": {
+   "status": 200
+  },
+  "https://ubuntu.com/": {
+   "status": 200
+  },
+  "https://ubuntu.com/about/release-cycle": {
+   "status": 200
+  },
+  "https://valkey.io/": {
+   "status": 200
+  },
+  "https://vite.dev/": {
+   "status": 200
+  },
+  "https://vite.dev/guide/": {
+   "status": 200
+  },
+  "https://whichjdk.com/": {
+   "status": 200
+  },
+  "https://www.azul.com/downloads/": {
+   "status": 200
+  },
+  "https://www.conventionalcommits.org/ko/": {
+   "status": 200
+  },
+  "https://www.cve.org/": {
+   "status": 200
+  },
+  "https://www.debian.org/": {
+   "status": 200
+  },
+  "https://www.dockerstatus.com/": {
+   "status": 200
+  },
+  "https://www.elastic.co/docs": {
+   "status": 200
+  },
+  "https://www.elastic.co/elasticsearch": {
+   "status": 200
+  },
+  "https://www.githubstatus.com/": {
+   "status": 200
+  },
+  "https://www.graalvm.org/": {
+   "status": 200
+  },
+  "https://www.graalvm.org/downloads/": {
+   "status": 200
+  },
+  "https://www.jenkins.io/": {
+   "status": 200
+  },
+  "https://www.jenkins.io/doc/book/pipeline/syntax/": {
+   "status": 200
+  },
+  "https://www.mongodb.com/": {
+   "status": 200
+  },
+  "https://www.mongodb.com/docs/": {
+   "status": 200
+  },
+  "https://www.mysql.com/": {
+   "status": 200
+  },
+  "https://www.npmjs.com/": {
+   "status": 403
+  },
+  "https://www.oracle.com/java/technologies/downloads/": {
+   "status": 200
+  },
+  "https://www.postgresql.org/": {
+   "status": 200
+  },
+  "https://www.postgresql.org/docs/current/": {
+   "status": 200
+  },
+  "https://www.python.org/": {
+   "status": 200
+  },
+  "https://www.rabbitmq.com/": {
+   "status": 200
+  },
+  "https://www.rabbitmq.com/docs": {
+   "status": 200
+  },
+  "https://www.rust-lang.org/": {
+   "status": 200
+  },
+  "https://www.ssllabs.com/ssltest/": {
+   "status": 200
+  },
+  "https://www.typescriptlang.org/": {
+   "status": 200
+  },
+  "https://www.typescriptlang.org/docs/": {
+   "status": 200
+  },
+  "https://www.typescriptlang.org/tsconfig/": {
+   "status": 200
+  }
+ },
+ "eol": {
+  "temurin": {
+   "product": "eclipse-temurin",
+   "status": 200,
+   "releases": 14,
+   "page": "https://endoflife.date/eclipse-temurin",
+   "pick": "25 (LTS)"
+  },
+  "corretto": {
+   "product": "amazon-corretto",
+   "status": 200,
+   "releases": 15,
+   "page": "https://endoflife.date/amazon-corretto",
+   "pick": "25 (LTS)"
+  },
+  "zulu": {
+   "product": "azul-zulu",
+   "status": 200,
+   "releases": 22,
+   "page": "https://endoflife.date/azul-zulu",
+   "pick": "25 (LTS)"
+  },
+  "liberica": {
+   "product": "bellsoft-liberica",
+   "status": 200,
+   "releases": 21,
+   "page": "https://endoflife.date/bellsoft-liberica",
+   "pick": "25 (LTS)"
+  },
+  "ms-openjdk": {
+   "product": "microsoft-build-of-openjdk",
+   "status": 200,
+   "releases": 4,
+   "page": "https://endoflife.date/microsoft-build-of-openjdk",
+   "pick": "25 (LTS)"
+  },
+  "graalvm": {
+   "product": "oracle-graalvm",
+   "status": 200,
+   "releases": 7,
+   "page": "https://endoflife.date/oracle-graalvm",
+   "pick": "21 (LTS)"
+  },
+  "oracle-jdk": {
+   "product": "oracle-jdk",
+   "status": 200,
+   "releases": 28,
+   "page": "https://endoflife.date/oracle-jdk",
+   "pick": "25 (LTS)"
+  },
+  "spring-boot": {
+   "product": "spring-boot",
+   "status": 200,
+   "releases": 18,
+   "page": "https://endoflife.date/spring-boot",
+   "pick": "4.2"
+  },
+  "spring-framework": {
+   "product": "spring-framework",
+   "status": 200,
+   "releases": 11,
+   "page": "https://endoflife.date/spring-framework",
+   "pick": "7.1"
+  },
+  "hibernate": {
+   "product": "hibernate-orm",
+   "status": 200,
+   "releases": 16,
+   "page": "https://endoflife.date/hibernate-orm",
+   "pick": "7.4"
+  },
+  "gradle": {
+   "product": "gradle",
+   "status": 200,
+   "releases": 9,
+   "page": "https://endoflife.date/gradle",
+   "pick": "9"
+  },
+  "maven": {
+   "product": "apache-maven",
+   "status": 200,
+   "releases": 11,
+   "page": "https://endoflife.date/apache-maven",
+   "pick": "3.10"
+  },
+  "kotlin": {
+   "product": "kotlin",
+   "status": 200,
+   "releases": 13,
+   "page": "https://endoflife.date/kotlin",
+   "pick": "2.5"
+  },
+  "tomcat": {
+   "product": "tomcat",
+   "status": 200,
+   "releases": 10,
+   "page": "https://endoflife.date/tomcat",
+   "pick": "11.0"
+  },
+  "nginx": {
+   "product": "nginx",
+   "status": 200,
+   "releases": 32,
+   "page": "https://endoflife.date/nginx",
+   "pick": "1.31"
+  },
+  "httpd": {
+   "product": "apache-http-server",
+   "status": 200,
+   "releases": 4,
+   "page": "https://endoflife.date/apache-http-server",
+   "pick": "2.4"
+  },
+  "traefik": {
+   "product": "traefik",
+   "status": 200,
+   "releases": 22,
+   "page": "https://endoflife.date/traefik",
+   "pick": "3.8"
+  },
+  "postgresql": {
+   "product": "postgresql",
+   "status": 200,
+   "releases": 33,
+   "page": "https://endoflife.date/postgresql",
+   "pick": "19"
+  },
+  "mysql": {
+   "product": "mysql",
+   "status": 200,
+   "releases": 23,
+   "page": "https://endoflife.date/mysql",
+   "pick": "9.7 (LTS)"
+  },
+  "mariadb": {
+   "product": "mariadb",
+   "status": 200,
+   "releases": 31,
+   "page": "https://endoflife.date/mariadb",
+   "pick": "12.3 (LTS)"
+  },
+  "redis": {
+   "product": "redis",
+   "status": 200,
+   "releases": 13,
+   "page": "https://endoflife.date/redis",
+   "pick": "8.12"
+  },
+  "valkey": {
+   "product": "valkey",
+   "status": 200,
+   "releases": 6,
+   "page": "https://endoflife.date/valkey",
+   "pick": "9.2"
+  },
+  "kafka": {
+   "product": "apache-kafka",
+   "status": 200,
+   "releases": 31,
+   "page": "https://endoflife.date/apache-kafka",
+   "pick": "4.4"
+  },
+  "rabbitmq": {
+   "product": "rabbitmq",
+   "status": 200,
+   "releases": 19,
+   "page": "https://endoflife.date/rabbitmq",
+   "pick": "4.4"
+  },
+  "mongodb": {
+   "product": "mongodb",
+   "status": 200,
+   "releases": 33,
+   "page": "https://endoflife.date/mongodb",
+   "pick": "9.0"
+  },
+  "elasticsearch": {
+   "product": "elasticsearch",
+   "status": 200,
+   "releases": 13,
+   "page": "https://endoflife.date/elasticsearch",
+   "pick": "9.6"
+  },
+  "docker": {
+   "product": "docker-engine",
+   "status": 200,
+   "releases": 26,
+   "page": "https://endoflife.date/docker-engine",
+   "pick": "29"
+  },
+  "kubernetes": {
+   "product": "kubernetes",
+   "status": 200,
+   "releases": 23,
+   "page": "https://endoflife.date/kubernetes",
+   "pick": "1.38"
+  },
+  "alpine": {
+   "product": "alpine-linux",
+   "status": 200,
+   "releases": 33,
+   "page": "https://endoflife.date/alpine-linux",
+   "pick": "3.25"
+  },
+  "ubuntu": {
+   "product": "ubuntu",
+   "status": 200,
+   "releases": 45,
+   "page": "https://endoflife.date/ubuntu",
+   "pick": "26.04 'Resolute Raccoon' (LTS)"
+  },
+  "debian": {
+   "product": "debian",
+   "status": 200,
+   "releases": 18,
+   "page": "https://endoflife.date/debian",
+   "pick": "13 (Trixie)"
+  },
+  "jenkins": {
+   "product": "jenkins",
+   "status": 200,
+   "releases": 20,
+   "page": "https://endoflife.date/jenkins",
+   "pick": "2.580 (LTS)"
+  },
+  "nodejs": {
+   "product": "nodejs",
+   "status": 200,
+   "releases": 26,
+   "page": "https://endoflife.date/nodejs",
+   "pick": "26 (LTS)"
+  },
+  "python": {
+   "product": "python",
+   "status": 200,
+   "releases": 23,
+   "page": "https://endoflife.date/python",
+   "pick": "3.15"
+  },
+  "go": {
+   "product": "go",
+   "status": 200,
+   "releases": 26,
+   "page": "https://endoflife.date/go",
+   "pick": "1.27"
+  },
+  "rust": {
+   "product": "rust",
+   "status": 200,
+   "releases": 72,
+   "page": "https://endoflife.date/rust",
+   "pick": "1.100"
+  },
+  "react": {
+   "product": "react",
+   "status": 200,
+   "releases": 5,
+   "page": "https://endoflife.date/react",
+   "pick": "19"
+  },
+  "svelte": {
+   "product": "svelte",
+   "status": 200,
+   "releases": 5,
+   "page": "https://endoflife.date/svelte",
+   "pick": "5"
+  }
+ },
+ "checked": "2026-12-20"
+}

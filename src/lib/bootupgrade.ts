@@ -2,7 +2,7 @@
 // 올릴 버전에서 이름이 바뀌었거나 없어진 것을 짚는다.
 // 설정 키·클래스 이동·스타터는 Boot jar 의 메타데이터에서 만든 boot-meta.ts(scripts/boot-metadata.mjs),
 // 코드 규칙은 Spring Security 6.5/7.0·spring-web 6.2/7.0 jar 를 javap 로 확인한 것.
-import { VERSIONS, MAPS, KEYS, CLASSES, STARTERS } from './boot-meta';
+import { VERSIONS, MAPS, KEYS, CLASSES, STARTERS, MODULES } from './boot-meta';
 import { parseYaml, parseProperties, toYaml, type ConfigDoc } from './config';
 
 export const MINORS = VERSIONS.map((v) => v.split('.').slice(0, 2).join('.'));
@@ -250,6 +250,13 @@ function moves(): Map<string, ClassMove> {
 	return moveIndex;
 }
 
+/** Boot 4 는 기능마다 모듈(jar)이 나뉘었다: 옮겨 간 클래스가 든 모듈과 그것을 가져오는 스타터 */
+function moduleHint(fq: string): string {
+	const m = MODULES[fq.slice(0, fq.lastIndexOf('.'))];
+	if (!m) return ' Boot 4 는 기능마다 모듈(jar)이 나뉘어, 해당 모듈이 의존성에 있어야 이 클래스가 보입니다.';
+	return ` Boot 4 는 기능마다 모듈(jar)이 나뉘었습니다: 이 클래스는 ${m[0]} 에 있으니 ${m[1] ? `${m[1]} (또는 ${m[0]})` : m[0]} 를 의존성에 넣으세요.`;
+}
+
 type Rule = { re: RegExp; at: string; warnFrom?: string; level: 'error' | 'warning'; title: string; detail: string; replacement?: string };
 /** Spring Security 6.5/7.0, spring-web 6.2/7.0 jar 를 javap 로 확인한 것 */
 const RULES: Rule[] = [
@@ -303,7 +310,7 @@ function codeFile(name: string, text: string, from: number, to: number): FileRes
 			const mvd = mv.get(fq);
 			if (!mvd || !crossed(mvd.at)) continue;
 			const simple = fq.slice(fq.lastIndexOf('.') + 1);
-			if (mvd.to.length === 1) add({ level: 'error', kind: 'class-moved', line, subject: fq, title: `패키지가 바뀜 (Boot ${mvd.at})`, detail: `${simple} 는 ${mvd.to[0].slice(0, -simple.length - 1)} 로 옮겨 갔습니다.${mvd.at === '4.0' ? ' Boot 4 는 기능마다 모듈(jar)이 나뉘어, 해당 스타터(예: spring-boot-starter-webmvc-test)가 있어야 이 클래스가 보입니다.' : ''}`, replacement: mvd.to[0], at: mvd.at });
+			if (mvd.to.length === 1) add({ level: 'error', kind: 'class-moved', line, subject: fq, title: `패키지가 바뀜 (Boot ${mvd.at})`, detail: `${simple} 는 ${mvd.to[0].slice(0, -simple.length - 1)} 로 옮겨 갔습니다.${mvd.at === '4.0' ? moduleHint(mvd.to[0]) : ''}`, replacement: mvd.to[0], at: mvd.at });
 			else if (mvd.to.length > 1) add({ level: 'error', kind: 'class-moved', line, subject: fq, title: `패키지가 바뀜 (Boot ${mvd.at}, 후보 ${mvd.to.length}곳)`, detail: `같은 이름의 클래스가 여러 곳에 있습니다: ${mvd.to.join(', ')}`, at: mvd.at });
 			else add({ level: 'error', kind: 'class-removed', line, subject: fq, title: `없어진 클래스 (Boot ${mvd.at})`, detail: `${MINORS[vIndex(mvd.at)]} 의 Boot jar 에 ${simple} 가 없습니다.${/MockBean|SpyBean/.test(simple) ? ' @MockitoBean·@MockitoSpyBean 을 쓰세요.' : ''}`, at: mvd.at });
 		}

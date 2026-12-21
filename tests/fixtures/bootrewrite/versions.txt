@@ -1,0 +1,2 @@
+rewrite-maven-plugin 6.46.1
+rewrite-spring 6.37.1

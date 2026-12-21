@@ -1,0 +1,11 @@
+arg	--pct=50%
+arg	--heap=/var/tmp/heap_%p.hprof
+arg	--path=C:\new\top
+env	T_BS=C:\new\top
+env	T_DOLLAR=$HOME and ${USER}
+env	T_NAME=full
+env	T_PCT=100%
+env	T_Q=say "hi"
+env	T_SP= a  b 
+env	T_SPEC=host=%H
+user	app
