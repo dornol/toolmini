@@ -144,7 +144,11 @@ export function guessUnit(intDigits: bigint): Unit {
 
 const DATE_RE =
 	// 연도는 +10000(Java)·+010000(ECMAScript) 꼴도, 오프셋은 PostgreSQL 이 찍는 +09(시만)와 LMT 의 +08:27:52(초까지)도 받는다
-	/^([+-]?\d{4,6})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?\s*(Z|[+-]\d{2}(?::?\d{2}(?::?\d{2})?)?)?$/i;
+	// 날짜 구분은 - 말고 / . 도 (2026/03/15, 2026.03.15: 브라우저마다 Date.parse 가 읽기도 하고 못 읽기도 한다), 끝의 UTC·GMT 는 Z 로
+	/^([+-]?\d{4,6})([-/.])(\d{1,2})\2(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?\s*(Z|UTC|GMT|[+-]\d{2}(?::?\d{2}(?::?\d{2})?)?)?$/i;
+
+/** Date.parse 에 넘기는 글에 시간대가 적혀 있는지: GMT+0900, +09:00, -0500, UTC, Z, EST 같은 약어 */
+const ZONE_WORD = /\b(?:GMT|UTC|UT|Z)\b|[+-]\d{2}:?\d{2}\b|\b[ECMP][SD]T\b/i;
 
 const isLeap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 
@@ -170,7 +174,8 @@ export function parseInstant(input: string, unit: Unit | 'auto', inputZone: stri
 
 	const m = DATE_RE.exec(s);
 	if (m) {
-		const [, y, mo, d, h = '0', mi = '0', sec = '0', fracStr = '', off] = m;
+		const [, y, , mo, d, h = '0', mi = '0', sec = '0', fracStr = '', zone] = m;
+		const off = zone && /^(utc|gmt)$/i.test(zone) ? 'Z' : zone;
 		// 없는 날짜·시각은 넘겨 계산하지 않고 거부한다 (Java LocalDateTime·Python datetime 처럼. 예전엔 2월 30일 → 3월 2일)
 		const daysIn = new Date(Date.UTC(2000, Number(mo), 0)).getUTCDate() - (Number(mo) === 2 && !isLeap(Number(y)) ? 1 : 0);
 		if (+mo < 1 || +mo > 12) throw new Error(`없는 월입니다: ${mo}`);
@@ -201,8 +206,14 @@ export function parseInstant(input: string, unit: Unit | 'auto', inputZone: stri
 		return { ns: BigInt(epochMs) * 1_000_000n + subMs, detected };
 	}
 
-	const parsed = Date.parse(s); // RFC 2822 등
-	if (!Number.isNaN(parsed)) return { ns: BigInt(parsed) * 1_000_000n, detected: '날짜 문자열 (브라우저 파서)' };
+	const parsed = Date.parse(s); // RFC 2822, "Mar 15, 2026 10:00 AM" 등
+	if (!Number.isNaN(parsed)) {
+		// 시간대가 적힌 글이면 그대로. 없으면 Date.parse 는 브라우저(컴퓨터)의 시간대로 읽으므로, 그 벽시계 값을 inputZone 기준으로 다시 읽는다
+		if (ZONE_WORD.test(s)) return { ns: BigInt(parsed) * 1_000_000n, detected: '날짜 문자열 (브라우저 파서)' };
+		const t = new Date(parsed);
+		const ms = wallToEpoch(t.getFullYear(), t.getMonth() + 1, t.getDate(), t.getHours(), t.getMinutes(), t.getSeconds(), t.getMilliseconds(), inputZone);
+		return { ns: BigInt(ms) * 1_000_000n, detected: `날짜 문자열 (브라우저 파서, ${inputZone} 기준)` };
+	}
 	throw new Error('인식할 수 없는 형식입니다. 예: 1733752800, 2026-12-09 23:00:00, 2026-12-09T14:00:00Z');
 }
 

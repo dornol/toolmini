@@ -30,3 +30,6 @@ tests/.pdf-work/
 tests/fixtures/spring/app/build/
 tests/fixtures/spring/app/.gradle/
 tests/fixtures/deps/maven/target/
+
+# 사이트 점검의 결과 글 (커서 저장소에 넣지 않는다: 해시만 out/<브라우저>.json 에)
+/tests/fixtures/site/out/*-texts.json

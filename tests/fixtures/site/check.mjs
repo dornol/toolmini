@@ -80,6 +80,56 @@ const COMMON = ["src", "svelte", "@sveltejs/kit", "@lucide/svelte"];
 const JS_KB = { default: 900, "/md-to-pdf": 3200 };
 
 /** routes: 있어야 할 페이지 ('/' 와 '/json' 같은 것) */
+// 세 브라우저의 결과가 달라도 되는 곳 (경로 → [{ step: 단계 이름 정규식, why }])
+export const SAME_EXCEPT = {};
+// 같은 입력의 결과(본문 글·입력칸 값의 해시)가 세 브라우저에서 같은지. 다르면 결과 글(<브라우저>-texts.json, 있으면)에서 처음 다른 줄을 보여 준다
+function sameOutputs(R, dir) {
+  const [c, ...others] = ["chromium", "firefox", "webkit"];
+  const texts = (b) => {
+    const f = path.join(dir, `${b}-texts.json`);
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+  };
+  let steps = 0;
+  for (const [route, o] of Object.entries(R[c].pages)) {
+    const base = o.outputs;
+    assert.ok(base?.length, `${route}: 결과 비교 단계가 없다`);
+    steps += base.length;
+    for (const b of [c, ...others])
+      for (const s of R[b].pages[route].outputs) {
+        assert.equal(s.fail, undefined, `${b} ${route} ${s.step}: ${s.fail}`);
+        assert.ok(
+          !s.unsettled,
+          `${b} ${route} ${s.step}: 8초 안에 화면이 멈추지 않음`,
+        );
+      }
+    for (const b of others) {
+      const xs = R[b].pages[route].outputs;
+      assert.deepEqual(
+        xs.map((x) => x.step),
+        base.map((x) => x.step),
+        `${b} ${route}: 결과 비교 단계`,
+      );
+      xs.forEach((x, i) => {
+        if (x.hash === base[i].hash) return;
+        if (SAME_EXCEPT[route]?.some((e) => e.step.test(x.step))) return;
+        let where = "결과 글 파일이 없어 해시만 비교";
+        const ta = texts(c)?.[route]?.[i]?.text;
+        const tz = texts(b)?.[route]?.[i]?.text;
+        if (ta !== undefined && tz !== undefined) {
+          const a = ta.split("\n");
+          const z = tz.split("\n");
+          const j = a.findIndex((l, n) => l !== z[n]);
+          where = `${j + 1}번째 줄\n  chromium: ${a[j]?.slice(0, 200)}\n  ${b}: ${z[j]?.slice(0, 200)}`;
+        }
+        assert.fail(
+          `${route} ${x.step}: ${b} 결과가 chromium 과 다르다 (${where})`,
+        );
+      });
+    }
+  }
+  assert.ok(steps > 250, `결과 비교 단계 ${steps}개`);
+}
+
 export function checkSite(dir, routes) {
   const R = Object.fromEntries(
     ["chromium", "firefox", "webkit"].map((b) => [
@@ -128,6 +178,7 @@ export function checkSite(dir, routes) {
       `${b}: /dns 에서 입력이 실린 요청을 잡지 못함 (검사가 동작하지 않음)`,
     );
   }
+  sameOutputs(R, dir);
   const c = R.chromium;
   for (const [theme, low] of Object.entries(c.themes))
     assert.deepEqual(low, [], `테마 ${theme}: 4.5:1 미만`);

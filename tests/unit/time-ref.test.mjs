@@ -57,3 +57,32 @@ it('없는 날짜·시각·오프셋은 넘겨 계산하지 않고 거부한다 
 	assert.equal(T.formatZoned(-2208988800000, 'Asia/Seoul').iso, '1900-01-01T08:27:52.000+08:27:52');
 	assert.equal(T.formatZoned(-2208988800000, 'Asia/Seoul').rfc2822, 'Mon, 01 Jan 1900 08:27:52 +0828');
 });
+
+// 브라우저마다 Date.parse 가 다르게 읽는 모양 (사이트 점검의 세 브라우저 결과 비교에서 나옴: WebKit 은 2026.03.15·"… UTC" 를 못 읽었다)
+// 시간대 없는 글은 컴퓨터 시간대가 아니라 고른 기준 시간대로 읽어야 한다: 일부러 컴퓨터 시간대를 다르게 둔다
+it('날짜 구분 / . 와 끝의 UTC·GMT, Date.parse 로 넘긴 글도 기준 시간대로', () => {
+	const tz = process.env.TZ;
+	process.env.TZ = 'America/Los_Angeles';
+	try {
+		const iso = (s, zone) => T.formatZoned(T.splitNs(T.parseInstant(s, 'auto', zone).ns).ms, 'UTC').iso;
+		for (const s of ['2026-03-15 10:00', '2026/03/15 10:00', '2026.03.15 10:00', '2026/3/15 10:00'])
+			assert.equal(iso(s, 'Asia/Seoul'), '2026-03-15T01:00:00.000Z', s);
+		assert.equal(iso('2026-03-15 10:00:00 UTC', 'Asia/Seoul'), '2026-03-15T10:00:00.000Z');
+		assert.equal(iso('2026.03.15 10:00 GMT', 'Asia/Seoul'), '2026-03-15T10:00:00.000Z');
+		assert.match(T.parseInstant('2026-03-15 10:00:00 UTC', 'auto', 'Asia/Seoul').detected, /오프셋 UTC/);
+		// Date.parse 로 넘어가는 영어 날짜: 시간대가 없으면 기준 시간대, 있으면 그대로
+		for (const [s, zone, want] of [
+			['Mar 15, 2026 10:00 AM', 'Asia/Seoul', '2026-03-15T01:00:00.000Z'],
+			['Mar 15, 2026 10:00 AM', 'UTC', '2026-03-15T10:00:00.000Z'],
+			['Sunday, March 15, 2026', 'Asia/Seoul', '2026-03-14T15:00:00.000Z'],
+			['15 March 2026 10:00 +0900', 'UTC', '2026-03-15T01:00:00.000Z'],
+			['Sun, 15 Mar 2026 10:00:00 GMT', 'Asia/Seoul', '2026-03-15T10:00:00.000Z'],
+			['Sun Mar 15 2026 10:00:00 GMT+0900 (한국 표준시)', 'UTC', '2026-03-15T01:00:00.000Z']
+		])
+			assert.equal(iso(s, zone), want, `${s} (${zone})`);
+		assert.match(T.parseInstant('Mar 15, 2026 10:00 AM', 'auto', 'UTC').detected, /브라우저 파서, UTC 기준/);
+	} finally {
+		if (tz === undefined) delete process.env.TZ;
+		else process.env.TZ = tz;
+	}
+});

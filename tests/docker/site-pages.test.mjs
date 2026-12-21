@@ -15,4 +15,4 @@ it("모든 페이지를 세 브라우저에서 다시", () => {
   );
   checkSite(out, routesOf(new URL("../../", import.meta.url).pathname));
   fs.rmSync(out, { recursive: true, force: true });
-}, 1800000);
+}, 3000000);

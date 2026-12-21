@@ -18,7 +18,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "7b23647a384c8383"
+    }
+   ]
   },
   "/accesslog": {
    "smoke": {
@@ -37,7 +43,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "20aafffa0434d95b"
+    },
+    {
+     "step": "예시: nginx (시간 포함)",
+     "hash": "7c6121b3fd0eb91f"
+    },
+    {
+     "step": "예시: Tomcat·Spring Boot",
+     "hash": "295c0c7e773ff11e"
+    },
+    {
+     "step": "예시: AWS ALB",
+     "hash": "dfd559b46fea536c"
+    }
+   ]
   },
   "/aes": {
    "smoke": {
@@ -56,7 +80,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f46bc62d5f769c96"
+    },
+    {
+     "step": "openssl 암호문 풀기",
+     "hash": "89573aec1d26b2d4"
+    }
+   ]
   },
   "/applog": {
    "smoke": {
@@ -75,7 +109,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "9a76eb241c4c3c9f"
+    },
+    {
+     "step": "예시: Spring Boot + traceId",
+     "hash": "290b4e49e3c9436b"
+    },
+    {
+     "step": "예시: JSON (ECS)",
+     "hash": "2b71bde33e75e46c"
+    }
+   ]
   },
   "/ascii": {
    "smoke": {
@@ -94,7 +142,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "093ab4b200a92091"
+    },
+    {
+     "step": "표 찾기",
+     "hash": "47127cc186d6e564"
+    },
+    {
+     "step": "글 → 코드",
+     "hash": "6164a2760476f611"
+    }
+   ]
   },
   "/base64": {
    "smoke": {
@@ -113,7 +175,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a4acc7d994e664b4"
+    },
+    {
+     "step": "풀기 (한글·이모지)",
+     "hash": "ae6fbee000ae1406"
+    },
+    {
+     "step": "풀기 (URL-safe·패딩 없음)",
+     "hash": "8c1eecec5c2ff9c6"
+    }
+   ]
   },
   "/bg-remove": {
    "smoke": {
@@ -132,7 +208,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "4b7f64e9aae4b784"
+    }
+   ]
   },
   "/boot-upgrade": {
    "smoke": {
@@ -151,7 +233,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "451fb8f4d3e71701"
+    },
+    {
+     "step": "application.yml · 예시 (Boot 2.7 프로젝트)",
+     "hash": "11e570781379020f"
+    }
+   ]
   },
   "/build": {
    "smoke": {
@@ -170,7 +262,65 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a8c2ecbaa52bcb3e"
+    },
+    {
+     "step": "예시: Gradle 컴파일",
+     "hash": "dd180925d430d1e1"
+    },
+    {
+     "step": "예시: Gradle 테스트",
+     "hash": "3f8b06c003179151"
+    },
+    {
+     "step": "예시: 의존성 없음",
+     "hash": "6424ab68ca181a59"
+    },
+    {
+     "step": "예시: 저장소 접속",
+     "hash": "a35c2b0a1a0fe302"
+    },
+    {
+     "step": "예시: toolchain",
+     "hash": "8b6f0ac7a1dbab55"
+    },
+    {
+     "step": "예시: 플러그인",
+     "hash": "329eb06bba5b3d62"
+    },
+    {
+     "step": "예시: 스크립트 오타",
+     "hash": "b1d0562746f6b7c0"
+    },
+    {
+     "step": "예시: Gradle JVM",
+     "hash": "53f6e9b3e3e24e9c"
+    },
+    {
+     "step": "예시: Maven 컴파일",
+     "hash": "4faceefae58d035f"
+    },
+    {
+     "step": "예시: Maven 테스트",
+     "hash": "237a27e43eb33144"
+    },
+    {
+     "step": "예시: Maven 의존성",
+     "hash": "bee442110b97b422"
+    },
+    {
+     "step": "예시: release 버전",
+     "hash": "f694023e96be17cd"
+    },
+    {
+     "step": "예시: pom 문법",
+     "hash": "6c763dd731d45ef3"
+    }
+   ]
   },
   "/buildconv": {
    "smoke": {
@@ -189,7 +339,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "fe3a24f612a0a248"
+    },
+    {
+     "step": "예시: pom.xml",
+     "hash": "90ac56d28519108c"
+    },
+    {
+     "step": "예시: build.gradle.kts",
+     "hash": "03de3fffecedef0e"
+    }
+   ]
   },
   "/bytes": {
    "smoke": {
@@ -208,7 +372,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "9919a84ef509e819"
+    },
+    {
+     "step": "바이트 (EUC-KR·UTF-8 섞임)",
+     "hash": "22ad1c9876dd9635"
+    },
+    {
+     "step": "바이트 (Base64)",
+     "hash": "bc1c13f607a4444a"
+    }
+   ]
   },
   "/codegen": {
    "smoke": {
@@ -227,7 +405,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "ab512a4705c77a27"
+    }
+   ]
   },
   "/color": {
    "smoke": {
@@ -246,7 +430,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "6701055cc25e7fc9"
+    },
+    {
+     "step": "oklch",
+     "hash": "6f79eb845d63f97a"
+    },
+    {
+     "step": "hsl 이름",
+     "hash": "1ae12eada895cf63"
+    },
+    {
+     "step": "hex 8자리",
+     "hash": "5ad36517109ae0d3"
+    }
+   ]
   },
   "/cron": {
    "smoke": {
@@ -265,7 +467,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "96decb44601dcbe2"
+    },
+    {
+     "step": "Spring 6자리",
+     "hash": "c39afbfb61d7d627"
+    },
+    {
+     "step": "Unix 마지막 날 근처",
+     "hash": "2cef9d0a5be42c9c"
+    },
+    {
+     "step": "Quartz L·W·#",
+     "hash": "0400cce4c700afbd"
+    }
+   ]
   },
   "/csv": {
    "smoke": {
@@ -284,7 +504,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "15126d397b5d9f76"
+    },
+    {
+     "step": "예시 (엑셀이 망가뜨린 CSV)",
+     "hash": "6bf9213191ffa310"
+    }
+   ]
   },
   "/curl": {
    "smoke": {
@@ -303,7 +533,53 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b94df14636c3f27d"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: http → https 이동",
+     "hash": "8f8822d6a9fc9093"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: 쿠키 고리",
+     "hash": "b6bc5f968bea704a"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: Authorization 빠짐",
+     "hash": "3548d8dde5add7c2"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: POST→GET",
+     "hash": "8ed615ff4cf692c0"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: 502",
+     "hash": "f285af20ce144f23"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: 응답 없음",
+     "hash": "f051f0d69ee1c1f1"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: 프록시 거부",
+     "hash": "d62f6cf0ebde6d9e"
+    },
+    {
+     "step": "curl -v 출력 분석 · 예시: 인증서 오류",
+     "hash": "92564864ee41f7fd"
+    },
+    {
+     "step": "curl → 코드",
+     "hash": "0fd2983f6067af38"
+    },
+    {
+     "step": "curl -v",
+     "hash": "9507159e1600faa8"
+    }
+   ]
   },
   "/date-format": {
    "smoke": {
@@ -322,7 +598,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f0ae6c8d6d97c4d5"
+    }
+   ]
   },
   "/deps": {
    "smoke": {
@@ -341,7 +623,29 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "0adedccf9442fe71"
+    },
+    {
+     "step": "예시: Gradle 충돌",
+     "hash": "9e1f67c09aec97f2"
+    },
+    {
+     "step": "예시: Maven -Dverbose",
+     "hash": "de4c83dda00df1ff"
+    },
+    {
+     "step": "예시: Spring Boot 4",
+     "hash": "523f5d2c9e11594e"
+    },
+    {
+     "step": "예시: 전후 비교",
+     "hash": "29f2ae074f225046"
+    }
+   ]
   },
   "/diff": {
    "smoke": {
@@ -360,7 +664,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "75b13ec77787b878"
+    },
+    {
+     "step": "patch",
+     "hash": "9b74dcb1ceaea47c"
+    }
+   ]
   },
   "/dmp": {
    "smoke": {
@@ -379,7 +693,29 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a513679d31edf54a"
+    },
+    {
+     "step": "크래시 기록 (이벤트 뷰어 · WER) · 예시: 이벤트 1000: 힙 손상",
+     "hash": "26d28862e2131313"
+    },
+    {
+     "step": "크래시 기록 (이벤트 뷰어 · WER) · 예시: 이벤트 1000 (한국어)",
+     "hash": "67692b55fe03a9f1"
+    },
+    {
+     "step": "크래시 기록 (이벤트 뷰어 · WER) · 예시: 이벤트 1026: .NET",
+     "hash": "4de7ebfd851209d6"
+    },
+    {
+     "step": "크래시 기록 (이벤트 뷰어 · WER) · 예시: Report.wer",
+     "hash": "62a20ec76fbe96bb"
+    }
+   ]
   },
   "/dns": {
    "smoke": {
@@ -456,7 +792,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a658e4ca69148b37"
+    }
+   ]
   },
   "/docker": {
    "smoke": {
@@ -475,7 +817,33 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "22b892a7c0f3d72c"
+    },
+    {
+     "step": "run ↔ compose · 예시",
+     "hash": "22b892a7c0f3d72c"
+    },
+    {
+     "step": "compose → K8s · 예시",
+     "hash": "66c2570ad7d21dae"
+    },
+    {
+     "step": "구조 그림 · 점검 · 예시: compose (프록시·API·DB·캐시)",
+     "hash": "c10d4f050064ce93"
+    },
+    {
+     "step": "구조 그림 · 점검 · 예시: compose 실수 모음",
+     "hash": "ac80b63849e57282"
+    },
+    {
+     "step": "구조 그림 · 점검 · 예시: Kubernetes (끊긴 연결 포함)",
+     "hash": "8d6677575852f411"
+    }
+   ]
   },
   "/epub": {
    "smoke": {
@@ -494,7 +862,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f4c04fdcdb02c692"
+    },
+    {
+     "step": "만들기 (TXT → EPUB) · 예시 (2권)",
+     "hash": "0afa721538e79f6f"
+    },
+    {
+     "step": "만들기 (TXT → EPUB) · 예시 (2권)",
+     "hash": "0afa721538e79f6f"
+    }
+   ]
   },
   "/explain": {
    "smoke": {
@@ -513,7 +895,33 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "16b0794e5a1c5777"
+    },
+    {
+     "step": "예시: PostgreSQL ANALYZE",
+     "hash": "bfc98dae92a2d876"
+    },
+    {
+     "step": "예시: PostgreSQL JSON",
+     "hash": "1f23da913998092a"
+    },
+    {
+     "step": "예시: MySQL EXPLAIN ANALYZE",
+     "hash": "c0ae645238dc89e0"
+    },
+    {
+     "step": "예시: MySQL 표",
+     "hash": "2ab35ccd23178d77"
+    },
+    {
+     "step": "예시: MariaDB ANALYZE",
+     "hash": "07d19d83c981f31a"
+    }
+   ]
   },
   "/fakedata": {
    "smoke": {
@@ -532,7 +940,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "17b2c74593f037b2"
+    }
+   ]
   },
   "/gclog": {
    "smoke": {
@@ -551,7 +965,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b4678b8f8c77251d"
+    },
+    {
+     "step": "예시: 정상 (G1)",
+     "hash": "b55dbf90aa37b00b"
+    },
+    {
+     "step": "예시: 메모리 누수",
+     "hash": "96e1dc976cd847bb"
+    },
+    {
+     "step": "예시: JDK 8 Parallel",
+     "hash": "8edd7ed6fb3560d9"
+    }
+   ]
   },
   "/hash": {
    "smoke": {
@@ -570,7 +1002,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "286412d8026749c7"
+    },
+    {
+     "step": "비교 값 넣기",
+     "hash": "7f17149bb62f5e67"
+    }
+   ]
   },
   "/heap-histo": {
    "smoke": {
@@ -589,7 +1031,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "89fcc609be852254"
+    },
+    {
+     "step": "예시: 앞·뒤 비교 (JDK 21 jcmd)",
+     "hash": "3a7938a1087f8a84"
+    },
+    {
+     "step": "예시: 3개 이어 붙임 (JDK 8 jmap)",
+     "hash": "f65b845c955e0008"
+    },
+    {
+     "step": "예시: 하나만",
+     "hash": "29e806284b389a53"
+    }
+   ]
   },
   "/hserr": {
    "smoke": {
@@ -608,7 +1068,29 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "752cd9314104d662"
+    },
+    {
+     "step": "예시: 네이티브 라이브러리",
+     "hash": "334159d462f8bd00"
+    },
+    {
+     "step": "예시: 컨테이너 메모리 부족",
+     "hash": "cba9f73833f25409"
+    },
+    {
+     "step": "예시: JIT 코드",
+     "hash": "aa781aa95a5f2100"
+    },
+    {
+     "step": "예시: JDK 8 Windows GC",
+     "hash": "331ba32721431bef"
+    }
+   ]
   },
   "/http": {
    "smoke": {
@@ -627,7 +1109,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "01ee0b4b590fb6fd"
+    }
+   ]
   },
   "/hwp": {
    "smoke": {
@@ -646,7 +1134,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "c493f005287190e7"
+    }
+   ]
   },
   "/image-convert": {
    "smoke": {
@@ -665,7 +1159,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "10264c82f714ab85"
+    }
+   ]
   },
   "/image-edit": {
    "smoke": {
@@ -684,7 +1184,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "83b4f0c5be3671a6"
+    }
+   ]
   },
   "/ip": {
    "smoke": {
@@ -703,7 +1209,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "3070bd621a82b2fb"
+    },
+    {
+     "step": "IPv6 계산",
+     "hash": "12d6f1de122306dd"
+    },
+    {
+     "step": "IPv4 계산",
+     "hash": "84be534a613df04a"
+    },
+    {
+     "step": "합치기",
+     "hash": "397ca10d04c9e3ce"
+    }
+   ]
   },
   "/jar": {
    "smoke": {
@@ -722,7 +1246,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "c6bceda45a9cfcfe"
+    },
+    {
+     "step": "오류 메시지",
+     "hash": "7975c5ba2f56239d"
+    }
+   ]
   },
   "/jasypt": {
    "smoke": {
@@ -741,7 +1275,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "02b56604502684e0"
+    }
+   ]
   },
   "/jq": {
    "smoke": {
@@ -760,7 +1300,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "251a36226f301402"
+    },
+    {
+     "step": "jq · JSONPath · 예시 데이터",
+     "hash": "251a36226f301402"
+    },
+    {
+     "step": "jq · 예시 데이터",
+     "hash": "251a36226f301402"
+    },
+    {
+     "step": "JSONPath (RFC 9535) · 예시 데이터",
+     "hash": "f69c147a25af2ad7"
+    }
+   ]
   },
   "/json": {
    "smoke": {
@@ -779,7 +1337,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a09b0acc56a1bf95"
+    },
+    {
+     "step": "jq · JSONPath · 예시 데이터",
+     "hash": "251a36226f301402"
+    },
+    {
+     "step": "트리 · 예시 데이터",
+     "hash": "251a36226f301402"
+    },
+    {
+     "step": "텍스트 · 예시 데이터",
+     "hash": "251a36226f301402"
+    }
+   ]
   },
   "/jwt": {
    "smoke": {
@@ -798,7 +1374,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f3122e1784eb88fb"
+    },
+    {
+     "step": "토큰 풀기",
+     "hash": "98f985b26b9267a7"
+    },
+    {
+     "step": "서명",
+     "hash": "b12daf1284e8f225"
+    }
+   ]
   },
   "/k8s": {
    "smoke": {
@@ -817,7 +1407,81 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f13106de5e5b9fd5"
+    },
+    {
+     "step": "예시: 오류로 종료",
+     "hash": "d2103fb653e1b571"
+    },
+    {
+     "step": "예시: OOMKilled (JVM)",
+     "hash": "5dd3e2ddbffd7452"
+    },
+    {
+     "step": "예시: Spring 시작 실패",
+     "hash": "5a72fdb8d324db6c"
+    },
+    {
+     "step": "예시: 이미지 태그",
+     "hash": "9d6f923889cff218"
+    },
+    {
+     "step": "예시: 레지스트리 주소",
+     "hash": "005f9cc8ef0b52bb"
+    },
+    {
+     "step": "예시: CPU 부족",
+     "hash": "a3578422b49b47fb"
+    },
+    {
+     "step": "예시: nodeSelector",
+     "hash": "ce89c25e527d2f56"
+    },
+    {
+     "step": "예시: PVC",
+     "hash": "660c2632e8fefdf4"
+    },
+    {
+     "step": "예시: ConfigMap 없음",
+     "hash": "98192544dc70ab9f"
+    },
+    {
+     "step": "예시: Secret 마운트",
+     "hash": "4fe9de1b1c9689c0"
+    },
+    {
+     "step": "예시: liveness",
+     "hash": "214db989d11f02e8"
+    },
+    {
+     "step": "예시: readiness",
+     "hash": "8a3801a886f0a3ae"
+    },
+    {
+     "step": "예시: 실행 파일 없음",
+     "hash": "b8b5d3fac78f314a"
+    },
+    {
+     "step": "예시: 끝나는 작업",
+     "hash": "0ad72e6999b59531"
+    },
+    {
+     "step": "예시: init 컨테이너",
+     "hash": "68e828becf3d1e52"
+    },
+    {
+     "step": "예시: 파드 목록",
+     "hash": "8c9611efddbbba9a"
+    },
+    {
+     "step": "예시: 정상",
+     "hash": "2dcee1fe530cb5d2"
+    }
+   ]
   },
   "/keypair": {
    "smoke": {
@@ -836,7 +1500,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "52d818219c41c0e6"
+    },
+    {
+     "step": "ML-DSA 키 쌍",
+     "hash": "db7dfd5232d3fefd"
+    }
+   ]
   },
   "/keystore": {
    "smoke": {
@@ -855,7 +1529,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "99eea93f8f459706"
+    }
+   ]
   },
   "/links": {
    "smoke": {
@@ -882,7 +1562,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "2d545bcf10e15165"
+    }
+   ]
   },
   "/locks": {
    "smoke": {
@@ -901,7 +1587,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "c5fcaf025dba9651"
+    },
+    {
+     "step": "MySQL 교착",
+     "hash": "f7f0c55b33ae32c5"
+    },
+    {
+     "step": "PostgreSQL 교착",
+     "hash": "6f2860bd94012cae"
+    }
+   ]
   },
   "/mask": {
    "smoke": {
@@ -920,7 +1620,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "e1d4681d61ac5f44"
+    },
+    {
+     "step": "예시",
+     "hash": "07eb4d1de08fb36e"
+    }
+   ]
   },
   "/md-to-pdf": {
    "smoke": {
@@ -939,7 +1649,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "f56db79b2100435a"
+    },
+    {
+     "step": "Markdown",
+     "hash": "d407c7f23bde4945"
+    }
+   ]
   },
   "/metrics": {
    "smoke": {
@@ -958,7 +1678,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "c4870716e23f6e42"
+    },
+    {
+     "step": "예시: 부하 중",
+     "hash": "648bdc9c841a559c"
+    },
+    {
+     "step": "예시: 두 번 찍어 비교",
+     "hash": "d0603ea6d44a4ecb"
+    }
+   ]
   },
   "/mojibake": {
    "smoke": {
@@ -977,7 +1711,29 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "513d1f4b42c55ab5"
+    },
+    {
+     "step": "예시: UTF-8 → ISO-8859-1",
+     "hash": "6f1cbb418dc7be46"
+    },
+    {
+     "step": "예시: EUC-KR → ISO-8859-1",
+     "hash": "6851fe36b92b8860"
+    },
+    {
+     "step": "예시: 두 번 깨짐 (MySQL latin1)",
+     "hash": "476e767f66409ba8"
+    },
+    {
+     "step": "예시: EUC-KR → UTF-8 (손실)",
+     "hash": "372e4c710a6cd342"
+    }
+   ]
   },
   "/nginx": {
    "smoke": {
@@ -996,7 +1752,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "aab09792992679b8"
+    },
+    {
+     "step": "설정 읽기 · 요청 따라가기 · 예시",
+     "hash": "cb30d1e59154ccf3"
+    },
+    {
+     "step": "설정 읽기",
+     "hash": "5b03f1165d62e622"
+    }
+   ]
   },
   "/oauth": {
    "smoke": {
@@ -1015,7 +1785,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "9c6970c7d05182e6"
+    },
+    {
+     "step": "ID 토큰",
+     "hash": "6f0477426603796d"
+    }
+   ]
   },
   "/ocr": {
    "smoke": {
@@ -1034,7 +1814,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "e1f520544a93345d"
+    }
+   ]
   },
   "/openapi-diff": {
    "smoke": {
@@ -1053,7 +1839,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "8214ac25979c8b3c"
+    },
+    {
+     "step": "예시: 주문 API v1 → v2",
+     "hash": "6671e9945df14364"
+    }
+   ]
   },
   "/password": {
    "smoke": {
@@ -1072,7 +1868,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "7bc670214ff95ec6"
+    }
+   ]
   },
   "/password-hash": {
    "smoke": {
@@ -1091,7 +1893,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "17f3db6457d9b6ed"
+    },
+    {
+     "step": "bcrypt 확인 (시험용 해시: correct horse)",
+     "hash": "1dfb8b1ded8156dc"
+    }
+   ]
   },
   "/pdf": {
    "smoke": {
@@ -1110,7 +1922,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "26f409813e68519a"
+    }
+   ]
   },
   "/pq-keypair": {
    "smoke": {
@@ -1129,7 +1947,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "4832d9a0469a5de6"
+    }
+   ]
   },
   "/protobuf": {
    "smoke": {
@@ -1148,7 +1972,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "c60d6a7b06ccc235"
+    },
+    {
+     "step": "예시: 주문 메시지 (16진수)",
+     "hash": "8c15cfe80dd02e46"
+    },
+    {
+     "step": "예시: gRPC 프레임 (Base64)",
+     "hash": "4c047a46e0a03d6a"
+    },
+    {
+     "step": "예시: 그룹",
+     "hash": "5a5ee408ad398ab4"
+    }
+   ]
   },
   "/qr": {
    "smoke": {
@@ -1167,7 +2009,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "6133338018b05dcf"
+    },
+    {
+     "step": "글",
+     "hash": "06288f2f58fd2283"
+    }
+   ]
   },
   "/regex": {
    "smoke": {
@@ -1186,7 +2038,33 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b2112775faaa2f39"
+    },
+    {
+     "step": "lookbehind·유니코드",
+     "hash": "9fccbcaf90748236"
+    },
+    {
+     "step": "이름 붙은 그룹",
+     "hash": "47e04569c51b05a4"
+    },
+    {
+     "step": "같은 이름 그룹",
+     "hash": "9ed015139160d85d"
+    },
+    {
+     "step": "v 플래그",
+     "hash": "eaf5702b82eaf9c7"
+    },
+    {
+     "step": "(?i:) 수정자",
+     "hash": "28987f9c4ee5e466"
+    }
+   ]
   },
   "/requests": {
    "smoke": {
@@ -1205,7 +2083,37 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "5aa6f1062e9c32d3"
+    },
+    {
+     "step": "쿼리 2 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    },
+    {
+     "step": "헤더 1 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    },
+    {
+     "step": "본문 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    },
+    {
+     "step": "인증 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    },
+    {
+     "step": "설정 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    },
+    {
+     "step": "설명 · 예시 API\n5",
+     "hash": "296cda788692c434"
+    }
+   ]
   },
   "/server-tools": {
    "smoke": {
@@ -1224,7 +2132,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "8abd7a276715eeac"
+    },
+    {
+     "step": "ls -l 권한",
+     "hash": "5f6043c877181611"
+    },
+    {
+     "step": "chmod",
+     "hash": "c6c4d72035d37220"
+    }
+   ]
   },
   "/spring-config": {
    "smoke": {
@@ -1243,7 +2165,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "04846fd816181d94"
+    },
+    {
+     "step": "JDBC URL",
+     "hash": "b459ba455d9eb6a0"
+    },
+    {
+     "step": "Redis URL",
+     "hash": "ac9c03a045eb147b"
+    }
+   ]
   },
   "/spring-startup": {
    "smoke": {
@@ -1262,7 +2198,49 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "972fe085794ab1c9"
+    },
+    {
+     "step": "예시: 성공",
+     "hash": "c36cf5f23172779c"
+    },
+    {
+     "step": "예시: 느린 시작",
+     "hash": "01a4e4807db46d46"
+    },
+    {
+     "step": "예시: 빈 없음",
+     "hash": "573d4ea3966bfbc1"
+    },
+    {
+     "step": "예시: 순환 참조",
+     "hash": "7893c5e4214ef7fd"
+    },
+    {
+     "step": "예시: 포트 충돌",
+     "hash": "69ad7a7ff455e4ea"
+    },
+    {
+     "step": "예시: DB 로그인 실패",
+     "hash": "c96859f886728bf2"
+    },
+    {
+     "step": "예시: 설정 값 없음",
+     "hash": "2f1d179911fe75d3"
+    },
+    {
+     "step": "예시: Java 버전",
+     "hash": "e0998b4d912c1de6"
+    },
+    {
+     "step": "예시: /actuator/startup",
+     "hash": "a350b15779e7c257"
+    }
+   ]
   },
   "/sql": {
    "smoke": {
@@ -1281,7 +2259,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "698ea4554c274bfa"
+    },
+    {
+     "step": "MyBatis 로그",
+     "hash": "74ef5575af46fb73"
+    },
+    {
+     "step": "p6spy",
+     "hash": "12a646d8bac71744"
+    }
+   ]
   },
   "/ssh": {
    "smoke": {
@@ -1300,7 +2292,149 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "d445894a8ec44639"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 성공",
+     "hash": "a14924442bae36ca"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 연결 중 멈춤",
+     "hash": "c530a7dc11fd7f57"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 키 거부",
+     "hash": "60267184f8a2dbed"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 호스트 키 바뀜",
+     "hash": "f744e42991f50185"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 알고리즘 불일치",
+     "hash": "a10da5d426be8dae"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 시도 횟수 초과",
+     "hash": "2a18c15329c10ca5"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 점프 호스트 실패",
+     "hash": "30c233a0eeb64c07"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 터널 목적지 거부",
+     "hash": "a7adbe19e88b155b"
+    },
+    {
+     "step": "연결 로그 (ssh -vvv) · 예시: 터널 포트 사용 중",
+     "hash": "813c22f0c55ae20d"
+    },
+    {
+     "step": "서버 로그 (auth.log) · 예시: 하루치 (Debian 13)",
+     "hash": "6068207349af9799"
+    },
+    {
+     "step": "서버 로그 (auth.log) · 예시: Rocky /var/log/secure",
+     "hash": "fb8fcef79ceb8d79"
+    },
+    {
+     "step": "서버 로그 (auth.log) · 예시: Alpine 잠긴 계정",
+     "hash": "498ebdf96764a8c8"
+    },
+    {
+     "step": "서버 로그 (auth.log) · 예시: 시작 실패",
+     "hash": "e8fa9c4c4d99cb30"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: OpenSSH 개인키",
+     "hash": "87d0352bf6748ced"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: 암호 걸린 키",
+     "hash": "b55ffc07446b68fe"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: PuTTY .ppk",
+     "hash": "ba84dcbeecc2433f"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: PEM (PKCS#1)",
+     "hash": "8e00c62256641d78"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: CRLF·끝 줄바꿈 없음",
+     "hash": "6c8c5a022c68d05e"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: 짝 안 맞는 .pub",
+     "hash": "940b9ca6432f21d1"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: 공개키",
+     "hash": "8f0db6132fdc448c"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: SSH2 공개키 (PuTTY)",
+     "hash": "41293228beb54b44"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: authorized_keys",
+     "hash": "8815abde1ee6d367"
+    },
+    {
+     "step": "키 · authorized_keys · known_hosts · 예시: known_hosts (해시)",
+     "hash": "e71a46704c8477c2"
+    },
+    {
+     "step": "~/.ssh/config · 예시: 점프 호스트·Match·Host *",
+     "hash": "5d02953a2d96bb33"
+    },
+    {
+     "step": "터널 (-L -R -D) · 예시: 사설망 DB 접속",
+     "hash": "1caa43e6e0ffb3c7"
+    },
+    {
+     "step": "터널 (-L -R -D) · 예시: 서버 안에서만 열린 화면",
+     "hash": "85e82dda1027e9a2"
+    },
+    {
+     "step": "터널 (-L -R -D) · 예시: 점프 호스트 두 번",
+     "hash": "223183917f519093"
+    },
+    {
+     "step": "터널 (-L -R -D) · 예시: 내 PC 를 서버에 공개 (-R)",
+     "hash": "d1b196a4d0db66cf"
+    },
+    {
+     "step": "터널 (-L -R -D) · 예시: SOCKS 프록시 (-D)",
+     "hash": "d3fee0af13d694ed"
+    },
+    {
+     "step": "서버 sshd_config · 예시: cloud-init 이 이김",
+     "hash": "c410fffeeddbdcdf"
+    },
+    {
+     "step": "서버 sshd_config · 예시: Match·SFTP 전용",
+     "hash": "0f26c66b10f3868f"
+    },
+    {
+     "step": "서버 sshd_config · 예시: 약한 설정",
+     "hash": "5f4d42c7de6ae58a"
+    },
+    {
+     "step": "서버 sshd_config · 예시: 시작 안 됨",
+     "hash": "9e39f8ec28ea9c0f"
+    },
+    {
+     "step": "서버 sshd_config · 예시: Alpine 기본",
+     "hash": "e909d4704d672c3d"
+    }
+   ]
   },
   "/stacktrace": {
    "smoke": {
@@ -1319,7 +2453,29 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "ca88654d6b5f03ea"
+    },
+    {
+     "step": "스택트레이스 · 예시: Spring 오류 로그",
+     "hash": "c75ede89e6185d1a"
+    },
+    {
+     "step": "스택트레이스 · 예시: 원인 사슬",
+     "hash": "4147e2fa790c12c0"
+    },
+    {
+     "step": "스레드 덤프 · 예시: 데드락",
+     "hash": "2ffd2d47c02c9370"
+    },
+    {
+     "step": "스레드 덤프 · 예시: 요청 스레드 경합",
+     "hash": "65dc557588cffa0e"
+    }
+   ]
   },
   "/text": {
    "smoke": {
@@ -1338,7 +2494,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b5dae5fd527035f3"
+    },
+    {
+     "step": "글자 수·대소문자",
+     "hash": "390939834d15079a"
+    },
+    {
+     "step": "Unicode",
+     "hash": "b486a5d999c2c05b"
+    }
+   ]
   },
   "/timestamp": {
    "smoke": {
@@ -1357,7 +2527,77 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b12eccd6c2cac630"
+    },
+    {
+     "step": "초",
+     "hash": "b12eccd6c2cac630"
+    },
+    {
+     "step": "밀리초",
+     "hash": "7a4d796abba5a9e0"
+    },
+    {
+     "step": "ISO 오프셋",
+     "hash": "e7f81d714d46e225"
+    },
+    {
+     "step": "RFC 1123",
+     "hash": "8e0fe0d86178e3bb"
+    },
+    {
+     "step": "시간대 없는 날짜",
+     "hash": "4e3254f8b35aa25d"
+    },
+    {
+     "step": "Date.parse: Mar 15, 2026 10:00 AM",
+     "hash": "ee1167427703ae37"
+    },
+    {
+     "step": "Date.parse: 2026/03/15 10:00",
+     "hash": "0d406ad9bddf8d0e"
+    },
+    {
+     "step": "Date.parse: 15 March 2026 10:00 +0900",
+     "hash": "a5c0f156c2c3b00c"
+    },
+    {
+     "step": "Date.parse: Sun Mar 15 2026 10:00:00 GMT+0900 (한국 표준시)",
+     "hash": "f018dbefb2e53016"
+    },
+    {
+     "step": "Date.parse: 3/15/2026",
+     "hash": "67ba3dc29fb4e7ad"
+    },
+    {
+     "step": "Date.parse: 2026-3-5",
+     "hash": "4fcc51c1194ae754"
+    },
+    {
+     "step": "Date.parse: 15-Mar-2026",
+     "hash": "ee7c0f49535c2f76"
+    },
+    {
+     "step": "Date.parse: 2026.03.15 10:00",
+     "hash": "7828ef59c7df803d"
+    },
+    {
+     "step": "Date.parse: Sunday, March 15, 2026",
+     "hash": "0732834817772320"
+    },
+    {
+     "step": "Date.parse: 2026-03-15 10:00:00 UTC",
+     "hash": "0359bc2d59a559f2"
+    },
+    {
+     "step": "Date.parse: 2026-03-15T10:00",
+     "hash": "2e31a355fd796376"
+    }
+   ]
   },
   "/tls": {
    "smoke": {
@@ -1376,7 +2616,41 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "6f5499870cf6c7d1"
+    },
+    {
+     "step": "예시: 성공",
+     "hash": "96ba77e274c01889"
+    },
+    {
+     "step": "예시: 중간 인증서 누락",
+     "hash": "f631af637a16c401"
+    },
+    {
+     "step": "예시: 만료 (curl)",
+     "hash": "6d285e6b9e719413"
+    },
+    {
+     "step": "예시: 이름 불일치",
+     "hash": "1107679c7cc3ab25"
+    },
+    {
+     "step": "예시: TLS 아닌 포트",
+     "hash": "546dfbb6ee7fc121"
+    },
+    {
+     "step": "예시: 버전 불일치",
+     "hash": "6a912d147064bdea"
+    },
+    {
+     "step": "예시: 클라이언트 인증서",
+     "hash": "d6d37c50d88dd350"
+    }
+   ]
   },
   "/trending": {
    "smoke": {
@@ -1402,7 +2676,13 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "788466daa0e5532f"
+    }
+   ]
   },
   "/url": {
    "smoke": {
@@ -1421,7 +2701,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "2109e8c5393b8e33"
+    },
+    {
+     "step": "주소 풀기",
+     "hash": "535789f36d6e7574"
+    },
+    {
+     "step": "디코드",
+     "hash": "8a6d9036fe28b1d6"
+    }
+   ]
   },
   "/uuid": {
    "smoke": {
@@ -1440,7 +2734,21 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "b8766c8eff0e76d1"
+    },
+    {
+     "step": "UUIDv7 해석",
+     "hash": "35a808f306f2d1f9"
+    },
+    {
+     "step": "ULID 해석",
+     "hash": "0052e6f0f2868544"
+    }
+   ]
   },
   "/x509": {
    "smoke": {
@@ -1459,7 +2767,25 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "1389c3b2f02c45c9"
+    },
+    {
+     "step": "체인",
+     "hash": "8c2d266f3a90ea20"
+    },
+    {
+     "step": "Ed25519",
+     "hash": "bd3f1b4e08e78b91"
+    },
+    {
+     "step": "PSS",
+     "hash": "5be0f19d2940cab8"
+    }
+   ]
   },
   "/yaml": {
    "smoke": {
@@ -1478,7 +2804,17 @@
    "mobile-after": {
     "over": 0,
     "culprits": []
-   }
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "cfd7b90c6cdff4b0"
+    },
+    {
+     "step": "YAML",
+     "hash": "af166c4be95aabda"
+    }
+   ]
   }
  }
 }
