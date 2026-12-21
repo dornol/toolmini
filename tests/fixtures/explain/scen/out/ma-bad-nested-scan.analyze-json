@@ -1,0 +1,67 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.036332849
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 5589.106659,
+    "r_loops": 1,
+    "r_total_time_ms": 1206.901796,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "o",
+          "access_type": "range",
+          "possible_keys": ["PRIMARY"],
+          "key": "PRIMARY",
+          "key_length": "4",
+          "used_key_parts": ["id"],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 199,
+          "r_rows": 199,
+          "cost": 0.04061917,
+          "r_table_time_ms": 0.009145855,
+          "r_other_time_ms": 0.008394141,
+          "r_engine_stats": {
+            "pages_accessed": 6
+          },
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "attached_condition": "o.`id` < 200",
+          "r_filtered": 100
+        }
+      },
+      {
+        "block-nl-join": {
+          "table": {
+            "table_name": "i",
+            "access_type": "ALL",
+            "loops": 199,
+            "r_loops": 1,
+            "rows": 299754,
+            "r_rows": 300000,
+            "cost": 5589.06604,
+            "r_table_time_ms": 9.782306512,
+            "r_other_time_ms": 1.705138212,
+            "r_engine_stats": {
+              "pages_accessed": 703
+            },
+            "filtered": 100,
+            "r_total_filtered": 100,
+            "r_filtered": 100
+          },
+          "buffer_type": "flat",
+          "buffer_size": "2KiB",
+          "join_type": "BNL",
+          "attached_condition": "i.product_id = o.total",
+          "r_loops": 199,
+          "r_filtered": 0.05,
+          "r_unpack_time_ms": 709.4993237,
+          "r_other_time_ms": 485.894857,
+          "r_effective_rows": 300000
+        }
+      }
+    ]
+  }
+}

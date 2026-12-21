@@ -37,6 +37,8 @@ function lineCol(src: string, pos: number) {
 	return { line, col: pos - last };
 }
 
+export const MAX_DEPTH = 1000;
+
 const NUM = /-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
 
 export function parseJson(src: string, relaxed = false): ParseResult {
@@ -123,9 +125,11 @@ export function parseJson(src: string, relaxed = false): ParseResult {
 	}
 
 	function value(depth: number): JNode {
-		if (depth > 5000) fail('중첩이 너무 깊습니다');
+		// 보기·정렬·경로가 모두 재귀라 그 이상은 브라우저 호출 스택을 넘는다. Jackson(2.15+) 기본 한도도 1000
 		ws();
 		const c = src[i];
+		// depth 는 바깥 {·[ 의 수: 이번 것까지 1001겹이면 거부 (Jackson 2.23 과 같은 경계)
+		if ((c === '{' || c === '[') && depth >= MAX_DEPTH) fail(`중첩이 너무 깊습니다 (${MAX_DEPTH}단계 넘음, Jackson 기본 한도도 ${MAX_DEPTH})`);
 		if (c === '{') {
 			i++;
 			const entries: [string, JNode][] = [];

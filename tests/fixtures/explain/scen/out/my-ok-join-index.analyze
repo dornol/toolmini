@@ -1,0 +1,5 @@
+-> Nested loop inner join  (cost=72.8 rows=149) (actual time=0.0197..0.158 rows=202 loops=1)
+    -> Filter: (o.id between 100 and 200)  (cost=20.5 rows=101) (actual time=0.0101..0.0204 rows=101 loops=1)
+        -> Covering index range scan on o using PRIMARY over (100 <= id <= 200)  (cost=20.5 rows=101) (actual time=0.00833..0.0132 rows=101 loops=1)
+    -> Index lookup on i using idx_oi_order (order_id=o.id)  (cost=0.372 rows=1.48) (actual time=0.00109..0.00123 rows=2 loops=101)
+

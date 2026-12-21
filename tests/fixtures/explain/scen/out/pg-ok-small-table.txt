@@ -1,0 +1,12 @@
+                                             QUERY PLAN                                              
+-----------------------------------------------------------------------------------------------------
+ Seq Scan on product  (cost=0.00..38.00 rows=40 width=18) (actual time=0.004..0.072 rows=40 loops=1)
+   Filter: (category = 'cat7'::text)
+   Rows Removed by Filter: 1960
+   Buffers: shared hit=13
+ Planning:
+   Buffers: shared hit=36
+ Planning Time: 0.038 ms
+ Execution Time: 0.075 ms
+(8 rows)
+

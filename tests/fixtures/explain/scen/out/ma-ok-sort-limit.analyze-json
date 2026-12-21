@@ -1,0 +1,44 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.014031997
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.3419836,
+    "r_loops": 1,
+    "r_total_time_ms": 0.194526911,
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 100,
+          "filesort": {
+            "sort_key": "product.price",
+            "r_loops": 1,
+            "r_total_time_ms": 0.151512159,
+            "r_limit": 100,
+            "r_used_priority_queue": true,
+            "r_output_rows": 101,
+            "r_sort_mode": "sort_key,rowid",
+            "table": {
+              "table_name": "product",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 2000,
+              "r_rows": 2000,
+              "cost": 0.3419836,
+              "r_table_time_ms": 0.12511864,
+              "r_other_time_ms": 0.063853939,
+              "r_engine_stats": {
+                "pages_accessed": 207
+              },
+              "filtered": 100,
+              "r_total_filtered": 100,
+              "r_filtered": 100
+            }
+          }
+        }
+      }
+    ]
+  }
+}

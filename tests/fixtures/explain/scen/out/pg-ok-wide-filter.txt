@@ -1,0 +1,14 @@
+                                                   QUERY PLAN                                                   
+----------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=407.00..407.01 rows=1 width=8) (actual time=0.873..0.873 rows=1 loops=1)
+   Buffers: shared hit=147
+   ->  Seq Scan on customer  (cost=0.00..397.00 rows=4000 width=0) (actual time=0.003..0.773 rows=4000 loops=1)
+         Filter: (city = '서울'::text)
+         Rows Removed by Filter: 16000
+         Buffers: shared hit=147
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.017 ms
+ Execution Time: 0.877 ms
+(10 rows)
+

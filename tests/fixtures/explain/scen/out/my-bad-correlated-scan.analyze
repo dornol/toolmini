@@ -1,0 +1,7 @@
+-> Filter: (c.id <= 30)  (cost=6.27 rows=30) (actual time=0.00633..0.026 rows=30 loops=1)
+    -> Covering index range scan on c using PRIMARY over (id <= 30)  (cost=6.27 rows=30) (actual time=0.00546..0.0157 rows=30 loops=1)
+-> Select #2 (subquery in projection; dependent)
+    -> Aggregate: max(o.total)  (cost=4150 rows=1) (actual time=14..14 rows=1 loops=30)
+        -> Filter: (o.total = c.id)  (cost=2151 rows=19987) (actual time=0.0531..14 rows=2 loops=30)
+            -> Table scan on o  (cost=2151 rows=199865) (actual time=0.0522..9.73 rows=200000 loops=30)
+

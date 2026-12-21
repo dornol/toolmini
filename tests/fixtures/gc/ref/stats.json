@@ -1,0 +1,272 @@
+{
+ "j17-g1-gconly.log": {
+  "count": 488,
+  "durationS": 3.976,
+  "max": 1.451,
+  "p50": 0.255,
+  "p95": 0.494,
+  "p99": 0.663,
+  "throughput": 96.767,
+  "total": 128.552
+ },
+ "j17-g1.log": {
+  "count": 39,
+  "durationS": 4.016,
+  "max": 1.274,
+  "p50": 0.559,
+  "p95": 1.239,
+  "p99": 1.274,
+  "throughput": 99.336,
+  "total": 26.684
+ },
+ "j17-parallel.log": {
+  "count": 66,
+  "durationS": 0.276,
+  "max": 4.571,
+  "p50": 0.48,
+  "p95": 1.215,
+  "p99": 4.571,
+  "throughput": 84.875,
+  "total": 41.744
+ },
+ "j17-serial.log": {
+  "count": 71,
+  "durationS": 4.015,
+  "max": 1.327,
+  "p50": 0.444,
+  "p95": 0.769,
+  "p99": 1.327,
+  "throughput": 99.125,
+  "total": 35.121
+ },
+ "j17-shen.log": {
+  "count": 11,
+  "durationS": 4.033,
+  "max": 0.265,
+  "p50": 0.081,
+  "p95": 0.265,
+  "p99": 0.265,
+  "throughput": 99.97,
+  "total": 1.197
+ },
+ "j17-z.log": {
+  "count": 42,
+  "durationS": 0.366,
+  "max": 0.004,
+  "p50": 0.001,
+  "p95": 0.003,
+  "p99": 0.004,
+  "throughput": 99.983,
+  "total": 0.062
+ },
+ "j21-g1-gconly.log": {
+  "count": 485,
+  "durationS": 4.013,
+  "max": 4.83,
+  "p50": 0.276,
+  "p95": 0.528,
+  "p99": 1.083,
+  "throughput": 96.468,
+  "total": 141.737
+ },
+ "j21-g1-leak.log": {
+  "count": 36,
+  "durationS": 0.283,
+  "max": 1.753,
+  "p50": 0.594,
+  "p95": 1.396,
+  "p99": 1.753,
+  "throughput": 90.06,
+  "total": 28.131
+ },
+ "j21-g1-safepoint.log": {
+  "count": 38,
+  "durationS": 4.015,
+  "max": 5.189,
+  "p50": 0.544,
+  "p95": 1.309,
+  "p99": 5.189,
+  "throughput": 99.234,
+  "total": 30.748
+ },
+ "j21-g1.log": {
+  "count": 42,
+  "durationS": 4.015,
+  "max": 1.179,
+  "p50": 0.597,
+  "p95": 1.023,
+  "p99": 1.179,
+  "throughput": 99.315,
+  "total": 27.514
+ },
+ "j21-parallel.log": {
+  "count": 66,
+  "durationS": 0.399,
+  "max": 4.822,
+  "p50": 0.387,
+  "p95": 2.438,
+  "p99": 4.822,
+  "throughput": 86.634,
+  "total": 53.33
+ },
+ "j21-serial.log": {
+  "count": 68,
+  "durationS": 4.014,
+  "max": 4.854,
+  "p50": 0.443,
+  "p95": 1.139,
+  "p99": 4.854,
+  "throughput": 98.847,
+  "total": 46.265
+ },
+ "j21-shen.log": {
+  "count": 11,
+  "durationS": 4.03,
+  "max": 0.244,
+  "p50": 0.057,
+  "p95": 0.244,
+  "p99": 0.244,
+  "throughput": 99.974,
+  "total": 1.046
+ },
+ "j21-z.log": {
+  "count": 42,
+  "durationS": 0.303,
+  "max": 0.043,
+  "p50": 0.002,
+  "p95": 0.026,
+  "p99": 0.043,
+  "throughput": 99.882,
+  "total": 0.358
+ },
+ "j21-zgen.log": {
+  "count": 38,
+  "durationS": 1.114,
+  "max": 0.006,
+  "p50": 0.002,
+  "p95": 0.005,
+  "p99": 0.006,
+  "throughput": 99.992,
+  "total": 0.088
+ },
+ "j25-g1-gconly.log": {
+  "count": 487,
+  "durationS": 4.008,
+  "max": 1.194,
+  "p50": 0.289,
+  "p95": 0.535,
+  "p99": 1.012,
+  "throughput": 96.46,
+  "total": 141.888
+ },
+ "j25-g1.log": {
+  "count": 41,
+  "durationS": 4.01,
+  "max": 1.532,
+  "p50": 0.616,
+  "p95": 1.105,
+  "p99": 1.532,
+  "throughput": 99.28,
+  "total": 28.873
+ },
+ "j25-parallel.log": {
+  "count": 63,
+  "durationS": 0.355,
+  "max": 7.626,
+  "p50": 0.373,
+  "p95": 1.252,
+  "p99": 7.626,
+  "throughput": 87.57,
+  "total": 44.126
+ },
+ "j25-serial.log": {
+  "count": 67,
+  "durationS": 4.011,
+  "max": 1.446,
+  "p50": 0.409,
+  "p95": 1.008,
+  "p99": 1.446,
+  "throughput": 99.076,
+  "total": 37.042
+ },
+ "j25-shen.log": {
+  "count": 9,
+  "durationS": 3.585,
+  "max": 2.549,
+  "p50": 0.095,
+  "p95": 2.549,
+  "p99": 2.549,
+  "throughput": 99.897,
+  "total": 3.704
+ },
+ "j25-z.log": {
+  "count": 26,
+  "durationS": 0.593,
+  "max": 0.006,
+  "p50": 0.002,
+  "p95": 0.003,
+  "p99": 0.006,
+  "throughput": 99.99,
+  "total": 0.061
+ },
+ "j8-cms.log": {
+  "count": 212,
+  "durationS": 3.992,
+  "max": 5.14,
+  "p50": 0.647,
+  "p95": 1.709,
+  "p99": 2.997,
+  "throughput": 95.947,
+  "total": 161.81
+ },
+ "j8-g1-simple.log": {
+  "count": 379,
+  "durationS": 3.996,
+  "max": 8.252,
+  "p50": 1.581,
+  "p95": 2.076,
+  "p99": 2.723,
+  "throughput": 84.931,
+  "total": 602.165
+ },
+ "j8-g1.log": {
+  "count": 25,
+  "durationS": 3.995,
+  "max": 12.165,
+  "p50": 1.664,
+  "p95": 8.462,
+  "p99": 12.165,
+  "throughput": 98.398,
+  "total": 64.01
+ },
+ "j8-parallel-leak.log": {
+  "count": 212,
+  "durationS": 0.304,
+  "max": 7.905,
+  "p50": 1.242,
+  "p95": 1.732,
+  "p99": 6.941,
+  "throughput": 14.966,
+  "total": 258.504
+ },
+ "j8-parallel.log": {
+  "count": 188,
+  "durationS": 0.32,
+  "max": 8.928,
+  "p50": 0.784,
+  "p95": 2.117,
+  "p99": 5.769,
+  "throughput": 29.207,
+  "total": 226.536
+ },
+ "j8-serial.log": {
+  "count": 294,
+  "durationS": 3.997,
+  "max": 5.085,
+  "p50": 0.478,
+  "p95": 0.888,
+  "p99": 3.413,
+  "throughput": 96.187,
+  "total": 152.393
+ }
+}

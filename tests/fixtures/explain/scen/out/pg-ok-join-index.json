@@ -1,0 +1,112 @@
+                        QUERY PLAN                        
+----------------------------------------------------------
+ [                                                       +
+   {                                                     +
+     "Plan": {                                           +
+       "Node Type": "Nested Loop",                       +
+       "Parallel Aware": false,                          +
+       "Async Capable": false,                           +
+       "Join Type": "Inner",                             +
+       "Startup Cost": 0.84,                             +
+       "Total Cost": 1514.47,                            +
+       "Plan Rows": 240,                                 +
+       "Plan Width": 8,                                  +
+       "Actual Startup Time": 0.004,                     +
+       "Actual Total Time": 0.099,                       +
+       "Actual Rows": 303,                               +
+       "Actual Loops": 1,                                +
+       "Inner Unique": false,                            +
+       "Shared Hit Blocks": 611,                         +
+       "Shared Read Blocks": 0,                          +
+       "Shared Dirtied Blocks": 0,                       +
+       "Shared Written Blocks": 0,                       +
+       "Local Hit Blocks": 0,                            +
+       "Local Read Blocks": 0,                           +
+       "Local Dirtied Blocks": 0,                        +
+       "Local Written Blocks": 0,                        +
+       "Temp Read Blocks": 0,                            +
+       "Temp Written Blocks": 0,                         +
+       "Plans": [                                        +
+         {                                               +
+           "Node Type": "Index Only Scan",               +
+           "Parent Relationship": "Outer",               +
+           "Parallel Aware": false,                      +
+           "Async Capable": false,                       +
+           "Scan Direction": "Forward",                  +
+           "Index Name": "orders_pkey",                  +
+           "Relation Name": "orders",                    +
+           "Alias": "o",                                 +
+           "Startup Cost": 0.42,                         +
+           "Total Cost": 10.34,                          +
+           "Plan Rows": 96,                              +
+           "Plan Width": 4,                              +
+           "Actual Startup Time": 0.002,                 +
+           "Actual Total Time": 0.010,                   +
+           "Actual Rows": 101,                           +
+           "Actual Loops": 1,                            +
+           "Index Cond": "((id >= 100) AND (id <= 200))",+
+           "Rows Removed by Index Recheck": 0,           +
+           "Heap Fetches": 101,                          +
+           "Shared Hit Blocks": 5,                       +
+           "Shared Read Blocks": 0,                      +
+           "Shared Dirtied Blocks": 0,                   +
+           "Shared Written Blocks": 0,                   +
+           "Local Hit Blocks": 0,                        +
+           "Local Read Blocks": 0,                       +
+           "Local Dirtied Blocks": 0,                    +
+           "Local Written Blocks": 0,                    +
+           "Temp Read Blocks": 0,                        +
+           "Temp Written Blocks": 0                      +
+         },                                              +
+         {                                               +
+           "Node Type": "Index Scan",                    +
+           "Parent Relationship": "Inner",               +
+           "Parallel Aware": false,                      +
+           "Async Capable": false,                       +
+           "Scan Direction": "Forward",                  +
+           "Index Name": "order_item_order_id_idx",      +
+           "Relation Name": "order_item",                +
+           "Alias": "i",                                 +
+           "Startup Cost": 0.42,                         +
+           "Total Cost": 15.64,                          +
+           "Plan Rows": 3,                               +
+           "Plan Width": 8,                              +
+           "Actual Startup Time": 0.000,                 +
+           "Actual Total Time": 0.001,                   +
+           "Actual Rows": 3,                             +
+           "Actual Loops": 101,                          +
+           "Index Cond": "(order_id = o.id)",            +
+           "Rows Removed by Index Recheck": 0,           +
+           "Shared Hit Blocks": 606,                     +
+           "Shared Read Blocks": 0,                      +
+           "Shared Dirtied Blocks": 0,                   +
+           "Shared Written Blocks": 0,                   +
+           "Local Hit Blocks": 0,                        +
+           "Local Read Blocks": 0,                       +
+           "Local Dirtied Blocks": 0,                    +
+           "Local Written Blocks": 0,                    +
+           "Temp Read Blocks": 0,                        +
+           "Temp Written Blocks": 0                      +
+         }                                               +
+       ]                                                 +
+     },                                                  +
+     "Planning": {                                       +
+       "Shared Hit Blocks": 24,                          +
+       "Shared Read Blocks": 0,                          +
+       "Shared Dirtied Blocks": 0,                       +
+       "Shared Written Blocks": 0,                       +
+       "Local Hit Blocks": 0,                            +
+       "Local Read Blocks": 0,                           +
+       "Local Dirtied Blocks": 0,                        +
+       "Local Written Blocks": 0,                        +
+       "Temp Read Blocks": 0,                            +
+       "Temp Written Blocks": 0                          +
+     },                                                  +
+     "Planning Time": 0.047,                             +
+     "Triggers": [                                       +
+     ],                                                  +
+     "Execution Time": 0.107                             +
+   }                                                     +
+ ]
+(1 row)
+

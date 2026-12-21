@@ -1,0 +1,3 @@
+-> Filter: (product.category = 'cat7')  (cost=202 rows=200) (actual time=0.0167..0.231 rows=40 loops=1)
+    -> Table scan on product  (cost=202 rows=2000) (actual time=0.0147..0.161 rows=2000 loops=1)
+

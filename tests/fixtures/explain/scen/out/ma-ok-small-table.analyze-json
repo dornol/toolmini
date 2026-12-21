@@ -1,0 +1,33 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.017498234
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.3419836,
+    "r_loops": 1,
+    "r_total_time_ms": 0.169636821,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "product",
+          "access_type": "ALL",
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 2000,
+          "r_rows": 2000,
+          "cost": 0.3419836,
+          "r_table_time_ms": 0.129503639,
+          "r_other_time_ms": 0.038003325,
+          "r_engine_stats": {
+            "pages_accessed": 7
+          },
+          "filtered": 100,
+          "r_total_filtered": 2,
+          "attached_condition": "product.category = 'cat7'",
+          "r_filtered": 2
+        }
+      }
+    ]
+  }
+}

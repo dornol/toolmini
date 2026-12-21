@@ -1,0 +1,26 @@
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=15487.71..15487.72 rows=1 width=8) (actual time=65.508..69.417 rows=1 loops=1)
+   Buffers: shared hit=4236, temp read=2336 written=3064
+   ->  Gather  (cost=15487.60..15487.71 rows=1 width=8) (actual time=65.397..69.415 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=4236, temp read=2336 written=3064
+         ->  Partial Aggregate  (cost=14487.60..14487.61 rows=1 width=8) (actual time=64.803..64.806 rows=1 loops=2)
+               Buffers: shared hit=4236, temp read=2336 written=3064
+               ->  Parallel Hash Join  (cost=4578.06..13752.31 rows=294118 width=0) (actual time=40.748..59.035 rows=250000 loops=2)
+                     Hash Cond: (i.order_id = o.id)
+                     Buffers: shared hit=4236, temp read=2336 written=3064
+                     ->  Parallel Seq Scan on order_item i  (cost=0.00..5644.18 rows=294118 width=4) (actual time=0.006..10.057 rows=250000 loops=2)
+                           Buffers: shared hit=2703
+                     ->  Parallel Hash  (cost=2647.47..2647.47 rows=117647 width=4) (actual time=12.022..12.023 rows=100000 loops=2)
+                           Buckets: 4096  Batches: 128  Memory Usage: 128kB
+                           Buffers: shared hit=1471, temp written=1016
+                           ->  Parallel Seq Scan on orders o  (cost=0.00..2647.47 rows=117647 width=4) (actual time=0.003..3.815 rows=100000 loops=2)
+                                 Buffers: shared hit=1471
+ Planning:
+   Buffers: shared hit=16
+ Planning Time: 0.092 ms
+ Execution Time: 69.428 ms
+(22 rows)
+

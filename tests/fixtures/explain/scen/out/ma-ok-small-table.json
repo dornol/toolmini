@@ -1,0 +1,19 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.3419836,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "product",
+          "access_type": "ALL",
+          "loops": 1,
+          "rows": 2000,
+          "cost": 0.3419836,
+          "filtered": 100,
+          "attached_condition": "product.category = 'cat7'"
+        }
+      }
+    ]
+  }
+}

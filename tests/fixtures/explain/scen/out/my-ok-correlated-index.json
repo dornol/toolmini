@@ -1,0 +1,74 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "400.96"
+    },
+    "table": {
+      "table_name": "c",
+      "access_type": "range",
+      "possible_keys": [
+        "PRIMARY"
+      ],
+      "key": "PRIMARY",
+      "used_key_parts": [
+        "id"
+      ],
+      "key_length": "4",
+      "rows_examined_per_scan": 2000,
+      "rows_produced_per_join": 2000,
+      "filtered": "100.00",
+      "using_index": true,
+      "cost_info": {
+        "read_cost": "200.97",
+        "eval_cost": "200.00",
+        "prefix_cost": "400.97",
+        "data_read_per_join": "578K"
+      },
+      "used_columns": [
+        "id"
+      ],
+      "attached_condition": "(`t`.`c`.`id` <= 2000)"
+    },
+    "select_list_subqueries": [
+      {
+        "dependent": true,
+        "cacheable": false,
+        "query_block": {
+          "select_id": 2,
+          "cost_info": {
+            "query_cost": "3.52"
+          },
+          "table": {
+            "table_name": "o",
+            "access_type": "ref",
+            "possible_keys": [
+              "idx_o_cust"
+            ],
+            "key": "idx_o_cust",
+            "used_key_parts": [
+              "customer_id"
+            ],
+            "key_length": "5",
+            "ref": [
+              "t.c.id"
+            ],
+            "rows_examined_per_scan": 10,
+            "rows_produced_per_join": 10,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "2.51",
+              "eval_cost": "1.01",
+              "prefix_cost": "3.52",
+              "data_read_per_join": "643"
+            },
+            "used_columns": [
+              "customer_id",
+              "total"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+                                             QUERY PLAN                                             
+----------------------------------------------------------------------------------------------------
+ Seq Scan on orders  (cost=0.00..3971.00 rows=2 width=26) (actual time=0.109..4.672 rows=2 loops=1)
+   Filter: (total = 4242)
+   Rows Removed by Filter: 199998
+   Buffers: shared hit=1471
+ Planning Time: 0.008 ms
+ Execution Time: 4.674 ms
+(6 rows)
+

@@ -1,0 +1,78 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.044518181
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.42635264,
+    "r_loops": 1,
+    "r_total_time_ms": 6.999961955,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "c",
+          "access_type": "range",
+          "possible_keys": ["PRIMARY"],
+          "key": "PRIMARY",
+          "key_length": "4",
+          "used_key_parts": ["id"],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 2000,
+          "r_rows": 2000,
+          "cost": 0.42635264,
+          "r_table_time_ms": 0.090247457,
+          "r_other_time_ms": 0.130213592,
+          "r_engine_stats": {
+            "pages_accessed": 14
+          },
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "attached_condition": "c.`id` <= 2000",
+          "r_filtered": 100
+        }
+      }
+    ],
+    "subqueries": [
+      {
+        "subquery_cache": {
+          "state": "disabled",
+          "r_loops": 200,
+          "r_hit_ratio": 0,
+          "query_block": {
+            "select_id": 2,
+            "cost": 0.01977232,
+            "r_loops": 2000,
+            "r_total_time_ms": 6.727549108,
+            "nested_loop": [
+              {
+                "table": {
+                  "table_name": "o",
+                  "access_type": "ref",
+                  "possible_keys": ["idx_o_cust"],
+                  "key": "idx_o_cust",
+                  "key_length": "5",
+                  "used_key_parts": ["customer_id"],
+                  "ref": ["t.c.id"],
+                  "loops": 1,
+                  "r_loops": 2000,
+                  "rows": 10,
+                  "r_rows": 10,
+                  "cost": 0.01977232,
+                  "r_table_time_ms": 6.040649443,
+                  "r_other_time_ms": 0.503063799,
+                  "r_engine_stats": {
+                    "pages_accessed": 44034
+                  },
+                  "filtered": 100,
+                  "r_total_filtered": 100,
+                  "r_filtered": 100
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

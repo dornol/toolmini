@@ -70,3 +70,36 @@ it('여러 파일·이름 바꿈·새 파일·지운 파일·바이너리가 섞
 	assert.equal(r.left, '=== a.txt\nkeep\nold line\nkeep2\n=== added.txt\n=== after.txt\nrename me\nsame\nsame2\nsame3\n=== gone.txt\nto be removed');
 	assert.equal(r.right, '=== a.txt\nkeep\nnew line\nkeep2\n=== added.txt\nbrand new\nfile\n=== after.txt\nrename me!\nsame\nsame2\nsame3\n=== gone.txt');
 });
+
+it('바뀐 줄이 아주 많은 비교도 금방 끝나고, jsdiff 가 끊긴 뒤 만든 패치(ownPatch)가 jsdiff 와 같은 꼴이다 (예전에는 2만 줄을 뒤집으면 30초 넘게 멈춤)', async () => {
+	const { createTwoFilesPatch, applyPatch } = await import('diff');
+	const { ownPatch, unifiedPatch } = await import('../../src/lib/diff.ts');
+	const N = 20000;
+	const base = Array.from({ length: N }, (_, i) => `line ${i} text`);
+	for (const b of [[...base].reverse(), base.map((l, i) => (i % 4 ? l : l + ' x')), Array.from({ length: N }, (_, i) => `other ${i}`)]) {
+		const a = base.join('\n') + '\n', bt = b.join('\n') + '\n';
+		const t = Date.now();
+		const r = textDiff(a, bt, opt());
+		const p = unifiedPatch(a, bt);
+		assert.ok(Date.now() - t < 5000, `${Date.now() - t}ms`);
+		assert.equal(applyPatch(a, p), bt);
+		assert.equal(r.rows.filter((x) => x.left).length, N);
+	}
+	// 작은 무작위 사례에서 ownPatch 는 jsdiff 패치와 바이트까지 같다 (줄 끝 줄바꿈 유무·context 0~3 포함)
+	let s = 1;
+	const rnd = (n) => ((s = (s * 1103515245 + 12345) % 2147483648), s % n);
+	for (let k = 0; k < 2000; k++) {
+		const mk = () => Array.from({ length: rnd(15) }, () => 'abcde'[rnd(5)]).join('\n') + (rnd(2) ? '\n' : '');
+		const a = mk(), b = mk(), c = rnd(4);
+		assert.equal(ownPatch(a, b, 'a', 'b', c), createTwoFilesPatch('a', 'b', a, b, undefined, undefined, { context: c }), JSON.stringify([a, b, c]));
+	}
+}, 60000);
+
+it('아주 긴 한 줄끼리 많이 다르면 줄 안 비교는 줄 전체를 바뀐 것으로 (멈추지 않음)', () => {
+	const a = Array.from({ length: 30000 }, (_, i) => `k${i}:${i}`).join(',');
+	const b = Array.from({ length: 30000 }, (_, i) => `k${i}:${i * 7}`).join(',');
+	const t = Date.now();
+	const r = textDiff(a, b, opt({ inline: 'char' }));
+	assert.ok(Date.now() - t < 3000);
+	assert.deepEqual(r.rows[0].left.parts, [{ value: a, changed: true }]);
+});

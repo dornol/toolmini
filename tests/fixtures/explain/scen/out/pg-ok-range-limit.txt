@@ -1,0 +1,13 @@
+                                                               QUERY PLAN                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..1.34 rows=20 width=26) (actual time=0.010..0.012 rows=20 loops=1)
+   Buffers: shared hit=6 read=1
+   ->  Index Scan using orders_created_at_idx on orders  (cost=0.42..26.38 rows=569 width=26) (actual time=0.009..0.011 rows=20 loops=1)
+         Index Cond: (created_at > (now() - '00:10:00'::interval))
+         Buffers: shared hit=6 read=1
+ Planning:
+   Buffers: shared hit=11 read=3
+ Planning Time: 0.045 ms
+ Execution Time: 0.015 ms
+(9 rows)
+

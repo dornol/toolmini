@@ -1,0 +1,38 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.37113047,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "o",
+          "access_type": "range",
+          "possible_keys": ["PRIMARY"],
+          "key": "PRIMARY",
+          "key_length": "4",
+          "used_key_parts": ["id"],
+          "loops": 1,
+          "rows": 101,
+          "cost": 0.02181591,
+          "filtered": 100,
+          "attached_condition": "o.`id` between 100 and 200"
+        }
+      },
+      {
+        "table": {
+          "table_name": "i",
+          "access_type": "ref",
+          "possible_keys": ["idx_oi_order"],
+          "key": "idx_oi_order",
+          "key_length": "5",
+          "used_key_parts": ["order_id"],
+          "ref": ["t.o.id"],
+          "loops": 101,
+          "rows": 1,
+          "cost": 0.34931456,
+          "filtered": 100
+        }
+      }
+    ]
+  }
+}

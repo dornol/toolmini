@@ -1,0 +1,68 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "72.81"
+    },
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "o",
+          "access_type": "range",
+          "possible_keys": [
+            "PRIMARY"
+          ],
+          "key": "PRIMARY",
+          "used_key_parts": [
+            "id"
+          ],
+          "key_length": "4",
+          "rows_examined_per_scan": 101,
+          "rows_produced_per_join": 101,
+          "filtered": "100.00",
+          "using_index": true,
+          "cost_info": {
+            "read_cost": "10.39",
+            "eval_cost": "10.10",
+            "prefix_cost": "20.49",
+            "data_read_per_join": "6K"
+          },
+          "used_columns": [
+            "id"
+          ],
+          "attached_condition": "(`t`.`o`.`id` between 100 and 200)"
+        }
+      },
+      {
+        "table": {
+          "table_name": "i",
+          "access_type": "ref",
+          "possible_keys": [
+            "idx_oi_order"
+          ],
+          "key": "idx_oi_order",
+          "used_key_parts": [
+            "order_id"
+          ],
+          "key_length": "5",
+          "ref": [
+            "t.o.id"
+          ],
+          "rows_examined_per_scan": 1,
+          "rows_produced_per_join": 149,
+          "filtered": "100.00",
+          "cost_info": {
+            "read_cost": "37.37",
+            "eval_cost": "14.95",
+            "prefix_cost": "72.81",
+            "data_read_per_join": "3K"
+          },
+          "used_columns": [
+            "order_id",
+            "qty"
+          ]
+        }
+      }
+    ]
+  }
+}

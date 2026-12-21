@@ -1,0 +1,26 @@
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=10379.71..10379.72 rows=1 width=8) (actual time=28.924..28.947 rows=1 loops=1)
+   Buffers: shared hit=4058
+   ->  Gather  (cost=10379.59..10379.70 rows=1 width=8) (actual time=28.921..28.945 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=4058
+         ->  Partial Aggregate  (cost=9379.59..9379.60 rows=1 width=8) (actual time=17.068..17.069 rows=1 loops=2)
+               Buffers: shared hit=4058
+               ->  Nested Loop  (cost=0.00..9379.59 rows=2 width=0) (actual time=17.068..17.068 rows=0 loops=2)
+                     Join Filter: (o.total = p.price)
+                     Rows Removed by Join Filter: 199000
+                     Buffers: shared hit=4058
+                     ->  Parallel Seq Scan on orders o  (cost=0.00..2941.59 rows=111 width=4) (actual time=2.646..2.654 rows=100 loops=2)
+                           Filter: (id < 200)
+                           Rows Removed by Filter: 99900
+                           Buffers: shared hit=1471
+                     ->  Seq Scan on product p  (cost=0.00..33.00 rows=2000 width=4) (actual time=0.001..0.059 rows=2000 loops=199)
+                           Buffers: shared hit=2587
+ Planning:
+   Buffers: shared hit=4
+ Planning Time: 0.032 ms
+ Execution Time: 28.953 ms
+(22 rows)
+

@@ -1,0 +1,22 @@
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using customer_pkey on customer c  (cost=0.29..59574.11 rows=30 width=8) (actual time=0.009..0.052 rows=30 loops=1)
+   Index Cond: (id <= 30)
+   Heap Fetches: 30
+   Buffers: shared hit=63
+   SubPlan 2
+     ->  Result  (cost=1985.50..1985.51 rows=1 width=4) (actual time=0.001..0.001 rows=1 loops=30)
+           Buffers: shared hit=60
+           InitPlan 1
+             ->  Limit  (cost=0.00..1985.50 rows=1 width=4) (actual time=0.001..0.001 rows=1 loops=30)
+                   Buffers: shared hit=60
+                   ->  Seq Scan on orders o  (cost=0.00..3971.00 rows=2 width=4) (actual time=0.001..0.001 rows=1 loops=30)
+                         Filter: ((total IS NOT NULL) AND (total = c.id))
+                         Rows Removed by Filter: 14
+                         Buffers: shared hit=60
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.070 ms
+ Execution Time: 0.060 ms
+(18 rows)
+

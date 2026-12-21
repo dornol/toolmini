@@ -1,0 +1,14 @@
+                                                   QUERY PLAN                                                    
+-----------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1934.89..1934.90 rows=1 width=8) (actual time=12.146..12.146 rows=1 loops=1)
+   Buffers: shared hit=1911
+   ->  Seq Scan on event_log  (cost=0.00..1934.89 rows=1 width=0) (actual time=0.006..11.463 rows=30000 loops=1)
+         Filter: (kind = 'k1'::text)
+         Rows Removed by Filter: 270001
+         Buffers: shared hit=1911
+ Planning:
+   Buffers: shared hit=5
+ Planning Time: 0.032 ms
+ Execution Time: 12.152 ms
+(10 rows)
+

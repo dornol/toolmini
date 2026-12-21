@@ -1,0 +1,27 @@
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=4235.80..4236.32 rows=4 width=14) (actual time=11.643..12.620 rows=4 loops=1)
+   Group Key: status
+   Buffers: shared hit=1479
+   ->  Gather Merge  (cost=4235.80..4236.26 rows=4 width=14) (actual time=11.641..12.617 rows=8 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1479
+         ->  Sort  (cost=3235.79..3235.80 rows=4 width=14) (actual time=10.842..10.843 rows=4 loops=2)
+               Sort Key: status
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: shared hit=1479
+               Worker 0:  Sort Method: quicksort  Memory: 25kB
+               ->  Partial HashAggregate  (cost=3235.71..3235.75 rows=4 width=14) (actual time=10.832..10.833 rows=4 loops=2)
+                     Group Key: status
+                     Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=1471
+                     Worker 0:  Batches: 1  Memory Usage: 24kB
+                     ->  Parallel Seq Scan on orders  (cost=0.00..2647.47 rows=117647 width=6) (actual time=0.003..3.569 rows=100000 loops=2)
+                           Buffers: shared hit=1471
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.030 ms
+ Execution Time: 12.632 ms
+(23 rows)
+

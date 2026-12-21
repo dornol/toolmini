@@ -1,0 +1,28 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "201.75"
+    },
+    "table": {
+      "table_name": "product",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 2000,
+      "rows_produced_per_join": 200,
+      "filtered": "10.00",
+      "cost_info": {
+        "read_cost": "181.75",
+        "eval_cost": "20.00",
+        "prefix_cost": "201.75",
+        "data_read_per_join": "57K"
+      },
+      "used_columns": [
+        "id",
+        "name",
+        "category",
+        "price"
+      ],
+      "attached_condition": "(`t`.`product`.`category` = 'cat7')"
+    }
+  }
+}

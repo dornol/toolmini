@@ -1,0 +1,22 @@
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Only Scan using customer_pkey on customer c  (cost=0.29..84195.25 rows=2000 width=8) (actual time=0.029..6.650 rows=2000 loops=1)
+   Index Cond: (id <= 2000)
+   Heap Fetches: 2000
+   Buffers: shared hit=23997 read=24
+   SubPlan 1
+     ->  Aggregate  (cost=42.05..42.06 rows=1 width=4) (actual time=0.003..0.003 rows=1 loops=2000)
+           Buffers: shared hit=23976 read=24
+           ->  Bitmap Heap Scan on orders o  (cost=4.37..42.02 rows=10 width=4) (actual time=0.001..0.002 rows=10 loops=2000)
+                 Recheck Cond: (customer_id = c.id)
+                 Heap Blocks: exact=20000
+                 Buffers: shared hit=23976 read=24
+                 ->  Bitmap Index Scan on orders_customer_id_idx  (cost=0.00..4.37 rows=10 width=0) (actual time=0.001..0.001 rows=10 loops=2000)
+                       Index Cond: (customer_id = c.id)
+                       Buffers: shared hit=3976 read=24
+ Planning:
+   Buffers: shared hit=26
+ Planning Time: 0.059 ms
+ Execution Time: 6.696 ms
+(18 rows)
+

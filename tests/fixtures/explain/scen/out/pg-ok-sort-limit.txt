@@ -1,0 +1,14 @@
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=109.44..109.69 rows=100 width=18) (actual time=0.156..0.164 rows=100 loops=1)
+   Buffers: shared hit=13
+   ->  Sort  (cost=109.44..114.44 rows=2000 width=18) (actual time=0.156..0.159 rows=100 loops=1)
+         Sort Key: price
+         Sort Method: top-N heapsort  Memory: 31kB
+         Buffers: shared hit=13
+         ->  Seq Scan on product  (cost=0.00..33.00 rows=2000 width=18) (actual time=0.002..0.070 rows=2000 loops=1)
+               Buffers: shared hit=13
+ Planning Time: 0.014 ms
+ Execution Time: 0.169 ms
+(10 rows)
+

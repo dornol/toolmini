@@ -12,12 +12,14 @@ it('JS /…/flags', () => {
 });
 
 it('Java Pattern.compile 은 문자열 escape 를 한 겹 푼다', () => {
-	assert.deepEqual(p('Pattern.compile("\\\\d+\\\\.\\\\d+")'), { pattern: '\\d+\\.\\d+', flags: 'g', from: 'java' });
-	assert.deepEqual(p('private static final Pattern P = Pattern.compile("say \\"hi\\"", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);'), { pattern: 'say "hi"', flags: 'gis', from: 'java' });
+	assert.deepEqual(p('Pattern.compile("\\\\d+\\\\.\\\\d+")'), { pattern: '\\d+\\.\\d+', flags: 'gv', from: 'java' });
+	assert.deepEqual(p('private static final Pattern P = Pattern.compile("say \\"hi\\"", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);'), { pattern: 'say "hi"', flags: 'gisv', from: 'java' });
 });
 
 it('Python raw string 과 re 플래그', () => {
-	assert.deepEqual(p('re.compile(r"(\\w+)@example\\.com", re.I | re.M)'), { pattern: '(\\w+)@example\\.com', flags: 'gim', from: 'python' });
-	assert.deepEqual(p("re.sub(r'\\s+', ' ', text, flags=re.S)"), { pattern: '\\s+', flags: 'gs', from: 'python' });
+	// Python str 의 \w·\s 는 유니코드 (한글도 \w): JS v 플래그 집합으로. MULTILINE 의 ^·$ 는 직접 옮겨 m 은 빠진다
+	assert.deepEqual(p('re.compile(r"(\\w+)@example\\.com", re.I | re.M)'), { pattern: '([\\p{L}\\p{N}_]+)@example\\.com', flags: 'giv', from: 'python' });
+	assert.deepEqual(p("re.sub(r'\\s+', ' ', text, flags=re.S)"), { pattern: '[\\t-\\r\\x1c- \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]+', flags: 'gsv', from: 'python' });
+	assert.deepEqual(p('re.compile(r"\\w+", re.A)'), { pattern: '\\w+', flags: 'gv', from: 'python' });
 	assert.equal(p('re.compile("\\\\d+")'), undefined); // raw 가 아니면 escape 규칙이 달라 읽지 않음
 });

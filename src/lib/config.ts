@@ -2,7 +2,7 @@
  * Spring 설정 형식 변환: YAML ↔ properties ↔ JSON ↔ 환경변수.
  * YAML 값 해석은 Spring Boot(SnakeYAML, YAML 1.1)와 맞춘다. 따옴표 없는 값이 true·8진수·실수로 바뀌는 경우를 잡아낸다.
  */
-import { parseAllDocuments, isMap, isSeq, isScalar, isAlias, Scalar, stringify, type Node } from 'yaml';
+import { parseAllDocuments, isMap, isSeq, isScalar, isAlias, isPair, Scalar, LineCounter, stringify, type Node } from 'yaml';
 
 // ── SnakeYAML 리졸버 (snakeyaml 2.4 org.yaml.snakeyaml.resolver.Resolver의 정규식 그대로) ──
 const BOOL = /^(?:yes|Yes|YES|no|No|NO|true|True|TRUE|false|False|FALSE|on|On|ON|off|Off|OFF)$/;
@@ -195,7 +195,9 @@ function flattenValue(v: Tree, key: string, out: Entry[], notes: Map<object, str
 export function parseYaml(text: string): ParseResult {
 	const warnings: string[] = [];
 	const docs: ConfigDoc[] = [];
-	const all = parseAllDocuments(text, { schema: 'failsafe', uniqueKeys: true, prettyErrors: true });
+	// 중복 키는 아래 dupKey 로 직접 본다: yaml 라이브러리의 uniqueKeys 는 형제 키 수의 제곱만큼 걸린다 (한 맵에 키 1만6천 개면 1초 넘게)
+	const lc = new LineCounter();
+	const all = parseAllDocuments(text, { schema: 'failsafe', uniqueKeys: false, prettyErrors: true, lineCounter: lc });
 	const list = Array.isArray(all) ? all : [all];
 	for (const d of list) {
 		if (d.errors.length) {
@@ -212,6 +214,8 @@ export function parseYaml(text: string): ParseResult {
 			const msg = e.message.split('\n')[0].replace(/ at line \d+, column \d+:?$/, '');
 			throw new ConfigError(ko[e.code] ? `${ko[e.code]} (${msg})` : msg, e.linePos?.[0]?.line);
 		}
+		const dup = dupKey(d.contents as Node | null);
+		if (dup !== undefined) throw new ConfigError('중복된 키 — Spring Boot는 이 파일을 읽지 못합니다 (Map keys must be unique)', lc.linePos(dup).line);
 		// !!int·!!float·!!bool 같은 YAML 1.1 태그는 아래에서 SnakeYAML 처럼 직접 푼다 (yaml 라이브러리의 '모르는 태그' 경고는 버림)
 		for (const w of d.warnings) if (!/^Unresolved tag: tag:yaml\.org,2002:(int|float|bool|str|null)\b/.test(w.message)) warnings.push(w.message.split('\n')[0]);
 		// 병합 키(<<)와 별칭을 먼저 풀어 둔다
@@ -226,6 +230,27 @@ export function parseYaml(text: string): ParseResult {
 	// Spring은 빈 문서를 건너뛴다
 	const kept = docs.filter((d) => d.entries.length);
 	return { docs: kept.length ? kept : [{ entries: [] }], warnings };
+}
+
+/** 한 맵 안에서 같은 키(따옴표 여부와 상관없이 같은 글자)가 두 번 나오면 두 번째 키의 위치. uniqueKeys 와 같은 판정 (<< 도 두 번이면 중복) */
+function dupKey(root: Node | null): number | undefined {
+	const stack: unknown[] = root ? [root] : [];
+	while (stack.length) {
+		const n = stack.pop();
+		if (isMap(n)) {
+			const seen = new Set<string>();
+			for (const it of n.items) {
+				const k = it.key;
+				if (isScalar(k)) {
+					const key = String(k.value);
+					if (seen.has(key)) return k.range?.[0] ?? 0;
+					seen.add(key);
+				}
+				stack.push(it.key, it.value);
+			}
+		} else if (isSeq(n)) for (const it of n.items) stack.push(isPair(it) ? it.value : it);
+	}
+	return undefined;
 }
 
 /** 별칭(*a)과 병합 키(<<: *a)를 실제 노드로 바꾼다 */
@@ -303,6 +328,8 @@ function commentSwallowsNext(rest: string): boolean {
 export function parseProperties(text: string): ParseResult {
 	const warnings: string[] = [];
 	const docs: ConfigDoc[] = [{ entries: [] }];
+	// 문서마다 키 → entries 의 자리 (중복 찾기를 줄 수에 비례하게)
+	const seen: Map<string, number>[] = [new Map()];
 	const lines = text.split(/\r\n|\r|\n/);
 	// Spring Boot 는 .properties 를 ISO-8859-1 로 읽는다 (3.5·4.2 로 확인). UTF-8 로 저장한 한글·é 는 깨진다
 	const nonAscii = lines.findIndex((l) => !/^\s*[#!]/.test(l) && /[^\x00-\x7f]/.test(l));
@@ -314,6 +341,7 @@ export function parseProperties(text: string): ParseResult {
 		let line = lines[i++].replace(/^[ \t\f]+/, '');
 		if (/^[#!]---\s*$/.test(line)) {
 			docs.push({ entries: [] });
+			seen.push(new Map());
 			continue;
 		}
 		if (line === '') continue;
@@ -348,11 +376,12 @@ export function parseProperties(text: string): ParseResult {
 			continue;
 		}
 		const doc = docs[docs.length - 1];
-		const dup = doc.entries.find((e) => e.key === key);
+		const at = seen.at(-1)!.get(key);
+		const dup = at === undefined ? undefined : doc.entries[at];
 		if (dup) {
 			warnings.push(`${startLine}행: 키 ${key}가 중복됩니다 — 뒤의 값이 이깁니다`);
 			dup.value = value;
-		} else doc.entries.push({ key, value });
+		} else seen.at(-1)!.set(key, doc.entries.push({ key, value }) - 1);
 	}
 	return { docs, warnings };
 }

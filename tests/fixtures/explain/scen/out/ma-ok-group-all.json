@@ -1,0 +1,23 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost": 168.0387125,
+    "filesort": {
+      "sort_key": "orders.`status`",
+      "temporary_table": {
+        "nested_loop": [
+          {
+            "table": {
+              "table_name": "orders",
+              "access_type": "ALL",
+              "loops": 1,
+              "rows": 199865,
+              "cost": 33.1085682,
+              "filtered": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+}

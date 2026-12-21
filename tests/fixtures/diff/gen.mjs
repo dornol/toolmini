@@ -50,8 +50,20 @@ export const CASES = [
 	['dash-plus-lines', '-a\n+b\n c\n--- x\n+++ y\n', '-a\n+B\n c\n--- x\n+++ z\n'],
 	['backslash-line', 'a\n\\ not a marker\nb\n', 'a\n\\ changed\nb\n'],
 	['blank-lines', '\n\n\na\n\n', '\na\n\n\n\n'],
-	...Array.from({ length: 30 }, (_, i) => [`rand${String(i).padStart(2, '0')}`, ...randomPair(1000 + i, 20 + i * 13)])
+	...Array.from({ length: 30 }, (_, i) => [`rand${String(i).padStart(2, '0')}`, ...randomPair(1000 + i, 20 + i * 13)]),
+	// 바뀐 줄이 너무 많아 Myers 를 끊고 기준점(한 번만 나오는 줄)으로 나눠 비교하는 경우 (lineOps)
+	['big-reversed', ...bigPair('reversed')],
+	['big-blocks', ...bigPair('blocks')]
 ];
+
+function bigPair(kind) {
+	const a = Array.from({ length: 3000 }, (_, i) => `row ${i} ${i % 7 ? 'value' : '}'}`);
+	if (kind === 'reversed') return [a.join('\n') + '\n', [...a].reverse().join('\n') + '\n'];
+	// 블록 순서 바꿈 + 세 줄에 하나꼴 바뀜 + 끝 줄바꿈 없음
+	const blocks = Array.from({ length: 6 }, (_, k) => a.slice(k * 500, k * 500 + 500));
+	const b = [blocks[3], blocks[0], blocks[5], blocks[1], blocks[4], blocks[2]].flat().map((l, i) => (i % 3 === 1 ? l + ' changed' : l));
+	return [a.join('\n') + '\n', b.join('\n')];
+}
 
 export function writeGen(dir) {
 	fs.mkdirSync(dir, { recursive: true });

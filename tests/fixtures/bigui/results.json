@@ -1,0 +1,33 @@
+{
+ "browser": "161.0.8219.4",
+ "diff-reversed": {
+  "result": "+19999 −19999, 처음 그린 줄 3000, 더 보기 뒤 12000, 아직 그리지 않은 줄 27,999개",
+  "seconds": "<10",
+  "errors": []
+ },
+ "diff-every4": {
+  "result": "+5000 −5000, 처음 그린 줄 3000, 더 보기 뒤 12000, 아직 그리지 않은 줄 8,000개",
+  "seconds": "<10",
+  "errors": []
+ },
+ "json-depth-1000": {
+  "result": "ok",
+  "seconds": "<10",
+  "errors": []
+ },
+ "json-depth-1001": {
+  "result": "중첩이 너무 깊습니다 (1000단계 넘음, Jackson 기본 한도도 1000) (1행 1001열)",
+  "seconds": "<10",
+  "errors": []
+ },
+ "json-16mb": {
+  "result": "ok",
+  "seconds": "<10",
+  "errors": []
+ },
+ "csv-200k": {
+  "result": "200000행 × 5열",
+  "seconds": "<10",
+  "errors": []
+ }
+}

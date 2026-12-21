@@ -1,0 +1,4 @@
+-> Table scan on <temporary>  (actual time=34.8..34.8 rows=4 loops=1)
+    -> Aggregate using temporary table  (actual time=34.8..34.8 rows=4 loops=1)
+        -> Table scan on orders  (cost=20139 rows=199865) (actual time=0.0908..11.9 rows=200000 loops=1)
+

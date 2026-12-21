@@ -1,0 +1,4 @@
+-> Aggregate: count(0)  (cost=2239 rows=1) (actual time=1.87..1.87 rows=1 loops=1)
+    -> Filter: (customer.city = '서울')  (cost=2038 rows=2014) (actual time=0.031..1.79 rows=4000 loops=1)
+        -> Table scan on customer  (cost=2038 rows=20137) (actual time=0.0242..1.02 rows=20000 loops=1)
+

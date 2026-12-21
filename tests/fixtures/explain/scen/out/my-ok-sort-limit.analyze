@@ -1,0 +1,4 @@
+-> Limit: 100 row(s)  (cost=202 rows=100) (actual time=0.224..0.229 rows=100 loops=1)
+    -> Sort: product.price, limit input to 100 row(s) per chunk  (cost=202 rows=2000) (actual time=0.224..0.226 rows=100 loops=1)
+        -> Table scan on product  (cost=202 rows=2000) (actual time=0.0139..0.15 rows=2000 loops=1)
+

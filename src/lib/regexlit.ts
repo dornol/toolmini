@@ -1,5 +1,6 @@
 // 붙여 넣은 정규식 리터럴 한 줄 → 패턴·플래그. 홈 화면 감지(detect.ts)와 정규식 테스터가 같이 쓴다 (의존성 없음).
-// JS /…/flags, Java Pattern.compile("…"[, flags]), Python re.xxx(r"…"[, flags]) 를 읽는다.
+// JS /…/flags, Java Pattern.compile("…"[, flags]), Python re.xxx(r"…"[, flags]) 를 읽는다. Java·Python 은 regexjs.ts 로 같은 뜻의 JS 로 옮긴다.
+import { toJs } from './regexjs';
 
 export type RegexLiteral = {
 	pattern: string;
@@ -13,8 +14,9 @@ export type RegexLiteral = {
 const META = /\\[dDwWsSbB]|[[\]()^$|+*?{}]/;
 
 // x: 공백·# 주석 무시 (JS 에는 없어 패턴에서 지운다)
-const JAVA_FLAGS: Record<string, string> = { CASE_INSENSITIVE: 'i', MULTILINE: 'm', DOTALL: 's', COMMENTS: 'x' };
-const PY_FLAGS: Record<string, string> = { I: 'i', IGNORECASE: 'i', M: 'm', MULTILINE: 'm', S: 's', DOTALL: 's', X: 'x', VERBOSE: 'x' };
+// U: UNICODE_CASE, c: UNICODE_CHARACTER_CLASS, a: Python ASCII (regexjs.ts 가 읽고 JS 플래그에서는 뺀다)
+const JAVA_FLAGS: Record<string, string> = { CASE_INSENSITIVE: 'i', MULTILINE: 'm', DOTALL: 's', COMMENTS: 'x', UNICODE_CASE: 'U', UNICODE_CHARACTER_CLASS: 'c' };
+const PY_FLAGS: Record<string, string> = { I: 'i', IGNORECASE: 'i', M: 'm', MULTILINE: 'm', S: 's', DOTALL: 's', X: 'x', VERBOSE: 'x', A: 'a', ASCII: 'a' };
 
 /** Java 문자열 리터럴 escape 풀기 (\t \n \b \r \f \s \' \" \\ 8진 \uXXXX) — 컴파일러가 하는 그대로 */
 function javaString(body: string): string {
@@ -110,10 +112,18 @@ function unquote(p: string): string {
 
 /** 맨 앞 인라인 플래그 (?i)·(?ms) 는 플래그로 옮기고(JS 에 없는 문법), x 플래그는 패턴에 녹이고 flags 에서 뺀다 */
 function finish(r: RegexLiteral, inClass: boolean): RegexLiteral {
-	const inline = /^\(\?([imsx]+)\)/.exec(r.pattern);
-	if (inline) r = { ...r, pattern: r.pattern.slice(inline[0].length), flags: r.flags + [...new Set(inline[1])].filter((f) => !r.flags.includes(f)).join('') };
-	if (!r.flags.includes('x')) return r;
-	return { ...r, pattern: stripExtended(r.pattern, inClass), flags: r.flags.replace('x', ''), notes: [...(r.notes ?? []), '공백·# 주석 무시 모드(COMMENTS·VERBOSE)라 공백과 주석을 지운 패턴으로 옮겼습니다'] };
+	// 맨 앞 인라인 플래그: Java (?u)=UNICODE_CASE·(?U)=UNICODE_CHARACTER_CLASS, Python (?a)=ASCII
+	const inline = /^\(\?([imsxuUadL]+)\)/.exec(r.pattern);
+	if (inline) {
+		const map: Record<string, string> = r.from === 'java' ? { u: 'U', U: 'c' } : { u: '' };
+		const add = [...new Set(inline[1])].map((f) => map[f] ?? f).filter((f) => f && 'imsxUca'.includes(f) && !r.flags.includes(f)).join('');
+		r = { ...r, pattern: r.pattern.slice(inline[0].length), flags: r.flags + add };
+	}
+	if (r.flags.includes('x')) r = { ...r, pattern: stripExtended(r.pattern, inClass), flags: r.flags.replace('x', ''), notes: [...(r.notes ?? []), '공백·# 주석 무시 모드(COMMENTS·VERBOSE)라 공백과 주석을 지운 패턴으로 옮겼습니다'] };
+	// 문법이 같아 보여도 뜻이 다른 것(\A·$·Python \w 등)을 JS(v 플래그) 로
+	const js = toJs(r.pattern, r.from === 'java' ? 'java' : 'python', r.flags);
+	const notes = [...(r.notes ?? []), ...js.notes];
+	return { ...r, pattern: js.pattern, flags: js.flags, ...(notes.length ? { notes } : {}) };
 }
 
 function mapFlags(src: string | undefined, table: Record<string, string>): string {
@@ -147,7 +157,7 @@ export function parseRegexLiteral(input: string): RegexLiteral | undefined {
 		const flagArg = named ? named.replace(/^flags\s*=/, '') : positional[PY_FLAG_POS[py[1]]];
 		const notes = positional.filter((a, i) => i !== PY_FLAG_POS[py[1]] && /\bre\.[A-Z]/.test(a)).map((a) => `${a} 는 re.${py[1]}() 의 플래그 자리가 아니라서(count·maxsplit 등) Python 에서도 플래그로 쓰이지 않습니다 — flags=${a} 로 넘기세요`);
 		// 이름 붙은 그룹 (?P<n>…)·(?P=n) 은 JS 문법 (?<n>…)·\k<n> 으로
-		const pattern = py[3].replace(/(?<!\\)\(\?P<(\w+)>/g, '(?<$1>').replace(/(?<!\\)\(\?P=(\w+)\)/g, '\\k<$1>');
+		const pattern = py[3];
 		const r: RegexLiteral = { pattern, flags: mapFlags(flagArg?.replace(/re\./g, ''), PY_FLAGS), from: 'python' };
 		return finish(notes.length ? { ...r, notes } : r, false);
 	}

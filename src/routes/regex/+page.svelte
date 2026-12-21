@@ -11,6 +11,7 @@
 		{ f: 'm', label: 'm', desc: '여러 줄 — ^ $가 각 줄에 매치' },
 		{ f: 's', label: 's', desc: 'dotAll — .이 줄바꿈도 매치' },
 		{ f: 'u', label: 'u', desc: '유니코드 — \\p{...}, 서로게이트 쌍' },
+		{ f: 'v', label: 'v', desc: 'unicodeSets — u 에 더해 [a-z&&[^aeiou]] 교집합·[\\w--\\d] 차집합·[a[b]] 합집합 (Java·Python 에서 옮긴 패턴이 씀)' },
 		{ f: 'y', label: 'y', desc: 'sticky — lastIndex 위치에서만' }
 	];
 
@@ -84,7 +85,9 @@ https://example.com/docs?id=42`);
 	});
 
 	function toggleFlag(f: string) {
-		flags = flags.includes(f) ? flags.replace(f, '') : [...flags + f].sort((a, b) => 'gimsuy'.indexOf(a) - 'gimsuy'.indexOf(b)).join('');
+		// u 와 v 는 함께 쓸 수 없다
+		const base = f === 'u' ? flags.replace('v', '') : f === 'v' ? flags.replace('u', '') : flags;
+		flags = flags.includes(f) ? flags.replace(f, '') : [...base + f].sort((a, b) => 'gimsuvy'.indexOf(a) - 'gimsuvy'.indexOf(b)).join('');
 	}
 
 	// 하이라이트용 조각

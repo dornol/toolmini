@@ -1,0 +1,25 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "2037.95"
+    },
+    "table": {
+      "table_name": "customer",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 20137,
+      "rows_produced_per_join": 2013,
+      "filtered": "10.00",
+      "cost_info": {
+        "read_cost": "1836.58",
+        "eval_cost": "201.37",
+        "prefix_cost": "2037.95",
+        "data_read_per_join": "582K"
+      },
+      "used_columns": [
+        "city"
+      ],
+      "attached_condition": "(`t`.`customer`.`city` = '서울')"
+    }
+  }
+}

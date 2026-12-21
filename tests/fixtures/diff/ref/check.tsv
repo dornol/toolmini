@@ -44,3 +44,5 @@ rand26	ok	ok	87	70	0	0	0
 rand27	ok	ok	75	75	0	0	0
 rand28	ok	ok	86	71	0	0	0
 rand29	ok	ok	88	83	0	0	0
+big-reversed	ok	ok	2999	2999	0	0	0
+big-blocks	ok	ok	1999	1999	0	0	0

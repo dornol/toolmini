@@ -1,0 +1,17 @@
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.84..1514.47 rows=240 width=8) (actual time=0.005..0.106 rows=303 loops=1)
+   Buffers: shared hit=610 read=1
+   ->  Index Only Scan using orders_pkey on orders o  (cost=0.42..10.34 rows=96 width=4) (actual time=0.003..0.010 rows=101 loops=1)
+         Index Cond: ((id >= 100) AND (id <= 200))
+         Heap Fetches: 101
+         Buffers: shared hit=5
+   ->  Index Scan using order_item_order_id_idx on order_item i  (cost=0.42..15.64 rows=3 width=8) (actual time=0.000..0.001 rows=3 loops=101)
+         Index Cond: (order_id = o.id)
+         Buffers: shared hit=605 read=1
+ Planning:
+   Buffers: shared hit=95 read=6
+ Planning Time: 0.139 ms
+ Execution Time: 0.119 ms
+(13 rows)
+

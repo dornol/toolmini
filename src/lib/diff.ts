@@ -1,5 +1,5 @@
 /** 텍스트 / JSON diff 모델 (렌더링은 컴포넌트에서) */
-import { diffLines, diffWordsWithSpace, diffChars, createTwoFilesPatch, parsePatch } from 'diff';
+import { diffArrays, diffWordsWithSpace, diffChars, createTwoFilesPatch, parsePatch } from 'diff';
 
 export type Part = { value: string; changed: boolean };
 export type Cell = { no: number; text: string; parts?: Part[] } | null;
@@ -18,7 +18,10 @@ function splitLines(v: string): string[] {
 }
 
 function inlineParts(a: string, b: string, mode: 'word' | 'char', ignoreCase: boolean): [Part[], Part[]] {
-	const changes = mode === 'char' ? diffChars(a, b, { ignoreCase }) : diffWordsWithSpace(a, b, { ignoreCase });
+	// 아주 긴 줄(한 줄짜리 JSON·로그) 끼리 많이 다르면 글자 단위 비교가 몇 초씩 걸리므로 바뀐 줄 전체로 표시
+	const lim = { ignoreCase, maxEditLength: 2000, timeout: 200 };
+	const changes = mode === 'char' ? diffChars(a, b, lim) : diffWordsWithSpace(a, b, lim);
+	if (!changes) return [[{ value: a, changed: true }], [{ value: b, changed: true }]];
 	const left: Part[] = [];
 	const right: Part[] = [];
 	for (const c of changes) {
@@ -26,6 +29,126 @@ function inlineParts(a: string, b: string, mode: 'word' | 'char', ignoreCase: bo
 		if (!c.removed) right.push({ value: c.value, changed: !!c.added });
 	}
 	return [left, right];
+}
+
+/** 줄바꿈을 붙인 채로 줄 단위 토큰 (diffLines 와 같음: 마지막 줄에 줄바꿈이 없으면 있는 줄과 다르다) */
+function lineTokens(s: string): string[] {
+	const out: string[] = [];
+	let i = 0;
+	while (i < s.length) {
+		const j = s.indexOf('\n', i);
+		const e = j < 0 ? s.length : j + 1;
+		out.push(s.slice(i, e));
+		i = e;
+	}
+	return out;
+}
+
+type LineOp = { kind: 'same' | 'del' | 'add'; n: number };
+
+/**
+ * 줄 단위 비교. 보통은 Myers(diffArrays) 그대로이고, 바뀐 줄이 아주 많아(순서가 뒤바뀐 파일, 전혀 다른 파일) Myers 가
+ * 줄 수 × 바뀐 줄 수만큼 걸릴 때는 git 의 patience 처럼 양쪽에 한 번씩만 나오는 줄을 기준점으로 나눠 그 사이만 비교한다.
+ * 그래도 시간이 넘으면 남은 구간은 통째로 바뀐 것으로 본다 (예전에는 2만 줄을 뒤집으면 30초 넘게 멈춤).
+ */
+export function lineOps(a: string[], b: string[], budgetMs = 1500): LineOp[] {
+	const deadline = Date.now() + budgetMs;
+	const ops: LineOp[] = [];
+	const push = (kind: LineOp['kind'], n: number) => {
+		if (!n) return;
+		const last = ops.at(-1);
+		if (last?.kind === kind) last.n += n;
+		else ops.push({ kind, n });
+	};
+	const solve = (a0: number, a1: number, b0: number, b1: number, depth = 0): void => {
+		// 먼저 Myers 그대로 (보통의 비교는 예전 diffLines 와 똑같은 결과)
+		if (a0 < a1 && b0 < b1 && Date.now() <= deadline) {
+			const r = diffArrays(a.slice(a0, a1), b.slice(b0, b1), { maxEditLength: 1000, timeout: Math.min(Math.max(1, deadline - Date.now()), 300) });
+			if (r) {
+				for (const c of r) push(c.added ? 'add' : c.removed ? 'del' : 'same', c.count ?? c.value.length);
+				return;
+			}
+		}
+		// 앞뒤 같은 줄
+		let p = 0;
+		while (a0 + p < a1 && b0 + p < b1 && a[a0 + p] === b[b0 + p]) p++;
+		let q = 0;
+		while (a1 - q > a0 + p && b1 - q > b0 + p && a[a1 - q - 1] === b[b1 - q - 1]) q++;
+		push('same', p);
+		const A0 = a0 + p, A1 = a1 - q, B0 = b0 + p, B1 = b1 - q;
+		if (A0 === A1 || B0 === B1) {
+			push('del', A1 - A0);
+			push('add', B1 - B0);
+		} else if (Date.now() > deadline || depth > 500) {
+			push('del', A1 - A0);
+			push('add', B1 - B0);
+		} else {
+			// 양쪽 구간에 한 번씩만 나오는 줄 → 순서를 지키는 가장 긴 것(LIS)을 기준점으로
+			const ca = new Map<string, number>();
+			const cb = new Map<string, number>();
+			for (let i = A0; i < A1; i++) ca.set(a[i], ca.has(a[i]) ? -1 : i);
+			for (let j = B0; j < B1; j++) cb.set(b[j], cb.has(b[j]) ? -1 : j);
+			const pairs: [number, number][] = [];
+			for (const [line, i] of ca) {
+				const j = cb.get(line);
+				if (i >= 0 && j !== undefined && j >= 0) pairs.push([i, j]);
+			}
+			const anchors = lis(pairs);
+			if (!anchors.length) {
+				push('del', A1 - A0);
+				push('add', B1 - B0);
+			} else {
+				let pa = A0, pb = B0;
+				for (const [i, j] of anchors) {
+					solve(pa, i, pb, j, depth + 1);
+					push('same', 1);
+					pa = i + 1;
+					pb = j + 1;
+				}
+				solve(pa, A1, pb, B1, depth + 1);
+			}
+		}
+		push('same', q);
+	};
+	solve(0, a.length, 0, b.length);
+	// 한 바뀐 구간 안에서는 지운 줄을 먼저, 넣은 줄을 뒤에 (짝 지어 줄 안 비교를 하도록)
+	const out: LineOp[] = [];
+	for (let i = 0; i < ops.length; ) {
+		if (ops[i].kind === 'same') {
+			out.push(ops[i++]);
+			continue;
+		}
+		let d = 0, ad = 0;
+		while (i < ops.length && ops[i].kind !== 'same') (ops[i].kind === 'del' ? (d += ops[i].n) : (ad += ops[i].n)), i++;
+		if (d) out.push({ kind: 'del', n: d });
+		if (ad) out.push({ kind: 'add', n: ad });
+	}
+	return out;
+}
+
+/** b 가 오름차순인 가장 긴 부분열 (a 는 이미 오름차순인 순서로 들어오지 않으므로 a 로 정렬한 뒤) */
+function lis(pairs: [number, number][]): [number, number][] {
+	pairs.sort((x, y) => x[0] - y[0]);
+	const tails: number[] = [];
+	const prev: number[] = new Array(pairs.length);
+	for (let k = 0; k < pairs.length; k++) {
+		const v = pairs[k][1];
+		let lo = 0, hi = tails.length;
+		while (lo < hi) {
+			const m = (lo + hi) >> 1;
+			if (pairs[tails[m]][1] < v) lo = m + 1;
+			else hi = m;
+		}
+		prev[k] = lo ? tails[lo - 1] : -1;
+		tails[lo] = k;
+	}
+	const out: [number, number][] = [];
+	for (let k = tails.length ? tails[tails.length - 1] : -1; k >= 0; k = prev[k]) out.push(pairs[k]);
+	return out.reverse();
+}
+
+function lineChanges(a: string, b: string): { count: number; value: string; added?: boolean; removed?: boolean }[] {
+	return lineOps(lineTokens(a), lineTokens(b)).map((o) => ({ count: o.n, value: '', added: o.kind === 'add', removed: o.kind === 'del' }));
 }
 
 export function textDiff(a: string, b: string, opts: TextDiffOptions) {
@@ -44,7 +167,7 @@ export function textDiff(a: string, b: string, opts: TextDiffOptions) {
 	};
 	const normalize = (lines: string[], src: string) =>
 		opts.ignoreWhitespace || opts.ignoreCase ? lines.map(norm).join('\n') + (src.endsWith('\n') ? '\n' : '') : src;
-	const changes = diffLines(normalize(aLines, na), normalize(bLines, nb));
+	const changes = lineChanges(normalize(aLines, na), normalize(bLines, nb));
 
 	const rows: Row[] = [];
 	let ai = 0;
@@ -122,7 +245,45 @@ export function foldRows(rows: Row[], context = 3): Block[] {
 }
 
 export function unifiedPatch(a: string, b: string, nameA = 'a', nameB = 'b', context = 3): string {
-	return createTwoFilesPatch(nameA, nameB, a, b, undefined, undefined, { context });
+	return createTwoFilesPatch(nameA, nameB, a, b, undefined, undefined, { context, maxEditLength: 1000, timeout: 300 }) ?? ownPatch(a, b, nameA, nameB, context);
+}
+
+/** jsdiff 가 시간 안에 못 끝낸 큰 비교: lineOps 결과로 같은 꼴(GNU diff -u)의 패치를 만든다 */
+export function ownPatch(a: string, b: string, nameA: string, nameB: string, context: number): string {
+	const A = lineTokens(a), B = lineTokens(b);
+	const ops = lineOps(A, B);
+	// 줄마다 [종류, 옛 번호, 새 번호]
+	const rows: ['same' | 'del' | 'add', number, number][] = [];
+	let i = 0, j = 0;
+	for (const o of ops) for (let k = 0; k < o.n; k++) rows.push([o.kind, o.kind === 'add' ? -1 : i++, o.kind === 'del' ? -1 : j++]);
+	const out = ['===================================================================', `--- ${nameA}`, `+++ ${nameB}`];
+	const line = (t: string, s: string) => (s.endsWith('\n') ? t + s.slice(0, -1) : t + s + '\n\\ No newline at end of file');
+	let r = 0;
+	while (r < rows.length) {
+		while (r < rows.length && rows[r][0] === 'same') r++;
+		if (r >= rows.length) break;
+		const start = Math.max(0, r - context);
+		let end = r;
+		// 바뀐 줄 사이의 같은 줄이 context*2 이하면 한 hunk
+		for (;;) {
+			while (end < rows.length && rows[end][0] !== 'same') end++;
+			let s = end;
+			while (s < rows.length && rows[s][0] === 'same') s++;
+			if (s < rows.length && s - end <= context * 2) end = s;
+			else {
+				end = Math.min(rows.length, end + context);
+				break;
+			}
+		}
+		const h = rows.slice(start, end);
+		const oldLines = h.filter((x) => x[0] !== 'add').length, newLines = h.filter((x) => x[0] !== 'del').length;
+		const o0 = h.find((x) => x[1] >= 0)?.[1], n0 = h.find((x) => x[2] >= 0)?.[2];
+		const os = oldLines ? o0! + 1 : (rows.slice(0, start).filter((x) => x[0] !== 'add').length), ns = newLines ? n0! + 1 : (rows.slice(0, start).filter((x) => x[0] !== 'del').length);
+		out.push(`@@ -${os},${oldLines} +${ns},${newLines} @@`);
+		for (const [k, oi, ni] of h) out.push(k === 'same' ? line(' ', A[oi]) : k === 'del' ? line('-', A[oi]) : line('+', B[ni]));
+		r = end;
+	}
+	return out.join('\n') + '\n';
 }
 
 /**
@@ -246,8 +407,24 @@ export function jsonDiff(a: Json, b: Json, ignoreArrayOrder = false): JsonChange
 
 export function parseJson(s: string): { ok: true; value: Json } | { ok: false; error: string } {
 	try {
-		return { ok: true, value: JSON.parse(s) };
+		const value = JSON.parse(s) as Json;
+		// 정규화·비교가 재귀라 너무 깊으면 호출 스택을 넘는다 (json.ts 와 같은 한도)
+		const d = maxDepth(value);
+		if (d > 1000) return { ok: false, error: `중첩이 너무 깊습니다 (${d}단계, 1000단계까지)` };
+		return { ok: true, value };
 	} catch (e) {
 		return { ok: false, error: (e as Error).message };
 	}
+}
+
+function maxDepth(v: Json): number {
+	// {·[ 겹 수 (Jackson 의 nesting depth 와 같게: [] 는 1)
+	let max = 0;
+	const stack: [Json, number][] = [[v, v && typeof v === 'object' ? 1 : 0]];
+	while (stack.length) {
+		const [x, d] = stack.pop()!;
+		if (d > max) max = d;
+		if (x && typeof x === 'object') for (const c of Object.values(x)) if (c && typeof c === 'object') stack.push([c, d + 1]);
+	}
+	return max;
 }
