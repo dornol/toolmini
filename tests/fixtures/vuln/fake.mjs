@@ -71,6 +71,20 @@ export const VULNS = [
   },
 ];
 
+// CVE 원본 기록: 패키지 없이(GIT 범위뿐) 설명·CVSS·별칭·배포판 공지만 (OSV 의 CVE-… 기록과 같은 꼴)
+export const CVE_RECORDS = [
+  {
+    id: "CVE-2099-1001",
+    aliases: ["GHSA-0001-aaaa-0001", "BIT-tomcat-2099-1001"],
+    related: ["SUSE-SU-2099:0001-1", "ALSA-2099:0002"],
+    details: "Synthetic Tomcat partial PUT issue.\n\nSecond paragraph with more detail.",
+    published: "2099-01-01T00:00:00Z",
+    severity: [{ type: "CVSS_V3", score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H" }],
+    affected: [{ ranges: [{ type: "GIT", repo: "https://example.com/tomcat.git", events: [{ introduced: "0" }] }] }],
+    references: [{ type: "ADVISORY", url: "https://example.com/security/2099-1001" }],
+  },
+];
+
 export const KEV = {
   title: "synthetic",
   count: 1,
@@ -114,6 +128,11 @@ export function answer(url, body, log = []) {
     const q = JSON.parse(body);
     const { part, next } = page(VULNS.filter((v) => matches(v, q.package)), q.page_token);
     return { status: 200, body: { vulns: part, ...(next ? { next_page_token: next } : {}) } };
+  }
+  if (u.host === "api.osv.dev" && u.pathname.startsWith("/v1/vulns/")) {
+    const id = decodeURIComponent(u.pathname.slice("/v1/vulns/".length));
+    const v = [...CVE_RECORDS, ...VULNS].find((x) => x.id === id);
+    return v ? { status: 200, body: v } : { status: 404, body: { code: 5, message: "Bug not found." } };
   }
   if (u.host === "raw.githubusercontent.com" && u.pathname.endsWith("/known_exploited_vulnerabilities.json")) return { status: 200, body: KEV };
   if (u.host === "api.first.org") {

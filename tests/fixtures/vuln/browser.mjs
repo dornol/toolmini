@@ -7,6 +7,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import * as pw from "playwright";
+import { zipSync, strToU8 } from "fflate";
 import { answer, NOW } from "./fake.mjs";
 
 const [root, outDir, which] = process.argv.slice(2);
@@ -27,6 +28,26 @@ const TREE = [
   "+--- org.apache.tomcat.embed:tomcat-embed-core:9.0.80",
   "\\--- com.example:util:1.0.0",
 ].join("\n");
+
+// 버전이 적힌 의존성 하나와 버전 없는 것(부모가 정함) 하나
+const POM = `<project>
+  <modelVersion>4.0.0</modelVersion>
+  <artifactId>app</artifactId>
+  <dependencies>
+    <dependency><groupId>org.apache.tomcat.embed</groupId><artifactId>tomcat-embed-core</artifactId><version>9.0.80</version></dependency>
+    <dependency><groupId>org.example</groupId><artifactId>managed</artifactId></dependency>
+  </dependencies>
+</project>`;
+// WEB-INF/lib 에 pom.properties 가 든 jar 하나(group 을 앎)와 없는 jar 하나 (class 는 Java 8 머리만)
+const CLS = new Uint8Array([0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 52]);
+const WAR = zipSync({
+  "WEB-INF/lib/tomcat-embed-core-9.0.80.jar": zipSync({
+    "META-INF/maven/org.apache.tomcat.embed/tomcat-embed-core/pom.properties": strToU8("groupId=org.apache.tomcat.embed\nartifactId=tomcat-embed-core\nversion=9.0.80\n"),
+    "org/apache/catalina/Server.class": CLS,
+  }),
+  "WEB-INF/lib/plain-1.0.jar": zipSync({ "a/B.class": CLS }),
+  "WEB-INF/classes/app/Main.class": CLS,
+});
 
 const browser = await pw[which].launch();
 
@@ -72,7 +93,14 @@ async function read(page) {
       rows: [...s.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map(t)),
       kev: [...s.querySelectorAll(".badge")].filter((b) => /실제 공격 중/.test(b.textContent)).length,
     }));
+    const ids = [...document.querySelectorAll("main section[id^=id-]")].map((s) => ({
+      title: t(s.querySelector("h2")),
+      badges: [...s.querySelectorAll(".badge")].map(t),
+      text: [...s.querySelectorAll("p")].map(t).filter(Boolean),
+      rows: [...s.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map(t)),
+    }));
     return {
+      ids,
       summary: t(document.querySelector("#sum-h")),
       table: [...document.querySelectorAll("#vuln-summary tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map(t)),
       clean: t([...document.querySelectorAll("main p")].find((p) => p.textContent.startsWith("알려진 취약점 없음"))),
@@ -104,6 +132,30 @@ async function fake() {
   await page.waitForURL(/\/vuln\/?$/);
   out.handoff = await read(page);
   out.handoffInput = await page.getByLabel("검사할 제품·라이브러리와 버전").inputValue();
+  // CVE 번호 찾아보기 (하나는 없는 번호)
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill("CVE-2099-1001\ncve-2099-0404");
+  out.idParsed = (await page.locator("[aria-live=polite]").first().textContent()).trim();
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => document.querySelectorAll("main section[id^=id-]").length === 2, null, { timeout: 60000 });
+  out.lookup = await read(page);
+  // pom.xml
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill(POM);
+  out.pomParsed = (await page.locator("[aria-live=polite]").first().textContent()).trim();
+  out.pomErrors = await page.locator("ul[aria-label='읽지 못한 줄'] li").allTextContents();
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => /1개 중 1개/.test(document.querySelector("#sum-h")?.textContent ?? ""), null, { timeout: 60000 });
+  out.pom = await read(page);
+  // JAR 분석에서 넘어오기: pom.properties 가 있는 jar 만
+  await page.goto(`${base}/jar`);
+  await hydrated(page);
+  await page.locator("input[type=file]").first().setInputFiles({ name: "app.war", mimeType: "application/java-archive", buffer: Buffer.from(WAR) });
+  const jarBtn = page.getByRole("button", { name: /취약점 전체 검사/ });
+  await jarBtn.waitFor({ timeout: 30000 });
+  out.jarButton = (await jarBtn.textContent()).trim();
+  await jarBtn.click();
+  await page.waitForURL(/\/vuln\/?$/);
+  out.jar = await read(page);
+  out.jarInput = await page.getByLabel("검사할 제품·라이브러리와 버전").inputValue();
   out.requests = [...new Set(log)].sort();
   out.errors = errors;
   await ctx.close();
@@ -114,13 +166,14 @@ async function live() {
   const { ctx, page, log, errors } = await context("live");
   await page.goto(`${base}/vuln`);
   await hydrated(page);
-  await page.getByLabel("검사할 제품·라이브러리와 버전").fill("tomcat 9.0.80\nnpm:lodash@4.17.20");
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill("tomcat 9.0.80\nnpm:lodash@4.17.20\nCVE-2021-44228");
   await page.getByRole("button", { name: "검사", exact: true }).click();
   const r = await read(page);
   const out = {
     summary: r.summary,
     notes: r.notes,
     sections: r.sections.map((s) => ({ title: s.title, first: s.advice[0], advice: s.advice.length, rows: s.rows.length, kev: s.kev })),
+    ids: r.ids.map((x) => ({ title: x.title, badges: x.badges, summary: x.text[0], packages: x.rows.map((row) => row[1]) })),
     hosts: [...new Set(log)].sort(),
     errors,
   };

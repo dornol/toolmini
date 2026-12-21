@@ -72,7 +72,7 @@ it('입력: 못 읽는 줄은 줄 번호와 이유, 빈 줄·주석은 건너뜀
 	);
 	assert.match(p.errors[0].error, /모르는 이름/);
 	assert.match(p.errors[1].error, /버전을 찾지 못했습니다/);
-	assert.deepEqual(V.parseInput('  \n'), { targets: [], errors: [], kind: 'lines' });
+	assert.deepEqual(V.parseInput('  \n'), { targets: [], errors: [], kind: 'lines', ids: [] });
 });
 
 it('입력: gradle dependencies 트리는 모든 구성을 합쳐 실제 쓰는 버전으로, 프로젝트는 빼고', () => {
@@ -264,7 +264,8 @@ it('결과 글·의존성 화면에서 넘길 줄·OSV 링크', async () => {
 	// 예시는 모두 읽힌다
 	const s = V.parseInput(V.SAMPLE);
 	assert.equal(s.errors.length, 0);
-	assert.equal(s.targets.length, V.SAMPLE.split('\n').length);
+	assert.equal(s.targets.length + s.ids.length, V.SAMPLE.split('\n').length);
+	assert.deepEqual(s.ids, ['CVE-2021-44228']);
 });
 
 it('제품 이름이 겹치지 않는다 (한 이름은 한 제품)', () => {

@@ -7,6 +7,10 @@
 	import { isZip } from '#lib/zip.js';
 	import { javaOfMajor, isLts } from '#lib/javaver.js';
 	import { formatBytes } from '#lib/utils.js';
+	import { resolve } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { sendTo } from '#lib/handoff.js';
+	import ShieldAlert from '@lucide/svelte/icons/shield-alert';
 
 	let fileName = $state('');
 	let report = $state<Report | null>(null);
@@ -40,6 +44,11 @@
 	}
 
 	const runMajor = $derived(runJava ? runJava + 44 : null);
+	// group·버전을 아는 라이브러리(pom.properties 가 든 것)만 취약점 검사로 넘긴다
+	const coords = $derived(report ? [...new Set(report.libs.filter((l) => l.group && l.artifact && l.version && /^\d/.test(l.version)).map((l) => `${l.group}:${l.artifact}:${l.version}`))] : []);
+	function checkVulns() {
+		if (coords.length && sendTo('vuln', coords.join('\n'), 'run')) goto(resolve('/vuln'));
+	}
 	const libs = $derived.by(() => {
 		if (!report) return [];
 		const ls = [...report.libs];
@@ -155,6 +164,9 @@
 			<div class="card-body gap-2">
 				<div class="flex flex-wrap items-center gap-2">
 					<h2 id="lib-h" class="font-semibold">라이브러리 {r.libs.length}개</h2>
+					{#if coords.length}
+						<button class="btn btn-xs btn-soft" onclick={checkVulns} title="group·버전을 아는 {coords.length}개의 이름·버전을 공개 취약점 DB(OSV)에 묻습니다{coords.length < r.libs.length ? ` (pom.properties 가 없는 ${r.libs.length - coords.length}개는 빠짐)` : ''}"><ShieldAlert class="size-3.5" aria-hidden="true" />취약점 전체 검사 ({coords.length})</button>
+					{/if}
 					<div class="join ml-auto" role="group" aria-label="정렬">
 						<button class="btn btn-xs join-item {sort === 'name' ? 'btn-active' : ''}" onclick={() => (sort = 'name')}>이름</button>
 						<button class="btn btn-xs join-item {sort === 'size' ? 'btn-active' : ''}" onclick={() => (sort = 'size')}>크기</button>

@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 296,
+     "js": 299,
      "css": 182,
      "wasm": 0
     },
     "packages": {
-     "src": 134,
+     "src": 137,
      "svelte": 60,
      "@lucide/svelte": 54,
      "@sveltejs/kit": 35
@@ -45,7 +45,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "c0ddfb9cd043b947"
+     "hash": "49d2bdfde84d6dd0"
     }
    ]
   },
@@ -348,7 +348,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 164,
+     "src": 165,
      "@lucide/svelte": 70,
      "svelte": 60,
      "@sveltejs/kit": 35
@@ -549,7 +549,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 103,
+     "src": 104,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -829,7 +829,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 109,
+     "src": 110,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -881,7 +881,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 210,
+     "src": 211,
      "svelte": 60,
      "@noble/curves": 59,
      "@lucide/svelte": 56,
@@ -1133,7 +1133,7 @@
    },
    "weight": {
     "kb": {
-     "js": 331,
+     "js": 332,
      "css": 182,
      "wasm": 0
     },
@@ -1260,7 +1260,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 88,
+     "src": 89,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -1662,7 +1662,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 96,
+     "src": 97,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -1781,7 +1781,7 @@
    },
    "weight": {
     "kb": {
-     "js": 293,
+     "js": 294,
      "css": 182,
      "wasm": 0
     },
@@ -1829,7 +1829,7 @@
    },
    "weight": {
     "kb": {
-     "js": 268,
+     "js": 269,
      "css": 182,
      "wasm": 0
     },
@@ -1882,7 +1882,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 164,
+     "src": 165,
      "@lucide/svelte": 70,
      "svelte": 60,
      "@sveltejs/kit": 35
@@ -1930,7 +1930,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 164,
+     "src": 165,
      "@lucide/svelte": 70,
      "svelte": 60,
      "@sveltejs/kit": 35
@@ -2033,12 +2033,12 @@
    },
    "weight": {
     "kb": {
-     "js": 279,
+     "js": 280,
      "css": 182,
      "wasm": 0
     },
     "packages": {
-     "src": 119,
+     "src": 120,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -2549,9 +2549,9 @@
      "wasm": 0
     },
     "packages": {
-     "src": 80,
+     "src": 81,
      "svelte": 60,
-     "@lucide/svelte": 56,
+     "@lucide/svelte": 57,
      "@sveltejs/kit": 35
     }
    },
@@ -2597,7 +2597,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 94,
+     "src": 95,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -2884,7 +2884,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 115,
+     "src": 116,
      "svelte": 60,
      "@lucide/svelte": 53,
      "@sveltejs/kit": 35
@@ -3138,7 +3138,7 @@
    },
    "weight": {
     "kb": {
-     "js": 408,
+     "js": 409,
      "css": 182,
      "wasm": 0
     },
@@ -3201,7 +3201,7 @@
      "src": 79,
      "svelte": 60,
      "culori": 55,
-     "@lucide/svelte": 53,
+     "@lucide/svelte": 54,
      "fflate": 38,
      "@sveltejs/kit": 35,
      "html-entities": 25
@@ -3354,7 +3354,7 @@
    },
    "weight": {
     "kb": {
-     "js": 281,
+     "js": 282,
      "css": 182,
      "wasm": 0
     },
@@ -3802,12 +3802,12 @@
    },
    "weight": {
     "kb": {
-     "js": 540,
+     "js": 541,
      "css": 183,
      "wasm": 0
     },
     "packages": {
-     "src": 327,
+     "src": 328,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35,
@@ -4468,12 +4468,12 @@
    },
    "weight": {
     "kb": {
-     "js": 278,
+     "js": 297,
      "css": 182,
      "wasm": 0
     },
     "packages": {
-     "src": 117,
+     "src": 136,
      "svelte": 60,
      "@lucide/svelte": 52,
      "@sveltejs/kit": 35
@@ -4504,7 +4504,7 @@
     },
     {
      "step": "예시",
-     "hash": "4dc6740aee7e3961"
+     "hash": "9b4154dc0b338e8f"
     },
     {
      "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",

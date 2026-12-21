@@ -12,6 +12,6 @@ trap 'rm -rf "$T"' EXIT
 cp "$HERE/browser.mjs" "$HERE/fake.mjs" "$T/"
 docker run --rm --ipc=host -v "$T":/w -v "$ROOT/build":/site:ro -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json
-  npm i -s --no-audit --no-fund playwright@1.66.1 >/dev/null 2>&1
+  npm i -s --no-audit --no-fund playwright@1.66.1 fflate@0.8.3 >/dev/null 2>&1
   for b in chromium firefox webkit; do node browser.mjs /site /out $b || echo "$b failed"; done
   chown '"$(id -u):$(id -g)"' /out/browser-*.json 2>/dev/null || true'

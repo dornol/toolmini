@@ -11,6 +11,7 @@
  */
 import { compareVersions, parse as parseTree, analyze } from './deps';
 import { parseEol, type EolInfo, type Release } from './links';
+import { fileKind, readFile, parsePurl, FILE_LABEL, type FileKind, type Entry } from './vuln-files';
 
 export type Ecosystem = 'Maven' | 'npm' | 'PyPI' | 'Go' | 'crates.io' | 'NuGet' | 'RubyGems' | 'Packagist' | 'Bitnami';
 export type Pkg = { ecosystem: Ecosystem; name: string };
@@ -375,8 +376,18 @@ export type InputError = { line: number; input: string; error: string };
 export type Parsed = {
 	targets: Target[];
 	errors: InputError[];
-	kind: 'lines' | 'tree' | 'npm-lock';
+	kind: 'lines' | 'tree' | 'npm-lock' | FileKind;
+	/** CVE·GHSA 번호 (그 취약점 자체를 찾아본다) */
+	ids: string[];
 };
+export const KIND_LABEL: Record<Parsed['kind'], string> = { lines: '', tree: '의존성 트리', 'npm-lock': 'package-lock.json', ...FILE_LABEL };
+/** CVE-2021-44228 · GHSA-jfh8-c2jp-5v3q (대소문자 무시, 정규형으로) */
+export function idOf(s: string): string | null {
+	const t = s.trim();
+	if (/^CVE-\d{4}-\d{4,}$/i.test(t)) return t.toUpperCase();
+	if (/^GHSA(-[23456789cfghjmpqrvwx]{4}){3}$/i.test(t)) return 'GHSA' + t.slice(4).toLowerCase();
+	return null;
+}
 
 const ECO: Record<string, Ecosystem> = {
 	maven: 'Maven',
@@ -437,13 +448,20 @@ function pkgTarget(ecosystem: Ecosystem, name: string, version: string, line: nu
 }
 
 /** 한 줄: "tomcat 9.0.80", "톰캣 버전: 9.0.80", "g:a:v", "g:a v", "npm:lodash@4.17.20", "lodash@4.17.20", "requests==2.25.0", "pypi requests 2.25.0" */
-export function parseLine(raw: string, line = 1): Target | InputError | null {
+export function parseLine(raw: string, line = 1): Target | InputError | { id: string } | null {
 	const s = raw
 		.replace(/\s#.*$|^#.*$/, '')
 		.replace(/^\s*[-*•]\s+/, '')
 		.trim();
 	if (!s) return null;
 	const err = (error: string): InputError => ({ line, input: s, error });
+	const id = idOf(s);
+	if (id) return { id };
+	// purl: pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@9.0.80
+	if (/^pkg:/i.test(s)) {
+		const p = parsePurl(s);
+		return p ? pkgTarget(p.eco, p.name, p.version, line) : err('읽지 못한 purl 입니다 (maven·npm·pypi·golang·cargo·nuget·gem·composer, 버전 포함)');
+	}
 
 	// 생태계를 앞에 붙인 것: npm:lodash@1.0 · pypi requests 2.0 · maven g:a:v
 	const eco = /^([a-z.]+)\s*[:\s]\s*(.+)$/i.exec(s);
@@ -511,16 +529,19 @@ function npmLock(json: unknown): Target[] | null {
 	return [...seen.values()];
 }
 
-/** 넣은 글을 검사 대상 목록으로: 의존성 트리, package-lock.json, 아니면 한 줄에 하나 */
+/** 넣은 글을 검사 대상 목록으로: 의존성 트리, lock·빌드 파일·SBOM, 아니면 한 줄에 하나 (제품·패키지·purl·CVE 번호) */
 export function parseInput(text: string): Parsed {
 	const t = text.trim();
-	if (!t) return { targets: [], errors: [], kind: 'lines' };
+	const empty: Parsed = { targets: [], errors: [], kind: 'lines', ids: [] };
+	if (!t) return empty;
+	let json: unknown;
 	if (t.startsWith('{')) {
 		try {
-			const lock = npmLock(JSON.parse(t));
-			if (lock) return { targets: lock, errors: [], kind: 'npm-lock' };
+			json = JSON.parse(t);
+			const lock = npmLock(json);
+			if (lock) return { ...empty, targets: lock, kind: 'npm-lock' };
 		} catch {
-			/* JSON 이 아니면 줄로 */
+			/* JSON 이 아니면 아래로 */
 		}
 	}
 	if (/^[\s|]*[+\\]--- |\[INFO\] [+\\|]- |^[+\\|]- /m.test(t)) {
@@ -534,23 +555,39 @@ export function parseInput(text: string): Parsed {
 					const k = `${l.key}:${l.version}`;
 					if (!seen.has(k)) seen.set(k, pkgTarget('Maven', l.key, l.version, 0));
 				}
-			return { targets: [...seen.values()], errors: [], kind: 'tree' };
+			return { ...empty, targets: [...seen.values()], kind: 'tree' };
 		}
 	}
 	const targets: Target[] = [];
 	const errors: InputError[] = [];
+	const ids: string[] = [];
 	const seen = new Set<string>();
-	t.split(/\r?\n/).forEach((l, i) => {
-		const r = parseLine(l, i + 1);
-		if (!r) return;
-		if ('error' in r) return errors.push(r);
+	const push = (r: Target) => {
 		const k = `${r.label}@${r.version}`;
 		if (!seen.has(k)) {
 			seen.add(k);
 			targets.push(r);
 		}
+	};
+	const kind = fileKind(t, json);
+	if (kind) {
+		for (const e of readFile(kind, t, json) as Entry[]) {
+			if ('error' in e) errors.push(e);
+			else if ('product' in e) {
+				const p = PRODUCTS.find((x) => x.id === e.product);
+				if (p) push(productTarget(p, e.version, e.line));
+			} else push(pkgTarget(e.eco, e.name, e.version, e.line));
+		}
+		return { targets, errors, kind, ids };
+	}
+	t.split(/\r?\n/).forEach((l, i) => {
+		const r = parseLine(l, i + 1);
+		if (!r) return;
+		if ('error' in r) return errors.push(r);
+		if ('id' in r) return void (ids.includes(r.id) || ids.push(r.id));
+		push(r);
 	});
-	return { targets, errors, kind: 'lines' };
+	return { targets, errors, kind: 'lines', ids };
 }
 
 // ── OSV 자료 ──
@@ -1118,7 +1155,8 @@ export const SAMPLE = [
 	'com.fasterxml.jackson.core:jackson-databind:2.13.0',
 	'nginx 1.24.0',
 	'npm:lodash@4.17.20',
-	'pypi:requests==2.25.0'
+	'pypi:requests==2.25.0',
+	'CVE-2021-44228'
 ].join('\n');
 
 /** 요약 표의 「올릴 버전」: 같은 계열 최신(고칠 것이 있을 때) → 같은 계열에서 고친 버전 → 새 계열에서만 고친 버전 */
@@ -1151,3 +1189,157 @@ export function libLines(libs: Iterable<{ key: string; version: string }>): stri
 }
 
 export const osvLink = (id: string) => `https://osv.dev/vulnerability/${encodeURIComponent(id)}`;
+
+// ── CVE·GHSA 번호로 찾아보기 ──
+
+export type AffectedPkg = {
+	ecosystem: string;
+	name: string;
+	/** 사람이 읽는 범위: "2.0-beta9 이상 2.15.0 미만" */
+	ranges: { text: string; fixed?: string }[];
+};
+export type IdReport = {
+	id: string;
+	cve?: string;
+	/** 찾은 기록들 (CVE·GHSA·BIT …) */
+	ids: string[];
+	found: boolean;
+	summary: string;
+	details: string;
+	severity: Severity;
+	score?: number;
+	published?: string;
+	cwe: string[];
+	packages: AffectedPkg[];
+	/** 배포판 공지 (SUSE·Alma·Ubuntu …) 수 */
+	related: number;
+	refs: { label: string; url: string }[];
+	kev?: KevEntry;
+	epss?: { score: number; percentile: number };
+};
+
+/** OSV 범위 사건 → 읽는 글 (계열마다 하나) */
+export function rangeText(events: OsvEvent[]): { text: string; fixed?: string }[] {
+	const out: { text: string; fixed?: string }[] = [];
+	let from: string | null = null;
+	for (const e of events) {
+		if (e.introduced != null) from = e.introduced;
+		else if (e.fixed != null) {
+			out.push({ text: `${from == null || from === '0' ? '' : `${from} 이상 `}${e.fixed} 미만`, fixed: e.fixed });
+			from = null;
+		} else if (e.last_affected != null) {
+			out.push({ text: `${from == null || from === '0' ? '' : `${from} 이상 `}${e.last_affected} 까지 (고친 버전 없음)` });
+			from = null;
+		}
+	}
+	if (from != null) out.push({ text: from === '0' ? '모든 버전 (고친 버전 없음)' : `${from} 이상 (고친 버전 없음)` });
+	return out;
+}
+
+const firstPara = (s: string) =>
+	s
+		.replace(/^#+\s.*$/gm, '')
+		.replace(/[*_`]/g, '')
+		.split(/\n\s*\n/)
+		.map((x) => x.replace(/\s+/g, ' ').trim())
+		.find((x) => x.length > 20) ?? '';
+
+/** 여러 기록(CVE 원본·GitHub·Bitnami)을 하나로: 패키지·범위는 모두 모으고, 요약·등급은 GitHub 것을 먼저 */
+export function mergeRecords(id: string, records: OsvVuln[]): IdReport {
+	const gh = records.find((r) => r.id.startsWith('GHSA-'));
+	const cveRec = records.find((r) => r.id.startsWith('CVE-'));
+	const cve = [id, ...records.flatMap((r) => [r.id, ...(r.aliases ?? [])])].find((x) => /^CVE-\d+-\d+$/.test(x));
+	const sev = [gh, cveRec, ...records]
+		.filter(Boolean)
+		.map((r) => severityOf(r!))
+		.find((x) => x.level !== 'unknown') ?? { level: 'unknown' as Severity };
+	const score = records.map((r) => severityOf(r).score).find((x) => x != null);
+	const pkgs = new Map<string, AffectedPkg>();
+	for (const r of records)
+		for (const a of r.affected ?? []) {
+			if (!a.package) continue;
+			const k = `${a.package.ecosystem}:${a.package.name}`;
+			const p = pkgs.get(k) ?? { ecosystem: a.package.ecosystem, name: a.package.name, ranges: [] };
+			for (const rg of a.ranges ?? []) {
+				if (rg.type === 'GIT') continue;
+				for (const x of rangeText(rg.events)) if (!p.ranges.some((y) => y.text === x.text)) p.ranges.push(x);
+			}
+			if (!p.ranges.length && a.versions?.length) p.ranges.push({ text: `${a.versions.length}개 버전 (${a.versions.slice(0, 3).join(', ')}${a.versions.length > 3 ? ' …' : ''})` });
+			pkgs.set(k, p);
+		}
+	const refs: IdReport['refs'] = [];
+	for (const r of [gh, cveRec].filter(Boolean)) refs.push({ label: r!.id, url: osvLink(r!.id) });
+	const adv = records.flatMap((r) => r.references ?? []).find((x) => x.type === 'ADVISORY' && !/osv\.dev|github\.com\/advisories/.test(x.url));
+	if (adv) refs.push({ label: '공지', url: adv.url });
+	const published = records
+		.map((r) => r.published?.slice(0, 10))
+		.filter(Boolean)
+		.sort()[0];
+	return {
+		id,
+		cve,
+		ids: records.map((r) => r.id),
+		found: records.length > 0,
+		summary: (gh?.summary || cveRec?.summary || records.find((r) => r.summary)?.summary || '').trim(),
+		details: firstPara(cveRec?.details || gh?.details || records.find((r) => r.details)?.details || ''),
+		severity: sev.level,
+		score,
+		published,
+		cwe: [...new Set(records.flatMap((r) => r.database_specific?.cwe_ids ?? []))],
+		// Maven·npm 같은 패키지 먼저, Bitnami(서버 배포판)는 뒤로
+		packages: [...pkgs.values()].map((p) => ({ ...p, ranges: [...p.ranges].sort((x, y) => (x.fixed && y.fixed ? cmp(x.fixed, y.fixed) : +!x.fixed - +!y.fixed)) })).sort((a, b) => +(a.ecosystem === 'Bitnami') - +(b.ecosystem === 'Bitnami') || +!BY_MAVEN.has(a.name) - +!BY_MAVEN.has(b.name) || a.ecosystem.localeCompare(b.ecosystem) || a.name.localeCompare(b.name)),
+		related: new Set(records.flatMap((r) => (r as OsvVuln & { related?: string[] }).related ?? [])).size,
+		refs
+	};
+}
+
+/** 번호마다: 그 기록과 별칭(GHSA·BIT …) 기록을 받아 합치고 KEV·EPSS 를 붙인다. 없는 번호는 found: false */
+export async function lookup(f: Fetch, ids: string[], opt: { onProgress?: (text: string) => void; now?: number } = {}): Promise<{ reports: IdReport[]; notes: string[] }> {
+	const notes: string[] = [];
+	const say = opt.onProgress ?? (() => {});
+	const get = async (id: string): Promise<OsvVuln | null> => {
+		let res: Response;
+		try {
+			res = await f(OSV + 'vulns/' + encodeURIComponent(id));
+		} catch {
+			throw new Error('네트워크 오류로 OSV 에 연결하지 못했습니다');
+		}
+		if (res.status === 404) return null;
+		if (!res.ok) throw new Error(`OSV 응답 ${res.status}`);
+		return (await res.json()) as OsvVuln;
+	};
+	const reports: IdReport[] = [];
+	for (const [i, id] of ids.entries()) {
+		say(`취약점 찾는 중 ${i + 1}/${ids.length}`);
+		const main = await get(id);
+		const records: OsvVuln[] = main ? [main] : [];
+		// 별칭 중 패키지 자료가 있는 것(GitHub·Bitnami·PyPA·Go·RustSec)만 더 받는다
+		const more = (main?.aliases ?? []).filter((a) => /^(GHSA|BIT|PYSEC|GO|RUSTSEC|CVE)-/.test(a) && a !== id).slice(0, 6);
+		for (const r of await Promise.all(more.map(get))) if (r) records.push(r);
+		reports.push(mergeRecords(id, records));
+	}
+	const cves = reports.map((r) => r.cve).filter((c): c is string => !!c);
+	if (cves.length) {
+		say('실제 공격 목록(KEV)·악용 가능성(EPSS) 받는 중');
+		const [k, e] = await Promise.allSettled([kev(f, opt.now), epss(f, cves)]);
+		if (k.status === 'fulfilled') for (const r of reports) r.kev = r.cve ? k.value.get(r.cve) : undefined;
+		else notes.push(`실제 공격 목록(CISA KEV)을 받지 못했습니다: ${(k.reason as Error).message}`);
+		if (e.status === 'fulfilled') for (const r of reports) r.epss = r.cve ? e.value.get(r.cve) : undefined;
+		else notes.push(`악용 가능성(EPSS)을 받지 못했습니다: ${(e.reason as Error).message}`);
+	}
+	return { reports, notes };
+}
+
+export function idText(reports: IdReport[]): string {
+	const out: string[] = [];
+	for (const r of reports) {
+		if (!r.found) {
+			out.push(`## ${r.id}: 찾지 못함`, '');
+			continue;
+		}
+		out.push(`## ${r.cve ?? r.id} [${SEVERITY_LABEL[r.severity]}${r.score != null ? ' ' + r.score : ''}${r.kev ? ' · KEV' : ''}] ${r.summary}`);
+		for (const p of r.packages) out.push(`- ${p.ecosystem} ${p.name}: ${p.ranges.map((x) => x.text).join(' / ') || '범위 정보 없음'}`);
+		out.push('');
+	}
+	return out.join('\n').trim() + '\n';
+}

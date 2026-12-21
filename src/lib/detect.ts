@@ -286,6 +286,7 @@ const RULES: Rule[] = [
 		const m = count(lines, /^(\[INFO\] )?([|+\\ ] {2})*[+\\]- [\w.-]+:[\w.-]+:[\w-]+:/, 2000);
 		if (g >= 2) add({ slug: 'deps', score: 95, reason: `gradle dependencies 트리 (${g}줄)` });
 		else if (m >= 2) add({ slug: 'deps', score: 95, reason: `mvn dependency:tree (${m}줄)` });
+		if (g >= 2 || m >= 2) add({ slug: 'vuln', score: 70, reason: '트리의 라이브러리 버전에 걸린 취약점(CVE) 검사' });
 		else if (/^\s*(\w+Classpath|compileClasspath|runtimeClasspath) - /m.test(t)) add({ slug: 'deps', score: 70, reason: 'Gradle 구성 이름' });
 	},
 	({ lines }, add) => {
@@ -461,6 +462,31 @@ const RULES: Rule[] = [
 		const tables = s.match(/\bcreate\s+table\s+(if\s+not\s+exists\s+)?[\w."`[\]]+\s*\(/gi)?.length ?? 0;
 		if (tables) add({ slug: 'codegen', target: 'ddl', score: 87, reason: `CREATE TABLE ${tables}개 (JPA Entity 로)`, note: 'DDL 탭' });
 		if (tables >= 2 && /\breferences\b/i.test(s)) add({ slug: 'codegen', target: 'erd', score: 84, reason: `외래 키가 있는 테이블 ${tables}개 (ERD 그림)`, note: 'ERD 탭' });
+	},
+	// 취약점 검사 (vuln.ts·vuln-files.ts 의 판정을 가볍게 흉내: 홈 번들에 싣지 않으려고)
+	({ t, lines, jsonOk, json }, add) => {
+		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 300);
+		const ids = t.match(/\b(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})\b/gi) ?? [];
+		if (ids.length && ne.length && ne.every((l) => /^(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})[\s,]*$/i.test(l))) add({ slug: 'vuln', score: 94, reason: `취약점 번호 ${new Set(ids.map((x) => x.toUpperCase())).size}개 (걸리는 패키지·고쳐진 버전·실제 공격 여부)` });
+		else if (ids.length && t.length < 20000) add({ slug: 'vuln', score: 55, reason: `글 안의 CVE 번호 ${new Set(ids.map((x) => x.toUpperCase())).size}개 찾아보기 (한 줄에 하나씩 넣기)` });
+		if (jsonOk && json && typeof json === 'object') {
+			const j = json as Record<string, unknown>;
+			if ('lockfileVersion' in j && ('packages' in j || 'dependencies' in j)) add({ slug: 'vuln', score: 92, reason: 'package-lock.json (npm 패키지 취약점 검사)' });
+			else if (j.bomFormat === 'CycloneDX' || typeof j.spdxVersion === 'string') add({ slug: 'vuln', score: 93, reason: `SBOM (${j.bomFormat === 'CycloneDX' ? 'CycloneDX' : 'SPDX'}) 의 패키지 취약점 검사` });
+		}
+		if (/^# yarn lockfile v1/m.test(t) || (/^__metadata:/m.test(t) && /^\s+version:/m.test(t))) add({ slug: 'vuln', score: 92, reason: 'yarn.lock (npm 패키지 취약점 검사)' });
+		else if (/^lockfileVersion:/m.test(t) && /^packages:/m.test(t)) add({ slug: 'vuln', score: 92, reason: 'pnpm-lock.yaml (npm 패키지 취약점 검사)' });
+		else if (/^\[\[package\]\]\s*$/m.test(t) && /^source\s*=\s*"registry\+/m.test(t)) add({ slug: 'vuln', score: 92, reason: 'Cargo.lock (Rust 크레이트 취약점 검사)' });
+		else if (count(lines, /^[\w.~/-]+\.[\w.~/-]+ v\S+ h1:\S+=\s*$/, 400) >= 2) add({ slug: 'vuln', score: 92, reason: 'go.sum (Go 모듈 취약점 검사)' });
+		else if (/^\[(libraries|versions)\]\s*$/m.test(t) && /^\[libraries\]\s*$/m.test(t)) add({ slug: 'vuln', score: 85, reason: 'Gradle 버전 카탈로그 (적힌 버전의 취약점 검사)' });
+		// pom.xml·build.gradle.kts 는 변환기·Boot 업그레이드 검사가 먼저, 취약점 검사는 그 뒤로
+		const s0 = t.trimStart();
+		if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<project[\s>]/.test(s0) && /<dependency>/.test(s0)) add({ slug: 'vuln', score: 50, reason: 'pom.xml 의존성 버전의 취약점 검사' });
+		else if (/(^|\n)\s*dependencies\s*\{/.test(s0) && /\b(implementation|api|runtimeOnly)\s*\(?\s*["'][\w.-]+:[\w.-]+:/.test(s0)) add({ slug: 'vuln', score: 48, reason: 'build.gradle 의존성 버전의 취약점 검사' });
+		// requirements.txt (== 고정), 이름 + 버전 목록 (tomcat 9.0.80)
+		if (ne.length && ne.every((l) => /^[A-Za-z0-9][\w.-]*(\[[^\]]*\])?\s*==\s*[\w.+!-]+(\s*;.*)?(\s*\\)?$|^--hash=/.test(l))) add({ slug: 'vuln', score: 85, reason: `requirements.txt 고정 버전 ${ne.length}줄 (취약점 검사)` });
+		else if (ne.length && ne.length <= 50 && ne.every((l) => /^[A-Za-z가-힣][\w가-힣 .\-/]{0,30}?(\s*버전)?\s*[:=]?\s+v?\d+(\.\d+)+[\w.+-]*$/.test(l) || /^[\w.-]+\.[\w.-]+:[\w.-]+:v?\d[\w.+-]*$/.test(l) || /^pkg:[a-z]+\/\S+@\S+$/.test(l)))
+			add({ slug: 'vuln', score: 60, reason: `이름과 버전 ${ne.length}줄 (그 버전에 걸린 취약점)` });
 	},
 	({ jsonOk, json, t }, add) => {
 		if (!jsonOk) {

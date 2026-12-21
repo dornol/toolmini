@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "c0ddfb9cd043b947"
+     "hash": "49d2bdfde84d6dd0"
     }
    ]
   },
@@ -2196,7 +2196,7 @@
     },
     {
      "step": "예시",
-     "hash": "4dc6740aee7e3961"
+     "hash": "9b4154dc0b338e8f"
     },
     {
      "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
