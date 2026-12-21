@@ -1,0 +1,143 @@
+{
+ "browser": "webkit 27.2",
+ "file": "doc.docx",
+ "images": [
+  {
+   "type": "png",
+   "px": {
+    "w": 12,
+    "h": 8
+   },
+   "doc": [
+    12,
+    8
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 80,
+    "h": 40
+   },
+   "doc": [
+    40,
+    20
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1732,
+    "h": 484
+   },
+   "doc": [
+    657,
+    184
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1700,
+    "h": 1256
+   },
+   "doc": [
+    657,
+    485
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 946,
+    "h": 1462
+   },
+   "doc": [
+    473,
+    731
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 473,
+    "h": 948
+   },
+   "doc": [
+    236,
+    474
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 552,
+    "h": 1136
+   },
+   "doc": [
+    276,
+    568
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 2560,
+    "h": 392
+   },
+   "doc": [
+    657,
+    101
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1160,
+    "h": 900
+   },
+   "doc": [
+    580,
+    450
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1053,
+    "h": 868
+   },
+   "doc": [
+    527,
+    434
+   ]
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 737,
+    "h": 357
+   },
+   "doc": [
+    369,
+    178
+   ]
+  }
+ ],
+ "headings": [
+  "Heading1 문서 제목",
+  "Heading2 순서도 (flowchart)",
+  "Heading2 시퀀스 (sequenceDiagram)",
+  "Heading2 ERD (erDiagram)",
+  "Heading2 클래스 (classDiagram)",
+  "Heading2 상태 (stateDiagram)",
+  "Heading2 일정 (gantt)",
+  "Heading2 파이 (pie)",
+  "Heading2 마인드맵 (mindmap)",
+  "Heading2 Git 브랜치 (gitGraph)"
+ ],
+ "missing": true,
+ "table": 1,
+ "note": "그림을 넣지 못함: img/none.png",
+ "errors": []
+}

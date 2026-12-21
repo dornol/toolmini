@@ -7,11 +7,11 @@
 	import DOMPurify from 'dompurify';
 	import DropZone from '#lib/DropZone.svelte';
 	import { docStyle } from './doc-style';
-	import { renderMermaid, MERMAID_START, EXAMPLES } from '#lib/mermaid.js';
+	import { renderMermaid, MERMAID_START, EXAMPLES, withInit } from '#lib/mermaid.js';
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
 	import { saveFile } from '#lib/download.js';
-	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, rewriteImages, toDataUrl, type ImageReport } from '#lib/md-images.js';
+	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, isDirect, resolveImage, rewriteImages, toDataUrl, type ImageReport } from '#lib/md-images.js';
 
 	const SAMPLE = `# 문서 제목
 
@@ -209,6 +209,50 @@ flowchart LR
 		saveFile(doc, `${filename || 'document'}.html`, 'text/html');
 	}
 
+	// ── DOCX 저장 (#lib/md-docx.ts): 누를 때만 docx 라이브러리를 불러온다 ──
+	let docxBusy = $state(false);
+	let docxNote = $state('');
+	async function downloadDocx() {
+		docxBusy = true;
+		docxNote = '';
+		try {
+			await pending;
+			const [{ markdownToDocx }, { blobToDocxImage, svgToDocxImage }] = await Promise.all([import('#lib/md-docx.js'), import('#lib/docx-image.js')]);
+			const { data, notes } = await markdownToDocx(source, {
+				title: filename.trim() || 'document',
+				pageSize,
+				margin,
+				fontSize,
+				pageNumbers,
+				// 올린 그림만 넣는다 (웹 주소 그림은 받지 않는다: 바깥으로 요청이 나가므로)
+				async image(href) {
+					if (/^data:image\//i.test(href)) return blobToDocxImage(await (await fetch(href)).blob());
+					if (isDirect(href)) return null;
+					const path = resolveImage(href, assetPaths, baseDir);
+					const f = path ? assetByPath.get(path) : undefined;
+					return f ? blobToDocxImage(f, f.name) : null;
+				},
+				// 미리보기에 그린 SVG 를 PNG 로. 글자를 HTML(foreignObject)로 그린 그림을 canvas 가 막는 브라우저면 SVG 글자로 다시 그린다
+				async mermaid(code) {
+					const hit = svgCache.get(code) ?? (await renderMermaid(code));
+					if (!('svg' in hit)) return null;
+					try {
+						return await svgToDocxImage(hit.svg);
+					} catch {
+						const plain = await renderMermaid(withInit(code, { htmlLabels: false, flowchart: { htmlLabels: false } }));
+						return 'svg' in plain ? svgToDocxImage(plain.svg) : null;
+					}
+				}
+			});
+			saveFile(data as BlobPart, `${filename.trim() || 'document'}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+			docxNote = notes.join(' · ');
+		} catch (e) {
+			docxNote = `DOCX 를 만들지 못했습니다: ${e instanceof Error ? e.message : e}`;
+		} finally {
+			docxBusy = false;
+		}
+	}
+
 	/**
 	 * md 와 그림을 함께 받는다. md 가 있으면 그 문서를 열고 그림 목록을 새로 채우고,
 	 * 그림만 오면 지금 문서의 그림 목록에 더한다 (같은 경로는 새 파일로)
@@ -270,14 +314,15 @@ flowchart LR
 	});
 </script>
 
-<h1 class="page-title">Markdown → PDF</h1>
+<h1 class="page-title">Markdown → PDF · DOCX</h1>
 <p class="page-lead">
 	작성하거나 .md 파일을 올린 뒤 <strong>PDF로 저장</strong>을 누르면 인쇄 대화상자가 열립니다. 대상을
 	<strong>「PDF로 저장」</strong>으로 고르세요. (텍스트 선택·검색이 되는 진짜 PDF)
+	<strong>DOCX 저장</strong>은 Word 문서로 내보냅니다: 제목은 Word 제목 스타일(목차·탐색 창), 목록·표·코드는 Word 서식, 그림과 다이어그램은 PNG 로 들어갑니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'doc'} class="tab" class:tab-active={tab === 'doc'} onclick={() => setTab('doc')}>문서 → PDF</button>
+	<button role="tab" aria-selected={tab === 'doc'} class="tab" class:tab-active={tab === 'doc'} onclick={() => setTab('doc')}>문서 → PDF · DOCX</button>
 	<button role="tab" aria-selected={tab === 'mermaid'} class="tab" class:tab-active={tab === 'mermaid'} onclick={() => setTab('mermaid')}>Mermaid 편집기</button>
 </div>
 
@@ -318,6 +363,9 @@ flowchart LR
 				<span class="badge badge-ghost badge-sm mermaid-status">다이어그램 {diagramStatus.total}개</span>
 			{/if}
 			<button class="btn btn-sm" onclick={downloadHtml}>HTML 저장</button>
+			<button class="btn btn-sm" onclick={downloadDocx} disabled={docxBusy}>
+				{#if docxBusy}<span class="loading loading-spinner loading-xs"></span>{/if}DOCX 저장
+			</button>
 			<button class="btn btn-sm btn-primary" onclick={printPdf} disabled={!frameReady}>PDF로 저장</button>
 		</div>
 		<DropZone
@@ -354,6 +402,7 @@ flowchart LR
 				<span class="text-base-content/70">웹 주소 그림 {imageReport.remote}개는 그 서버에서 바로 불러옵니다</span>
 			{/if}
 			{#if note}<span class="text-base-content/70">{note}</span>{/if}
+			{#if docxNote}<span class="text-base-content/70 docx-note">{docxNote}</span>{/if}
 		</div>
 		<p class="text-base-content/70 text-xs">
 			인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.

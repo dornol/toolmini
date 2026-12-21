@@ -1,0 +1,9 @@
+표
+이름	종류	크기
+alpha	굵게	1,234
+beta	code	5
+gamma	링크	
+
+a	b
+파이프 | 글자	끝
+
