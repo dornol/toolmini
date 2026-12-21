@@ -11,7 +11,8 @@ it("모든 페이지를 세 브라우저에서 다시", () => {
   execFileSync(
     "sh",
     [new URL("../fixtures/site/make.sh", import.meta.url).pathname, out],
-    { stdio: "ignore" },
+    // 실패 원인(make.sh 가 표준 오류로 내는 빌드·브라우저 로그 끝)이 CI 로그에 보이게
+    { stdio: ["ignore", "ignore", "inherit"] },
   );
   checkSite(out, routesOf(new URL("../../", import.meta.url).pathname));
   fs.rmSync(out, { recursive: true, force: true });
