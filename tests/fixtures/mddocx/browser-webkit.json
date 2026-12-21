@@ -11,7 +11,8 @@
    "doc": [
     12,
     8
-   ]
+   ],
+   "ink": 1
   },
   {
    "type": "png",
@@ -22,7 +23,56 @@
    "doc": [
     40,
     20
-   ]
+   ],
+   "ink": 1
+  },
+  {
+   "type": "jpg",
+   "px": {
+    "w": 16,
+    "h": 10
+   },
+   "doc": [
+    16,
+    10
+   ],
+   "ink": 1
+  },
+  {
+   "type": "gif",
+   "px": {
+    "w": 1,
+    "h": 1
+   },
+   "doc": [
+    1,
+    1
+   ],
+   "ink": 1
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 10,
+    "h": 6
+   },
+   "doc": [
+    10,
+    6
+   ],
+   "ink": 1
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 12,
+    "h": 8
+   },
+   "doc": [
+    12,
+    8
+   ],
+   "ink": 1
   },
   {
    "type": "png",
@@ -33,7 +83,8 @@
    "doc": [
     657,
     184
-   ]
+   ],
+   "ink": 0.03
   },
   {
    "type": "png",
@@ -44,7 +95,8 @@
    "doc": [
     657,
     485
-   ]
+   ],
+   "ink": 0.03
   },
   {
    "type": "png",
@@ -55,7 +107,8 @@
    "doc": [
     473,
     731
-   ]
+   ],
+   "ink": 0.045
   },
   {
    "type": "png",
@@ -66,7 +119,8 @@
    "doc": [
     236,
     474
-   ]
+   ],
+   "ink": 0.078
   },
   {
    "type": "png",
@@ -77,7 +131,8 @@
    "doc": [
     276,
     568
-   ]
+   ],
+   "ink": 0.034
   },
   {
    "type": "png",
@@ -88,7 +143,8 @@
    "doc": [
     657,
     101
-   ]
+   ],
+   "ink": 0.112
   },
   {
    "type": "png",
@@ -99,7 +155,8 @@
    "doc": [
     580,
     450
-   ]
+   ],
+   "ink": 0.244
   },
   {
    "type": "png",
@@ -110,7 +167,8 @@
    "doc": [
     527,
     434
-   ]
+   ],
+   "ink": 0.159
   },
   {
    "type": "png",
@@ -121,7 +179,8 @@
    "doc": [
     369,
     178
-   ]
+   ],
+   "ink": 0.129
   }
  ],
  "headings": [
@@ -136,8 +195,217 @@
   "Heading2 마인드맵 (mindmap)",
   "Heading2 Git 브랜치 (gitGraph)"
  ],
- "missing": true,
+ "missing": [
+  "원격",
+  "없는 그림"
+ ],
  "table": 1,
- "note": "그림을 넣지 못함: img/none.png",
- "errors": []
+ "note": "그림을 넣지 못함: https://example.com/remote.png · 그림을 넣지 못함: img/none.png",
+ "taints": 0,
+ "errors": [],
+ "tainted": {
+  "file": "doc.docx",
+  "images": [
+   {
+    "type": "png",
+    "px": {
+     "w": 12,
+     "h": 8
+    },
+    "doc": [
+     12,
+     8
+    ],
+    "ink": 1
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 80,
+     "h": 40
+    },
+    "doc": [
+     40,
+     20
+    ],
+    "ink": 1
+   },
+   {
+    "type": "jpg",
+    "px": {
+     "w": 16,
+     "h": 10
+    },
+    "doc": [
+     16,
+     10
+    ],
+    "ink": 1
+   },
+   {
+    "type": "gif",
+    "px": {
+     "w": 1,
+     "h": 1
+    },
+    "doc": [
+     1,
+     1
+    ],
+    "ink": 1
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 10,
+     "h": 6
+    },
+    "doc": [
+     10,
+     6
+    ],
+    "ink": 1
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 12,
+     "h": 8
+    },
+    "doc": [
+     12,
+     8
+    ],
+    "ink": 1
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1732,
+     "h": 468
+    },
+    "doc": [
+     657,
+     178
+    ],
+    "ink": 0.03
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1700,
+     "h": 1256
+    },
+    "doc": [
+     657,
+     485
+    ],
+    "ink": 0.03
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 946,
+     "h": 1378
+    },
+    "doc": [
+     473,
+     689
+    ],
+    "ink": 0.047
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 473,
+     "h": 892
+    },
+    "doc": [
+     236,
+     446
+    ],
+    "ink": 0.082
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 556,
+     "h": 1096
+    },
+    "doc": [
+     278,
+     548
+    ],
+    "ink": 0.034
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 2560,
+     "h": 392
+    },
+    "doc": [
+     657,
+     101
+    ],
+    "ink": 0.112
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1160,
+     "h": 900
+    },
+    "doc": [
+     580,
+     450
+    ],
+    "ink": 0.244
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1028,
+     "h": 828
+    },
+    "doc": [
+     514,
+     414
+    ],
+    "ink": 0.155
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 737,
+     "h": 357
+    },
+    "doc": [
+     369,
+     178
+    ],
+    "ink": 0.129
+   }
+  ],
+  "headings": [
+   "Heading1 문서 제목",
+   "Heading2 순서도 (flowchart)",
+   "Heading2 시퀀스 (sequenceDiagram)",
+   "Heading2 ERD (erDiagram)",
+   "Heading2 클래스 (classDiagram)",
+   "Heading2 상태 (stateDiagram)",
+   "Heading2 일정 (gantt)",
+   "Heading2 파이 (pie)",
+   "Heading2 마인드맵 (mindmap)",
+   "Heading2 Git 브랜치 (gitGraph)"
+  ],
+  "missing": [
+   "원격",
+   "없는 그림"
+  ],
+  "table": 1,
+  "note": "그림을 넣지 못함: https://example.com/remote.png · 그림을 넣지 못함: img/none.png",
+  "taints": 5,
+  "errors": []
+ }
 }

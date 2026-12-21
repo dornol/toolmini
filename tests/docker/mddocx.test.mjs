@@ -16,7 +16,7 @@ it("pandoc·LibreOffice·Open XML SDK 결과가 저장본과 같다", () => {
   try {
     execFileSync("sh", [FX + "make.sh", out], { stdio: "ignore" });
     const files = fs.readdirSync(out).sort();
-    assert.equal(files.length, 4 * 6 + 3, files.join(" ")); // 경우마다 pandoc·ref·lo·notes, 그리고 lo-pages·validate·versions
+    assert.equal(files.length, 4 * 7 + 3, files.join(" ")); // 경우마다 pandoc·ref·lo·notes, 그리고 lo-pages·validate·versions
     for (const f of files)
       assert.equal(
         fs.readFileSync(path.join(out, f), "utf8"),

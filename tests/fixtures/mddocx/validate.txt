@@ -1,5 +1,6 @@
 basic.docx: 0
 code.docx: 0
+edge.docx: 0
 images.docx: 0
 lists.docx: 0
 quotes.docx: 0

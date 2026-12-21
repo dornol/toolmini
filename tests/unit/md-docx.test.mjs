@@ -92,12 +92,20 @@ it("저장한 판정: pandoc 이 읽은 docx = 원래 md, 스키마 오류 0, Li
   checkMdDocx(FX);
 });
 
-it("저장한 판정: 세 브라우저의 「DOCX 저장」 (올린 PNG·SVG, mermaid 예제가 모두 PNG 그림으로)", () => {
+it("저장한 판정: 세 브라우저의 「DOCX 저장」 (올린 PNG·SVG·JPEG·GIF·WebP·data: 그림, mermaid 예제가 모두 비지 않은 PNG 로, canvas 를 더럽혀도)", () => {
   checkBrowsers(FX, EXAMPLES);
 });
 
 it.each([
   ["SVG 가 그림으로 안 들어감", (r) => r.images.splice(1, 1)],
+  ["JPEG 를 PNG 로 바꿔 넣음", (r) => (r.images[2].type = "png")],
+  ["mermaid 그림이 하얗게 빔", (r) => (r.images[8].ink = 0)],
+  [
+    "canvas 를 더럽혔을 때 다시 그리는 길을 안 지나감",
+    (r) => (r.tainted.taints = 0),
+  ],
+  ["canvas 를 더럽혔을 때 mermaid 그림이 빠짐", (r) => r.tainted.images.pop()],
+  ["웹 주소 그림을 넣음", (r) => r.missing.shift()],
   ["mermaid 그림 하나가 코드로 남음", (r) => r.images.pop()],
   ["페이지 오류", (r) => r.errors.push("TypeError")],
 ])("브라우저 판정이 잡는다: %s", (_, mutate) => {
@@ -132,7 +140,11 @@ it.each([
 
 it.each(CASES)("%s: LibreOffice 가 뽑은 글과 같다", async (name) => {
   const { doc } = await build(name);
-  assert.deepEqual(clean(lines(doc)), clean(loLines(read(`${name}.lo.txt`))));
+  // 문단 안 줄바꿈은 LibreOffice 글에서 줄이 나뉜다
+  assert.deepEqual(
+    clean(lines(doc).flatMap((l) => l.split("\n"))),
+    clean(loLines(read(`${name}.lo.txt`))),
+  );
 });
 
 it("쪽: 용지·방향·여백, 쪽 번호는 고른 문서만", async () => {
@@ -321,4 +333,51 @@ it("HTML 개체·코드 하이라이트·쪽 크기·SVG 크기", () => {
     height: 20,
   });
   assert.deepEqual(svgSize("<svg>"), { width: 300, height: 150 });
+});
+
+it("가장자리 입력: 줄 끝 공백·역슬래시 줄바꿈, 링크 속 굵게·그림, mailto, 문서 안 링크는 글자, 9단계까지만, 목록·인용 속 코드", async () => {
+  const { xml, doc } = await build("edge");
+  const x = xml("word/document.xml");
+  const ls = lines(doc);
+  assert.ok(
+    ls.includes(
+      "줄 끝 공백 두 칸으로\n줄을 바꾸고, 역슬래시로\n한 번 더 바꾼다.",
+    ),
+    ls.join(" | "),
+  );
+  const rels = xml("word/_rels/document.xml.rels");
+  for (const u of [
+    "https://example.com/b",
+    "https://example.com/c",
+    "mailto:dev@example.com",
+    "https://example.com/img",
+    "https://example.com/h",
+  ])
+    assert.ok(rels.includes(`Target="${u}" TargetMode="External"`), u);
+  assert.ok(!rels.includes('Target="#'));
+  assert.ok(ls.some((l) => l.endsWith("와 문서 안 이동.")));
+  // 링크로 감싼 그림: 하이퍼링크 안에 그림
+  assert.match(
+    x,
+    /<w:hyperlink [^>]*>(?:(?!<\/w:hyperlink>)[\s\S])*<w:drawing>/,
+  );
+  assert.ok(ls.includes("이모지 👩‍💻 와 한자 확장 𠀀, 결합 문자 é."));
+  // 목록은 Word 의 9단계(ilvl 0~8)까지: 더 깊으면 9단계에 둔다
+  const ilvl = (s) =>
+    [...s.matchAll(/<w:ilvl w:val="(\d+)"\/>/g)].map((m) => +m[1]);
+  assert.equal(Math.max(...ilvl(x)), 8);
+  const deep = await markdownToDocx(
+    Array.from({ length: 12 }, (_, i) => "  ".repeat(i) + "- " + (i + 1)).join(
+      "\n",
+    ),
+  );
+  assert.deepEqual(
+    ilvl(strFromU8(unzipSync(deep.data)["word/document.xml"])),
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8],
+  );
+  // 목록·인용 속 코드는 코드 스타일로
+  assert.ok(ls.includes("const x = 1;") && ls.includes('echo "hi"'));
+  assert.equal((x.match(/<w:pStyle w:val="SourceCode"\/>/g) ?? []).length, 2);
+  // 0 으로 시작하는 번호 목록
+  assert.match(xml("word/numbering.xml"), /<w:start w:val="0"\/>/);
 });
