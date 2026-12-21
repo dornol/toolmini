@@ -1,0 +1,137 @@
+// 취약점 검사(/vuln)의 바깥 API 를 흉내 낸다: 합성 자료(CVE-2099-…)만 쓴다. 단위 시험(fetch 로)과 브라우저 시험(page.route 로)이 함께 쓴다.
+// OSV 처럼 패키지에 걸린 취약점을 버전과 상관없이 모두 돌려주고(버전 판정은 화면 쪽이 한다), 한 쪽에 2개씩 나눠 next_page_token 으로 넘긴다
+export const NOW = Date.parse("2026-12-21T03:00:00Z");
+
+const tomcatMaven = (ranges) =>
+  ["org.apache.tomcat.embed:tomcat-embed-core", "org.apache.tomcat:tomcat-catalina"].flatMap((name) =>
+    ranges.map((events) => ({ package: { ecosystem: "Maven", name }, ranges: [{ type: "ECOSYSTEM", events }] })),
+  );
+
+export const VULNS = [
+  {
+    id: "GHSA-0001-aaaa-0001",
+    aliases: ["CVE-2099-1001", "BIT-tomcat-2099-1001"],
+    summary: "Synthetic: remote code execution through partial PUT",
+    published: "2099-01-01T00:00:00Z",
+    severity: [{ type: "CVSS_V3", score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" }],
+    database_specific: { severity: "CRITICAL" },
+    affected: tomcatMaven([
+      [{ introduced: "9.0.0.M1" }, { fixed: "9.0.99" }],
+      [{ introduced: "10.1.0-M1" }, { fixed: "10.1.35" }],
+    ]),
+  },
+  {
+    id: "BIT-tomcat-2099-1001",
+    aliases: ["CVE-2099-1001", "GHSA-0001-aaaa-0001"],
+    details: "Synthetic Bitnami copy of the same issue\nsecond line",
+    published: "2098-12-30T00:00:00Z",
+    database_specific: { severity: "Critical" },
+    affected: [{ package: { ecosystem: "Bitnami", name: "tomcat" }, ranges: [{ type: "SEMVER", events: [{ introduced: "9.0.0" }, { fixed: "9.0.99" }, { introduced: "10.1.0" }, { fixed: "10.1.35" }] }] }],
+  },
+  {
+    id: "BIT-tomcat-2099-1002",
+    aliases: ["CVE-2099-1002"],
+    summary: "Synthetic: denial of service in HTTP/2",
+    published: "2099-02-01T00:00:00Z",
+    database_specific: { severity: "Medium" },
+    affected: [{ package: { ecosystem: "Bitnami", name: "tomcat" }, ranges: [{ type: "SEMVER", events: [{ introduced: "9.0.70" }, { fixed: "9.0.107-2-0" }] }] }],
+  },
+  {
+    id: "GHSA-0003-aaaa-0003",
+    aliases: ["CVE-2099-1003"],
+    summary: "Synthetic: fixed only in the next major line",
+    published: "2099-03-01T00:00:00Z",
+    database_specific: { severity: "MODERATE" },
+    affected: tomcatMaven([[{ introduced: "0" }, { fixed: "11.0.2" }]]),
+  },
+  {
+    id: "GHSA-0004-aaaa-0004",
+    aliases: ["CVE-2099-1004"],
+    summary: "Synthetic: no fixed version yet",
+    published: "2099-04-01T00:00:00Z",
+    // 등급 이름이 없으면 CVSS 3 벡터로 (2.6 → 낮음)
+    severity: [{ type: "CVSS_V3", score: "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:N" }],
+    affected: tomcatMaven([[{ introduced: "9.0.0.M1" }, { last_affected: "9.0.85" }]]),
+  },
+  {
+    id: "GHSA-0005-aaaa-0005",
+    aliases: ["CVE-2099-1005"],
+    summary: "Synthetic: withdrawn advisory",
+    withdrawn: "2099-05-02T00:00:00Z",
+    database_specific: { severity: "HIGH" },
+    affected: tomcatMaven([[{ introduced: "0" }]]),
+  },
+  {
+    id: "GHSA-0006-aaaa-0006",
+    aliases: ["CVE-2099-2001"],
+    summary: "Synthetic: prototype pollution",
+    published: "2099-06-01T00:00:00Z",
+    database_specific: { severity: "HIGH" },
+    affected: [{ package: { ecosystem: "npm", name: "lodash" }, ranges: [{ type: "SEMVER", events: [{ introduced: "0" }, { fixed: "4.17.21" }] }] }],
+  },
+];
+
+export const KEV = {
+  title: "synthetic",
+  count: 1,
+  vulnerabilities: [{ cveID: "CVE-2099-1001", dateAdded: "2099-01-05", dueDate: "2099-01-26", knownRansomwareCampaignUse: "Known" }],
+};
+export const EPSS = { "CVE-2099-1001": [0.97, 0.999], "CVE-2099-1002": [0.0123, 0.5], "CVE-2099-2001": [0.2, 0.9] };
+export const EOL = {
+  tomcat: {
+    result: {
+      links: { html: "https://endoflife.date/tomcat" },
+      releases: [
+        { name: "11.0", isEol: false, isMaintained: true, eolFrom: null, latest: { name: "11.0.30" } },
+        { name: "10.1", isEol: false, isMaintained: true, eolFrom: null, latest: { name: "10.1.63" } },
+        { name: "9.0", isEol: false, isMaintained: true, eolFrom: "2027-03-31", latest: { name: "9.0.125" } },
+        { name: "8.5", isEol: true, isMaintained: false, eolFrom: "2024-03-31", latest: { name: "8.5.100" } },
+      ],
+    },
+  },
+};
+
+const PAGE = 2;
+const matches = (v, pkg) => v.affected.some((a) => a.package.ecosystem === pkg.ecosystem && a.package.name === pkg.name);
+function page(list, token) {
+  const start = token ? +token : 0;
+  const next = start + PAGE < list.length ? String(start + PAGE) : undefined;
+  return { part: list.slice(start, start + PAGE), next };
+}
+
+/** 요청 하나에 응답 하나: { status, body } (body 는 JSON 으로 보낼 값). 모르는 주소는 null. log 에 요청을 적는다 */
+export function answer(url, body, log = []) {
+  const u = new URL(url);
+  log.push(`${u.host}${u.pathname}`);
+  if (u.host === "api.osv.dev" && u.pathname === "/v1/querybatch") {
+    const results = JSON.parse(body).queries.map((q) => {
+      const { part, next } = page(VULNS.filter((v) => matches(v, q.package)), q.page_token);
+      return { vulns: part.map((v) => ({ id: v.id, modified: "2099-01-01T00:00:00Z" })), ...(next ? { next_page_token: next } : {}) };
+    });
+    return { status: 200, body: { results } };
+  }
+  if (u.host === "api.osv.dev" && u.pathname === "/v1/query") {
+    const q = JSON.parse(body);
+    const { part, next } = page(VULNS.filter((v) => matches(v, q.package)), q.page_token);
+    return { status: 200, body: { vulns: part, ...(next ? { next_page_token: next } : {}) } };
+  }
+  if (u.host === "raw.githubusercontent.com" && u.pathname.endsWith("/known_exploited_vulnerabilities.json")) return { status: 200, body: KEV };
+  if (u.host === "api.first.org") {
+    const cves = (u.searchParams.get("cve") ?? "").split(",");
+    return { status: 200, body: { data: cves.filter((c) => EPSS[c]).map((c) => ({ cve: c, epss: String(EPSS[c][0]), percentile: String(EPSS[c][1]) })) } };
+  }
+  if (u.host === "endoflife.date") {
+    const p = u.pathname.split("/").pop();
+    return EOL[p] ? { status: 200, body: EOL[p] } : { status: 404, body: { error: "not found" } };
+  }
+  return null;
+}
+
+/** 단위 시험용 fetch */
+export function fakeFetch(log = []) {
+  return async (url, init) => {
+    const a = answer(String(url), init?.body, log);
+    if (!a) throw new TypeError("blocked: " + url);
+    return new Response(JSON.stringify(a.body), { status: a.status, headers: { "content-type": "application/json" } });
+  };
+}

@@ -457,7 +457,7 @@ function vulnFindings(libs: Map<string, Lib>): Finding[] {
 	for (const l of libs.values()) {
 		const v = knownVuln(l.key, l.version);
 		if (!v) continue;
-		out.push({ level: 'error', title: `알려진 취약 버전: ${l.artifact} ${l.version}`, facts: [`${l.key}:${l.version}`, v.name], advice: [`${v.fix} 로 올리세요`, '전체 취약점 확인은 OWASP Dependency-Check·GitHub Dependabot 같은 도구를 쓰세요 (여기서는 이름 있는 큰 취약점만 봅니다)'], keys: [l.key] });
+		out.push({ level: 'error', title: `알려진 취약 버전: ${l.artifact} ${l.version}`, facts: [`${l.key}:${l.version}`, v.name], advice: [`${v.fix} 로 올리세요`, '여기서는 이름 있는 큰 취약점만 봅니다. 전체는 위의 「취약점 전체 검사」(OSV)나 OWASP Dependency-Check·GitHub Dependabot 으로 확인하세요'], keys: [l.key] });
 	}
 	return out;
 }

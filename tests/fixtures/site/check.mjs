@@ -11,6 +11,9 @@ export const EXTERNAL = {
   },
   click: {
     "/dns": ["cloudflare-dns.com", "dns.google"],
+    // 「검사」: 넣은 이름·버전을 OSV 에 묻는다 (예시를 넣고 누를 때). 의존성 분석의 「취약점 전체 검사」는 /vuln 으로 넘어가 바로 묻는다
+    "/vuln": ["api.osv.dev"],
+    "/deps": ["api.osv.dev"],
     "/links": ["endoflife.date"],
     "/trending": ["api.github.com", "huggingface.co"],
     // 모델은 처음 누를 때 Hugging Face 에서 받는다

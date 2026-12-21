@@ -1,0 +1,198 @@
+{
+ "browser": "firefox 162.0.1",
+ "fake": {
+  "parsed": "4개",
+  "inputErrors": [
+   "3째 줄 foo 1.0: 모르는 이름입니다. Maven 좌표(group:artifact:버전)나 npm:이름@버전·pypi:이름==버전처럼 적어 주세요"
+  ],
+  "direct": {
+   "summary": "결과: 4개 중 3개에 취약점",
+   "table": [
+    [
+     "Apache Tomcat",
+     "9.0.80",
+     "4",
+     "공격 중 1 심각 1 그 밖 3",
+     "9.0.125"
+    ],
+    [
+     "lodash (npm)",
+     "4.17.20",
+     "1",
+     "높음 1",
+     "4.17.21"
+    ],
+    [
+     "Apache Tomcat",
+     "8.5.100",
+     "1",
+     "그 밖 1",
+     "11.0.2 (새 계열)"
+    ]
+   ],
+   "clean": "알려진 취약점 없음: lodash (npm) 4.17.21",
+   "notes": [],
+   "sections": [
+    {
+     "title": "Apache Tomcat 9.0.80",
+     "advice": [
+      "9.0.125 로 올리세요 (9.0 계열 최신. 이 계열에서 고친 취약점 2건은 9.0.107 부터 모두 고쳐짐)",
+      "1건은 다른 계열에서만 고쳐졌습니다: 모두 고치려면 11.0.2 이상(새 계열)으로 옮겨야 합니다",
+      "1건은 자료에 고친 버전이 없습니다: 아직 고쳐지지 않았거나 설정으로 막는 취약점일 수 있으니 원문을 보세요",
+      "9.0 계열은 2027-03-31 에 지원이 끝납니다 (100일 남음). 지원 중인 11.0 · 11.0.30 계열로 옮기세요."
+     ],
+     "rows": [
+      [
+       "CVE-2099-1001 2098-12-30",
+       "심각 9.8 실제 공격 중 · 랜섬웨어",
+       "9.0.99",
+       "97%",
+       "Synthetic: remote code execution through partial PUTGitHub · Bitnami"
+      ],
+      [
+       "CVE-2099-1002 2099-02-01",
+       "보통",
+       "9.0.107",
+       "1.2%",
+       "Synthetic: denial of service in HTTP/2Bitnami"
+      ],
+      [
+       "CVE-2099-1003 2099-03-01",
+       "보통",
+       "11.0.2다른 계열",
+       "",
+       "Synthetic: fixed only in the next major lineGitHub"
+      ],
+      [
+       "CVE-2099-1004 2099-04-01",
+       "낮음 2.6",
+       "없음",
+       "",
+       "Synthetic: no fixed version yetGitHub"
+      ]
+     ],
+     "kev": 1
+    },
+    {
+     "title": "lodash (npm) 4.17.20",
+     "advice": [
+      "4.17.21 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)"
+     ],
+     "rows": [
+      [
+       "CVE-2099-2001 2099-06-01",
+       "높음",
+       "4.17.21",
+       "20%",
+       "Synthetic: prototype pollutionGitHub"
+      ]
+     ],
+     "kev": 0
+    },
+    {
+     "title": "Apache Tomcat 8.5.100",
+     "advice": [
+      "1건은 다른 계열에서만 고쳐졌습니다: 모두 고치려면 11.0.2 이상(새 계열)으로 옮겨야 합니다",
+      "8.5 계열은 2024-03-31 에 지원이 끝났습니다. 새 취약점은 고쳐지지 않습니다. 지원 중인 11.0 · 11.0.30 계열로 옮기세요."
+     ],
+     "rows": [
+      [
+       "CVE-2099-1003 2099-03-01",
+       "보통",
+       "11.0.2다른 계열",
+       "",
+       "Synthetic: fixed only in the next major lineGitHub"
+      ]
+     ],
+     "kev": 0
+    }
+   ]
+  },
+  "onlyHighRows": 2,
+  "handoff": {
+   "summary": "결과: 2개 중 1개에 취약점",
+   "table": [
+    [
+     "org.apache.tomcat.embed:tomcat-embed-core",
+     "9.0.80",
+     "3",
+     "공격 중 1 심각 1 그 밖 2",
+     "9.0.125"
+    ]
+   ],
+   "clean": "알려진 취약점 없음: com.example:util 1.0.0",
+   "notes": [],
+   "sections": [
+    {
+     "title": "org.apache.tomcat.embed:tomcat-embed-core 9.0.80",
+     "advice": [
+      "9.0.125 로 올리세요 (9.0 계열 최신. 이 계열에서 고친 취약점 1건은 9.0.99 부터 모두 고쳐짐)",
+      "1건은 다른 계열에서만 고쳐졌습니다: 모두 고치려면 11.0.2 이상(새 계열)으로 옮겨야 합니다",
+      "1건은 자료에 고친 버전이 없습니다: 아직 고쳐지지 않았거나 설정으로 막는 취약점일 수 있으니 원문을 보세요",
+      "9.0 계열은 2027-03-31 에 지원이 끝납니다 (100일 남음). 지원 중인 11.0 · 11.0.30 계열로 옮기세요."
+     ],
+     "rows": [
+      [
+       "CVE-2099-1001 2099-01-01",
+       "심각 9.8 실제 공격 중 · 랜섬웨어",
+       "9.0.99",
+       "97%",
+       "Synthetic: remote code execution through partial PUTGitHub"
+      ],
+      [
+       "CVE-2099-1003 2099-03-01",
+       "보통",
+       "11.0.2다른 계열",
+       "",
+       "Synthetic: fixed only in the next major lineGitHub"
+      ],
+      [
+       "CVE-2099-1004 2099-04-01",
+       "낮음 2.6",
+       "없음",
+       "",
+       "Synthetic: no fixed version yetGitHub"
+      ]
+     ],
+     "kev": 1
+    }
+   ]
+  },
+  "handoffInput": "org.apache.tomcat.embed:tomcat-embed-core:9.0.80\ncom.example:util:1.0.0",
+  "requests": [
+   "api.first.org/data/v1/epss",
+   "api.osv.dev/v1/query",
+   "api.osv.dev/v1/querybatch",
+   "endoflife.date/api/v1/products/tomcat",
+   "raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+  ],
+  "errors": []
+ },
+ "live": {
+  "summary": "결과: 2개 중 2개에 취약점",
+  "notes": [],
+  "sections": [
+   {
+    "title": "Apache Tomcat 9.0.80",
+    "first": "9.0.125 로 올리세요 (9.0 계열 최신. 이 계열에서 고친 취약점 75건은 9.0.124 부터 모두 고쳐짐)",
+    "advice": 2,
+    "rows": 75,
+    "kev": 3
+   },
+   {
+    "title": "lodash (npm) 4.17.20",
+    "first": "4.18.0 이상으로 올리세요 (이 계열에서 고친 취약점 4건이 모두 고쳐지는 버전)",
+    "advice": 1,
+    "rows": 4,
+    "kev": 0
+   }
+  ],
+  "hosts": [
+   "api.first.org",
+   "api.osv.dev",
+   "endoflife.date",
+   "raw.githubusercontent.com"
+  ],
+  "errors": []
+ }
+}

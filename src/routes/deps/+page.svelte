@@ -4,6 +4,10 @@
 	import * as P from '#lib/deps.js';
 	import type { Analysis, Dep, Lib, Tree, Finding } from '#lib/deps.js';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import { resolve } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { sendTo } from '#lib/handoff.js';
+	import ShieldAlert from '@lucide/svelte/icons/shield-alert';
 
 	let text = $state('');
 	let other = $state('');
@@ -98,6 +102,13 @@
 	const occLabel = (d: Dep) => (d.project ? `project ${d.project}` : `${d.group}:${d.artifact}`);
 	const snippetsFor = (l: Lib) => (tree && parsed ? P.snippets(l, tree, parsed.tool) : []);
 
+	// 라이브러리 목록(group:artifact:version)을 취약점 검사로 넘겨 바로 검사
+	function checkVulns() {
+		if (!a) return;
+		const lines = [...a.libs.values()].filter((l) => /^\d/.test(l.version)).map((l) => `${l.key}:${l.version}`);
+		if (sendTo('vuln', lines.join('\n'), 'run')) goto(resolve('/vuln'));
+	}
+
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('deps', (h) => {
 		text = h.text;
@@ -137,7 +148,7 @@
 			<div class="mt-2 flex flex-col gap-1">
 				<p>Gradle: <code>./gradlew dependencies --configuration runtimeClasspath</code> (하위 프로젝트는 <code>./gradlew :api:dependencies …</code>). 구성 이름 없이 돌린 전체 출력도 읽고, 구성을 골라 볼 수 있습니다.</p>
 				<p>Maven: <code>mvn dependency:tree -Dverbose</code> — <code>-Dverbose</code> 가 있어야 충돌로 빠진 버전(omitted for conflict)과 dependencyManagement 가 바꾼 버전이 보입니다.</p>
-				<p>Spring Boot 가 관리하는 버전은 Gradle 에서 <code>g:a -&gt; 버전</code> 처럼 요청 버전 없이 보입니다. 취약 버전은 Log4Shell 같은 이름 있는 큰 것만 봅니다.</p>
+				<p>Spring Boot 가 관리하는 버전은 Gradle 에서 <code>g:a -&gt; 버전</code> 처럼 요청 버전 없이 보입니다. 아래 진단의 취약 버전은 Log4Shell 같은 이름 있는 큰 것만 봅니다. 전체는 「취약점 전체 검사」로 봅니다.</p>
 			</div>
 		</details>
 	</div>
@@ -164,6 +175,10 @@
 				<div class="stat py-2"><div class="stat-title">버전 바뀜</div><div class="stat-value text-2xl">{a.conflicts.length}</div><div class="stat-desc">낮아짐 {a.conflicts.filter((c) => c.kind !== 'up').length}</div></div>
 				{#if a.boot}<div class="stat py-2"><div class="stat-title">Spring Boot</div><div class="stat-value text-2xl">{a.boot}</div></div>{/if}
 				{#if a.spring}<div class="stat py-2"><div class="stat-title">Spring Framework</div><div class="stat-value text-2xl">{a.spring}</div></div>{/if}
+			</div>
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+				<button class="btn btn-sm btn-soft" onclick={checkVulns}><ShieldAlert class="size-4" aria-hidden="true" />취약점 전체 검사</button>
+				<span class="text-base-content/70 text-xs">이 구성의 라이브러리 {a.libs.size}개 이름·버전을 공개 취약점 DB(OSV)에 물어 CVE·고쳐진 버전을 봅니다 (아래 진단은 이름 있는 큰 취약점만)</span>
 			</div>
 		</div>
 	</section>

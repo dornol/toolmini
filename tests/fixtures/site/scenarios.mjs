@@ -29,6 +29,13 @@ const JWT =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTQyIiwibmFtZSI6Iu2Zjeq4uOuPmSIsImlhdCI6MTc3MzU0MzQ0NSwiZXhwIjoxNzczNTQ3MDQ1fQ.placeholder";
 
 export const SCENARIOS = {
+  // 바깥에 묻지 않는 입력 읽기만 (「검사」는 누르지 않는다)
+  "/vuln": [
+    {
+      label: "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
+      send: "tomcat 9.0.80\n톰캣 버전: 9.0.80\norg.springframework:spring-web:jar:5.3.20\n@babel/core@7.0.0\nrequests[socks]==2.25.0\nfoo 1.0",
+    },
+  ],
   "/aes": [
     {
       label: "openssl 암호문 풀기",

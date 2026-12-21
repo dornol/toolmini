@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "68b689e0ba243e24"
+     "hash": "c0ddfb9cd043b947"
     }
    ]
   },
@@ -611,10 +611,12 @@
     "errors": [],
     "console": [],
     "missing": [],
-    "external": [],
+    "external": [
+     "click api.osv.dev"
+    ],
     "leaks": [],
     "filled": 1,
-    "clicked": 40
+    "clicked": 5
    },
    "mobile": {
     "over": 0,
@@ -631,19 +633,19 @@
     },
     {
      "step": "예시: Gradle 충돌",
-     "hash": "9e1f67c09aec97f2"
+     "hash": "529ca26666c35597"
     },
     {
      "step": "예시: Maven -Dverbose",
-     "hash": "de4c83dda00df1ff"
+     "hash": "b7afe8c712087bc7"
     },
     {
      "step": "예시: Spring Boot 4",
-     "hash": "523f5d2c9e11594e"
+     "hash": "894f20ea9b201bbc"
     },
     {
      "step": "예시: 전후 비교",
-     "hash": "29f2ae074f225046"
+     "hash": "75fa930e0bba6cc1"
     }
    ]
   },
@@ -2747,6 +2749,42 @@
     {
      "step": "ULID 해석",
      "hash": "0052e6f0f2868544"
+    }
+   ]
+  },
+  "/vuln": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "click api.osv.dev",
+     "click api.osv.dev"
+    ],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "91286f78e3f1f809"
+    },
+    {
+     "step": "예시",
+     "hash": "4dc6740aee7e3961"
+    },
+    {
+     "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
+     "hash": "97a2201d8fa37aab"
     }
    ]
   },
