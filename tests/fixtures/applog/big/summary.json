@@ -1,0 +1,23 @@
+{
+ "entries": 300000,
+ "same": {
+  "entries": true,
+  "levels": true,
+  "loggers": true,
+  "messages": true,
+  "exceptions": true,
+  "withStack": true,
+  "traces": true,
+  "range": true,
+  "buckets": true
+ },
+ "bucketSec": 1800,
+ "buckets": 96,
+ "exceptionRoots": [
+  "2952 java.net.SocketTimeoutException",
+  "1768 java.lang.IllegalStateException",
+  "1229 java.lang.IllegalStateException"
+ ],
+ "traceCount": 49553,
+ "tracesWithErrors": 4506
+}

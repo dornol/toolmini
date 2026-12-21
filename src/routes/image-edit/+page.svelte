@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fileToBitmap } from '#lib/image-convert.js';
 	import { onMount, tick } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import ImageConvertPanel from '#lib/ImageConvertPanel.svelte';
@@ -146,17 +147,7 @@
 	async function load(file: Blob, name = 'image') {
 		loadError = '';
 		try {
-			let bmp: ImageBitmap;
-			try {
-				bmp = await createImageBitmap(file);
-			} catch {
-				const url = URL.createObjectURL(file);
-				const img = new Image();
-				img.src = url;
-				await img.decode();
-				bmp = await createImageBitmap(img);
-				URL.revokeObjectURL(url);
-			}
+			const bmp = await fileToBitmap(file, name);
 			srcBlob = file;
 			srcName = name;
 			base = bmp;

@@ -39,7 +39,7 @@ it('비교: 매번 늘어난 앱 클래스와 함께 늘어난 묶음(HashMap$No
 	assert.equal(cl.members[0].kind, 'app');
 	const names = cl.members.map((m) => m.cls);
 	assert.ok(names.includes('java.util.HashMap$Node') && names.includes('java.util.concurrent.ConcurrentLinkedQueue$Node'));
-	assert.match(c.findings.flatMap((f) => f.causes).join(' '), /HashMap\$Node·ConcurrentLinkedQueue\$Node 가 같은 수로/);
+	assert.match(c.findings.flatMap((f) => f.causes).join(' '), /HashMap\$Node·ConcurrentLinkedQueue\$Node 가 매번 같은 수로/);
 	assert.ok(c.findings.some((f) => f.checks.some((k) => /jcmd 12345 GC\.heap_dump/.test(k.cmd))));
 });
 
@@ -67,4 +67,32 @@ it('클래스 이름 풀이', () => {
 	assert.equal(kindOf('demo.shop.Leak$Session'), 'app');
 	assert.equal(kindOf('[B'), 'array');
 	assert.equal(fmtBytes(1536), '1.5KB');
+});
+
+// tests/fixtures/histo/scenarios: Scenarios.java 를 JDK 21 에서 돌려 뜬 히스토그램 (scenarios.sh·Docker 시험 histo-scenarios 가 만듦)
+const scen = (k) => compare([1, 2, 3, 4].flatMap((n) => parseHistos(read(`scenarios/${k}-${n}.txt`), `#${n}`)));
+const text = (c) => c.findings.map((f) => `[${f.level}] ${f.title} ${f.causes.join(' ')}`).join('\n');
+
+it('시나리오: 누수 없는 앱은 문제없음, 쓰레기 섞인(live 아닌) 히스토그램은 단정하지 않음', () => {
+	const s = scen('steady-live');
+	assert.deepEqual(s.findings.map((f) => f.level), ['info', 'success']);
+	const all = scen('steady-all');
+	assert.ok(!all.findings.some((f) => f.level === 'warning'), text(all));
+	assert.doesNotMatch(text(all), /넣고 빼지 않는/);
+	assert.match(text(all), /오르내립니다\. live 가 아닌 히스토그램/);
+});
+
+it('시나리오: 캐시를 한 번 채우고 멈춘 앱은 누수로 보지 않음 (예전에는 "매번 늘었다"·"넣고 빼지 않는" 으로 단정)', () => {
+	const t = text(scen('plateau-live'));
+	assert.doesNotMatch(t, /\[warning\]/);
+	assert.doesNotMatch(t, /넣고 빼지 않는/);
+	assert.match(t, /\(첫 구간에만\).*처음 구간에만 늘고 그 뒤로는 그대로/);
+});
+
+it('시나리오: JDK 타입만 쌓이는 누수(Map<String, byte[]>)와 리스너 목록 누수를 짚음 (예전에는 JDK 타입만이면 묶음을 버림)', () => {
+	const j = scen('jdkleak-live');
+	assert.match(text(j), /\[warning\] 약 60,0\d\d개씩 함께 늘어난 묶음: java\.util\.HashMap\$Node.*매번 같은 수로 늘었습니다.*JDK 타입/);
+	const l = scen('listener-live');
+	assert.match(text(l), /\[warning\] 매번 늘어난 애플리케이션·라이브러리 클래스 1개/);
+	assert.ok(l.findings.some((f) => f.facts.some((x) => x.startsWith('demo.shop.Scenarios$PriceListener: 0 → 20,000 → 40,000 → 60,000개'))));
 });

@@ -1,5 +1,6 @@
 // CSV·엑셀(xlsx) 읽기와 변환. 외부 라이브러리 없이: xlsx 는 zip.ts 로 풀어 XML 몇 개만 읽는다.
 // 정답 확인: tests/fixtures/csv/make.sh (openpyxl·LibreOffice 가 쓴 xlsx 와 openpyxl 이 읽은 값, LibreOffice 가 내보낸 CSV)
+import { maxOf } from './utils';
 import { isZip, listEntries, readText, type ZipEntry } from './zip';
 import { isReserved, type ReservedDb } from './sql-reserved';
 
@@ -80,6 +81,15 @@ export function parseCsv(text: string, delim = ','): string[][] {
 }
 
 /** 쉼표·탭·세미콜론·파이프 중 줄마다 칸 수가 가장 고르게 많은 것 */
+/** 가장 흔한 값 (같으면 먼저 나온 것). 예전 sort+filter 는 행 수의 제곱이라 수만 줄에서 몇 초씩 걸렸다 */
+function modeOf(xs: number[]): number {
+	const freq = new Map<number, number>();
+	for (const x of xs) freq.set(x, (freq.get(x) ?? 0) + 1);
+	let mode = xs[0];
+	for (const [x, k] of freq) if (k > freq.get(mode)!) mode = x;
+	return mode;
+}
+
 export function sniffDelimiter(text: string): string {
 	const sample = text.slice(0, 20000);
 	let best = ',',
@@ -89,7 +99,7 @@ export function sniffDelimiter(text: string): string {
 		if (rows.length > 1 && !/[\r\n]$/.test(sample)) rows.pop(); // 잘린 마지막 줄
 		const counts = rows.map((r) => r.length).filter((c) => c > 0);
 		if (!counts.length) continue;
-		const mode = [...counts].sort((a, b) => counts.filter((x) => x === b).length - counts.filter((x) => x === a).length)[0];
+		const mode = modeOf(counts);
 		if (mode < 2) continue;
 		const score = (counts.filter((c) => c === mode).length / counts.length) * 10 + Math.min(mode, 50) / 50;
 		if (score > bestScore) (best = d), (bestScore = score);
@@ -232,7 +242,7 @@ export async function readXlsx(b: Uint8Array): Promise<Book> {
 			}
 		}
 		// 빈 칸 메우기
-		const width = Math.max(0, ...rows.filter(Boolean).map((r) => r.length));
+		const width = Math.max(0, maxOf(rows.filter(Boolean).map((r) => r.length)));
 		const fill = <T>(m: T[][], empty: T) => Array.from({ length: rows.length }, (_, i) => Array.from({ length: width }, (_, j) => m[i]?.[j] ?? empty));
 		tables.push({ name: a.name, rows: fill(rows, ''), types: fill(types, '' as CellType), formulas: fill(formulas, undefined), hidden: a.state === 'hidden' || a.state === 'veryHidden' });
 	}
@@ -253,7 +263,7 @@ export function inspect(t: Table, header: boolean): Note[] {
 	const notes: Note[] = [];
 	const body = header ? t.rows.slice(1) : t.rows;
 	const off = header ? 2 : 1;
-	const width = Math.max(0, ...t.rows.map((r) => r.length));
+	const width = Math.max(0, maxOf(t.rows.map((r) => r.length)));
 	const head = header ? t.rows[0] ?? [] : [];
 	const name = (c: number) => (head[c] ? `${colName(c)}열 "${head[c]}"` : `${colName(c)}열`);
 	for (let c = 0; c < width; c++) {
@@ -286,9 +296,10 @@ export function inspect(t: Table, header: boolean): Note[] {
 		if (digits.length >= Math.max(1, nonEmpty.length * 0.8) && (ID_HEADER.test(head[c] ?? '') || digits.some(([v]) => /^1[016789]\d{7,8}$/.test(v)))) {
 			const phone = digits.filter(([v]) => /^1[016789]\d{7,8}$/.test(v) || /^[2-6]\d{7,8}$/.test(v));
 			const lens = digits.map(([v]) => v.length);
-			const maxL = Math.max(...lens);
+			const maxL = maxOf(lens);
 			// 앞 0 이 한두 개 빠지면 한두 자리 짧아진다 (카드번호 15~19자리처럼 원래 길이가 다른 것은 빼고)
-			const short = digits.filter(([v]) => (v.length === maxL - 1 || v.length === maxL - 2) && !v.startsWith('0') && digits.some(([w]) => w.length === maxL && w.startsWith('0')));
+			const zeroMax = digits.some(([w]) => w.length === maxL && w.startsWith('0'));
+			const short = zeroMax ? digits.filter(([v]) => (v.length === maxL - 1 || v.length === maxL - 2) && !v.startsWith('0')) : [];
 			const zip = /우편|zip|postal/i.test(head[c] ?? '') ? digits.filter(([v]) => v.length === 4) : [];
 			const isNum = ty && digits.some(([, i]) => ty[i] === 'n');
 			if (phone.length && (/전화|휴대|핸드폰|연락처|phone|tel|mobile/i.test(head[c] ?? '') || phone.length === digits.length))
@@ -307,7 +318,7 @@ export function inspect(t: Table, header: boolean): Note[] {
 	// 칸 수가 다른 줄
 	if (!t.types) {
 		const counts = t.rows.map((r) => r.length);
-		const mode = [...counts].sort((a, b) => counts.filter((x) => x === b).length - counts.filter((x) => x === a).length)[0];
+		const mode = modeOf(counts);
 		const odd = counts.map((n, i) => [n, i] as const).filter(([n, i]) => n !== mode && !(n === 1 && t.rows[i][0] === ''));
 		if (odd.length) notes.push({ level: 'warn', title: `칸 수가 다른 줄 ${odd.length}개 (대부분 ${mode}칸)`, detail: `${odd[0][1] + 1}번째 줄이 ${odd[0][0]}칸입니다. 따옴표가 안 닫혔거나 값 안에 구분자가 들어 있는지 보세요.`, rows: odd.map(([, i]) => i + 1) });
 	}
@@ -337,7 +348,7 @@ function bodyRows(t: Table, header: boolean) {
 /** 열마다 한 가지 타입: 값 하나라도 숫자로 못 바꾸면(00123 등) 그 열은 전부 글자 */
 export function columnKinds(t: Table, header: boolean): ('num' | 'bool' | 'str')[] {
 	const rows = bodyRows(t, header);
-	const width = Math.max(0, ...t.rows.map((r) => r.length));
+	const width = Math.max(0, maxOf(t.rows.map((r) => r.length)));
 	return Array.from({ length: width }, (_, c) => {
 		const tv = rows.map(({ r, ty }) => typed(r[c] ?? '', ty?.[c])).filter((x) => x !== null);
 		if (!tv.length) return 'str';
@@ -350,7 +361,7 @@ const cellValue = (v: string, ty: CellType | undefined, kind: 'num' | 'bool' | '
 
 export function headers(t: Table): string[] {
 	const seen = new Map<string, number>();
-	const width = Math.max(0, ...t.rows.map((r) => r.length));
+	const width = Math.max(0, maxOf(t.rows.map((r) => r.length)));
 	return Array.from({ length: width }, (_, i) => {
 		const h = (t.rows[0]?.[i] ?? '').trim() || colName(i);
 		const n = (seen.get(h) ?? 0) + 1;
@@ -426,15 +437,15 @@ function colTypes(t: Table, header: boolean, d: Dialect): ColType[] {
 		if (tv.every((x) => typeof x === 'number' && Number.isInteger(x))) return { sql: d === 'oracle' ? 'NUMBER(19)' : 'BIGINT', kind: 'num' };
 		if (tv.every((x) => typeof x === 'number')) {
 			// 정수부 자릿수 + 소수 자릿수: 123456789012345 와 0.12345678901234 가 한 열이면 DECIMAL(29,14)
-			const scale = Math.max(...vs.map(([v]) => (v.split('.')[1] ?? '').length));
-			const int = Math.max(1, ...vs.map(([v]) => v.replace(/^-/, '').split('.')[0].length));
+			const scale = maxOf(vs.map(([v]) => (v.split('.')[1] ?? '').length));
+			const int = Math.max(1, maxOf(vs.map(([v]) => v.replace(/^-/, '').split('.')[0].length)));
 			const p = Math.max(18, int + scale);
 			return { sql: d === 'oracle' ? `NUMBER(${p},${scale})` : `DECIMAL(${p},${scale})`, kind: 'num' };
 		}
 		if (vs.every(([v]) => isDate(v))) return { sql: 'DATE', kind: 'date' };
 		if (vs.every(([v]) => isDateTime(v))) return { sql: d === 'sqlserver' ? 'DATETIME2' : d === 'mysql' ? 'DATETIME' : 'TIMESTAMP', kind: 'datetime' };
-		const max = Math.max(...vs.map(([v]) => [...v].length));
-		const bytes = Math.max(...vs.map(([v]) => utf8Len(v)));
+		const max = maxOf(vs.map(([v]) => [...v].length));
+		const bytes = maxOf(vs.map(([v]) => utf8Len(v)));
 		// 긴 글: Oracle VARCHAR2 는 4000바이트, SQL Server NVARCHAR 는 4000자까지
 		if (max > 4000 || (d === 'oracle' && bytes > 4000)) return { sql: d === 'oracle' ? 'CLOB' : d === 'sqlserver' ? 'NVARCHAR(MAX)' : d === 'mysql' ? (bytes > 65535 ? 'MEDIUMTEXT' : 'TEXT') : 'TEXT', kind: 'lob' };
 		const n = max <= 10 ? 10 : max <= 50 ? 50 : max <= 255 ? 255 : 4000;
@@ -467,7 +478,7 @@ export function toSql(t: Table, o: { header: boolean; table: string; dialect: Di
 export function toMarkdown(t: Table, header: boolean): string {
 	// 보이는 글자가 원래 값과 같도록: 칸을 끊는 | 와 강조·코드·링크·HTML·엔티티가 되는 기호를 \ 로, 줄바꿈은 <br>
 	const esc = (s: string) => s.replace(/[\\`*_[\]<>&~|]/g, '\\$&').replace(/\r\n|\r|\n/g, '<br>');
-	const width = Math.max(0, ...t.rows.map((r) => r.length));
+	const width = Math.max(0, maxOf(t.rows.map((r) => r.length)));
 	// GFM 표는 머리글 줄이 있어야 하므로, 머리글이 없으면 A, B, C…
 	const hs = header ? headers(t) : Array.from({ length: width }, (_, i) => colName(i));
 	const rows = bodyRows(t, header);

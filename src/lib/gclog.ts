@@ -2,6 +2,7 @@
  * Java GC 로그 해석: JDK 9+ 통합 로깅(-Xlog:gc*)과 JDK 8(-XX:+PrintGCDetails, -verbose:gc).
  * G1·Parallel·Serial·CMS·ZGC(세대 포함)·Shenandoah. 실제 JDK 8·17·21·25 로그로 만든 규칙이다.
  */
+import { maxOf, minOf } from './utils';
 
 export type PauseKind = 'young' | 'mixed' | 'full' | 'remark' | 'other';
 export type Pause = {
@@ -406,10 +407,6 @@ export function parseGcLog(text: string): GcLog {
 
 // ── 분석 ──
 
-// Math.max(...arr) 는 수십만 개에서 호출 스택을 넘는다
-const maxOf = (a: number[]) => a.reduce((m, x) => (x > m ? x : m), -Infinity);
-const minOf = (a: number[]) => a.reduce((m, x) => (x < m ? x : m), Infinity);
-
 export type Stats = { count: number; total: number; max: number; mean: number; p50: number; p95: number; p99: number };
 export function stats(ms: number[]): Stats {
 	if (!ms.length) return { count: 0, total: 0, max: 0, mean: 0, p50: 0, p95: 0, p99: 0 };
@@ -525,7 +522,7 @@ export function hints(log: GcLog, s: Summary): Hint[] {
 	if (s.pause.count > 20 && s.throughput < 95) out.push({ level: s.throughput < 90 ? 'error' : 'warning', title: `GC 에 쓴 시간 ${fmt(100 - s.throughput)}% (처리량 ${fmt(s.throughput)}%)`, body: '실행 시간의 상당 부분이 GC 멈춤입니다. 보통 95% 이상이어야 합니다. 힙이 작거나 할당이 지나치게 많습니다.' });
 	if (s.youngIntervalS !== undefined && s.youngIntervalS < 0.1 && count((p) => p.kind === 'young') > 50 && !log.stalls.length)
 		out.push({ level: 'info', title: `Young GC 가 잦음 (평균 ${fmt(s.youngIntervalS * 1000, 0)}ms 마다)`, body: `할당 속도${s.allocRate ? ` ${fmt(s.allocRate)}MB/s` : ''}에 비해 young 영역이 작습니다. 힙(-Xmx)을 늘리거나 짧게 사는 객체 할당을 줄이세요.` });
-	if (log.heapMaxMB && trend.length && Math.min(...trend.map((t) => t.mb)) > log.heapMaxMB * 0.8)
+	if (log.heapMaxMB && trend.length && minOf(trend.map((t) => t.mb)) > log.heapMaxMB * 0.8)
 		out.push({ level: 'warning', title: 'GC 뒤에도 힙의 80% 이상이 차 있음', body: '살아 있는 데이터에 비해 힙이 작습니다. 여유가 없으면 GC 가 잦고 Full GC 로 떨어지기 쉽습니다. 최대 힙을 늘리세요.' });
 	if (log.format === 'jdk8' && log.collector === 'CMS') out.push({ level: 'info', title: 'CMS 는 JDK 14 에서 없어졌습니다', body: 'JDK 11 이상으로 옮길 때는 G1(기본)을 쓰세요.' });
 	return out;

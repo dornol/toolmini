@@ -169,6 +169,9 @@ export type Delta = {
 export type Cluster = { dCount: number; members: Delta[] };
 export type Comparison = { snaps: Snapshot[]; deltas: Delta[]; totalBytes: number[]; totalCount: number[]; clusters: Cluster[]; findings: Finding[] };
 
+/** 하나씩 넣는 컬렉션의 노드 (같은 수로 늘면 그 컬렉션이 붙잡고 있음) */
+const HOLDER = /HashMap\$Node|ConcurrentHashMap\$Node|LinkedHashMap\$Entry|TreeMap\$Entry|ConcurrentLinkedQueue\$Node|LinkedBlockingQueue\$Node|LinkedList\$Node|ArrayDeque|WeakHashMap\$Entry|ConcurrentSkipListMap\$Node/;
+
 export function compare(snaps: Snapshot[]): Comparison {
 	const names = new Set<string>();
 	for (const s of snaps) for (const r of s.rows) names.add(r.cls);
@@ -191,13 +194,16 @@ export function compare(snaps: Snapshot[]): Comparison {
 		if (c) c.members.push(d);
 		else clusters.push({ dCount: d.dCount, members: [d] });
 	}
-	const useful = clusters.filter((c) => c.members.length >= 2 && c.members.some((m) => m.kind === 'app' || m.kind === 'lib'));
+	// 앱·라이브러리 클래스가 있거나, 매번 늘어난 컬렉션 노드가 있는 묶음 (Map<String, byte[]> 처럼 JDK 타입만 쌓이는 누수도)
+	const useful = clusters.filter((c) => c.members.length >= 2 && c.members.some((m) => m.kind === 'app' || m.kind === 'lib' || (m.steady && HOLDER.test(m.cls))));
 	for (const c of useful) c.members.sort((a, b) => (a.kind === 'app' ? -1 : 0) - (b.kind === 'app' ? -1 : 0) || b.dBytes - a.dBytes);
 
 	const findings: Finding[] = [];
 	const n = snaps.length;
 	const dTotal = totalBytes[n - 1] - totalBytes[0];
-	const allUp = totalBytes.every((b, i) => i === 0 || b > totalBytes[i - 1]);
+	// 매번 늘었나: 구간마다 평균 증가의 1/4 이상 (캐시를 한 번 채우고 멈춘 뒤의 조금씩 흔들림은 늘었다고 보지 않음)
+	const step = dTotal / Math.max(1, n - 1);
+	const allUp = n >= 2 && totalBytes.every((b, i) => i === 0 || b - totalBytes[i - 1] > step / 4);
 	const nonLive = snaps.some((s) => s.live === false);
 	findings.push({
 		level: dTotal > 0 && allUp && dTotal / (totalBytes[0] || 1) > 0.2 ? 'warning' : 'info',
@@ -218,16 +224,23 @@ export function compare(snaps: Snapshot[]): Comparison {
 	}
 	for (const c of useful.slice(0, 3)) {
 		const head = c.members[0];
-		const holders = c.members.filter((m) => /HashMap\$Node|ConcurrentHashMap\$Node|LinkedHashMap\$Entry|TreeMap\$Entry|ConcurrentLinkedQueue\$Node|LinkedBlockingQueue\$Node|LinkedList\$Node|ArrayDeque|WeakHashMap\$Entry|ConcurrentSkipListMap\$Node/.test(m.cls));
+		const holders = c.members.filter((m) => HOLDER.test(m.cls));
+		// 묶음 전체가 매번 늘었나, 첫 구간에만 늘었나 (그 뒤로는 그대로)
+		const steady = c.members.every((m) => m.steady);
+		const once = !steady && n >= 3 && c.members.every((m) => m.counts.slice(1).every((x) => Math.abs(x - m.counts[1]) <= Math.max(3, m.dCount * 0.02)));
+		const jdkOnly = !c.members.some((m) => m.kind === 'app' || m.kind === 'lib');
+		const names = holders.map((h) => prettyClass(h.cls).replace(/^java\.util\.(concurrent\.)?/, '')).join('·');
 		findings.push({
-			level: 'info',
-			title: `약 ${fmtN(c.dCount)}개씩 함께 늘어난 묶음: ${head.cls}${c.members.length > 1 ? ` 외 ${c.members.length - 1}개` : ''}`,
-			facts: c.members.slice(0, 8).map((m) => `${prettyClass(m.cls)} +${fmtN(m.dCount)}개 (+${fmtBytes(m.dBytes)})`),
+			level: steady && (jdkOnly || !sus.length) ? 'warning' : 'info',
+			title: `약 ${fmtN(c.dCount)}개씩 함께 늘어난 묶음: ${head.cls}${c.members.length > 1 ? ` 외 ${c.members.length - 1}개` : ''}${once ? ' (첫 구간에만)' : ''}`,
+			facts: c.members.slice(0, 8).map((m) => `${prettyClass(m.cls)} ${m.counts.map(fmtN).join(' → ')}개 (+${fmtBytes(m.dBytes)})`),
 			causes: [
-				...(holders.length ? [`${holders.map((h) => prettyClass(h.cls).replace(/^java\.util\.(concurrent\.)?/, '')).join('·')} 가 같은 수로 늘었습니다: 그 컬렉션에 하나씩 넣고 빼지 않는 코드가 있습니다.`] : []),
+				...(steady && holders.length ? [`${names} 가 매번 같은 수로 늘었습니다: 그 컬렉션에 하나씩 넣고 빼지 않는 코드가 있습니다.${jdkOnly ? ' 앱 클래스 없이 JDK 타입(String·byte[] 등)만 쌓이는 누수라 Map<String, …> 캐시·static 컬렉션을 찾아보세요.' : ''}`] : []),
+				...(once ? ['처음 구간에만 늘고 그 뒤로는 그대로입니다: 시작할 때 캐시를 채우거나 지연 로딩한 것이면 누수가 아닙니다. 부하를 준 채로 더 긴 간격으로 비교해 보세요.'] : []),
+				...(!steady && !once && nonLive ? ['수가 오르내립니다. live 가 아닌 히스토그램이라 아직 수거 안 된 쓰레기일 수 있습니다: jmap -histo:live 나 jcmd GC.class_histogram 으로 다시 뜨세요.'] : []),
 				'같은 수로 함께 늘어난 클래스는 대개 한 객체가 다른 것들을 하나씩 가진 관계입니다 (예: Session 하나가 ArrayList 하나·byte[] 하나).'
 			],
-			checks: []
+			checks: steady && jdkOnly ? DUMP_CHECKS(snaps[n - 1].pid) : []
 		});
 	}
 	if (!sus.length && dTotal <= 0) findings.push({ level: 'success', title: '계속 늘어난 클래스가 없습니다', facts: [], causes: ['이 구간에서는 누수 모양이 보이지 않습니다. 부하가 있을 때, 더 긴 간격으로 다시 비교해 보세요.'], checks: [] });

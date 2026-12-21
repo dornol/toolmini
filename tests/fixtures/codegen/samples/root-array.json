@@ -1,0 +1,4 @@
+[
+  {"id": 1, "name": "a", "tags": ["x"], "parent": null},
+  {"id": 2, "name": "b", "tags": [], "parent": {"id": 1, "name": "a", "tags": ["x"], "parent": null}}
+]

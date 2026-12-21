@@ -12,6 +12,7 @@
 </script>
 
 <script lang="ts">
+	import { fileToBitmap } from '#lib/image-convert.js';
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { formatBytes } from '#lib/utils.js';
@@ -107,16 +108,7 @@
 	/** 편집 탭에서 보낸 이미지도 이걸로 받는다 */
 	export async function load(file: Blob, name: string) {
 		error = '';
-		try {
-			source = await createImageBitmap(file);
-		} catch {
-			const url = URL.createObjectURL(file);
-			const img = new Image();
-			img.src = url;
-			await img.decode();
-			source = await createImageBitmap(img);
-			URL.revokeObjectURL(url);
-		}
+		source = await fileToBitmap(file, name);
 		fileName = name.replace(/\.[^.]+$/, '') || 'image';
 		mask = null;
 		maskFor = '';

@@ -5,6 +5,7 @@
  */
 
 // ── unhwp JSON 모양 (unhwp 0.25 의 model 을 serde 로 내보낸 것) ──
+import { maxOf } from './utils';
 export type TextStyle = { bold?: boolean; italic?: boolean; underline?: boolean; strikethrough?: boolean; superscript?: boolean; subscript?: boolean; color?: string | null; font_size?: number | null };
 export type Inline =
 	| { Text: { text: string; style?: TextStyle } }
@@ -129,7 +130,7 @@ export function tableGrid(t: Table, fill = false): string[][] {
 			c += cs;
 		}
 	});
-	const width = Math.max(0, ...grid.map((r) => r.length));
+	const width = Math.max(0, maxOf(grid.map((r) => r.length)));
 	// 문서의 rowspan 이 표 끝을 넘으면 남는 줄이 생긴다 → 원래 줄 수만
 	return grid.slice(0, t.rows.length).map((r) => Array.from({ length: width }, (_, i) => r[i] ?? ''));
 }

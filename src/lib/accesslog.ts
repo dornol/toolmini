@@ -1,5 +1,6 @@
 // access log 분석: nginx·Apache(combined·common), Tomcat·Spring Boot(AccessLogValve, %D·%T), AWS ALB, JSON 한 줄 로그,
 // 직접 정한 nginx log_format·Tomcat pattern → 요청 수·상태 코드·응답 시간 추이, 경로별 p50/p95/p99, 느린 요청, IP·스캐너, 502·504·499 원인 짚기.
+import { maxOf } from './utils';
 import { labeler, replacer, ipv4Like } from './masker';
 
 export type Rec = {
@@ -480,7 +481,7 @@ export function analyze(p: ParseResult): Analysis {
 		return { ...e, p50: pct(s, 0.5), p95: pct(s, 0.95), p99: pct(s, 0.99), max: s.at(-1) };
 	});
 	endpoints.sort((a, b) => b.count - a.count);
-	const ipList: IpStat[] = [...ips.values()].map(({ secs, ...x }) => ({ ...x, peakPerSec: secs.size ? Math.max(...secs.values()) : 0 }));
+	const ipList: IpStat[] = [...ips.values()].map(({ secs, ...x }) => ({ ...x, peakPerSec: secs.size ? maxOf(secs.values()) : 0 }));
 	ipList.sort((a, b) => b.count - a.count);
 	const statuses = [...byStatus.entries()].map(([code, m]) => ({ code, count: [...m.values()].reduce((a, b) => a + b, 0), paths: [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5) })).sort((a, b) => a.code - b.code);
 	allRt.sort((a, b) => a - b);

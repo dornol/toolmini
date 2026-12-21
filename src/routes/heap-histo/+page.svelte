@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { maxOf } from '#lib/utils.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import FindingList from '#lib/FindingList.svelte';
 	import * as H from '#lib/histo.js';
@@ -42,7 +43,7 @@
 		const d = filter === 'mine' ? cmp.deltas.filter((x) => x.kind === 'app' || x.kind === 'lib') : cmp.deltas;
 		return d.slice(0, topN);
 	});
-	const maxD = $derived(Math.max(1, ...deltas.map((d) => Math.abs(d.dBytes))));
+	const maxD = $derived(Math.max(1, maxOf(deltas.map((d) => Math.abs(d.dBytes)))));
 	const topRows = $derived(last ? (filter === 'mine' ? last.rows.filter((r) => ['app', 'lib'].includes(H.kindOf(r.cls))) : last.rows).slice(0, topN) : []);
 	const num = (n: number) => n.toLocaleString('en-US');
 	const sign = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '');

@@ -31,3 +31,15 @@ export function formatBytes(n: number): string {
 	if (n < 1024 ** 2) return `${(n / 1024).toFixed(1)} KB`;
 	return `${(n / 1024 ** 2).toFixed(2)} MB`;
 }
+
+/** Math.max(...arr) 는 원소가 십몇만 개를 넘으면 호출 스택을 넘는다 (RangeError): 큰 배열은 이걸로. 비면 -Infinity */
+export function maxOf(xs: Iterable<number>): number {
+	let m = -Infinity;
+	for (const x of xs) if (x > m) m = x;
+	return m;
+}
+export function minOf(xs: Iterable<number>): number {
+	let m = Infinity;
+	for (const x of xs) if (x < m) m = x;
+	return m;
+}

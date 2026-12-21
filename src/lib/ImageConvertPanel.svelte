@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { formatBytes } from '#lib/utils.js';
-	import { saveUrl, canvasToBlob } from '#lib/download.js';
+	import { saveUrl } from '#lib/download.js';
+	import { FORMATS, supportedFormats, loadImage, loadFile, convertImage } from '#lib/image-convert.js';
 
 	/** 이 이미지를 편집 탭에서 열기 */
 	let { onedit }: { onedit?: (file: File) => void } = $props();
@@ -17,13 +18,6 @@
 		error?: string;
 		busy: boolean;
 	};
-
-	const FORMATS = [
-		{ mime: 'image/png', ext: 'png', label: 'PNG' },
-		{ mime: 'image/jpeg', ext: 'jpg', label: 'JPG' },
-		{ mime: 'image/webp', ext: 'webp', label: 'WebP' },
-		{ mime: 'image/avif', ext: 'avif', label: 'AVIF' }
-	];
 
 	let supported = $state<string[]>(['image/png', 'image/jpeg']);
 	let items = $state<Item[]>([]);
@@ -40,9 +34,7 @@
 
 	onMount(() => {
 		// 이 브라우저의 canvas가 인코딩할 수 있는 포맷만 노출
-		const c = document.createElement('canvas');
-		c.width = c.height = 1;
-		supported = FORMATS.map((f) => f.mime).filter((m) => c.toDataURL(m).startsWith(`data:${m}`));
+		supported = supportedFormats();
 		return () => items.forEach(release);
 	});
 
@@ -51,42 +43,17 @@
 		if (it.out) URL.revokeObjectURL(it.out.url);
 	}
 
-	function loadImage(src: string) {
-		return new Promise<HTMLImageElement>((resolve, reject) => {
-			const img = new Image();
-			img.onload = () => resolve(img);
-			img.onerror = () => reject(new Error('이 브라우저에서 디코딩할 수 없는 이미지입니다.'));
-			img.src = src;
-		});
-	}
-
 	async function onfiles(files: File[]) {
 		for (const file of files) {
-			const src = URL.createObjectURL(file);
-			const item: Item = { id: nextId++, file, src, w: 0, h: 0, busy: false };
-			items.push(item);
-			const it = items[items.length - 1];
+			// SVG 는 크기를 채운 사본으로 (image-convert.ts 의 sizeSvg): 미리보기·변환이 같은 그림을 쓴다
+			let item: Item;
 			try {
-				const img = await loadImage(src);
-				it.w = img.naturalWidth;
-				it.h = img.naturalHeight;
+				const { img, url } = await loadFile(file);
+				item = { id: nextId++, file, src: url, w: img.naturalWidth, h: img.naturalHeight, busy: false };
 			} catch (e) {
-				it.error = (e as Error).message;
+				item = { id: nextId++, file, src: URL.createObjectURL(file), w: 0, h: 0, busy: false, error: (e as Error).message };
 			}
-		}
-	}
-
-	function targetSize(w: number, h: number) {
-		if (!w || !h) return { w: target, h: target }; // 크기 정보 없는 SVG
-		switch (resize) {
-			case 'scale':
-				return { w: Math.max(1, Math.round((w * scale) / 100)), h: Math.max(1, Math.round((h * scale) / 100)) };
-			case 'width':
-				return { w: target, h: Math.max(1, Math.round((h * target) / w)) };
-			case 'height':
-				return { w: Math.max(1, Math.round((w * target) / h)), h: target };
-			default:
-				return { w, h };
+			items.push(item);
 		}
 	}
 
@@ -96,20 +63,7 @@
 		it.error = undefined;
 		try {
 			const img = await loadImage(it.src);
-			const { w, h } = targetSize(img.naturalWidth, img.naturalHeight);
-			const canvas = document.createElement('canvas');
-			canvas.width = w;
-			canvas.height = h;
-			const ctx = canvas.getContext('2d')!;
-			if (format === 'image/jpeg') {
-				// JPG는 투명도가 없으므로 배경색으로 채움
-				ctx.fillStyle = bg;
-				ctx.fillRect(0, 0, w, h);
-			}
-			ctx.imageSmoothingQuality = 'high';
-			ctx.drawImage(img, 0, 0, w, h);
-			const blob = await canvasToBlob(canvas, format, quality);
-			if (!blob) throw new Error('인코딩 실패');
+			const { blob, w, h } = await convertImage(img, { format, quality, resize, scale, target, bg });
 			if (it.out) URL.revokeObjectURL(it.out.url);
 			const base = it.file.name.replace(/\.[^.]+$/, '');
 			it.out = { url: URL.createObjectURL(blob), size: blob.size, name: `${base}.${fmt.ext}`, w, h };

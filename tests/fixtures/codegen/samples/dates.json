@@ -1,0 +1,6 @@
+{
+  "utc": "2026-03-10T09:15:30Z", "offset": "2026-03-10T09:15:30.123456789+09:00", "local": "2026-03-10T09:15:30",
+  "localMillis": "2026-03-10T09:15:30.250", "date": "2026-03-10", "badDate": "2026-02-30", "notDate": "2026-13-01",
+  "time": "09:15:30", "uuidUpper": "3F2B8C1E-5D4A-4B7E-9C2F-1A2B3C4D5E6F", "uuidLower": "3f2b8c1e-5d4a-4b7e-9c2f-1a2b3c4d5e6f",
+  "mixedDates": ["2026-03-10", "not a date"], "space": "2026-03-10 09:15:30", "offsetNoColon": "2026-03-10T09:15:30+0900"
+}

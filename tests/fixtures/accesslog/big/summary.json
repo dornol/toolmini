@@ -1,0 +1,61 @@
+{
+ "lines": 500000,
+ "parsed": {
+  "format": "combined",
+  "rtUnit": "s",
+  "skipped": 0
+ },
+ "sameAsPython": {
+  "count": true,
+  "statusClass": true,
+  "statuses": true,
+  "rt": true,
+  "bytes": true,
+  "buckets": true,
+  "endpoints": true,
+  "ips": true
+ },
+ "endpoints": 40625,
+ "monitorIp": {
+  "count": 176400,
+  "peakPerSec": 1,
+  "seconds": 176400
+ },
+ "goaccess": {
+  "total": 500000,
+  "failed": 0,
+  "statusesSame": true,
+  "maxSec": 60
+ },
+ "statuses": {
+  "200": 380645,
+  "201": 17101,
+  "204": 10216,
+  "301": 6593,
+  "304": 16853,
+  "400": 10309,
+  "401": 6914,
+  "403": 3451,
+  "404": 20698,
+  "499": 3400,
+  "500": 6855,
+  "502": 10035,
+  "503": 3453,
+  "504": 3477
+ },
+ "rt": {
+  "p50": 0.02,
+  "p95": 0.299,
+  "p99": 1.105,
+  "max": 60
+ },
+ "findings": [
+  "[error] 5xx 오류 23820건 (4.8%)",
+  "[error] 502 Bad Gateway 10035건: 프록시가 백엔드에서 정상 응답을 받지 못함",
+  "[error] 504 Gateway Timeout 3477건: 백엔드가 제한 시간 안에 응답하지 않음",
+  "[warning] 499 3400건: 클라이언트가 응답을 기다리다 먼저 끊음 (nginx)",
+  "[info] 스캐너·봇으로 보이는 IP 25개",
+  "[info] 한 IP 의 요청이 많습니다",
+  "[info] 5xx 가 가장 많았던 때"
+ ]
+}

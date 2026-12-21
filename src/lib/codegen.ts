@@ -39,15 +39,26 @@ type Ty =
 type Shape = { ty: Ty; nullable: boolean };
 type Field = { shape: Shape; seen: number };
 
-const RE_OFFSET = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)$/;
-const RE_LOCAL = /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/;
-const RE_DATE = /^\d{4}-\d\d-\d\d$/;
+// 시각은 RFC 3339 꼴만: 초까지 있고 시간대는 Z 나 +09:00 (Java OffsetDateTime·Go time.Time 이 읽는 꼴. +0900 은 둘 다 못 읽는다)
+const RE_OFFSET = /^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d):(\d\d)(\.\d{1,9})?(Z|[+-](\d\d):(\d\d))$/;
+const RE_LOCAL = /^(\d{4}-\d\d-\d\d)T(\d\d):(\d\d)(?::(\d\d)(\.\d{1,9})?)?$/;
+const RE_DATE = /^(\d{4})-(\d\d)-(\d\d)$/;
 const RE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/** 달력에 있는 날 (2026-02-30·2026-13-01 은 LocalDate 로 못 읽는다) */
+function realDate(d: string): boolean {
+	const m = RE_DATE.exec(d);
+	if (!m) return false;
+	const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+	return t.getUTCFullYear() === +m[1] && t.getUTCMonth() === +m[2] - 1 && t.getUTCDate() === +m[3];
+}
+const realTime = (h: string, mi: string, sec = '0') => +h < 24 && +mi < 60 && +sec < 60;
+
 function strFmt(v: string): StrFmt {
-	if (RE_OFFSET.test(v)) return 'offset';
-	if (RE_LOCAL.test(v)) return 'local';
-	if (RE_DATE.test(v)) return 'date';
+	let m = RE_OFFSET.exec(v);
+	if (m) return realDate(m[1]) && realTime(m[2], m[3], m[4]) && (m[6] === 'Z' || (+m[7] < 18 && +m[8] < 60)) ? 'offset' : null;
+	if ((m = RE_LOCAL.exec(v))) return realDate(m[1]) && realTime(m[2], m[3], m[4]) ? 'local' : null;
+	if (RE_DATE.test(v)) return realDate(v) ? 'date' : null;
 	if (RE_UUID.test(v)) return 'uuid';
 	return null;
 }
@@ -130,7 +141,8 @@ function collect(root: Extract<Ty, { k: 'obj' }>, rootName: string): { classes: 
 	const classes: Cls[] = [];
 	const nameOf = new Map<Ty, string>();
 	const bySig = new Map<string, string>();
-	const used = new Set<string>();
+	// 언어 기본 타입·import 하는 타입과 같은 이름이면 그 타입을 가린다 (Kotlin 의 class Map → List<Map> 이 내 클래스를 가리킴)
+	const used = new Set<string>(RESERVED_TYPES);
 	const visit = (t: Ty, name: string) => {
 		if (t.k === 'arr') return visit(t.of.ty, name);
 		if (t.k !== 'obj') return;
@@ -161,6 +173,40 @@ function singularHint(key: string): string {
 	const one = singular(last);
 	return one === last ? [...w, 'item'].join('_') : [...w.slice(0, -1), one].join('_');
 }
+
+const RESERVED_TYPES = [
+	// Kotlin·Java·TypeScript 기본 타입
+	'Any', 'Unit', 'Nothing', 'String', 'Int', 'Long', 'Short', 'Byte', 'Double', 'Float', 'Boolean', 'Char', 'Number', 'Array', 'List', 'Map', 'Set', 'Pair',
+	'Object', 'Integer', 'Character', 'Void', 'Class', 'Enum', 'Record', 'Override', 'Deprecated', 'Iterable', 'Collection', 'Comparable', 'Exception', 'Error', 'Throwable',
+	'Date', 'Promise', 'Function', 'Symbol', 'BigInt', 'Partial', 'Readonly', 'JSON', 'Math',
+	// 생성 코드가 import 하는 타입
+	'OffsetDateTime', 'LocalDateTime', 'LocalDate', 'UUID', 'BigInteger', 'BigDecimal', 'JsonProperty', 'SerialName', 'Serializable', 'JsonElement', 'JsonPrimitive'
+];
+
+/** 한 클래스 안에서 이름이 겹치면 번호를 붙인다 (user_id·userId·user-id → userId, userId2, userId3) */
+function uniqueNames(keys: string[], name: (k: string) => string): string[] {
+	const used = new Set<string>();
+	return keys.map((k) => {
+		const base = name(k);
+		let n = base;
+		for (let i = 2; used.has(n); i++) n = base + i;
+		used.add(n);
+		return n;
+	});
+}
+
+/** Jackson 은 @JsonProperty("") 를 「이름 없음」으로 읽어 빈 이름 키를 받을 수 없다: 빼고 알린다 */
+function jacksonFields(c: Cls, ctx: Ctx): [string, Field][] {
+	const all = [...c.obj.fields];
+	if (ctx.opts.annotations !== 'jackson' || !c.obj.fields.has('')) return all;
+	ctx.notes.push(`${c.name} 의 빈 이름 키("")는 Jackson @JsonProperty 로 적을 수 없어(빈 이름은 「이름 없음」) @JsonIgnoreProperties("") 로 건너뜁니다: 값이 필요하면 @JsonAnySetter 로 받으세요`);
+	ctx.imports.add('com.fasterxml.jackson.annotation.JsonIgnoreProperties');
+	return all.filter(([k]) => k !== '');
+}
+const ignoreEmpty = (c: Cls, ctx: Ctx) => (ctx.opts.annotations === 'jackson' && c.obj.fields.has('') ? '@JsonIgnoreProperties("")\n' : '');
+
+/** Kotlin 문자열 리터럴: JSON 이스케이프에 더해 $ 도 (문자열 템플릿) */
+const kString = (s: string) => JSON.stringify(s).replace(/\$/g, '\\$');
 
 // ── 출력 ──
 
@@ -193,6 +239,8 @@ export function generate(input: string, opts: Options = DEFAULT_OPTIONS): Result
 			code = go(classes, ctx);
 			break;
 	}
+	if ((opts.lang === 'kotlin' || opts.lang === 'java') && opts.annotations === 'jackson' && opts.richTypes && /\bOffsetDateTime\b/.test(code))
+		notes.push('Jackson 은 OffsetDateTime 을 읽을 때 기본으로 UTC 로 바꿉니다 (+09:00 → Z, 같은 순간). 시간대를 그대로 두려면 DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE 을 끄세요 (Spring Boot: spring.jackson.deserialization.adjust-dates-to-context-time-zone=false)');
 	return { code, notes: [...new Set(notes)], classes: classes.length };
 }
 
@@ -221,6 +269,12 @@ function kType(t: Ty, key: string, ctx: Ctx): string {
 			return 'String';
 		case 'int':
 			if (t.size === 2) {
+				// kotlinx.serialization 에는 BigInteger 직렬화기가 없다: 숫자 원문을 그대로 담는 JsonPrimitive 로
+				if (ctx.opts.annotations === 'kotlinx') {
+					ctx.imports.add('kotlinx.serialization.json.JsonPrimitive');
+					ctx.notes.push(`「${key}」 는 Long 을 넘는 정수인데 kotlinx.serialization 에는 BigInteger 직렬화기가 없어 JsonPrimitive 로 두었습니다 (.content.toBigInteger()). 다시 쓸 때 kotlinx 는 Long·ULong 을 넘는 음수를 Double 로 써서 값이 바뀝니다`);
+					return 'JsonPrimitive';
+				}
 				ctx.imports.add('java.math.BigInteger');
 				return 'BigInteger';
 			}
@@ -249,24 +303,28 @@ function kotlin(classes: Cls[], ctx: Ctx): string {
 		if (ctx.opts.richTypes) ctx.notes.push('kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다');
 	}
 	const blocks = classes.map((c) => {
-		const lines = [...c.obj.fields].map(([key, f]) => {
+		const fields = jacksonFields(c, ctx);
+		const names = uniqueNames(fields.map(([k]) => k), camel);
+		const lines = fields.map(([key, f], i) => {
 			explain(f.shape.ty, key, ctx);
-			const name = camel(key);
+			const name = names[i];
 			const ann: string[] = [];
 			if (name !== key) {
 				if (annotations === 'jackson') {
 					ctx.imports.add('com.fasterxml.jackson.annotation.JsonProperty');
-					ann.push(`@JsonProperty(${JSON.stringify(key)})`);
+					ann.push(`@JsonProperty(${kString(key)})`);
+					// aB 의 getter getAB 는 빈 규칙으로 "ab"(Jackson 3 은 "AB") 라 매개변수와 이어지지 않아 쓸 때 키가 하나 더 생긴다
+					if (/^[a-z][A-Z]/.test(name)) ann.push(`@get:JsonProperty(${kString(key)})`);
 				} else if (annotations === 'kotlinx') {
 					ctx.imports.add('kotlinx.serialization.SerialName');
-					ann.push(`@SerialName(${JSON.stringify(key)})`);
+					ann.push(`@SerialName(${kString(key)})`);
 				}
 			}
 			const nullable = f.shape.nullable || optionalOf(f, c.obj) || f.shape.ty.k === 'unknown';
 			const type = kType(f.shape.ty, key, ctx) + (nullable ? '?' : '');
 			return `${ann.map((a) => `    ${a}\n`).join('')}    val ${kotlinIdent(name)}: ${type}${nullable ? ' = null' : ''},`;
 		});
-		const head = annotations === 'kotlinx' ? '@Serializable\n' : '';
+		const head = annotations === 'kotlinx' ? '@Serializable\n' : ignoreEmpty(c, ctx);
 		return lines.length ? `${head}data class ${c.name}(\n${lines.join('\n')}\n)` : `${head}class ${c.name}`;
 	});
 	return withImports(ctx, (i) => `import ${i}`) + blocks.join('\n\n') + '\n';
@@ -308,9 +366,11 @@ function jType(t: Ty, key: string, ctx: Ctx, boxed: boolean): string {
 
 function java(classes: Cls[], ctx: Ctx): string {
 	const record = (c: Cls, indent: string, nested: string[]) => {
-		const params = [...c.obj.fields].map(([key, f]) => {
+		const fields = jacksonFields(c, ctx);
+		const names = uniqueNames(fields.map(([k]) => k), (k) => javaIdent(camel(k)));
+		const params = fields.map(([key, f], i) => {
 			explain(f.shape.ty, key, ctx);
-			const name = javaIdent(camel(key));
+			const name = names[i];
 			let ann = '';
 			if (name !== key && ctx.opts.annotations === 'jackson') {
 				ctx.imports.add('com.fasterxml.jackson.annotation.JsonProperty');
@@ -319,7 +379,7 @@ function java(classes: Cls[], ctx: Ctx): string {
 			const boxed = f.shape.nullable || optionalOf(f, c.obj);
 			return `${indent}        ${ann}${jType(f.shape.ty, key, ctx, boxed)} ${name}`;
 		});
-		const head = `${indent}public record ${c.name}(`;
+		const head = `${ignoreEmpty(c, ctx).replace(/^./, (x) => indent + x)}${indent}public record ${c.name}(`;
 		const body = nested.length ? ` {\n\n${nested.join('\n\n')}\n${indent}}` : ' {\n' + indent + '}';
 		return params.length ? `${head}\n${params.join(',\n')})${body}` : `${head})${body}`;
 	};
@@ -390,8 +450,11 @@ function goType(t: Ty, ctx: Ctx, key: string): string {
 			return 'float64';
 		case 'bool':
 			return 'bool';
-		case 'arr':
-			return '[]' + goType(t.of.ty, ctx, key);
+		case 'arr': {
+			// null 원소는 포인터여야 null 로 남는다 ([]Item 이면 빈 구조체 {} 가 됨)
+			const inner = goType(t.of.ty, ctx, key);
+			return '[]' + (t.of.nullable && !/^(\[\]|any$|json\.Number$)/.test(inner) ? '*' : '') + inner;
+		}
 		case 'obj':
 			return ctx.nameOf.get(t)!;
 		default:
@@ -411,7 +474,10 @@ function go(classes: Cls[], ctx: Ctx): string {
 			const ref = !/^(\[\]|any$|json\.Number$)/.test(type);
 			// null 이 올 수 있거나, 일부에만 있는 객체는 포인터 (값 타입 구조체는 omitempty 로도 빠지지 않는다)
 			if (ref && (f.shape.nullable || (optionalOf(f, c.obj) && f.shape.ty.k === 'obj'))) type = '*' + type;
-			const tag = `\`json:"${key.replace(/["\\`]/g, '')}${optionalOf(f, c.obj) || f.shape.nullable ? ',omitempty' : ''}"\``;
+			// encoding/json 의 태그 이름에 쓸 수 있는 글자 (isValidTag): 쉼표·따옴표·역슬래시·` 는 안 된다
+			const tagOk = key !== '' && [...key].every((ch) => /[\p{L}\p{N}]/u.test(ch) || '!#$%&()*+-./:;<=>?@[]^_{|}~ '.includes(ch));
+			if (!tagOk) ctx.notes.push(`「${key}」 는 Go 의 json 태그로 적을 수 없는 이름이라 ${name} 를 json:"-" 로 두었습니다: 이 키는 직접 UnmarshalJSON 으로 읽어야 합니다`);
+			const tag = tagOk ? `\`json:"${key}${optionalOf(f, c.obj) || f.shape.nullable ? ',omitempty' : ''}"\`` : '`json:"-"`';
 			return [name, type, tag];
 		});
 		const w0 = Math.max(0, ...rows.map((r) => r[0].length));

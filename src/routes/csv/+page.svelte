@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { maxOf } from '#lib/utils.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -61,7 +62,7 @@
 
 	const table = $derived(book?.tables[sheet] ?? null);
 	const notes = $derived(table ? C.inspect(table, header) : []);
-	const width = $derived(table ? Math.max(0, ...table.rows.map((r) => r.length)) : 0);
+	const width = $derived(table ? Math.max(0, maxOf(table.rows.map((r) => r.length))) : 0);
 	const head = $derived(table ? (header ? C.headers(table) : Array.from({ length: width }, (_, i) => C.colName(i))) : []);
 	const noteCols = $derived(new Map(notes.filter((n) => n.col !== undefined).map((n) => [n.col!, n.level])));
 	/** 주의 표시: 열이 있으면 그 칸만, 없으면(칸 수가 다른 줄) 줄 전체 */

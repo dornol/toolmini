@@ -1,0 +1,91 @@
+{
+ "arrays.kotlin.jackson": [
+  "「alwaysNull」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「emptyArr」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "arrays.kotlin.kotlinx": [
+  "kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다",
+  "「alwaysNull」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「emptyArr」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "arrays.java.jackson": [
+  "「alwaysNull」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「emptyArr」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "arrays.typescript.jackson": [
+  "「alwaysNull」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「emptyArr」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "arrays.go.jackson": [
+  "「alwaysNull」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「emptyArr」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "dates.kotlin.jackson": [
+  "Jackson 은 OffsetDateTime 을 읽을 때 기본으로 UTC 로 바꿉니다 (+09:00 → Z, 같은 순간). 시간대를 그대로 두려면 DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE 을 끄세요 (Spring Boot: spring.jackson.deserialization.adjust-dates-to-context-time-zone=false)"
+ ],
+ "dates.kotlin.kotlinx": [
+  "kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다"
+ ],
+ "dates.java.jackson": [
+  "Jackson 은 OffsetDateTime 을 읽을 때 기본으로 UTC 로 바꿉니다 (+09:00 → Z, 같은 순간). 시간대를 그대로 두려면 DeserializationFeature.ADJUST_DATES_TO_CONTEXT_TIME_ZONE 을 끄세요 (Spring Boot: spring.jackson.deserialization.adjust-dates-to-context-time-zone=false)"
+ ],
+ "dates.typescript.jackson": [],
+ "dates.go.jackson": [],
+ "keywords.kotlin.jackson": [
+  "Root 의 빈 이름 키(\"\")는 Jackson @JsonProperty 로 적을 수 없어(빈 이름은 「이름 없음」) @JsonIgnoreProperties(\"\") 로 건너뜁니다: 값이 필요하면 @JsonAnySetter 로 받으세요",
+  "「List」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "keywords.kotlin.kotlinx": [
+  "kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다",
+  "「List」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "keywords.java.jackson": [
+  "Root 의 빈 이름 키(\"\")는 Jackson @JsonProperty 로 적을 수 없어(빈 이름은 「이름 없음」) @JsonIgnoreProperties(\"\") 로 건너뜁니다: 값이 필요하면 @JsonAnySetter 로 받으세요",
+  "「List」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "keywords.typescript.jackson": [
+  "「List」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "keywords.go.jackson": [
+  "「List」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다",
+  "「quote\"d」 는 Go 의 json 태그로 적을 수 없는 이름이라 QuoteD 를 json:\"-\" 로 두었습니다: 이 키는 직접 UnmarshalJSON 으로 읽어야 합니다",
+  "「back\\slash」 는 Go 의 json 태그로 적을 수 없는 이름이라 BackSlash 를 json:\"-\" 로 두었습니다: 이 키는 직접 UnmarshalJSON 으로 읽어야 합니다",
+  "「a,b」 는 Go 의 json 태그로 적을 수 없는 이름이라 AB3 를 json:\"-\" 로 두었습니다: 이 키는 직접 UnmarshalJSON 으로 읽어야 합니다",
+  "「」 는 Go 의 json 태그로 적을 수 없는 이름이라 Value3 를 json:\"-\" 로 두었습니다: 이 키는 직접 UnmarshalJSON 으로 읽어야 합니다"
+ ],
+ "numbers.kotlin.jackson": [],
+ "numbers.kotlin.kotlinx": [
+  "kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다",
+  "「beyondLong」 는 Long 을 넘는 정수인데 kotlinx.serialization 에는 BigInteger 직렬화기가 없어 JsonPrimitive 로 두었습니다 (.content.toBigInteger()). 다시 쓸 때 kotlinx 는 Long·ULong 을 넘는 음수를 Double 로 써서 값이 바뀝니다",
+  "「negBeyond」 는 Long 을 넘는 정수인데 kotlinx.serialization 에는 BigInteger 직렬화기가 없어 JsonPrimitive 로 두었습니다 (.content.toBigInteger()). 다시 쓸 때 kotlinx 는 Long·ULong 을 넘는 음수를 Double 로 써서 값이 바뀝니다"
+ ],
+ "numbers.java.jackson": [],
+ "numbers.typescript.jackson": [
+  "「long」 는 2^53 을 넘는 정수라 JavaScript 숫자로 받으면 값이 바뀝니다: 서버에서 문자열로 보내는 것을 고려하세요",
+  "「beyondLong」 는 2^53 을 넘는 정수라 JavaScript 숫자로 받으면 값이 바뀝니다: 서버에서 문자열로 보내는 것을 고려하세요",
+  "「negBeyond」 는 2^53 을 넘는 정수라 JavaScript 숫자로 받으면 값이 바뀝니다: 서버에서 문자열로 보내는 것을 고려하세요",
+  "「unsafe」 는 2^53 을 넘는 정수라 JavaScript 숫자로 받으면 값이 바뀝니다: 서버에서 문자열로 보내는 것을 고려하세요"
+ ],
+ "numbers.go.jackson": [],
+ "root_array.kotlin.jackson": [
+  "최상위가 배열입니다: 항목 하나를 Root 로 만들었습니다 (List<Root> 로 받으세요)",
+  "「parent」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "root_array.kotlin.kotlinx": [
+  "최상위가 배열입니다: 항목 하나를 Root 로 만들었습니다 (List<Root> 로 받으세요)",
+  "kotlinx.serialization 은 java.time·UUID 를 기본으로 직렬화하지 못해 문자열로 두었습니다",
+  "「parent」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "root_array.java.jackson": [
+  "최상위가 배열입니다: 항목 하나를 Root 로 만들었습니다 (List<Root> 로 받으세요)",
+  "「parent」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "root_array.typescript.jackson": [
+  "최상위가 배열입니다: 항목 하나를 Root 로 만들었습니다 (List<Root> 로 받으세요)",
+  "「parent」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ],
+ "root_array.go.jackson": [
+  "최상위가 배열입니다: 항목 하나를 Root 로 만들었습니다 (List<Root> 로 받으세요)",
+  "「parent」 는 null 이나 빈 배열만 있어 종류를 알 수 없습니다: 실제 값이 든 예시를 넣으면 정확해집니다"
+ ]
+}

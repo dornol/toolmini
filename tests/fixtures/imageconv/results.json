@@ -1,0 +1,2012 @@
+{
+ "chromium": {
+  "supported": [
+   "image/png",
+   "image/jpeg",
+   "image/webp"
+  ],
+  "cases": {
+   "alpha-png": {
+    "format": "PNG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/png",
+    "bytes": 515,
+    "wrongType": false,
+    "opaqueExact": true,
+    "alpha": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-jpg-white": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1111,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-jpg-red": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1110,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-webp": {
+    "format": "WEBP",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/webp",
+    "bytes": 790,
+    "wrongType": false,
+    "alphaBands": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-avif": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-jpg-10": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1360,
+    "wrongType": false,
+    "psnr": 29
+   },
+   "photo-jpg-50": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 2509,
+    "wrongType": false,
+    "psnr": 35
+   },
+   "photo-jpg-90": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 4672,
+    "wrongType": false,
+    "psnr": 41
+   },
+   "photo-webp-10": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 1116,
+    "wrongType": false,
+    "psnr": 33
+   },
+   "photo-webp-90": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 2852,
+    "wrongType": false,
+    "psnr": 42
+   },
+   "photo-avif-10": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-avif-90": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-width-100": {
+    "format": "PNG",
+    "size": [
+     100,
+     67
+    ],
+    "reported": [
+     100,
+     67
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 10140,
+    "wrongType": false
+   },
+   "photo-height-40": {
+    "format": "PNG",
+    "size": [
+     60,
+     40
+    ],
+    "reported": [
+     60,
+     40
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 3812,
+    "wrongType": false
+   },
+   "exif6-png": {
+    "format": "PNG",
+    "size": [
+     40,
+     80
+    ],
+    "reported": [
+     40,
+     80
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 890,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "exif6-half": {
+    "format": "PNG",
+    "size": [
+     20,
+     40
+    ],
+    "reported": [
+     20,
+     40
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 362,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "gray16-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 241,
+    "wrongType": false,
+    "mean": [
+     124,
+     124,
+     124
+    ]
+   },
+   "cmyk-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 129,
+    "wrongType": false,
+    "mean": [
+     255,
+     0,
+     0
+    ]
+   },
+   "gif-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 132,
+    "wrongType": false,
+    "mean": [
+     0,
+     0,
+     255
+    ]
+   },
+   "bmp-png": {
+    "format": "PNG",
+    "size": [
+     30,
+     20
+    ],
+    "reported": [
+     30,
+     20
+    ],
+    "natural": [
+     30,
+     20
+    ],
+    "bitmap": [
+     30,
+     20
+    ],
+    "asked": "image/png",
+    "bytes": 140,
+    "wrongType": false,
+    "mean": [
+     10,
+     200,
+     30
+    ]
+   },
+   "ico-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 134,
+    "wrongType": false,
+    "mean": [
+     200,
+     30,
+     30
+    ]
+   },
+   "stripes-10": {
+    "format": "PNG",
+    "size": [
+     40,
+     40
+    ],
+    "reported": [
+     40,
+     40
+    ],
+    "natural": [
+     400,
+     400
+    ],
+    "bitmap": [
+     400,
+     400
+    ],
+    "asked": "image/png",
+    "bytes": 186,
+    "wrongType": false,
+    "meanGray": 127,
+    "stdev": 0.0
+   },
+   "viewbox-none": {
+    "format": "PNG",
+    "size": [
+     200,
+     100
+    ],
+    "reported": [
+     200,
+     100
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 879,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "viewbox-width": {
+    "format": "PNG",
+    "size": [
+     400,
+     200
+    ],
+    "reported": [
+     400,
+     200
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 2451,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-none": {
+    "format": "PNG",
+    "size": [
+     120,
+     60
+    ],
+    "reported": [
+     120,
+     60
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 353,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-x2": {
+    "format": "PNG",
+    "size": [
+     240,
+     120
+    ],
+    "reported": [
+     240,
+     120
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 1095,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "square-none": {
+    "format": "PNG",
+    "size": [
+     100,
+     100
+    ],
+    "reported": [
+     100,
+     100
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 2366,
+    "wrongType": false,
+    "circle": [
+     100,
+     100
+    ]
+   },
+   "square-width": {
+    "format": "PNG",
+    "size": [
+     200,
+     200
+    ],
+    "reported": [
+     200,
+     200
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 5279,
+    "wrongType": false,
+    "circle": [
+     200,
+     200
+    ]
+   }
+  },
+  "version": "161.0.8219.4"
+ },
+ "firefox": {
+  "supported": [
+   "image/png",
+   "image/jpeg",
+   "image/webp"
+  ],
+  "cases": {
+   "alpha-png": {
+    "format": "PNG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/png",
+    "bytes": 396,
+    "wrongType": false,
+    "opaqueExact": true,
+    "alpha": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-jpg-white": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1330,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-jpg-red": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1345,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-webp": {
+    "format": "WEBP",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/webp",
+    "bytes": 326,
+    "wrongType": false,
+    "alphaBands": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-avif": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-jpg-10": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1516,
+    "wrongType": false,
+    "psnr": 29
+   },
+   "photo-jpg-50": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 2600,
+    "wrongType": false,
+    "psnr": 35
+   },
+   "photo-jpg-90": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 6273,
+    "wrongType": false,
+    "psnr": 44
+   },
+   "photo-webp-10": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 638,
+    "wrongType": false,
+    "psnr": 33
+   },
+   "photo-webp-90": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 2380,
+    "wrongType": false,
+    "psnr": 42
+   },
+   "photo-avif-10": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-avif-90": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-width-100": {
+    "format": "PNG",
+    "size": [
+     100,
+     67
+    ],
+    "reported": [
+     100,
+     67
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 8233,
+    "wrongType": false
+   },
+   "photo-height-40": {
+    "format": "PNG",
+    "size": [
+     60,
+     40
+    ],
+    "reported": [
+     60,
+     40
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 2551,
+    "wrongType": false
+   },
+   "exif6-png": {
+    "format": "PNG",
+    "size": [
+     40,
+     80
+    ],
+    "reported": [
+     40,
+     80
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 688,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "exif6-half": {
+    "format": "PNG",
+    "size": [
+     20,
+     40
+    ],
+    "reported": [
+     20,
+     40
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 311,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "gray16-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 145,
+    "wrongType": false,
+    "mean": [
+     124,
+     124,
+     124
+    ]
+   },
+   "cmyk-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 132,
+    "wrongType": false,
+    "mean": [
+     255,
+     0,
+     0
+    ]
+   },
+   "gif-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 132,
+    "wrongType": false,
+    "mean": [
+     0,
+     0,
+     255
+    ]
+   },
+   "bmp-png": {
+    "format": "PNG",
+    "size": [
+     30,
+     20
+    ],
+    "reported": [
+     30,
+     20
+    ],
+    "natural": [
+     30,
+     20
+    ],
+    "bitmap": [
+     30,
+     20
+    ],
+    "asked": "image/png",
+    "bytes": 132,
+    "wrongType": false,
+    "mean": [
+     10,
+     200,
+     30
+    ]
+   },
+   "ico-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 136,
+    "wrongType": false,
+    "mean": [
+     200,
+     30,
+     30
+    ]
+   },
+   "stripes-10": {
+    "format": "PNG",
+    "size": [
+     40,
+     40
+    ],
+    "reported": [
+     40,
+     40
+    ],
+    "natural": [
+     400,
+     400
+    ],
+    "bitmap": [
+     400,
+     400
+    ],
+    "asked": "image/png",
+    "bytes": 157,
+    "wrongType": false,
+    "meanGray": 127,
+    "stdev": 0.0
+   },
+   "viewbox-none": {
+    "format": "PNG",
+    "size": [
+     200,
+     100
+    ],
+    "reported": [
+     200,
+     100
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 587,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "viewbox-width": {
+    "format": "PNG",
+    "size": [
+     400,
+     200
+    ],
+    "reported": [
+     400,
+     200
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 1190,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-none": {
+    "format": "PNG",
+    "size": [
+     120,
+     60
+    ],
+    "reported": [
+     120,
+     60
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 250,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-x2": {
+    "format": "PNG",
+    "size": [
+     240,
+     120
+    ],
+    "reported": [
+     240,
+     120
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 681,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "square-none": {
+    "format": "PNG",
+    "size": [
+     100,
+     100
+    ],
+    "reported": [
+     100,
+     100
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 1941,
+    "wrongType": false,
+    "circle": [
+     100,
+     100
+    ]
+   },
+   "square-width": {
+    "format": "PNG",
+    "size": [
+     200,
+     200
+    ],
+    "reported": [
+     200,
+     200
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 4080,
+    "wrongType": false,
+    "circle": [
+     200,
+     200
+    ]
+   }
+  },
+  "version": "162.0.1"
+ },
+ "webkit": {
+  "supported": [
+   "image/png",
+   "image/jpeg",
+   "image/webp"
+  ],
+  "cases": {
+   "alpha-png": {
+    "format": "PNG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/png",
+    "bytes": 260,
+    "wrongType": false,
+    "opaqueExact": true,
+    "alpha": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-jpg-white": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1105,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-jpg-red": {
+    "format": "JPEG",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1102,
+    "wrongType": false,
+    "transparentIsBg": true,
+    "opaqueKept": true
+   },
+   "alpha-webp": {
+    "format": "WEBP",
+    "size": [
+     64,
+     48
+    ],
+    "reported": [
+     64,
+     48
+    ],
+    "natural": [
+     64,
+     48
+    ],
+    "bitmap": [
+     64,
+     48
+    ],
+    "asked": "image/webp",
+    "bytes": 776,
+    "wrongType": false,
+    "alphaBands": [
+     0,
+     128,
+     255
+    ]
+   },
+   "alpha-avif": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-jpg-10": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 1360,
+    "wrongType": false,
+    "psnr": 29
+   },
+   "photo-jpg-50": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 2509,
+    "wrongType": false,
+    "psnr": 35
+   },
+   "photo-jpg-90": {
+    "format": "JPEG",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/jpeg",
+    "bytes": 4672,
+    "wrongType": false,
+    "psnr": 41
+   },
+   "photo-webp-10": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 1116,
+    "wrongType": false,
+    "psnr": 33
+   },
+   "photo-webp-90": {
+    "format": "WEBP",
+    "size": [
+     240,
+     160
+    ],
+    "reported": [
+     240,
+     160
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/webp",
+    "bytes": 2852,
+    "wrongType": false,
+    "psnr": 42
+   },
+   "photo-avif-10": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-avif-90": {
+    "error": "이 브라우저는 AVIF 로 저장할 수 없습니다 (image/png 로 나옴)"
+   },
+   "photo-width-100": {
+    "format": "PNG",
+    "size": [
+     100,
+     67
+    ],
+    "reported": [
+     100,
+     67
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 8086,
+    "wrongType": false
+   },
+   "photo-height-40": {
+    "format": "PNG",
+    "size": [
+     60,
+     40
+    ],
+    "reported": [
+     60,
+     40
+    ],
+    "natural": [
+     240,
+     160
+    ],
+    "bitmap": [
+     240,
+     160
+    ],
+    "asked": "image/png",
+    "bytes": 2611,
+    "wrongType": false
+   },
+   "exif6-png": {
+    "format": "PNG",
+    "size": [
+     40,
+     80
+    ],
+    "reported": [
+     40,
+     80
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 599,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "exif6-half": {
+    "format": "PNG",
+    "size": [
+     20,
+     40
+    ],
+    "reported": [
+     20,
+     40
+    ],
+    "natural": [
+     40,
+     80
+    ],
+    "bitmap": [
+     40,
+     80
+    ],
+    "asked": "image/png",
+    "bytes": 268,
+    "wrongType": false,
+    "redCorner": [
+     "topRight"
+    ]
+   },
+   "gray16-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 135,
+    "wrongType": false,
+    "mean": [
+     124,
+     124,
+     124
+    ]
+   },
+   "cmyk-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 133,
+    "wrongType": false,
+    "mean": [
+     255,
+     0,
+     0
+    ]
+   },
+   "gif-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 133,
+    "wrongType": false,
+    "mean": [
+     0,
+     0,
+     255
+    ]
+   },
+   "bmp-png": {
+    "format": "PNG",
+    "size": [
+     30,
+     20
+    ],
+    "reported": [
+     30,
+     20
+    ],
+    "natural": [
+     30,
+     20
+    ],
+    "bitmap": [
+     30,
+     20
+    ],
+    "asked": "image/png",
+    "bytes": 126,
+    "wrongType": false,
+    "mean": [
+     10,
+     200,
+     30
+    ]
+   },
+   "ico-png": {
+    "format": "PNG",
+    "size": [
+     32,
+     32
+    ],
+    "reported": [
+     32,
+     32
+    ],
+    "natural": [
+     32,
+     32
+    ],
+    "bitmap": [
+     32,
+     32
+    ],
+    "asked": "image/png",
+    "bytes": 137,
+    "wrongType": false,
+    "mean": [
+     200,
+     30,
+     30
+    ]
+   },
+   "stripes-10": {
+    "format": "PNG",
+    "size": [
+     40,
+     40
+    ],
+    "reported": [
+     40,
+     40
+    ],
+    "natural": [
+     400,
+     400
+    ],
+    "bitmap": [
+     400,
+     400
+    ],
+    "asked": "image/png",
+    "bytes": 155,
+    "wrongType": false,
+    "meanGray": 128,
+    "stdev": 0.0
+   },
+   "viewbox-none": {
+    "format": "PNG",
+    "size": [
+     200,
+     100
+    ],
+    "reported": [
+     200,
+     100
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 373,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "viewbox-width": {
+    "format": "PNG",
+    "size": [
+     400,
+     200
+    ],
+    "reported": [
+     400,
+     200
+    ],
+    "natural": [
+     200,
+     100
+    ],
+    "bitmap": [
+     200,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 824,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-none": {
+    "format": "PNG",
+    "size": [
+     120,
+     60
+    ],
+    "reported": [
+     120,
+     60
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 257,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "sized-x2": {
+    "format": "PNG",
+    "size": [
+     240,
+     120
+    ],
+    "reported": [
+     240,
+     120
+    ],
+    "natural": [
+     120,
+     60
+    ],
+    "bitmap": [
+     120,
+     60
+    ],
+    "asked": "image/png",
+    "bytes": 467,
+    "wrongType": false,
+    "left": [
+     255,
+     0,
+     0
+    ],
+    "right": [
+     0,
+     0,
+     255
+    ]
+   },
+   "square-none": {
+    "format": "PNG",
+    "size": [
+     100,
+     100
+    ],
+    "reported": [
+     100,
+     100
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 1910,
+    "wrongType": false,
+    "circle": [
+     100,
+     100
+    ]
+   },
+   "square-width": {
+    "format": "PNG",
+    "size": [
+     200,
+     200
+    ],
+    "reported": [
+     200,
+     200
+    ],
+    "natural": [
+     100,
+     100
+    ],
+    "bitmap": [
+     100,
+     100
+    ],
+    "asked": "image/png",
+    "bytes": 4124,
+    "wrongType": false,
+    "circle": [
+     200,
+     200
+    ]
+   }
+  },
+  "version": "27.2"
+ }
+}

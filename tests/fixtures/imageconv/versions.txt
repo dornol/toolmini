@@ -1,0 +1,2 @@
+Pillow 13.0.0
+Playwright 1.66.1

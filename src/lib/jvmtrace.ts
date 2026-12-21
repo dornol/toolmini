@@ -10,6 +10,7 @@
 
 // ── 프레임 ──
 
+import { maxOf } from './utils';
 export type FrameKind = 'app' | 'lib' | 'jdk' | 'proxy';
 export type LockLine = { kind: 'locked' | 'waitingToLock' | 'waitingOn' | 'parking' | 'eliminated'; addr: string; cls: string; owner?: string };
 export type Frame = {
@@ -995,7 +996,7 @@ export function dumpHints(d: Dump): Hint[] {
 	if (http.length >= 3) out.push({ level: 'warning', title: `외부 HTTP 응답을 기다리는 스레드 ${http.length}개`, body: '외부 API 가 느리면 요청 스레드가 묶입니다. 클라이언트에 connect·read 타임아웃이 있는지 확인하세요 (RestTemplate·HttpURLConnection 기본값은 무한).' });
 	const logback = d.threads.filter((t) => t.activity === 'lock' && t.frames.slice(0, 12).some((f) => /^ch\.qos\.logback\.core\.(OutputStreamAppender|AppenderBase|UnsynchronizedAppenderBase|rolling)/.test(f.cls)));
 	if (logback.length >= 3) out.push({ level: 'warning', title: `로그 쓰기에서 기다리는 스레드 ${logback.length}개`, body: '로그 출력(파일·콘솔)이 병목입니다. 로그 양을 줄이거나 AsyncAppender 를 쓰세요. 콘솔 출력이 느린 환경(파이프가 막힌 docker logs 등)에서도 납니다.' });
-	const maxPool = Math.max(0, ...d.threads.map((t) => Number(/^pool-(\d+)-thread-\d+$/.exec(t.name)?.[1] ?? 0)));
+	const maxPool = Math.max(0, maxOf(d.threads.map((t) => Number(/^pool-(\d+)-thread-\d+$/.exec(t.name)?.[1] ?? 0))));
 	if (maxPool >= 20) out.push({ level: 'warning', title: `pool-${maxPool}-thread-… : Executor 를 계속 새로 만듦`, body: 'Executors.newFixedThreadPool 등을 요청마다 만들고 shutdown 하지 않으면 풀 번호가 계속 올라가고 스레드가 쌓입니다. 풀을 빈으로 하나 만들어 재사용하세요.' });
 	if (d.threads.length >= 1000) out.push({ level: 'warning', title: `스레드 ${d.threads.length}개`, body: '스레드가 매우 많습니다. 아래 풀 목록에서 가장 큰 무리가 어디서 만들어지는지 보세요. 스레드마다 스택 메모리(-Xss, 기본 1MB 예약)를 씁니다.' });
 	if (!d.hasOwnable && d.format === 'jstack' && d.threads.some((t) => t.frames.some((f) => f.locks.some((l) => l.kind === 'parking' && /Sync$/.test(l.cls) && !l.owner))))
