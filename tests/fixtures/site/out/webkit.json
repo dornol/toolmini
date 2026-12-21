@@ -1,0 +1,1484 @@
+{
+ "browser": "webkit 27.2",
+ "pages": {
+  "/": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/accesslog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 40
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/aes": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/applog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 30
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/ascii": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/base64": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/bg-remove": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/boot-upgrade": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 18
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/build": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 18
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/buildconv": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 11
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/bytes": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 21
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/codegen": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 10
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/color": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 40
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/cron": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 29
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/csv": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 34
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/curl": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 20
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/date-format": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 40
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/deps": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 40
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/diff": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/dmp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 10
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/dns": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google"
+    ],
+    "leaks": [
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google"
+    ],
+    "filled": 1,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/docker": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 40
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/epub": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 2
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/explain": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 9
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/fakedata": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 12,
+    "clicked": 26
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/gclog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/hash": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 6
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/heap-histo": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/hserr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 9
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/http": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 18
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/hwp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/image-convert": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/image-edit": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/ip": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/jar": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/jasypt": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 11
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/jq": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/json": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 10
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/jwt": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 12
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/k8s": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 20
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/keypair": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 15
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/keystore": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 7,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/links": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date"
+    ],
+    "leaks": [],
+    "filled": 5,
+    "clicked": 6
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/locks": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/mask": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 9
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/md-to-pdf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 11
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/metrics": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 6
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/mojibake": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/nginx": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/oauth": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 5
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/ocr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/openapi-diff": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/password": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 14
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/password-hash": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 2
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/pdf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/pq-keypair": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 3
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/protobuf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/qr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/regex": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 23
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/requests": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 9,
+    "clicked": 23
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/server-tools": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/spring-config": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 9,
+    "clicked": 12
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/spring-startup": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 11
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/sql": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 4
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/ssh": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 14
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/stacktrace": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 39
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/text": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 14
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/timestamp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 24
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/tls": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 16
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/trending": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "load api.github.com",
+     "click huggingface.co",
+     "click huggingface.co",
+     "click huggingface.co",
+     "click huggingface.co",
+     "click huggingface.co"
+    ],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 7
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/url": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 2
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/uuid": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 25
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/x509": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 1
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  },
+  "/yaml": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   }
+  }
+ }
+}

@@ -28,7 +28,7 @@
 					{:else}
 						<span class="w-6 shrink-0"></span>
 						<button class="flex min-w-0 flex-1 items-center gap-2 py-1 text-left text-sm" onclick={() => onselect(it.id)} title={it.url}>
-							<span class="w-11 shrink-0 font-mono text-[0.65rem] font-bold {METHOD_CLS[it.method] ?? ''}">{it.method}</span>
+							<span class="w-11 shrink-0 font-mono text-[0.65rem] font-bold {sel ? '' : (METHOD_CLS[it.method] ?? '')}">{it.method}</span>
 							<span class="truncate">{it.name}</span>
 						</button>
 					{/if}

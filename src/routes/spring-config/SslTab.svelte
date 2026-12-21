@@ -47,7 +47,7 @@
 		{/if}
 		<p class="text-sm">
 			<a class="link link-primary" href="{home}keystore/">PEM ↔ PKCS12 키스토어 만들기 →</a>
-			<span class="text-base-content/40 mx-2">·</span>
+			<span class="text-base-content/60 mx-2">·</span>
 			<a class="link link-primary" href="{home}x509/">인증서·체인 확인 →</a>
 		</p>
 	</div>

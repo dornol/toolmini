@@ -1,0 +1,887 @@
+{
+ "browser": "firefox 162.0.1",
+ "pages": {
+  "/": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 1
+   }
+  },
+  "/accesslog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 40
+   }
+  },
+  "/aes": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 7
+   }
+  },
+  "/applog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 30
+   }
+  },
+  "/ascii": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   }
+  },
+  "/base64": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   }
+  },
+  "/bg-remove": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 4
+   }
+  },
+  "/boot-upgrade": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 18
+   }
+  },
+  "/build": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 18
+   }
+  },
+  "/buildconv": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 11
+   }
+  },
+  "/bytes": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 21
+   }
+  },
+  "/codegen": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 10
+   }
+  },
+  "/color": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 40
+   }
+  },
+  "/cron": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 29
+   }
+  },
+  "/csv": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 34
+   }
+  },
+  "/curl": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 20
+   }
+  },
+  "/date-format": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 40
+   }
+  },
+  "/deps": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 40
+   }
+  },
+  "/diff": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 7
+   }
+  },
+  "/dmp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 10
+   }
+  },
+  "/dns": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google"
+    ],
+    "leaks": [
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click cloudflare-dns.com",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google",
+     "click dns.google"
+    ],
+    "filled": 1,
+    "clicked": 3
+   }
+  },
+  "/docker": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 40
+   }
+  },
+  "/epub": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 2
+   }
+  },
+  "/explain": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 9
+   }
+  },
+  "/fakedata": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 12,
+    "clicked": 26
+   }
+  },
+  "/gclog": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 4
+   }
+  },
+  "/hash": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 6
+   }
+  },
+  "/heap-histo": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 7
+   }
+  },
+  "/hserr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 9
+   }
+  },
+  "/http": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 18
+   }
+  },
+  "/hwp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   }
+  },
+  "/image-convert": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 7
+   }
+  },
+  "/image-edit": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 4
+   }
+  },
+  "/ip": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 8
+   }
+  },
+  "/jar": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 1
+   }
+  },
+  "/jasypt": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 11
+   }
+  },
+  "/jq": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 8
+   }
+  },
+  "/json": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 10
+   }
+  },
+  "/jwt": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 12
+   }
+  },
+  "/k8s": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 20
+   }
+  },
+  "/keypair": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 15
+   }
+  },
+  "/keystore": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 7,
+    "clicked": 8
+   }
+  },
+  "/links": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date",
+     "load endoflife.date"
+    ],
+    "leaks": [],
+    "filled": 5,
+    "clicked": 7
+   }
+  },
+  "/locks": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 7
+   }
+  },
+  "/mask": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 9
+   }
+  },
+  "/md-to-pdf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 11
+   }
+  },
+  "/metrics": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 2
+   }
+  },
+  "/mojibake": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 4
+   }
+  },
+  "/nginx": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 3
+   }
+  },
+  "/oauth": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 10
+   }
+  },
+  "/ocr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   }
+  },
+  "/openapi-diff": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 1
+   }
+  },
+  "/password": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 8
+   }
+  },
+  "/password-hash": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   }
+  },
+  "/pdf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 1
+   }
+  },
+  "/pq-keypair": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 3
+   }
+  },
+  "/protobuf": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 3
+   }
+  },
+  "/qr": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 17
+   }
+  },
+  "/regex": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 20
+   }
+  },
+  "/requests": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 9,
+    "clicked": 34
+   }
+  },
+  "/server-tools": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 15
+   }
+  },
+  "/spring-config": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 9,
+    "clicked": 22
+   }
+  },
+  "/spring-startup": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 9
+   }
+  },
+  "/sql": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 5
+   }
+  },
+  "/ssh": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 15
+   }
+  },
+  "/stacktrace": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 4
+   }
+  },
+  "/text": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 15
+   }
+  },
+  "/timestamp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 7
+   }
+  },
+  "/tls": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 7
+   }
+  },
+  "/trending": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [
+     "load api.github.com"
+    ],
+    "leaks": [],
+    "filled": 0,
+    "clicked": 8
+   }
+  },
+  "/url": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 21
+   }
+  },
+  "/uuid": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 15
+   }
+  },
+  "/x509": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 1
+   }
+  },
+  "/yaml": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 5
+   }
+  }
+ }
+}

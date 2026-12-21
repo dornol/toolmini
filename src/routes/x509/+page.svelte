@@ -189,7 +189,7 @@
 					{@const r = role(c, link)}
 					{@const st = status(c)}
 					<li class="flex flex-wrap items-center gap-2 text-sm" style="padding-left: {pos * 16}px" data-chain-pos={pos}>
-						{#if pos > 0}<span class="text-base-content/40" aria-hidden="true">└</span>{/if}
+						{#if pos > 0}<span class="text-base-content/60" aria-hidden="true">└</span>{/if}
 						<span class="badge badge-sm {r.cls}">{r.text}</span>
 						<button class="link font-medium" onclick={() => (expanded[idx] = true)}>{nameAttr(c.subject, 'CN')[0] ?? nameToString(c.subject)}</button>
 						<span class="badge badge-sm badge-soft {st.cls}">{st.text}</span>
@@ -217,7 +217,7 @@
 		<section class="panel cert-card" data-index={idx}>
 			<div class="card-body gap-3 p-4">
 				<button class="flex flex-wrap items-center gap-2 text-left" onclick={() => (expanded[idx] = !isOpen(idx))}>
-					<span class="text-base-content/50" aria-hidden="true">{isOpen(idx) ? '▾' : '▸'}</span>
+					<span class="text-base-content/60" aria-hidden="true">{isOpen(idx) ? '▾' : '▸'}</span>
 					<span class="badge badge-ghost badge-sm">#{idx + 1}</span>
 					<span class="badge badge-sm {r.cls}">{r.text}</span>
 					<span class="font-semibold break-all">{nameAttr(c.subject, 'CN')[0] ?? nameToString(c.subject)}</span>

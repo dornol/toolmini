@@ -47,9 +47,9 @@
 		ok: { label: '통과', cls: 'text-success' },
 		fail: { label: '실패', cls: 'text-error' },
 		warn: { label: '주의', cls: 'text-warning' },
-		skipped: { label: '해당 없음·확인 안 함', cls: 'text-base-content/50' },
+		skipped: { label: '해당 없음·확인 안 함', cls: 'text-base-content/60' },
 		stopped: { label: '로그 끝남', cls: 'text-warning' },
-		unreached: { label: '도달 못함', cls: 'text-base-content/35' }
+		unreached: { label: '도달 못함', cls: 'text-base-content/60' }
 	};
 	const LEVEL: Record<Finding['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const LEVEL_LABEL: Record<Finding['level'], string> = { error: '문제', warning: '주의', info: '참고', success: '정상' };
@@ -195,7 +195,7 @@
 							</span>
 							<div class="min-w-0 flex-1 pb-3">
 								<div class="flex flex-wrap items-baseline gap-x-2">
-									<span class="font-medium {s.status === 'unreached' ? 'text-base-content/50' : ''}">{stageLabel(s.id)}</span>
+									<span class="font-medium {s.status === 'unreached' ? 'text-base-content/60' : ''}">{stageLabel(s.id)}</span>
 									<span class="text-xs {st.cls}">{st.label}</span>
 									{#if s.inferred}<span class="badge badge-ghost badge-xs" title="이 단계 줄은 로그에 없지만 다음 단계에 도달했으므로 통과로 봄">추정</span>{/if}
 								</div>
@@ -206,7 +206,7 @@
 										<div class="bg-base-200 rounded-box mt-1 max-h-60 overflow-auto p-2 font-mono">
 											{#each ls as l (l.n)}
 												<button class="log-row {l.key ? 'font-semibold' : 'text-base-content/70'} {l.n === a.fail?.line ? 'text-error' : ''}" onclick={() => goLine(l.n)} title="전체 로그에서 보기">
-													<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums">{l.n}</span>
+													<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums">{l.n}</span>
 													<span class="break-all whitespace-pre-wrap">{mk(l.text)}</span>
 												</button>
 											{/each}
@@ -230,7 +230,7 @@
 					<p class="text-base-content/70 text-xs">위가 신뢰의 시작(루트), 아래가 서버 인증서. {a.format === 'curl' ? 'curl 은 서버 인증서만 보여 줍니다.' : a.pem ? '' : '-showcerts 를 붙이면 SAN·키까지 봅니다.'}</p>
 					{#if an.label}
 						<div class="rounded-box border-2 p-2 text-xs {an.cls} {an.dashed ? 'border-dashed' : ''}">{mk(an.label)}</div>
-						<div class="text-base-content/40 flex justify-center" aria-hidden="true"><ArrowUp size={16} /></div>
+						<div class="text-base-content/60 flex justify-center" aria-hidden="true"><ArrowUp size={16} /></div>
 					{/if}
 					{#each sorted as c, i (c.depth)}
 						{@const cs = certState(c, a)}
@@ -249,7 +249,7 @@
 								{#if c.key || c.cert}<dt class="text-base-content/60">키·서명</dt><dd class="font-mono break-all">{c.cert ? `${c.cert.publicKey.algorithm}${c.cert.publicKey.bits ? ' ' + c.cert.publicKey.bits + '비트' : ''}${c.cert.publicKey.curve ? ' ' + c.cert.publicKey.curve : ''} · ${c.cert.sigAlg.name}` : `${c.key ?? ''}${c.sigalg ? ' · ' + c.sigalg : ''}`}</dd>{/if}
 							</dl>
 						</div>
-						{#if i < sorted.length - 1}<div class="text-base-content/40 flex justify-center" aria-hidden="true"><ArrowUp size={16} /></div>{/if}
+						{#if i < sorted.length - 1}<div class="text-base-content/60 flex justify-center" aria-hidden="true"><ArrowUp size={16} /></div>{/if}
 					{/each}
 				{:else}
 					<p class="text-base-content/60 text-sm">서버 인증서를 받지 못했습니다{a.stages[2].status === 'unreached' ? ' (그 전 단계에서 멈춤)' : ''}.</p>
@@ -268,7 +268,7 @@
 						<div class="flex w-full flex-wrap items-baseline gap-2">
 							<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
 							<strong>{mk(f.title)}</strong>
-							{#if f.stage}<span class="text-xs opacity-70">{stageLabel(f.stage)}</span>{/if}
+							{#if f.stage}<span class="text-base-content/70 text-xs">{stageLabel(f.stage)}</span>{/if}
 						</div>
 					</div>
 					{#if f.facts.length || f.causes.length || f.checks.length}
@@ -334,8 +334,8 @@
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="전체 로그">
 				{#each shownLines as l (l.n)}
 					<div id="tl-{l.n}" class="log-line {selLine === l.n ? 'bg-warning/25' : ''} {l.key ? 'font-semibold' : ''} {l.n === a.fail?.line ? 'text-error' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
-						<span class="text-base-content/50 w-24 shrink-0 truncate select-none" title={l.stage ? stageLabel(l.stage) : ''}>{l.stage ? stageLabel(l.stage) : ''}</span>
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+						<span class="text-base-content/60 w-24 shrink-0 truncate select-none" title={l.stage ? stageLabel(l.stage) : ''}>{l.stage ? stageLabel(l.stage) : ''}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l.text)}</span>
 					</div>
 				{/each}

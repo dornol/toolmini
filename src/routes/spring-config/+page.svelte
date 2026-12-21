@@ -269,7 +269,7 @@
 					{#each deps.notes as n (n)}<p class="text-base-content/70 text-xs">{n}</p>{/each}
 					<p class="text-sm">
 						<a class="link link-primary" href="{home}jasypt/">비밀번호를 ENC(...) 로 감싸기 →</a>
-						<span class="text-base-content/40 mx-2">·</span>
+						<span class="text-base-content/60 mx-2">·</span>
 						<a class="link link-primary" href="{home}yaml/">다른 설정과 합쳐 YAML ↔ properties 바꾸기 →</a>
 					</p>
 				</div>

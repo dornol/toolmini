@@ -141,7 +141,7 @@
 					{@const c = lv === 'ERROR' ? a.counts.ERROR + a.counts.FATAL : a.counts[lv as Level]}
 					<button class="stat hover:bg-base-300 py-2 text-left" onclick={() => { showLog(lv, []); ids = null; levels = lv === 'ERROR' ? ['ERROR', 'FATAL'] : [lv as Level]; }}>
 						<div class="stat-title text-xs">{lv}{lv === 'ERROR' && a.counts.FATAL ? ` (FATAL ${a.counts.FATAL})` : ''}</div>
-						<div class="stat-value text-2xl {c ? cls : 'text-base-content/40'}">{fmtN(c)}</div>
+						<div class="stat-value text-2xl {c ? cls : 'text-base-content/60'}">{fmtN(c)}</div>
 						<div class="stat-desc">{((c / parsed.entries.length) * 100).toFixed(1)}%</div>
 					</button>
 				{/each}
@@ -258,7 +258,7 @@
 												<span class="badge {LV_CLS[e.level ?? ''] ?? 'badge-ghost'} badge-xs">{e.level}</span>
 												<span class="text-base-content/70 font-mono">{e.thread}</span>
 												<span class="text-base-content/70 font-mono" title={e.logger}>{shortLogger(e.logger)}</span>
-												{#if e.spanId}<span class="text-base-content/50 font-mono">span {e.spanId.slice(0, 8)}</span>{/if}
+												{#if e.spanId}<span class="text-base-content/60 font-mono">span {e.spanId.slice(0, 8)}</span>{/if}
 											</div>
 											<div class="font-mono text-sm break-all">{e.msg}</div>
 											{#if e.body}<details class="text-xs"><summary class="cursor-pointer">스택 ({e.body.split('\n').length}줄)</summary><pre class="output mt-1 max-h-72 overflow-auto text-xs">{e.body}</pre></details>{/if}
@@ -290,14 +290,14 @@
 						<tbody>
 							{#each view.slice(0, shown) as e (e.i)}
 								<tr class="hover:bg-base-200 cursor-pointer align-top" onclick={() => toggle(e.i)}>
-									<td class="text-base-content/50 text-right tabular-nums">{e.line}</td>
+									<td class="text-base-content/60 text-right tabular-nums">{e.line}</td>
 									<td class="whitespace-nowrap tabular-nums">{fmtShort(e.t)}</td>
 									<td><span class="badge {LV_CLS[e.level ?? ''] ?? 'badge-ghost'} badge-xs">{e.level ?? '-'}</span></td>
 									<td class="max-w-36 truncate"><button class="link link-hover" title="이 스레드만" onclick={(ev) => { ev.stopPropagation(); thread = e.thread ?? ''; }}>{e.thread}</button></td>
 									<td class="max-w-48 truncate"><button class="link link-hover" title="{e.logger} 만" onclick={(ev) => { ev.stopPropagation(); logger = e.logger ?? ''; }}>{shortLogger(e.logger)}</button></td>
 									<td class="w-full min-w-80 break-all whitespace-pre-wrap">
 										{e.msg}{#if e.body && !open.has(e.i)}<span class="badge badge-ghost badge-xs ml-1">+{e.body.split('\n').length}줄</span>{/if}
-										{#if e.traceId}<button class="text-base-content/50 link link-hover ml-1 text-[0.65rem]" title="이 요청만" onclick={(ev) => { ev.stopPropagation(); traceId = e.traceId!; ids = null; }}>{e.traceId.slice(0, 8)}</button>{/if}
+										{#if e.traceId}<button class="text-base-content/60 link link-hover ml-1 text-[0.65rem]" title="이 요청만" onclick={(ev) => { ev.stopPropagation(); traceId = e.traceId!; ids = null; }}>{e.traceId.slice(0, 8)}</button>{/if}
 										{#if e.body && open.has(e.i)}<pre class="output mt-1 max-h-96 overflow-auto text-xs">{e.body}</pre>{/if}
 									</td>
 								</tr>

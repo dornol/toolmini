@@ -122,7 +122,7 @@ server {
 			<h2 id="r-trace-h" class="font-semibold">따라가기: <span class="font-mono">{cur.req}</span></h2>
 			<ol class="flex flex-col gap-1" id="r-steps">
 				{#each cur.r.steps as s, i (i)}
-					<li class="flex items-baseline gap-2 text-sm"><span class="badge badge-sm {STEP[s.kind]} shrink-0">{STEP_LABEL[s.kind]}</span><span>{s.text}{#if s.line}<span class="text-base-content/50 font-mono text-xs"> · {s.line}행</span>{/if}</span></li>
+					<li class="flex items-baseline gap-2 text-sm"><span class="badge badge-sm {STEP[s.kind]} shrink-0">{STEP_LABEL[s.kind]}</span><span>{s.text}{#if s.line}<span class="text-base-content/60 font-mono text-xs"> · {s.line}행</span>{/if}</span></li>
 				{/each}
 			</ol>
 			{#if cur.r.outcome.upstream}
@@ -132,7 +132,7 @@ server {
 				<div>
 					<h3 class="mb-1 text-sm font-semibold">설정에서 지나간 줄</h3>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 설정 상자 -->
-					<pre class="bg-base-200 rounded-box max-h-96 overflow-auto p-2 font-mono text-xs leading-relaxed" tabindex="0">{#each srcLines as l, i (i)}<span class="block {hiLines.has(i + 1) ? 'bg-warning/30' : ''}"><span class="text-base-content/40 inline-block w-8 select-none">{i + 1}</span>{l}</span>{/each}</pre>
+					<pre class="bg-base-200 rounded-box max-h-96 overflow-auto p-2 font-mono text-xs leading-relaxed" tabindex="0">{#each srcLines as l, i (i)}<span class="block {hiLines.has(i + 1) ? 'bg-warning/30' : ''}"><span class="text-base-content/70 inline-block w-8 select-none">{i + 1}</span>{l}</span>{/each}</pre>
 				</div>
 				<div>
 					<h3 class="mb-1 text-sm font-semibold">location 을 보는 순서 (server #{(cur.r.server?.index ?? 0) + 1})</h3>

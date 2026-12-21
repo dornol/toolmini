@@ -149,7 +149,7 @@
 {#snippet issues(list: O.Issue[])}
 	{#if list.length}
 		<ul class="flex flex-col gap-1">
-			{#each list as i (i.msg)}<li role="alert" class="alert {LV[i.level]} alert-soft py-2 text-sm">{i.msg}</li>{/each}
+			{#each list as i (i.msg)}<li class="alert {LV[i.level]} alert-soft py-2 text-sm">{i.msg}</li>{/each}
 		</ul>
 	{/if}
 {/snippet}
@@ -174,7 +174,7 @@
 					<button class="btn btn-xs" onclick={() => (verifier = O.randomToken())}>새로 만들기</button>
 					<div class="ml-auto"><CopyButton text={verifier} /></div>
 				</div>
-				<input id="pkce-v" class="input w-full font-mono text-sm" bind:value={verifier} spellcheck="false" autocomplete="off" />
+				<input id="pkce-v" aria-label="code_verifier" class="input w-full font-mono text-sm" bind:value={verifier} spellcheck="false" autocomplete="off" />
 				{@render issues(verifierIssues)}
 			</div>
 			<div class="flex flex-col gap-1">

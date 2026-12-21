@@ -211,7 +211,7 @@
 					<tbody>
 						{#each view.slice(0, LIMIT) as [n, r] (n)}
 							<tr class={noteCells.has(`${n}`) ? 'bg-warning/10' : ''}>
-								<th class="text-base-content/50 font-mono font-normal">{n}</th>
+								<th class="text-base-content/60 font-mono font-normal">{n}</th>
 								{#each head as _, c (c)}
 									{@const ty = table.types?.[n - 1]?.[c]}
 									<td class="max-w-xs truncate font-mono {ty === 'n' ? 'text-right' : ''} {ty === 'f' || ty === 'e' ? 'text-error' : ''} {noteCells.has(`${n}:${c}`) ? 'bg-warning/20' : ''}" title={r[c] ?? ''}>

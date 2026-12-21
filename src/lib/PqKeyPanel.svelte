@@ -241,7 +241,8 @@
 						{/if}
 						<CopyButton text={o.text} />
 					</legend>
-					<pre class="output pq-output max-h-56 overflow-auto">{o.text}</pre>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+					<pre class="output pq-output max-h-56 overflow-auto" tabindex="0" aria-label={o.title}>{o.text}</pre>
 					{#if o.note}<p class="label">{o.note}</p>{/if}
 				</fieldset>
 			{/each}
@@ -291,7 +292,8 @@
 						<span class="flex-1"></span>
 						<CopyButton text={bytesToBase64(sigResult.signature)} label="서명 복사 (base64)" />
 					</div>
-					<pre class="output max-h-32 overflow-auto">{bytesToBase64(sigResult.signature)}</pre>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+					<pre class="output max-h-32 overflow-auto" tabindex="0" aria-label="서명 (Base64)">{bytesToBase64(sigResult.signature)}</pre>
 				{/if}
 			{/if}
 		</div>

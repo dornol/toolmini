@@ -83,8 +83,8 @@
 					<tr class={h.errors5xx ? 'bg-error/5' : ''}>
 						<td class="font-mono text-xs whitespace-nowrap"><span class="text-base-content/60">{h.method}</span> {h.uri || '(태그로 거른 값)'}</td>
 						<td class="text-right font-mono">{h.count}</td>
-						<td class="text-right font-mono {h.errors5xx ? 'text-error font-semibold' : 'text-base-content/40'}">{h.errors5xx}</td>
-						<td class="text-right font-mono {h.errors4xx ? 'text-warning' : 'text-base-content/40'}">{h.errors4xx}</td>
+						<td class="text-right font-mono {h.errors5xx ? 'text-error font-semibold' : 'text-base-content/60'}">{h.errors5xx}</td>
+						<td class="text-right font-mono {h.errors4xx ? 'text-warning' : 'text-base-content/60'}">{h.errors4xx}</td>
 						<td class="text-right font-mono">{h.avg !== undefined ? S(h.avg) : ''}</td>
 						{#if hasQ}
 							<td class="text-right font-mono">{h.p50 !== undefined ? S(h.p50) : ''}</td>
@@ -153,7 +153,7 @@ curl -s localhost:8080/actuator/prometheus > now.prom</pre>
 			</div>
 			<ul class="flex flex-col gap-1" id="m-findings">
 				{#each r.findings as f, i (i)}
-					<li role="alert" class="alert {LV[f.level]} alert-soft block py-2 text-sm">
+					<li class="alert {LV[f.level]} alert-soft block py-2 text-sm">
 						<span class="font-semibold">{f.area}</span> · {f.msg}
 						{#if f.hint}<div class="text-base-content/70 mt-1 text-xs">{f.hint}</div>{/if}
 					</li>
@@ -251,7 +251,7 @@ curl -s localhost:8080/actuator/prometheus > now.prom</pre>
 						<thead><tr><th>GC · 원인</th><th class="text-right">횟수</th><th class="text-right">합계</th><th class="text-right">최근 최대</th></tr></thead>
 						<tbody>
 							{#each r.gc as g, i (i)}
-								<tr><td class="text-xs">{g.name} · {g.cause}<span class="text-base-content/50"> ({g.action})</span></td><td class="text-right font-mono">{g.count}</td><td class="text-right font-mono">{S(g.sum)}</td><td class="text-right font-mono">{g.max !== undefined ? S(g.max) : ''}</td></tr>
+								<tr><td class="text-xs">{g.name} · {g.cause}<span class="text-base-content/60"> ({g.action})</span></td><td class="text-right font-mono">{g.count}</td><td class="text-right font-mono">{S(g.sum)}</td><td class="text-right font-mono">{g.max !== undefined ? S(g.max) : ''}</td></tr>
 							{/each}
 						</tbody>
 					</table>
@@ -294,7 +294,8 @@ curl -s localhost:8080/actuator/prometheus > now.prom</pre>
 				{#if parsedCur?.names}
 					<div class="flex flex-wrap gap-1">{#each parsedCur.names as n (n)}<code class="badge badge-ghost badge-sm">{n}</code>{/each}</div>
 				{:else}
-					<div class="max-h-96 overflow-auto">
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+					<div class="max-h-96 overflow-auto" tabindex="0" aria-label="메트릭 목록">
 						<table class="table-xs table">
 							<thead><tr><th>이름</th><th>종류</th><th class="text-right">샘플</th><th>값 · 설명</th></tr></thead>
 							<tbody>

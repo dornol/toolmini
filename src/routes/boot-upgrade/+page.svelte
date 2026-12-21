@@ -81,12 +81,15 @@
 					</select>
 				</label>
 			</div>
-			<div role="tablist" class="tabs tabs-box tabs-sm flex-wrap">
-				{#each files as f, i (i)}
-					<button role="tab" class="tab" class:tab-active={i === active} aria-selected={i === active} onclick={() => (active = i)}>{f.name}</button>
-					{#if files.length > 1 && i === active}<button class="btn btn-ghost btn-xs px-1 opacity-60" aria-label="{f.name} 빼기" onclick={() => removeFile(i)}>×</button>{/if}
-				{/each}
-				<button class="tab" onclick={addFile} aria-label="파일 더하기">+</button>
+			<!-- tablist 안에는 탭만 둔다 (빼기·더하기 버튼은 옆에) -->
+			<div class="flex flex-wrap items-center gap-1">
+				<div role="tablist" class="tabs tabs-box tabs-sm flex-wrap">
+					{#each files as f, i (i)}
+						<button role="tab" class="tab" class:tab-active={i === active} aria-selected={i === active} onclick={() => (active = i)}>{f.name}</button>
+					{/each}
+				</div>
+				{#if files.length > 1 && files[active]}<button class="btn btn-ghost btn-xs" aria-label="{files[active].name} 빼기" onclick={() => removeFile(active)}>×</button>{/if}
+				<button class="btn btn-ghost btn-xs" onclick={addFile} aria-label="파일 더하기">+</button>
 			</div>
 			{#if files[active]}
 				<input class="input input-sm w-full font-mono" bind:value={files[active].name} aria-label="파일 이름 (확장자로 형식을 정함)" />
@@ -125,7 +128,7 @@
 								<span class="badge badge-sm {LV[it.level]}">{LV_LABEL[it.level]}</span>
 								<span class="badge badge-sm badge-ghost">{KIND[it.kind]}</span>
 								<button class="link text-base-content/60 font-mono text-xs" onclick={() => (active = Math.max(0, files.findIndex((f) => f.name === it.file)))}>{it.file}:{it.line}</button>
-								{#if it.at}<span class="text-base-content/50 text-xs">Boot {it.at}</span>{/if}
+								{#if it.at}<span class="text-base-content/60 text-xs">Boot {it.at}</span>{/if}
 							</div>
 							<div class="mt-1 font-mono text-xs break-all">{it.subject}</div>
 							<div class="mt-1 font-medium">{it.title}</div>

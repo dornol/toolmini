@@ -178,7 +178,7 @@
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="빌드 출력">
 				{#each shown as l (l.n)}
 					<div id="ln-{l.n}" class="flex gap-2 {selLine === l.n ? 'bg-warning/25' : ''} {a.key.has(l.n) ? 'font-semibold' : ''} {/\[ERROR\]|error:|FAILED|^e: /.test(l.t) ? 'text-error' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{l.t}</span>
 					</div>
 				{:else}

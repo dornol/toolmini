@@ -131,32 +131,34 @@
 				{#if inspected.variant}<span class="badge badge-ghost">variant: {inspected.variant}</span>{/if}
 				{#if inspected.note}<span class="badge badge-ghost">{inspected.note}</span>{/if}
 			</div>
-			<table class="table table-sm">
-				<tbody>
-					{#if timeInfo}
+			<div class="overflow-x-auto">
+				<table class="table table-sm">
+					<tbody>
+						{#if timeInfo}
+							<tr>
+								<th class="w-28">생성 시각</th>
+								<td class="id-time font-mono">
+									{timeInfo.kst.date} {timeInfo.kst.time} KST <span class="text-base-content/70">({timeInfo.rel})</span><br />
+									<span class="text-base-content/70">{timeInfo.utc.iso}</span>
+								</td>
+								<td class="w-px">
+									<a class="btn btn-xs btn-ghost" href="{resolve('/')}timestamp/?q={inspected.timeMs}">타임스탬프 →</a>
+								</td>
+							</tr>
+						{/if}
 						<tr>
-							<th class="w-28">생성 시각</th>
-							<td class="id-time font-mono">
-								{timeInfo.kst.date} {timeInfo.kst.time} KST <span class="text-base-content/70">({timeInfo.rel})</span><br />
-								<span class="text-base-content/70">{timeInfo.utc.iso}</span>
-							</td>
-							<td class="w-px">
-								<a class="btn btn-xs btn-ghost" href="{resolve('/')}timestamp/?q={inspected.timeMs}">타임스탬프 →</a>
-							</td>
+							<th>UUID 표기</th>
+							<td class="font-mono">{inspected.uuid}</td>
+							<td><CopyButton text={inspected.uuid} /></td>
 						</tr>
-					{/if}
-					<tr>
-						<th>UUID 표기</th>
-						<td class="font-mono">{inspected.uuid}</td>
-						<td><CopyButton text={inspected.uuid} /></td>
-					</tr>
-					<tr>
-						<th>ULID 표기</th>
-						<td class="font-mono">{inspected.ulid}</td>
-						<td><CopyButton text={inspected.ulid} /></td>
-					</tr>
-				</tbody>
-			</table>
+						<tr>
+							<th>ULID 표기</th>
+							<td class="font-mono">{inspected.ulid}</td>
+							<td><CopyButton text={inspected.ulid} /></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
 			<p class="text-base-content/70 text-xs">UUID와 ULID는 둘 다 128비트라 서로 같은 값을 다른 표기로 바꿀 수 있습니다.</p>
 		{/if}
 	</div>

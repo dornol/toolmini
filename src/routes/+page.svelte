@@ -64,7 +64,10 @@
 	<ShieldCheck class="text-success mt-0.5 size-4 shrink-0" aria-hidden="true" />
 	<span>
 		모든 처리는 <strong>브라우저 안에서만</strong> 이루어집니다. 입력한 데이터나 파일은 어디에도 전송되지 않습니다.
-		<span class="text-base-content/70">(DNS 조회는 질의할 도메인만 DoH 서버로 보냅니다.)</span>
+		<span class="text-base-content/70"
+			>(예외: DNS 조회는 질의할 도메인만 DoH 서버로 보냅니다. 개발 링크 모음·트렌딩은 공개 자료(endoflife.date·GitHub·Hugging Face)를 받고, 글자 인식·이미지 편집은
+			AI 모델을 처음 한 번 받습니다. OAuth·API 요청 모음은 직접 넣고 누른 주소에서만 받아 옵니다.)</span
+		>
 	</span>
 </p>
 

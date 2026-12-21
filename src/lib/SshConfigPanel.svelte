@@ -63,7 +63,7 @@
 					<thead><tr><th>옵션</th><th>값</th><th>어디서</th></tr></thead>
 					<tbody>
 						{#each rows as x (x.key)}
-							<tr class={x.def ? 'text-base-content/55' : ''}>
+							<tr class={x.def ? 'text-base-content/60' : ''}>
 								<td class="font-mono">{x.key}</td>
 								<td class="font-mono text-xs break-all whitespace-pre-wrap">{x.value}</td>
 								<td class="text-xs whitespace-nowrap">{x.from}</td>

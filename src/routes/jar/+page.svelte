@@ -171,7 +171,7 @@
 									<td class="font-mono text-[11px] break-all">{libName(l)}</td>
 									<td class="font-mono">{l.version ?? ''}</td>
 									<td class="text-right tabular-nums">{l.classes.length}</td>
-									<td>{javaBadge(l.maxMajor)}{#if l.sampled}<span class="text-base-content/50" title="200개 표본">~</span>{/if}{#if l.multiRelease}<span class="badge badge-ghost badge-xs ml-1" title="Multi-Release">MR {l.multiRelease.join(',')}</span>{/if}{#if l.error}<span class="text-error" title={l.error}> 오류</span>{/if}</td>
+									<td>{javaBadge(l.maxMajor)}{#if l.sampled}<span class="text-base-content/60" title="200개 표본">~</span>{/if}{#if l.multiRelease}<span class="badge badge-ghost badge-xs ml-1" title="Multi-Release">MR {l.multiRelease.join(',')}</span>{/if}{#if l.error}<span class="text-error" title={l.error}> 오류</span>{/if}</td>
 									<td class="text-right tabular-nums">{formatBytes(l.size)}</td>
 								</tr>
 							{/each}

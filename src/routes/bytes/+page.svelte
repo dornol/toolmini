@@ -265,7 +265,7 @@
 				</fieldset>
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">입력 형식</legend>
-					<select id="bytes-fmt" class="select w-full" bind:value={bytesFmt}>
+					<select id="bytes-fmt" aria-label="입력 형식" class="select w-full" bind:value={bytesFmt}>
 						<option value="auto">자동 감지</option>
 						<option value="hex">Hex</option>
 						<option value="base64">Base64</option>

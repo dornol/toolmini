@@ -62,7 +62,7 @@
 		ok: { label: '통과', cls: 'text-success', ring: 'border-success' },
 		fail: { label: '실패', cls: 'text-error', ring: 'border-error' },
 		stopped: { label: '로그 끝남', cls: 'text-warning', ring: 'border-warning' },
-		unreached: { label: '도달 못함', cls: 'text-base-content/35', ring: 'border-base-300' }
+		unreached: { label: '도달 못함', cls: 'text-base-content/60', ring: 'border-base-300' }
 	};
 	const LEVEL: Record<Finding['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const LEVEL_LABEL: Record<Finding['level'], string> = { error: '문제', warning: '주의', info: '참고', success: '정상' };
@@ -209,7 +209,7 @@
 			<div class="flex flex-col gap-3 lg:flex-row lg:items-stretch">
 				{#each path as h, pi (h.index)}
 					{#if pi > 0}
-						<div class="text-base-content/50 flex items-center justify-center gap-1 text-xs lg:flex-col" aria-hidden="true">
+						<div class="text-base-content/60 flex items-center justify-center gap-1 text-xs lg:flex-col" aria-hidden="true">
 							<ArrowDown class="lg:hidden" size={18} /><ArrowRight class="hidden lg:block" size={18} />
 							<span>{path[pi - 1].forwardTo ? '포워딩' : '거쳐서'}</span>
 						</div>
@@ -230,7 +230,7 @@
 									</span>
 									<div class="min-w-0 flex-1 pb-3">
 										<div class="flex flex-wrap items-baseline gap-x-2">
-											<span class="font-medium {s.status === 'unreached' ? 'text-base-content/50' : ''}">{stageLabel(s.id)}</span>
+											<span class="font-medium {s.status === 'unreached' ? 'text-base-content/60' : ''}">{stageLabel(s.id)}</span>
 											<span class="text-xs {st.cls}">{st.label}</span>
 											{#if s.inferred}<span class="badge badge-ghost badge-xs" title="이 단계 줄은 로그에 없지만, 다음 단계에 도달했으므로 통과로 봄">추정</span>{/if}
 										</div>
@@ -241,7 +241,7 @@
 												<div class="bg-base-200 rounded-box mt-1 max-h-60 overflow-auto p-2 font-mono">
 													{#each ls as l (l.n)}
 														<button class="log-row {l.key ? 'font-semibold' : 'text-base-content/70'} {hot && l.n === h.fail?.line ? 'text-error' : ''}" onclick={() => goLine(l.n)} title="전체 로그에서 보기">
-															<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums">{l.n}</span>
+															<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums">{l.n}</span>
 															<span class="break-all whitespace-pre-wrap">{mk(l.text)}</span>
 														</button>
 													{/each}
@@ -297,7 +297,7 @@
 						<div class="flex w-full flex-wrap items-baseline gap-2">
 							<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
 							<strong>{mk(f.title)}</strong>
-							{#if f.stage}<span class="text-xs opacity-70">{stageLabel(f.stage)}</span>{/if}
+							{#if f.stage}<span class="text-base-content/70 text-xs">{stageLabel(f.stage)}</span>{/if}
 						</div>
 					</div>
 					<div class="grid gap-3 p-3 text-sm md:grid-cols-2">
@@ -428,8 +428,8 @@
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="전체 로그">
 				{#each shownLines as l (l.n)}
 					<div id="ln-{l.n}" class="log-line border-l-4 pl-1 {path.length > 1 ? HOP_COLOR[l.hop % HOP_COLOR.length] : 'border-l-transparent'} {selLine === l.n ? 'bg-warning/25' : ''} {l.key ? 'font-semibold' : l.level >= 2 ? 'text-base-content/60' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
-						<span class="text-base-content/50 w-20 shrink-0 truncate select-none" title={l.stage ? stageLabel(l.stage) : ''}>{l.stage ? stageLabel(l.stage) : ''}</span>
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+						<span class="text-base-content/60 w-20 shrink-0 truncate select-none" title={l.stage ? stageLabel(l.stage) : ''}>{l.stage ? stageLabel(l.stage) : ''}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l.text)}</span>
 					</div>
 				{/each}

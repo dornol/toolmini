@@ -81,7 +81,7 @@
 								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.left?.no ?? ''}</td>
 								<td class="text-base-content/70 w-px px-2 text-right select-none">{r.right?.no ?? ''}</td>
 								<!-- pre-wrap 셀이므로 태그 사이에 공백/줄바꿈을 두지 않는다 -->
-								<td class="px-2 whitespace-pre-wrap break-all"><span class="select-none {r.type === 'del' ? 'text-error' : r.type === 'add' ? 'text-success' : 'text-base-content/30'}">{r.type === 'del' ? '- ' : r.type === 'add' ? '+ ' : '  '}</span>{(r.left ?? r.right)?.text}</td>
+								<td class="px-2 whitespace-pre-wrap break-all"><span class="select-none {r.type === 'del' ? 'text-error' : r.type === 'add' ? 'text-success' : 'text-base-content/60'}">{r.type === 'del' ? '- ' : r.type === 'add' ? '+ ' : '  '}</span>{(r.left ?? r.right)?.text}</td>
 							</tr>
 						{/if}
 					{/each}

@@ -209,7 +209,7 @@
 						{#if n}
 							{@const h = hop(e, n)}
 							<div class="flex items-center gap-2 py-1 pl-4 text-xs">
-								<ArrowDown size={16} class="text-base-content/40 shrink-0" />
+								<ArrowDown size={16} class="text-base-content/60 shrink-0" />
 								<span class="text-base-content/60">{e.status && e.status >= 300 && e.status < 400 ? `${e.status} 따라감` : '다음 요청'}</span>
 								{#each h as x (x)}<span class="badge badge-xs {badHop(x) ? 'badge-warning' : 'badge-ghost'}">{mk(x)}</span>{/each}
 							</div>
@@ -218,7 +218,7 @@
 				{/each}
 				{#if a.curlError && (a.pending || !a.exchanges.length || !a.exchanges[a.exchanges.length - 1].status)}
 					{@const pc = connLabel(a.pending?.conn)}
-					{#if a.exchanges.length}<div class="flex items-center gap-2 py-1 pl-4 text-xs"><ArrowDown size={16} class="text-base-content/40" /><span class="text-base-content/60">{a.pending ? '다음 요청' : ''}</span></div>{/if}
+					{#if a.exchanges.length}<div class="flex items-center gap-2 py-1 pl-4 text-xs"><ArrowDown size={16} class="text-base-content/60" /><span class="text-base-content/60">{a.pending ? '다음 요청' : ''}</span></div>{/if}
 					<li class="rounded-box border-error border border-l-4 border-l-error p-3">
 						<div class="flex flex-wrap items-center gap-2">
 							<CircleX size={16} class="text-error" />
@@ -242,7 +242,7 @@
 						<div class="flex w-full flex-wrap items-baseline gap-2">
 							<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
 							<strong>{mk(f.title)}</strong>
-							{#if f.ex !== undefined && a.exchanges[f.ex]}<span class="text-xs opacity-70">{f.ex + 1}번 요청</span>{/if}
+							{#if f.ex !== undefined && a.exchanges[f.ex]}<span class="text-base-content/70 text-xs">{f.ex + 1}번 요청</span>{/if}
 						</div>
 					</div>
 					{#if f.facts.length || f.causes.length || f.checks.length}
@@ -308,8 +308,8 @@
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="전체 로그">
 				{#each shownLines as l (l.n)}
 					<div id="cv-{l.n}" class="flex gap-2 border-l-4 pl-1 {exColor(l.ex)} {selLine === l.n ? 'bg-warning/25' : ''} {l.key ? 'font-semibold' : ''} {l.kind === 'error' ? 'text-error' : l.kind === 'body' ? 'text-base-content/60' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
-						<span class="text-base-content/50 w-8 shrink-0 tabular-nums select-none">{l.ex !== undefined ? `#${l.ex + 1}` : ''}</span>
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+						<span class="text-base-content/70 w-8 shrink-0 tabular-nums select-none">{l.ex !== undefined ? `#${l.ex + 1}` : ''}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l.text)}</span>
 					</div>
 				{/each}

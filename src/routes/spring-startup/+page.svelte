@@ -67,8 +67,8 @@
 		ok: { label: '통과', cls: 'text-success' },
 		fail: { label: '실패', cls: 'text-error' },
 		stopped: { label: '로그 끝남', cls: 'text-warning' },
-		none: { label: '로그 없음', cls: 'text-base-content/45' },
-		unreached: { label: '도달 못함', cls: 'text-base-content/35' }
+		none: { label: '로그 없음', cls: 'text-base-content/60' },
+		unreached: { label: '도달 못함', cls: 'text-base-content/60' }
 	};
 	const LEVEL: Record<Finding['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const LEVEL_LABEL: Record<Finding['level'], string> = { error: '문제', warning: '주의', info: '참고', success: '정상' };
@@ -194,7 +194,8 @@
 								<button class="btn btn-xs join-item {beanSort === 'ms' ? 'btn-active' : ''}" onclick={() => (beanSort = 'ms')}>전체 시간</button>
 							</div>
 						</div>
-						<div class="max-h-[28rem] overflow-auto">
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+						<div class="max-h-[28rem] overflow-auto" tabindex="0" aria-label="빈 목록">
 							<table class="table-xs table">
 								<thead><tr><th>빈</th><th class="text-right">자기</th><th class="text-right">전체</th></tr></thead>
 								<tbody>
@@ -215,14 +216,16 @@
 					</div>
 					<div>
 						<h3 class="mb-1 text-sm font-semibold">단계 종류별 자기 시간 합</h3>
-						<table class="table-xs table">
-							<thead><tr><th>단계</th><th class="text-right">횟수</th><th class="text-right">자기 시간 합</th></tr></thead>
-							<tbody>
-								{#each topSteps as s (s.name)}
-									<tr><td><span class="font-mono">{s.name}</span>{#if STEP_KO[s.name]}<span class="text-base-content/60 ml-1">{STEP_KO[s.name]}</span>{/if}</td><td class="text-right tabular-nums">{s.n}</td><td class="text-right tabular-nums">{fmt(s.self)}</td></tr>
-								{/each}
-							</tbody>
-						</table>
+						<div class="overflow-x-auto">
+							<table class="table-xs table">
+								<thead><tr><th>단계</th><th class="text-right">횟수</th><th class="text-right">자기 시간 합</th></tr></thead>
+								<tbody>
+									{#each topSteps as s (s.name)}
+										<tr><td><span class="font-mono">{s.name}</span>{#if STEP_KO[s.name]}<span class="text-base-content/60 ml-1">{STEP_KO[s.name]}</span>{/if}</td><td class="text-right tabular-nums">{s.n}</td><td class="text-right tabular-nums">{fmt(s.self)}</td></tr>
+									{/each}
+								</tbody>
+							</table>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -271,9 +274,9 @@
 						</span>
 						<div class="min-w-0 flex-1 pb-3">
 							<div class="flex flex-wrap items-baseline gap-x-2">
-								<span class="font-medium {s.status === 'unreached' || s.status === 'none' ? 'text-base-content/55' : ''}">{def.label}</span>
+								<span class="font-medium {s.status === 'unreached' || s.status === 'none' ? 'text-base-content/60' : ''}">{def.label}</span>
 								<span class="text-xs {st.cls}">{st.label}</span>
-								<span class="text-base-content/50 text-xs">{def.desc}</span>
+								<span class="text-base-content/60 text-xs">{def.desc}</span>
 							</div>
 							{#if s.summary}<div class="text-base-content/80 font-mono text-xs break-all">{mk(s.summary)}</div>{/if}
 							{#if s.lines.length}
@@ -283,7 +286,7 @@
 										{#each s.lines as n (n)}
 											{@const l = a.lines[n - 1]}
 											<button class="log-row" onclick={() => goLine(n)} title="전체 로그에서 보기">
-												<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums">{n}</span>
+												<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums">{n}</span>
 												<span class="break-all whitespace-pre-wrap">{mk(l.msg ?? l.text)}</span>
 											</button>
 										{/each}
@@ -306,7 +309,7 @@
 						<div class="flex w-full flex-wrap items-baseline gap-2">
 							<span class="badge badge-sm">{LEVEL_LABEL[f.level]}</span>
 							<strong class="break-all">{mk(f.title)}</strong>
-							{#if f.stage}<span class="text-xs opacity-70">{stageLabel(f.stage)}</span>{/if}
+							{#if f.stage}<span class="text-base-content/70 text-xs">{stageLabel(f.stage)}</span>{/if}
 						</div>
 					</div>
 					<div class="grid gap-3 p-3 text-sm md:grid-cols-2">
@@ -425,8 +428,8 @@
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="전체 로그">
 				{#each shownLines as l (l.n)}
 					<div id="ln-{l.n}" class="log-line {selLine === l.n ? 'bg-warning/25' : ''} {l.key ? 'font-semibold' : l.cont ? 'text-base-content/65' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
-						<span class="w-12 shrink-0 select-none {LV_CLS[l.level ?? ''] ?? 'text-base-content/50'}">{l.level ?? ''}</span>
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+						<span class="w-12 shrink-0 select-none {LV_CLS[l.level ?? ''] ?? 'text-base-content/60'}">{l.level ?? ''}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l.msg !== undefined && !l.cont ? `${l.logger ? l.logger.replace(/^.*?([^.]+)$/, '$1') + ': ' : ''}${l.msg}` : l.text)}</span>
 					</div>
 				{/each}

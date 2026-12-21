@@ -164,7 +164,7 @@
 				<div class="stat py-2"><div class="stat-title text-xs">요청</div><div class="stat-value text-2xl">{fmtN(a.count)}</div></div>
 				{#each [['2', '2xx', 'text-success'], ['3', '3xx', 'text-info'], ['4', '4xx', 'text-warning'], ['5', '5xx', 'text-error']] as [k, label, cls] (k)}
 					{@const c = a.statusClass[k as '2']}
-					<div class="stat py-2"><div class="stat-title text-xs">{label}</div><div class="stat-value text-2xl {c ? cls : 'text-base-content/40'}">{fmtN(c)}</div><div class="stat-desc">{((c / a.count) * 100).toFixed(1)}%</div></div>
+					<div class="stat py-2"><div class="stat-title text-xs">{label}</div><div class="stat-value text-2xl {c ? cls : 'text-base-content/60'}">{fmtN(c)}</div><div class="stat-desc">{((c / a.count) * 100).toFixed(1)}%</div></div>
 				{/each}
 				{#if a.rt}
 					<div class="stat py-2"><div class="stat-title text-xs">응답 시간 p50 · p95 · p99</div><div class="stat-value text-lg tabular-nums">{fmtS(a.rt.p50)} · {fmtS(a.rt.p95)} · {fmtS(a.rt.p99)}</div><div class="stat-desc">최대 {fmtS(a.rt.max)}</div></div>
@@ -230,7 +230,7 @@
 			{/each}
 			{#if selLine !== null}
 				<div id="raw-line" class="bg-base-200 rounded-box p-2 font-mono text-xs break-all">
-					<span class="text-base-content/50">{selLine}번 줄:</span>
+					<span class="text-base-content/70">{selLine}번 줄:</span>
 					{mk(lines[selLine - 1] ?? '')}
 				</div>
 			{/if}
@@ -301,8 +301,8 @@
 							<tr>
 								<td class="max-w-md font-mono break-all"><span class="text-base-content/60">{e.method}</span> {e.path}</td>
 								<td class="text-right tabular-nums">{fmtN(e.count)}</td>
-								<td class="text-right tabular-nums {e.s4 ? 'text-warning' : 'text-base-content/40'}">{e.s4}</td>
-								<td class="text-right tabular-nums {e.s5 ? 'text-error font-semibold' : 'text-base-content/40'}">{e.s5}</td>
+								<td class="text-right tabular-nums {e.s4 ? 'text-warning' : 'text-base-content/60'}">{e.s4}</td>
+								<td class="text-right tabular-nums {e.s5 ? 'text-error font-semibold' : 'text-base-content/60'}">{e.s5}</td>
 								{#if a.hasRt}
 									<td class="text-right tabular-nums">{fmtS(e.p50)}</td>
 									<td class="text-right tabular-nums {(e.p95 ?? 0) >= 1 ? 'text-warning font-semibold' : ''}">{fmtS(e.p95)}</td>
@@ -359,7 +359,7 @@
 									<td class="text-right tabular-nums">{x.s4}</td>
 									<td class="text-right tabular-nums">{x.s5}</td>
 									<td class="text-right tabular-nums">{x.peakPerSec}</td>
-									<td class="text-right tabular-nums {x.scan ? 'text-warning font-semibold' : 'text-base-content/40'}">{x.scan}</td>
+									<td class="text-right tabular-nums {x.scan ? 'text-warning font-semibold' : 'text-base-content/60'}">{x.scan}</td>
 								</tr>
 							{/each}
 						</tbody>

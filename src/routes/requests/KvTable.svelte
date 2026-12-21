@@ -67,9 +67,9 @@
 				{@const miss = missingVars(r.key + ' ' + r.value)}
 				<div class="flex items-center gap-1">
 					<input type="checkbox" class="checkbox checkbox-xs" bind:checked={r.on} aria-label="{r.key || '빈 줄'} 사용" />
-					<input class="input input-xs min-w-0 flex-[2] font-mono {r.on ? '' : 'opacity-50'}" bind:value={r.key} placeholder={keyPh} aria-label="{label} {i + 1} 이름" spellcheck="false" />
+					<input class="input input-xs min-w-0 flex-[2] font-mono {r.on ? '' : 'opacity-70'}" bind:value={r.key} placeholder={keyPh} aria-label="{label} {i + 1} 이름" spellcheck="false" />
 					<input
-						class="input input-xs min-w-0 flex-[3] font-mono {r.on ? '' : 'opacity-50'} {miss.length ? 'input-warning' : ''}"
+						class="input input-xs min-w-0 flex-[3] font-mono {r.on ? '' : 'opacity-70'} {miss.length ? 'input-warning' : ''}"
 						type={secrets && r.secret && !reveal[i] ? 'password' : 'text'}
 						bind:value={r.value}
 						placeholder={files && (r as FormField).file ? '파일 경로' : valuePh}

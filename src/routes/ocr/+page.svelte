@@ -165,7 +165,7 @@
 						<ol class="mt-1 flex flex-col gap-0.5">
 							{#each result.lines as l, i (i)}
 								<li onmouseenter={() => (hover = i)} onmouseleave={() => (hover = null)} class="flex gap-2 rounded px-1 {l.score < 0.8 ? 'text-warning' : ''}">
-									<span class="text-base-content/60 w-10 shrink-0 text-right text-xs tabular-nums">{Math.round(l.score * 100)}%</span>
+									<span class="text-base-content/70 w-10 shrink-0 text-right text-xs tabular-nums">{Math.round(l.score * 100)}%</span>
 									<span class="font-mono text-xs break-all whitespace-pre-wrap">{l.text}</span>
 								</li>
 							{/each}

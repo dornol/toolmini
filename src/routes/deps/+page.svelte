@@ -201,7 +201,8 @@
 			<div class="card-body gap-2">
 				<h2 id="diff-h" class="font-semibold">비교: 바뀐 라이브러리 {diff.length}개</h2>
 				{#if diff.length}
-					<div class="max-h-96 overflow-auto">
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+					<div class="max-h-96 overflow-auto" tabindex="0" aria-label="바뀐 라이브러리 비교">
 						<table class="table-xs table">
 							<thead><tr><th>라이브러리</th><th>전</th><th>후</th><th></th></tr></thead>
 							<tbody>
@@ -228,7 +229,8 @@
 			<div class="card-body gap-2">
 				<h2 id="cf-h" class="font-semibold">버전이 바뀐 라이브러리</h2>
 				<p class="text-base-content/70 text-xs">요청한 버전과 실제로 쓰는 버전이 다른 것. 올라간 것은 대개 괜찮고, 낮아지거나 주 버전이 다르면 실행 중 오류가 날 수 있습니다.</p>
-				<div class="max-h-[28rem] overflow-auto">
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+				<div class="max-h-[28rem] overflow-auto" tabindex="0" aria-label="버전이 바뀐 라이브러리">
 					<table class="table-xs table">
 						<thead><tr><th>라이브러리</th><th>쓰는 버전</th><th>원한 버전 (누가)</th><th></th></tr></thead>
 						<tbody>
@@ -271,10 +273,10 @@
 						<ul class="space-y-1 text-xs">
 							{#each lib.occ.slice(0, 20) as d (d.id)}
 								<li class="font-mono break-all">
-									{#each P.pathOf(tree, d) as p, k (p.id)}{#if k > 0}<span class="text-base-content/40"> → </span>{/if}<span class={k === P.pathOf(tree, d).length - 1 ? 'font-semibold' : ''}>{occLabel(p)}{p.requested || p.version ? ':' : ''}{p.requested && p.requested !== p.version ? `${p.requested}→${p.version}` : p.version}</span>{/each}
+									{#each P.pathOf(tree, d) as p, k (p.id)}{#if k > 0}<span class="text-base-content/60"> → </span>{/if}<span class={k === P.pathOf(tree, d).length - 1 ? 'font-semibold' : ''}>{occLabel(p)}{p.requested || p.version ? ':' : ''}{p.requested && p.requested !== p.version ? `${p.requested}→${p.version}` : p.version}</span>{/each}
 									{#if d.conflictWith}<span class="badge badge-warning badge-xs ml-1">{d.conflictWith} 에 밀림</span>{/if}
 									{#if d.managedFrom && d.managedFrom !== d.version}<span class="badge badge-ghost badge-xs ml-1">관리 버전 (원래 {d.managedFrom})</span>{/if}
-									<span class="text-base-content/40 ml-1">{d.line}번 줄</span>
+									<span class="text-base-content/60 ml-1">{d.line}번 줄</span>
 								</li>
 							{/each}
 						</ul>
@@ -283,7 +285,8 @@
 						{#each snippetsFor(lib) as s (s.label)}
 							<div>
 								<div class="mb-1 flex items-center gap-2"><span class="text-xs font-semibold">{s.label}</span><span class="ml-auto"><CopyButton text={s.code} /></span></div>
-								<pre class="bg-base-200 rounded-box overflow-auto p-2 text-xs">{s.code}</pre>
+								<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+								<pre class="bg-base-200 rounded-box overflow-auto p-2 text-xs" tabindex="0" aria-label={s.label}>{s.code}</pre>
 							</div>
 						{/each}
 					</div>
@@ -301,7 +304,7 @@
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => expandAll(false)}>모두 접기</button>
 			</div>
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 트리는 키보드로 스크롤할 수 있어야 한다 -->
-			<div class="bg-base-200 rounded-box max-h-[36rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="의존성 트리">
+			<div class="bg-base-200 rounded-box max-h-[36rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="바뀐 라이브러리 비교">
 				{#snippet node(id: number)}
 					{@const d = tree!.deps[id]}
 					{@const k = P.key(d)}
@@ -312,13 +315,13 @@
 							{#if d.children.length}
 								<button class="chev" class:open={isOpen} onclick={() => toggle(id)} aria-label={isOpen ? '접기' : '펼치기'} aria-expanded={isOpen}><ChevronRight size={12} /></button>
 							{:else}<span class="chev"></span>{/if}
-							<button class="min-w-0 text-left break-all {d.repeated || d.constraint || d.unresolved ? 'text-base-content/55' : ''}" onclick={() => !d.project && pick(k)}>
+							<button class="min-w-0 text-left break-all {d.repeated || d.constraint || d.unresolved ? 'text-base-content/60' : ''}" onclick={() => !d.project && pick(k)}>
 								{#if d.project}<span class="text-info">project {d.project}</span>{:else}<span>{d.group}:</span><span class="font-semibold">{d.artifact}</span>{/if}
 								{#if d.version || d.requested}<span>:{#if changed}<span class={P.compareVersions(d.requested!, d.version) > 0 ? 'text-warning' : 'text-base-content/60'}>{d.requested}</span> → <span class="font-semibold">{d.version}</span>{:else}{d.version}{/if}</span>{/if}
 								{#if d.conflictWith}<span class="text-warning"> (→ {d.conflictWith})</span>{/if}
-								{#if d.scope && d.scope !== 'compile'}<span class="text-base-content/50"> [{d.scope}]</span>{/if}
-								{#if d.repeated}<span class="text-base-content/45"> (*)</span>{/if}
-								{#if d.constraint}<span class="text-base-content/45"> (제약)</span>{/if}
+								{#if d.scope && d.scope !== 'compile'}<span class="text-base-content/60"> [{d.scope}]</span>{/if}
+								{#if d.repeated}<span class="text-base-content/60"> (*)</span>{/if}
+								{#if d.constraint}<span class="text-base-content/60"> (제약)</span>{/if}
 								{#if d.failed}<span class="text-error"> FAILED</span>{/if}
 								{#if findingKeys.has(k) || conflictKeys.has(k)}<span class="text-warning"> ●</span>{/if}
 							</button>

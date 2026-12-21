@@ -94,7 +94,7 @@
 				{#each ['breaking', 'warning', 'info'] as Severity[] as s (s)}
 					<label class="stat cursor-pointer py-2">
 						<div class="stat-title flex items-center gap-2 text-xs"><input type="checkbox" class="checkbox checkbox-xs" bind:checked={show[s]} />{SEV[s].label}</div>
-						<div class="stat-value text-2xl {r.counts[s] ? (s === 'breaking' ? 'text-error' : s === 'warning' ? 'text-warning' : '') : 'text-base-content/40'}">{r.counts[s]}</div>
+						<div class="stat-value text-2xl {r.counts[s] ? (s === 'breaking' ? 'text-error' : s === 'warning' ? 'text-warning' : '') : 'text-base-content/60'}">{r.counts[s]}</div>
 						<div class="stat-desc">{SEV[s].desc}</div>
 					</label>
 				{/each}

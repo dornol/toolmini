@@ -74,6 +74,22 @@ flowchart LR
 		if (frame?.contentDocument?.getElementById('s')) frameReady = true;
 	});
 
+	// 미리보기에 Tab 으로 들어오면 초점은 iframe 안 문서로 가서 iframe 요소의 :focus 가 걸리지 않는다:
+	// 안 창의 focus·blur 로 테두리를 켠다
+	let frameFocus = $state(false);
+	$effect(() => {
+		const w = frameReady ? frame?.contentWindow : null;
+		if (!w) return;
+		const on = () => (frameFocus = true);
+		const off = () => (frameFocus = false);
+		w.addEventListener('focus', on);
+		w.addEventListener('blur', off);
+		return () => {
+			w.removeEventListener('focus', on);
+			w.removeEventListener('blur', off);
+		};
+	});
+
 	// 내용/스타일이 바뀌면 iframe 문서만 갱신 (srcdoc 재로드 없이 → 스크롤 유지)
 	$effect(() => {
 		const doc = frame?.contentDocument;
@@ -357,7 +373,7 @@ flowchart LR
 		srcdoc={shell}
 		title="미리보기"
 		onload={() => (frameReady = true)}
-		class="border-base-300 rounded-box h-[60vh] w-full border bg-white lg:h-full"
+		class="border-base-300 rounded-box h-[60vh] w-full border bg-white lg:h-full {frameFocus ? 'outline-primary outline-2 outline-offset-2' : ''}"
 	></iframe>
 </div>
 </div>

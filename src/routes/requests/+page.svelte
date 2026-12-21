@@ -331,7 +331,7 @@
 								<button class="btn btn-ghost btn-xs btn-square" onclick={() => (ws.open = open ? ws.open.filter((x) => x !== c.id) : [...ws.open, c.id])} aria-label={open ? '접기' : '펼치기'}>{#if open}<ChevronDown size={12} />{:else}<ChevronRight size={12} />{/if}</button>
 								<button class="flex min-w-0 flex-1 items-center gap-1 py-1 text-left text-sm font-semibold" onclick={() => select(c.id)}>
 									<LibraryBig size={14} class="text-base-content/60 shrink-0" /><span class="truncate">{c.name}</span>
-									<span class="text-base-content/50 ml-auto text-xs font-normal">{B.countRequests(c.items)}</span>
+									<span class="text-base-content/60 ml-auto text-xs font-normal">{B.countRequests(c.items)}</span>
 								</button>
 							</div>
 							{#if open}<Tree items={c.items} {ws} {match} onselect={select} />{/if}

@@ -165,7 +165,7 @@
 			</div>
 			<p class="text-base-content/60 text-xs">상자를 누르면 이어진 것만 밝게 보입니다. 빨간 점선은 끊긴 연결, 점선 상자는 YAML 에 없는데 참조만 된 것입니다.</p>
 			<div class="border-base-300 bg-base-200/40 overflow-auto rounded-box border">
-				<svg bind:this={svgEl} id="topology-svg" width={L.width + 40} height={L.height} style="max-width:100%;height:auto" viewBox="0 0 {L.width + 40} {L.height}" role="img" aria-label="구조 그림" class="topo">
+				<svg bind:this={svgEl} id="topology-svg" width={L.width + 40} height={L.height} style="max-width:100%;height:auto" viewBox="0 0 {L.width + 40} {L.height}" role="group" aria-label="구조 그림" class="topo">
 					<defs>
 						<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow" /></marker>
 						<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-bad" /></marker>
@@ -192,6 +192,8 @@
 					{#each L.nodes as n (n.id)}
 						{@const st = STYLE[n.kind]}
 						{@const prob = problemNodes.get(n.id)}
+						{@const subLine = cut((st.tag && n.kind !== 'workload' && !n.sub?.startsWith(st.tag) ? st.tag + ' · ' : '') + (n.sub ?? ''), 29)}
+						<!-- 노드 이름은 안의 글자(이름·종류·칩)에서 나온다: aria-label 을 따로 주면 보이는 글자와 어긋난다 -->
 						<g
 							class="node {st.cls}"
 							class:missing={n.missing}
@@ -202,7 +204,6 @@
 							transform="translate({n.x},{n.y})"
 							role="button"
 							tabindex="0"
-							aria-label="{st.tag || n.sub} {n.label}"
 							onclick={() => pick(n.id)}
 							onkeydown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), pick(n.id))}
 						>
@@ -210,7 +211,7 @@
 							<rect width={n.w} height={n.h} rx="8" class="box" />
 							<rect width="4" height={n.h - 12} x="0" y="6" rx="2" class="stripe" />
 							<text x="12" y="18" class="lbl">{cut(n.label, 22)}{#if prob}<tspan class="warnmark" dx="4">{prob === 'error' ? '●' : '▲'}</tspan>{/if}</text>
-							<text x="12" y="34" class="sub">{cut((st.tag && n.kind !== 'workload' && !n.sub?.startsWith(st.tag) ? st.tag + ' · ' : '') + (n.sub ?? ''), 29)}</text>
+							<text x="12" y="34" class="sub">{subLine}</text>
 							{#if n.chips?.length}<text x="12" y="52" class="chip">{cut(chipLine(n), 30)}</text>{/if}
 						</g>
 					{/each}

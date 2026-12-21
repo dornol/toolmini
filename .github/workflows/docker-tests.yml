@@ -1,0 +1,59 @@
+name: Docker tests
+
+# 배포(deploy.yml)와 따로 돈다: 실패해도 배포를 막지 않는다.
+#   site       — 빌드한 사이트의 모든 페이지를 Chromium·Firefox·WebKit 에서 열고 버튼을 눌러 본다 (지금 코드를 시험하므로 push 마다)
+#   references — 저장해 둔 정답을 실제 엔진(Python·Java·OpenSSL·git·jq 등 Docker 이미지)으로 다시 만들어 같은지 본다.
+#                코드가 아니라 엔진 버전이 움직였는지를 보는 시험이라 매주 한 번 (코드 회귀는 npm test 가 저장본으로 잡는다)
+#                고른 기준: 몇 초~수십 초, DB·Gradle·Maven 빌드·privileged 컨테이너·바깥 사이트 상태에 기대지 않는 것
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run tests/docker/site-pages.test.mjs
+        env:
+          DOCKER_TESTS: 1
+
+  references:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: >-
+          npx vitest run
+          tests/docker/json.test.mjs tests/docker/url.test.mjs tests/docker/base64.test.mjs tests/docker/bytes.test.mjs
+          tests/docker/hash.test.mjs tests/docker/text.test.mjs tests/docker/homoglyph.test.mjs tests/docker/ascii.test.mjs
+          tests/docker/diff.test.mjs tests/docker/regexlit.test.mjs tests/docker/crypt.test.mjs tests/docker/color.test.mjs
+          tests/docker/ip.test.mjs tests/docker/jq.test.mjs tests/docker/x509ext.test.mjs tests/docker/pq.test.mjs
+          tests/docker/keypair.test.mjs tests/docker/jwt.test.mjs tests/docker/timestamp.test.mjs tests/docker/time.test.mjs
+          tests/docker/mojibake.test.mjs tests/docker/cron.test.mjs tests/docker/aes.test.mjs tests/docker/ids.test.mjs
+          tests/docker/zip.test.mjs tests/docker/redact.test.mjs tests/docker/openapi-oasdiff.test.mjs tests/docker/qr.test.mjs
+          tests/docker/erd.test.mjs tests/docker/keystore-keytool.test.mjs tests/docker/logstats-big.test.mjs
+        env:
+          DOCKER_TESTS: 1

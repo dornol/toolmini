@@ -262,7 +262,7 @@
 						<div>
 							<h3 class="mb-1 text-xs font-semibold">레지스터 (예외 순간)</h3>
 							<div class="grid gap-x-4 gap-y-0.5 font-mono text-xs sm:grid-cols-2 lg:grid-cols-4">
-								{#each regs.list as [k, v] (k)}<div><span class="text-base-content/60 inline-block w-8">{k}</span> {D.hex(v, d.ptr * 2)}</div>{/each}
+								{#each regs.list as [k, v] (k)}<div><span class="text-base-content/70 inline-block w-8">{k}</span> {D.hex(v, d.ptr * 2)}</div>{/each}
 							</div>
 						</div>
 					{/if}
@@ -334,7 +334,7 @@
 							<tbody>
 								{#each threads as t (t.id)}
 									<tr class={t.id === d.exception?.threadId ? 'bg-error/10' : ''}>
-										<td class="font-mono">{t.id} <span class="text-base-content/50">{D.hex(t.id)}</span>{#if t.id === d.exception?.threadId}<span class="badge badge-error badge-xs ml-1">예외</span>{/if}</td>
+										<td class="font-mono">{t.id} <span class="text-base-content/60">{D.hex(t.id)}</span>{#if t.id === d.exception?.threadId}<span class="badge badge-error badge-xs ml-1">예외</span>{/if}</td>
 										<td class="break-all">{t.name ?? ''}</td>
 										<td class="font-mono break-all">{t.ctx ? sym(d, t.ctx.ip) : ''}</td>
 										{#if hasCpu}<td class="font-mono break-all">{t.start ? D.where(d, t.start) : ''}</td><td class="text-right tabular-nums">{sec(t.userSec)}</td><td class="text-right tabular-nums">{sec(t.kernelSec)}</td>{/if}

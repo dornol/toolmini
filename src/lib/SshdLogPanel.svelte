@@ -307,8 +307,8 @@
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 로그는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
 			<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="전체 로그">
 				{#each shownLines as l (l.n)}
-					<div id="sl-{l.n}" class="flex gap-2 {selLine === l.n ? 'bg-warning/25' : ''} {l.noise || !l.ssh ? 'text-base-content/50' : ''}">
-						<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
+					<div id="sl-{l.n}" class="flex gap-2 {selLine === l.n ? 'bg-warning/25' : ''} {l.noise || !l.ssh ? 'text-base-content/60' : ''}">
+						<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{l.n}</span>
 						<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l.text)}</span>
 					</div>
 				{/each}

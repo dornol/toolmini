@@ -171,10 +171,11 @@ CREATE TABLE \`users\` (
 								<button class="btn btn-sm" onclick={() => saveFile(jr.code, `${jo.root || 'Root'}.${LANGS.find((l) => l.id === jo.lang)?.file}`, 'text/plain;charset=utf-8')}>다운로드</button>
 							</div>
 						</div>
-						<pre id="cg-out" class="output h-[28rem] overflow-auto whitespace-pre">{jr.code}</pre>
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 결과 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+						<pre id="cg-out" tabindex="0" aria-label="만든 코드" class="output h-[28rem] overflow-auto whitespace-pre">{jr.code}</pre>
 						{#if jr.notes.length}
-							<ul class="mt-2 space-y-1 text-sm" id="cg-notes">
-								{#each jr.notes as n (n)}<li class="text-warning-content bg-warning/15 rounded-field px-2 py-1">{n}</li>{/each}
+							<ul class="mt-2 space-y-1 text-sm break-words" id="cg-notes">
+								{#each jr.notes as n (n)}<li class="bg-warning/15 rounded-field px-2 py-1">{n}</li>{/each}
 							</ul>
 						{/if}
 					{/if}

@@ -130,7 +130,7 @@
 				<ol class="divide-base-300 divide-y {gh.status === 'loading' ? 'opacity-50' : ''}" aria-busy={gh.status === 'loading'} id="gh-list">
 					{#each gh.repos as r, i (r.name)}
 						<li class="flex gap-3 py-3">
-							<span class="text-base-content/50 w-6 shrink-0 text-right font-mono text-sm tabular-nums">{i + 1}</span>
+							<span class="text-base-content/60 w-6 shrink-0 text-right font-mono text-sm tabular-nums">{i + 1}</span>
 							<div class="min-w-0 flex-1">
 								<a class="link link-hover font-semibold break-all" href={r.url} target="_blank" rel="noopener noreferrer">{r.name}</a>
 								{#if r.desc}<p class="text-base-content/80 mt-0.5 text-sm break-words">{r.desc}</p>{/if}
@@ -194,7 +194,7 @@
 				<ol class="divide-base-300 divide-y {hf.status === 'loading' ? 'opacity-50' : ''}" aria-busy={hf.status === 'loading'} id="hf-list">
 					{#each hf.items as m, i (m.id)}
 						<li class="flex gap-3 py-3">
-							<span class="text-base-content/50 w-6 shrink-0 text-right font-mono text-sm tabular-nums">{i + 1}</span>
+							<span class="text-base-content/60 w-6 shrink-0 text-right font-mono text-sm tabular-nums">{i + 1}</span>
 							<div class="min-w-0 flex-1">
 								<a class="link link-hover font-semibold break-all" href={m.url} target="_blank" rel="noopener noreferrer">{m.id}<ExternalLink class="ml-1 inline size-3 opacity-60" aria-hidden="true" /></a>
 								{#if m.desc}<p class="text-base-content/80 mt-0.5 text-sm break-words">{m.desc}</p>{/if}

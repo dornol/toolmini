@@ -102,7 +102,7 @@ SELECT locktype, relation::regclass, mode, granted, pid, transactionid FROM pg_l
 				<p class="text-base-content/70 text-sm">데드락·락 정보를 찾지 못했습니다. 위 "무엇을 붙여 넣나"를 보세요.</p>
 			{/if}
 			<ul class="flex flex-col gap-1" id="k-findings">
-				{#each r.findings as f, i (i)}<li role="alert" class="alert {LV[f.level]} alert-soft py-2 text-sm">{f.msg}</li>{/each}
+				{#each r.findings as f, i (i)}<li class="alert {LV[f.level]} alert-soft py-2 text-sm">{f.msg}</li>{/each}
 			</ul>
 		</div>
 	</section>

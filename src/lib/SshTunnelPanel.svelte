@@ -96,7 +96,7 @@
 					</select>
 					<input class="input input-sm w-24 font-mono" bind:value={f.port} placeholder="포트" aria-label="받을 포트" />
 					{#if f.kind !== 'D'}
-						<ArrowRight size={16} class="text-base-content/50" />
+						<ArrowRight size={16} class="text-base-content/60" />
 						<span class="text-base-content/70 text-xs">{f.kind === 'R' ? '내 PC 가 접속할' : '서버가 접속할'}</span>
 						<input class="input input-sm w-44 font-mono" bind:value={f.host} placeholder={f.kind === 'R' ? 'localhost (비우면 SOCKS)' : 'db.internal'} aria-label="목적지 호스트" />
 						<input class="input input-sm w-20 font-mono" bind:value={f.hostPort} placeholder="포트" aria-label="목적지 포트" />

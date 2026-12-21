@@ -224,7 +224,7 @@
 				<div class="bg-base-200 rounded-box max-h-[32rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="붙여 넣은 출력">
 					{#each lines as l, i (i)}
 						<div id="ln-{i + 1}" class="flex gap-2 {selLine === i + 1 ? 'bg-warning/25' : ''} {keyLines.has(i + 1) ? 'font-semibold' : ''} {/^\s*\$ /.test(l) ? 'text-primary' : ''}">
-							<span class="text-base-content/40 w-10 shrink-0 text-right tabular-nums select-none">{i + 1}</span>
+							<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums select-none">{i + 1}</span>
 							<span class="min-w-0 break-all whitespace-pre-wrap">{mk(l)}</span>
 						</div>
 					{/each}

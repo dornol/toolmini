@@ -92,7 +92,8 @@
 							<button class="btn btn-sm" onclick={() => r?.ok && saveFile(r.files[fileIdx].code, r.files[fileIdx].name, 'text/plain;charset=utf-8')}>다운로드</button>
 						</div>
 					</div>
-					<pre id="bc-out" class="output h-[29rem] overflow-auto whitespace-pre text-xs">{r.files[fileIdx]?.code}</pre>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+					<pre id="bc-out" tabindex="0" aria-label="변환 결과" class="output h-[29rem] overflow-auto whitespace-pre text-xs">{r.files[fileIdx]?.code}</pre>
 					{#if r.notes.length}
 						<ul class="mt-2 space-y-1 text-sm" id="bc-notes">
 							{#each r.notes as n (n)}<li class="bg-base-200 rounded-field px-2 py-1">{n}</li>{/each}

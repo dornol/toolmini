@@ -272,7 +272,7 @@
 					{#if info.aead}
 						<fieldset class="fieldset">
 							<legend class="fieldset-legend">AAD <span class="text-base-content/70 font-normal">추가 인증 데이터 (선택, UTF-8)</span></legend>
-							<input id="aad" type="text" class="input w-full font-mono text-sm" bind:value={aad} placeholder="암호화되지 않지만 변조는 감지됨" />
+							<input id="aad" aria-label="AAD" type="text" class="input w-full font-mono text-sm" bind:value={aad} placeholder="암호화되지 않지만 변조는 감지됨" />
 						</fieldset>
 					{/if}
 					{#if info.padding}
@@ -329,23 +329,23 @@
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">암호</legend>
 						<div class="join w-full">
-							<select id="o-bits" class="select join-item" bind:value={oBits}>
+							<select id="o-bits" aria-label="키 길이" class="select join-item" bind:value={oBits}>
 								<option value={128}>AES-128</option><option value={192}>AES-192</option><option value={256}>AES-256</option>
 							</select>
-							<select id="o-mode" class="select join-item flex-1" bind:value={oMode}>
+							<select id="o-mode" aria-label="모드" class="select join-item flex-1" bind:value={oMode}>
 								<option value="cbc">CBC</option><option value="ctr">CTR</option><option value="ecb">ECB ⚠</option>
 							</select>
 						</div>
 					</fieldset>
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">비밀번호</legend>
-						<input id="password" type="text" class="input w-full" bind:value={password} autocomplete="off" />
+						<input id="password" aria-label="비밀번호" type="text" class="input w-full" bind:value={password} autocomplete="off" />
 					</fieldset>
 				</div>
 				<div>
 					<fieldset class="fieldset">
 						<legend class="fieldset-legend">키 유도 (KDF)</legend>
-						<select id="kdf" class="select w-full" bind:value={kdf}>
+						<select id="kdf" aria-label="키 유도 방식" class="select w-full" bind:value={kdf}>
 							{#each KDFS as k (k.id)}<option value={k.id}>{k.label}</option>{/each}
 						</select>
 						<p class="label whitespace-normal {kdf.startsWith('evp') ? 'text-warning' : ''}">{KDFS.find((k) => k.id === kdf)?.note}</p>
@@ -353,7 +353,7 @@
 					{#if kdf.startsWith('pbkdf2')}
 						<fieldset class="fieldset">
 							<legend class="fieldset-legend">반복 횟수 <span class="text-base-content/70 font-normal">openssl 기본 {OPENSSL_DEFAULT_ITER.toLocaleString()}</span></legend>
-							<input id="iter" type="number" min="1" class="input w-full" bind:value={iter} />
+							<input id="iter" aria-label="PBKDF2 반복 횟수" type="number" min="1" class="input w-full" bind:value={iter} />
 						</fieldset>
 					{/if}
 				</div>
@@ -367,7 +367,7 @@
 			{:else}
 				<fieldset class="fieldset">
 					<legend class="fieldset-legend">암호문 <span class="text-base-content/70 font-normal">Base64 (U2FsdGVkX1… 로 시작) 또는 Hex</span></legend>
-					<textarea id="o-cipher" class="textarea h-24 w-full font-mono text-sm" bind:value={oCipher} spellcheck="false"></textarea>
+					<textarea id="o-cipher" aria-label="암호문" class="textarea h-24 w-full font-mono text-sm" bind:value={oCipher} spellcheck="false"></textarea>
 				</fieldset>
 			{/if}
 

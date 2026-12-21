@@ -223,9 +223,9 @@
 
 {#snippet settings(guess: string[])}
 	<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-		<label class="flex items-center gap-2">
+		<label class="flex max-w-full items-center gap-2">
 			<span class="whitespace-nowrap">내 코드 패키지</span>
-			<input class="input input-sm w-56 font-mono" bind:value={appInput} placeholder={guess.length ? `자동: ${guess.join(', ')}` : '예: com.acme'} spellcheck="false" autocomplete="off" />
+			<input class="input input-sm w-56 min-w-0 font-mono" bind:value={appInput} placeholder={guess.length ? `자동: ${guess.join(', ')}` : '예: com.acme'} spellcheck="false" autocomplete="off" />
 		</label>
 		<label class="flex cursor-pointer items-center gap-2">
 			<input type="checkbox" class="toggle toggle-sm" bind:checked={fold} />

@@ -96,17 +96,20 @@
 				<h2 id="out-h" class="font-semibold">결과</h2>
 				<button class="btn btn-xs ml-auto" onclick={addNow}>지금 시각 더하기</button>
 			</div>
-			<table class="table-sm table" id="df-out">
-				<thead><tr><th>시각 (ISO)</th><th>결과</th></tr></thead>
-				<tbody>
-					{#each rows as r, i (i)}
-						<tr>
-							<td class="font-mono text-xs whitespace-nowrap">{r.s.replace(/\[.*\]$/, '')}</td>
-							<td class="font-mono text-sm whitespace-pre">{#if !r.dt}<span class="text-error">시각을 읽지 못함</span>{:else if r.out?.error}<span class="text-error">{r.out.error}</span>{:else}{r.out?.text}{/if}</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+			<div class="overflow-x-auto" tabindex="0" aria-label="결과 표">
+				<table class="table-sm table" id="df-out">
+					<thead><tr><th>시각 (ISO)</th><th>결과</th></tr></thead>
+					<tbody>
+						{#each rows as r, i (i)}
+							<tr>
+								<td class="font-mono text-xs whitespace-nowrap">{r.s.replace(/\[.*\]$/, '')}</td>
+								<td class="font-mono text-sm whitespace-pre">{#if !r.dt}<span class="text-error">시각을 읽지 못함</span>{:else if r.out?.error}<span class="text-error">{r.out.error}</span>{:else}{r.out?.text}{/if}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
 			<details class="text-sm">
 				<summary class="cursor-pointer">시각 고치기 (한 줄에 하나, 2024-12-29T23:05:09.123+09:00)</summary>
 				<textarea class="textarea mt-2 h-32 w-full font-mono text-xs" bind:value={timesText} spellcheck="false" aria-label="시각 목록"></textarea>
@@ -118,18 +121,21 @@
 	<section class="panel" aria-labelledby="conv-h">
 		<div class="card-body gap-2">
 			<h2 id="conv-h" class="font-semibold">다른 언어로</h2>
-			<table class="table-sm table" id="df-conv">
-				<tbody>
-					{#each others as o (o.id)}
-						<tr>
-							<th class="text-xs font-normal whitespace-nowrap">{o.label}</th>
-							<td class="font-mono text-sm break-words">{o.pattern}{#if o.missing.length}<div class="text-warning text-xs">옮길 수 없음: {o.missing.join(', ')}</div>{/if}</td>
-							<td class="w-0"><CopyButton text={o.pattern} /></td>
-							<td class="w-0"><button class="btn btn-xs btn-ghost whitespace-nowrap" onclick={() => ((dialect = o.id), (pattern = o.pattern))}>열기</button></td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 상자는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+			<div class="overflow-x-auto" tabindex="0" aria-label="다른 언어 표">
+				<table class="table-sm table" id="df-conv">
+					<tbody>
+						{#each others as o (o.id)}
+							<tr>
+								<th class="text-xs font-normal whitespace-nowrap">{o.label}</th>
+								<td class="font-mono text-sm break-words">{o.pattern}{#if o.missing.length}<div class="text-warning text-xs">옮길 수 없음: {o.missing.join(', ')}</div>{/if}</td>
+								<td class="w-0"><CopyButton text={o.pattern} /></td>
+								<td class="w-0"><button class="btn btn-xs btn-ghost whitespace-nowrap" onclick={() => ((dialect = o.id), (pattern = o.pattern))}>열기</button></td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
 			<p class="text-base-content/60 text-xs">‹ › 로 감싼 것은 그 언어에 같은 글자가 없는 것입니다. Python 은 앞 0 없는 월·일·시(%-m)가 플랫폼마다 달라 옮기지 않습니다.</p>
 		</div>
 	</section>

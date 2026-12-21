@@ -309,7 +309,7 @@ Nobody remembered who lit it first.
 								<td class="min-w-28"><input class="input input-xs w-full" bind:value={it.author} aria-label="{it.fileName} 지은이" /></td>
 								<td class="max-w-48">
 									<div class="truncate text-xs" title={it.fileName}>{it.fileName}</div>
-									<div class="text-base-content/50 text-xs">{a.chars.toLocaleString()}자</div>
+									<div class="text-base-content/60 text-xs">{a.chars.toLocaleString()}자</div>
 								</td>
 								<td>
 									<select class="select select-xs w-auto" bind:value={it.encoding} aria-label="{it.fileName} 인코딩">
@@ -319,9 +319,9 @@ Nobody remembered who lit it first.
 								</td>
 								<td class="text-xs whitespace-nowrap">
 									{a.result.chapters.length}장
-									{#if a.result.used}<div class="text-base-content/50">{usedLabel(a.result.used)}</div>
+									{#if a.result.used}<div class="text-base-content/60">{usedLabel(a.result.used)}</div>
 									{:else}<div class="text-warning">제목 줄 못 찾음</div>{/if}
-									{#if it.cover}<div class="text-base-content/50">표지 있음</div>{/if}
+									{#if it.cover}<div class="text-base-content/60">표지 있음</div>{/if}
 								</td>
 								<td class="whitespace-nowrap">
 									<button class="btn btn-xs btn-ghost" onclick={() => viewOne(i)} title="만든 책을 보기 탭에서 열기">보기</button>
@@ -389,7 +389,7 @@ Nobody remembered who lit it first.
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 id="toc-h" class="min-w-0 truncate font-semibold">{cur.title || cur.fileName} <span class="text-base-content/60 text-sm font-normal">{result.chapters.length}장</span></h2>
-				{#if items.length > 1}<span class="text-base-content/50 text-xs">표에서 줄을 누르면 그 파일을 봅니다</span>{/if}
+				{#if items.length > 1}<span class="text-base-content/60 text-xs">표에서 줄을 누르면 그 파일을 봅니다</span>{/if}
 			</div>
 			<div class="flex flex-wrap items-start gap-3">
 				<div class="w-full sm:w-72">
@@ -409,7 +409,7 @@ Nobody remembered who lit it first.
 						<li>
 							<button class="hover:bg-base-200 flex w-full gap-2 px-3 py-1.5 text-left {open === i ? 'bg-base-200 font-medium' : ''}" onclick={() => (open = i)} aria-current={open === i}>
 								<span class="min-w-0 flex-1 truncate">{c.title}</span>
-								<span class="text-base-content/50 shrink-0 text-xs">{chars(c).toLocaleString()}자</span>
+								<span class="text-base-content/60 shrink-0 text-xs">{chars(c).toLocaleString()}자</span>
 							</button>
 						</li>
 					{/each}
@@ -420,7 +420,7 @@ Nobody remembered who lit it first.
 					{#each paras.slice(0, 60) as p, i (i)}
 						{#if p === ''}<div class="h-[1em]"></div>{:else}<p class={indent ? 'indent-[1em]' : ''}>{p}</p>{/if}
 					{/each}
-					{#if paras.length > 60}<p class="text-base-content/50 mt-2 text-xs">… 앞부분만 보여 줍니다</p>{/if}
+					{#if paras.length > 60}<p class="text-base-content/60 mt-2 text-xs">… 앞부분만 보여 줍니다</p>{/if}
 				</article>
 			</div>
 		</div>
