@@ -1,6 +1,7 @@
 // access log 분석: nginx·Apache(combined·common), Tomcat·Spring Boot(AccessLogValve, %D·%T), AWS ALB, JSON 한 줄 로그,
 // 직접 정한 nginx log_format·Tomcat pattern → 요청 수·상태 코드·응답 시간 추이, 경로별 p50/p95/p99, 느린 요청, IP·스캐너, 502·504·499 원인 짚기.
 import { maxOf } from './utils';
+import { summarize, type UaSummary } from './useragent';
 import { labeler, replacer, ipv4Like } from './masker';
 
 export type Rec = {
@@ -415,6 +416,8 @@ export type Analysis = {
 	endpoints: EndpointStat[];
 	ips: IpStat[];
 	uas: [string, number][];
+	/** User-Agent 를 브라우저·OS·종류(사람·봇·도구·모니터링·스캐너)로 묶은 건수 (useragent.ts) */
+	uaSummary: UaSummary;
 	slow: Rec[];
 	buckets: Bucket[];
 	bucketSec: number;
@@ -518,6 +521,7 @@ export function analyze(p: ParseResult): Analysis {
 		endpoints,
 		ips: ipList,
 		uas: [...uas.entries()].sort((x, y) => y[1] - x[1]).slice(0, 15),
+		uaSummary: summarize(uas),
 		slow,
 		buckets,
 		bucketSec,

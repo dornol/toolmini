@@ -1,0 +1,9 @@
+html htm xhtml css js mjs cjs json jsonld map xml txt csv tsv md markdown yaml yml toml ini properties log
+png jpg jpeg gif webp avif svg svgz ico bmp tif tiff heic heif apng jxl
+woff woff2 ttf otf eot
+mp3 wav ogg oga opus flac aac m4a weba mid midi
+mp4 m4v webm ogv mov avi mkv mpeg mpg 3gp ts m3u8 mpd
+pdf zip gz tgz bz2 xz 7z rar tar zst br jar war ear apk dmg iso exe msi deb rpm bin
+doc docx xls xlsx ppt pptx odt ods odp rtf epub hwp hwpx
+wasm webmanifest manifest appcache ics vcf eml mht pem crt cer der p12 pfx key csr
+sh bat ps1 py java kt class sql graphql proto

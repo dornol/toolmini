@@ -1,0 +1,50 @@
+{
+ "korean-gzip": {
+  "sha256": "d0a8e2ecdc1e360fa49cb9e53fa3aab8dff7a3b5e803803df7b5a78ea8c42053",
+  "length": 7000
+ },
+ "korean-zlib": {
+  "sha256": "d0a8e2ecdc1e360fa49cb9e53fa3aab8dff7a3b5e803803df7b5a78ea8c42053",
+  "length": 7000
+ },
+ "korean-raw": {
+  "sha256": "d0a8e2ecdc1e360fa49cb9e53fa3aab8dff7a3b5e803803df7b5a78ea8c42053",
+  "length": 7000
+ },
+ "empty-gzip": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "length": 0
+ },
+ "empty-zlib": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "length": 0
+ },
+ "empty-raw": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "length": 0
+ },
+ "one-gzip": {
+  "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+  "length": 1
+ },
+ "one-zlib": {
+  "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+  "length": 1
+ },
+ "one-raw": {
+  "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+  "length": 1
+ },
+ "json-gzip": {
+  "sha256": "00d947b8d967c1f7e7ba5aec6327fd47b9899e18d2188dc6d2789d936362df73",
+  "length": 13891
+ },
+ "json-zlib": {
+  "sha256": "00d947b8d967c1f7e7ba5aec6327fd47b9899e18d2188dc6d2789d936362df73",
+  "length": 13891
+ },
+ "json-raw": {
+  "sha256": "00d947b8d967c1f7e7ba5aec6327fd47b9899e18d2188dc6d2789d936362df73",
+  "length": 13891
+ }
+}

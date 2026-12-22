@@ -1,6 +1,7 @@
 /** UUID / ULID 생성 및 해석 */
+import { bytesToHex } from './utils.js';
 
-const hex = (b: Uint8Array) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+const hex = (b: Uint8Array) => bytesToHex(b);
 
 export function uuidString(b: Uint8Array): string {
 	const h = hex(b);

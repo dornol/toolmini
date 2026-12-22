@@ -4,8 +4,10 @@
 	import * as T from '#lib/text.js';
 	import { toBytes } from '#lib/url.js';
 	import * as HG from '#lib/homoglyph.js';
+	import * as E from '#lib/escape.js';
+	import * as L from '#lib/listops.js';
 
-	type Tab = 'case' | 'length' | 'unicode' | 'hangul';
+	type Tab = 'case' | 'length' | 'unicode' | 'hangul' | 'escape' | 'list';
 	let tab = $state<Tab>('case');
 
 	// ── 대소문자 ──
@@ -92,9 +94,72 @@
 	let typoOut = $derived(typoDir === 'e2k' ? T.engToKor(typoInput) : T.korToEng(typoInput));
 	let jamoInput = $state('ㄷㅏㄹㄱㄱㅏㄹㅂㅣ ㅁㅏㄴㅎㅇㅣ');
 
+	// ── 이스케이프 ──
+	let seInput = $state('주문 "A-100" 의 메모:\n\t포장 <선물용> & it\'s 빠른 배송 😀');
+	let seDir = $state<'escape' | 'unescape'>('escape');
+	let seKey = $state<E.EscKey>('json');
+	let seAscii = $state(false);
+	let seQuote = $state(false);
+	const seOut = $derived.by(() => {
+		if (seDir === 'escape') return { ok: true as const, text: E.escape(seInput, seKey, { ascii: seAscii, quote: seQuote }), notes: E.escapeNotes(seInput, seKey) };
+		try {
+			const r = E.unescape(seInput, seKey);
+			return { ok: true as const, text: r.text, notes: r.notes };
+		} catch (e) {
+			return { ok: false as const, error: (e as Error).message };
+		}
+	});
+	const seGuess = $derived(seDir === 'unescape' ? E.guessEscaped(seInput) : null);
+	const SE_ASCII = new Set<E.EscKey>(['json', 'java', 'js', 'python']);
+	const SE_QUOTE = new Set<E.EscKey>(['json', 'java', 'js', 'python', 'sql', 'mysql']);
+
+	// ── 목록 ──
+	let listA = $state('U-1001\nU-1002\nU-1003\nU-1002\nu-1004\nU-1010\nU-1009');
+	let listB = $state('U-1002\nU-1004\nU-1006\nU-1009');
+	let listTrim = $state(true);
+	let listDropEmpty = $state(true);
+	let listIc = $state(false);
+	let listSort = $state<L.SortKey>('none');
+	let listRev = $state(false);
+	let listUnique = $state(false);
+	let listOp = $state<'' | L.SetOp>('');
+	let listJoin = $state<L.JoinKey>('lines');
+	const la = $derived(L.splitLines(listA, { trim: listTrim, dropEmpty: listDropEmpty }));
+	const lb = $derived(L.splitLines(listB, { trim: listTrim, dropEmpty: listDropEmpty }));
+	const listRes = $derived.by(() => {
+		let xs = listOp ? L.setOp(la, lb, listOp, listIc) : la;
+		if (listUnique && !listOp) xs = L.unique(xs, listIc);
+		return L.sortLines(xs, listSort, { ignoreCase: listIc, reverse: listRev });
+	});
+	const listOut = $derived(L.joinLines(listRes, listJoin));
+	const listDup = $derived(L.counts(la, listIc).filter((c) => c.count > 1));
+	const OPS: [L.SetOp, string][] = [
+		['both', 'A 와 B 모두'],
+		['onlyA', 'A 에만'],
+		['onlyB', 'B 에만'],
+		['union', '합치기 (중복 없이)'],
+		['xor', '한쪽에만']
+	];
+	const SORTS: [L.SortKey, string][] = [
+		['none', '그대로'],
+		['text', '글자 순 (sort)'],
+		['natural', '숫자 인식 (sort -V)'],
+		['number', '숫자 (sort -n)'],
+		['ko', '한국어 사전 순'],
+		['length', '길이 순']
+	];
+
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('text', (h) => {
-		if (h.target === 'unicode') {
+		if (h.target === 'escape') {
+			tab = 'escape';
+			seDir = 'unescape';
+			seInput = h.text;
+			seKey = E.guessEscaped(h.text) ?? 'json';
+		} else if (h.target === 'list') {
+			tab = 'list';
+			listA = h.text;
+		} else if (h.target === 'unicode') {
 			tab = 'unicode';
 			uniInput = h.text;
 		} else {
@@ -105,10 +170,10 @@
 </script>
 
 <h1 class="page-title">문자열 · 한글 도구</h1>
-<p class="page-lead">대소문자 형식 변환, DB 컬럼 길이·바이트 확인, 보이지 않는 문자 찾기, 한글 자모·초성·한영 오타 변환을 합니다.</p>
+<p class="page-lead">대소문자 형식 변환, DB 컬럼 길이·바이트 확인, 보이지 않는 문자 찾기, 한글 자모·초성·한영 오타 변환, 언어별 문자열 이스케이프·풀기, 목록 정렬·중복 제거·두 목록 비교를 합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	{#each [['case', '대소문자 형식'], ['length', '길이 · 바이트'], ['unicode', '유니코드 검사'], ['hangul', '한글']] as [k, l] (k)}
+	{#each [['case', '대소문자 형식'], ['length', '길이 · 바이트'], ['unicode', '유니코드 검사'], ['hangul', '한글'], ['escape', '이스케이프'], ['list', '목록 비교 · 정렬']] as [k, l] (k)}
 		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
 	{/each}
 </div>
@@ -320,6 +385,75 @@
 					</div>
 				</div>
 			</div>
+		</div>
+	</section>
+{:else if tab === 'escape'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3">
+			<div class="flex flex-wrap items-center gap-2">
+				<div class="join" role="group" aria-label="방향">
+					<button class="btn btn-sm join-item {seDir === 'escape' ? 'btn-primary' : ''}" aria-pressed={seDir === 'escape'} onclick={() => (seDir = 'escape')}>이스케이프</button>
+					<button class="btn btn-sm join-item {seDir === 'unescape' ? 'btn-primary' : ''}" aria-pressed={seDir === 'unescape'} onclick={() => (seDir = 'unescape')}>풀기</button>
+				</div>
+				<select class="select select-sm w-auto" aria-label="형식" bind:value={seKey} id="se-key">
+					{#each E.ESC_LIST as f (f.key)}<option value={f.key}>{f.label}</option>{/each}
+				</select>
+				{#if seDir === 'escape' && SE_ASCII.has(seKey)}<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={seAscii} />ASCII 만 (\uXXXX)</label>{/if}
+				{#if seDir === 'escape' && SE_QUOTE.has(seKey)}<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={seQuote} />따옴표 붙이기</label>{/if}
+				{#if seGuess && seGuess !== seKey}<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (seKey = seGuess)}>{E.ESC_LIST.find((f) => f.key === seGuess)?.label} 로 보입니다</button>{/if}
+			</div>
+			<p class="text-base-content/70 text-xs">{E.ESC_LIST.find((f) => f.key === seKey)?.hint}</p>
+			<textarea id="se-input" aria-label="이스케이프할 글" class="textarea h-32 w-full font-mono text-sm" bind:value={seInput} spellcheck="false"></textarea>
+			{#if !seOut.ok}
+				<div role="alert" class="alert alert-error alert-soft text-sm" id="se-error">{seOut.error}</div>
+			{:else}
+				<div class="flex items-start gap-2">
+					<pre class="output min-w-0 flex-1 break-all whitespace-pre-wrap" id="se-out">{seOut.text}</pre>
+					<CopyButton text={seOut.text} />
+				</div>
+				{#each seOut.notes as n (n)}<div role="note" class="alert alert-warning alert-soft text-sm">{n}</div>{/each}
+			{/if}
+			<p class="text-base-content/70 text-xs">결과를 javac·node·Python(ast·html·shlex·csv)·bash·SQLite·MySQL 8.4 가 읽으면 원문이 되는지 맞춰 봤습니다. URL 의 %XX 는 URL 도구, \u·&#x; 표는 ASCII 도구에 있습니다.</p>
+		</div>
+	</section>
+{:else if tab === 'list'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3">
+			<div class="grid gap-3 md:grid-cols-2">
+				<label class="flex flex-col gap-1 text-sm"><span>목록 A <span class="text-base-content/70">({la.length}줄)</span></span><textarea id="list-a" class="textarea h-40 w-full font-mono text-sm" bind:value={listA} spellcheck="false"></textarea></label>
+				<label class="flex flex-col gap-1 text-sm"><span>목록 B <span class="text-base-content/70">({lb.length}줄, 두 목록을 비교할 때만)</span></span><textarea id="list-b" class="textarea h-40 w-full font-mono text-sm" bind:value={listB} spellcheck="false"></textarea></label>
+			</div>
+			<div class="flex flex-wrap items-center gap-3 text-sm">
+				<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listTrim} />앞뒤 공백 지우기</label>
+				<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listDropEmpty} />빈 줄 빼기</label>
+				<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listIc} />대소문자 무시</label>
+			</div>
+			<div class="flex flex-wrap items-center gap-2 text-sm">
+				<span class="font-semibold">비교</span>
+				<div class="join flex-wrap" role="group" aria-label="두 목록 비교">
+					<button class="btn btn-sm join-item {listOp === '' ? 'btn-primary' : ''}" aria-pressed={listOp === ''} onclick={() => (listOp = '')}>A 만 다루기</button>
+					{#each OPS as [k, label] (k)}<button class="btn btn-sm join-item {listOp === k ? 'btn-primary' : ''}" aria-pressed={listOp === k} onclick={() => (listOp = k)}>{label}</button>{/each}
+				</div>
+			</div>
+			<div class="flex flex-wrap items-center gap-3 text-sm">
+				<label class="flex items-center gap-2">정렬
+					<select class="select select-sm w-auto" bind:value={listSort} id="list-sort">{#each SORTS as [k, label] (k)}<option value={k}>{label}</option>{/each}</select>
+				</label>
+				<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listRev} />거꾸로</label>
+				{#if !listOp}<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listUnique} id="list-unique" />중복 빼기 (처음 것만)</label>{/if}
+				<label class="flex items-center gap-2">합치기
+					<select class="select select-sm w-auto" bind:value={listJoin} id="list-join">{#each L.JOINS as j (j.key)}<option value={j.key}>{j.label}</option>{/each}</select>
+				</label>
+			</div>
+			<div class="flex items-center gap-2">
+				<h2 class="font-semibold" id="list-count">결과 {listRes.length}개</h2>
+				<span class="ml-auto"><CopyButton text={listOut} /></span>
+			</div>
+			<pre class="output max-h-80 overflow-auto break-all whitespace-pre-wrap" id="list-out">{listOut}</pre>
+			{#if listDup.length && !listOp}
+				<p class="text-sm" id="list-dups">A 에서 여러 번 나온 것 {listDup.length}개: {#each listDup.slice(0, 20) as d, i (d.value)}{i ? ' · ' : ''}<code>{d.value}</code> ×{d.count}{/each}{listDup.length > 20 ? ' …' : ''}</p>
+			{/if}
+			<p class="text-base-content/70 text-xs">정렬은 GNU sort(LC_ALL=C)·sort -V·sort -n, 비교는 comm 과 같은 결과인지 맞춰 봤습니다. 비교 결과는 중복 없이 A 다음 B 의 처음 나온 순서입니다.</p>
 		</div>
 	</section>
 {:else}

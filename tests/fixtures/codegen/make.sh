@@ -34,3 +34,20 @@ docker run --rm -v "$W":/w -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w/ts no
   npm i -s --no-audit --no-fund typescript@7.1.2 >/dev/null 2>&1
   npx tsc --strict --noEmit --target es2022 --module esnext --resolveJsonModule *.ts > /out/tsc.txt 2>&1 || true
   npx tsc -v > /out/versions-ts.txt; chown -R '"$U"' /out'
+# Zod 4 (Node 24 가 .ts 를 그대로 실행, tsc --strict 로 z.infer 타입에 예제 대입)
+docker run --rm -v "$W":/w -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w/zod node:24-slim sh -c '
+  npm init -y >/dev/null 2>&1; npm pkg set type=module; npm i -s --no-audit --no-fund zod@4.1.12 typescript@7.1.2 @types/node@24 >/dev/null 2>&1
+  npx tsc --strict --noEmit --target es2022 --module nodenext --allowImportingTsExtensions --types node *.ts > /out/tsc-zod.txt 2>&1 || true
+  node run.ts /w/samples /out/zod > /out/run-zod.txt 2>&1 || true
+  echo "zod $(node -p "require(\"zod/package.json\").version")" > /out/versions-zod.txt; chown -R '"$U"' /out'
+# Rust serde
+mkdir -p "$W/rust" && cp "$HERE/rust/Cargo.toml" "$W/rust/"
+docker run --rm -v "$W":/w -v "$OUT":/out -v toolmini-cargo:/usr/local/cargo/registry -w /w/rust rust:1.92-slim sh -c '
+  cargo build -q --release > /out/compile-rust.txt 2>&1 && ./target/release/roundtrip /w/samples /out/rust
+  sed -i "s#/w/rust/##g" /out/compile-rust.txt; rustc --version | cut -d" " -f1-2 > /out/rust-version.txt; chown -R '"$U"' /out'
+# C# System.Text.Json
+mkdir -p "$W/cs" && cp "$HERE/cs/cs.csproj" "$W/cs/"
+docker run --rm -v "$W":/w -v "$OUT":/out -v toolmini-nuget:/root/.nuget -w /w/cs -e DOTNET_CLI_TELEMETRY_OPTOUT=1 -e DOTNET_NOLOGO=1 mcr.microsoft.com/dotnet/sdk:10.0 sh -c '
+  dotnet build -c Release -v q -clp:NoSummary 2>&1 | grep -E "warning|error" | sed "s#/w/cs/##g; s# \[[^]]*\]\$##" | sort -u > /out/compile-cs.txt
+  dotnet bin/Release/net10.0/cs.dll /w/samples /out/cs
+  dotnet --version | cut -d. -f1 | sed "s/^/.NET SDK /" > /out/dotnet-version.txt; chown -R '"$U"' /out'

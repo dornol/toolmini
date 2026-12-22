@@ -24,18 +24,10 @@ export class BadPassword extends KeystoreError {}
 
 // ── 바이트 ──
 
-export function concat(...parts: Uint8Array[]): Uint8Array {
-	const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-	let o = 0;
-	for (const p of parts) {
-		out.set(p, o);
-		o += p.length;
-	}
-	return out;
-}
+import { concatBytes as concat, bytesToHex as hex } from './utils.js';
+export { concat };
 const eq = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((v, i) => v === b[i]);
 const utf8 = (s: string) => new TextEncoder().encode(s);
-const hex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 let randomSource: (n: number) => Uint8Array = (n) => crypto.getRandomValues(new Uint8Array(n));
 /** 테스트에서 결정적인 출력을 얻기 위해 */
 export function setRandomSource(f: (n: number) => Uint8Array) {

@@ -2,6 +2,7 @@
  * Protobuf 원시 디코더: .proto 없이 바이트를 필드 번호·와이어 타입·값으로.
  * protoc --decode_raw 와 같은 결과 문자열(toDecodeRaw)도 만든다. gRPC·gRPC-Web 프레임(5바이트 머리)을 벗긴다.
  */
+import { bytesToHex } from './utils.js';
 
 export class ProtoError extends Error {
 	offset: number;
@@ -260,4 +261,4 @@ export function niceFloat(v: number, single: boolean): boolean {
 	return s.replace(/^-/, '').replace('.', '').replace(/^0+/, '').length <= (single ? 7 : 12);
 }
 
-export const toHex = (b: Uint8Array, sep = ' ') => [...b].map((x) => x.toString(16).padStart(2, '0')).join(sep);
+export const toHex = (b: Uint8Array, sep = ' ') => bytesToHex(b, sep);

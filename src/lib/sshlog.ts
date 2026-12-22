@@ -3,6 +3,7 @@
 // 점프 호스트(-J, ProxyCommand ssh -W)는 두 ssh 의 출력이 한 화면에 섞이므로, 버전 머리줄과 호스트 이름으로 줄을 나눠 단계마다 따로 판정한다.
 import { labeler, replacer, ipv4Like, WORD } from './masker';
 import { parseForward } from './sshtunnel.js';
+import { stripAnsi } from './utils.js';
 
 export type StageId = 'resolve' | 'connect' | 'banner' | 'kex' | 'hostkey' | 'auth' | 'session';
 /** ok: 통과, fail: 실패, stopped: 이 단계에서 로그가 끝남(응답을 기다리던 중), unreached: 도달하지 못함 */
@@ -148,13 +149,12 @@ export type Analysis = {
 	where?: { hop: number; stage: StageId };
 };
 
-const ANSI = /\x1b\[[0-9;?]*[A-Za-z]/g;
 const HEADER = /^(?:debug1: )?(OpenSSH_[^\s,]+)[\s,]/;
 const PROMPT_CMD = /(?:^|[$#%❯>»]\s*)((?:sudo\s+)?ssh\s+.*)$/;
 
 /** 여러 번 실행한 출력을 붙여 넣으면 실행마다 나눈다 (명령 줄 또는, 점프 호스트가 아닌 버전 머리줄에서) */
 export function splitRuns(text: string): string[] {
-	const lines = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const lines = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	const runs: string[][] = [];
 	let cur: string[] = [];
 	let sawBody = false;
@@ -235,7 +235,7 @@ type Mark = { started: boolean; ok: boolean; fail: boolean; lines: number[]; sum
 
 /** 한 번 실행한 ssh 출력 분석 */
 export function analyze(text: string): Analysis {
-	const raw = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const raw = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	while (raw.length && !raw[raw.length - 1].trim()) raw.pop();
 	const lines: Line[] = raw.map((t, i) => {
 		const m = /^debug(\d): /.exec(t);

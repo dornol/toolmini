@@ -1,5 +1,5 @@
 /** 값 ↔ 바이트 변환 (문자열 인코딩, 정수, 실수, 타임스탬프, 바이트 표기법) */
-import { bytesToBase64, base64ToBytes } from './utils.js';
+import { bytesToBase64, base64ToBytes, bytesToHex } from './utils.js';
 
 export type Endian = 'BE' | 'LE';
 
@@ -223,7 +223,7 @@ export function parseBytes(s: string, fmt: ByteFormat): Uint8Array {
 	return base64ToBytes(clean);
 }
 
-export const toHex = (b: Uint8Array, sep = ' ') => [...b].map((x) => x.toString(16).padStart(2, '0')).join(sep);
+export const toHex = (b: Uint8Array, sep = ' ') => bytesToHex(b, sep);
 export const toBinary = (b: Uint8Array) => [...b].map((x) => x.toString(2).padStart(8, '0')).join(' ');
 export const toUnsigned = (b: Uint8Array) => [...b].join(', ');
 export const toJavaArray = (b: Uint8Array) => `new byte[] {${[...b].map((x) => (x << 24) >> 24).join(', ')}}`;

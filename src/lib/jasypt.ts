@@ -16,6 +16,7 @@ import { pbkdf2 } from '@noble/hashes/pbkdf2.js';
 import { cbc } from '@noble/ciphers/aes.js';
 import { des3CbcDecrypt, des3CbcEncrypt, rc2CbcDecrypt, rc2CbcEncrypt } from './legacy-ciphers.js';
 import { p12kdf, md5TripleDesKey, concat } from './keystore.js';
+import { bytesToHex } from './utils.js';
 
 export class JasyptError extends Error {}
 
@@ -158,7 +159,7 @@ function fromB64(s: string): Uint8Array {
 		throw new JasyptError('Base64 가 아닙니다');
 	}
 }
-const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+const toHex = (b: Uint8Array) => bytesToHex(b).toUpperCase();
 function fromHex(s: string): Uint8Array {
 	if (!/^(?:[0-9a-f]{2})+$/i.test(s)) throw new JasyptError('16진수가 아닙니다');
 	return Uint8Array.from(s.match(/../g)!, (h) => parseInt(h, 16));

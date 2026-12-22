@@ -1,0 +1,25 @@
+// Gradle 내부 VersionParser·DefaultVersionComparator·DefaultVersionSelectorScheme 으로: 정렬, 선택자마다 맞는 버전·가장 높은 것
+import org.gradle.api.internal.artifacts.ivyservice.ivyresolve.strategy.*
+import groovy.json.JsonOutput
+
+tasks.register('ref') {
+  doLast {
+    def parser = new VersionParser()
+    def cmp = new DefaultVersionComparator()
+    def scheme = new DefaultVersionSelectorScheme(cmp, parser)
+    def versions = file('/fx/versions.txt').readLines()
+    def selectors = file('/fx/selectors.txt').readLines()
+    def jcmp = cmp.asVersionComparator()
+    def sorted = versions.sort(false) { x, y -> jcmp.compare(parser.transform(x), parser.transform(y)) }
+    def ranges = selectors.collect { s ->
+      try {
+        def sel = scheme.parseSelector(s)
+        def m = sorted.findAll { v -> sel.accept(parser.transform(v)) }
+        [range: s, matched: m, best: m ? m.last() : null, kind: sel.getClass().simpleName]
+      } catch (Exception e) {
+        [range: s, error: true, message: e.message]
+      }
+    }
+    file('/out/ref-gradle.json').text = JsonOutput.prettyPrint(JsonOutput.toJson([gradle: gradle.gradleVersion, sorted: sorted, ranges: ranges])) + '\n'
+  }
+}

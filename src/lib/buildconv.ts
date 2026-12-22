@@ -3,6 +3,7 @@
 // Spring Boot(starter-parent ↔ org.springframework.boot 플러그인)·Kotlin·Lombok·MapStruct 같은 흔한 구성을 Spring Initializr 가 만드는 모양에 맞춘다.
 // 그대로 옮길 수 없는 것(프로필, 다른 플러그인 설정, 버전 카탈로그)은 notes 로 알린다.
 import { parseXml, els, child, children, textIn, type El } from './xml.js';
+import { escapeHtml } from './utils.js';
 
 export type ConvResult = { files: { name: string; code: string }[]; notes: string[] };
 export type ConvOptions = { indent: string };
@@ -52,7 +53,7 @@ export function varToProp(name: string): string {
 	return m ? `${kebab(m[1])}.version` : kebab(name);
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = escapeHtml;
 
 // ════════════════ pom.xml → build.gradle.kts ════════════════
 

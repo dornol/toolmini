@@ -3,6 +3,7 @@
 // stdout·stderr 가 뒤섞인 CI 로그, ANSI 색, GitHub Actions 시각 접두어도 읽는다.
 
 import { featureOfMajor } from './javaver';
+import { stripAnsi } from './utils.js';
 
 export type Tool = 'gradle' | 'maven' | 'unknown';
 export type CompileError = { file: string; line?: number; col?: number; msg: string; detail: string[]; n: number; lang: 'java' | 'kotlin' };
@@ -23,14 +24,13 @@ export type Analysis = {
 };
 
 // eslint-disable-next-line no-control-regex
-const ANSI = /\x1b\[[0-9;?]*[A-Za-z]/g;
 const GHA_TS = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z ?/;
 
 export function clean(text: string): string[] {
 	return text
 		.replace(/\r\n?/g, '\n')
 		.split('\n')
-		.map((l) => l.replace(ANSI, '').replace(GHA_TS, ''));
+		.map((l) => stripAnsi(l).replace(GHA_TS, ''));
 }
 
 const strip = (l: string) => l.replace(/^\[(INFO|ERROR|WARNING|WARN|DEBUG|FATAL)\]\s?/, '');

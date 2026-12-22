@@ -1,0 +1,12 @@
+[
+ {
+  "file": "skip.html",
+  "type": "error",
+  "message": "The heading “h3” (with computed level 3) follows the heading “h1” (with computed level 1), skipping 1 heading level."
+ },
+ {
+  "file": "skip.html",
+  "type": "error",
+  "message": "The heading “h4” (with computed level 4) follows the heading “h2” (with computed level 2), skipping 1 heading level."
+ }
+]

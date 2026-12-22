@@ -1,5 +1,5 @@
 /**
- * JSON 예시 → Kotlin data class · Java record · TypeScript interface · Go struct.
+ * JSON 예시 → Kotlin data class · Java record · TypeScript interface · Go struct · Zod 스키마 · Rust serde struct · C# class (System.Text.Json).
  *
  * 배열 안의 객체들은 합쳐서 하나의 형태로 본다: 어떤 항목에만 있는 키는 「없을 수 있음」, null 이 한 번이라도 나오면 「null 가능」.
  * 숫자는 원문으로 본다 (json.ts 파서): 소수점이 없으면 정수, int 범위를 넘으면 Long, long 도 넘으면 BigInteger.
@@ -8,7 +8,7 @@
 import { parseJson, type JNode } from './json';
 import { camel, goName, javaIdent, kotlinIdent, pascal, singular, words } from './naming';
 
-export type Lang = 'kotlin' | 'java' | 'typescript' | 'go';
+export type Lang = 'kotlin' | 'java' | 'typescript' | 'go' | 'zod' | 'rust' | 'csharp';
 /** 이름이 JSON 키와 다를 때 붙이는 직렬화 어노테이션 */
 export type Annot = 'jackson' | 'kotlinx' | 'none';
 
@@ -27,7 +27,7 @@ type StrFmt = 'offset' | 'local' | 'date' | 'uuid' | null;
 type Ty =
 	| { k: 'str'; fmt: StrFmt }
 	/** 0: int 범위, 1: long 범위, 2: long 도 넘음 */
-	| { k: 'int'; size: 0 | 1 | 2; unsafe: boolean }
+	| { k: 'int'; size: 0 | 1 | 2; unsafe: boolean; negZero?: boolean }
 	| { k: 'float' }
 	| { k: 'bool' }
 	/** null 이나 빈 배열만 봐서 모름 */
@@ -79,7 +79,8 @@ function infer(n: JNode, hint: string): Shape {
 			if (/[.eE]/.test(n.raw)) return { ty: { k: 'float' }, nullable: false };
 			const v = BigInt(n.raw);
 			const a = v < 0n ? -v : v;
-			return { ty: { k: 'int', size: a <= INT_MAX ? 0 : a <= LONG_MAX ? 1 : 2, unsafe: a > SAFE_MAX }, nullable: false };
+			// -0 은 serde_json 이 부호를 지키려고 실수로 읽는다 (정수 타입이면 실패)
+			return { ty: { k: 'int', size: a <= INT_MAX ? 0 : a <= LONG_MAX ? 1 : 2, unsafe: a > SAFE_MAX, ...(/^-0+$/.test(n.raw) ? { negZero: true } : {}) }, nullable: false };
 		}
 		case 'arr': {
 			let of: Shape = { ty: { k: 'unknown' }, nullable: false };
@@ -102,7 +103,7 @@ function mergeTy(a: Ty, b: Ty): Ty {
 	if (a.k === 'unknown') return b;
 	if (b.k === 'unknown') return a;
 	if (a.k === 'str' && b.k === 'str') return { k: 'str', fmt: a.fmt === b.fmt ? a.fmt : null };
-	if (a.k === 'int' && b.k === 'int') return { k: 'int', size: Math.max(a.size, b.size) as 0 | 1 | 2, unsafe: a.unsafe || b.unsafe };
+	if (a.k === 'int' && b.k === 'int') return { k: 'int', size: Math.max(a.size, b.size) as 0 | 1 | 2, unsafe: a.unsafe || b.unsafe, ...(a.negZero || b.negZero ? { negZero: true } : {}) };
 	if ((a.k === 'int' || a.k === 'float') && (b.k === 'int' || b.k === 'float')) return { k: 'float' };
 	if (a.k === 'bool' && b.k === 'bool') return a;
 	if (a.k === 'arr' && b.k === 'arr') return { k: 'arr', of: merge(a.of, b.of) };
@@ -137,12 +138,12 @@ function signature(t: Ty): string {
 	}
 }
 
-function collect(root: Extract<Ty, { k: 'obj' }>, rootName: string): { classes: Cls[]; nameOf: Map<Ty, string> } {
+function collect(root: Extract<Ty, { k: 'obj' }>, rootName: string, extraReserved: readonly string[] = []): { classes: Cls[]; nameOf: Map<Ty, string> } {
 	const classes: Cls[] = [];
 	const nameOf = new Map<Ty, string>();
 	const bySig = new Map<string, string>();
 	// 언어 기본 타입·import 하는 타입과 같은 이름이면 그 타입을 가린다 (Kotlin 의 class Map → List<Map> 이 내 클래스를 가리킴)
-	const used = new Set<string>(RESERVED_TYPES);
+	const used = new Set<string>([...RESERVED_TYPES, ...extraReserved]);
 	const visit = (t: Ty, name: string) => {
 		if (t.k === 'arr') return visit(t.of.ty, name);
 		if (t.k !== 'obj') return;
@@ -183,9 +184,16 @@ const RESERVED_TYPES = [
 	'OffsetDateTime', 'LocalDateTime', 'LocalDate', 'UUID', 'BigInteger', 'BigDecimal', 'JsonProperty', 'SerialName', 'Serializable', 'JsonElement', 'JsonPrimitive'
 ];
 
+/** 언어마다 더 피할 타입 이름 (Rust 의 Option·Vec, C# 의 Guid·JsonElement 처럼 생성 코드가 쓰는 것) */
+const LANG_RESERVED: Partial<Record<Lang, string[]>> = {
+	rust: ['Option', 'Vec', 'Box', 'Result', 'Self', 'Value', 'Serialize', 'Deserialize', 'HashMap', 'Some', 'None', 'Ok', 'Err', 'Default', 'Clone', 'Debug'],
+	csharp: ['Guid', 'DateTime', 'DateTimeOffset', 'DateOnly', 'JsonElement', 'JsonPropertyName', 'JsonIgnore', 'Dictionary', 'Decimal', 'Task', 'Nullable', 'Console', 'Program'],
+	zod: ['z']
+};
+
 /** 한 클래스 안에서 이름이 겹치면 번호를 붙인다 (user_id·userId·user-id → userId, userId2, userId3) */
-function uniqueNames(keys: string[], name: (k: string) => string): string[] {
-	const used = new Set<string>();
+function uniqueNames(keys: string[], name: (k: string) => string, taken: readonly string[] = []): string[] {
+	const used = new Set<string>(taken);
 	return keys.map((k) => {
 		const base = name(k);
 		let n = base;
@@ -222,7 +230,7 @@ export function generate(input: string, opts: Options = DEFAULT_OPTIONS): Result
 		root = root.ty.of;
 	}
 	if (root.ty.k !== 'obj') throw new Error('객체(또는 객체 배열) JSON 을 넣으세요');
-	const { classes, nameOf } = collect(root.ty, rootName);
+	const { classes, nameOf } = collect(root.ty, rootName, LANG_RESERVED[opts.lang]);
 	const ctx: Ctx = { opts, nameOf, notes, imports: new Set() };
 	let code: string;
 	switch (opts.lang) {
@@ -237,6 +245,15 @@ export function generate(input: string, opts: Options = DEFAULT_OPTIONS): Result
 			break;
 		case 'go':
 			code = go(classes, ctx);
+			break;
+		case 'zod':
+			code = zod(classes, ctx);
+			break;
+		case 'rust':
+			code = rust(classes, ctx);
+			break;
+		case 'csharp':
+			code = csharp(classes, ctx);
 			break;
 	}
 	if ((opts.lang === 'kotlin' || opts.lang === 'java') && opts.annotations === 'jackson' && opts.richTypes && /\bOffsetDateTime\b/.test(code))
@@ -488,6 +505,200 @@ function go(classes: Cls[], ctx: Ctx): string {
 	const imps = [...ctx.imports].sort();
 	const head = imps.length === 1 ? `import "${imps[0]}"\n\n` : imps.length ? `import (\n${imps.map((i) => `\t"${i}"`).join('\n')}\n)\n\n` : '';
 	return head + blocks.join('\n\n') + '\n';
+}
+
+/** 날짜·시각·UUID 꼴 문자열 필드가 있는지 (richTypes 일 때 언어별 안내용) */
+const hasFmt = (classes: Cls[], ctx: Ctx, fmts: StrFmt[]) => ctx.opts.richTypes && classes.some((c) => [...c.obj.fields.values()].some((f) => f.shape.ty.k === 'str' && fmts.includes(f.shape.ty.fmt)));
+
+// Zod 4: 스키마(const)와 같은 이름의 타입(z.infer). 쓰는 클래스가 먼저 나와야 해서 의존 순서로
+
+/** 클래스를 쓰는 쪽보다 먼저 (Zod 는 const 라 정의 전에 쓸 수 없다) */
+function dependencyOrder(classes: Cls[], ctx: Ctx): Cls[] {
+	const byName = new Map(classes.map((c) => [c.name, c]));
+	const done = new Set<string>();
+	const out: Cls[] = [];
+	const refs = (t: Ty, acc: string[]) => {
+		if (t.k === 'arr') refs(t.of.ty, acc);
+		else if (t.k === 'obj') acc.push(ctx.nameOf.get(t)!);
+		return acc;
+	};
+	const visit = (c: Cls) => {
+		if (done.has(c.name)) return;
+		done.add(c.name);
+		for (const f of c.obj.fields.values()) for (const n of refs(f.shape.ty, [])) visit(byName.get(n)!);
+		out.push(c);
+	};
+	classes.forEach(visit);
+	return out;
+}
+
+function zType(t: Ty, ctx: Ctx, key: string): string {
+	switch (t.k) {
+		case 'str':
+			if (ctx.opts.richTypes && t.fmt) return { offset: 'z.iso.datetime({ offset: true })', local: 'z.iso.datetime({ local: true })', date: 'z.iso.date()', uuid: 'z.guid()' }[t.fmt];
+			return 'z.string()';
+		case 'int':
+			// z.number().int() 는 안전한 정수(2^53 미만)만 받는다
+			if (t.unsafe) {
+				ctx.notes.push(`「${key}」 는 2^53 을 넘는 정수라 JSON.parse 가 값을 바꾸고 z.int() 검사도 통과하지 못해 z.number() 로 두었습니다: 서버에서 문자열로 보내는 것을 고려하세요`);
+				return 'z.number()';
+			}
+			return 'z.number().int()';
+		case 'float':
+			return 'z.number()';
+		case 'bool':
+			return 'z.boolean()';
+		case 'arr':
+			return `z.array(${zType(t.of.ty, ctx, key)}${t.of.nullable && t.of.ty.k !== 'unknown' && t.of.ty.k !== 'any' ? '.nullable()' : ''})`;
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'z.unknown()';
+	}
+}
+
+/** 객체 리터럴 키: 식별자면 그대로, 아니면 따옴표. __proto__ 는 따옴표로도 프로토타입이 되니 계산된 키로 */
+const jsKey = (k: string) => (k === '__proto__' ? `[${JSON.stringify(k)}]` : /^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k));
+
+function zod(classes: Cls[], ctx: Ctx): string {
+	if (hasFmt(classes, ctx, ['uuid'])) ctx.notes.push('UUID 는 z.guid() (8-4-4-4-12 16진수면 통과) 로 두었습니다: z.uuid() 는 RFC 9562 의 버전·변형 비트까지 검사해 임의 값을 거절할 수 있습니다');
+	const blocks = dependencyOrder(classes, ctx).map((c) => {
+		const lines = [...c.obj.fields].map(([key, f]) => {
+			explain(f.shape.ty, key, ctx);
+			let t = zType(f.shape.ty, ctx, key);
+			const loose = f.shape.ty.k === 'unknown' || f.shape.ty.k === 'any';
+			if (f.shape.nullable && !loose) t += '.nullable()';
+			if (optionalOf(f, c.obj) && !loose) t += '.optional()';
+			return `  ${jsKey(key)}: ${t},`;
+		});
+		return `export const ${c.name} = z.object({\n${lines.join('\n')}${lines.length ? '\n' : ''}});\nexport type ${c.name} = z.infer<typeof ${c.name}>;`;
+	});
+	return `import { z } from 'zod';\n\n${blocks.join('\n\n')}\n`;
+}
+
+// Rust (serde): 이름이 키와 다르면 #[serde(rename)], 없을 수 있으면 Option + default, 큰 정수는 serde_json::Number
+
+const RUST_KEYWORDS = new Set(['as', 'break', 'const', 'continue', 'crate', 'else', 'enum', 'extern', 'false', 'fn', 'for', 'if', 'impl', 'in', 'let', 'loop', 'match', 'mod', 'move', 'mut', 'pub', 'ref', 'return', 'self', 'Self', 'static', 'struct', 'super', 'trait', 'true', 'type', 'unsafe', 'use', 'where', 'while', 'async', 'await', 'dyn', 'abstract', 'become', 'box', 'do', 'final', 'macro', 'override', 'priv', 'typeof', 'unsized', 'virtual', 'yield', 'try', 'gen']);
+/** r#type 처럼 원시 식별자로. crate·self·super·Self 는 원시 식별자로도 못 써서 _ 를 붙인다 */
+const rustIdent = (n: string) => (['crate', 'self', 'super', 'Self'].includes(n) ? n + '_' : RUST_KEYWORDS.has(n) ? 'r#' + n : n);
+const snake = (k: string) => {
+	const w = words(k);
+	return w.length ? (/^[0-9]/.test(w[0]) ? '_' : '') + w.join('_') : 'value';
+};
+
+function rType(t: Ty, ctx: Ctx, key: string): string {
+	switch (t.k) {
+		case 'str':
+			return 'String';
+		case 'int':
+			if (t.size === 2) {
+				ctx.notes.push(`「${key}」 는 i64 를 넘는 정수라 serde_json::Number 로 두었습니다: Cargo.toml 의 serde_json 에 features = ["arbitrary_precision"] 를 켜야 값이 그대로 남습니다`);
+				return 'serde_json::Number';
+			}
+			if (t.negZero) {
+				ctx.notes.push(`「${key}」 에 -0 이 있어 f64 로 두었습니다: serde_json 은 -0 을 부호를 지키려고 실수로 읽어 정수 타입이면 실패합니다`);
+				return 'f64';
+			}
+			return t.size === 1 || isIdLike(key) ? 'i64' : 'i32';
+		case 'float':
+			return 'f64';
+		case 'bool':
+			return 'bool';
+		case 'arr': {
+			const inner = rType(t.of.ty, ctx, key);
+			return `Vec<${t.of.nullable && inner !== 'serde_json::Value' ? `Option<${inner}>` : inner}>`;
+		}
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'serde_json::Value';
+	}
+}
+
+function rust(classes: Cls[], ctx: Ctx): string {
+	if (hasFmt(classes, ctx, ['offset', 'local', 'date', 'uuid'])) ctx.notes.push('날짜·시각·UUID 는 String 으로 두었습니다: chrono(serde 기능)·uuid 크레이트를 쓰면 DateTime<FixedOffset>·NaiveDateTime·NaiveDate·Uuid 로 바꿀 수 있습니다');
+	const blocks = classes.map((c) => {
+		const fields = [...c.obj.fields];
+		const names = uniqueNames(fields.map(([k]) => k), snake);
+		const lines = fields.map(([key, f], i) => {
+			explain(f.shape.ty, key, ctx);
+			const name = names[i];
+			const attrs: string[] = [];
+			if (name !== key) attrs.push(`rename = ${JSON.stringify(key)}`);
+			let type = rType(f.shape.ty, ctx, key);
+			const value = type === 'serde_json::Value';
+			const optional = optionalOf(f, c.obj);
+			if (!value && (f.shape.nullable || optional)) type = `Option<${type}>`;
+			// 일부에만 있는 키: 없으면 None, 쓸 때도 빼서 원래처럼 (null 이 왔던 키도 빠진다)
+			if (optional) attrs.push('default', `skip_serializing_if = "${value ? 'serde_json::Value::is_null' : 'Option::is_none'}"`);
+			return `${attrs.length ? `    #[serde(${attrs.join(', ')})]\n` : ''}    pub ${rustIdent(name)}: ${type},`;
+		});
+		return `#[derive(Debug, Clone, Serialize, Deserialize)]\npub struct ${c.name} {\n${lines.join('\n')}${lines.length ? '\n' : ''}}`;
+	});
+	return `use serde::{Deserialize, Serialize};\n\n${blocks.join('\n\n')}\n`;
+}
+
+// C# (System.Text.Json, .NET 8+): 늘 있는 키는 required, 없을 수 있으면 nullable + 쓸 때 null 이면 뺌
+
+function csType(t: Ty, ctx: Ctx, key: string): string {
+	switch (t.k) {
+		case 'str':
+			if (ctx.opts.richTypes && t.fmt) {
+				ctx.imports.add('System');
+				return { offset: 'DateTimeOffset', local: 'DateTime', date: 'DateOnly', uuid: 'Guid' }[t.fmt];
+			}
+			return 'string';
+		case 'int':
+			if (t.size === 2) {
+				// System.Text.Json 은 BigInteger 를 읽지 못한다: 원문을 그대로 담는 JsonElement 로
+				ctx.imports.add('System.Text.Json');
+				ctx.notes.push(`「${key}」 는 long 을 넘는 정수라 JsonElement 로 두었습니다 (System.Text.Json 은 BigInteger 를 바로 읽지 못함: BigInteger.Parse(x.GetRawText()))`);
+				return 'JsonElement';
+			}
+			return t.size === 1 || isIdLike(key) ? 'long' : 'int';
+		case 'float':
+			return 'double';
+		case 'bool':
+			return 'bool';
+		case 'arr': {
+			ctx.imports.add('System.Collections.Generic');
+			const inner = csType(t.of.ty, ctx, key);
+			return `List<${inner}${t.of.nullable && inner !== 'object?' ? '?' : ''}>`;
+		}
+		case 'obj':
+			return ctx.nameOf.get(t)!;
+		default:
+			return 'object?';
+	}
+}
+
+function csharp(classes: Cls[], ctx: Ctx): string {
+	if (hasFmt(classes, ctx, ['offset', 'local'])) ctx.notes.push('DateTimeOffset·DateTime 은 100나노초(소수 7자리)까지라 그 아래 자리는 잘리고, 다시 쓸 때 Z 는 +00:00 으로 씁니다 (같은 순간)');
+	const blocks = classes.map((c) => {
+		const fields = [...c.obj.fields];
+		// 클래스와 같은 이름의 속성은 안 된다 (CS0542)
+		const names = uniqueNames(fields.map(([k]) => k), pascal, [c.name]);
+		const lines = fields.map(([key, f], i) => {
+			explain(f.shape.ty, key, ctx);
+			const name = names[i];
+			const attrs: string[] = [];
+			if (name !== key) {
+				ctx.imports.add('System.Text.Json.Serialization');
+				attrs.push(`[JsonPropertyName(${JSON.stringify(key)})]`);
+			}
+			let type = csType(f.shape.ty, ctx, key);
+			const optional = optionalOf(f, c.obj);
+			if ((f.shape.nullable || optional) && !type.endsWith('?')) type += '?';
+			if (optional) {
+				ctx.imports.add('System.Text.Json.Serialization');
+				attrs.push('[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]');
+			}
+			const req = optional ? '' : 'required ';
+			return `${attrs.map((a) => `    ${a}\n`).join('')}    public ${req}${type} ${name} { get; set; }`;
+		});
+		return `public class ${c.name}\n{\n${lines.join('\n\n')}${lines.length ? '\n' : ''}}`;
+	});
+	return '#nullable enable\n' + withImports(ctx, (i) => `using ${i};`) + blocks.join('\n\n') + '\n';
 }
 
 function withImports(ctx: Ctx, line: (i: string) => string): string {

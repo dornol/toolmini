@@ -2,7 +2,7 @@
  * WebCrypto로 만든 키를 PEM / OpenSSH / JWK 형식으로 내보내는 유틸.
  * OpenSSH 형식은 JWK 필드(n, e, d, p, q, qi / x, y, d)로부터 직접 조립한다.
  */
-import { base64ToBytes, bytesToBase64, toUrlSafe } from './utils.js';
+import { base64ToBytes, bytesToBase64, toUrlSafe, concatBytes as concat } from './utils.js';
 
 export type KeyAlg = 'RSA' | 'ECDSA' | 'Ed25519' | 'X25519';
 export type Curve = 'P-256' | 'P-384' | 'P-521';
@@ -25,15 +25,6 @@ export type GeneratedKey = {
 
 const enc = new TextEncoder();
 
-function concat(...parts: Uint8Array[]): Uint8Array {
-	const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-	let o = 0;
-	for (const p of parts) {
-		out.set(p, o);
-		o += p.length;
-	}
-	return out;
-}
 
 function u32(n: number): Uint8Array {
 	const b = new Uint8Array(4);

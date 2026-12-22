@@ -1,0 +1,1 @@
+Python 3.13.18 lxml 6.0.2 libxml2 2.14.6 xmltodict 0.14.2

@@ -1,0 +1,134 @@
+{
+ "py-gzip-0.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python gzip level 0",
+  "error": null
+ },
+ "py-zlib-0.z": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python zlib level 0",
+  "error": null
+ },
+ "py-gzip-1.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python gzip level 1",
+  "error": null
+ },
+ "py-zlib-1.z": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python zlib level 1",
+  "error": null
+ },
+ "py-gzip-6.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python gzip level 6",
+  "error": null
+ },
+ "py-zlib-6.z": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python zlib level 6",
+  "error": null
+ },
+ "py-gzip-9.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python gzip level 9",
+  "error": null
+ },
+ "py-zlib-9.z": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "Python zlib level 9",
+  "error": null
+ },
+ "py-raw.deflate": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "raw deflate (wbits=-15)",
+  "error": null
+ },
+ "py-gzip-binary.gz": {
+  "sha256": "728f9a87941e27b3df5a43984c01c8b7852e31b9878be64e3c0275ce307ae7f1",
+  "length": 20000,
+  "note": "무작위 바이트 20000개",
+  "error": null
+ },
+ "py-zlib-small.z": {
+  "sha256": "428b1904be7ff6ab65ef93cfb35f5a0276808b314c3c73ab24f27cbb559f990a",
+  "length": 17,
+  "note": "짧은 글",
+  "error": null
+ },
+ "py-gzip-name.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "파일 이름이 든 gzip",
+  "error": null
+ },
+ "py-empty.gz": {
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "length": 0,
+  "note": "빈 데이터",
+  "error": null
+ },
+ "gnu-gzip-9.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "GNU gzip -9 (이름·시각 보관)",
+  "error": null
+ },
+ "gnu-gzip-1n.gz": {
+  "sha256": "428b1904be7ff6ab65ef93cfb35f5a0276808b314c3c73ab24f27cbb559f990a",
+  "length": 17,
+  "note": "GNU gzip -1 -n",
+  "error": null
+ },
+ "multi.gz": {
+  "sha256": "01997663201cc51e13e1c6814b42f1062e9078adad933d52b1c9351691c0a7c5",
+  "length": 53624,
+  "note": "멤버 2개 (cat a.gz b.gz)",
+  "error": null
+ },
+ "padded.gz": {
+  "sha256": "428b1904be7ff6ab65ef93cfb35f5a0276808b314c3c73ab24f27cbb559f990a",
+  "length": 17,
+  "note": "끝에 0 바이트 512개",
+  "error": null
+ },
+ "trailing.gz": {
+  "sha256": "428b1904be7ff6ab65ef93cfb35f5a0276808b314c3c73ab24f27cbb559f990a",
+  "length": 17,
+  "note": "끝에 다른 바이트",
+  "error": null
+ },
+ "truncated.gz": {
+  "sha256": null,
+  "length": null,
+  "note": "반쯤 잘린 파일",
+  "error": "EOFError"
+ },
+ "corrupt.gz": {
+  "sha256": null,
+  "length": null,
+  "note": "가운데 바이트를 바꾼 파일",
+  "error": "BadGzipFile"
+ },
+ "badcrc.gz": {
+  "sha256": null,
+  "length": null,
+  "note": "CRC32 를 바꾼 파일",
+  "error": "BadGzipFile"
+ },
+ "badadler.z": {
+  "sha256": null,
+  "length": null,
+  "note": "Adler-32 를 바꾼 파일",
+  "error": "error"
+ }
+}

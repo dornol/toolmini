@@ -1,0 +1,1 @@
+{"small":1,"negBig":-2147483649,"long":9223372036854775807,"beyondLong":9223372036854775808,"negBeyond":-9223372036854775809,"exp":1000,"expNeg":1.5E-07,"oneDotZero":1,"negZero":0,"mixed":[1,2.5,3],"intsThenLong":[1,2,3000000000],"money":19.99,"pct":0,"unsafe":9007199254740993,"maxInt":2147483647,"minInt":-2147483648}

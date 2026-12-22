@@ -1,0 +1,822 @@
+{
+ "inferred": {
+  "order": {
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "buyer": {
+      "type": "object",
+      "properties": {
+       "email": {
+        "type": "string",
+        "format": "email"
+       },
+       "name": {
+        "type": "string"
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "required": [
+       "email",
+       "name",
+       "tags"
+      ],
+      "additionalProperties": false
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "sku": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer"
+        },
+        "price": {
+         "type": "number"
+        },
+        "note": {
+         "type": "null"
+        }
+       },
+       "required": [
+        "sku",
+        "qty",
+        "price"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "coupon": {
+      "type": "null"
+     }
+    },
+    "required": [
+     "id",
+     "status",
+     "createdAt",
+     "buyer",
+     "items",
+     "coupon"
+    ],
+    "additionalProperties": false
+   },
+   "results": [
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2,
+        "price": 12.5
+       },
+       {
+        "sku": "B-2",
+        "qty": 1,
+        "price": 3,
+        "note": null
+       }
+      ],
+      "coupon": null
+     },
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "id": "1001",
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2,
+        "price": 12.5
+       },
+       {
+        "sku": "B-2",
+        "qty": 1,
+        "price": 3,
+        "note": null
+       }
+      ],
+      "coupon": null
+     },
+     "valid": false,
+     "paths": [
+      "/id"
+     ]
+    },
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ],
+       "extra": 1
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2,
+        "price": 12.5
+       },
+       {
+        "sku": "B-2",
+        "qty": 1,
+        "price": 3,
+        "note": null
+       }
+      ],
+      "coupon": null
+     },
+     "valid": false,
+     "paths": [
+      "/buyer"
+     ]
+    },
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2
+       }
+      ],
+      "coupon": null
+     },
+     "valid": false,
+     "paths": [
+      "/items/0"
+     ]
+    },
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2,
+        "price": 12.5
+       },
+       {
+        "sku": "B-2",
+        "qty": 1,
+        "price": 3,
+        "note": null
+       }
+      ],
+      "coupon": "X"
+     },
+     "valid": false,
+     "paths": [
+      "/coupon"
+     ]
+    },
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "2026-01-02T03:04:05Z",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [],
+      "coupon": null
+     },
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "id": 1001,
+      "status": "PAID",
+      "createdAt": "어제",
+      "buyer": {
+       "email": "buyer@example.com",
+       "name": "홍길동",
+       "tags": [
+        "vip"
+       ]
+      },
+      "items": [
+       {
+        "sku": "A-1",
+        "qty": 2,
+        "price": 12.5
+       },
+       {
+        "sku": "B-2",
+        "qty": 1,
+        "price": 3,
+        "note": null
+       }
+      ],
+      "coupon": null
+     },
+     "valid": true,
+     "paths": []
+    }
+   ]
+  },
+  "orderLoose": {
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "status": {
+      "type": "string"
+     },
+     "createdAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "buyer": {
+      "type": "object",
+      "properties": {
+       "email": {
+        "type": "string",
+        "format": "email"
+       },
+       "name": {
+        "type": "string"
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "sku": {
+         "type": "string"
+        },
+        "qty": {
+         "type": "integer"
+        },
+        "price": {
+         "type": "number"
+        },
+        "note": {
+         "type": "null"
+        }
+       }
+      }
+     },
+     "coupon": {
+      "type": "null"
+     }
+    }
+   },
+   "results": [
+    {
+     "data": {},
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "id": 1.5
+     },
+     "valid": false,
+     "paths": [
+      "/id"
+     ]
+    },
+    {
+     "data": {
+      "buyer": {
+       "tags": [
+        1
+       ]
+      }
+     },
+     "valid": false,
+     "paths": [
+      "/buyer/tags/0"
+     ]
+    }
+   ]
+  },
+  "user": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "age": {
+       "type": "number"
+      },
+      "active": {
+       "type": "boolean"
+      },
+      "site": {
+       "type": "string",
+       "format": "uri"
+      },
+      "ip": {
+       "type": "string",
+       "format": "ipv4"
+      },
+      "birthday": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     "required": [
+      "id",
+      "age",
+      "active"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "results": [
+    {
+     "data": [
+      {
+       "id": "3f2b8c1e-8d4f-4a6b-9c2e-1a2b3c4d5e6f",
+       "age": 31,
+       "active": true,
+       "site": "https://example.com/u/1",
+       "ip": "10.0.0.1",
+       "birthday": "1995-04-03"
+      },
+      {
+       "id": "0b6e4f8a-2c3d-4e5f-8a9b-0c1d2e3f4a5b",
+       "age": 27.5,
+       "active": false
+      }
+     ],
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": [
+      {
+       "id": "x",
+       "age": 1,
+       "active": true
+      }
+     ],
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": [
+      {
+       "age": "31",
+       "active": true,
+       "id": "0b6e4f8a-2c3d-4e5f-8a9b-0c1d2e3f4a5b"
+      }
+     ],
+     "valid": false,
+     "paths": [
+      "/0/age"
+     ]
+    },
+    {
+     "data": [
+      {
+       "id": "0b6e4f8a-2c3d-4e5f-8a9b-0c1d2e3f4a5b",
+       "active": true
+      }
+     ],
+     "valid": false,
+     "paths": [
+      "/0"
+     ]
+    },
+    {
+     "data": [],
+     "valid": true,
+     "paths": []
+    }
+   ]
+  },
+  "scalar": {
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "array",
+    "items": {
+     "type": [
+      "null",
+      "number",
+      "string"
+     ]
+    }
+   },
+   "results": [
+    {
+     "data": [
+      1,
+      "b",
+      null
+     ],
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": [
+      true
+     ],
+     "valid": false,
+     "paths": [
+      "/0"
+     ]
+    },
+    {
+     "data": [
+      {}
+     ],
+     "valid": false,
+     "paths": [
+      "/0"
+     ]
+    }
+   ]
+  }
+ },
+ "hand": [
+  {
+   "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+     "name",
+     "port"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 2,
+      "pattern": "^[a-z][a-z0-9-]*$"
+     },
+     "port": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+     },
+     "env": {
+      "enum": [
+       "dev",
+       "stg",
+       "prod"
+      ]
+     },
+     "replicas": {
+      "type": "integer",
+      "multipleOf": 2
+     },
+     "labels": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "propertyNames": {
+       "pattern": "^[a-z.]+$"
+      }
+     }
+    },
+    "additionalProperties": false,
+    "dependentRequired": {
+     "tls": [
+      "cert"
+     ]
+    }
+   },
+   "results": [
+    {
+     "data": {
+      "name": "api",
+      "port": 8080
+     },
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "name": "A",
+      "port": 0,
+      "env": "qa",
+      "replicas": 3,
+      "labels": {
+       "App.Name": "x",
+       "tier": 1
+      },
+      "tls": true,
+      "extra": 1
+     },
+     "valid": false,
+     "paths": [
+      "",
+      "/env",
+      "/labels",
+      "/labels/tier",
+      "/name",
+      "/port",
+      "/replicas"
+     ]
+    },
+    {
+     "data": {
+      "port": 70000.5
+     },
+     "valid": false,
+     "paths": [
+      "",
+      "/port"
+     ]
+    },
+    {
+     "data": {
+      "name": "api-2",
+      "port": 443,
+      "tls": true,
+      "cert": "c"
+     },
+     "valid": false,
+     "paths": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "schema": {
+    "$defs": {
+     "pos": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "type": "array",
+    "prefixItems": [
+     {
+      "const": "point"
+     },
+     {
+      "$ref": "#/$defs/pos"
+     },
+     {
+      "$ref": "#/$defs/pos"
+     }
+    ],
+    "items": false,
+    "minItems": 3
+   },
+   "results": [
+    {
+     "data": [
+      "point",
+      1,
+      2
+     ],
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": [
+      "point",
+      0,
+      -1
+     ],
+     "valid": false,
+     "paths": [
+      "/1",
+      "/2"
+     ]
+    },
+    {
+     "data": [
+      "pt",
+      1
+     ],
+     "valid": false,
+     "paths": [
+      "",
+      "/0"
+     ]
+    },
+    {
+     "data": [
+      "point",
+      1,
+      2,
+      3
+     ],
+     "valid": false,
+     "paths": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "schema": {
+    "oneOf": [
+     {
+      "type": "string",
+      "format": "email"
+     },
+     {
+      "type": "object",
+      "required": [
+       "id"
+      ]
+     }
+    ],
+    "not": {
+     "const": ""
+    },
+    "if": {
+     "type": "object"
+    },
+    "then": {
+     "properties": {
+      "id": {
+       "type": "integer"
+      }
+     }
+    }
+   },
+   "results": [
+    {
+     "data": "a@b.co",
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": "",
+     "valid": false,
+     "paths": [
+      ""
+     ]
+    },
+    {
+     "data": {
+      "id": 1
+     },
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "id": "x"
+     },
+     "valid": false,
+     "paths": [
+      "/id"
+     ]
+    },
+    {
+     "data": 3,
+     "valid": false,
+     "paths": [
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "schema": {
+    "type": "object",
+    "properties": {
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "uniqueItems": true,
+      "contains": {
+       "const": "core"
+      },
+      "maxContains": 1
+     }
+    }
+   },
+   "results": [
+    {
+     "data": {
+      "tags": [
+       "core",
+       "x"
+      ]
+     },
+     "valid": true,
+     "paths": []
+    },
+    {
+     "data": {
+      "tags": [
+       "x",
+       "x"
+      ]
+     },
+     "valid": false,
+     "paths": [
+      "/tags"
+     ]
+    },
+    {
+     "data": {
+      "tags": [
+       "core",
+       "core"
+      ]
+     },
+     "valid": false,
+     "paths": [
+      "/tags"
+     ]
+    },
+    {
+     "data": {
+      "tags": []
+     },
+     "valid": false,
+     "paths": [
+      "/tags"
+     ]
+    }
+   ]
+  }
+ ]
+}

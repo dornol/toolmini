@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as UA from '#lib/useragent.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -367,11 +368,26 @@
 					{#if a.ips.length}<a class="link link-primary mt-2 inline-block text-xs" href="{home}ip/">IP 대역 계산 도구 →</a>{/if}
 				</div>
 				<div class="max-h-96 overflow-auto">
+					{#if a.uas.length}
+						<div class="mb-2 grid gap-2 text-xs sm:grid-cols-2" id="ua-summary">
+							<div>
+								<p class="font-semibold">누가 보냈나</p>
+								{#each a.uaSummary.kinds as [k, c] (k)}<p class="flex justify-between gap-2"><span>{UA.KIND_LABEL[k]}</span><span class="tabular-nums">{fmtN(c)}</span></p>{/each}
+								{#if a.uaSummary.inApps.length}<p class="text-base-content/60 mt-1">앱 안 브라우저: {a.uaSummary.inApps.map(([n, c]) => `${n} ${fmtN(c)}`).join(', ')}</p>{/if}
+							</div>
+							<div>
+								<p class="font-semibold">브라우저 · OS (사람만)</p>
+								{#each a.uaSummary.browsers.slice(0, 6) as [n, c] (n)}<p class="flex justify-between gap-2"><span>{n}</span><span class="tabular-nums">{fmtN(c)}</span></p>{/each}
+								<p class="text-base-content/60 mt-1">{a.uaSummary.oses.slice(0, 4).map(([n, c]) => `${n} ${fmtN(c)}`).join(' · ')}{a.uaSummary.devices.length ? ' / ' + a.uaSummary.devices.map(([n, c]) => `${n} ${fmtN(c)}`).join(' · ') : ''}</p>
+							</div>
+						</div>
+					{/if}
 					<table class="table-xs table">
 						<thead><tr><th>User-Agent</th><th class="text-right">건수</th></tr></thead>
 						<tbody>
 							{#each a.uas as [ua, c] (ua)}
-								<tr><td class="font-mono text-xs break-all">{ua}</td><td class="text-right tabular-nums">{fmtN(c)}</td></tr>
+								{@const p = UA.parseUA(ua)}
+								<tr><td class="text-xs break-all"><span class="badge badge-xs badge-ghost mr-1">{p.browser}{p.major ? ' ' + p.major : ''}{p.kind === 'browser' && p.os !== 'Other' ? ' · ' + p.os : ''}</span><span class="font-mono">{ua}</span></td><td class="text-right tabular-nums">{fmtN(c)}</td></tr>
 							{:else}
 								<tr><td colspan="2" class="text-base-content/60">이 형식에는 User-Agent 가 없습니다.</td></tr>
 							{/each}

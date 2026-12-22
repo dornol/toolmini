@@ -56,5 +56,8 @@ jobs:
           tests/docker/zip.test.mjs tests/docker/redact.test.mjs tests/docker/openapi-oasdiff.test.mjs tests/docker/qr.test.mjs
           tests/docker/erd.test.mjs tests/docker/keystore-keytool.test.mjs tests/docker/logstats-big.test.mjs
           tests/docker/docker-stats.test.mjs
+          tests/docker/xml.test.mjs tests/docker/listops.test.mjs tests/docker/compress.test.mjs tests/docker/basicauth.test.mjs
+          tests/docker/jsonschema.test.mjs tests/docker/toml.test.mjs tests/docker/useragent.test.mjs tests/docker/otp.test.mjs
+          tests/docker/radix.test.mjs tests/docker/md-html.test.mjs tests/docker/asciiart.test.mjs
         env:
           DOCKER_TESTS: 1

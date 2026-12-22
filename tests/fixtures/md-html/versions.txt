@@ -1,0 +1,2 @@
+github-slugger 2.0.0
+vnu 26.12.22 (f695b15)

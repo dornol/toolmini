@@ -64,7 +64,8 @@ const PACKAGES = {
   "hash-wasm": ["/hash", "/password-hash"],
   diff: ["/diff"],
   "jq-wasm": ["/jq"],
-  qrcode: ["/qr"],
+  // /otp 는 열자마자 인증 앱에 등록할 otpauth:// QR 을 보여 준다
+  qrcode: ["/qr", "/otp"],
   "sql-formatter": ["/sql"],
   yaml: [
     "/boot-upgrade",

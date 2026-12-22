@@ -1,9 +1,81 @@
 <script lang="ts">
+	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as A from '#lib/ascii.js';
+	import * as Art from '#lib/asciiart.js';
+	import { onMount } from 'svelte';
 
-	type Tab = 'table' | 'convert' | 'keys';
+	type Tab = 'table' | 'convert' | 'keys' | 'art';
 	let tab = $state<Tab>('table');
+
+	// ── ASCII 아트 ──
+	let artText = $state('Hello 2026');
+	let bo = $state<Art.BannerOptions>({ ...Art.DEFAULT_BANNER });
+	const bannerOut = $derived(Art.banner(artText, bo));
+	const PREFIXES: [string, string][] = [
+		['', '없음'],
+		['// ', '// (Java·JS)'],
+		['# ', '# (셸·YAML·Python)'],
+		['-- ', '-- (SQL)'],
+		[' * ', ' * (블록 주석)']
+	];
+	let ao = $state<Art.ArtOptions>({ ...Art.DEFAULT_ART, cols: 72 });
+	let img = $state.raw<{ px: Uint8ClampedArray; w: number; h: number; name: string; scaled: boolean } | null>(null);
+	let imgError = $state('');
+	const artOut = $derived(img ? Art.imageToAscii(img.px, img.w, img.h, ao) : null);
+	const MAX_SIDE = 1600;
+	async function loadImage(file: Blob, name: string) {
+		imgError = '';
+		try {
+			const bmp = await createImageBitmap(file);
+			// 아주 큰 그림은 먼저 줄인다 (글자 칸은 많아야 400개)
+			const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+			const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+			const cv = new OffscreenCanvas(w, h);
+			const ctx = cv.getContext('2d')!;
+			ctx.drawImage(bmp, 0, 0, w, h);
+			img = { px: ctx.getImageData(0, 0, w, h).data, w, h, name, scaled: k < 1 };
+		} catch {
+			imgError = '그림을 읽지 못했습니다 (PNG·JPEG·GIF·WebP·SVG)';
+		}
+	}
+	function onImageFile(e: Event) {
+		const f = (e.currentTarget as HTMLInputElement).files?.[0];
+		if (f) loadImage(f, f.name);
+	}
+	function onPaste(e: ClipboardEvent) {
+		if (tab !== 'art') return;
+		const f = [...(e.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/'));
+		if (f) {
+			e.preventDefault();
+			loadImage(f, '붙여 넣은 그림');
+		}
+	}
+	/** 견본: 밝기가 고르게 바뀌는 원 */
+	function sampleImage() {
+		const w = 160, h = 120;
+		const px = new Uint8ClampedArray(w * h * 4);
+		for (let y = 0; y < h; y++)
+			for (let x = 0; x < w; x++) {
+				const d = Math.hypot(x - 80, y - 60) / 55;
+				const v = d < 1 ? Math.round(40 + 200 * (x / w) * (1 - d * 0.5)) : 255;
+				px.set([v, v, v, 255], (y * w + x) * 4);
+			}
+		img = { px, w, h, name: '견본 (원)', scaled: false };
+	}
+	const TABS: [Tab, string][] = [
+		['table', 'ASCII 표'],
+		['convert', '문자 ↔ 코드'],
+		['keys', '키 코드'],
+		['art', 'ASCII 아트']
+	];
+	function setTab(t: Tab) {
+		tab = t;
+		writeTabUrl(t, 'table');
+	}
+	onMount(() => {
+		tab = tabFromUrl(TABS.map(([k]) => k)) ?? tab;
+	});
 
 	// ── 표 ──
 	let q = $state('');
@@ -62,11 +134,13 @@
 </script>
 
 <h1 class="page-title">ASCII · 문자 코드</h1>
-<p class="page-lead">ASCII 표(제어 문자 이름·이스케이프·Ctrl 키), 글자를 10진·16진·\u·&#x;·%XX 로 바꾸고 되돌리기, 키보드 이벤트의 key·code·keyCode 를 확인합니다.</p>
+<p class="page-lead">ASCII 표(제어 문자 이름·이스케이프·Ctrl 키), 글자를 10진·16진·\u·&#x;·%XX 로 바꾸고 되돌리기, 키보드 이벤트의 key·code·keyCode 를 확인하고, 글자 배너·그림을 ASCII 아트로 만듭니다.</p>
+
+<svelte:window onpaste={onPaste} />
 
 <div role="tablist" class="tabs tabs-lift">
-	{#each [['table', 'ASCII 표'], ['convert', '문자 ↔ 코드'], ['keys', '키 코드']] as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
+	{#each TABS as [k, l] (k)}
+		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => setTab(k)}>{l}</button>
 	{/each}
 </div>
 
@@ -197,6 +271,60 @@
 			</div>
 		</section>
 	</div>
+{:else if tab === 'art'}
+	<section class="panel rounded-tl-none" aria-labelledby="banner-h">
+		<div class="card-body gap-3">
+			<h2 class="card-title" id="banner-h">글자 배너</h2>
+			<div class="flex flex-wrap items-end gap-3">
+				<label class="flex min-w-56 flex-1 flex-col gap-1 text-sm"><span>글자 <span class="text-base-content/60">(영문·숫자·기호, 여러 줄 가능)</span></span><textarea id="banner-in" class="textarea h-16 w-full font-mono" bind:value={artText} spellcheck="false"></textarea></label>
+				<label class="flex flex-col gap-1 text-sm"><span>칠하기</span>
+					<select id="banner-fill" class="select select-sm w-32" bind:value={bo.fill}>
+						<option value="█">█ 블록</option>
+						<option value="#"># 샵</option>
+						<option value="*">* 별</option>
+						<option value="self">그 글자로</option>
+					</select>
+				</label>
+				<label class="flex flex-col gap-1 text-sm"><span>글자 간격</span><input type="number" min="0" max="4" class="input input-sm w-20" bind:value={bo.gap} /></label>
+				<label class="flex flex-col gap-1 text-sm"><span>주석 머리</span>
+					<select class="select select-sm w-44" bind:value={bo.prefix} id="banner-prefix">{#each PREFIXES as [v, l] (v)}<option value={v}>{l}</option>{/each}</select>
+				</label>
+				<span class="ml-auto"><CopyButton text={bannerOut.text} /></span>
+			</div>
+			{#if bannerOut.unsupported.length}<p class="text-warning text-sm" id="banner-unsupported">글꼴에 없는 글자는 ? 로 그렸습니다: {bannerOut.unsupported.join(' ')}</p>{/if}
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로로 긴 결과는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+			<pre class="output overflow-x-auto break-normal! whitespace-pre! leading-tight" id="banner-out" tabindex="0" aria-label="배너">{bannerOut.text}</pre>
+			<p class="text-base-content/70 text-xs">Spring Boot 는 <code>src/main/resources/banner.txt</code> 에 넣으면 시작할 때 찍힙니다. 너비 {bannerOut.width}칸.</p>
+		</div>
+	</section>
+	<section class="panel" aria-labelledby="img-art-h">
+		<div class="card-body gap-3">
+			<h2 class="card-title" id="img-art-h">그림 → ASCII</h2>
+			<div class="flex flex-wrap items-end gap-3">
+				<label class="flex flex-col gap-1 text-sm"><span>그림 <span class="text-base-content/60">(파일 선택 또는 Ctrl+V)</span></span><input id="art-file" type="file" accept="image/*" class="file-input file-input-sm" onchange={onImageFile} /></label>
+				<button class="btn btn-sm" onclick={sampleImage}>견본 그림</button>
+				<label class="flex flex-col gap-1 text-sm"><span>글자 수 (가로)</span><input id="art-cols" type="number" min="4" max="400" class="input input-sm w-24" bind:value={ao.cols} /></label>
+				<label class="flex flex-col gap-1 text-sm"><span>글자 단계</span>
+					<select id="art-ramp" class="select select-sm w-44" bind:value={ao.ramp}>
+						<option value="standard">기본 (@%#*+=-:.)</option>
+						<option value="blocks">블록 (█▓▒░)</option>
+						<option value="detailed">자세히 (70단계)</option>
+						<option value="braille">점자 (⣿, 2×4 점)</option>
+					</select>
+				</label>
+				{#if ao.ramp === 'braille'}<label class="flex flex-col gap-1 text-sm"><span>점 기준 밝기</span><input type="range" min="1" max="254" class="range range-xs w-32" bind:value={ao.threshold} aria-label="점 기준 밝기" /></label>{/if}
+				<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={ao.invert} id="art-invert" /> 반전 (어두운 화면용)</label>
+				{#if artOut}<span class="ml-auto"><CopyButton text={artOut.text} /></span>{/if}
+			</div>
+			{#if imgError}<p class="text-error text-sm" role="alert">{imgError}</p>{/if}
+			{#if artOut && img}
+				<p class="text-base-content/70 text-xs" id="art-info">{img.name} · {img.w}×{img.h}{img.scaled ? ' (먼저 줄임)' : ''} → {artOut.cols}×{artOut.rows} 글자</p>
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로로 긴 결과는 키보드로 스크롤할 수 있어야 한다 (WCAG 2.1.1) -->
+				<pre class="output overflow-x-auto break-normal! whitespace-pre! text-[10px] leading-[1.15]" id="art-out" tabindex="0" aria-label="ASCII 아트">{artOut.text}</pre>
+			{/if}
+			<p class="text-base-content/70 text-xs">투명한 곳은 흰 배경에 합성하고 밝기(ITU-R 601)로 바꾼 뒤 Pillow 의 <code>Image.BOX</code> 와 같은 셈으로 줄입니다. 고정폭 글꼴의 글자 칸이 세로로 긴 만큼 줄 수를 절반으로 잡습니다. 그림은 이 브라우저 밖으로 보내지 않습니다.</p>
+		</div>
+	</section>
 {:else}
 	<section class="panel rounded-tl-none">
 		<div class="card-body gap-3">

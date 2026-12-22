@@ -1,0 +1,304 @@
+{
+ "written": {
+  "config": {
+   "text": "title = \"toolmini\"\n\n[owner]\nname = \"홍길동\"\ndob = \"1979-05-27\"\n\n[database]\nenabled = true\nports = [8000, 8001, 8002]\ndata = [[\"delta\", \"phi\"], [3.14]]\n\n[database.temp_targets]\ncpu = 79.5\ncase = 72\n\n[servers.alpha]\nip = \"10.0.0.1\"\nrole = \"frontend\"\n\n[servers.beta]\nip = \"10.0.0.2\"\nrole = \"backend\"\n",
+   "notes": []
+  },
+  "aot": {
+   "text": "[[products]]\nname = \"Hammer\"\nsku = 738594937\n\n[[products]]\n\n[[products]]\nname = \"Nail\"\nsku = 284758393\ncolor = \"gray\"\n\n[[fruits]]\nname = \"apple\"\n\n[fruits.physical]\ncolor = \"red\"\nshape = \"round\"\n\n[[fruits.varieties]]\nname = \"red delicious\"\n\n[[fruits.varieties]]\nname = \"granny smith\"\n",
+   "notes": []
+  },
+  "keys": {
+   "text": "\"a.b\" = 1\n\"key with space\" = \"v\"\n\"\" = \"empty\"\n\"한글\" = \"키\"\n\n[\"quote\\\"d\"]\n\"x.y\" = [1, { inner = true }]\n",
+   "notes": []
+  },
+  "strings": {
+   "text": "esc = \"tab\\there \\\"quote\\\" back\\\\slash\\nnewline\\r\\u0001\\u007F\"\nemoji = \"😀\"\nlong = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"\nempty = \"\"\n",
+   "notes": []
+  },
+  "numbers": {
+   "text": "int = 9007199254740991\nneg = -42\nfloat = 1.5\nexp = 1e300\nsmall = 5e-324\nzero = 0\nnegzero = -0.0\nhalf = 0.5\n",
+   "notes": []
+  },
+  "nested": {
+   "text": "arr_empty = []\nmixed = [1, \"a\", true, [2]]\n\n[a.b.c]\nd = 1\n\n[empty]\n",
+   "notes": []
+  }
+ },
+ "read": {
+  "spec": {
+   "text": "# 예시\ntitle = \"TOML Example\"\n\n[owner]\nname = \"Tom Preston-Werner\"\ndob = 1979-05-27T07:32:00-08:00\n\n[database]\nenabled = true\nports = [ 8000, 8001, 8002 ]\ndata = [ [\"delta\", \"phi\"], [3.14] ]\ntemp_targets = { cpu = 79.5, case = 72.0 }\n\n[servers.alpha]\nip = \"10.0.0.1\"\n\n[[products]]\nname = \"Hammer\"\n[[products]]\n",
+   "value": {
+    "title": {
+     "type": "string",
+     "value": "TOML Example"
+    },
+    "owner": {
+     "name": {
+      "type": "string",
+      "value": "Tom Preston-Werner"
+     },
+     "dob": {
+      "type": "datetime",
+      "value": "1979-05-27T07:32:00-08:00"
+     }
+    },
+    "database": {
+     "enabled": {
+      "type": "bool",
+      "value": "true"
+     },
+     "ports": [
+      {
+       "type": "integer",
+       "value": "8000"
+      },
+      {
+       "type": "integer",
+       "value": "8001"
+      },
+      {
+       "type": "integer",
+       "value": "8002"
+      }
+     ],
+     "data": [
+      [
+       {
+        "type": "string",
+        "value": "delta"
+       },
+       {
+        "type": "string",
+        "value": "phi"
+       }
+      ],
+      [
+       {
+        "type": "float",
+        "value": "3.14"
+       }
+      ]
+     ],
+     "temp_targets": {
+      "cpu": {
+       "type": "float",
+       "value": "79.5"
+      },
+      "case": {
+       "type": "float",
+       "value": "72.0"
+      }
+     }
+    },
+    "servers": {
+     "alpha": {
+      "ip": {
+       "type": "string",
+       "value": "10.0.0.1"
+      }
+     }
+    },
+    "products": [
+     {
+      "name": {
+       "type": "string",
+       "value": "Hammer"
+      }
+     },
+     {}
+    ]
+   }
+  },
+  "numbers": {
+   "text": "a = 0xDEAD_BEEF\nb = 0o755\nc = 0b1101\nd = +1_000\ne = -0.0\nf = 6.626e-34\ng = 9_223_372_036_854_775_807\nh = 224_617.445_991_228\n",
+   "value": {
+    "a": {
+     "type": "integer",
+     "value": "3735928559"
+    },
+    "b": {
+     "type": "integer",
+     "value": "493"
+    },
+    "c": {
+     "type": "integer",
+     "value": "13"
+    },
+    "d": {
+     "type": "integer",
+     "value": "1000"
+    },
+    "e": {
+     "type": "float",
+     "value": "-0.0"
+    },
+    "f": {
+     "type": "float",
+     "value": "6.626e-34"
+    },
+    "g": {
+     "type": "integer",
+     "value": "9223372036854775807"
+    },
+    "h": {
+     "type": "float",
+     "value": "224617.445991228"
+    }
+   }
+  },
+  "strings": {
+   "text": "a = \"\"\"\nRoses are red\\\n    Violets are blue\"\"\"\nb = '''\nC:\\Users\\nodejs\\templates\n'''\nc = \"\"\"\"\"five quotes\"\"\"\"\"\nd = \"It's\"\ne = \"\\u00e9\\U0001F600\"\n",
+   "value": {
+    "a": {
+     "type": "string",
+     "value": "Roses are redViolets are blue"
+    },
+    "b": {
+     "type": "string",
+     "value": "C:\\Users\\nodejs\\templates\n"
+    },
+    "c": {
+     "type": "string",
+     "value": "\"\"five quotes\"\""
+    },
+    "d": {
+     "type": "string",
+     "value": "It's"
+    },
+    "e": {
+     "type": "string",
+     "value": "é😀"
+    }
+   }
+  },
+  "dotted": {
+   "text": "fruit.apple.color = \"red\"\nfruit.apple.taste.sweet = true\n[fruit.apple.texture]\nsmooth = true\n",
+   "value": {
+    "fruit": {
+     "apple": {
+      "color": {
+       "type": "string",
+       "value": "red"
+      },
+      "taste": {
+       "sweet": {
+        "type": "bool",
+        "value": "true"
+       }
+      },
+      "texture": {
+       "smooth": {
+        "type": "bool",
+        "value": "true"
+       }
+      }
+     }
+    }
+   }
+  },
+  "dates": {
+   "text": "odt = 1979-05-27 07:32:00.999999Z\nldt = 1979-05-27T00:32:00\nld = 1979-05-27\nlt = 07:32:00.5\n",
+   "value": {
+    "odt": {
+     "type": "datetime",
+     "value": "1979-05-27 07:32:00.999999Z"
+    },
+    "ldt": {
+     "type": "datetime-local",
+     "value": "1979-05-27T00:32:00"
+    },
+    "ld": {
+     "type": "date-local",
+     "value": "1979-05-27"
+    },
+    "lt": {
+     "type": "time-local",
+     "value": "07:32:00.5"
+    }
+   }
+  }
+ },
+ "bad": {
+  "dupkey": {
+   "text": "a = 1\nb = 2\na = 3\n",
+   "line": 3,
+   "message": "3줄 1칸: 키 \"a\" 를 두 번 정의했습니다"
+  },
+  "dupTable": {
+   "text": "[a]\nx = 1\n[b]\n[a]\n",
+   "line": 4,
+   "message": "4줄 1칸: [a] 표를 두 번 정의했습니다"
+  },
+  "dottedRedef": {
+   "text": "[fruit]\napple.color = 'red'\n[fruit.apple]\n",
+   "line": 3,
+   "message": "3줄 1칸: [fruit.apple] 표를 두 번 정의했습니다"
+  },
+  "inlineFrozen": {
+   "text": "a = { b = 1 }\n[a.c]\n",
+   "line": 2,
+   "message": "2줄 1칸: [a.c] 표를 두 번 정의했습니다"
+  },
+  "staticArray": {
+   "text": "fruits = []\n[[fruits]]\n",
+   "line": 2,
+   "message": "2줄 1칸: fruits 는 값(배열·인라인 표)으로 정해져 [[…]] 로 늘릴 수 없습니다"
+  },
+  "unclosed": {
+   "text": "x = 1\ns = \"abc\n",
+   "line": 2,
+   "message": "2줄 9칸: 한 줄 문자열 안에 줄바꿈이 있습니다 (\"\"\" 를 쓰세요)"
+  },
+  "newlineInline": {
+   "text": "a = { b = 1,\n c = 2 }\n",
+   "line": 1,
+   "message": "1줄 13칸: 인라인 표는 한 줄에 써야 합니다 (TOML 1.0)"
+  },
+  "noValue": {
+   "text": "a = \n",
+   "line": 1,
+   "message": "1줄 5칸: = 다음에 값이 없습니다"
+  },
+  "badEscape": {
+   "text": "a = \"\\q\"\n",
+   "line": 1,
+   "message": "1줄 6칸: 알 수 없는 이스케이프 \\q"
+  },
+  "bareWord": {
+   "text": "a = hello\n",
+   "line": 1,
+   "message": "1줄 5칸: 값으로 읽을 수 없습니다: hello (문자열이면 따옴표로 감싸세요)"
+  },
+  "leadingZero": {
+   "text": "a = 012\n",
+   "line": 1,
+   "message": "1줄 6칸: 한 줄에는 문장 하나만 씁니다 (뒤에 줄바꿈이 필요합니다)"
+  },
+  "badDate": {
+   "text": "a = 2026-02-30\n",
+   "line": 1,
+   "message": "1줄 5칸: 2026-02 에는 30일이 없습니다"
+  },
+  "overflow": {
+   "text": "a = 9223372036854775808\n",
+   "line": 1,
+   "message": "1줄 5칸: 정수 9223372036854775808 가 64비트 범위를 넘습니다"
+  },
+  "twoOnLine": {
+   "text": "a = 1 b = 2\n",
+   "line": 1,
+   "message": "1줄 7칸: 한 줄에는 문장 하나만 씁니다 (뒤에 줄바꿈이 필요합니다)"
+  },
+  "trailingComma": {
+   "text": "a = { b = 1, }\n",
+   "line": 1,
+   "message": "1줄 14칸: 인라인 표 끝에 , 를 둘 수 없습니다 (TOML 1.0)"
+  },
+  "keyNoEq": {
+   "text": "x = 1\n[t]\nkey\n",
+   "line": 3,
+   "message": "3줄 4칸: 키 \"key\" 다음에 = 가 없습니다"
+  }
+ }
+}

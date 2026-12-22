@@ -28,6 +28,7 @@
 		type ByteFormat
 	} from '#lib/bytes.js';
 	import { KST, parseInstant, formatZoned } from '#lib/time.js';
+	import * as RX from '#lib/radix.js';
 
 	type Kind = 'text' | 'int' | 'float' | 'time' | 'bytes';
 	type TimeEnc = 'ms64' | 's32' | 's64' | 'us64' | 'ns64';
@@ -52,6 +53,26 @@
 	let timeEnc = $state<TimeEnc>('ms64');
 	let bytesValue = $state('new byte[] {-20, -107, -120, -21, -123, -107}');
 	let bytesFmt = $state<ByteFormat | 'auto'>('auto');
+
+	// ── 진법 변환 ──
+	let rxIn = $state('0xCAFEBABE');
+	let rxBase = $state<'auto' | number>('auto');
+	let rxCustom = $state(36);
+	const rx = $derived.by(() => {
+		if (!rxIn.trim()) return null;
+		try {
+			const p = RX.parseRadix(rxIn, rxBase === 'auto' ? undefined : rxBase);
+			return { ok: true as const, ...p };
+		} catch (e) {
+			return { ok: false as const, error: (e as Error).message };
+		}
+	});
+	const RX_ROWS: [number, string, number][] = [
+		[2, '2진', 4],
+		[8, '8진', 3],
+		[10, '10진', 3],
+		[16, '16진', 4]
+	];
 
 	function floorDiv(a: bigint, b: bigint) {
 		const q = a / b;
@@ -362,3 +383,56 @@
 		</div>
 	</section>
 {/if}
+
+<section class="panel" aria-labelledby="rx-h">
+	<div class="card-body gap-3">
+		<h2 class="card-title" id="rx-h">진법 변환</h2>
+		<div class="flex flex-wrap items-end gap-3">
+			<label class="flex min-w-64 flex-1 flex-col gap-1 text-sm"><span>수 <span class="text-base-content/60">(0x·0o·0b 접두어, 밑줄 _, 음수, 크기 제한 없음)</span></span><input id="rx-in" class="input w-full font-mono" bind:value={rxIn} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1 text-sm"><span>읽을 진법</span>
+				<select class="select w-36" bind:value={rxBase} id="rx-base">
+					<option value="auto">자동 (접두어)</option>
+					{#each [2, 8, 10, 16, 36] as b (b)}<option value={b}>{b}진</option>{/each}
+				</select>
+			</label>
+		</div>
+		{#if rx && !rx.ok}
+			<p class="text-error text-sm" role="alert" id="rx-error">{rx.error}</p>
+		{:else if rx?.ok}
+			{#each rx.notes as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
+			<table class="table-sm table" id="rx-table">
+				<tbody>
+					{#each RX_ROWS as [b, label, g] (b)}
+						{@const v = RX.toRadix(rx.value, b)}
+						<tr><th class="w-24">{label}</th><td class="font-mono break-all">{b === 10 ? RX.group(v, 3, ',') : RX.group(v, g)}</td><td class="w-10"><CopyButton text={v} /></td></tr>
+					{/each}
+					<tr>
+						<th><select class="select select-xs w-20" bind:value={rxCustom} aria-label="다른 진법">{#each Array.from({ length: 35 }, (_, i) => i + 2) as b (b)}<option value={b}>{b}진</option>{/each}</select></th>
+						<td class="font-mono break-all" id="rx-custom">{RX.toRadix(rx.value, rxCustom)}</td>
+						<td><CopyButton text={RX.toRadix(rx.value, rxCustom)} /></td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="overflow-x-auto">
+				<table class="table-xs table" id="rx-twos">
+					<thead><tr><th>비트</th><th>부호 없는 값</th><th>부호 있는 값 (2의 보수)</th><th>16진</th></tr></thead>
+					<tbody>
+						{#each [8, 16, 32, 64] as n (n)}
+							{@const t = RX.twosComplement(rx.value, n)}
+							<tr class={t.fits ? '' : 'text-base-content/70 italic'}>
+								<td>{n}{t.fits ? '' : ' (넘침, 아래 비트만)'}</td>
+								<td class="font-mono">{t.unsigned}</td>
+								<td class="font-mono">{t.signed}</td>
+								<td class="font-mono">{RX.group(t.unsigned.toString(16).padStart(n / 4, '0'), 4)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="text-base-content/70 text-xs">
+				{#each RX.literals(rx.value) as l, i (l.lang)}{i ? ' · ' : ''}{l.lang} <code>{l.code}</code>{/each}
+			</p>
+		{/if}
+		<p class="text-base-content/70 text-xs">Python <code>format()</code>·<code>int(s, base)</code> 와 Java <code>BigInteger.toString(radix)</code>·<code>Long.toHexString</code> 이 낸 값으로 맞춰 봤습니다.</p>
+	</div>
+</section>

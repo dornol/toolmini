@@ -43,3 +43,33 @@ export function hexDump(b: Uint8Array, max = 4096): string {
 	if (b.length > max) lines.push(`… (${b.length - max}바이트 더)`);
 	return lines.join('\n');
 }
+
+// ── HTTP Basic 인증 (RFC 7617) ──
+const utf8b64 = (s: string) => {
+	const b = new TextEncoder().encode(s);
+	let bin = '';
+	for (const x of b) bin += String.fromCharCode(x);
+	return btoa(bin);
+};
+/** Authorization 헤더 값. 아이디에 : 가 있으면 서버가 잘못 나누므로 알린다 */
+export function basicAuth(user: string, pass: string): { value: string; notes: string[] } {
+	const notes: string[] = [];
+	if (user.includes(':')) notes.push('아이디에 : 가 있으면 서버는 첫 : 에서 나눠 아이디를 잘못 읽습니다 (RFC 7617)');
+	if (/[^\x20-\x7e]/.test(user + pass)) notes.push('ASCII 밖의 글자는 UTF-8 로 넣었습니다 (curl·브라우저·Spring Security 기본과 같음). Python requests 는 Latin-1 로 넣어 결과가 다를 수 있습니다');
+	return { value: 'Basic ' + utf8b64(`${user}:${pass}`), notes };
+}
+/** "Authorization: Basic …", "Basic …", 또는 Base64 만 → 아이디·비밀번호 */
+export function parseBasic(s: string): { user: string; pass: string; notes: string[] } {
+	const m = /^\s*(?:(?:proxy-)?authorization\s*:\s*)?(?:basic\s+)?([A-Za-z0-9+/=_-]+)\s*$/i.exec(s);
+	if (!m) throw new Error('Basic 인증 값이 아닙니다 (Authorization: Basic dXNlcjpwYXNz 꼴)');
+	const d = decodeBase64(m[1]);
+	const notes: string[] = [];
+	let text = d.text;
+	if (text === null) {
+		text = new TextDecoder('latin1').decode(d.bytes);
+		notes.push('UTF-8 이 아니라 Latin-1 로 읽었습니다');
+	}
+	const i = text.indexOf(':');
+	if (i < 0) throw new Error('풀어 보니 아이디:비밀번호 꼴이 아닙니다 (: 가 없음)');
+	return { user: text.slice(0, i), pass: text.slice(i + 1), notes };
+}

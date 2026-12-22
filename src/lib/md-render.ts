@@ -4,8 +4,9 @@ import { Marked } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js/lib/common';
 import { wikiImages } from './md-images';
+import { escapeHtml } from './utils.js';
 
-export const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export { escapeHtml };
 
 export function createMarked(): Marked {
 	const marked = new Marked(

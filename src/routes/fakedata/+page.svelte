@@ -10,6 +10,7 @@
 	import Dices from '@lucide/svelte/icons/dices';
 	import Download from '@lucide/svelte/icons/download';
 	import { saveFile } from '#lib/download.js';
+	import * as DT from '#lib/dummytext.js';
 
 	const STORE = 'fakedata-state';
 	const MAX_ROWS = 100000;
@@ -154,6 +155,22 @@
 		['sql', 'SQL INSERT']
 	];
 	const cell = (v: unknown) => (v === null ? 'NULL' : typeof v === 'boolean' ? String(v) : String(v));
+
+	// ── 더미 글 ──
+	let dt = $state<DT.DummyOpts>({ lang: 'ko', unit: 'paragraphs', count: 3, classic: true, html: false, seed: 'toolmini' });
+	const dtOut = $derived(dummyOrEmpty(dt));
+	function dummyOrEmpty(o: DT.DummyOpts) {
+		return Number.isFinite(o.count) && o.count > 0 ? DT.dummyText(o) : '';
+	}
+	const dtM = $derived(DT.measure(dtOut));
+	const DT_UNITS: [DT.Unit, string][] = [
+		['paragraphs', '문단'],
+		['sentences', '문장'],
+		['words', '단어'],
+		['chars', '글자'],
+		['bytes-utf8', '바이트 (UTF-8)'],
+		['bytes-euckr', '바이트 (EUC-KR·CP949)']
+	];
 </script>
 
 <h1 class="page-title">테스트 데이터</h1>
@@ -341,5 +358,28 @@
 				<p class="text-base-content/70 text-sm">화면에는 앞부분만 보입니다. 전체는 복사하거나 내려받으세요.</p>
 			{/if}
 		{/if}
+	</div>
+</section>
+
+<section class="panel" aria-labelledby="dt-h">
+	<div class="card-body gap-3">
+		<h2 class="card-title" id="dt-h">더미 글</h2>
+		<div class="flex flex-wrap items-end gap-3">
+			<div class="join" role="group" aria-label="언어">
+				<button class="btn btn-sm join-item {dt.lang === 'ko' ? 'btn-primary' : ''}" aria-pressed={dt.lang === 'ko'} onclick={() => (dt.lang = 'ko')}>한글</button>
+				<button class="btn btn-sm join-item {dt.lang === 'lorem' ? 'btn-primary' : ''}" aria-pressed={dt.lang === 'lorem'} onclick={() => (dt.lang = 'lorem')}>Lorem ipsum</button>
+			</div>
+			<label class="flex flex-col gap-1 text-sm"><span>개수</span><input id="dt-count" type="number" min="1" class="input input-sm w-28" bind:value={dt.count} /></label>
+			<label class="flex flex-col gap-1 text-sm"><span>단위</span>
+				<select id="dt-unit" class="select select-sm w-auto" bind:value={dt.unit}>{#each DT_UNITS as [k, l] (k)}<option value={k}>{l}</option>{/each}</select>
+			</label>
+			{#if dt.lang === 'lorem'}<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={dt.classic} /> "Lorem ipsum dolor sit amet…" 로 시작</label>{/if}
+			{#if dt.unit === 'paragraphs'}<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={dt.html} /> &lt;p&gt; 로 감싸기</label>{/if}
+			<label class="flex flex-col gap-1 text-sm"><span>시드</span><input class="input input-sm w-28" bind:value={dt.seed} /></label>
+			<span class="ml-auto"><CopyButton text={dtOut} /></span>
+		</div>
+		<pre class="output max-h-80 overflow-auto whitespace-pre-wrap" id="dt-out">{dtOut}</pre>
+		<p class="text-base-content/70 text-xs" id="dt-measure">글자 {dtM.chars} · 단어 {dtM.words} · UTF-8 {dtM.utf8}바이트 · EUC-KR {dtM.euckr}바이트{dtM.lines > 1 ? ` · ${dtM.lines}줄` : ''}</p>
+		<p class="text-base-content/70 text-xs">바이트 단위는 VARCHAR(n BYTE)·MySQL euckr 컬럼 한도 시험용으로 딱 그 바이트 수에 맞춥니다 (한글이 모자라면 끝을 . 으로 채움).</p>
 	</div>
 </section>

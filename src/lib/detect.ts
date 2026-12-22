@@ -5,6 +5,7 @@
 import { findAll, KINDS, type Kind } from './redact.js';
 import { MERMAID_START } from './mermaid.js';
 import { parseRegexLiteral } from './regexlit.js';
+import { parseToml } from './toml.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
 
@@ -99,9 +100,31 @@ const RULES: Rule[] = [
 		else if (/^[?]?[\w.%-]+=[^\s&]*(&[\w.%-]+=[^\s&]*)+$/.test(one)) add({ slug: 'url', target: 'parse', score: 70, reason: 'a=1&b=2 쿼리 문자열', note: '파서 탭' });
 	},
 	({ one }, add) => {
+		if (/^otpauth:\/\/(totp|hotp)\//i.test(one)) add({ slug: 'otp', score: 97, reason: 'OTP 등록 주소 (지금 코드·QR)' });
+	},
+	({ one, lines }, add) => {
+		// 버전 범위: npm ^1.2.3·~1.2·>=1 <2·1.x, Maven [1.0,2.0)·(,1.0], Gradle 1.+ (첫 줄이 범위, 다음 줄부터 버전 목록이어도)
+		const first = (lines[0] ?? '').trim();
+		const rest = lines.slice(1).map((l) => l.trim()).filter(Boolean);
+		const vers = rest.length > 0 && rest.length <= 500 && rest.every((l) => /^v?\d+(\.\w+)*([-.+_][\w.]+)*$/.test(l));
+		if (one || vers) {
+			const r = vers ? first : one;
+			if (/^\[\s*\d[\w.-]*\s*\]$/.test(r)) add({ slug: 'version', target: 'maven', score: 90, reason: 'Maven 고정 버전 [1.0] (맞는 버전 고르기)' });
+			else if (/^[[(\]]\s*[\w.-]*\s*,\s*[\w.-]*\s*[\])[](\s*,\s*[[(][^\]\)]*[\])])*$/.test(r) && /\d/.test(r)) add({ slug: 'version', target: /\[$|^\]/.test(r) ? 'gradle' : 'maven', score: 90, reason: 'Maven·Gradle 버전 범위 (맞는 버전 고르기)' });
+			else if (/^\d+(\.\d+)*\.\+$/.test(r) || r === 'latest.release' || r === 'latest.integration') add({ slug: 'version', target: 'gradle', score: 88, reason: 'Gradle 동적 버전 (맞는 버전 고르기)' });
+			else if (/^(\^|~>?|[<>]=?|=)\s*v?\d+(\.(\d+|[xX*]))*(-[\w.]+)?(\s+[<>]=?\s*v?\d+(\.\d+)*(-[\w.]+)?)?(\s*\|\|\s*\S.*)?$/.test(r) || /^\d+(\.\d+)?\.[xX*]$/.test(r) || /^\d+\.\d+\.\d+\s+-\s+\d+\.\d+\.\d+$/.test(r))
+				add({ slug: 'version', target: 'npm', score: 88, reason: 'npm 버전 범위 (맞는 버전 고르기)' });
+		}
+	},
+	({ one }, add) => {
 		if (/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(one) || /^(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|hwb)\(.*\)$/i.test(one)) add({ slug: 'color', score: 92, reason: '색상 값' });
 	},
 	({ one, t }, add) => {
+		// gzip·zlib 을 Base64·16진수로 적은 것 (H4sI = 1F 8B 08, eJ = 78 9C/DA/01), Basic 인증 헤더
+		const z = t.trim().replace(/\s+/g, '');
+		if (/^H4sI[A-Za-z0-9+/_-]{8,}={0,2}$/.test(z)) add({ slug: 'base64', target: 'gzip', score: 94, reason: 'gzip 을 Base64 로 적은 것 (H4sI…, 풀어 보기)', note: 'gzip 칸' });
+		else if (/^eJ[xyzwz-][A-Za-z0-9+/_-]{8,}={0,2}$/.test(z) || /^(0x)?1f8b08[0-9a-f]{14,}$/i.test(z)) add({ slug: 'base64', target: 'gzip', score: 90, reason: /^eJ/.test(z) ? 'zlib 을 Base64 로 적은 것 (eJ…, 풀어 보기)' : 'gzip 바이트 (1f 8b, 풀어 보기)', note: 'gzip 칸' });
+		if (/^\s*((proxy-)?authorization\s*:\s*)?basic\s+[A-Za-z0-9+/]+={0,2}\s*$/i.test(one)) add({ slug: 'base64', target: 'basic', score: 93, reason: 'HTTP Basic 인증 헤더 (아이디·비밀번호 풀기)', note: 'Basic 인증 칸' });
 		const s = one.replace(/\s+/g, '');
 		if (s.length < 16 || /^[0-9]+$/.test(s)) return;
 		if (/^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length % 4 === 0 && /[A-Z]/.test(s) && /[a-z]/.test(s) && /\d|[+/]/.test(s)) {
@@ -461,6 +484,10 @@ const RULES: Rule[] = [
 		// buildconv.ts 의 detectBuildKind 와 같은 판정 (홈 번들에 변환기를 싣지 않으려고 복사)
 		if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<project[\s>]/.test(s) && /<artifactId>/.test(s)) add({ slug: 'buildconv', score: 93, reason: 'Maven pom.xml (build.gradle.kts 로 바꾸기)' });
 		else if (/(^|\n)\s*(plugins|dependencies)\s*\{/.test(s) && /\b(implementation|testImplementation|id|kotlin)\s*\(\s*"/.test(s)) add({ slug: 'buildconv', score: 93, reason: 'Gradle Kotlin DSL (pom.xml 로 바꾸기)' });
+		// 그 밖의 XML: < 로 시작해 닫는 태그로 끝나는 문서 (HTML 은 빼고). 정확한 판정은 xmldoc.ts 의 looksLikeXml (홈 번들에 싣지 않으려고 가볍게)
+		const xs = t.trim();
+		if (/^(\uFEFF)?(<\?xml[\s\S]*?\?>\s*)?(<!--[\s\S]*?-->\s*|<\?[\s\S]*?\?>\s*|<!DOCTYPE[\s\S]*?>\s*)*<[^\s<>/!?\d-][^\s<>/]*[\s>/]/.test(xs) && /(<\/[^\s<>/]+\s*>|\/>)(\s*(<!--[\s\S]*?-->|<\?[\s\S]*?\?>))*\s*$/.test(xs) && !/^(<!DOCTYPE html|<html[\s>])/i.test(xs))
+			add({ slug: 'xml', score: 78, reason: /^(<\?xml[^>]*>\s*)?<([\w-]+:)?Envelope[\s>]/.test(xs) ? 'SOAP 메시지 (XML 정렬·XPath)' : 'XML 문서 (정렬·검사·XPath·JSON 으로)' });
 		// DDL → JPA Entity
 		const tables = s.match(/\bcreate\s+table\s+(if\s+not\s+exists\s+)?[\w."`[\]]+\s*\(/gi)?.length ?? 0;
 		if (tables) add({ slug: 'codegen', target: 'ddl', score: 87, reason: `CREATE TABLE ${tables}개 (JPA Entity 로)`, note: 'DDL 탭' });
@@ -515,9 +542,13 @@ const RULES: Rule[] = [
 			return;
 		}
 		const big = t.length > 300 || (typeof json === 'object' && json !== null && Object.keys(json).length > 5);
+		const obj = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length > 0;
 		add({ slug: 'json', score: 62, reason: '올바른 JSON (정렬·접기·검증)' });
 		add({ slug: 'json', target: 'jq', score: big ? 50 : 40, reason: 'JSON 에서 값 뽑기 (jq·JSONPath)', note: 'jq 탭' });
-		const obj = (v: unknown) => typeof v === 'object' && v !== null && !Array.isArray(v) && Object.keys(v).length > 0;
+		const sch = typeof json === 'object' && json !== null && !Array.isArray(json) ? (json as Record<string, unknown>) : null;
+		if (sch && (/json-schema\.org/.test(String(sch.$schema ?? '')) || ('$defs' in sch && 'type' in sch) || (sch.type === 'object' && typeof sch.properties === 'object')))
+			add({ slug: 'json', target: 'schema', score: 88, reason: 'JSON Schema 문서 (값 검사하기)', note: '스키마 탭' });
+		else if (obj(json) || Array.isArray(json)) add({ slug: 'json', target: 'schema', score: 34, reason: '이 예시로 JSON Schema 만들기', note: '스키마 탭' });
 		if (obj(json) || (Array.isArray(json) && obj(json[0]))) add({ slug: 'codegen', score: big ? 47 : 38, reason: 'JSON → Kotlin·Java·TypeScript 클래스' });
 		add({ slug: 'yaml', score: 30, reason: 'JSON → YAML·properties' });
 	},
@@ -527,12 +558,31 @@ const RULES: Rule[] = [
 		if (ne.length < 2) return;
 		const props = ne.filter((l) => /^[\w.[\]-]+\s*[=:]\s*\S?/.test(l) && !/^\w+:\s*$/.test(l) && /^[\w-]+\.[\w.[\]-]+\s*=/.test(l)).length;
 		const yaml = ne.filter((l) => /^\s*[\w.-]+:(\s|$)/.test(l) || /^\s*- /.test(l)).length;
+		// TOML: [표] 머리와 키 = 값 (따옴표 문자열·배열·true 등), 실제로 읽혀야
+		const tomlHead = ne.filter((l) => /^\s*\[\[?[\w."' -]+\]\]?\s*(#.*)?$/.test(l)).length;
+		const tomlKv = ne.filter((l) => /^\s*[\w."'-]+\s*=\s*("|'|\[|\{|true\b|false\b|[+-]?\d)/.test(l)).length;
+		if (tomlHead && tomlKv >= 1 && (tomlHead + tomlKv) / ne.length >= 0.6)
+			try {
+				parseToml(t);
+				add({ slug: 'yaml', score: 82, reason: 'TOML 설정 (JSON·YAML·properties 로 바꾸기)' });
+				return;
+			} catch {
+				/* TOML 아님 */
+			}
 		if (props / ne.length >= 0.6) add({ slug: 'yaml', score: 80, reason: 'properties 파일 (YAML 로 바꾸기)' });
 		else if (yaml / ne.length >= 0.7 && /^\S[\w.-]*:\s*$/m.test(t)) add({ slug: 'yaml', score: 72, reason: 'YAML (properties·JSON 으로 바꾸기)' });
 	},
 	({ t, lines }, add) => {
 		const h = count(lines, /^#{1,6} \S/, 400), code = (t.match(/^```/gm)?.length ?? 0), list = count(lines, /^\s*[-*] \S|^\s*\d+\. \S/, 400);
 		if (h >= 2 || (h >= 1 && (code >= 2 || list >= 3))) add({ slug: 'md-to-pdf', score: 55, reason: 'Markdown 문서 (PDF 로)' });
+	},
+	// 이스케이프된 문자열 (로그에 찍힌 JSON 문자열·HTML 엔티티). escape.ts 의 guessEscaped 를 가볍게 흉내
+	({ t, lines, jsonOk }, add) => {
+		if (t.length > 200000 || lines.length > 50) return;
+		const esc = (t.match(/\\["nrt\\/]|\\u[0-9a-fA-F]{4}/g) ?? []).length;
+		const ent = (t.match(/&(#\d+|#x[0-9a-f]+|[a-z]+\d*);/gi) ?? []).length;
+		if (esc >= 3 && (/\\"/.test(t) || /\\u[0-9a-fA-F]{4}/.test(t)) && !(jsonOk && !/^\s*"/.test(t))) add({ slug: 'text', target: 'escape', score: 74, reason: `이스케이프된 문자열 (\\" \\n \\u… ${esc}개 풀기)`, note: '이스케이프 탭' });
+		else if (ent >= 3 && !/<\/?[a-z][\w-]*[\s>]/i.test(t)) add({ slug: 'text', target: 'escape', score: 72, reason: `HTML 엔티티 ${ent}개 (&lt; &amp; 풀기)`, note: '이스케이프 탭' });
 	}
 ];
 
@@ -555,7 +605,7 @@ export function detect(text: string, max = 4): Candidate[] {
 	}
 	// 강한 표식이 있으면 일반 JSON·YAML 후보는 내린다 (예: OpenAPI JSON 을 JSON 포매터보다 먼저)
 	const top = Math.max(0, ...out.map((c) => c.score));
-	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'md-to-pdf' || (c.slug === 'codegen' && !c.target)) && c.score < 80) c.score = Math.min(c.score, 45);
+	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'xml' || c.slug === 'md-to-pdf' || (c.slug === 'codegen' && !c.target)) && c.score < 80) c.score = Math.min(c.score, 45);
 	const tls = out.find((c) => c.slug === 'tls');
 	const x509 = out.find((c) => c.slug === 'x509');
 	if (tls && x509 && tls.score >= 90) {

@@ -252,3 +252,58 @@ t('JDBC URL·DATABASE_URL·DataSource 설정 → Spring 설정 도우미', () =>
 t('redis:// URL → Spring 설정 도우미 Redis 탭', () => {
 	for (const u of ['redis://localhost:6379/0', 'rediss://default:pw@my-cache.example.com:6380']) assert.deepEqual([detect(u)[0].slug, detect(u)[0].target], ['spring-config', 'redis'], u);
 });
+
+t('XML 문서 → XML 도구, 이스케이프된 문자열 → 문자열 도구 이스케이프 탭', () => {
+	const top = (s) => detect(s)[0];
+	for (const f of ['soap', 'logback', 'korean', 'pi', 'doctype', 'repeat']) {
+		const c = top(JSON.parse(read('xml/cases.json')).docs[f].src);
+		assert.equal(c.slug, 'xml', f);
+	}
+	assert.match(top(JSON.parse(read('xml/cases.json')).docs.soap.src).reason, /SOAP/);
+	// pom.xml 은 변환기가 먼저, HTML·Java 제네릭은 XML 이 아님
+	assert.equal(top(read('boot/pom.xml')).slug, 'buildconv');
+	assert.ok(!slugs('<!DOCTYPE html><html><body><p>x</p></body></html>').includes('xml'));
+	assert.ok(!slugs('List<String> a = new ArrayList<>();').includes('xml'));
+	const esc = top('{\\"orderId\\":\\"A-100\\",\\"memo\\":\\"line1\\\\nline2\\"}');
+	assert.deepEqual([esc.slug, esc.target], ['text', 'escape']);
+	const ent = top('주문 &lt;A-100&gt; &amp; 메모 &quot;빠름&quot;');
+	assert.deepEqual([ent.slug, ent.target], ['text', 'escape']);
+	// 진짜 JSON 은 JSON 도구
+	assert.equal(top('{"a":"b\\nc","d":"\\u00e9","e":"\\"x\\""}').slug, 'json');
+});
+
+t('gzip·zlib Base64 → Base64 도구 gzip 칸, Basic 인증 헤더 → Basic 칸', () => {
+	const top = (x) => detect(x)[0];
+	const gz = fs.readFileSync(F + 'compress/files/gnu-gzip-1n.gz');
+	for (const s of [gz.toString('base64'), gz.toString('hex'), fs.readFileSync(F + 'compress/files/py-zlib-6.z').toString('base64')]) assert.deepEqual([top(s).slug, top(s).target], ['base64', 'gzip'], s.slice(0, 20));
+	for (const s of ['Authorization: Basic YWRtaW46cEBzczp3b3Jk', 'Basic dXNlcjpwYXNz']) assert.deepEqual([top(s).slug, top(s).target], ['base64', 'basic'], s);
+});
+
+t('JSON Schema 문서 → JSON 도구 스키마 탭', () => {
+	const r = detect(JSON.stringify({ $schema: 'https://json-schema.org/draft/2020-12/schema', type: 'object', properties: { id: { type: 'integer' } } }));
+	assert.deepEqual([r[0].slug, r[0].target], ['json', 'schema']);
+	assert.ok(detect('{"id": 1, "name": "x"}').some((c) => c.slug === 'json' && c.target === 'schema'));
+});
+
+t('TOML 설정 → YAML·properties·TOML 변환 (Cargo.lock 은 그대로 취약점 검사)', () => {
+	const r = detect('[package]\nname = "demo"\nversion = "0.1.0"\nedition = "2021"\n\n[dependencies]\nserde = { version = "1", features = ["derive"] }\n');
+	assert.deepEqual([r[0].slug, r[0].reason], ['yaml', 'TOML 설정 (JSON·YAML·properties 로 바꾸기)']);
+	const lock = detect('version = 3\n\n[[package]]\nname = "serde"\nversion = "1.0.100"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\n');
+	assert.equal(lock[0].slug, 'vuln');
+	// 따옴표 없는 값이 든 INI 는 TOML 로 읽히지 않는다
+	assert.notEqual(detect('[user]\n\tname = Kim\n\temail = kim@example.com\n')[0]?.reason, 'TOML 설정 (JSON·YAML·properties 로 바꾸기)');
+});
+
+t('버전 범위 → 버전 비교 · 범위', () => {
+	const top = (x) => [detect(x)[0]?.slug, detect(x)[0]?.target];
+	for (const s of ['^1.2.3', '~1.2', '>=1.0.0 <2.0.0', '1.x', '1.0.0 - 1.3.0', '^1.2.3 || ^2.0.0']) assert.deepEqual(top(s), ['version', 'npm'], s);
+	for (const s of ['[1.0,2.0)', '(,1.0],[1.2,)', '[5.3.0]']) assert.deepEqual(top(s), ['version', 'maven'], s);
+	for (const s of ['1.+', ']1.0,2.0]', '[1.0,2.0[', 'latest.release']) assert.deepEqual(top(s), ['version', 'gradle'], s);
+	assert.deepEqual(top('^1.2.3\n1.2.2\n1.3.0\n2.0.0'), ['version', 'npm']);
+	// 버전 하나만은 범위가 아니다
+	assert.notEqual(detect('1.2.3')[0]?.slug, 'version');
+});
+
+t('otpauth:// → OTP', () => {
+	assert.equal(detect('otpauth://totp/Example:kim?secret=JBSWY3DPEHPK3PXP&issuer=Example')[0].slug, 'otp');
+});

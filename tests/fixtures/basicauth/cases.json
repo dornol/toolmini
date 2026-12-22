@@ -1,0 +1,8 @@
+[
+ ["admin", "secret"],
+ ["admin", "p@ss:word"],
+ ["홍길동", "비밀번호123"],
+ ["user", ""],
+ ["svc-account", "a b&c=d/e+f%g"],
+ ["emoji", "😀pass"]
+]

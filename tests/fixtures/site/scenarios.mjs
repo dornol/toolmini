@@ -51,10 +51,18 @@ export const SCENARIOS = {
       click: "문자 ↔ 코드",
       fill: { "#conv-text": "Aé한😀\t~" },
     },
+    { label: "ASCII 아트 배너 (없는 글자 포함)", click: "ASCII 아트", fill: { "#banner-in": "Boot 3.5!\n한글" } },
+    { label: "견본 그림 → 글자", click: ["ASCII 아트", "견본 그림"] },
   ],
   "/base64": [
     { label: "풀기 (한글·이모지)", send: "7ZWc6riAIOKclCDwn5iAIGFiYw==" },
     { label: "풀기 (URL-safe·패딩 없음)", send: "_-_-SGVsbG8" },
+    {
+      label: "gzip 풀기 (한글)",
+      send: "H4sIAAAAAAACE3u9o+f13D1vZm14s6Dh9fKO191LFF5tmPlqU4/C20kNr5eted015c3yBoX0qswChUdzpii8HmTquQC6kvVFwQAAAA==",
+      target: "gzip",
+    },
+    { label: "Basic 헤더 읽기 (UTF-8)", send: "Authorization: Basic dXNlcjrtlZzquIA=", target: "basic" },
   ],
   "/bytes": [
     {
@@ -62,6 +70,7 @@ export const SCENARIOS = {
       send: "c7 d1 b1 db 20 ed 95 9c ea b8 80 0a ff",
     },
     { label: "바이트 (Base64)", send: "AAECA/7/gIE=" },
+    { label: "진법 변환 (음수·밑줄)", fill: { "#rx-in": "-0x8000_0000" } },
   ],
   "/color": [
     { label: "oklch", send: "oklch(62% 0.19 255 / 0.8)" },
@@ -175,6 +184,8 @@ export const SCENARIOS = {
       send: "Ǆemo İstanbul ß straße ﬃ 한글 é 👩‍👩‍👧 🇰🇷",
     },
     { label: "Unicode", send: "é 한가 ‍ 𝔘 ﬀ İ", target: "unicode" },
+    { label: "이스케이프 탭", click: "이스케이프" },
+    { label: "목록 비교 탭", click: "목록 비교 · 정렬" },
   ],
   "/timestamp": [
     { label: "초", send: "1773543845" },
@@ -222,6 +233,7 @@ export const SCENARIOS = {
       label: "YAML",
       send: "a: &x {b: 1, c: [1, 2.50, 0x1F, 1e3, .inf, ~]}\nd: *x\ne: '2026-03-15'\nf: 2026-03-15T10:00:00+09:00\ng: |\n  여러 줄\n  글\nh: yes\n",
     },
+    { label: "TOML", send: 'title = "t"\n[server]\nport = 8080\nhosts = ["a", "b"]\nstarted = 2026-03-15T10:00:00+09:00\n' },
   ],
   "/spring-config": [
     {
@@ -253,4 +265,14 @@ export const SCENARIOS = {
       send: 'Exception in thread "main" java.lang.UnsupportedClassVersionError: com/example/App has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0',
     },
   ],
+  "/json": [{ label: "JSON Schema 탭", click: "JSON Schema" }],
+  "/http": [{ label: "MIME 형식 찾기", click: "MIME 형식", fill: { "#mime-q": "json" } }],
+  "/fakedata": [{ label: "더미 글 개수", fill: { "#dt-count": "7" } }],
+  "/codegen": [
+    { label: "Zod", click: "Zod" },
+    { label: "Rust serde", click: "Rust serde" },
+    { label: "C#", click: "C#" },
+  ],
+  "/version": [{ label: "npm 범위와 목록", send: "^1.2.0 || 2.x\n1.1.0\n1.2.3\n2.0.0-rc.1\n2.5.0" }],
+  "/otp": [{ label: "HOTP URI (시각과 무관)", send: "otpauth://hotp/Example:alice@example.com?secret=JBSWY3DPEHPK3PXP&counter=5&issuer=Example" }],
 };

@@ -1,0 +1,250 @@
+{
+ "inferred": {
+  "order": [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/id"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/buyer"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/items/0"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/coupon"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   }
+  ],
+  "orderLoose": [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/id"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/buyer/tags/0"
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ],
+  "user": [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft7Validator"
+   },
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft7Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/0/age"
+    ],
+    "draft": "Draft7Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/0"
+    ],
+    "draft": "Draft7Validator"
+   },
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft7Validator"
+   }
+  ],
+  "scalar": [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/0"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/0"
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ]
+ },
+ "hand": [
+  [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "",
+     "/env",
+     "/labels",
+     "/labels/tier",
+     "/name",
+     "/port",
+     "/replicas"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "",
+     "/port"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     ""
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ],
+  [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/1",
+     "/2"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "",
+     "/0"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     ""
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ],
+  [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     ""
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/id"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     ""
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ],
+  [
+   {
+    "valid": true,
+    "paths": [],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/tags"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/tags"
+    ],
+    "draft": "Draft202012Validator"
+   },
+   {
+    "valid": false,
+    "paths": [
+     "/tags"
+    ],
+    "draft": "Draft202012Validator"
+   }
+  ]
+ ]
+}

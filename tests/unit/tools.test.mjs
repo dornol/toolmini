@@ -30,7 +30,7 @@ it('합친 도구의 예전 주소는 목록에서 빠지고 새 탭으로 옮�
 	// 새 페이지가 그 쿼리를 읽는다
 	assert.match(fs.readFileSync(root + 'src/routes/keypair/+page.svelte', 'utf8'), /get\('type'\) === 'pq'/);
 	assert.match(fs.readFileSync(root + 'src/routes/image-edit/+page.svelte', 'utf8'), /t === 'convert' \|\| t === 'bg'/);
-	assert.match(fs.readFileSync(root + 'src/routes/json/+page.svelte', 'utf8'), /get\('tab'\) === 'jq' \|\| h\.has\('jq'\)/);
+	assert.match(fs.readFileSync(root + 'src/routes/json/+page.svelte', 'utf8'), /q === 'jq' \|\| h\.has\('jq'\)/);
 });
 
 it('넓게 보는 도구: 표·이미지·나란히 비교 도구만, 앱 시작 스크립트와 같은 저장 키', () => {

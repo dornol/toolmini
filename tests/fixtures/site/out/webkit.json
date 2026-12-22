@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "3f03bc78ceb6696e"
+     "hash": "7b7cf79b74a6661d"
     }
    ]
   },
@@ -51,7 +51,7 @@
     },
     {
      "step": "예시: nginx (시간 포함)",
-     "hash": "7c6121b3fd0eb91f"
+     "hash": "786e9435ef75fa18"
     },
     {
      "step": "예시: Tomcat·Spring Boot",
@@ -59,7 +59,7 @@
     },
     {
      "step": "예시: AWS ALB",
-     "hash": "dfd559b46fea536c"
+     "hash": "f928f39ab5467a0c"
     }
    ]
   },
@@ -133,7 +133,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 3
+    "clicked": 9
    },
    "mobile": {
     "over": 0,
@@ -146,15 +146,23 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "093ab4b200a92091"
+     "hash": "0a2ec2ff6777bdd4"
     },
     {
      "step": "표 찾기",
-     "hash": "47127cc186d6e564"
+     "hash": "ad1ecc14a3ea36f6"
     },
     {
      "step": "글 → 코드",
-     "hash": "6164a2760476f611"
+     "hash": "7388eb699268bb92"
+    },
+    {
+     "step": "ASCII 아트 배너 (없는 글자 포함)",
+     "hash": "6cb5cbf450b4bb96"
+    },
+    {
+     "step": "견본 그림 → 글자",
+     "hash": "9647e774cc2bbe36"
     }
    ]
   },
@@ -165,8 +173,8 @@
     "missing": [],
     "external": [],
     "leaks": [],
-    "filled": 1,
-    "clicked": 3
+    "filled": 5,
+    "clicked": 12
    },
    "mobile": {
     "over": 0,
@@ -179,15 +187,31 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "a4acc7d994e664b4"
+     "hash": "3d79894338b6e8b3"
+    },
+    {
+     "step": "인코딩 · 예시",
+     "hash": "34cbad77e790fd74"
+    },
+    {
+     "step": "디코딩 · 예시",
+     "hash": "63a3fd4f7ae88b99"
     },
     {
      "step": "풀기 (한글·이모지)",
-     "hash": "ae6fbee000ae1406"
+     "hash": "fb9e73112bc548e8"
     },
     {
      "step": "풀기 (URL-safe·패딩 없음)",
-     "hash": "8c1eecec5c2ff9c6"
+     "hash": "d76acf74af8dc5a8"
+    },
+    {
+     "step": "gzip 풀기 (한글)",
+     "hash": "3b07a35a83a6f5d6"
+    },
+    {
+     "step": "Basic 헤더 읽기 (UTF-8)",
+     "hash": "8105e765be108075"
     }
    ]
   },
@@ -362,7 +386,7 @@
     "missing": [],
     "external": [],
     "leaks": [],
-    "filled": 1,
+    "filled": 2,
     "clicked": 21
    },
    "mobile": {
@@ -376,15 +400,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "9919a84ef509e819"
+     "hash": "2978e588e5f43d6d"
     },
     {
      "step": "바이트 (EUC-KR·UTF-8 섞임)",
-     "hash": "22ad1c9876dd9635"
+     "hash": "335bce899b616a6b"
     },
     {
      "step": "바이트 (Base64)",
-     "hash": "bc1c13f607a4444a"
+     "hash": "dde464ef470a016e"
+    },
+    {
+     "step": "진법 변환 (음수·밑줄)",
+     "hash": "0e5af2f3f95a7613"
     }
    ]
   },
@@ -409,7 +437,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "ab512a4705c77a27"
+     "hash": "23a55e2992e2e88b"
+    },
+    {
+     "step": "Zod",
+     "hash": "add82525947432d5"
+    },
+    {
+     "step": "Rust serde",
+     "hash": "dd34da3a8585eae5"
+    },
+    {
+     "step": "C#",
+     "hash": "2979d713e46f9a37"
     }
    ]
   },
@@ -940,8 +980,8 @@
     "missing": [],
     "external": [],
     "leaks": [],
-    "filled": 12,
-    "clicked": 26
+    "filled": 13,
+    "clicked": 30
    },
    "mobile": {
     "over": 0,
@@ -954,7 +994,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "17b2c74593f037b2"
+     "hash": "cd20c96aa85358fa"
+    },
+    {
+     "step": "더미 글 개수",
+     "hash": "3f1d153e3767d1f7"
     }
    ]
   },
@@ -1110,7 +1154,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 18
+    "clicked": 4
    },
    "mobile": {
     "over": 0,
@@ -1123,7 +1167,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "01ee0b4b590fb6fd"
+     "hash": "5df681e4b069acc3"
+    },
+    {
+     "step": "MIME 형식 찾기",
+     "hash": "11d564ff8ab47605"
     }
    ]
   },
@@ -1301,7 +1349,7 @@
     "external": [],
     "leaks": [],
     "filled": 2,
-    "clicked": 8
+    "clicked": 9
    },
    "mobile": {
     "over": 0,
@@ -1314,19 +1362,23 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "251a36226f301402"
+     "hash": "17b2c8994c4b97f0"
     },
     {
      "step": "jq · JSONPath · 예시 데이터",
-     "hash": "251a36226f301402"
+     "hash": "17b2c8994c4b97f0"
     },
     {
-     "step": "jq · 예시 데이터",
-     "hash": "251a36226f301402"
+     "step": "JSON Schema · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
     },
     {
-     "step": "JSONPath (RFC 9535) · 예시 데이터",
-     "hash": "f69c147a25af2ad7"
+     "step": "jq · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
+    },
+    {
+     "step": "JSONPath (RFC 9535) · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
     }
    ]
   },
@@ -1338,7 +1390,7 @@
     "external": [],
     "leaks": [],
     "filled": 2,
-    "clicked": 10
+    "clicked": 5
    },
    "mobile": {
     "over": 0,
@@ -1351,19 +1403,27 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "a09b0acc56a1bf95"
+     "hash": "5375293a9259c5d7"
     },
     {
      "step": "jq · JSONPath · 예시 데이터",
-     "hash": "251a36226f301402"
+     "hash": "17b2c8994c4b97f0"
     },
     {
-     "step": "트리 · 예시 데이터",
-     "hash": "251a36226f301402"
+     "step": "JSON Schema · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
     },
     {
-     "step": "텍스트 · 예시 데이터",
-     "hash": "251a36226f301402"
+     "step": "트리 · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
+    },
+    {
+     "step": "텍스트 · 예시 → 스키마",
+     "hash": "b44d580478a2559b"
+    },
+    {
+     "step": "JSON Schema 탭",
+     "hash": "3f5616d853faefc1"
     }
    ]
   },
@@ -1683,7 +1743,7 @@
     "external": [],
     "leaks": [],
     "filled": 2,
-    "clicked": 12
+    "clicked": 13
    },
    "mobile": {
     "over": 0,
@@ -1696,11 +1756,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "236ccf00b3752dbf"
+     "hash": "1af7798095b8f830"
     },
     {
      "step": "Markdown",
-     "hash": "9338e342be49e329"
+     "hash": "4e2c7c134f1b1489"
     }
    ]
   },
@@ -1891,6 +1951,35 @@
     {
      "step": "예시: 주문 API v1 → v2",
      "hash": "6671e9945df14364"
+    }
+   ]
+  },
+  "/otp": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 5,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "969eb3f706e45b58"
+    },
+    {
+     "step": "HOTP URI (시각과 무관)",
+     "hash": "4a1dbf21cf726b4c"
     }
    ]
   },
@@ -2541,15 +2630,23 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "b5dae5fd527035f3"
+     "hash": "4c639408cac8fb43"
     },
     {
      "step": "글자 수·대소문자",
-     "hash": "390939834d15079a"
+     "hash": "e2537e62c29fbef5"
     },
     {
      "step": "Unicode",
-     "hash": "b486a5d999c2c05b"
+     "hash": "348cfa7c1094700f"
+    },
+    {
+     "step": "이스케이프 탭",
+     "hash": "ee6e4699255c6640"
+    },
+    {
+     "step": "목록 비교 탭",
+     "hash": "1af5665f1480f625"
     }
    ]
   },
@@ -2793,6 +2890,35 @@
     }
    ]
   },
+  "/version": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 5
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "83884872443aa1ce"
+    },
+    {
+     "step": "npm 범위와 목록",
+     "hash": "6c19ef5b6c4c4f85"
+    }
+   ]
+  },
   "/vuln": {
    "smoke": {
     "errors": [],
@@ -2866,7 +2992,7 @@
     }
    ]
   },
-  "/yaml": {
+  "/xml": {
    "smoke": {
     "errors": [],
     "console": [],
@@ -2874,7 +3000,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 8
+    "clicked": 6
    },
    "mobile": {
     "over": 0,
@@ -2887,11 +3013,56 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "cfd7b90c6cdff4b0"
+     "hash": "de723bacb8359be5"
+    },
+    {
+     "step": "정렬 · 검사 · 예시",
+     "hash": "de723bacb8359be5"
+    },
+    {
+     "step": "XML → JSON · 예시",
+     "hash": "5b497a711e5accff"
+    },
+    {
+     "step": "XPath · 예시",
+     "hash": "5b1d314400a66457"
+    },
+    {
+     "step": "JSON → XML · 예시",
+     "hash": "687154898067740e"
+    }
+   ]
+  },
+  "/yaml": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 6
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "830e50546785a38a"
     },
     {
      "step": "YAML",
-     "hash": "af166c4be95aabda"
+     "hash": "416b60770106470c"
+    },
+    {
+     "step": "TOML",
+     "hash": "a35e03cc8f4dbd5c"
     }
    ]
   }

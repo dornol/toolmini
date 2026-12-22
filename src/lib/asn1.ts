@@ -1,4 +1,5 @@
 /** 최소한의 DER(ASN.1) 파서 — 인증서·CSR·PKCS#7 해석용 */
+import { bytesToHex } from './utils.js';
 
 export type Node = {
 	cls: number; // 0 universal, 1 application, 2 context, 3 private
@@ -90,7 +91,7 @@ export function oid(n: Node): string {
 	return parts.join('.');
 }
 
-export const hex = (b: Uint8Array, sep = '') => [...b].map((x) => x.toString(16).padStart(2, '0')).join(sep);
+export const hex = (b: Uint8Array, sep = '') => bytesToHex(b, sep);
 
 /** INTEGER → 부호 없는 바이트 (앞의 0x00 제거) */
 export function uintBytes(n: Node): Uint8Array {

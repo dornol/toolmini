@@ -4,6 +4,7 @@
  */
 import { sha256 } from '@noble/hashes/sha2.js';
 import { idbStore } from './idb.js';
+import { bytesToHex } from './utils.js';
 
 const store = idbStore('toolmini-models', 'files');
 
@@ -12,7 +13,7 @@ export const putModel = (key: string, data: ArrayBuffer) => store.put(key, data)
 export const deleteModel = (key: string) => store.delete(key);
 export const listModels = () => store.keys().then((k) => k.map(String));
 
-export const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+export const toHex = (b: Uint8Array) => bytesToHex(b);
 
 export type Progress = { loaded: number; total: number };
 

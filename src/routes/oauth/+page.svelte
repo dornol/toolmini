@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -15,10 +16,7 @@
 	let tab = $state<Tab>('pkce');
 	function setTab(t: Tab) {
 		tab = t;
-		const u = new URL(location.href);
-		if (t === 'pkce') u.searchParams.delete('tab');
-		else u.searchParams.set('tab', t);
-		history.replaceState(history.state, '', u);
+		writeTabUrl(t, 'pkce');
 	}
 
 	// ── 공유 값 (탭끼리 이어 씀) ──
@@ -42,8 +40,7 @@
 		verifier = O.randomToken();
 		stateVal = O.randomToken(16);
 		nonce = O.randomToken(16);
-		const t = new URLSearchParams(location.search).get('tab');
-		if (TABS.some(([k]) => k === t)) tab = t as Tab;
+		tab = tabFromUrl(TABS.map(([k]) => k)) ?? tab;
 	});
 
 	const authUrl = $derived.by(() => {

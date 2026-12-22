@@ -3,6 +3,7 @@
 // 리다이렉트 고리, 쿠키를 저장하지 않아 생기는 로그인 고리, 다른 호스트로 넘어가며 빠진 Authorization,
 // POST→GET 전환, HTTPS→HTTP, 프록시, HTTP 오류, curl 오류 코드를 짚는다. TLS 실패는 tlslog.ts 의 진단을 그대로 쓴다.
 import * as T from './tlslog';
+import { stripAnsi } from './utils.js';
 
 export type LineKind = 'conn' | 'tls' | 'proxy' | 'req' | 'resp' | 'body' | 'info' | 'error' | 'progress' | 'command';
 export type Line = { n: number; text: string; kind?: LineKind; ex?: number; key?: boolean };
@@ -88,7 +89,6 @@ export type Analysis = {
 	findings: Finding[];
 };
 
-const ANSI = /\x1b\[[0-9;?]*[A-Za-z]/g;
 // eslint-disable-next-line no-control-regex
 const CTRL = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g;
 const TIME = /--:--:--|\d+:\d\d:\d\d/;
@@ -177,7 +177,7 @@ function resolveUrl(loc: string, base: string): string {
 
 /** 여러 번 실행한 출력은 명령 줄마다 나눈다 */
 export function splitRuns(text: string): string[] {
-	const lines = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const lines = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	const runs: string[][] = [];
 	let cur: string[] = [];
 	for (const l of lines) {
@@ -196,7 +196,7 @@ export function isCurlVerbose(text: string): boolean {
 }
 
 export function analyze(text: string): Analysis {
-	const raw = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const raw = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	while (raw.length && !raw[raw.length - 1].trim()) raw.pop();
 	const lines: Line[] = raw.map((t, i) => {
 		let s = t.replace(CTRL, '');

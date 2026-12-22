@@ -1,0 +1,642 @@
+{
+ "html": {
+  "nginx": "text/html",
+  "tomcat": "text/html",
+  "spring": "text/html"
+ },
+ "htm": {
+  "nginx": "text/html",
+  "tomcat": "text/html",
+  "spring": "text/html"
+ },
+ "xhtml": {
+  "nginx": "application/xhtml+xml",
+  "tomcat": "application/xhtml+xml",
+  "spring": "application/xhtml+xml"
+ },
+ "css": {
+  "nginx": "text/css",
+  "tomcat": "text/css",
+  "spring": "text/css"
+ },
+ "js": {
+  "nginx": "application/javascript",
+  "tomcat": "text/javascript",
+  "spring": "text/javascript"
+ },
+ "mjs": {
+  "nginx": null,
+  "tomcat": "text/javascript",
+  "spring": "text/javascript"
+ },
+ "cjs": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "json": {
+  "nginx": "application/json",
+  "tomcat": "application/json",
+  "spring": "application/json"
+ },
+ "jsonld": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "map": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "xml": {
+  "nginx": "text/xml",
+  "tomcat": "application/xml",
+  "spring": "application/xml"
+ },
+ "txt": {
+  "nginx": "text/plain",
+  "tomcat": "text/plain",
+  "spring": "text/plain"
+ },
+ "csv": {
+  "nginx": null,
+  "tomcat": "text/csv",
+  "spring": "text/csv"
+ },
+ "tsv": {
+  "nginx": null,
+  "tomcat": "text/tab-separated-values",
+  "spring": "text/tab-separated-values"
+ },
+ "md": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "markdown": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "yaml": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "yml": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "toml": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "ini": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "properties": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "log": {
+  "nginx": null,
+  "tomcat": "text/plain",
+  "spring": "text/plain"
+ },
+ "png": {
+  "nginx": "image/png",
+  "tomcat": "image/png",
+  "spring": "image/png"
+ },
+ "jpg": {
+  "nginx": "image/jpeg",
+  "tomcat": "image/jpeg",
+  "spring": "image/jpeg"
+ },
+ "jpeg": {
+  "nginx": "image/jpeg",
+  "tomcat": "image/jpeg",
+  "spring": "image/jpeg"
+ },
+ "gif": {
+  "nginx": "image/gif",
+  "tomcat": "image/gif",
+  "spring": "image/gif"
+ },
+ "webp": {
+  "nginx": "image/webp",
+  "tomcat": "image/webp",
+  "spring": "image/webp"
+ },
+ "avif": {
+  "nginx": "image/avif",
+  "tomcat": "image/avif",
+  "spring": "image/avif"
+ },
+ "svg": {
+  "nginx": "image/svg+xml",
+  "tomcat": "image/svg+xml",
+  "spring": "image/svg+xml"
+ },
+ "svgz": {
+  "nginx": "image/svg+xml",
+  "tomcat": "image/svg+xml",
+  "spring": "image/svg+xml"
+ },
+ "ico": {
+  "nginx": "image/x-icon",
+  "tomcat": "image/x-icon",
+  "spring": "image/x-icon"
+ },
+ "bmp": {
+  "nginx": "image/x-ms-bmp",
+  "tomcat": "image/bmp",
+  "spring": "image/bmp"
+ },
+ "tif": {
+  "nginx": "image/tiff",
+  "tomcat": "image/tiff",
+  "spring": "image/tiff"
+ },
+ "tiff": {
+  "nginx": "image/tiff",
+  "tomcat": "image/tiff",
+  "spring": "image/tiff"
+ },
+ "heic": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "heif": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "apng": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "jxl": {
+  "nginx": null,
+  "tomcat": "image/jxl",
+  "spring": null
+ },
+ "woff": {
+  "nginx": "font/woff",
+  "tomcat": "font/woff",
+  "spring": "font/woff"
+ },
+ "woff2": {
+  "nginx": "font/woff2",
+  "tomcat": "font/woff2",
+  "spring": "font/woff2"
+ },
+ "ttf": {
+  "nginx": null,
+  "tomcat": "font/ttf",
+  "spring": "font/ttf"
+ },
+ "otf": {
+  "nginx": null,
+  "tomcat": "font/otf",
+  "spring": "font/otf"
+ },
+ "eot": {
+  "nginx": "application/vnd.ms-fontobject",
+  "tomcat": "application/vnd.ms-fontobject",
+  "spring": "application/vnd.ms-fontobject"
+ },
+ "mp3": {
+  "nginx": "audio/mpeg",
+  "tomcat": "audio/mpeg",
+  "spring": "audio/mpeg"
+ },
+ "wav": {
+  "nginx": null,
+  "tomcat": "audio/x-wav",
+  "spring": "audio/x-wav"
+ },
+ "ogg": {
+  "nginx": "audio/ogg",
+  "tomcat": "audio/ogg",
+  "spring": "audio/ogg"
+ },
+ "oga": {
+  "nginx": null,
+  "tomcat": "audio/ogg",
+  "spring": "audio/ogg"
+ },
+ "opus": {
+  "nginx": null,
+  "tomcat": "audio/ogg",
+  "spring": "audio/ogg"
+ },
+ "flac": {
+  "nginx": null,
+  "tomcat": "audio/flac",
+  "spring": "audio/x-flac"
+ },
+ "aac": {
+  "nginx": null,
+  "tomcat": "audio/x-aac",
+  "spring": "audio/x-aac"
+ },
+ "m4a": {
+  "nginx": "audio/x-m4a",
+  "tomcat": "audio/mp4",
+  "spring": "audio/mp4"
+ },
+ "weba": {
+  "nginx": null,
+  "tomcat": "audio/webm",
+  "spring": "audio/webm"
+ },
+ "mid": {
+  "nginx": "audio/midi",
+  "tomcat": "audio/midi",
+  "spring": "audio/midi"
+ },
+ "midi": {
+  "nginx": "audio/midi",
+  "tomcat": "audio/midi",
+  "spring": "audio/midi"
+ },
+ "mp4": {
+  "nginx": "video/mp4",
+  "tomcat": "video/mp4",
+  "spring": "video/mp4"
+ },
+ "m4v": {
+  "nginx": "video/x-m4v",
+  "tomcat": "video/mp4",
+  "spring": "video/x-m4v"
+ },
+ "webm": {
+  "nginx": "video/webm",
+  "tomcat": "video/webm",
+  "spring": "video/webm"
+ },
+ "ogv": {
+  "nginx": null,
+  "tomcat": "video/ogg",
+  "spring": "video/ogg"
+ },
+ "mov": {
+  "nginx": "video/quicktime",
+  "tomcat": "video/quicktime",
+  "spring": "video/quicktime"
+ },
+ "avi": {
+  "nginx": "video/x-msvideo",
+  "tomcat": "video/x-msvideo",
+  "spring": "video/x-msvideo"
+ },
+ "mkv": {
+  "nginx": null,
+  "tomcat": "video/x-matroska",
+  "spring": "video/x-matroska"
+ },
+ "mpeg": {
+  "nginx": "video/mpeg",
+  "tomcat": "video/mpeg",
+  "spring": "video/mpeg"
+ },
+ "mpg": {
+  "nginx": "video/mpeg",
+  "tomcat": "video/mpeg",
+  "spring": "video/mpeg"
+ },
+ "3gp": {
+  "nginx": "video/3gpp",
+  "tomcat": "video/3gpp",
+  "spring": "video/3gpp"
+ },
+ "ts": {
+  "nginx": "video/mp2t",
+  "tomcat": "video/mp2t",
+  "spring": "video/mp2t"
+ },
+ "m3u8": {
+  "nginx": "application/vnd.apple.mpegurl",
+  "tomcat": "application/vnd.apple.mpegurl",
+  "spring": "application/vnd.apple.mpegurl"
+ },
+ "mpd": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "pdf": {
+  "nginx": "application/pdf",
+  "tomcat": "application/pdf",
+  "spring": "application/pdf"
+ },
+ "zip": {
+  "nginx": "application/zip",
+  "tomcat": "application/zip",
+  "spring": "application/zip"
+ },
+ "gz": {
+  "nginx": null,
+  "tomcat": "application/x-gzip",
+  "spring": null
+ },
+ "tgz": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "bz2": {
+  "nginx": null,
+  "tomcat": "application/x-bzip2",
+  "spring": "application/x-bzip2"
+ },
+ "xz": {
+  "nginx": null,
+  "tomcat": "application/x-xz",
+  "spring": "application/x-xz"
+ },
+ "7z": {
+  "nginx": "application/x-7z-compressed",
+  "tomcat": "application/x-7z-compressed",
+  "spring": "application/x-7z-compressed"
+ },
+ "rar": {
+  "nginx": "application/x-rar-compressed",
+  "tomcat": "application/x-rar-compressed",
+  "spring": "application/x-rar-compressed"
+ },
+ "tar": {
+  "nginx": null,
+  "tomcat": "application/x-tar",
+  "spring": "application/x-tar"
+ },
+ "zst": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "br": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "jar": {
+  "nginx": "application/java-archive",
+  "tomcat": "application/java-archive",
+  "spring": "application/java-archive"
+ },
+ "war": {
+  "nginx": "application/java-archive",
+  "tomcat": null,
+  "spring": null
+ },
+ "ear": {
+  "nginx": "application/java-archive",
+  "tomcat": null,
+  "spring": null
+ },
+ "apk": {
+  "nginx": null,
+  "tomcat": "application/vnd.android.package-archive",
+  "spring": "application/vnd.android.package-archive"
+ },
+ "dmg": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/x-apple-diskimage",
+  "spring": "application/x-apple-diskimage"
+ },
+ "iso": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/x-iso9660-image",
+  "spring": "application/x-iso9660-image"
+ },
+ "exe": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/octet-stream",
+  "spring": "application/x-msdownload"
+ },
+ "msi": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/x-msdownload",
+  "spring": "application/x-msdownload"
+ },
+ "deb": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/x-debian-package",
+  "spring": "application/x-debian-package"
+ },
+ "rpm": {
+  "nginx": "application/x-redhat-package-manager",
+  "tomcat": null,
+  "spring": null
+ },
+ "bin": {
+  "nginx": "application/octet-stream",
+  "tomcat": "application/octet-stream",
+  "spring": "application/octet-stream"
+ },
+ "doc": {
+  "nginx": "application/msword",
+  "tomcat": "application/msword",
+  "spring": "application/msword"
+ },
+ "docx": {
+  "nginx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "tomcat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "spring": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+ },
+ "xls": {
+  "nginx": "application/vnd.ms-excel",
+  "tomcat": "application/vnd.ms-excel",
+  "spring": "application/vnd.ms-excel"
+ },
+ "xlsx": {
+  "nginx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "tomcat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "spring": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+ },
+ "ppt": {
+  "nginx": "application/vnd.ms-powerpoint",
+  "tomcat": "application/vnd.ms-powerpoint",
+  "spring": "application/vnd.ms-powerpoint"
+ },
+ "pptx": {
+  "nginx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "tomcat": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  "spring": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+ },
+ "odt": {
+  "nginx": "application/vnd.oasis.opendocument.text",
+  "tomcat": "application/vnd.oasis.opendocument.text",
+  "spring": "application/vnd.oasis.opendocument.text"
+ },
+ "ods": {
+  "nginx": "application/vnd.oasis.opendocument.spreadsheet",
+  "tomcat": "application/vnd.oasis.opendocument.spreadsheet",
+  "spring": "application/vnd.oasis.opendocument.spreadsheet"
+ },
+ "odp": {
+  "nginx": "application/vnd.oasis.opendocument.presentation",
+  "tomcat": "application/vnd.oasis.opendocument.presentation",
+  "spring": "application/vnd.oasis.opendocument.presentation"
+ },
+ "rtf": {
+  "nginx": "application/rtf",
+  "tomcat": "application/rtf",
+  "spring": "application/rtf"
+ },
+ "epub": {
+  "nginx": null,
+  "tomcat": "application/epub+zip",
+  "spring": "application/epub+zip"
+ },
+ "hwp": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "hwpx": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "wasm": {
+  "nginx": "application/wasm",
+  "tomcat": "application/wasm",
+  "spring": "application/wasm"
+ },
+ "webmanifest": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "manifest": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "appcache": {
+  "nginx": null,
+  "tomcat": "text/cache-manifest",
+  "spring": "text/cache-manifest"
+ },
+ "ics": {
+  "nginx": null,
+  "tomcat": "text/calendar",
+  "spring": "text/calendar"
+ },
+ "vcf": {
+  "nginx": null,
+  "tomcat": "text/x-vcard",
+  "spring": "text/x-vcard"
+ },
+ "eml": {
+  "nginx": null,
+  "tomcat": "message/rfc822",
+  "spring": "message/rfc822"
+ },
+ "mht": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "pem": {
+  "nginx": "application/x-x509-ca-cert",
+  "tomcat": null,
+  "spring": null
+ },
+ "crt": {
+  "nginx": "application/x-x509-ca-cert",
+  "tomcat": "application/x-x509-ca-cert",
+  "spring": "application/x-x509-ca-cert"
+ },
+ "cer": {
+  "nginx": null,
+  "tomcat": "application/pkix-cert",
+  "spring": "application/pkix-cert"
+ },
+ "der": {
+  "nginx": "application/x-x509-ca-cert",
+  "tomcat": "application/x-x509-ca-cert",
+  "spring": "application/x-x509-ca-cert"
+ },
+ "p12": {
+  "nginx": null,
+  "tomcat": "application/x-pkcs12",
+  "spring": "application/x-pkcs12"
+ },
+ "pfx": {
+  "nginx": null,
+  "tomcat": "application/x-pkcs12",
+  "spring": "application/x-pkcs12"
+ },
+ "key": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "csr": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "sh": {
+  "nginx": null,
+  "tomcat": "application/x-sh",
+  "spring": "application/x-sh"
+ },
+ "bat": {
+  "nginx": null,
+  "tomcat": "application/x-msdownload",
+  "spring": "application/x-msdownload"
+ },
+ "ps1": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "py": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "java": {
+  "nginx": null,
+  "tomcat": "text/x-java-source",
+  "spring": "text/x-java-source"
+ },
+ "kt": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "class": {
+  "nginx": null,
+  "tomcat": "application/java",
+  "spring": "application/java-vm"
+ },
+ "sql": {
+  "nginx": null,
+  "tomcat": "application/x-sql",
+  "spring": "application/x-sql"
+ },
+ "graphql": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ },
+ "proto": {
+  "nginx": null,
+  "tomcat": null,
+  "spring": null
+ }
+}

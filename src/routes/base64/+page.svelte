@@ -3,7 +3,9 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { bytesToBase64, toUrlSafe, formatBytes } from '#lib/utils.js';
-	import { decodeBase64, hexDump } from '#lib/base64.js';
+	import { decodeBase64, hexDump, basicAuth, parseBasic } from '#lib/base64.js';
+	import * as Z from '#lib/compress.js';
+	import { saveFile } from '#lib/download.js';
 
 	let mode = $state<'encode' | 'decode'>('encode');
 	let input = $state('');
@@ -41,14 +43,86 @@
 		fileInfo = { name: f.name, size: f.size, type: f.type, b64 };
 	}
 
+	// ── gzip · zlib ──
+	let zMode = $state<'inflate' | 'deflate'>('inflate');
+	let zIn = $state('');
+	let zFile = $state<{ name: string; bytes: Uint8Array } | null>(null);
+	let zFormat = $state<'auto' | Z.Format>('auto');
+	let zOutFmt = $state<'base64' | 'hex'>('base64');
+	let zRes = $state<{ error?: string; text?: string; binary?: boolean; bytes?: Uint8Array; info?: string; notes?: string[]; header?: Z.GzipHeader } | null>(null);
+	const ZSAMPLE = 'H4sICAC5VWkA/2hlbGxvLnR4dAB7M7XjdevUt1NnvGnZ8WbWFB2F9KrMAoU3MzredM95M6/1dXfH6+4lCh/mz2jgejOElAIAey243tcAAAA=';
+	async function zRun() {
+		zRes = null;
+		try {
+			if (zMode === 'inflate') {
+				const bytes = zFile ? zFile.bytes : Z.readInput(zIn).bytes;
+				if (!bytes.length) return;
+				const r = Z.inflate(bytes, zFormat === 'auto' ? undefined : zFormat);
+				let text: string | null = null;
+				try {
+					text = new TextDecoder('utf-8', { fatal: true }).decode(r.bytes);
+				} catch {
+					/* 바이너리 */
+				}
+				const h = r.header;
+				const info = `${r.format === 'gzip' ? 'gzip' : r.format === 'zlib' ? 'zlib' : 'raw deflate'} · ${formatBytes(bytes.length)} → ${formatBytes(r.bytes.length)}${h?.name ? ` · 원래 이름 ${h.name}` : ''}${h?.mtime ? ` · 시각 ${h.mtime.toISOString().replace('.000', '')}` : ''}${h ? ` · ${h.os} · ${h.level}` : ''}${r.zlibLevel ? ` · 압축 수준 ${r.zlibLevel}` : ''}`;
+				zRes = text === null ? { text: hexDump(r.bytes), binary: true, bytes: r.bytes, info, notes: [...r.notes, 'UTF-8 글이 아니라 16진수로 보여 줍니다'], header: h } : { text, bytes: r.bytes, info, notes: r.notes, header: h };
+			} else {
+				const data = zFile ? zFile.bytes : new TextEncoder().encode(zIn);
+				const f = zFormat === 'auto' ? 'gzip' : zFormat;
+				const out = await Z.deflate(data, f);
+				const text = zOutFmt === 'base64' ? bytesToBase64(out) : [...out].map((x) => x.toString(16).padStart(2, '0')).join('');
+				zRes = { text, bytes: out, info: `${f === 'raw' ? 'raw deflate' : f} · ${formatBytes(data.length)} → ${formatBytes(out.length)} (${Z.ratio(data.length, out.length)})` };
+			}
+		} catch (e) {
+			zRes = { error: (e as Error).message };
+		}
+	}
+	async function onZFiles([f]: File[]) {
+		zFile = { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) };
+		await zRun();
+	}
+	$effect(() => {
+		void [zIn, zMode, zFormat, zOutFmt];
+		if (zIn || zFile) zRun();
+		else zRes = null;
+	});
+	const zSave = () => {
+		if (!zRes?.bytes) return;
+		const base = zFile?.name.replace(/\.(gz|z|zz|deflate)$/i, '') ?? 'data';
+		const name = zMode === 'inflate' ? (zRes.header?.name ?? (zRes.binary ? base + '.bin' : base + '.txt')) : `${base}.${zFormat === 'zlib' ? 'zz' : zFormat === 'raw' ? 'deflate' : 'gz'}`;
+		saveFile(zRes.bytes as BlobPart, name, 'application/octet-stream');
+	};
+
+	// ── Basic 인증 ──
+	let baUser = $state('admin');
+	let baPass = $state('p@ss:word');
+	let baHeader = $state('');
+	const baOut = $derived(basicAuth(baUser, baPass));
+	const baRead = $derived.by(() => {
+		if (!baHeader.trim()) return null;
+		try {
+			return { ok: true as const, ...parseBasic(baHeader) };
+		} catch (e) {
+			return { ok: false as const, error: (e as Error).message };
+		}
+	});
+
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('base64', (h) => {
-		mode = 'decode'; input = h.text.trim();
+		if (h.target === 'gzip') {
+			zMode = 'inflate';
+			zIn = h.text.trim();
+		} else if (h.target === 'basic') baHeader = h.text.trim();
+		else {
+			mode = 'decode';
+			input = h.text.trim();
+		}
 	});
 </script>
 
 <h1 class="page-title">Base64</h1>
-<p class="page-lead">UTF-8 텍스트 ↔ Base64, 파일 → Base64 / Data URL</p>
+<p class="page-lead">UTF-8 텍스트 ↔ Base64, 파일 → Base64 / Data URL, gzip·zlib 압축 풀기·만들기, HTTP Basic 인증 헤더</p>
 
 <section class="panel">
 	<div class="card-body">
@@ -97,6 +171,73 @@
 				rows="6"
 				value={fileOut.length > 200_000 ? fileOut.slice(0, 200_000) + '\n… (미리보기 생략, 복사 버튼은 전체 복사)' : fileOut}
 			></textarea>
+		{/if}
+	</div>
+</section>
+
+<section class="panel" aria-labelledby="gz-h">
+	<div class="card-body gap-3">
+		<h2 class="card-title" id="gz-h">gzip · zlib 압축</h2>
+		<div class="flex flex-wrap items-center gap-3">
+			<div class="join" role="group" aria-label="방향">
+				<button class="btn btn-sm join-item {zMode === 'inflate' ? 'btn-primary' : ''}" aria-pressed={zMode === 'inflate'} onclick={() => (zMode = 'inflate')}>풀기</button>
+				<button class="btn btn-sm join-item {zMode === 'deflate' ? 'btn-primary' : ''}" aria-pressed={zMode === 'deflate'} onclick={() => (zMode = 'deflate')}>압축</button>
+			</div>
+			<label class="flex items-center gap-2 text-sm">형식
+				<select class="select select-sm w-auto" bind:value={zFormat} id="gz-format">
+					<option value="auto">{zMode === 'inflate' ? '자동 (1F 8B · 78 …)' : 'gzip'}</option>
+					<option value="gzip">gzip</option>
+					<option value="zlib">zlib (deflate)</option>
+					<option value="raw">raw deflate</option>
+				</select>
+			</label>
+			{#if zMode === 'deflate'}
+				<label class="flex items-center gap-2 text-sm">결과
+					<select class="select select-sm w-auto" bind:value={zOutFmt}><option value="base64">Base64</option><option value="hex">16진수</option></select>
+				</label>
+			{/if}
+			<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => ((zFile = null), (zMode = 'inflate'), (zFormat = 'auto'), (zIn = ZSAMPLE))}>예시</button>
+		</div>
+		{#if zFile}
+			<p class="text-sm">파일 <code>{zFile.name}</code> ({formatBytes(zFile.bytes.length)}) <button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((zFile = null), (zRes = null))}>파일 빼기</button></p>
+		{:else}
+			<textarea id="gz-in" aria-label="압축할 글 또는 풀 Base64·16진수" class="textarea h-28 w-full font-mono text-sm" bind:value={zIn} spellcheck="false" placeholder={zMode === 'inflate' ? 'H4sI… (gzip Base64), eJ… (zlib Base64) 또는 1f8b… 16진수' : '압축할 글'}></textarea>
+		{/if}
+		<DropZone onfiles={onZFiles} />
+		{#if zRes?.error}
+			<div role="alert" class="alert alert-error alert-soft text-sm" id="gz-error">{zRes.error}</div>
+		{:else if zRes}
+			<div class="flex flex-wrap items-center gap-2">
+				<p class="text-base-content/70 text-sm" id="gz-info">{zRes.info}</p>
+				<span class="ml-auto flex gap-1"><CopyButton text={zRes.text ?? ''} /><button class="btn btn-xs btn-ghost border-base-300" onclick={zSave}>파일로 저장</button></span>
+			</div>
+			<pre class="output max-h-80 overflow-auto break-all whitespace-pre-wrap" id="gz-out">{(zRes.text ?? '').length > 200_000 ? zRes.text?.slice(0, 200_000) + '\n…' : zRes.text}</pre>
+			{#each zRes.notes ?? [] as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
+		{/if}
+		<p class="text-base-content/70 text-xs">Python gzip·zlib·GNU gzip 이 만든 파일(압축 수준 0~9, 파일 이름이 든 것, 멤버 여럿, 끝에 0 이 붙은 것)을 풀고, 여기서 만든 것을 Python 이 푸는지 맞춰 봤습니다. 망가진 파일은 CRC32·Adler-32 로 짚습니다.</p>
+	</div>
+</section>
+
+<section class="panel" aria-labelledby="ba-h">
+	<div class="card-body gap-3">
+		<h2 class="card-title" id="ba-h">HTTP Basic 인증 헤더</h2>
+		<div class="grid gap-3 md:grid-cols-2">
+			<label class="flex flex-col gap-1 text-sm"><span>아이디</span><input class="input w-full font-mono" bind:value={baUser} id="ba-user" autocomplete="off" spellcheck="false" /></label>
+			<label class="flex flex-col gap-1 text-sm"><span>비밀번호</span><input class="input w-full font-mono" bind:value={baPass} id="ba-pass" autocomplete="off" spellcheck="false" /></label>
+		</div>
+		<div class="flex items-start gap-2">
+			<pre class="output min-w-0 flex-1 break-all whitespace-pre-wrap" id="ba-out">Authorization: {baOut.value}</pre>
+			<CopyButton text={`Authorization: ${baOut.value}`} />
+		</div>
+		<p class="text-base-content/70 text-xs">curl 은 <code>-u '{baUser}:…'</code>, Spring <code>RestClient</code> 는 <code>.defaultHeaders(h -&gt; h.setBasicAuth(user, pass))</code> 가 같은 값을 넣습니다.</p>
+		{#each baOut.notes as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
+		<label class="flex flex-col gap-1 text-sm"><span>받은 헤더 풀기</span><input class="input w-full font-mono" bind:value={baHeader} id="ba-header" placeholder="Authorization: Basic dXNlcjpwYXNz" autocomplete="off" spellcheck="false" /></label>
+		{#if baRead && !baRead.ok}
+			<p class="text-error text-sm" role="alert">{baRead.error}</p>
+		{:else if baRead?.ok}
+			<p class="font-mono text-sm" id="ba-read">아이디 <code>{baRead.user}</code> · 비밀번호 <code>{baRead.pass}</code></p>
+			{#each baRead.notes as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
+			<p class="text-base-content/70 text-xs">Basic 인증은 암호화가 아니라 Base64 로 적기만 한 것이라 HTTPS 없이 쓰면 그대로 보입니다.</p>
 		{/if}
 	</div>
 </section>

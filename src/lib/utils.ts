@@ -20,6 +20,26 @@ export function toUrlSafe(b64: string): string {
 	return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+/** 바이트 → 16진수 (sep 로 바이트 사이를 나눔) */
+export const bytesToHex = (b: Uint8Array, sep = '') => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join(sep);
+
+/** 바이트 배열 여러 개를 하나로 */
+export function concatBytes(...parts: Uint8Array[]): Uint8Array {
+	const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+	let o = 0;
+	for (const p of parts) {
+		out.set(p, o);
+		o += p.length;
+	}
+	return out;
+}
+
+/** HTML·XML 본문에 넣을 글자 (< > &) */
+export const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** 터미널 색·커서 이스케이프(ESC [ … 글자) 빼기 */
+export const stripAnsi = (s: string) => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, '');
+
 export function hexToBytes(hex: string): Uint8Array {
 	const out = new Uint8Array(hex.length / 2);
 	for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);

@@ -3,6 +3,7 @@
 // 도구가 확인하지 않은 것(s_client 의 호스트 이름 등)도 따로 짚는다.
 import * as X from './x509';
 import { labeler, replacer, ipv4Like } from './masker';
+import { stripAnsi } from './utils.js';
 
 export type StageId = 'connect' | 'hello' | 'cert' | 'chain' | 'hostname' | 'clientauth' | 'app';
 /** warn: 도구는 통과시켰지만 문제가 있음, skipped: 이 도구·옵션으로는 확인하지 않음 */
@@ -94,7 +95,6 @@ export type Analysis = {
 	where?: StageId;
 };
 
-const ANSI = /\x1b\[[0-9;?]*[A-Za-z]/g;
 // eslint-disable-next-line no-control-regex
 const CTRL = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g;
 
@@ -208,7 +208,7 @@ export function parseCommand(raw: string): Cmd | undefined {
 
 /** 여러 번 실행한 출력은 명령 줄(프롬프트)마다 나눈다 */
 export function splitRuns(text: string): string[] {
-	const lines = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const lines = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	const runs: string[][] = [];
 	let cur: string[] = [];
 	for (const l of lines) {
@@ -230,7 +230,7 @@ function parseDate(s: string): Date | undefined {
 }
 
 export function analyze(text: string): Analysis {
-	const raw = text.replace(ANSI, '').replace(/\r\n?/g, '\n').split('\n');
+	const raw = stripAnsi(text).replace(/\r\n?/g, '\n').split('\n');
 	while (raw.length && !raw[raw.length - 1].trim()) raw.pop();
 	// curl 진행 표시가 앞에 붙은 줄: "  0     0 ...     0* Host ..." → "* Host ..."
 	const lines: Line[] = raw.map((t, i) => {

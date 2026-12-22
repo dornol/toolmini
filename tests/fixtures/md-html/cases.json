@@ -1,0 +1,124 @@
+{
+ "slugs": [
+  [
+   "Intro",
+   "intro"
+  ],
+  [
+   "Intro",
+   "intro-1"
+  ],
+  [
+   "Intro-1",
+   "intro-1-1"
+  ],
+  [
+   "Intro",
+   "intro-2"
+  ],
+  [
+   "설치 방법",
+   "설치-방법"
+  ],
+  [
+   "설치 방법!",
+   "설치-방법-1"
+  ],
+  [
+   "API (v2) 사용법",
+   "api-v2-사용법"
+  ],
+  [
+   "C++ & C#",
+   "c--c"
+  ],
+  [
+   "Hello, World?",
+   "hello-world"
+  ],
+  [
+   "  spaces  around  ",
+   "--spaces--around--"
+  ],
+  [
+   "under_score",
+   "under_score"
+  ],
+  [
+   "dash-dash--",
+   "dash-dash--"
+  ],
+  [
+   "Ünïcödé Çafé",
+   "ünïcödé-çafé"
+  ],
+  [
+   "日本語の見出し",
+   "日本語の見出し"
+  ],
+  [
+   "emoji 🚀 rocket",
+   "emoji--rocket"
+  ],
+  [
+   "",
+   ""
+  ],
+  [
+   "",
+   "-1"
+  ],
+  [
+   "100%",
+   "100"
+  ],
+  [
+   "$ref & #anchor",
+   "ref--anchor"
+  ],
+  [
+   "Tab\there",
+   "tabhere"
+  ],
+  [
+   "MixedCASE Title",
+   "mixedcase-title"
+  ],
+  [
+   "점.점.점",
+   "점점점"
+  ],
+  [
+   "괄호(포함)",
+   "괄호포함"
+  ],
+  [
+   "slash/path",
+   "slashpath"
+  ],
+  [
+   "quote's \"double\"",
+   "quotes-double"
+  ],
+  [
+   "a—b–c",
+   "abc"
+  ],
+  [
+   "·가운뎃점·",
+   "가운뎃점"
+  ],
+  [
+   "x + y = z",
+   "x--y--z"
+  ],
+  [
+   "~tilde~",
+   "tilde"
+  ],
+  [
+   "**bold**",
+   "bold"
+  ]
+ ]
+}

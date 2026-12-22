@@ -1,0 +1,366 @@
+{
+ "written": {
+  "config": {
+   "title": "toolmini",
+   "owner": {
+    "name": "홍길동",
+    "dob": "1979-05-27"
+   },
+   "database": {
+    "enabled": true,
+    "ports": [
+     8000,
+     8001,
+     8002
+    ],
+    "data": [
+     [
+      "delta",
+      "phi"
+     ],
+     [
+      3.14
+     ]
+    ],
+    "temp_targets": {
+     "cpu": 79.5,
+     "case": 72
+    }
+   },
+   "servers": {
+    "alpha": {
+     "ip": "10.0.0.1",
+     "role": "frontend"
+    },
+    "beta": {
+     "ip": "10.0.0.2",
+     "role": "backend"
+    }
+   }
+  },
+  "aot": {
+   "products": [
+    {
+     "name": "Hammer",
+     "sku": 738594937
+    },
+    {},
+    {
+     "name": "Nail",
+     "sku": 284758393,
+     "color": "gray"
+    }
+   ],
+   "fruits": [
+    {
+     "name": "apple",
+     "physical": {
+      "color": "red",
+      "shape": "round"
+     },
+     "varieties": [
+      {
+       "name": "red delicious"
+      },
+      {
+       "name": "granny smith"
+      }
+     ]
+    }
+   ]
+  },
+  "keys": {
+   "a.b": 1,
+   "key with space": "v",
+   "": "empty",
+   "한글": "키",
+   "quote\"d": {
+    "x.y": [
+     1,
+     {
+      "inner": true
+     }
+    ]
+   }
+  },
+  "strings": {
+   "esc": "tab\there \"quote\" back\\slash\nnewline\r\u0001",
+   "emoji": "😀",
+   "long": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "empty": ""
+  },
+  "numbers": {
+   "int": 9007199254740991,
+   "neg": -42,
+   "float": 1.5,
+   "exp": 1e+300,
+   "small": 5e-324,
+   "zero": 0,
+   "negzero": -0.0,
+   "half": 0.5
+  },
+  "nested": {
+   "arr_empty": [],
+   "mixed": [
+    1,
+    "a",
+    true,
+    [
+     2
+    ]
+   ],
+   "a": {
+    "b": {
+     "c": {
+      "d": 1
+     }
+    }
+   },
+   "empty": {}
+  }
+ },
+ "read": {
+  "spec": {
+   "title": {
+    "type": "string",
+    "value": "TOML Example"
+   },
+   "owner": {
+    "name": {
+     "type": "string",
+     "value": "Tom Preston-Werner"
+    },
+    "dob": {
+     "type": "datetime",
+     "value": "1979-05-27T07:32:00-08:00"
+    }
+   },
+   "database": {
+    "enabled": {
+     "type": "bool",
+     "value": "true"
+    },
+    "ports": [
+     {
+      "type": "integer",
+      "value": "8000"
+     },
+     {
+      "type": "integer",
+      "value": "8001"
+     },
+     {
+      "type": "integer",
+      "value": "8002"
+     }
+    ],
+    "data": [
+     [
+      {
+       "type": "string",
+       "value": "delta"
+      },
+      {
+       "type": "string",
+       "value": "phi"
+      }
+     ],
+     [
+      {
+       "type": "float",
+       "value": "3.14"
+      }
+     ]
+    ],
+    "temp_targets": {
+     "cpu": {
+      "type": "float",
+      "value": "79.5"
+     },
+     "case": {
+      "type": "float",
+      "value": "72.0"
+     }
+    }
+   },
+   "servers": {
+    "alpha": {
+     "ip": {
+      "type": "string",
+      "value": "10.0.0.1"
+     }
+    }
+   },
+   "products": [
+    {
+     "name": {
+      "type": "string",
+      "value": "Hammer"
+     }
+    },
+    {}
+   ]
+  },
+  "numbers": {
+   "a": {
+    "type": "integer",
+    "value": "3735928559"
+   },
+   "b": {
+    "type": "integer",
+    "value": "493"
+   },
+   "c": {
+    "type": "integer",
+    "value": "13"
+   },
+   "d": {
+    "type": "integer",
+    "value": "1000"
+   },
+   "e": {
+    "type": "float",
+    "value": "-0.0"
+   },
+   "f": {
+    "type": "float",
+    "value": "6.626e-34"
+   },
+   "g": {
+    "type": "integer",
+    "value": "9223372036854775807"
+   },
+   "h": {
+    "type": "float",
+    "value": "224617.445991228"
+   }
+  },
+  "strings": {
+   "a": {
+    "type": "string",
+    "value": "Roses are redViolets are blue"
+   },
+   "b": {
+    "type": "string",
+    "value": "C:\\Users\\nodejs\\templates\n"
+   },
+   "c": {
+    "type": "string",
+    "value": "\"\"five quotes\"\""
+   },
+   "d": {
+    "type": "string",
+    "value": "It's"
+   },
+   "e": {
+    "type": "string",
+    "value": "é😀"
+   }
+  },
+  "dotted": {
+   "fruit": {
+    "apple": {
+     "color": {
+      "type": "string",
+      "value": "red"
+     },
+     "taste": {
+      "sweet": {
+       "type": "bool",
+       "value": "true"
+      }
+     },
+     "texture": {
+      "smooth": {
+       "type": "bool",
+       "value": "true"
+      }
+     }
+    }
+   }
+  },
+  "dates": {
+   "odt": {
+    "type": "datetime",
+    "value": "1979-05-27T07:32:00.999999+00:00"
+   },
+   "ldt": {
+    "type": "datetime-local",
+    "value": "1979-05-27T00:32:00"
+   },
+   "ld": {
+    "type": "date-local",
+    "value": "1979-05-27"
+   },
+   "lt": {
+    "type": "time-local",
+    "value": "07:32:00.500000"
+   }
+  }
+ },
+ "bad": {
+  "dupkey": {
+   "line": 3,
+   "message": "Cannot overwrite a value (at line 3, column 6)"
+  },
+  "dupTable": {
+   "line": 4,
+   "message": "Cannot declare ('a',) twice (at line 4, column 3)"
+  },
+  "dottedRedef": {
+   "line": 3,
+   "message": "Cannot declare ('fruit', 'apple') twice (at line 3, column 13)"
+  },
+  "inlineFrozen": {
+   "line": 2,
+   "message": "Cannot declare ('a', 'c') twice (at line 2, column 5)"
+  },
+  "staticArray": {
+   "line": 2,
+   "message": "Cannot mutate immutable namespace ('fruits',) (at line 2, column 9)"
+  },
+  "unclosed": {
+   "line": 2,
+   "message": "Illegal character '\\n' (at line 2, column 9)"
+  },
+  "newlineInline": {
+   "line": 1,
+   "message": "Invalid initial character for a key part (at line 1, column 13)"
+  },
+  "noValue": {
+   "line": 1,
+   "message": "Invalid value (at line 1, column 5)"
+  },
+  "badEscape": {
+   "line": 1,
+   "message": "Unescaped '\\' in a string (at line 1, column 8)"
+  },
+  "bareWord": {
+   "line": 1,
+   "message": "Invalid value (at line 1, column 5)"
+  },
+  "leadingZero": {
+   "line": 1,
+   "message": "Expected newline or end of document after a statement (at line 1, column 6)"
+  },
+  "badDate": {
+   "line": 1,
+   "message": "Invalid date or datetime (at line 1, column 5)"
+  },
+  "overflow": {
+   "line": null
+  },
+  "twoOnLine": {
+   "line": 1,
+   "message": "Expected newline or end of document after a statement (at line 1, column 7)"
+  },
+  "trailingComma": {
+   "line": 1,
+   "message": "Invalid initial character for a key part (at line 1, column 14)"
+  },
+  "keyNoEq": {
+   "line": 3,
+   "message": "Expected '=' after a key in a key/value pair (at line 3, column 4)"
+  }
+ }
+}

@@ -2,6 +2,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import JqPanel from '#lib/JqPanel.svelte';
+	import SchemaPanel from '#lib/SchemaPanel.svelte';
 	import { SAMPLE_JSON } from '#lib/jqrun.js';
 	import { onMount } from 'svelte';
 	import JsonNode, { type TreeCtx } from '#lib/JsonNode.svelte';
@@ -157,35 +158,43 @@
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('json', (h) => {
 		input = h.text;
-		setTab(h.target === 'jq' ? 'jq' : 'format');
+		setTab(h.target === 'jq' ? 'jq' : h.target === 'schema' ? 'schema' : 'format');
 	});
 
 	/** 포맷·트리 / jq·JSONPath (예전 /jq). 입력은 같이 쓴다 */
-	let tab = $state<'format' | 'jq'>('format');
+	type Tab = 'format' | 'jq' | 'schema';
+	let tab = $state<Tab>('format');
 	onMount(() => {
 		const h = new URLSearchParams(location.hash.slice(1));
-		if (new URLSearchParams(location.search).get('tab') === 'jq' || h.has('jq') || h.has('path')) setTab('jq');
+		const q = new URLSearchParams(location.search).get('tab');
+		if (q === 'jq' || h.has('jq') || h.has('path')) setTab('jq');
+		else if (q === 'schema') setTab('schema');
 	});
-	function setTab(t: 'format' | 'jq') {
+	function setTab(t: Tab) {
 		// 손대지 않은 예제 그대로면 jq 에 맞는 예시 데이터로 바꾼다
 		if (t === 'jq' && input === SAMPLE) input = SAMPLE_JSON;
 		tab = t;
 		const u = new URL(location.href);
-		if (t === 'jq') u.searchParams.set('tab', 'jq');
+		if (t !== 'format') u.searchParams.set('tab', t);
 		else u.searchParams.delete('tab');
 		history.replaceState(history.state, '', u);
 	}
 </script>
 
-<h1 class="page-title">JSON 포매터 · jq</h1>
+<h1 class="page-title">JSON 포매터 · jq · 스키마</h1>
 <p class="page-lead">
-	붙여넣은 JSON을 정렬하고 트리로 접고 펼쳐 봅니다. 2^53을 넘는 큰 숫자(Java long ID 등)도 원문 그대로 유지합니다. <strong>jq · JSONPath</strong> 탭에서는 같은 JSON 에 식을 돌려 값을 뽑습니다. 데이터는 브라우저 밖으로 나가지 않습니다.
+	붙여넣은 JSON을 정렬하고 트리로 접고 펼쳐 봅니다. 2^53을 넘는 큰 숫자(Java long ID 등)도 원문 그대로 유지합니다. <strong>jq · JSONPath</strong> 탭에서는 같은 JSON 에 식을 돌려 값을 뽑고, <strong>JSON Schema</strong> 탭에서는 예시로 스키마를 만들거나 스키마로 검사합니다. 데이터는 브라우저 밖으로 나가지 않습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
 	<button role="tab" id="tab-format" aria-selected={tab === 'format'} class="tab" class:tab-active={tab === 'format'} onclick={() => setTab('format')}>포맷 · 트리</button>
 	<button role="tab" id="tab-jq" aria-selected={tab === 'jq'} class="tab" class:tab-active={tab === 'jq'} onclick={() => setTab('jq')}>jq · JSONPath</button>
+	<button role="tab" id="tab-schema" aria-selected={tab === 'schema'} class="tab" class:tab-active={tab === 'schema'} onclick={() => setTab('schema')}>JSON Schema</button>
 </div>
+
+{#if tab === 'schema'}
+	<SchemaPanel bind:input />
+{/if}
 
 <div class:hidden={tab !== 'jq'}>
 	<JqPanel bind:input active={tab === 'jq'} />

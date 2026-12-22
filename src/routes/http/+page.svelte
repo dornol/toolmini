@@ -4,8 +4,9 @@
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import type { CorsMessage } from '#lib/corsdiag.js';
+	import * as M from '#lib/mime.js';
 
-	type Tab = 'status' | 'headers' | 'cors';
+	type Tab = 'status' | 'headers' | 'cors' | 'mime';
 	let tab = $state<Tab>('status');
 	// CORS 오류 문구·curl 출력 읽기 (corsdiag.ts 는 curl -v 분석기를 함께 불러와서 CORS 탭에서만 읽는다)
 	let CD = $state<typeof import('#lib/corsdiag.js') | null>(null);
@@ -35,14 +36,25 @@
 	}
 	onMount(() => {
 		const t = new URLSearchParams(location.search).get('tab');
-		if (t === 'cors' || t === 'headers') tab = t;
+		if (t === 'cors' || t === 'headers' || t === 'mime') tab = t;
 	});
 	onHandoff('http', (h) => {
+		if (h.target === 'mime') {
+			tab = 'mime';
+			mq = h.text.trim();
+			return;
+		}
 		tab = 'cors';
 		pasteText = h.text;
 		pasteOpen = true;
 		applyPaste(h.text);
 	});
+
+	// ── MIME ──
+	let mq = $state('');
+	let mOnlyDiff = $state(false);
+	const mRows = $derived(M.searchMime(mq).filter((r) => !mOnlyDiff || M.mimeNotes(r).length));
+	const mCt = $derived(mq.includes('/') ? M.parseContentType(mq) : null);
 
 	// ── 상태 코드 ──
 	let sq = $state('');
@@ -180,7 +192,7 @@
 <p class="page-lead">상태 코드와 헤더의 뜻, Spring 상수와 어떤 예외가 그 코드가 되는지 찾고, CORS 오류가 왜 나는지 단계별로 짚어 Spring·nginx 설정을 만들어 줍니다. 브라우저 콘솔의 CORS 오류 문구나 curl 출력을 붙여 넣으면 값을 채워 줍니다. 판정은 Chromium 에서 32가지 응답으로 확인했습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검']] as [k, l] (k)}
+	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검'], ['mime', 'MIME 형식']] as [k, l] (k)}
 		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
 	{/each}
 </div>
@@ -263,6 +275,39 @@
 					<li class="text-base-content/70 py-6 text-center text-sm">맞는 헤더가 없습니다.</li>
 				{/each}
 			</ul>
+		</div>
+	</section>
+{:else if tab === 'mime'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3">
+			<div class="flex flex-wrap items-center gap-3">
+				<input id="mime-q" type="search" class="input input-sm w-full sm:w-80" placeholder=".mjs, report.xlsx, text/html; charset=utf-8" aria-label="확장자·파일 이름·Content-Type" bind:value={mq} />
+				<label class="flex items-center gap-1 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={mOnlyDiff} /> 서버마다 다르거나 빠진 것만</label>
+				<span class="text-base-content/60 ml-auto text-xs">{mRows.length}개</span>
+			</div>
+			{#if mCt}
+				<p class="text-sm" id="mime-ct">형식 <code>{mCt.type}</code>{#each Object.entries(mCt.params) as [k, v] (k)} · {k}=<code>{v}</code>{/each}</p>
+				{#each mCt.notes as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
+			{/if}
+			<div class="overflow-x-auto">
+				<table class="table-xs table" id="mime-table">
+					<thead><tr><th>확장자</th><th>표준</th><th>nginx</th><th>Spring Boot (Tomcat)</th><th>Spring MediaTypeFactory</th><th>설명 · 알림</th></tr></thead>
+					<tbody>
+						{#each mRows as r (r.ext)}
+							{@const notes = M.mimeNotes(r)}
+							<tr>
+								<td class="font-mono font-semibold">.{r.ext}</td>
+								<td class="font-mono text-xs break-all">{r.std}</td>
+								{#each [r.nginx, r.tomcat, r.spring] as v, i (i)}
+									<td class="font-mono text-xs break-all {!v ? 'text-warning' : v !== r.std ? 'text-base-content/70 italic' : ''}">{v ?? '없음'}</td>
+								{/each}
+								<td class="text-xs">{r.desc}{#each notes as n (n)}<p class="text-base-content/70 mt-0.5">{n}</p>{/each}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="text-base-content/70 text-xs">nginx 1.29 의 conf/mime.types, Tomcat 10.1 의 conf/web.xml, spring-web 6.2 의 mime.types 에서 그대로 뽑았습니다. 기울인 글씨는 표준과 다른 값, "없음"은 기본값(nginx default_type, Tomcat 은 형식 없이)으로 나갑니다.</p>
 		</div>
 	</section>
 {:else}

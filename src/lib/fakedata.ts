@@ -40,8 +40,9 @@ export function makeRng(seed: string): Rng {
 	};
 }
 
-const int = (r: Rng, min: number, max: number) => Math.floor(r() * (max - min + 1)) + min;
-const pick = <T>(r: Rng, arr: readonly T[]): T => arr[Math.floor(r() * arr.length)];
+/** min~max 정수 (양 끝 포함) */
+export const int = (r: Rng, min: number, max: number) => Math.floor(r() * (max - min + 1)) + min;
+export const pick = <T>(r: Rng, arr: readonly T[]): T => arr[Math.floor(r() * arr.length)];
 function weighted<T>(r: Rng, items: readonly (readonly [T, number])[]): T {
 	const total = items.reduce((s, [, w]) => s + w, 0);
 	let x = r() * total;
@@ -98,7 +99,7 @@ const PRODUCT_ADJ = ['프리미엄', '무선', '휴대용', '대용량', '친환
 const PRODUCT_NOUN = ['텀블러', '키보드', '백팩', '노트', '머그컵', '이어폰', '마우스', '보조배터리', '우산', '물병', '스피커', '조명', '의자', '책상', '파우치'];
 const CATEGORIES = ['전자기기', '생활용품', '도서', '식품', '패션', '스포츠', '뷰티', '가구', '문구', '여행'];
 const COLORS = ['빨강', '주황', '노랑', '초록', '파랑', '남색', '보라', '검정', '흰색', '회색', '베이지', '민트'];
-const LOREM = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
+export const LOREM = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
 
 /** 받침이 있으면 a, 없으면 b (을/를, 이/가) */
 function josa(word: string, a: string, b: string): string {
@@ -107,7 +108,7 @@ function josa(word: string, a: string, b: string): string {
 	return (c - 0xac00) % 28 ? a : b;
 }
 
-function sentenceKo(r: Rng): string {
+export function sentenceKo(r: Rng): string {
 	const n = pick(r, NOUNS);
 	switch (int(r, 0, 2)) {
 		case 0:

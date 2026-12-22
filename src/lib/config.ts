@@ -1,7 +1,8 @@
 /**
- * Spring 설정 형식 변환: YAML ↔ properties ↔ JSON ↔ 환경변수.
+ * Spring 설정 형식 변환: YAML ↔ properties ↔ JSON ↔ 환경변수 ↔ TOML.
  * YAML 값 해석은 Spring Boot(SnakeYAML, YAML 1.1)와 맞춘다. 따옴표 없는 값이 true·8진수·실수로 바뀌는 경우를 잡아낸다.
  */
+import { parseToml, stringifyToml, tagged, TomlError, type TomlValue } from './toml';
 import { parseAllDocuments, isMap, isSeq, isScalar, isAlias, isPair, Scalar, LineCounter, stringify, type Node } from 'yaml';
 
 // ── SnakeYAML 리졸버 (snakeyaml 2.4 org.yaml.snakeyaml.resolver.Resolver의 정규식 그대로) ──
@@ -634,7 +635,7 @@ export function toJson(docs: ConfigDoc[]): { text: string; built: Built } {
 
 // ── 입력 형식 감지 ──
 
-export type Format = 'yaml' | 'properties' | 'json' | 'env';
+export type Format = 'yaml' | 'properties' | 'json' | 'env' | 'toml';
 
 export function detect(text: string): Format {
 	const t = text.trim();
@@ -642,6 +643,14 @@ export function detect(text: string): Format {
 	const lines = t.split(/\r?\n/).filter((l) => l.trim() && !/^\s*[#!]/.test(l));
 	if (!lines.length) return 'yaml';
 	if (lines.every((l) => /^(?:export\s+)?[A-Z_][A-Z0-9_]*=/.test(l.trim()))) return 'env';
+	// [표] 머리가 있거나, 키 = "값" 처럼 따옴표·TOML 값이 = 오른쪽에 오면 TOML
+	if (lines.some((l) => /^\s*\[\[?[\w."' -]+\]\]?\s*(#.*)?$/.test(l)) || (lines.some((l) => /^[\w.-]+\s*=\s*("|'|\[|\{|true$|false$)/.test(l.trim())) && lines.every((l) => /^\s*([\w."'-]+\s*=|\[|[\]}"'\w-])/.test(l))))
+		try {
+			parseToml(text);
+			return 'toml';
+		} catch {
+			/* TOML 이 아님 */
+		}
 	const propLike = lines.filter((l) => /^[^\s:=]+\s*=/.test(l)).length;
 	const yamlLike = lines.filter((l) => /^\s*(?:- |[^\s=]+:(?:\s|$))/.test(l)).length;
 	return propLike > yamlLike ? 'properties' : 'yaml';
@@ -650,5 +659,42 @@ export function detect(text: string): Format {
 export function parseAny(text: string, fmt: Format): ParseResult {
 	if (fmt === 'properties') return parseProperties(text);
 	if (fmt === 'env') return parseEnv(text);
+	if (fmt === 'toml') return parseTomlConfig(text);
 	return parseYaml(text); // JSON은 YAML의 부분집합
+}
+
+// ── TOML (toml.ts) ──
+
+/** TOML → 평탄한 키. 점·대괄호가 든 키는 Spring 처럼 [키] 로 */
+export function parseTomlConfig(text: string): ParseResult {
+	let root;
+	try {
+		root = parseToml(text);
+	} catch (e) {
+		if (e instanceof TomlError) throw new ConfigError(e.message.replace(/^\d+줄 \d+칸: /, '') + ` (${e.col}칸)`, e.line);
+		throw e;
+	}
+	const entries: Entry[] = [];
+	const warnings: string[] = [];
+	const walk = (v: TomlValue, key: string) => {
+		if (Array.isArray(v)) {
+			if (!v.length) entries.push({ key, value: '' });
+			else v.forEach((x, i) => walk(x, `${key}[${i}]`));
+		} else if (v && typeof v === 'object' && !('kind' in v && 'text' in v && Object.getPrototypeOf(v) !== null)) {
+			for (const [k, x] of Object.entries(v)) walk(x, /[.[\]]/.test(k) || !k ? `${key}[${k}]` : key ? `${key}.${k}` : k);
+		} else {
+			const t = tagged(v) as { type: string; value: string };
+			entries.push({ key, value: t.value, note: t.type === 'float' && /^[-+]?(inf|nan)$/.test(t.value) ? `${t.value} 는 Spring 이 숫자로 읽지 못합니다` : undefined });
+		}
+	};
+	walk(root, '');
+	return { docs: [{ entries }], warnings };
+}
+
+export function toToml(docs: ConfigDoc[]): { text: string; built: Built; notes: string[] } {
+	const built = buildTrees(docs);
+	const notes: string[] = [];
+	if (docs.length > 1) notes.push('TOML 에는 문서 구분(---)이 없어 첫 번째 문서만 옮겼습니다');
+	const r = stringifyToml(built.trees[0] ?? {});
+	return { text: r.text, built, notes: [...notes, ...r.notes] };
 }

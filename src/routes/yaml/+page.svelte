@@ -30,7 +30,7 @@ server:
 `;
 
 	type In = 'auto' | C.Format;
-	type Out = 'properties' | 'yaml' | 'json' | 'env' | 'k8s';
+	type Out = 'properties' | 'yaml' | 'json' | 'env' | 'k8s' | 'toml';
 	let input = $state(SAMPLE);
 	let inFmt = $state<In>('auto');
 	let outFmt = $state<Out>('properties');
@@ -38,7 +38,7 @@ server:
 
 	let detected = $derived(C.detect(input));
 	let fmt = $derived<C.Format>(inFmt === 'auto' ? detected : inFmt);
-	const FMT_LABEL: Record<C.Format, string> = { yaml: 'YAML', properties: 'properties', json: 'JSON', env: '.env' };
+	const FMT_LABEL: Record<C.Format, string> = { yaml: 'YAML', properties: 'properties', json: 'JSON', env: '.env', toml: 'TOML' };
 
 	let result = $derived.by(() => {
 		if (!input.trim()) return null;
@@ -77,6 +77,12 @@ server:
 				if (r.skipped.length) notes.push(`환경변수 이름으로 표현할 수 없어 뺀 키: ${r.skipped.join(', ')}`);
 				return { text: r.text, notes };
 			}
+			case 'toml': {
+				const r = C.toToml(docs);
+				builtNotes(r.built);
+				notes.push(...r.notes);
+				return { text: r.text, notes };
+			}
 			case 'k8s': {
 				if (docs.length > 1) notes.push('첫 번째 문서만 옮겼습니다 (프로파일별 문서는 따로 변환하세요)');
 				return { text: C.toK8sEnv(docs), notes };
@@ -93,9 +99,10 @@ server:
 		{ key: 'yaml', label: 'YAML' },
 		{ key: 'json', label: 'JSON' },
 		{ key: 'env', label: '환경변수' },
-		{ key: 'k8s', label: 'Kubernetes env' }
+		{ key: 'k8s', label: 'Kubernetes env' },
+		{ key: 'toml', label: 'TOML' }
 	];
-	const outName: Record<Out, string> = { properties: 'application.properties', yaml: 'application.yml', json: 'application.json', env: '.env', k8s: 'env.yaml' };
+	const outName: Record<Out, string> = { properties: 'application.properties', yaml: 'application.yml', json: 'application.json', env: '.env', k8s: 'env.yaml', toml: 'config.toml' };
 
 	const download = () => saveFile(output.text, outName[outFmt], 'text/plain;charset=utf-8');
 
@@ -105,9 +112,9 @@ server:
 	});
 </script>
 
-<h1 class="page-title">YAML · properties 변환</h1>
+<h1 class="page-title">YAML · properties · TOML 변환</h1>
 <p class="page-lead">
-	Spring 설정을 YAML·properties·JSON·환경변수 사이에서 바꿉니다. 값은 Spring Boot가 실제로 읽는 방식(YAML 1.1)으로 해석해, <code>0123</code>이 83이 되거나 <code>off</code>가 false가 되는 경우를 알려 줍니다.
+	Spring 설정을 YAML·properties·JSON·환경변수·TOML 사이에서 바꿉니다. 값은 Spring Boot가 실제로 읽는 방식(YAML 1.1)으로 해석해, <code>0123</code>이 83이 되거나 <code>off</code>가 false가 되는 경우를 알려 줍니다.
 </p>
 
 <div class="grid gap-4 xl:grid-cols-2">
@@ -121,6 +128,7 @@ server:
 					<option value="properties">properties</option>
 					<option value="json">JSON</option>
 					<option value="env">.env</option>
+					<option value="toml">TOML</option>
 				</select>
 			</div>
 			<textarea

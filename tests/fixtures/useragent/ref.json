@@ -1,0 +1,394 @@
+[
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "browser": "Chrome",
+  "major": "131",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.2903.86",
+  "browser": "Edge",
+  "major": "131",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+  "browser": "Firefox",
+  "major": "133",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15",
+  "browser": "Safari",
+  "major": "18",
+  "os": "Mac OS X",
+  "osMajor": "10",
+  "device": "Mac"
+ },
+ {
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "browser": "Chrome",
+  "major": "131",
+  "os": "Mac OS X",
+  "osMajor": "10",
+  "device": "Mac"
+ },
+ {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+  "browser": "Chrome",
+  "major": "130",
+  "os": "Linux",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0",
+  "browser": "Firefox",
+  "major": "132",
+  "os": "Ubuntu",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+  "browser": "Mobile Safari",
+  "major": "18",
+  "os": "iOS",
+  "osMajor": "18",
+  "device": "iPhone"
+ },
+ {
+  "ua": "Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1",
+  "browser": "Mobile Safari",
+  "major": "17",
+  "os": "iOS",
+  "osMajor": "17",
+  "device": "iPad"
+ },
+ {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1",
+  "browser": "Chrome Mobile iOS",
+  "major": "131",
+  "os": "iOS",
+  "osMajor": "18",
+  "device": "iPhone"
+ },
+ {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15",
+  "browser": "Firefox iOS",
+  "major": "133",
+  "os": "iOS",
+  "osMajor": "18",
+  "device": "iPhone"
+ },
+ {
+  "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+  "browser": "Mobile Safari UI/WKWebView",
+  "major": null,
+  "os": "iOS",
+  "osMajor": "17",
+  "device": "iPhone"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
+  "browser": "Chrome Mobile",
+  "major": "131",
+  "os": "Android",
+  "osMajor": "10",
+  "device": "K"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.81 Mobile Safari/537.36",
+  "browser": "Chrome Mobile",
+  "major": "131",
+  "os": "Android",
+  "osMajor": "14",
+  "device": "Samsung SM-S921N"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 14; SAMSUNG SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36",
+  "browser": "Samsung Internet",
+  "major": "27",
+  "os": "Android",
+  "osMajor": "14",
+  "device": "Samsung SM-S921N"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 13; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "browser": "Chrome",
+  "major": "131",
+  "os": "Android",
+  "osMajor": "13",
+  "device": "SM-X710"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A.240805.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.39 Mobile Safari/537.36",
+  "browser": "Chrome Mobile WebView",
+  "major": "131",
+  "os": "Android",
+  "osMajor": "14",
+  "device": "Pixel 8"
+ },
+ {
+  "ua": "Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0",
+  "browser": "Firefox Mobile",
+  "major": "133",
+  "os": "Android",
+  "osMajor": "14",
+  "device": "Generic Smartphone"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Whale/4.29.282.14 Safari/537.36",
+  "browser": "Whale",
+  "major": "4",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 14; SM-S921N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.39 Mobile Safari/537.36;KAKAOTALK 2410940",
+  "browser": "Chrome Mobile WebView",
+  "major": "131",
+  "os": "Android",
+  "osMajor": "14",
+  "device": "Samsung SM-S921N"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 OPR/115.0.0.0",
+  "browser": "Opera",
+  "major": "115",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 6.1; Trident/7.0; rv:11.0) like Gecko",
+  "browser": "IE",
+  "major": "11",
+  "os": "Windows",
+  "osMajor": "7",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+  "browser": "HeadlessChrome",
+  "major": "131",
+  "os": "Windows",
+  "osMajor": "10",
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "browser": "Googlebot",
+  "major": "2",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.69 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "browser": "Googlebot",
+  "major": "2",
+  "os": "Android",
+  "osMajor": "6",
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+  "browser": "bingbot",
+  "major": "2",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 (compatible; Yeti/1.1; +https://naver.me/spd)",
+  "browser": "Yeti",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 (compatible; Daum/4.1; +http://cs.daum.net/faq/15/4118.html?faqId=28966)",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+  "browser": "GPTBot",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+  "browser": "AhrefsBot",
+  "major": "7",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  "browser": "FacebookBot",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+  "browser": "Slackbot-LinkExpanding",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "curl/8.5.0",
+  "browser": "curl",
+  "major": "8",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Wget/1.21.4",
+  "browser": "Wget",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "python-requests/2.32.3",
+  "browser": "Python Requests",
+  "major": "2",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Python-urllib/3.12",
+  "browser": "Python-urllib",
+  "major": "3",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "Go-http-client/1.1",
+  "browser": "Go-http-client",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "okhttp/4.12.0",
+  "browser": "okhttp",
+  "major": "4",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Apache-HttpClient/5.2.1 (Java/17.0.9)",
+  "browser": "Apache-HttpClient",
+  "major": "5",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Java/17.0.9",
+  "browser": "Java",
+  "major": "17",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Spider"
+ },
+ {
+  "ua": "ReactorNetty/1.1.13",
+  "browser": "ReactorNetty",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "axios/1.7.7",
+  "browser": "axios",
+  "major": "1",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "node-fetch/1.0 (+https://github.com/bitinn/node-fetch)",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "PostmanRuntime/7.42.0",
+  "browser": "PostmanRuntime",
+  "major": "7",
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "ELB-HealthChecker/2.0",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "kube-probe/1.30",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Prometheus/2.53.0",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "Mozilla/5.0 zgrab/0.x",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ },
+ {
+  "ua": "-",
+  "browser": "Other",
+  "major": null,
+  "os": "Other",
+  "osMajor": null,
+  "device": "Other"
+ }
+]

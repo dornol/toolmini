@@ -1,14 +1,6 @@
 /** PKCS#8 / SPKI를 만들기 위한 최소한의 DER 인코더 */
 
-function concat(...parts: Uint8Array[]): Uint8Array {
-	const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
-	let o = 0;
-	for (const p of parts) {
-		out.set(p, o);
-		o += p.length;
-	}
-	return out;
-}
+import { concatBytes as concat } from './utils.js';
 
 function length(n: number): Uint8Array {
 	if (n < 0x80) return new Uint8Array([n]);

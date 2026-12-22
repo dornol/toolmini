@@ -5,6 +5,7 @@
  * 배포 주소를 바꾸면 SITE_URL 만 고친다 (README 「배포」). 하위 경로(BASE_PATH)로 배포하면
  * robots.txt 는 도메인 루트에 있어야 의미가 있으므로 그 경우엔 효과가 없다.
  */
+import { escapeHtml } from './utils.js';
 
 export const SITE_URL = 'https://tools.dornol.dev';
 export const SITE_NAME = 'toolmini';
@@ -67,7 +68,7 @@ export function ldJson(data: unknown): string {
 	return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-const xmlEscape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const xmlEscape = escapeHtml;
 
 export function sitemapXml(home: string, tools: PageTool[]): string {
 	const urls = [abs(home), ...tools.map((t) => abs(`${home}${t.slug}/`))];

@@ -1,0 +1,588 @@
+{
+ "docs": {
+  "pom": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "project": {
+     "@xmlns": "http://maven.apache.org/POM/4.0.0",
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:schemaLocation": "http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd",
+     "modelVersion": "4.0.0",
+     "groupId": "com.example",
+     "artifactId": "shop-api",
+     "dependencies": {
+      "dependency": [
+       {
+        "groupId": "org.springframework.boot",
+        "artifactId": "spring-boot-starter-web"
+       },
+       {
+        "groupId": "org.postgresql",
+        "artifactId": "postgresql",
+        "scope": "runtime"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "soap": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "soap:Envelope": {
+     "@xmlns:soap": "http://schemas.xmlsoap.org/soap/envelope/",
+     "@xmlns:m": "urn:example:orders",
+     "soap:Header": null,
+     "soap:Body": {
+      "m:GetOrderResponse": {
+       "m:Order": {
+        "@id": "A-100",
+        "@status": "PAID",
+        "m:Item": [
+         {
+          "@sku": "X1",
+          "@qty": "2",
+          "#text": "펜"
+         },
+         {
+          "@sku": "X2",
+          "@qty": "1",
+          "#text": "공책"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "logback": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "configuration": {
+     "@scan": "true",
+     "appender": {
+      "@name": "FILE",
+      "@class": "ch.qos.logback.core.rolling.RollingFileAppender",
+      "file": "logs/app.log",
+      "encoder": {
+       "pattern": "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+      }
+     },
+     "root": {
+      "@level": "INFO",
+      "appender-ref": {
+       "@ref": "FILE"
+      }
+     }
+    }
+   }
+  },
+  "mixed": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "p": {
+     "b": "world",
+     "i": "x",
+     "#text": "Hello , again !"
+    }
+   }
+  },
+  "entities": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "a": {
+     "@t": "x & \"y\" \nz",
+     "@u": "it's",
+     "#text": "<tag> 가 A > done"
+    }
+   }
+  },
+  "repeat": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "orders": {
+     "order": [
+      {
+       "@id": "1"
+      },
+      {
+       "@id": "2",
+       "note": null
+      },
+      {
+       "@id": "3",
+       "note": [
+        "급함",
+        "포장"
+       ]
+      }
+     ],
+     "empty": null
+    }
+   }
+  },
+  "doctype": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "r": "& friends"
+   }
+  },
+  "pi": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "root": {
+     "child": "1"
+    }
+   }
+  },
+  "korean": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "주문": {
+     "@번호": "2026-001",
+     "품목": [
+      {
+       "@수량": "3",
+       "#text": "사과"
+      },
+      {
+       "@수량": "1",
+       "#text": "배"
+      }
+     ],
+     "배송지": "서울시 가상구 예시로 1"
+    }
+   }
+  },
+  "pre": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "doc": {
+     "pre": "first line\n  second line",
+     "code": "a  b"
+    }
+   }
+  },
+  "crlf": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "a": {
+     "b": "x",
+     "c": "y\nz"
+    }
+   }
+  },
+  "attrws": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "a": {
+     "@x": "one two three",
+     "@y": "  spaced  "
+    }
+   }
+  },
+  "deep": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "l1": {
+     "l2": {
+      "l3": {
+       "l4": {
+        "l5": {
+         "l6": "bottom"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "selfclose": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "r": {
+     "a": null,
+     "b": null,
+     "c": null,
+     "d": {
+      "@attr": "v"
+     }
+    }
+   }
+  },
+  "cdata": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "script": "if (a < b && c > d) { x = \"]]>\"; }"
+   }
+  },
+  "bom": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "x": "bom"
+   }
+  },
+  "textattr": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "price": {
+     "@currency": "KRW",
+     "#text": "12000"
+    }
+   }
+  },
+  "emptydoc": {
+   "parse": {
+    "ok": true
+   },
+   "pretty": true,
+   "minified": true,
+   "xmltodict": {
+    "only": null
+   }
+  }
+ },
+ "bad": {
+  "mismatch": {
+   "ok": false,
+   "line": 1,
+   "msg": "Opening and ending tag mismatch: b line 1 and a, line 1, column 11"
+  },
+  "unclosed": {
+   "ok": false,
+   "line": 3,
+   "msg": "Opening and ending tag mismatch: b line 2 and a, line 3, column 5"
+  },
+  "tworoots": {
+   "ok": false,
+   "line": 1,
+   "msg": "Extra content at the end of the document, line 1, column 5"
+  },
+  "textafter": {
+   "ok": false,
+   "line": 1,
+   "msg": "Extra content at the end of the document, line 1, column 5"
+  },
+  "textbefore": {
+   "ok": false,
+   "line": 1,
+   "msg": "Start tag expected, '<' not found, line 1, column 1"
+  },
+  "unquoted": {
+   "ok": false,
+   "line": 1,
+   "msg": "AttValue: \" or ' expected, line 1, column 6"
+  },
+  "dupattr": {
+   "ok": false,
+   "line": 1,
+   "msg": "Attribute x redefined, line 1, column 15"
+  },
+  "bareamp": {
+   "ok": false,
+   "line": 1,
+   "msg": "xmlParseEntityRef: no name, line 1, column 10"
+  },
+  "ltinattr": {
+   "ok": false,
+   "line": 1,
+   "msg": "Unescaped '<' not allowed in attributes values, line 1, column 8"
+  },
+  "undefent": {
+   "ok": false,
+   "line": 1,
+   "msg": "Entity 'nbsp' not defined, line 1, column 10"
+  },
+  "dashcomment": {
+   "ok": false,
+   "line": 1,
+   "msg": "Double hyphen within comment: <!-- a , line 1, column 11"
+  },
+  "declnotfirst": {
+   "ok": false,
+   "line": 2,
+   "msg": "XML declaration allowed only at the start of the document, line 2, column 6"
+  },
+  "noroot": {
+   "ok": false,
+   "line": 1,
+   "msg": "Start tag expected, '<' not found, line 1, column 17"
+  },
+  "empty": {
+   "ok": false,
+   "line": 1,
+   "msg": "Document is empty, line 1, column 1"
+  },
+  "ctrlchar": {
+   "ok": false,
+   "line": 1,
+   "msg": "PCDATA invalid Char value 1, line 1, column 4"
+  },
+  "cdataend": {
+   "ok": false,
+   "line": 1,
+   "msg": "Sequence ']]>' not allowed in content, line 1, column 6"
+  },
+  "attrnospace": {
+   "ok": false,
+   "line": 1,
+   "msg": "attributes construct error, line 1, column 9"
+  },
+  "badname": {
+   "ok": false,
+   "line": 1,
+   "msg": "StartTag: invalid element name, line 1, column 2"
+  },
+  "unclosedcomment": {
+   "ok": false,
+   "line": 1,
+   "msg": "Comment not terminated, line 1, column 17"
+  },
+  "badcharref": {
+   "ok": false,
+   "line": 1,
+   "msg": "xmlParseCharRef: invalid xmlChar value 0, line 1, column 8"
+  }
+ },
+ "jsons": {
+  "order": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<order id=\"1\">\n  <item>\n    <name>a</name>\n    <qty>2</qty>\n  </item>\n  <item>\n    <name>b</name>\n    <qty>1</qty>\n  </item>\n  <note></note>\n  <paid>true</paid>\n</order>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<order id=\"1\"><item><name>a</name><qty>2</qty></item><item><name>b</name><qty>1</qty></item><note></note><paid>true</paid></order>",
+   "roundtrip": true
+  },
+  "textattr": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a x=\"1\">hi</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a x=\"1\">hi</a>",
+   "roundtrip": true
+  },
+  "textkids": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <b>\n    <c>deep</c>\n  </b>\nt</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><b><c>deep</c></b>t</a>",
+   "roundtrip": true
+  },
+  "special": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a q=\"&lt;&amp;&gt;\">&lt;&amp;&gt; \"quoted\"</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a q=\"&lt;&amp;&gt;\">&lt;&amp;&gt; \"quoted\"</a>",
+   "roundtrip": true
+  },
+  "emptystr": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a></a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a></a>",
+   "roundtrip": true
+  },
+  "emptyarr": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <c>x</c>\n</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><c>x</c></a>",
+   "roundtrip": true
+  },
+  "number": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <n>1.5</n>\n  <m>-3</m>\n  <z>0</z>\n</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><n>1.5</n><m>-3</m><z>0</z></a>",
+   "roundtrip": true
+  },
+  "korean": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<주문 번호=\"7\">\n  <품목>사과</품목>\n  <품목>배</품목>\n</주문>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<주문 번호=\"7\"><품목>사과</품목><품목>배</품목></주문>",
+   "roundtrip": true
+  },
+  "nested": {
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root>\n  <list>\n    <item k=\"1\"></item>\n    <item k=\"2\">two</item>\n  </list>\n</root>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root><list><item k=\"1\"></item><item k=\"2\">two</item></list></root>",
+   "roundtrip": true
+  }
+ },
+ "xpaths": [
+  {
+   "kind": "nodes",
+   "texts": [
+    "펜"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "X1",
+    "X2"
+   ]
+  },
+  {
+   "kind": "number",
+   "value": "2"
+  },
+  {
+   "kind": "number",
+   "value": "3"
+  },
+  {
+   "kind": "boolean",
+   "value": "true"
+  },
+  {
+   "kind": "string",
+   "value": "공책"
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "공책"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "spring-boot-starter-web",
+    "postgresql"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "org.postgresql"
+   ]
+  },
+  {
+   "kind": "number",
+   "value": "2"
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    " 가상 프로젝트 "
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "사과"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "서울시 가상구 예시로 1 / 2"
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "1"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "포장"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "ch.qos.logback.core.rolling.RollingFileAppender"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  },
+  {
+   "kind": "string",
+   "value": "x & \"y\" \nz"
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "type=\"text/xsl\" href=\"style.xsl\"",
+    "keep this"
+   ]
+  },
+  {
+   "kind": "nodes",
+   "texts": [
+    "Hello ",
+    ", again ",
+    "!"
+   ]
+  },
+  {
+   "kind": "string",
+   "value": "l6"
+  },
+  {
+   "kind": "number",
+   "value": "6"
+  }
+ ]
+}

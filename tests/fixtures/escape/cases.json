@@ -1,0 +1,484 @@
+{
+ "strings": [
+  "plain",
+  "it's",
+  "say \"hi\"",
+  "back\\slash \\n literal",
+  "tab\tnew\nline\rcr",
+  "\u0000nul\u0001\u001f",
+  "한글 문자열",
+  "😀 이모지 􏿿",
+  "$HOME `cmd` !bang",
+  "a.b*c+?(d)[e]{f}|^$/-<>=!",
+  "é   ",
+  ",comma,",
+  " lead and trail ",
+  "\u001a ctrl-z %_",
+  "\b\f\u000b",
+  "0123",
+  "",
+  "'''",
+  "\\'\\\"",
+  "\u00001"
+ ],
+ "escaped": [
+  {
+   "json": "\"plain\"",
+   "java": "\"plain\"",
+   "js": "'plain'",
+   "python": "'plain'",
+   "html": "plain",
+   "xml": "plain",
+   "sql": "'plain'",
+   "mysql": "'plain'",
+   "shell": "plain",
+   "regex-js": "plain",
+   "regex-java": "plain",
+   "csv": "plain",
+   "json-ascii": "\"plain\"",
+   "java-ascii": "\"plain\"",
+   "js-ascii": "'plain'",
+   "python-ascii": "'plain'"
+  },
+  {
+   "json": "\"it's\"",
+   "java": "\"it's\"",
+   "js": "'it\\'s'",
+   "python": "'it\\'s'",
+   "html": "it&#39;s",
+   "xml": "it&apos;s",
+   "sql": "'it''s'",
+   "mysql": "'it\\'s'",
+   "shell": "'it'\\''s'",
+   "regex-js": "it's",
+   "regex-java": "it's",
+   "csv": "it's",
+   "json-ascii": "\"it's\"",
+   "java-ascii": "\"it's\"",
+   "js-ascii": "'it\\'s'",
+   "python-ascii": "'it\\'s'"
+  },
+  {
+   "json": "\"say \\\"hi\\\"\"",
+   "java": "\"say \\\"hi\\\"\"",
+   "js": "'say \\\"hi\\\"'",
+   "python": "'say \"hi\"'",
+   "html": "say &quot;hi&quot;",
+   "xml": "say &quot;hi&quot;",
+   "sql": "'say \"hi\"'",
+   "mysql": "'say \\\"hi\\\"'",
+   "shell": "'say \"hi\"'",
+   "regex-js": "say \"hi\"",
+   "regex-java": "say \"hi\"",
+   "csv": "\"say \"\"hi\"\"\"",
+   "json-ascii": "\"say \\\"hi\\\"\"",
+   "java-ascii": "\"say \\\"hi\\\"\"",
+   "js-ascii": "'say \\\"hi\\\"'",
+   "python-ascii": "'say \"hi\"'"
+  },
+  {
+   "json": "\"back\\\\slash \\\\n literal\"",
+   "java": "\"back\\\\slash \\\\n literal\"",
+   "js": "'back\\\\slash \\\\n literal'",
+   "python": "'back\\\\slash \\\\n literal'",
+   "html": "back\\slash \\n literal",
+   "xml": "back\\slash \\n literal",
+   "sql": "'back\\slash \\n literal'",
+   "mysql": "'back\\\\slash \\\\n literal'",
+   "shell": "'back\\slash \\n literal'",
+   "regex-js": "back\\\\slash \\\\n literal",
+   "regex-java": "back\\\\slash \\\\n literal",
+   "csv": "back\\slash \\n literal",
+   "json-ascii": "\"back\\\\slash \\\\n literal\"",
+   "java-ascii": "\"back\\\\slash \\\\n literal\"",
+   "js-ascii": "'back\\\\slash \\\\n literal'",
+   "python-ascii": "'back\\\\slash \\\\n literal'"
+  },
+  {
+   "json": "\"tab\\tnew\\nline\\rcr\"",
+   "java": "\"tab\\tnew\\nline\\rcr\"",
+   "js": "'tab\\tnew\\nline\\rcr'",
+   "python": "'tab\\tnew\\nline\\rcr'",
+   "html": "tab\tnew\nline\rcr",
+   "xml": "tab&#9;new&#10;line&#13;cr",
+   "sql": "'tab\tnew\nline\rcr'",
+   "mysql": "'tab\tnew\\nline\\rcr'",
+   "shell": "'tab\tnew\nline\rcr'",
+   "regex-js": "tab\tnew\nline\rcr",
+   "regex-java": "tab\tnew\nline\rcr",
+   "csv": "\"tab\tnew\nline\rcr\"",
+   "json-ascii": "\"tab\\tnew\\nline\\rcr\"",
+   "java-ascii": "\"tab\\tnew\\nline\\rcr\"",
+   "js-ascii": "'tab\\tnew\\nline\\rcr'",
+   "python-ascii": "'tab\\tnew\\nline\\rcr'"
+  },
+  {
+   "json": "\"\\u0000nul\\u0001\\u001F\\u007F\\u0080\\u009F\"",
+   "java": "\"\\u0000nul\\u0001\\u001F\\u007F\\u0080\\u009F\"",
+   "js": "'\\x00nul\\x01\\x1F\\x7F\\x80\\x9F'",
+   "python": "'\\x00nul\\x01\\x1f\\x7f\\x80\\x9f'",
+   "html": "\u0000nul\u0001\u001f",
+   "xml": "\u0000nul\u0001\u001f",
+   "sql": "'\u0000nul\u0001\u001f'",
+   "mysql": "'\\0nul\u0001\u001f'",
+   "shell": "'\u0000nul\u0001\u001f'",
+   "regex-js": "\u0000nul\u0001\u001f",
+   "regex-java": "\u0000nul\u0001\u001f",
+   "csv": "\u0000nul\u0001\u001f",
+   "json-ascii": "\"\\u0000nul\\u0001\\u001F\\u007F\\u0080\\u009F\"",
+   "java-ascii": "\"\\u0000nul\\u0001\\u001F\\u007F\\u0080\\u009F\"",
+   "js-ascii": "'\\x00nul\\x01\\x1F\\x7F\\x80\\x9F'",
+   "python-ascii": "'\\x00nul\\x01\\x1f\\x7f\\x80\\x9f'"
+  },
+  {
+   "json": "\"한글 문자열\"",
+   "java": "\"한글 문자열\"",
+   "js": "'한글 문자열'",
+   "python": "'한글 문자열'",
+   "html": "한글 문자열",
+   "xml": "한글 문자열",
+   "sql": "'한글 문자열'",
+   "mysql": "'한글 문자열'",
+   "shell": "'한글 문자열'",
+   "regex-js": "한글 문자열",
+   "regex-java": "한글 문자열",
+   "csv": "한글 문자열",
+   "json-ascii": "\"\\uD55C\\uAE00 \\uBB38\\uC790\\uC5F4\"",
+   "java-ascii": "\"\\uD55C\\uAE00 \\uBB38\\uC790\\uC5F4\"",
+   "js-ascii": "'\\uD55C\\uAE00 \\uBB38\\uC790\\uC5F4'",
+   "python-ascii": "'\\ud55c\\uae00 \\ubb38\\uc790\\uc5f4'"
+  },
+  {
+   "json": "\"😀 이모지 􏿿\"",
+   "java": "\"😀 이모지 􏿿\"",
+   "js": "'😀 이모지 􏿿'",
+   "python": "'😀 이모지 􏿿'",
+   "html": "😀 이모지 􏿿",
+   "xml": "😀 이모지 􏿿",
+   "sql": "'😀 이모지 􏿿'",
+   "mysql": "'😀 이모지 􏿿'",
+   "shell": "'😀 이모지 􏿿'",
+   "regex-js": "😀 이모지 􏿿",
+   "regex-java": "😀 이모지 􏿿",
+   "csv": "😀 이모지 􏿿",
+   "json-ascii": "\"\\uD83D\\uDE00 \\uC774\\uBAA8\\uC9C0 \\uDBFF\\uDFFF\"",
+   "java-ascii": "\"\\uD83D\\uDE00 \\uC774\\uBAA8\\uC9C0 \\uDBFF\\uDFFF\"",
+   "js-ascii": "'\\uD83D\\uDE00 \\uC774\\uBAA8\\uC9C0 \\uDBFF\\uDFFF'",
+   "python-ascii": "'\\U0001f600 \\uc774\\ubaa8\\uc9c0 \\U0010ffff'"
+  },
+  {
+   "json": "\"$HOME `cmd` !bang\"",
+   "java": "\"$HOME `cmd` !bang\"",
+   "js": "'$HOME \\`cmd\\` !bang'",
+   "python": "'$HOME `cmd` !bang'",
+   "html": "$HOME `cmd` !bang",
+   "xml": "$HOME `cmd` !bang",
+   "sql": "'$HOME `cmd` !bang'",
+   "mysql": "'$HOME `cmd` !bang'",
+   "shell": "'$HOME `cmd` !bang'",
+   "regex-js": "\\$HOME `cmd` !bang",
+   "regex-java": "\\$HOME `cmd` \\!bang",
+   "csv": "$HOME `cmd` !bang",
+   "json-ascii": "\"$HOME `cmd` !bang\"",
+   "java-ascii": "\"$HOME `cmd` !bang\"",
+   "js-ascii": "'$HOME \\`cmd\\` !bang'",
+   "python-ascii": "'$HOME `cmd` !bang'"
+  },
+  {
+   "json": "\"a.b*c+?(d)[e]{f}|^$/-<>=!\"",
+   "java": "\"a.b*c+?(d)[e]{f}|^$/-<>=!\"",
+   "js": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "python": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "html": "a.b*c+?(d)[e]{f}|^$/-&lt;&gt;=!",
+   "xml": "a.b*c+?(d)[e]{f}|^$/-&lt;&gt;=!",
+   "sql": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "mysql": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "shell": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "regex-js": "a\\.b\\*c\\+\\?\\(d\\)\\[e\\]\\{f\\}\\|\\^\\$\\/-<>=!",
+   "regex-java": "a\\.b\\*c\\+\\?\\(d\\)\\[e\\]\\{f\\}\\|\\^\\$/\\-\\<\\>\\=\\!",
+   "csv": "a.b*c+?(d)[e]{f}|^$/-<>=!",
+   "json-ascii": "\"a.b*c+?(d)[e]{f}|^$/-<>=!\"",
+   "java-ascii": "\"a.b*c+?(d)[e]{f}|^$/-<>=!\"",
+   "js-ascii": "'a.b*c+?(d)[e]{f}|^$/-<>=!'",
+   "python-ascii": "'a.b*c+?(d)[e]{f}|^$/-<>=!'"
+  },
+  {
+   "json": "\"é\\u2028\\u2029 \"",
+   "java": "\"é\\u2028\\u2029 \"",
+   "js": "'é\\u2028\\u2029 '",
+   "python": "'é\\u2028\\u2029 '",
+   "html": "é   ",
+   "xml": "é   ",
+   "sql": "'é   '",
+   "mysql": "'é   '",
+   "shell": "'é   '",
+   "regex-js": "é   ",
+   "regex-java": "é   ",
+   "csv": "\"é   \"",
+   "json-ascii": "\"\\u00E9\\u2028\\u2029\\u00A0\"",
+   "java-ascii": "\"\\u00E9\\u2028\\u2029\\u00A0\"",
+   "js-ascii": "'\\xE9\\u2028\\u2029\\xA0'",
+   "python-ascii": "'\\xe9\\u2028\\u2029\\xa0'"
+  },
+  {
+   "json": "\",comma,\"",
+   "java": "\",comma,\"",
+   "js": "',comma,'",
+   "python": "',comma,'",
+   "html": ",comma,",
+   "xml": ",comma,",
+   "sql": "',comma,'",
+   "mysql": "',comma,'",
+   "shell": ",comma,",
+   "regex-js": ",comma,",
+   "regex-java": ",comma,",
+   "csv": "\",comma,\"",
+   "json-ascii": "\",comma,\"",
+   "java-ascii": "\",comma,\"",
+   "js-ascii": "',comma,'",
+   "python-ascii": "',comma,'"
+  },
+  {
+   "json": "\" lead and trail \"",
+   "java": "\" lead and trail \"",
+   "js": "' lead and trail '",
+   "python": "' lead and trail '",
+   "html": " lead and trail ",
+   "xml": " lead and trail ",
+   "sql": "' lead and trail '",
+   "mysql": "' lead and trail '",
+   "shell": "' lead and trail '",
+   "regex-js": " lead and trail ",
+   "regex-java": " lead and trail ",
+   "csv": "\" lead and trail \"",
+   "json-ascii": "\" lead and trail \"",
+   "java-ascii": "\" lead and trail \"",
+   "js-ascii": "' lead and trail '",
+   "python-ascii": "' lead and trail '"
+  },
+  {
+   "json": "\"\\u001A ctrl-z %_\"",
+   "java": "\"\\u001A ctrl-z %_\"",
+   "js": "'\\x1A ctrl-z %_'",
+   "python": "'\\x1a ctrl-z %_'",
+   "html": "\u001a ctrl-z %_",
+   "xml": "\u001a ctrl-z %_",
+   "sql": "'\u001a ctrl-z %_'",
+   "mysql": "'\\Z ctrl-z %_'",
+   "shell": "'\u001a ctrl-z %_'",
+   "regex-js": "\u001a ctrl-z %_",
+   "regex-java": "\u001a ctrl\\-z %_",
+   "csv": "\u001a ctrl-z %_",
+   "json-ascii": "\"\\u001A ctrl-z %_\"",
+   "java-ascii": "\"\\u001A ctrl-z %_\"",
+   "js-ascii": "'\\x1A ctrl-z %_'",
+   "python-ascii": "'\\x1a ctrl-z %_'"
+  },
+  {
+   "json": "\"\\b\\f\\u000B\"",
+   "java": "\"\\b\\f\\u000B\"",
+   "js": "'\\b\\f\\v'",
+   "python": "'\\x08\\x0c\\x0b'",
+   "html": "\b\f\u000b",
+   "xml": "\b\f\u000b",
+   "sql": "'\b\f\u000b'",
+   "mysql": "'\b\f\u000b'",
+   "shell": "'\b\f\u000b'",
+   "regex-js": "\b\f\u000b",
+   "regex-java": "\b\f\u000b",
+   "csv": "\"\b\f\u000b\"",
+   "json-ascii": "\"\\b\\f\\u000B\"",
+   "java-ascii": "\"\\b\\f\\u000B\"",
+   "js-ascii": "'\\b\\f\\v'",
+   "python-ascii": "'\\x08\\x0c\\x0b'"
+  },
+  {
+   "json": "\"0123\"",
+   "java": "\"0123\"",
+   "js": "'0123'",
+   "python": "'0123'",
+   "html": "0123",
+   "xml": "0123",
+   "sql": "'0123'",
+   "mysql": "'0123'",
+   "shell": "0123",
+   "regex-js": "0123",
+   "regex-java": "0123",
+   "csv": "0123",
+   "json-ascii": "\"0123\"",
+   "java-ascii": "\"0123\"",
+   "js-ascii": "'0123'",
+   "python-ascii": "'0123'"
+  },
+  {
+   "json": "\"\"",
+   "java": "\"\"",
+   "js": "''",
+   "python": "''",
+   "html": "",
+   "xml": "",
+   "sql": "''",
+   "mysql": "''",
+   "shell": "''",
+   "regex-js": "",
+   "regex-java": "",
+   "csv": "",
+   "json-ascii": "\"\"",
+   "java-ascii": "\"\"",
+   "js-ascii": "''",
+   "python-ascii": "''"
+  },
+  {
+   "json": "\"'''\"",
+   "java": "\"'''\"",
+   "js": "'\\'\\'\\''",
+   "python": "'\\'\\'\\''",
+   "html": "&#39;&#39;&#39;",
+   "xml": "&apos;&apos;&apos;",
+   "sql": "''''''''",
+   "mysql": "'\\'\\'\\''",
+   "shell": "''\\'''\\'''\\'''",
+   "regex-js": "'''",
+   "regex-java": "'''",
+   "csv": "'''",
+   "json-ascii": "\"'''\"",
+   "java-ascii": "\"'''\"",
+   "js-ascii": "'\\'\\'\\''",
+   "python-ascii": "'\\'\\'\\''"
+  },
+  {
+   "json": "\"\\\\'\\\\\\\"\"",
+   "java": "\"\\\\'\\\\\\\"\"",
+   "js": "'\\\\\\'\\\\\\\"'",
+   "python": "'\\\\\\'\\\\\"'",
+   "html": "\\&#39;\\&quot;",
+   "xml": "\\&apos;\\&quot;",
+   "sql": "'\\''\\\"'",
+   "mysql": "'\\\\\\'\\\\\\\"'",
+   "shell": "'\\'\\''\\\"'",
+   "regex-js": "\\\\'\\\\\"",
+   "regex-java": "\\\\'\\\\\"",
+   "csv": "\"\\'\\\"\"\"",
+   "json-ascii": "\"\\\\'\\\\\\\"\"",
+   "java-ascii": "\"\\\\'\\\\\\\"\"",
+   "js-ascii": "'\\\\\\'\\\\\\\"'",
+   "python-ascii": "'\\\\\\'\\\\\"'"
+  },
+  {
+   "json": "\"\\u00001\"",
+   "java": "\"\\u00001\"",
+   "js": "'\\x001'",
+   "python": "'\\x001'",
+   "html": "\u00001",
+   "xml": "\u00001",
+   "sql": "'\u00001'",
+   "mysql": "'\\01'",
+   "shell": "'\u00001'",
+   "regex-js": "\u00001",
+   "regex-java": "\u00001",
+   "csv": "\u00001",
+   "json-ascii": "\"\\u00001\"",
+   "java-ascii": "\"\\u00001\"",
+   "js-ascii": "'\\x001'",
+   "python-ascii": "'\\x001'"
+  }
+ ],
+ "literals": {
+  "java": [
+   {
+    "src": "\\uuuu0041\\101\\7\\s\\0",
+    "ours": "AA\u0007 \u0000"
+   },
+   {
+    "src": "\\t\\b\\n\\r\\f\\'\\\"\\\\",
+    "ours": "\t\b\n\r\f'\"\\"
+   },
+   {
+    "src": "\\377\\400\\1234",
+    "ours": "ÿ 0S4"
+   },
+   {
+    "src": "\\uD83D\\uDE00 \\uAC00",
+    "ours": "😀 가"
+   }
+  ],
+  "python": [
+   {
+    "src": "\\x41\\u00e9\\U0001F600",
+    "ours": "Aé😀"
+   },
+   {
+    "src": "\\101\\7\\0\\a\\v",
+    "ours": "A\u0007\u0000\u0007\u000b"
+   },
+   {
+    "src": "\\q \\d stays",
+    "ours": "\\q \\d stays"
+   },
+   {
+    "src": "\\'\\\"\\\\\\n",
+    "ours": "'\"\\\n"
+   }
+  ],
+  "js": [
+   {
+    "src": "\\x41\\u00e9\\u{1F600}",
+    "ours": "Aé😀"
+   },
+   {
+    "src": "\\0\\v\\q\\'",
+    "ours": "\u0000\u000bq'"
+   },
+   {
+    "src": "\\uD83D\\uDE00",
+    "ours": "😀"
+   },
+   {
+    "src": "a\\\nb",
+    "ours": "ab"
+   }
+  ],
+  "json": [
+   {
+    "src": "\\u00e9\\/\\b\\f",
+    "ours": "é/\b\f"
+   },
+   {
+    "src": "\\uD83D\\uDE00\\\\\\\"",
+    "ours": "😀\\\""
+   }
+  ],
+  "html": [
+   {
+    "src": "&lt;b&gt; &amp;amp; &nbsp;x&copy;&#169;&#xA9;&#X41;",
+    "ours": "<b> &amp;  x©©©A"
+   },
+   {
+    "src": "&#128;&#150;&#0;&#xD800;&#1114112;",
+    "ours": "€–���"
+   },
+   {
+    "src": "&unknownent; &hellip;&mdash;&rarr;",
+    "ours": "&unknownent; …—→"
+   }
+  ],
+  "shell": [
+   {
+    "src": "'it'\\''s'",
+    "ours": "it's"
+   },
+   {
+    "src": "\"a \\$b \\\\ \\\"c\\\" 'd'\"",
+    "ours": "a $b \\ \"c\" 'd'"
+   },
+   {
+    "src": "plain\\ word",
+    "ours": "plain word"
+   },
+   {
+    "src": "'a'\"b\"c",
+    "ours": "abc"
+   }
+  ]
+ }
+}

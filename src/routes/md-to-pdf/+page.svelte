@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { untrack } from 'svelte';
 	import { browser } from '$app/env';
@@ -11,6 +12,7 @@
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
 	import { saveFile } from '#lib/download.js';
+	import { standaloneHtml } from '#lib/md-html.js';
 	import { IMAGE_EXT, MD_EXT, dirOf, imagesSettled, isDirect, resolveImage, rewriteImages, toDataUrl, type ImageReport } from '#lib/md-images.js';
 
 	const SAMPLE = `# 문서 제목
@@ -189,9 +191,11 @@ flowchart LR
 		win.print();
 	}
 
-	async function downloadHtml() {
+	let htmlToc = $state(true);
+	let htmlNote = $state('');
+	/** 내보낼 본문: iframe 본문(mermaid 는 SVG 로 그려짐)에 올린 그림을 data: 로 */
+	async function exportBody() {
 		await pending;
-		const title = filename.replace(/[<>&]/g, '');
 		// iframe 본문에는 mermaid가 SVG로 그려져 있다
 		const live = frame?.contentDocument?.body;
 		let body = html;
@@ -205,8 +209,24 @@ flowchart LR
 			}
 			body = copy.innerHTML;
 		}
-		const doc = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${title}</title><style>${css}</style></head><body>${body}</body></html>`;
-		saveFile(doc, `${filename || 'document'}.html`, 'text/html');
+		return body;
+	}
+	async function downloadHtml() {
+		const doc = standaloneHtml({ title: filename, css, body: await exportBody(), toc: htmlToc });
+		saveFile(doc, `${filename.trim() || 'document'}.html`, 'text/html;charset=utf-8');
+	}
+	/** 블로그·위키·메일에 붙일 본문: 서식(text/html)과 글자(text/plain)를 함께 */
+	async function copyHtml() {
+		const body = await exportBody();
+		try {
+			if (typeof ClipboardItem === 'undefined') throw new Error('no ClipboardItem');
+			const text = frame?.contentDocument?.body.innerText ?? source;
+			await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([body], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+			htmlNote = '본문을 서식째 복사했습니다';
+		} catch {
+			await navigator.clipboard.writeText(body);
+			htmlNote = '본문 HTML 코드를 복사했습니다';
+		}
 	}
 
 	// ── DOCX 저장 (#lib/md-docx.ts): 누를 때만 docx 라이브러리를 불러온다 ──
@@ -286,14 +306,11 @@ flowchart LR
 	let tab = $state<Tab>('doc');
 	let mermaidCode = $state(EXAMPLES[0].code);
 	onMount(() => {
-		if (new URLSearchParams(location.search).get('tab') === 'mermaid') tab = 'mermaid';
+		tab = tabFromUrl<Tab>(['doc', 'mermaid']) ?? tab;
 	});
 	function setTab(t: Tab) {
 		tab = t;
-		const u = new URL(location.href);
-		if (t !== 'doc') u.searchParams.set('tab', t);
-		else u.searchParams.delete('tab');
-		history.replaceState(history.state, '', u);
+		writeTabUrl(t, 'doc');
 	}
 	/** 편집기에서 만든 다이어그램을 문서 끝에 붙이고 문서 탭으로 */
 	function insertBlock(block: string) {
@@ -362,7 +379,9 @@ flowchart LR
 			{:else if diagramStatus.total}
 				<span class="badge badge-ghost badge-sm mermaid-status">다이어그램 {diagramStatus.total}개</span>
 			{/if}
+			<label class="label text-sm" title="HTML 저장 때 제목(h1~h3)으로 목차를 붙입니다"><input type="checkbox" class="checkbox checkbox-xs" bind:checked={htmlToc} /> 목차</label>
 			<button class="btn btn-sm" onclick={downloadHtml}>HTML 저장</button>
+			<button class="btn btn-sm" onclick={copyHtml} title="블로그·위키·메일에 붙여 넣을 본문">본문 복사</button>
 			<button class="btn btn-sm" onclick={downloadDocx} disabled={docxBusy}>
 				{#if docxBusy}<span class="loading loading-spinner loading-xs"></span>{/if}DOCX 저장
 			</button>
@@ -403,6 +422,7 @@ flowchart LR
 			{/if}
 			{#if note}<span class="text-base-content/70">{note}</span>{/if}
 			{#if docxNote}<span class="text-base-content/70 docx-note">{docxNote}</span>{/if}
+			{#if htmlNote}<span class="text-base-content/70 html-note" role="status">{htmlNote}</span>{/if}
 		</div>
 		<p class="text-base-content/70 text-xs">
 			인쇄 대화상자에 날짜·URL 머리글이 보이면 (Firefox, 구버전 브라우저) 「머리글과 바닥글」 옵션을 꺼주세요.

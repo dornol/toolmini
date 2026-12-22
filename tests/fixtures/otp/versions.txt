@@ -1,0 +1,2 @@
+oathtool (OATH Toolkit) 2.6.12
+pyotp 2.9.0

@@ -1,0 +1,685 @@
+{
+ "docs": {
+  "pom": {
+   "src": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- 가상 프로젝트 -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n<modelVersion>4.0.0</modelVersion><groupId>com.example</groupId>\n    <artifactId>shop-api</artifactId>\n  <dependencies>\n      <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>\n      <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency>\n  </dependencies>\n</project>",
+   "pretty": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- 가상 프로젝트 -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <groupId>com.example</groupId>\n  <artifactId>shop-api</artifactId>\n  <dependencies>\n    <dependency>\n      <groupId>org.springframework.boot</groupId>\n      <artifactId>spring-boot-starter-web</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>org.postgresql</groupId>\n      <artifactId>postgresql</artifactId>\n      <scope>runtime</scope>\n    </dependency>\n  </dependencies>\n</project>\n",
+   "minified": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!-- 가상 프로젝트 --><project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\"><modelVersion>4.0.0</modelVersion><groupId>com.example</groupId><artifactId>shop-api</artifactId><dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency><dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><scope>runtime</scope></dependency></dependencies></project>",
+   "json": {
+    "project": {
+     "@xmlns": "http://maven.apache.org/POM/4.0.0",
+     "@xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+     "@xsi:schemaLocation": "http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd",
+     "modelVersion": "4.0.0",
+     "groupId": "com.example",
+     "artifactId": "shop-api",
+     "dependencies": {
+      "dependency": [
+       {
+        "groupId": "org.springframework.boot",
+        "artifactId": "spring-boot-starter-web"
+       },
+       {
+        "groupId": "org.postgresql",
+        "artifactId": "postgresql",
+        "scope": "runtime"
+       }
+      ]
+     }
+    }
+   }
+  },
+  "soap": {
+   "src": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:m=\"urn:example:orders\"><soap:Header/><soap:Body><m:GetOrderResponse><m:Order id=\"A-100\" status=\"PAID\"><m:Item sku=\"X1\" qty=\"2\">펜</m:Item><m:Item sku=\"X2\" qty=\"1\">공책</m:Item></m:Order></m:GetOrderResponse></soap:Body></soap:Envelope>",
+   "pretty": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:m=\"urn:example:orders\">\n  <soap:Header/>\n  <soap:Body>\n    <m:GetOrderResponse>\n      <m:Order id=\"A-100\" status=\"PAID\">\n        <m:Item sku=\"X1\" qty=\"2\">펜</m:Item>\n        <m:Item sku=\"X2\" qty=\"1\">공책</m:Item>\n      </m:Order>\n    </m:GetOrderResponse>\n  </soap:Body>\n</soap:Envelope>\n",
+   "minified": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:m=\"urn:example:orders\"><soap:Header/><soap:Body><m:GetOrderResponse><m:Order id=\"A-100\" status=\"PAID\"><m:Item sku=\"X1\" qty=\"2\">펜</m:Item><m:Item sku=\"X2\" qty=\"1\">공책</m:Item></m:Order></m:GetOrderResponse></soap:Body></soap:Envelope>",
+   "json": {
+    "soap:Envelope": {
+     "@xmlns:soap": "http://schemas.xmlsoap.org/soap/envelope/",
+     "@xmlns:m": "urn:example:orders",
+     "soap:Header": null,
+     "soap:Body": {
+      "m:GetOrderResponse": {
+       "m:Order": {
+        "@id": "A-100",
+        "@status": "PAID",
+        "m:Item": [
+         {
+          "@sku": "X1",
+          "@qty": "2",
+          "#text": "펜"
+         },
+         {
+          "@sku": "X2",
+          "@qty": "1",
+          "#text": "공책"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "logback": {
+   "src": "<configuration scan=\"true\">\n  <appender name=\"FILE\" class=\"ch.qos.logback.core.rolling.RollingFileAppender\">\n    <file>logs/app.log</file>\n    <encoder><pattern><![CDATA[%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n]]></pattern></encoder>\n  </appender>\n  <root level=\"INFO\"><appender-ref ref=\"FILE\"/></root>\n</configuration>",
+   "pretty": "<configuration scan=\"true\">\n  <appender name=\"FILE\" class=\"ch.qos.logback.core.rolling.RollingFileAppender\">\n    <file>logs/app.log</file>\n    <encoder>\n      <pattern><![CDATA[%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n]]></pattern>\n    </encoder>\n  </appender>\n  <root level=\"INFO\">\n    <appender-ref ref=\"FILE\"/>\n  </root>\n</configuration>\n",
+   "minified": "<configuration scan=\"true\"><appender name=\"FILE\" class=\"ch.qos.logback.core.rolling.RollingFileAppender\"><file>logs/app.log</file><encoder><pattern><![CDATA[%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n]]></pattern></encoder></appender><root level=\"INFO\"><appender-ref ref=\"FILE\"/></root></configuration>",
+   "json": {
+    "configuration": {
+     "@scan": "true",
+     "appender": {
+      "@name": "FILE",
+      "@class": "ch.qos.logback.core.rolling.RollingFileAppender",
+      "file": "logs/app.log",
+      "encoder": {
+       "pattern": "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+      }
+     },
+     "root": {
+      "@level": "INFO",
+      "appender-ref": {
+       "@ref": "FILE"
+      }
+     }
+    }
+   }
+  },
+  "mixed": {
+   "src": "<p>Hello <b>world</b>, again <i>x</i>!</p>",
+   "pretty": "<p>Hello <b>world</b>, again <i>x</i>!</p>\n",
+   "minified": "<p>Hello <b>world</b>, again <i>x</i>!</p>",
+   "json": {
+    "p": {
+     "b": "world",
+     "i": "x",
+     "#text": "Hello , again !"
+    }
+   }
+  },
+  "entities": {
+   "src": "<a t=\"x &amp; &quot;y&quot; &#10;z\" u='it&apos;s'>&lt;tag&gt; &#xAC00; &#65; &gt; done</a>",
+   "pretty": "<a t=\"x &amp; &quot;y&quot; &#10;z\" u=\"it's\">&lt;tag&gt; 가 A &gt; done</a>\n",
+   "minified": "<a t=\"x &amp; &quot;y&quot; &#10;z\" u=\"it's\">&lt;tag&gt; 가 A &gt; done</a>",
+   "json": {
+    "a": {
+     "@t": "x & \"y\" \nz",
+     "@u": "it's",
+     "#text": "<tag> 가 A > done"
+    }
+   }
+  },
+  "repeat": {
+   "src": "<orders><order id=\"1\"/><order id=\"2\"><note/></order><order id=\"3\"><note>급함</note><note>포장</note></order><empty></empty></orders>",
+   "pretty": "<orders>\n  <order id=\"1\"/>\n  <order id=\"2\">\n    <note/>\n  </order>\n  <order id=\"3\">\n    <note>급함</note>\n    <note>포장</note>\n  </order>\n  <empty/>\n</orders>\n",
+   "minified": "<orders><order id=\"1\"/><order id=\"2\"><note/></order><order id=\"3\"><note>급함</note><note>포장</note></order><empty/></orders>",
+   "json": {
+    "orders": {
+     "order": [
+      {
+       "@id": "1"
+      },
+      {
+       "@id": "2",
+       "note": null
+      },
+      {
+       "@id": "3",
+       "note": [
+        "급함",
+        "포장"
+       ]
+      }
+     ],
+     "empty": null
+    }
+   }
+  },
+  "doctype": {
+   "src": "<?xml version=\"1.0\"?>\n<!DOCTYPE r [\n  <!ENTITY co \"Example Company\">\n  <!ELEMENT r (#PCDATA)>\n]>\n<r>&co; &amp; friends</r>",
+   "pretty": "<?xml version=\"1.0\"?>\n<!DOCTYPE r [\n  <!ENTITY co \"Example Company\">\n  <!ELEMENT r (#PCDATA)>\n]>\n<r>&co; &amp; friends</r>\n",
+   "minified": "<?xml version=\"1.0\"?><!DOCTYPE r [\n  <!ENTITY co \"Example Company\">\n  <!ELEMENT r (#PCDATA)>\n]><r>&co; &amp; friends</r>",
+   "json": {
+    "r": "&co; & friends"
+   }
+  },
+  "pi": {
+   "src": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<?xml-stylesheet type=\"text/xsl\" href=\"style.xsl\"?>\n<!-- before -->\n<root><?app keep this?><child>1</child><!-- inside --></root>\n<!-- after -->",
+   "pretty": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<?xml-stylesheet type=\"text/xsl\" href=\"style.xsl\"?>\n<!-- before -->\n<root>\n  <?app keep this?>\n  <child>1</child>\n  <!-- inside -->\n</root>\n<!-- after -->\n",
+   "minified": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><?xml-stylesheet type=\"text/xsl\" href=\"style.xsl\"?><!-- before --><root><?app keep this?><child>1</child><!-- inside --></root><!-- after -->",
+   "json": {
+    "root": {
+     "child": "1"
+    }
+   }
+  },
+  "korean": {
+   "src": "<주문 번호=\"2026-001\"><품목 수량=\"3\">사과</품목><품목 수량=\"1\">배</품목><배송지>서울시 가상구 예시로 1</배송지></주문>",
+   "pretty": "<주문 번호=\"2026-001\">\n  <품목 수량=\"3\">사과</품목>\n  <품목 수량=\"1\">배</품목>\n  <배송지>서울시 가상구 예시로 1</배송지>\n</주문>\n",
+   "minified": "<주문 번호=\"2026-001\"><품목 수량=\"3\">사과</품목><품목 수량=\"1\">배</품목><배송지>서울시 가상구 예시로 1</배송지></주문>",
+   "json": {
+    "주문": {
+     "@번호": "2026-001",
+     "품목": [
+      {
+       "@수량": "3",
+       "#text": "사과"
+      },
+      {
+       "@수량": "1",
+       "#text": "배"
+      }
+     ],
+     "배송지": "서울시 가상구 예시로 1"
+    }
+   }
+  },
+  "pre": {
+   "src": "<doc><pre>  first line\n  second line  </pre><code>a  b</code></doc>",
+   "pretty": "<doc>\n  <pre>  first line\n  second line  </pre>\n  <code>a  b</code>\n</doc>\n",
+   "minified": "<doc><pre>  first line\n  second line  </pre><code>a  b</code></doc>",
+   "json": {
+    "doc": {
+     "pre": "first line\n  second line",
+     "code": "a  b"
+    }
+   }
+  },
+  "crlf": {
+   "src": "<a>\r\n  <b>x</b>\r\n  <c>y\r\nz</c>\r\n</a>\r\n",
+   "pretty": "<a>\n  <b>x</b>\n  <c>y\nz</c>\n</a>\n",
+   "minified": "<a><b>x</b><c>y\nz</c></a>",
+   "json": {
+    "a": {
+     "b": "x",
+     "c": "y\nz"
+    }
+   }
+  },
+  "attrws": {
+   "src": "<a x=\"one\ntwo\tthree\" y=\"  spaced  \"/>",
+   "pretty": "<a x=\"one two three\" y=\"  spaced  \"/>\n",
+   "minified": "<a x=\"one two three\" y=\"  spaced  \"/>",
+   "json": {
+    "a": {
+     "@x": "one two three",
+     "@y": "  spaced  "
+    }
+   }
+  },
+  "deep": {
+   "src": "<l1><l2><l3><l4><l5><l6>bottom</l6></l5></l4></l3></l2></l1>",
+   "pretty": "<l1>\n  <l2>\n    <l3>\n      <l4>\n        <l5>\n          <l6>bottom</l6>\n        </l5>\n      </l4>\n    </l3>\n  </l2>\n</l1>\n",
+   "minified": "<l1><l2><l3><l4><l5><l6>bottom</l6></l5></l4></l3></l2></l1>",
+   "json": {
+    "l1": {
+     "l2": {
+      "l3": {
+       "l4": {
+        "l5": {
+         "l6": "bottom"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "selfclose": {
+   "src": "<r><a/><b></b><c>  </c><d attr=\"v\"></d></r>",
+   "pretty": "<r>\n  <a/>\n  <b/>\n  <c>  </c>\n  <d attr=\"v\"/>\n</r>\n",
+   "minified": "<r><a/><b/><c>  </c><d attr=\"v\"/></r>",
+   "json": {
+    "r": {
+     "a": null,
+     "b": null,
+     "c": null,
+     "d": {
+      "@attr": "v"
+     }
+    }
+   }
+  },
+  "cdata": {
+   "src": "<script><![CDATA[if (a < b && c > d) { x = \"]]]]><![CDATA[>\"; }]]></script>",
+   "pretty": "<script><![CDATA[if (a < b && c > d) { x = \"]]]]><![CDATA[>\"; }]]></script>\n",
+   "minified": "<script><![CDATA[if (a < b && c > d) { x = \"]]]]><![CDATA[>\"; }]]></script>",
+   "json": {
+    "script": "if (a < b && c > d) { x = \"]]>\"; }"
+   }
+  },
+  "bom": {
+   "src": "﻿<?xml version=\"1.0\" encoding=\"UTF-8\"?><x>bom</x>",
+   "pretty": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<x>bom</x>\n",
+   "minified": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><x>bom</x>",
+   "json": {
+    "x": "bom"
+   }
+  },
+  "textattr": {
+   "src": "<price currency=\"KRW\">12000</price>",
+   "pretty": "<price currency=\"KRW\">12000</price>\n",
+   "minified": "<price currency=\"KRW\">12000</price>",
+   "json": {
+    "price": {
+     "@currency": "KRW",
+     "#text": "12000"
+    }
+   }
+  },
+  "emptydoc": {
+   "src": "<only/>",
+   "pretty": "<only/>\n",
+   "minified": "<only/>",
+   "json": {
+    "only": null
+   }
+  }
+ },
+ "xpaths": [
+  {
+   "doc": "soap",
+   "expr": "//m:Item[@qty > 1]",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "//m:Item/@sku",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "count(//m:Item)",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "sum(//m:Item/@qty)",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "//m:Order/@status = 'PAID'",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "string(//m:Item[2])",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "soap",
+   "expr": "//soap:Body/*/m:Order/m:Item[last()]/text()",
+   "ns": {
+    "soap": "http://schemas.xmlsoap.org/soap/envelope/",
+    "m": "urn:example:orders"
+   }
+  },
+  {
+   "doc": "pom",
+   "expr": "//d:dependency/d:artifactId",
+   "ns": {
+    "d": "http://maven.apache.org/POM/4.0.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+   }
+  },
+  {
+   "doc": "pom",
+   "expr": "//d:dependency[d:scope='runtime']/d:groupId/text()",
+   "ns": {
+    "d": "http://maven.apache.org/POM/4.0.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+   }
+  },
+  {
+   "doc": "pom",
+   "expr": "count(//d:dependency)",
+   "ns": {
+    "d": "http://maven.apache.org/POM/4.0.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+   }
+  },
+  {
+   "doc": "pom",
+   "expr": "//@xsi:schemaLocation",
+   "ns": {
+    "d": "http://maven.apache.org/POM/4.0.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+   }
+  },
+  {
+   "doc": "pom",
+   "expr": "//comment()",
+   "ns": {
+    "d": "http://maven.apache.org/POM/4.0.0",
+    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
+   }
+  },
+  {
+   "doc": "korean",
+   "expr": "//품목[@수량 >= 2]",
+   "ns": {}
+  },
+  {
+   "doc": "korean",
+   "expr": "concat(//배송지, ' / ', count(//품목))",
+   "ns": {}
+  },
+  {
+   "doc": "repeat",
+   "expr": "//order[not(*)]/@id",
+   "ns": {}
+  },
+  {
+   "doc": "repeat",
+   "expr": "//note[contains(., '포')]",
+   "ns": {}
+  },
+  {
+   "doc": "logback",
+   "expr": "//appender/@class",
+   "ns": {}
+  },
+  {
+   "doc": "logback",
+   "expr": "normalize-space(//pattern)",
+   "ns": {}
+  },
+  {
+   "doc": "entities",
+   "expr": "string(/a/@t)",
+   "ns": {}
+  },
+  {
+   "doc": "pi",
+   "expr": "//processing-instruction()",
+   "ns": {}
+  },
+  {
+   "doc": "mixed",
+   "expr": "//p/text()",
+   "ns": {}
+  },
+  {
+   "doc": "deep",
+   "expr": "name(//*[not(*)])",
+   "ns": {}
+  },
+  {
+   "doc": "deep",
+   "expr": "count(//*)",
+   "ns": {}
+  }
+ ],
+ "bad": {
+  "mismatch": {
+   "src": "<a><b></a></b>",
+   "error": "1줄 7칸: 닫는 태그 </a> 가 여는 태그 <b>(1줄)와 맞지 않습니다",
+   "line": 1,
+   "col": 7
+  },
+  "unclosed": {
+   "src": "<a>\n  <b>text\n</a>",
+   "error": "3줄 1칸: 닫는 태그 </a> 가 여는 태그 <b>(2줄)와 맞지 않습니다",
+   "line": 3,
+   "col": 1
+  },
+  "tworoots": {
+   "src": "<a/><b/>",
+   "error": "1줄 5칸: 뿌리 요소는 하나여야 합니다",
+   "line": 1,
+   "col": 5
+  },
+  "textafter": {
+   "src": "<a/>tail",
+   "error": "1줄 5칸: 뿌리 요소 뒤에 글이 있습니다",
+   "line": 1,
+   "col": 5
+  },
+  "textbefore": {
+   "src": "lead<a/>",
+   "error": "1줄 1칸: 뿌리 요소 밖에 글이 있습니다",
+   "line": 1,
+   "col": 1
+  },
+  "unquoted": {
+   "src": "<a x=1/>",
+   "error": "1줄 6칸: 속성 x 의 값은 따옴표로 감싸야 합니다",
+   "line": 1,
+   "col": 6
+  },
+  "dupattr": {
+   "src": "<a x=\"1\" x=\"2\"/>",
+   "error": "1줄 10칸: 속성 x 이 두 번 있습니다",
+   "line": 1,
+   "col": 10
+  },
+  "bareamp": {
+   "src": "<a>fish & chips</a>",
+   "error": "1줄 9칸: & 는 &amp; 로 쓰거나 &이름; · &#숫자; 꼴이어야 합니다",
+   "line": 1,
+   "col": 9
+  },
+  "ltinattr": {
+   "src": "<a x=\"a<b\"/>",
+   "error": "1줄 8칸: 속성 값 안에 < 는 &lt; 로 써야 합니다",
+   "line": 1,
+   "col": 8
+  },
+  "undefent": {
+   "src": "<a>&nbsp;</a>",
+   "error": "1줄 4칸: 정의하지 않은 엔티티 &nbsp;",
+   "line": 1,
+   "col": 4
+  },
+  "dashcomment": {
+   "src": "<a><!-- a -- b --></a>",
+   "error": "1줄 11칸: 주석 안에 -- 를 쓸 수 없습니다",
+   "line": 1,
+   "col": 11
+  },
+  "declnotfirst": {
+   "src": "\n<?xml version=\"1.0\"?><a/>",
+   "error": "2줄 1칸: <?xml ...?> 선언 앞에 아무것도 (공백도) 올 수 없습니다",
+   "line": 2,
+   "col": 1
+  },
+  "noroot": {
+   "src": "<!-- nothing -->",
+   "error": "1줄 17칸: 뿌리 요소가 없습니다",
+   "line": 1,
+   "col": 17
+  },
+  "empty": {
+   "src": "",
+   "error": "1줄 1칸: 뿌리 요소가 없습니다",
+   "line": 1,
+   "col": 1
+  },
+  "ctrlchar": {
+   "src": "<a>\u0001</a>",
+   "error": "1줄 4칸: XML 에 쓸 수 없는 문자 U+0001",
+   "line": 1,
+   "col": 4
+  },
+  "cdataend": {
+   "src": "<a>x ]]> y</a>",
+   "error": "1줄 6칸: 글 안에 ]]> 는 ]]&gt; 로 써야 합니다",
+   "line": 1,
+   "col": 6
+  },
+  "attrnospace": {
+   "src": "<a b=\"1\"c=\"2\"/>",
+   "error": "1줄 9칸: 속성 앞에는 공백이 있어야 합니다",
+   "line": 1,
+   "col": 9
+  },
+  "badname": {
+   "src": "<1a/>",
+   "error": "1줄 2칸: 요소 이름이 와야 할 자리에 \"1\"",
+   "line": 1,
+   "col": 2
+  },
+  "unclosedcomment": {
+   "src": "<a><!-- oops</a>",
+   "error": "1줄 8칸: 주석 이 끝나지 않았습니다 (--> 없음)",
+   "line": 1,
+   "col": 8
+  },
+  "badcharref": {
+   "src": "<a>&#0;</a>",
+   "error": "1줄 4칸: 문자 참조 &#0; 는 XML 에 쓸 수 없는 문자",
+   "line": 1,
+   "col": 4
+  }
+ },
+ "jsons": {
+  "order": {
+   "value": {
+    "order": {
+     "@id": "1",
+     "item": [
+      {
+       "name": "a",
+       "qty": 2
+      },
+      {
+       "name": "b",
+       "qty": 1
+      }
+     ],
+     "note": null,
+     "paid": true
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<order id=\"1\">\n  <item>\n    <name>a</name>\n    <qty>2</qty>\n  </item>\n  <item>\n    <name>b</name>\n    <qty>1</qty>\n  </item>\n  <note></note>\n  <paid>true</paid>\n</order>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<order id=\"1\"><item><name>a</name><qty>2</qty></item><item><name>b</name><qty>1</qty></item><note></note><paid>true</paid></order>"
+  },
+  "textattr": {
+   "value": {
+    "a": {
+     "@x": "1",
+     "#text": "hi"
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a x=\"1\">hi</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a x=\"1\">hi</a>"
+  },
+  "textkids": {
+   "value": {
+    "a": {
+     "b": {
+      "c": "deep"
+     },
+     "#text": "t"
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <b>\n    <c>deep</c>\n  </b>\nt</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><b><c>deep</c></b>t</a>"
+  },
+  "special": {
+   "value": {
+    "a": {
+     "@q": "<&>",
+     "#text": "<&> \"quoted\""
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a q=\"&lt;&amp;&gt;\">&lt;&amp;&gt; \"quoted\"</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a q=\"&lt;&amp;&gt;\">&lt;&amp;&gt; \"quoted\"</a>"
+  },
+  "emptystr": {
+   "value": {
+    "a": ""
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a></a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a></a>"
+  },
+  "emptyarr": {
+   "value": {
+    "a": {
+     "b": [],
+     "c": "x"
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <c>x</c>\n</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><c>x</c></a>"
+  },
+  "number": {
+   "value": {
+    "a": {
+     "n": 1.5,
+     "m": -3,
+     "z": 0
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a>\n  <n>1.5</n>\n  <m>-3</m>\n  <z>0</z>\n</a>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<a><n>1.5</n><m>-3</m><z>0</z></a>"
+  },
+  "korean": {
+   "value": {
+    "주문": {
+     "@번호": "7",
+     "품목": [
+      "사과",
+      "배"
+     ]
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<주문 번호=\"7\">\n  <품목>사과</품목>\n  <품목>배</품목>\n</주문>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<주문 번호=\"7\"><품목>사과</품목><품목>배</품목></주문>"
+  },
+  "nested": {
+   "value": {
+    "root": {
+     "list": {
+      "item": [
+       {
+        "@k": "1"
+       },
+       {
+        "@k": "2",
+        "#text": "two"
+       }
+      ]
+     }
+    }
+   },
+   "pretty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root>\n  <list>\n    <item k=\"1\"></item>\n    <item k=\"2\">two</item>\n  </list>\n</root>",
+   "flat": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root><list><item k=\"1\"></item><item k=\"2\">two</item></list></root>"
+  }
+ },
+ "badJsons": {
+  "tworoots": {
+   "error": "XML 은 뿌리 요소가 하나라 맨 바깥 객체의 키도 하나여야 합니다 (지금 2개: a, b)"
+  },
+  "array": {
+   "error": "JSON 맨 바깥은 {\"뿌리이름\": …} 꼴의 객체여야 합니다"
+  },
+  "rootarray": {
+   "error": "뿌리 \"a\" 의 값이 배열이면 뿌리 요소가 여럿이 됩니다"
+  },
+  "badname": {
+   "error": "\"1x\" 는 XML 요소·속성 이름으로 쓸 수 없습니다"
+  },
+  "objattr": {
+   "error": "속성 @x 의 값은 글·숫자여야 합니다"
+  }
+ }
+}

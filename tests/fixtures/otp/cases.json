@@ -1,0 +1,407 @@
+{
+ "totp": [
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 59,
+   "code": "94287082"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111109,
+   "code": "07081804"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111111,
+   "code": "14050471"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 1234567890,
+   "code": "89005924"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 2000000000,
+   "code": "69279037"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 20000000000,
+   "code": "65353130"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 8,
+   "period": 30,
+   "t": 1798000000,
+   "code": "30414900"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 59,
+   "code": "46119246"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111109,
+   "code": "68084774"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111111,
+   "code": "67062674"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 1234567890,
+   "code": "91819424"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 2000000000,
+   "code": "90698825"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 20000000000,
+   "code": "77737706"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZA",
+   "algo": "SHA256",
+   "digits": 8,
+   "period": 30,
+   "t": 1798000000,
+   "code": "59783267"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 59,
+   "code": "90693936"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111109,
+   "code": "25091201"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 1111111111,
+   "code": "99943326"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 1234567890,
+   "code": "93441116"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 2000000000,
+   "code": "38618901"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 20000000000,
+   "code": "47863826"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQGEZDGNA",
+   "algo": "SHA512",
+   "digits": 8,
+   "period": 30,
+   "t": 1798000000,
+   "code": "64140408"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 59,
+   "code": "996554"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 1111111109,
+   "code": "071271"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 1111111111,
+   "code": "358462"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 1234567890,
+   "code": "742275"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 2000000000,
+   "code": "890699"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 20000000000,
+   "code": "752434"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 30,
+   "t": 1798000000,
+   "code": "143748"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 59,
+   "code": "755224"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 1111111109,
+   "code": "360094"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 1111111111,
+   "code": "360094"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 1234567890,
+   "code": "713351"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 2000000000,
+   "code": "864010"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 20000000000,
+   "code": "948864"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "algo": "SHA1",
+   "digits": 6,
+   "period": 60,
+   "t": 1798000000,
+   "code": "767449"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 59,
+   "code": "6344551"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 1111111109,
+   "code": "3650964"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 1111111111,
+   "code": "9848888"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 1234567890,
+   "code": "2488545"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 2000000000,
+   "code": "5916370"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 20000000000,
+   "code": "6325319"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "algo": "SHA256",
+   "digits": 7,
+   "period": 30,
+   "t": 1798000000,
+   "code": "9227500"
+  }
+ ],
+ "hotp": [
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 0,
+   "code": "755224"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 1,
+   "code": "287082"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 2,
+   "code": "359152"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 9,
+   "code": "520489"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 100,
+   "code": "295165"
+  },
+  {
+   "secret": "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+   "counter": 4294967301,
+   "code": "250721"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 0,
+   "code": "282760"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 1,
+   "code": "996554"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 2,
+   "code": "602287"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 9,
+   "code": "924769"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 100,
+   "code": "594318"
+  },
+  {
+   "secret": "JBSWY3DPEHPK3PXP",
+   "counter": 4294967301,
+   "code": "255408"
+  }
+ ],
+ "uris": [
+  "otpauth://totp/Example%20Co:kim%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example%20Co",
+  "otpauth://totp/%EC%82%AC%EB%82%B4%20VPN:dev%20user?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=%EC%82%AC%EB%82%B4%20VPN&algorithm=SHA256&digits=8&period=60",
+  "otpauth://hotp/only-account?secret=JBSWY3DPEHPK3PXP&counter=7"
+ ]
+}

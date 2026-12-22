@@ -52,7 +52,10 @@ CREATE TABLE \`users\` (
 		{ id: 'kotlin', label: 'Kotlin', file: 'kt' },
 		{ id: 'java', label: 'Java record', file: 'java' },
 		{ id: 'typescript', label: 'TypeScript', file: 'ts' },
-		{ id: 'go', label: 'Go', file: 'go' }
+		{ id: 'go', label: 'Go', file: 'go' },
+		{ id: 'zod', label: 'Zod', file: 'ts' },
+		{ id: 'rust', label: 'Rust serde', file: 'rs' },
+		{ id: 'csharp', label: 'C#', file: 'cs' }
 	];
 	let jr = $derived.by(() => {
 		if (!json.trim()) return null;
@@ -151,8 +154,8 @@ CREATE TABLE \`users\` (
 						<option value="none">어노테이션 없음</option>
 					</select>
 				{/if}
-				{#if jo.lang !== 'typescript'}
-					<label class="flex cursor-pointer items-center gap-2 text-sm" title="ISO 날짜·시각·UUID 모양의 문자열을 {jo.lang === 'go' ? 'time.Time' : 'java.time·UUID'} 로">
+				{#if jo.lang !== 'typescript' && jo.lang !== 'rust'}
+					<label class="flex cursor-pointer items-center gap-2 text-sm" title="ISO 날짜·시각·UUID 모양의 문자열을 {{ go: 'time.Time', zod: 'z.iso.datetime·z.guid', csharp: 'DateTimeOffset·DateOnly·Guid' }[jo.lang as string] ?? 'java.time·UUID'} 로">
 						<input type="checkbox" class="toggle toggle-sm" bind:checked={jo.richTypes} />날짜·UUID 타입
 					</label>
 				{/if}
