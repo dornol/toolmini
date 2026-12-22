@@ -258,3 +258,21 @@ it('KEV 받기: 실패는 이유와 함께', async () => {
 		/CISA KEV 목록\(raw\.githubusercontent\.com\)에 연결하지 못했습니다\. 인터넷 연결이나/
 	);
 });
+
+it('KEV 내 제품 목록 파일: 저장한 파일을 다른 브라우저에서 불러오면 같은 목록, 이미 있는 줄은 한 번만', () => {
+	const cur = 'Fortinet\r\ntomcat 9.0.80\n';
+	const file = K.watchFile(cur, '2099-01-02');
+	assert.equal(file, '# toolmini 실제 공격 취약점(KEV) 내 제품 목록 · 2099-01-02\nFortinet\ntomcat 9.0.80\n');
+	// 빈 브라우저에서 불러오기: # 줄은 빠지고 그대로
+	const a = K.mergeWatch('', file);
+	assert.deepEqual(a, { text: 'Fortinet\ntomcat 9.0.80', added: 2, dup: 0 });
+	assert.deepEqual(
+		K.parseWatch(a.text).map((w) => w.raw),
+		K.parseWatch(cur).map((w) => w.raw)
+	);
+	// 이미 있는 목록에: 대소문자·공백만 다른 줄은 같은 것, BOM·CRLF·빈 줄 무시, 파일 안의 중복도 한 번
+	const b = K.mergeWatch('fortinet\nlog4j 2.14.1\n\n', '﻿# 주석\r\n  FORTINET  \r\n\r\nMicrosoft Exchange\r\nmicrosoft exchange\r\ntomcat 9.0.80');
+	assert.deepEqual(b, { text: 'fortinet\nlog4j 2.14.1\nMicrosoft Exchange\ntomcat 9.0.80', added: 2, dup: 2 });
+	// 붙일 것이 없으면 지금 글 그대로
+	assert.deepEqual(K.mergeWatch('a b c\n', 'A B C'), { text: 'a b c\n', added: 0, dup: 1 });
+});

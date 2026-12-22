@@ -55,5 +55,6 @@ jobs:
           tests/docker/mojibake.test.mjs tests/docker/cron.test.mjs tests/docker/aes.test.mjs tests/docker/ids.test.mjs
           tests/docker/zip.test.mjs tests/docker/redact.test.mjs tests/docker/openapi-oasdiff.test.mjs tests/docker/qr.test.mjs
           tests/docker/erd.test.mjs tests/docker/keystore-keytool.test.mjs tests/docker/logstats-big.test.mjs
+          tests/docker/docker-stats.test.mjs
         env:
           DOCKER_TESTS: 1

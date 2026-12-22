@@ -2,6 +2,7 @@
 import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import * as V from '../../src/lib/vuln.ts';
+import * as X from '../../src/lib/vuln-export.ts';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -312,4 +313,46 @@ it.each([
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true });
 	}
+});
+
+it('배포판 한 줄(debian 12·ubuntu 22.04·alpine 3.20…)은 지원 종료만, 계열만 적은 버전(node 16·tomcat 9)은 OSV 에 묻지 않고 지원 종료만', async () => {
+	const p = V.parseInput('tomcat 9\ntomcat 8.5\ndebian 12\nubuntu 22.04\nalpine 3.20.3\nrocky linux 9\namazon linux 2023\nnode 16\npostgres 16.1\npostgres 16\ntomcat 9.0.80');
+	assert.deepEqual(p.errors, []);
+	assert.deepEqual(
+		p.targets.map((t) => [t.label, t.version, !!t.series, !!t.os, t.product?.eol]),
+		[
+			['Apache Tomcat', '9', true, false, 'tomcat'],
+			['Apache Tomcat', '8.5', true, false, 'tomcat'],
+			['Debian', '12', false, true, 'debian'],
+			['Ubuntu', '22.04', false, true, 'ubuntu'],
+			['Alpine', '3.20', false, true, 'alpine-linux'],
+			['Rocky Linux', '9', false, true, 'rocky-linux'],
+			['Amazon Linux', '2023', false, true, 'amazon-linux'],
+			['Node.js', '16', true, false, 'nodejs'],
+			// PostgreSQL 은 16.1 이 정확한 버전
+			['PostgreSQL', '16.1', false, false, 'postgresql'],
+			['PostgreSQL', '16', true, false, 'postgresql'],
+			['Apache Tomcat', '9.0.80', false, false, 'tomcat']
+		]
+	);
+	// 판 모양이 아니면 배포판으로 보지 않는다
+	assert.match(V.parseLine('ubuntu 22').error, /모르는 이름/);
+	const log = [];
+	const t = V.parseInput('tomcat 9\ntomcat 8.5\ndebian 12\nnode 16').targets;
+	const r = await V.check(fakeFetch(log), t, { now: NOW });
+	// 계열만 적은 것·배포판은 OSV 에 묻지 않는다 (질의할 패키지가 없으면 querybatch 도 보내지 않거나 빈 목록)
+	const osv = log.filter((u) => u.includes('osv.dev'));
+	assert.ok(osv.length <= 1);
+	const by = Object.fromEntries(r.reports.map((x) => [`${x.target.label} ${x.target.version}`, x]));
+	assert.deepEqual(by['Apache Tomcat 9'].findings, []);
+	// tomcat 9 → endoflife.date 의 9.0 계열 (하나뿐이라)
+	assert.equal(by['Apache Tomcat 9'].advice.release.name, '9.0');
+	assert.match(by['Apache Tomcat 9'].advice.lines[0].text, /^버전이 계열\(9\)까지만 있어 취약점은 보지 않았습니다. 정확한 버전\(이 계열 최신 9\.0\.125\)을 넣으면/);
+	assert.ok(by['Apache Tomcat 8.5'].advice.lines.some((l) => l.level === 'error' && /2024-03-31 에 지원이 끝났습니다/.test(l.text)));
+	assert.ok(by['Debian 12'].advice.lines.some((l) => l.level === 'error'));
+	assert.ok(!by['Node.js 16'].advice.lines.some((l) => /알려진 취약점은 없습니다/.test(l.text)));
+	// 보고서: 배포판·계열 여러 개가 각각 절로
+	const md = X.reportMarkdown(r.reports, { date: '2099-01-01' });
+	for (const h of ['## Apache Tomcat 9', '## Apache Tomcat 8.5', '## Debian 12', '## Node.js 16']) assert.ok(md.includes(h + '\n'), h);
+	assert.equal(X.reportRows(r.reports).length, 1);
 });

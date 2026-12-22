@@ -3,7 +3,9 @@ import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import * as S from '../../src/lib/dockerstats.ts';
 import { detect } from '../../src/lib/detect.ts';
-import { checkStatsDir } from '../fixtures/docker-stats/check.mjs';
+import { checkStatsDir, checkK8sDir } from '../fixtures/docker-stats/check.mjs';
+
+const top = (t) => detect(t)[0];
 
 const Mi = 1024 ** 2;
 const Gi = 1024 ** 3;
@@ -170,7 +172,6 @@ it('요약 글: 컨테이너마다 사용·한도·첫 판정', () => {
 });
 
 it('홈 화면에 붙여 넣으면 Docker 도구의 docker stats 탭으로', () => {
-	const top = (t) => detect(t)[0];
 	for (const t of [
 		[HEAD, row('a-1', '1MiB / 10MiB')].join('\n'),
 		'NAME      MEM USAGE / LIMIT     MEM %\na-1     1MiB / 10MiB     10.00%',
@@ -180,4 +181,61 @@ it('홈 화면에 붙여 넣으면 Docker 도구의 docker stats 탭으로', () 
 		const c = top(t);
 		assert.deepEqual([c.slug, c.target], ['docker', 'stats'], t);
 	}
+});
+
+it('kubectl top pods (k3s 1.34 + metrics-server 로 받은 것): 한도 목록을 붙이면 파드·컨테이너마다 한도 대비, 한도 없는 컨테이너', () => {
+	const r = checkK8sDir(new URL('../fixtures/docker-stats/', import.meta.url).pathname);
+	assert.equal(r.pods, 4);
+});
+
+it('Kubernetes 수량: Mi·Gi·Ki 는 이진, M·G·k 는 십진, 숫자만은 바이트, m 은 1/1000', () => {
+	assert.equal(S.parseQuantity('64Mi'), 64 * Mi);
+	assert.equal(S.parseQuantity('1Gi'), Gi);
+	assert.equal(S.parseQuantity('100M'), 100e6);
+	assert.equal(S.parseQuantity('1G'), 1e9);
+	assert.equal(S.parseQuantity('128974848'), 128974848);
+	assert.equal(S.parseQuantity('129e6'), 129e6);
+	assert.equal(S.parseQuantity('250m'), 0.25);
+	assert.equal(S.parseQuantity('12x'), null);
+	// CPU(cores) 250m → 코어 하나의 25%
+	const p = S.parseStats('NAME   CPU(cores)   MEMORY(bytes)\napp-1   250m   300Mi\napp-2   2   1Gi');
+	assert.deepEqual(
+		p.snapshots[0].rows.map((r) => [r.name, r.cpu, r.usage]),
+		[
+			['app-1', 25, 300 * Mi],
+			['app-2', 200, Gi]
+		]
+	);
+});
+
+it('한도 목록 줄: 컨테이너 하나라도 한도가 없으면 파드 전체는 한도 없음, 모르는 컨테이너면 한도를 붙이지 않는다', () => {
+	const t = [
+		'NAMESPACE   POD   NAME   CPU(cores)   MEMORY(bytes)',
+		'shop   api-1   app   1m   90Mi',
+		'shop   api-1   extra   1m   1Mi',
+		'NAMESPACE   NAME   CPU(cores)   MEMORY(bytes)',
+		'shop   api-1   2m   91Mi',
+		'shop/api-1 app=100Mi sidecar=',
+		'$ kubectl get pods -A -o jsonpath=...'
+	].join('\n');
+	const p = S.parseStats(t);
+	assert.deepEqual(p.skipped, []);
+	assert.equal(p.snapshots.length, 2);
+	const [c, d] = p.snapshots.map((s) => s.rows);
+	assert.deepEqual(
+		c.map((r) => [r.name, r.limit, !!r.unlimited]),
+		[
+			['shop/api-1/app', 100 * Mi, false],
+			// 한도 목록에 없는 컨테이너 (다른 때 받은 목록)
+			['shop/api-1/extra', null, false]
+		]
+	);
+	assert.deepEqual([d[0].name, d[0].limit, d[0].unlimited], ['shop/api-1', null, true]);
+	const a = S.analyze(p);
+	assert.equal(a.items.find((x) => x.row.name === 'shop/api-1').noLimit, true);
+	// 90% 넘으면 위험 (docker 와 같은 기준)
+	const x = S.analyze(S.parseStats('NAME   CPU(cores)   MEMORY(bytes)\nhot-1   1m   95Mi\nhot-1 app=100Mi'));
+	assert.equal(x.items[0].level, 'error');
+	assert.equal(x.limitSum, 100 * Mi);
+	assert.equal(top('NAME                     CPU(cores)   MEMORY(bytes)\napi-1   1m   48Mi').target, 'stats');
 });

@@ -1,0 +1,6 @@
+ID						RECLAIMABLE	SIZE		LAST ACCESSED
+p1lez064qzsnwvdw6ak19673v*              	true 		8.192kB   	3 seconds ago
+wcjazkz44c7fcf337vf89t031*              	true 	4.096kB   	3 seconds ago
+i9nmmd9zxm2c6f8ez56tredsy               	true 	60.03MB   	5 seconds ago
+636equi7zxip9z6u7jibt5qeo               	true 	14.02MB   	3 seconds ago
+Total:	74.07MB

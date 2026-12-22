@@ -1,0 +1,7 @@
+openjdk:8 missing
+openjdk:8-jre missing
+openjdk:11 missing
+openjdk:11-jre-slim missing
+openjdk:17 missing
+openjdk:17-jdk-slim missing
+openjdk:21 missing

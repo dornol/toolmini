@@ -1,0 +1,22 @@
+Images space usage:
+
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+app          1         8e37ee82eec5   7 seconds ago   46.2MB    0B            46.16MB       1
+
+Containers space usage:
+
+CONTAINER ID   IMAGE     COMMAND                  LOCAL VOLUMES   SIZE      CREATED         STATUS         NAMES
+6e45bac9fffe   app:1     "sh -c 'head -c 8000…"   1               8.19kB    4 seconds ago   Up 4 seconds   web
+
+Local Volumes space usage:
+
+VOLUME NAME   LINKS     SIZE
+db-data       1         8MB
+
+Build cache usage: 132MB
+
+CACHE ID       CACHE TYPE   SIZE      CREATED         LAST USED       USAGE     SHARED
+mqrrvtktszpz   regular      40MB      6 seconds ago   6 seconds ago   1         true
+8g37owmkmiso   regular      60MB      5 seconds ago   4 seconds ago   1         false
+7cu3ewqa3bwu   regular      30MB      4 seconds ago   4 seconds ago   1         false
+b48m5qe3j7yi   regular      1.9MB     6 seconds ago   4 seconds ago   5         true

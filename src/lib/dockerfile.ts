@@ -383,7 +383,9 @@ export function lintDockerfile(src: string, opt: LintOptions = {}): { findings: 
 		}
 		if (s === last && last && /(^|\/)(openjdk|eclipse-temurin|amazoncorretto|bellsoft\/liberica[\w-]*|sapmachine|azul\/zulu-openjdk[\w-]*)(:|$)/.test(base) && /jdk/.test(base) && !/jre/.test(base) && p.stages.length > 1)
 			df(s.from.line, 'DF200', 'info', '실행 단계에 JDK 이미지를 쓰고 있습니다. JRE 이미지면 더 작습니다', base.replace(/jdk/, 'jre'));
-		if (s === last && /^openjdk(:|$)/.test(base)) df(s.from.line, 'DF201', 'warn', 'openjdk 공식 이미지는 2022년에 지원이 끝났습니다', 'eclipse-temurin:21-jre 등');
+		// 정식 판 태그(8·11·17·21, -jre-slim 등)는 Docker Hub 에서 지워져 받을 수 없다 (2026-12 확인: tests/fixtures/baseimage/openjdk.txt). 남은 것은 early access(-ea) 뿐
+		if (/^(docker\.io\/)?(library\/)?openjdk(:|$)/.test(base) && !/:[\w.-]*-ea\b/.test(base))
+			df(s.from.line, 'DF201', 'error', 'openjdk 공식 이미지는 2022년에 지원이 끝났고, 정식 판 태그는 Docker Hub 에서 지워져 이미지를 받지 못합니다 (빌드 실패: not found)', base.replace(/^(docker\.io\/)?(library\/)?openjdk(:(\d+))?.*$/, (_m, _a, _b, _c, v) => `eclipse-temurin:${v ?? '21'}-jre`));
 
 		const users: Instr[] = [];
 		let aptUpdateAlone: Instr | null = null;

@@ -53,16 +53,18 @@ docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}'
 docker stats --no-stream --format 'table {{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}' tms-a > "$OUT/custom2.txt"
 docker compose -p tmsc -f "$T/compose.yaml" stats --no-stream > "$OUT/compose.txt"
 
-# Docker API 값과 CLI 값: tms-b 는 멈춰 있어 두 값이 같은 순간이다
+# Docker API 값과 CLI 값: tms-b 는 하는 일이 없지만 메모리가 kB 단위로 움직여, CLI 앞뒤로 API 를 읽어 그 사이에 드는지 본다 (after)
 SOCK=$(docker context inspect --format '{{.Endpoints.docker.Host}}' | sed 's#^unix://##')
 curl -s --unix-socket "$SOCK" "http://localhost/containers/tms-b/stats?stream=false&one-shot=true" > "$T/api.json"
 docker stats --no-stream --format '{{.MemUsage}}' tms-b > "$T/cli.txt"
+curl -s --unix-socket "$SOCK" "http://localhost/containers/tms-b/stats?stream=false&one-shot=true" > "$T/api2.json"
 node -e '
 const fs = require("fs");
 const m = JSON.parse(fs.readFileSync(process.argv[1], "utf8")).memory_stats;
+const m2 = JSON.parse(fs.readFileSync(process.argv[4], "utf8")).memory_stats;
 const cli = fs.readFileSync(process.argv[2], "utf8").trim();
-fs.writeFileSync(process.argv[3], JSON.stringify({ usage: m.usage, inactive_file: m.stats.inactive_file, shmem: m.stats.shmem, limit: m.limit, cli }, null, 2) + "\n");
-' "$T/api.json" "$T/cli.txt" "$OUT/api.json"
+fs.writeFileSync(process.argv[3], JSON.stringify({ usage: m.usage, inactive_file: m.stats.inactive_file, shmem: m.stats.shmem, limit: m.limit, cli, after: m2.usage - m2.stats.inactive_file }, null, 2) + "\n");
+' "$T/api.json" "$T/cli.txt" "$OUT/api.json" "$T/api2.json"
 docker info --format '{"host":{{.MemTotal}}}' > "$OUT/meta.json"
 
 # 마지막: 1초마다 4MB 씩 느는 컨테이너를 4초 동안 받는다

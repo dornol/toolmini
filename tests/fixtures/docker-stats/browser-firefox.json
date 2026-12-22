@@ -271,6 +271,131 @@
     "heap": "128 MiB",
     "tab": "JVM 메모리"
   },
+  "k8s": {
+    "summary": "컨테이너 7개 사용 합계 48 MiB 한도 합계 286.7 MiB (4개, 한도 없음 3개)",
+    "snaps": null,
+    "notes": [],
+    "rows": [
+      {
+        "cells": [
+          "주의batch-5779b44f5d-k6z9p/batch",
+          "0 B",
+          "없음",
+          "",
+          "",
+          "",
+          "0%"
+        ],
+        "notes": [
+          "메모리 한도(resources.limits.memory)가 없는 컨테이너가 있습니다. 메모리가 새면 노드 메모리를 다 쓰고, 노드가 모자라면 이 파드가 먼저 쫓겨납니다(Evicted). limits.memory 를 거세요."
+        ]
+      },
+      {
+        "cells": [
+          "주의web-79dc84c75d-95ssd/log",
+          "0 B",
+          "없음",
+          "",
+          "",
+          "",
+          "0%"
+        ],
+        "notes": [
+          "메모리 한도(resources.limits.memory)가 없는 컨테이너가 있습니다. 메모리가 새면 노드 메모리를 다 쓰고, 노드가 모자라면 이 파드가 먼저 쫓겨납니다(Evicted). limits.memory 를 거세요."
+        ]
+      },
+      {
+        "cells": [
+          "주의web-79dc84c75d-pt8mn/log",
+          "0 B",
+          "없음",
+          "",
+          "",
+          "",
+          "0%"
+        ],
+        "notes": [
+          "메모리 한도(resources.limits.memory)가 없는 컨테이너가 있습니다. 메모리가 새면 노드 메모리를 다 쓰고, 노드가 모자라면 이 파드가 먼저 쫓겨납니다(Evicted). limits.memory 를 거세요."
+        ]
+      },
+      {
+        "cells": [
+          "여유api-68796f6bc7-t527m/app",
+          "48 MiB",
+          "64 MiB",
+          "75.0%",
+          "16 MiB",
+          "",
+          "0%"
+        ],
+        "notes": []
+      },
+      {
+        "cells": [
+          "여유api-68796f6bc7-t527m/sidecar",
+          "0 B",
+          "32 MiB",
+          "0.0%",
+          "32 MiB",
+          "",
+          "0%"
+        ],
+        "notes": []
+      },
+      {
+        "cells": [
+          "여유web-79dc84c75d-95ssd/web",
+          "0 B",
+          "95.4 MiB",
+          "0.0%",
+          "95.4 MiB",
+          "",
+          "0%"
+        ],
+        "notes": []
+      },
+      {
+        "cells": [
+          "여유web-79dc84c75d-pt8mn/web",
+          "0 B",
+          "95.4 MiB",
+          "0.0%",
+          "95.4 MiB",
+          "",
+          "0%"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  "df": {
+    "totals": [
+      "이미지 5 3 150.3 MB 14 MB",
+      "컨테이너 3 1 10 MB 10 MB",
+      "볼륨 3 1 26 MB 18 MB",
+      "빌드 캐시 8 0 206.1 MB 60 MB"
+    ],
+    "commands": [
+      "docker builder prune 약 60 MB 복사 쓰지 않는 빌드 캐시 (다음 빌드가 처음부터 다시 함)",
+      "docker volume prune -a 데이터 삭제 약 18 MB 복사 쓰지 않는 볼륨 모두 2개: 이름 붙은 볼륨 1개 포함 old-cache 12 MB 볼륨 안의 데이터(DB 파일 등)가 지워지고 되돌릴 수 없습니다. 지금 멈춰 둔 서비스의 볼륨일 수 있으니 이름을 확인하세요",
+      "docker image prune -a 약 14 MB 복사 컨테이너가 쓰지 않는 이미지 2개 (다시 쓰려면 받거나 빌드해야 함) <none> (4be83974aa0a) 14 MB · busybox:1.37 3.8 kB 멈춘 컨테이너만 쓰는 이미지 2개(app:2, tool:1)는 container prune 뒤에 지울 수 있습니다",
+      "docker image prune 약 14 MB 복사 태그 없는(<none>) 이미지 1개 <none> (4be83974aa0a) 14 MB",
+      "docker container prune 약 10 MB 복사 멈춘 컨테이너 2개 (쓰기 층과 로그) once (tool:1, Exited (0) 2 seconds ago) 4.1 kB · job (app:2, Exited (0) 2 seconds ago) 10 MB",
+      "docker volume prune 데이터 삭제 약 6 MB 복사 이름 없는(익명) 볼륨 1개 (Docker 23 부터는 이름 붙은 볼륨은 지우지 않음) df4547947c80… 6 MB"
+    ],
+    "top": [
+      "이미지 app:2 66.2 MB",
+      "이미지 app:1 46.2 MB",
+      "이미지 tool:1 36.2 MB",
+      "이미지 <none> (4be83974aa0a) 20.2 MB",
+      "볼륨 old-cache 12 MB",
+      "컨테이너(멈춤) job 10 MB",
+      "볼륨(사용 중) db-data 8 MB",
+      "이미지 busybox:1.37 6.1 MB",
+      "볼륨 df4547947c80… 6 MB",
+      "컨테이너 web 8.2 kB"
+    ]
+  },
   "home": "Docker · 컨테이너 docker stats 탭 확실 docker stats 출력 (컨테이너 메모리 사용·한도)",
   "homeTab": "docker stats",
   "homeRows": 4,

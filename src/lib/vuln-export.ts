@@ -46,7 +46,7 @@ export const REPORT_COLUMNS = [
 export function reportRows(reports: Report[]): XCell[][] {
 	const rows: XCell[][] = [REPORT_COLUMNS];
 	for (const r of reports) {
-		if (r.target.os) continue;
+		if (r.target.os || r.target.series) continue;
 		const t = r.target;
 		const eco = t.pkgs[0]?.ecosystem ?? '';
 		const up = upgradeTo(r.advice);
@@ -87,8 +87,8 @@ export const COMPARE_COLUMNS = ['대상', '지금', '올린 뒤', '구분', '취
 export async function reportXlsx(reports: Report[], opt: { comparison?: Comparison | null } = {}, date = new Date()): Promise<Uint8Array> {
 	const summary: XCell[][] = [SUMMARY_COLUMNS];
 	for (const r of reports) {
-		if (r.target.os) {
-			summary.push([r.target.label, r.target.version, '배포판', null, null, null, null, null, null, null, '', r.advice.lines.map((l) => l.text).join('\n')]);
+		if (r.target.os || r.target.series) {
+			summary.push([r.target.label, r.target.version, r.target.os ? '배포판' : '계열', null, null, null, null, null, null, null, '', r.advice.lines.map((l) => l.text).join('\n')]);
 			continue;
 		}
 		const c = counts(r.findings);
@@ -135,15 +135,15 @@ const md = (v: unknown) =>
 
 /** 보고서 한 장: 요약 표 → (전후 비교) → 대상별 권고와 취약점 표 → 취약점 없는 것 */
 export function reportMarkdown(reports: Report[], opt: { date: string; notes?: string[]; comparison?: Comparison | null; ids?: IdReport[] }): string {
-	const pkgs = reports.filter((r) => !r.target.os);
-	const os = reports.find((r) => r.target.os);
+	const pkgs = reports.filter((r) => !r.target.os && !r.target.series);
+	const oses = reports.filter((r) => r.target.os || r.target.series);
 	const withVulns = pkgs.filter((r) => total(r));
 	const clean = pkgs.filter((r) => !total(r));
 	const out = [`# 취약점 검사 결과`, '', `- 검사한 날: ${opt.date}`];
 	if (pkgs.length) out.push(`- 대상 ${pkgs.length}개 중 ${withVulns.length}개에 취약점`);
 	out.push('- 자료: OSV · CISA KEV · FIRST EPSS · endoflife.date', '');
 	for (const n of opt.notes ?? []) out.push(`> ${n}`, '');
-	if (os) {
+	for (const os of oses) {
 		out.push(`## ${os.target.label} ${os.target.version}`, '');
 		for (const l of os.advice.lines) out.push(`- ${l.text}`);
 		out.push('');

@@ -1,19 +1,24 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, sendTo } from '#lib/handoff.js';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import * as B from '#lib/baseimage.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as D from '#lib/docker.js';
 	import * as F from '#lib/dockerfile.js';
 	import * as J from '#lib/jvm.js';
 	import * as K from '#lib/k8s.js';
 	import * as S from '#lib/dockerstats.js';
+	import * as DF from '#lib/dockerdf.js';
 	import TopologyPanel from '#lib/TopologyPanel.svelte';
 
-	type Tab = 'run' | 'dockerfile' | 'jvm' | 'stats' | 'k8s' | 'topology';
+	type Tab = 'run' | 'dockerfile' | 'jvm' | 'stats' | 'df' | 'k8s' | 'topology';
 	const TABS: [Tab, string][] = [
 		['run', 'run ↔ compose'],
 		['dockerfile', 'Dockerfile'],
 		['jvm', 'JVM 메모리'],
 		['stats', 'docker stats'],
+		['df', '디스크 (system df)'],
 		['k8s', 'compose → K8s'],
 		['topology', '구조 그림 · 점검']
 	];
@@ -114,6 +119,12 @@ CMD java -Xmx512m -jar app.jar`;
 	let dfIn = $state(DF_SAMPLE);
 	let lint = $derived(dfIn.trim() ? F.lintDockerfile(dfIn) : null);
 	let dfLines = $derived(dfIn.replace(/\r\n?/g, '\n').split('\n'));
+	let bases = $derived(dfIn.trim() ? B.baseImages(dfIn) : []);
+	let baseLines = $derived(B.vulnLines(bases));
+	/** 베이스 이미지의 런타임·배포판을 /vuln 으로 넘겨 바로 검사 (지원 종료·취약점) */
+	function checkBases() {
+		if (baseLines.length && sendTo('vuln', baseLines.join('\n'), 'run')) goto(resolve('/vuln'));
+	}
 	const LEVEL_LABEL: Record<F.Level, string> = { error: '오류', warn: '경고', info: '제안' };
 	const LEVEL_BADGE: Record<F.Level, string> = { error: 'badge-error', warn: 'badge-warning', info: 'badge-info' };
 	let counts = $derived({
@@ -206,6 +217,53 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 		scrollTo({ top: 0 });
 	}
 
+	// ── docker system df ──
+	// 예시: 빈 Docker(docker:dind) 안에 만든 가상 이미지·볼륨으로 받은 실제 출력 (tests/fixtures/dockerdf)
+	const DISK_SAMPLE = `TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          5         3         150.3MB   14.03MB (9%)
+Containers      3         1         10.02MB   10.01MB (99%)
+Local Volumes   3         1         26MB      18MB (69%)
+Build Cache     8         0         206.1MB   60.05MB
+
+Images space usage:
+
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+<none>       <none>    4be83974aa0a   2 seconds ago   20.2MB    6.14MB        14.02MB       0
+app          2         241d42fae3de   3 seconds ago   66.2MB    6.14MB        60.03MB       1
+tool         1         ae344fdecfaa   3 seconds ago   36.2MB    6.14MB        30.02MB       1
+app          1         8e37ee82eec5   5 seconds ago   46.2MB    6.14MB        40.02MB       1
+busybox      1.37      5b0da975d434   2 years ago     6.14MB    6.14MB        3.839kB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE     COMMAND                  LOCAL VOLUMES   SIZE      CREATED         STATUS                     NAMES
+28b71408165a   tool:1    "true"                   0               4.1kB     2 seconds ago   Exited (0) 2 seconds ago   once
+c40bd1b59b70   app:2     "sh -c 'head -c 1000…"   0               10MB      2 seconds ago   Exited (0) 2 seconds ago   job
+6e45bac9fffe   app:1     "sh -c 'head -c 8000…"   1               8.19kB    2 seconds ago   Up 2 seconds               web
+
+Local Volumes space usage:
+
+VOLUME NAME                                                        LINKS     SIZE
+db-data                                                            1         8MB
+old-cache                                                          0         12MB
+df4547947c80ba6de216dc8b37c2e91ad5ea9621f81da6bdd4981d06d94545f4   0         6MB
+
+Build cache usage: 206.1MB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED         LAST USED       USAGE     SHARED
+mqrrvtktszpz   regular        40MB      5 seconds ago   4 seconds ago   1         true
+i9nmmd9zxm2c   regular        60MB      4 seconds ago   4 seconds ago   1         false
+8g37owmkmiso   regular        60MB      3 seconds ago   3 seconds ago   1         true
+7cu3ewqa3bwu   regular        30MB      3 seconds ago   3 seconds ago   1         true
+636equi7zxip   regular        14MB      2 seconds ago   2 seconds ago   1         true
+p1lez064qzsn   source.local   8.19kB    5 seconds ago   2 seconds ago   5         false
+wcjazkz44c7f   source.local   4.1kB     5 seconds ago   2 seconds ago   5         false
+b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5         true`;
+	let dfText = $state(DISK_SAMPLE);
+	let dfParsed = $derived(dfText.trim() ? DF.parseDf(dfText) : null);
+	let dfa = $derived(dfParsed && (dfParsed.summary.length || dfParsed.images || dfParsed.volumes || dfParsed.containers || dfParsed.cache) ? DF.analyzeDf(dfParsed) : null);
+	const DF_KIND: Record<DF.Kind, string> = { Images: '이미지', Containers: '컨테이너', 'Local Volumes': '볼륨', 'Build Cache': '빌드 캐시' };
+
 	// ── compose → K8s ──
 	let kIn = $state(COMPOSE_SAMPLE);
 	let kOpt = $state<K.K8sOptions>({ ...K.K8S_DEFAULTS });
@@ -221,7 +279,7 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('docker', (h) => {
-		if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+		if (h.target === 'df') { tab = 'df'; dfText = h.text; } else if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
 	});
 </script>
 
@@ -424,6 +482,33 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 									</li>
 								{/each}
 							</ul>
+							{#if bases.length}
+								<div class="space-y-2" id="df-bases">
+									<div class="flex flex-wrap items-center gap-2">
+										<h2 class="font-semibold">베이스 이미지</h2>
+										{#if baseLines.length}<button class="btn btn-xs btn-ghost border-base-300 ml-auto" id="df-bases-check" onclick={checkBases} title="endoflife.date·OSV 에 물어봅니다">지원 종료·취약점 확인</button>{/if}
+									</div>
+									<ul class="divide-base-300 divide-y text-sm">
+										{#each bases as b (b.line)}
+											{@const cmd = B.versionCommand(b)}
+											<li class="py-2" data-image={b.image}>
+												<div class="flex flex-wrap items-center gap-2">
+													<span class="text-base-content/70 font-mono text-xs">{b.line}줄</span>
+													<code class="text-xs break-all">{b.image}</code>
+													{#if b.stage}<span class="badge badge-ghost badge-xs">{b.stage}</span>{/if}
+													{#if b.final}<span class="badge badge-ghost badge-xs" title="마지막 단계: 실제로 배포되는 이미지">배포</span>{/if}
+												</div>
+												<p class="mt-1">
+													{#if b.product}<span class="font-semibold">{b.product.name} {b.product.version}</span>{#if b.product.series}<span class="text-base-content/70 ml-1">(계열)</span>{/if}{/if}{#if b.product && b.os}<span class="text-base-content/70 mx-1.5" aria-hidden="true">·</span>{/if}{#if b.os}<span>{b.os.label}{b.os.version ? ` ${b.os.version}` : ' (판 모름)'}</span>{/if}
+												</p>
+												{#each b.notes as n (n)}<p class="text-base-content/70 text-xs">· {n}</p>{/each}
+												{#if cmd && (b.product?.series || !b.os?.version)}<div class="mt-1 flex items-center gap-2"><code class="text-base-content/70 min-w-0 truncate text-xs">{cmd}</code><CopyButton text={cmd} /></div>{/if}
+											</li>
+										{/each}
+									</ul>
+									{#if baseLines.length}<p class="text-base-content/70 text-xs">「지원 종료·취약점 확인」은 <code>{baseLines.join(' · ')}</code> 를 취약점 검사로 넘겨 바로 묻습니다. 계열만 적힌 것은 지원 종료만 봅니다.</p>{/if}
+								</div>
+							{/if}
 							<p class="text-base-content/70 text-xs">
 								BuildKit 표시가 붙은 규칙은 <code>docker build --check</code> 와 같은 기준입니다(무작위 Dockerfile 수백 개로 대조). DF 로 시작하는 규칙은 hadolint 등에서 쓰는 모범 사례입니다.
 							</p>
@@ -598,11 +683,12 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 					<input id="stats-host" class="input input-sm mt-1 block w-48 font-mono {hostBad ? 'input-error' : ''}" placeholder="7.748GiB" bind:value={hostIn} aria-invalid={hostBad} />
 				</label>
 				<p class="text-base-content/70 min-w-0 flex-1 text-xs">
-					<code>docker stats --no-stream</code>, 멈춘 것까지 <code>-a</code>, <code>docker compose stats --no-stream</code>, <code>--format json</code> 을 받습니다. 시간에 따라 늘어나는지 보려면 결과를 여러 번
-					이어 붙이거나 <code>timeout 30 docker stats &gt; stats.txt</code> 로 받은 파일을 그대로 넣으세요.
+					<code>docker stats --no-stream</code>, 멈춘 것까지 <code>-a</code>, <code>docker compose stats --no-stream</code>, <code>--format json</code>, <code>kubectl top pods</code>(<code>-A</code>·<code>--containers</code>)를 받습니다. 시간에 따라 늘어나는지 보려면 결과를 여러 번
+					이어 붙이거나 <code>timeout 30 docker stats &gt; stats.txt</code> 로 받은 파일을 그대로 넣으세요. kubectl top 은 한도를 찍지 않으니 아래 명령의 출력도 이어 붙이세요.
 				</p>
 			</div>
 
+			<div class="flex items-center gap-2"><code class="text-base-content/70 min-w-0 truncate text-xs" title="파드마다 컨테이너=한도 (limits.memory)">{S.K8S_LIMIT_CMD}</code><CopyButton text={S.K8S_LIMIT_CMD} label="한도 명령 복사" /></div>
 			{#if statsIn.trim() && !stats}
 				<div role="alert" class="alert alert-warning alert-soft text-sm" id="stats-error">컨테이너 줄을 찾지 못했습니다. <code>docker stats --no-stream</code> 의 머리줄(CONTAINER ID · NAME · MEM USAGE / LIMIT)까지 함께 붙여 넣으세요.</div>
 			{:else if stats}
@@ -614,9 +700,9 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 					</div>
 					<div>
 						<dt class="text-base-content/70">한도 합계</dt>
-						<dd>{#if stats.host}<span class="font-mono font-semibold" id="stats-limits">{S.fmt(stats.limitSum)}</span>{' '}<span class="text-base-content/70">({stats.limited}개{stats.noLimit ? `, 한도 없음 ${stats.noLimit}개` : ''})</span>{:else}<span class="text-base-content/70">호스트 메모리를 알아야 셉니다</span>{/if}</dd>
+						<dd>{#if stats.host || stats.kind === 'k8s'}<span class="font-mono font-semibold" id="stats-limits">{S.fmt(stats.limitSum)}</span>{' '}<span class="text-base-content/70">({stats.limited}개{stats.noLimit ? `, 한도 없음 ${stats.noLimit}개` : ''})</span>{:else}<span class="text-base-content/70">호스트 메모리를 알아야 셉니다</span>{/if}</dd>
 					</div>
-					<div>
+					<div class:hidden={stats.kind === 'k8s'}>
 						<dt class="text-base-content/70">호스트 메모리</dt>
 						<dd>{#if stats.host}<span class="font-mono font-semibold" id="stats-hostval">{S.fmt(stats.host.bytes)}</span>{' '}<span class="text-base-content/70">{stats.host.from === 'input' ? '(넣은 값)' : '(한도 없는 컨테이너의 LIMIT)'}</span>{:else}<span class="text-base-content/70">모름</span>{/if}</dd>
 					</div>
@@ -669,6 +755,63 @@ c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB /
 						<p>LIMIT 는 건 한도이고, 한도를 안 걸었거나 호스트보다 크게 걸면 호스트(Docker Desktop 은 VM) 메모리가 찍힙니다. 컨테이너 안에서 <code>cat /sys/fs/cgroup/memory.stat</code> 으로 anon(프로세스)·file(캐시)을 나눠 볼 수 있습니다.</p>
 					</div>
 				</details>
+			{/if}
+		</div>
+	</section>
+{:else if tab === 'df'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3">
+			<div class="flex flex-wrap items-center gap-2">
+				<label class="text-sm font-semibold" for="df-text">docker system df 출력</label>
+				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (dfText = DISK_SAMPLE)}>예시</button>
+				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (dfText = '')}>지우기</button>
+			</div>
+			<textarea id="df-text" class="textarea h-48 w-full font-mono text-xs" spellcheck="false" bind:value={dfText} placeholder="docker system df; docker system df -v 결과를 붙여 넣으세요"></textarea>
+			<div class="flex items-center gap-2">
+				<p class="text-base-content/70 min-w-0 flex-1 text-xs">요약(<code>docker system df</code>)과 자세히(<code>-v</code>)를 함께 넣으면 정리 명령마다 무엇이 지워지고 얼마나 돌아오는지 봅니다. <code>--format json</code> 요약도 받습니다.</p>
+				<CopyButton text="docker system df; docker system df -v" label="명령 복사" />
+			</div>
+			{#if dfText.trim() && !dfa}
+				<div role="alert" class="alert alert-warning alert-soft text-sm" id="df-error">docker system df 의 표(TYPE · TOTAL · ACTIVE · SIZE · RECLAIMABLE 또는 Images space usage:)를 찾지 못했습니다.</div>
+			{:else if dfa}
+				<div class="overflow-x-auto">
+					<table class="table-sm table" id="df-totals">
+						<thead><tr><th>종류</th><th class="text-right">개수</th><th class="text-right">사용 중</th><th class="text-right">크기</th><th class="text-right">돌려받을 수 있음</th></tr></thead>
+						<tbody>
+							{#each dfa.totals as t (t.type)}
+								<tr><td>{DF_KIND[t.type]}</td><td class="text-right font-mono">{t.total}</td><td class="text-right font-mono">{t.active}</td><td class="text-right font-mono">{DF.fmtDec(t.size)}</td><td class="text-right font-mono">{t.reclaimable == null ? '—' : DF.fmtDec(t.reclaimable)}</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<h2 class="font-semibold">정리 명령</h2>
+				<ul class="divide-base-300 divide-y text-sm" id="df-commands">
+					{#each dfa.commands as c (c.cmd)}
+						<li class="py-2" data-cmd={c.cmd}>
+							<div class="flex flex-wrap items-center gap-2">
+								<code class="font-semibold">{c.cmd}</code>
+								{#if c.danger}<span class="badge badge-error badge-soft badge-sm">데이터 삭제</span>{/if}
+								<span class="ml-auto font-mono">{c.bytes == null ? '양 모름' : c.bytes > 0 ? `약 ${DF.fmtDec(c.bytes)}` : '돌아올 것 없음'}</span>
+								<CopyButton text={c.cmd} />
+							</div>
+							<p class="text-base-content/70 mt-1">{c.what}</p>
+							{#if c.items.length}<p class="mt-1 font-mono text-xs break-all">{c.items.slice(0, 8).join(' · ')}{c.items.length > 8 ? ` 외 ${c.items.length - 8}개` : ''}</p>{/if}
+							{#if c.note}<p class="mt-1 text-xs {c.danger ? 'text-error' : ''}">{c.note}</p>{/if}
+						</li>
+					{/each}
+				</ul>
+				{#each dfa.notes as n (n)}<div role="note" class="alert alert-info alert-soft text-sm">{n}</div>{/each}
+				{#if dfa.top.length}
+					<h2 class="font-semibold">큰 것</h2>
+					<table class="table-sm table" id="df-top">
+						<tbody>
+							{#each dfa.top as x, i (i)}<tr><td class="text-base-content/70">{x.kind}</td><td class="font-mono text-xs break-all">{x.name}</td><td class="text-right font-mono">{DF.fmtDec(x.size)}</td></tr>{/each}
+						</tbody>
+					</table>
+					<p class="text-base-content/70 text-xs">이미지 크기는 다른 이미지와 함께 쓰는 층(SHARED SIZE)까지 센 것이라, 지워서 돌아오는 양은 UNIQUE SIZE 입니다.</p>
+				{/if}
+				{#if dfParsed?.skipped.length}<p class="text-base-content/70 text-xs">읽지 못한 줄 {dfParsed.skipped.length}개: {dfParsed.skipped.slice(0, 3).map((x) => `${x.line}번째 줄`).join(', ')}</p>{/if}
+				<p class="text-base-content/70 text-xs">Docker 29 의 빈 daemon 에서 이미지·컨테이너·볼륨·빌드 캐시를 만들어 정리 명령을 하나씩 돌려, 내다본 양과 실제로 줄어든 양을 맞춰 봤습니다.</p>
 			{/if}
 		</div>
 	</section>

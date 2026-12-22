@@ -142,6 +142,8 @@ export function checkBrowsers(dir) {
     "api.osv.dev/v1/vulns/DEBIAN-CVE-2099-1001",
     "api.osv.dev/v1/vulns/GHSA-0001-aaaa-0001",
     "endoflife.date/api/v1/products/debian",
+    // Dockerfile 의 node:16 (합성 자료에 없어 404 → 알림만)
+    "endoflife.date/api/v1/products/nodejs",
     "endoflife.date/api/v1/products/tomcat",
     "raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
   ]);
@@ -212,6 +214,18 @@ export function checkBrowsers(dir) {
   assert.equal(k.reloaded.watch, "5개 · 전체 목록에서 2건이 이름이 맞음");
   assert.equal(k.link.summary, "결과: 취약점 번호 1개");
   assert.equal(k.link.ids[0].title, "CVE-2099-4001");
+  // 내 제품 목록 파일: 저장한 파일을 다른 목록에 불러오면 없는 줄만 뒤에 붙는다
+  assert.equal(f.exports.kevWatch.name, "kev-watch-2026-12-21.txt");
+  assert.match(f.exports.kevWatch.text, /^# toolmini 실제 공격 취약점\(KEV\) 내 제품 목록 · 2026-12-21\ntomcat 9\.0\.80\nFortinet\n/);
+  assert.equal(k.imported.msg, "watch.txt: 4줄 추가, 1줄은 이미 있음");
+  assert.equal(k.imported.text, "fortinet\nExample Extra 1.0\ntomcat 9.0.80\nIvanti\nMicrosoft Exchange\nCitrix NetScaler");
+  // Dockerfile 베이스 이미지 → /vuln: 계열만 적힌 Node 16 은 지원 종료만, Debian 12 는 지원 끝남, Tomcat 9.0.80 은 취약점
+  assert.deepEqual(f.dockerBases.map((t) => t.split("\n")[1]), ["node:16", "bitnami/tomcat:9.0.80-debian-12-r0"]);
+  assert.match(f.dockerBases[1], /Tomcat 9\.0\.80\s*·\s*Debian 12/);
+  assert.equal(f.dockerVuln.summary, "결과: 1개 중 1개에 취약점");
+  assert.deepEqual(f.dockerVuln.sections.map((x) => x.title), ["Apache Tomcat 9.0.80"]);
+  assert.match(f.dockerVuln.eol[0], /^Node\.js 16\n\n버전이 계열\(16\)까지만 있어 취약점은 보지 않았습니다/);
+  assert.match(f.dockerVuln.eol[1], /^Debian 12: endoflife\.date[\s\S]*2026-06-10 에 지원이 끝났습니다/);
 
   for (const b of BROWSERS) {
     const l = R[b].live;

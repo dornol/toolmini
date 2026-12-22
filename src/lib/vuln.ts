@@ -32,6 +32,8 @@ export type Product = {
 	eol?: string;
 	/** 결과에 붙이는 안내 */
 	note?: string;
+	/** 정확한 버전의 자리 수 (이보다 짧으면 계열만 적은 것: node 16, python 3.12). 기본 3, PostgreSQL 은 2 (16.1) */
+	parts?: number;
 };
 
 const SPRING_NOTE = 'Spring Boot 버전만 보면 함께 들어오는 Spring Framework·Tomcat·Jackson 의 취약점은 빠집니다. 의존성 트리(gradle dependencies·mvn dependency:tree)를 넣으면 모두 봅니다';
@@ -228,7 +230,8 @@ export const PRODUCTS: Product[] = [
 		label: 'PostgreSQL',
 		names: ['postgresql', 'postgres', 'pg', '포스트그레스'],
 		bitnami: 'postgresql',
-		eol: 'postgresql'
+		eol: 'postgresql',
+		parts: 2
 	},
 	{
 		id: 'mariadb',
@@ -376,6 +379,8 @@ export type Target = {
 	line: number;
 	/** 운영체제 패키지 목록의 배포판 자체 (Debian 12): 묻는 패키지 없이 지원 종료만 */
 	os?: true;
+	/** 버전을 계열까지만 적음 (node 16, tomcat 9): x.0.0 으로 물으면 엉뚱한 취약점이 나오므로 묻지 않고 지원 종료만 */
+	series?: true;
 };
 export type InputError = { line: number; input: string; error: string };
 export type Parsed = {
@@ -435,13 +440,10 @@ export function cleanVersion(v: string, eco: Ecosystem): string {
 function productTarget(p: Product, version: string, line: number): Target {
 	const pkgs: Pkg[] = [...(p.maven ?? []).map((name) => ({ ecosystem: 'Maven' as const, name })), ...(p.npm ?? []).map((name) => ({ ecosystem: 'npm' as const, name }))];
 	if (p.bitnami) pkgs.push({ ecosystem: 'Bitnami', name: p.bitnami });
-	return {
-		label: p.label,
-		version: version.replace(/^v(?=\d)/, ''),
-		pkgs,
-		product: p,
-		line
-	};
+	const v = version.replace(/^v(?=\d)/, '');
+	const t: Target = { label: p.label, version: v, pkgs, product: p, line };
+	if (/^\d+(\.\d+)*$/.test(v) && v.split('.').length < (p.parts ?? 3)) t.series = true;
+	return t;
 }
 
 function pkgTarget(ecosystem: Ecosystem, name: string, version: string, line: number): Target {
@@ -506,9 +508,29 @@ export function parseLine(raw: string, line = 1): Target | InputError | { id: st
 			.join(' ')
 			.replace(/버전|version|ver\b|v$/gi, '')
 	);
+	const os = osLine(name, words[vi], line);
+	if (os) return os;
 	const p = BY_NAME.get(name);
 	if (!p) return err(`모르는 이름입니다. Maven 좌표(group:artifact:버전)나 npm:이름@버전·pypi:이름==버전처럼 적어 주세요`);
 	return productTarget(p, words[vi], line);
+}
+
+/** 배포판 이름 + 판: 패키지 없이 지원 종료만 (endoflife.date 제품 이름, 판 번호 모양) */
+const OS_LINES: { names: string[]; label: string; eol: string; release: RegExp }[] = [
+	{ names: ['debian', '데비안'], label: 'Debian', eol: 'debian', release: /^(\d+)(?:\.\d+)*$/ },
+	{ names: ['ubuntu', '우분투'], label: 'Ubuntu', eol: 'ubuntu', release: /^(\d\d\.\d\d)(?:\.\d+)?$/ },
+	{ names: ['alpine', 'alpinelinux', '알파인'], label: 'Alpine', eol: 'alpine-linux', release: /^(\d+\.\d+)(?:\.\d+)?$/ },
+	{ names: ['rocky', 'rockylinux'], label: 'Rocky Linux', eol: 'rocky-linux', release: /^(\d+)(?:\.\d+)*$/ },
+	{ names: ['almalinux', 'alma'], label: 'AlmaLinux', eol: 'almalinux', release: /^(\d+)(?:\.\d+)*$/ },
+	{ names: ['centos'], label: 'CentOS', eol: 'centos', release: /^(\d+)(?:\.\d+)*$/ },
+	{ names: ['amazonlinux', 'amzn'], label: 'Amazon Linux', eol: 'amazon-linux', release: /^(2|2023)(?:\.[\d.]+)?$/ }
+];
+const OS_BY_NAME = new Map(OS_LINES.flatMap((o) => o.names.map((n) => [n, o] as const)));
+function osLine(name: string, version: string, line: number): Target | null {
+	const o = OS_BY_NAME.get(name);
+	const m = o?.release.exec(version);
+	if (!o || !m) return null;
+	return { label: o.label, version: m[1], pkgs: [], product: { id: o.eol, label: `${o.label} ${m[1]}`, names: [], eol: o.eol }, line, os: true };
 }
 
 /** package-lock.json (v2·v3 의 packages, v1 의 dependencies) */
@@ -908,7 +930,11 @@ export type Advice = {
 
 /** 그 버전이 속한 계열 (9.0.80 → 9.0, 18.20.1 → 18): 이름이 가장 길게 맞는 것 */
 export function releaseOf(info: EolInfo, version: string): Release | undefined {
-	return info.releases.filter((r) => version === r.name || version.startsWith(r.name + '.')).sort((a, b) => b.name.length - a.name.length)[0];
+	const hit = info.releases.filter((r) => version === r.name || version.startsWith(r.name + '.')).sort((a, b) => b.name.length - a.name.length)[0];
+	if (hit) return hit;
+	// 계열만 적었는데 계열 이름이 더 길 때 (tomcat 9 → 9.0): 그 하나뿐이면
+	const under = info.releases.filter((r) => r.name.startsWith(version + '.'));
+	return under.length === 1 ? under[0] : undefined;
 }
 
 const DAY = 86400000;
@@ -934,6 +960,8 @@ export function advise(target: Target, list: Finding[], eol?: EolInfo, now = Dat
 	if (target.os) {
 		// 배포판 자체(Debian 12 등): 패키지는 따로, 여기는 지원 종료만
 		if (latest) lines.push({ level: 'info', text: `이 판의 최신 포인트 릴리스: ${latest}` });
+	} else if (target.series) {
+		lines.push({ level: 'info', text: `버전이 계열(${v})까지만 있어 취약점은 보지 않았습니다. 정확한 버전${latest ? `(이 계열 최신 ${latest})` : ''}을 넣으면 그 버전의 취약점을 봅니다` });
 	} else if (list.length) {
 		if (minFix) {
 			if (latest && cmp(latest, minFix) >= 0)
@@ -1182,7 +1210,7 @@ export async function check(
 ): Promise<CheckResult> {
 	const notes: string[] = [];
 	const say = opt.onProgress ?? (() => {});
-	const flat = targets.flatMap((t, ti) => t.pkgs.map((pkg) => ({ ti, pkg, version: t.version })));
+	const flat = targets.flatMap((t, ti) => (t.series ? [] : t.pkgs.map((pkg) => ({ ti, pkg, version: t.version }))));
 	say(`OSV 에 ${targets.length}개 질의 중`);
 	const ids = await queryIds(f, flat, (page, found) => say(`OSV 에 ${targets.length}개 질의 중 · 공지 ${found}건 받음, ${page}쪽째`));
 	let kevP: Promise<Map<string, KevEntry>> | undefined;

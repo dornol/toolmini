@@ -23,9 +23,10 @@
 	}
 </script>
 
+<!-- 복사됨: 초록 배경(btn-success)은 11px 글자 대비가 4.19:1 로 모자라 테두리만 바꾸고 글로 알린다 -->
 <button
 	type="button"
-	class="btn btn-xs whitespace-nowrap {copied ? 'btn-success' : 'btn-ghost border-base-300'}"
+	class="btn btn-xs btn-ghost whitespace-nowrap {copied ? 'border-success' : 'border-base-300'}"
 	onclick={copy}
 	disabled={!text}
 >

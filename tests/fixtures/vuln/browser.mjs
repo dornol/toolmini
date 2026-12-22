@@ -97,6 +97,13 @@ async function download(page, name) {
   return { name: d.suggestedFilename(), parts: Object.fromEntries(Object.entries(unzipSync(new Uint8Array(b))).map(([k, v]) => [k, strFromU8(v)])), file: Object.keys(files).length - 1 };
 }
 
+/** 다시 열거나 떠나기 전: SvelteKit 이 시작하며 받는 모듈(오류 화면 등)이나 마우스가 멈춘 링크의 미리 받기(data-sveltekit-preload-data="hover")가
+ *  끝나기 전에 떠나면 WebKit 이 "Importing a module script failed" 를 낸다 */
+async function settle(page) {
+  await page.mouse.move(0, 0);
+  await page.waitForLoadState("networkidle");
+}
+
 /** 결과 화면을 글로: 요약 표, 대상별 제목·권고·취약점 줄 */
 async function read(page) {
   await page.waitForFunction(() => /^결과:/.test(document.querySelector("#sum-h")?.textContent ?? "") && !document.querySelector("[aria-busy=true]"), null, { timeout: 120000 });
@@ -208,6 +215,7 @@ async function fake() {
     localStorage.setItem("kev-seen", JSON.stringify({ at: "2026-12-01", ids: ["CVE-2099-1001", "CVE-2099-4003"] }));
     localStorage.removeItem("kev-watch");
   });
+  await settle(page);
   await page.reload();
   await hydrated(page);
   const kevRead = () =>
@@ -243,14 +251,34 @@ async function fake() {
   await page.getByRole("button", { name: "모두 확인함" }).click();
   out.kev.afterSeen = await kevRead();
   // 다시 열어도 내 제품·확인함이 남는다
+  await settle(page);
   await page.reload();
   await page.waitForSelector("#kev-list", { timeout: 30000 });
   out.kev.reloaded = await kevRead();
+  // 내 제품 목록을 파일로 저장 → 다른 목록에 불러오기 (이미 있는 줄은 빼고 붙인다)
+  out.exports.kevWatch = await download(page, "파일로 저장");
+  const watchBox = page.getByLabel("내 제품 목록");
+  await watchBox.fill("fortinet\nExample Extra 1.0");
+  await page.locator("section[aria-labelledby=watch-h] input[type=file]").setInputFiles({ name: "watch.txt", mimeType: "text/plain", buffer: Buffer.from(out.exports.kevWatch.text) });
+  await page.waitForSelector("#watch-import");
+  out.kev.imported = { msg: (await page.locator("#watch-import").innerText()).trim(), text: await watchBox.inputValue() };
   // CVE 를 누르면 /vuln?q= 로 바로 찾아본다
   await page.locator("#kev-list a", { hasText: "CVE-2099-4001" }).click();
   await page.waitForURL(/\/vuln\/?\?q=CVE-2099-4001$/);
   await page.waitForFunction(() => document.querySelectorAll("main section[id^=id-]").length === 1, null, { timeout: 60000 });
   out.kev.link = await read(page);
+  // Dockerfile 의 베이스 이미지 → 「지원 종료·취약점 확인」 → /vuln 이 바로 묻는다 (Tomcat 9.0.80 + Debian 12, 계열만 적힌 Node 16)
+  await settle(page);
+  await page.goto(`${base}/docker`);
+  await hydrated(page);
+  await page.getByRole("tab", { name: "Dockerfile" }).click();
+  await page.getByRole("button", { name: "점검", exact: true }).click();
+  await page.locator("#df-in").fill("FROM node:16 AS web\nRUN npm ci\nFROM bitnami/tomcat:9.0.80-debian-12-r0\nCOPY --from=web /app /app\n");
+  out.dockerBases = await page.locator("#df-bases li").allInnerTexts();
+  await page.getByRole("button", { name: "지원 종료·취약점 확인" }).click();
+  await page.waitForURL(/\/vuln\/?$/);
+  out.dockerVuln = await read(page);
+  out.dockerVuln.eol = await page.locator("[aria-label=배포판]").allInnerTexts();
   out.requests = [...new Set(log)].sort();
   out.errors = errors;
   await ctx.close();

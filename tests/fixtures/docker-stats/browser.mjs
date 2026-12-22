@@ -100,6 +100,27 @@ out.jvm = {
   tab: (await page.getByRole("tab", { selected: true }).innerText()).trim(),
 };
 
+// kubectl top pods --containers + 한도 목록 (k3s 에서 받은 것)
+await page.getByRole("tab", { name: "docker stats" }).click();
+await page
+  .locator("#stats-in")
+  .fill(txt("k8s-top-containers.txt") + "\n" + txt("k8s-limits.txt"));
+out.k8s = await read();
+
+// 디스크 탭: 페이지 예시(빈 Docker 안에서 받은 df·df -v)
+await page.getByRole("tab", { name: "디스크 (system df)" }).click();
+out.df = {
+  totals: (await page.locator("#df-totals tbody tr").allInnerTexts()).map((s) =>
+    s.replace(/\s+/g, " ").trim(),
+  ),
+  commands: (await page.locator("#df-commands > li").allInnerTexts()).map((s) =>
+    s.replace(/\s+/g, " ").trim(),
+  ),
+  top: (await page.locator("#df-top tr").allInnerTexts()).map((s) =>
+    s.replace(/\s+/g, " ").trim(),
+  ),
+};
+
 // 홈 화면에 붙여 넣기 → 추천 첫 번째가 docker stats 탭
 await page.goto(`${base}/`);
 await page.getByLabel("붙여 넣을 내용").fill(txt("all.txt"));

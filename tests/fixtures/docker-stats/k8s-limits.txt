@@ -1,0 +1,4 @@
+api-68796f6bc7-t527m app=64Mi sidecar=32Mi
+batch-5779b44f5d-k6z9p batch=
+web-79dc84c75d-95ssd web=100M log=
+web-79dc84c75d-pt8mn web=100M log=

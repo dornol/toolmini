@@ -1,0 +1,7 @@
+Deleted Images:
+untagged: sha256:4be83974aa0abff68ebda4be3c6707187dd0fbc89c9cb4ac810e771a5f9c7ab3
+deleted: sha256:4be83974aa0abff68ebda4be3c6707187dd0fbc89c9cb4ac810e771a5f9c7ab3
+deleted: sha256:7fbc7ae40299af3d12fb4bd88f205688e1cc80868d949049e5a5195848dfe563
+deleted: sha256:dc9108fabfcecc4471ed5be157a863b425288acf4dd908e08eb718a3766be008
+
+Total reclaimed space: 7.02MB

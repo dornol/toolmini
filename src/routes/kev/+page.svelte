@@ -14,6 +14,21 @@
 	let status = $state<'loading' | 'ok' | 'error'>('loading');
 	let error = $state('');
 	let watchText = $state('');
+	let importMsg = $state('');
+	/** 내 제품 목록 파일 불러오기: 지금 목록 뒤에 없는 줄만 붙인다 */
+	async function importWatch(e: Event) {
+		const input = e.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		input.value = '';
+		if (!file) return;
+		if (file.size > 1024 * 1024) {
+			importMsg = '1 MB 가 넘는 파일은 내 제품 목록이 아닌 것 같습니다';
+			return;
+		}
+		const r = K.mergeWatch(watchText, await file.text());
+		watchText = r.text;
+		importMsg = `${file.name}: ${r.added}줄 추가${r.dup ? `, ${r.dup}줄은 이미 있음` : ''}`;
+	}
 	let seen = $state<Set<string> | null>(null);
 	let days = $state(30);
 	let query = $state('');
@@ -99,6 +114,9 @@
 			<span class="text-base-content/60 text-xs">이 브라우저에 저장</span>
 			<div class="ml-auto flex gap-2">
 				<button class="btn btn-xs btn-soft" onclick={() => (watchText = K.WATCH_SAMPLE)}>예시</button>
+				<label class="btn btn-xs btn-ghost border-base-300" title="저장해 둔 목록 파일의 줄을 지금 목록 뒤에 붙입니다 (이미 있는 줄은 빼고)">파일 불러오기<input type="file" class="hidden" accept=".txt,text/plain" onchange={importWatch} /></label>
+				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => saveFile(K.watchFile(watchText, today()), exportName('kev-watch', today(), 'txt'), 'text/plain;charset=utf-8')} disabled={!watchText.trim()} title="다른 브라우저·PC 로 옮기려면 파일로 저장해 거기서 불러오세요">파일로 저장</button>
+				<CopyButton text={watchText.trim()} />
 			</div>
 		</div>
 		<textarea
@@ -109,7 +127,7 @@
 			placeholder={'한 줄에 하나씩 (업체·제품 이름, 버전은 있어도 됨)\nFortinet\nMicrosoft Exchange\ntomcat 9.0.80'}
 		></textarea>
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-			<span class="text-base-content/70" aria-live="polite">{#if watchList.length}{watchList.length}개 · 전체 목록에서 {mineCount}건이 이름이 맞음{/if}</span>
+			<span class="text-base-content/70" aria-live="polite">{#if watchList.length}{watchList.length}개 · 전체 목록에서 {mineCount}건이 이름이 맞음{/if}{#if importMsg}{watchList.length ? ' · ' : ''}<span id="watch-import">{importMsg}</span>{/if}</span>
 			{#if vlines.length}
 				<button class="btn btn-sm btn-soft" onclick={checkVersions} disabled={vstatus === 'loading'} title="버전까지 적은 {vlines.length}줄을 공개 취약점 DB(OSV)에 물어 그 버전에 걸린 실제 공격 취약점을 봅니다">
 					{#if vstatus === 'loading'}<span class="loading loading-spinner loading-xs"></span>{/if}내 버전 검사 ({vlines.length})

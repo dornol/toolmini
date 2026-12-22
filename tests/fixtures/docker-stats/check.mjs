@@ -122,8 +122,10 @@ export function checkStatsDir(dir) {
   const [cli] = api.cli.split(" / ");
   const got = S.parseSize(cli);
   const want = api.usage - api.inactive_file;
-  // CLI 는 유효숫자 4자리로 찍는다
-  assert.ok(Math.abs(got - want) / want < 0.001, `${cli} ≠ ${want}`);
+  // CLI 는 유효숫자 4자리로 찍는다. CLI 앞뒤로 읽은 API 값(after) 사이면 된다 (하는 일 없는 컨테이너도 kB 단위로 움직임)
+  const lo = Math.min(want, api.after ?? want) * 0.999;
+  const hi = Math.max(want, api.after ?? want) * 1.001;
+  assert.ok(got >= lo && got <= hi, `${cli} ≠ ${want}…${api.after ?? want}`);
   return { host, snapshots: ps.snapshots.length };
 }
 
@@ -198,7 +200,118 @@ export function checkBrowsers(dir) {
   );
   // JVM 힙 계산으로: 512 MiB 한도 → JVM 메모리 탭, 기본값이면 힙 128 MiB
   assert.deepEqual(c.jvm, { mem: "512m", heap: "128 MiB", tab: "JVM 메모리" });
+  // kubectl top --containers + 한도: 컨테이너마다 한도, 한도 없는 컨테이너
+  const k8s = Object.fromEntries(
+    c.k8s.rows.map((x) => [
+      x.cells[0]
+        .replace(/^(위험|주의|참고|여유)/, "")
+        .replace(/-[a-z0-9]+-[a-z0-9]+\//, "/"),
+      x.cells[2],
+    ]),
+  );
+  assert.equal(k8s["api/app"], "64 MiB");
+  assert.equal(k8s["web/log"], "없음");
+  assert.equal(k8s["web/web"], "95.4 MiB");
+  assert.match(c.k8s.summary, /한도 합계 [\d.]+ MiB/);
+  // 디스크 탭 예시
+  assert.deepEqual(
+    c.df.totals.map((t) => t.split(" ")[0]),
+    ["이미지", "컨테이너", "볼륨", "빌드"],
+  );
+  assert.ok(
+    c.df.commands.some((t) =>
+      /^docker volume prune -a 데이터 삭제 약 18 MB/.test(t),
+    ),
+    c.df.commands.join("\n"),
+  );
+  assert.ok(
+    c.df.commands.some((t) => /^docker container prune 약 10 MB/.test(t)),
+  );
   // 홈 화면에 붙여 넣으면 docker stats 탭으로
   assert.match(c.home, /^Docker · 컨테이너 docker stats 탭 확실/);
   assert.deepEqual([c.homeTab, c.homeRows], ["docker stats", 4]);
+}
+
+/** make-k8s.sh 결과: kubectl top pods 를 한도 목록과 함께 읽는다 (api: app 64Mi + sidecar 32Mi, batch: 한도 없음, web: web 100M + log 없음) */
+export function checkK8sDir(dir) {
+  const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+  const limits = read("k8s-limits.txt");
+  const pod = (name) => name.replace(/-[a-z0-9]+-[a-z0-9]+$/, "");
+  const by = (a) =>
+    Object.fromEntries(
+      a.items.map((x) => [
+        x.row.name
+          .split("/")
+          .map((s, i, all) =>
+            i === all.length - 1 && all.length > 1 && !/-/.test(s) ? s : pod(s),
+          )
+          .join("/"),
+        x,
+      ]),
+    );
+
+  // 파드 줄: 한도 없이는 사용량만, 한도를 붙이면 파드 한도 = 컨테이너 한도 합, 하나라도 없으면 한도 없음
+  const p0 = S.parseStats(read("k8s-top.txt"));
+  assert.deepEqual([p0.kind, p0.limited, p0.skipped], ["k8s", 0, []]);
+  const a0 = S.analyze(p0);
+  assert.equal(a0.items.length, 4);
+  assert.ok(a0.notes.some((n) => n.text.includes(S.K8S_LIMIT_CMD)));
+  assert.ok(a0.items.every((x) => x.pct == null && !x.noLimit));
+  const p1 = S.parseStats(read("k8s-top.txt") + "\n" + limits);
+  assert.equal(p1.limited, 4);
+  const a1 = S.analyze(p1);
+  const x1 = by(a1);
+  assert.equal(x1.api.row.limit, 96 * Mi);
+  // /dev/shm 에 쓴 50MB (47.7Mi) 가 MEMORY 에 들어간다
+  assert.ok(
+    x1.api.row.usage >= 45 * Mi && x1.api.row.usage <= 52 * Mi,
+    String(x1.api.row.usage),
+  );
+  assert.equal(x1.batch.noLimit, true);
+  assert.equal(x1.web.noLimit, true);
+  assert.match(x1.batch.notes[0].text, /resources\.limits\.memory/);
+  assert.deepEqual(
+    [a1.limited, a1.noLimit, a1.limitSum, a1.host, a1.kind],
+    [1, 3, 96 * Mi, null, "k8s"],
+  );
+  assert.deepEqual(a1.notes, []);
+
+  // --containers: 컨테이너마다 그 한도 (100M 은 십진: 100×10⁶)
+  const a2 = S.analyze(
+    S.parseStats(read("k8s-top-containers.txt") + "\n" + limits),
+  );
+  const x2 = by(a2);
+  assert.equal(x2["api/app"].row.limit, 64 * Mi);
+  assert.ok(
+    x2["api/app"].pct > 70 && x2["api/app"].pct < 82,
+    String(x2["api/app"].pct),
+  );
+  assert.equal(x2["api/sidecar"].row.limit, 32 * Mi);
+  assert.equal(x2["web/web"].row.limit, 100e6);
+  assert.equal(x2["web/log"].noLimit, true);
+  assert.equal(x2["batch/batch"].noLimit, true);
+  assert.equal(a2.items.length, 7);
+
+  // -A: NAMESPACE 열, 한도 목록(이 자료는 -n shop)은 파드 이름으로 맞춘다
+  const p3 = S.parseStats(read("k8s-top-all.txt") + "\n" + limits);
+  const names = p3.snapshots[0].rows.map((r) => r.name);
+  assert.ok(
+    names.includes(
+      `shop/${a1.items.find((x) => x.row.name.startsWith("api-")).row.name}`,
+    ),
+  );
+  assert.ok(names.some((n) => n.startsWith("kube-system/metrics-server-")));
+  assert.equal(p3.limited, 4);
+  const a3 = S.analyze(p3);
+  assert.equal(
+    a3.items.find((x) => x.row.name.startsWith("shop/api-")).row.limit,
+    96 * Mi,
+  );
+  assert.equal(
+    a3.items.find((x) => x.row.name.startsWith("kube-system/coredns-")).row
+      .limit,
+    null,
+  );
+  // 홈 화면: kubectl top → docker stats 탭
+  return { pods: a1.items.length };
 }

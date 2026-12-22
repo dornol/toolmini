@@ -1,0 +1,5 @@
+NAME                     CPU(cores)   MEMORY(bytes)   
+api-68796f6bc7-t527m     0m           48Mi            
+batch-5779b44f5d-k6z9p   0m           0Mi             
+web-79dc84c75d-95ssd     0m           0Mi             
+web-79dc84c75d-pt8mn     0m           0Mi             

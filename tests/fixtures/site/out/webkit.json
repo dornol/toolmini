@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "78872fa3a3e0e9f7"
+     "hash": "3f03bc78ceb6696e"
     }
    ]
   },
@@ -823,31 +823,35 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "d3ac0ca6d7d7c539"
+     "hash": "769be5ec6493bd47"
     },
     {
      "step": "run ↔ compose · 예시",
-     "hash": "d3ac0ca6d7d7c539"
+     "hash": "769be5ec6493bd47"
     },
     {
      "step": "docker stats · 예시",
-     "hash": "766139cf6a031c09"
+     "hash": "ae0929aced11e252"
+    },
+    {
+     "step": "디스크 (system df) · 예시",
+     "hash": "19129fc4c7307379"
     },
     {
      "step": "compose → K8s · 예시",
-     "hash": "51fbe4fb9d960607"
+     "hash": "94f676b89c81bd55"
     },
     {
      "step": "구조 그림 · 점검 · 예시: compose (프록시·API·DB·캐시)",
-     "hash": "f7651287e0178239"
+     "hash": "5a7a1c0a94338f1a"
     },
     {
      "step": "구조 그림 · 점검 · 예시: compose 실수 모음",
-     "hash": "43294f6dd5ff2076"
+     "hash": "b991056e0cba8b49"
     },
     {
      "step": "구조 그림 · 점검 · 예시: Kubernetes (끊긴 연결 포함)",
-     "hash": "00b9d7a7cc0bef9b"
+     "hash": "af4fe1c6d801f9b4"
     }
    ]
   },
@@ -1501,7 +1505,7 @@
     ],
     "leaks": [],
     "filled": 1,
-    "clicked": 3
+    "clicked": 6
    },
    "mobile": {
     "over": 0,
@@ -1514,11 +1518,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "0ea5779b52ba9055"
+     "hash": "424cdf21ac767520"
     },
     {
      "step": "예시",
-     "hash": "aa411aa075fb6fdf"
+     "hash": "445a67536c2875f8"
     }
    ]
   },

@@ -1,0 +1,13 @@
+Deleted Images:
+untagged: tool:1
+deleted: sha256:ae344fdecfaa2c7e733836f0ec26d1d57a112f02d0a7664ceafd15b9e865aefd
+deleted: sha256:75d442dfdf27fc8fa515df21d02885bf2b4800261c6e8025dad90cef2e8ce008
+deleted: sha256:42d29d37c23612ea533d542ac95b928523e98c62fc29c7444b9b13ab4337d4d8
+untagged: app:2
+deleted: sha256:241d42fae3def68f5b31a809c1ce103b17e11060b84975b9e8ab0403568d98ab
+deleted: sha256:5b0e0e45fe60fdb094de806dbff7356c2c540535ed7f2fa344a9931011163c24
+deleted: sha256:42119e438d20c673fca99db35ff14fbec40e4bfa08d05da138d092e72435202e
+untagged: busybox:1.37
+deleted: sha256:a538404da3726aa948201eef461a5340e7ecced7c08ba7563f10170e2acb77d4
+
+Total reclaimed space: 45.05MB

@@ -1,0 +1,31 @@
+Images space usage:
+
+REPOSITORY   TAG       IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+tool         1         ae344fdecfaa   4 seconds ago   36.2MB    6.14MB        30.02MB       0
+app          2         241d42fae3de   4 seconds ago   66.2MB    6.14MB        60.03MB       0
+app          1         8e37ee82eec5   6 seconds ago   46.2MB    6.14MB        40.02MB       1
+busybox      1.37      5b0da975d434   2 years ago     6.14MB    6.14MB        3.839kB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE     COMMAND                  LOCAL VOLUMES   SIZE      CREATED         STATUS         NAMES
+6e45bac9fffe   app:1     "sh -c 'head -c 8000…"   1               8.19kB    3 seconds ago   Up 3 seconds   web
+
+Local Volumes space usage:
+
+VOLUME NAME                                                        LINKS     SIZE
+old-cache                                                          0         12MB
+df4547947c80ba6de216dc8b37c2e91ad5ea9621f81da6bdd4981d06d94545f4   0         6MB
+db-data                                                            1         8MB
+
+Build cache usage: 206.1MB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED         LAST USED       USAGE     SHARED
+mqrrvtktszpz   regular        40MB      5 seconds ago   5 seconds ago   1         true
+i9nmmd9zxm2c   regular        60MB      5 seconds ago   4 seconds ago   1         false
+8g37owmkmiso   regular        60MB      4 seconds ago   4 seconds ago   1         true
+7cu3ewqa3bwu   regular        30MB      3 seconds ago   3 seconds ago   1         true
+636equi7zxip   regular        14MB      3 seconds ago   3 seconds ago   1         false
+p1lez064qzsn   source.local   8.19kB    5 seconds ago   3 seconds ago   5         false
+wcjazkz44c7f   source.local   4.1kB     5 seconds ago   3 seconds ago   5         false
+b48m5qe3j7yi   regular        1.9MB     5 seconds ago   3 seconds ago   5         true

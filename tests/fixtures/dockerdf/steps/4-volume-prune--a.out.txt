@@ -1,0 +1,4 @@
+Deleted Volumes:
+old-cache
+
+Total reclaimed space: 12MB

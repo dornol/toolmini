@@ -5,6 +5,7 @@
 //   docker stats (스트리밍을 파일로 받음)  ESC[H … ESC[K 로 둘러싼 같은 표가 여러 번 → 잰 순서대로 비교
 //   docker stats --format json             {"MemUsage":"4.977MiB / 100MiB", ...} 한 줄에 하나
 //   --format 'table {{.Name}}\t{{.MemUsage}}'  머리줄의 열 이름으로 찾음
+//   kubectl top pods [-A] [--containers]   NAME CPU(cores) MEMORY(bytes): 한도가 없어 화면이 안내하는 jsonpath 명령의 "파드 컨테이너=한도 …" 줄을 함께 받는다 (k3s 로 확인)
 // MEM USAGE 는 cgroup 사용량에서 inactive_file(곧 비울 수 있는 페이지 캐시)을 뺀 값이다 (cgroup v2, docker CLI 와 API 값으로 대조).
 // 그래서 active 페이지 캐시와 tmpfs(/dev/shm)는 들어가고, JVM 힙 크기와는 다르다.
 
@@ -23,9 +24,18 @@ export type Row = {
 	blockIn: number | null;
 	blockOut: number | null;
 	pids: number | null;
+	/** Kubernetes: limits.memory 를 걸지 않음을 한도 목록으로 앎 */
+	unlimited?: boolean;
 };
 export type Snapshot = { line: number; rows: Row[] };
-export type Parsed = { snapshots: Snapshot[]; skipped: { line: number; text: string }[] };
+export type Parsed = {
+	snapshots: Snapshot[];
+	skipped: { line: number; text: string }[];
+	/** kubectl top 이면 k8s */
+	kind: 'docker' | 'k8s';
+	/** kubectl top 의 줄 중 한도 목록에서 한도를 찾은 수 */
+	limited?: number;
+};
 
 const Ki = 1024;
 const UNITS: Record<string, number> = {
@@ -52,6 +62,15 @@ export function parseSize(s: string): number | null {
 	if (!m) return null;
 	const u = UNITS[(m[2] || 'b').toLowerCase()];
 	return u == null ? null : parseFloat(m[1]) * u;
+}
+
+/** Kubernetes 수량: 64Mi·1Gi·128974848·100M(=100×10⁶)·1e9·1500m(밀리) → 바이트 */
+export function parseQuantity(s: string): number | null {
+	const m = /^(\d+(?:\.\d+)?(?:e[+-]?\d+)?)(Ki|Mi|Gi|Ti|Pi|Ei|k|K|M|G|T|P|E|m)?$/.exec(s.trim());
+	if (!m) return null;
+	const n = parseFloat(m[1]);
+	const u: Record<string, number> = { Ki: Ki, Mi: Ki ** 2, Gi: Ki ** 3, Ti: Ki ** 4, Pi: Ki ** 5, Ei: Ki ** 6, k: 1e3, K: 1e3, M: 1e6, G: 1e9, T: 1e12, P: 1e15, E: 1e18, m: 1e-3 };
+	return n * (m[2] ? u[m[2]] : 1);
 }
 
 function pct(s: string): number | null {
@@ -150,6 +169,12 @@ function fromJson(o: Record<string, unknown>, line: number): Row | null {
 	return toRow(c, line);
 }
 
+/** kubectl top pods 머리줄: [NAMESPACE] [POD] NAME CPU(cores) MEMORY(bytes) */
+const K8S_HEAD = /^(NAMESPACE\s+)?(POD\s+)?NAME\s+CPU\(cores\)\s+MEMORY\(bytes\)\s*$/;
+/** 화면이 안내하는 한도 명령의 한 줄: "[ns/]파드 컨테이너=64Mi 컨테이너2=" */
+const K8S_LIMIT = /^(\S+)((?:\s+[a-z0-9][\w.-]*=\S*)+)$/;
+export const K8S_LIMIT_CMD = `kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}/{.metadata.name}{range .spec.containers[*]}{" "}{.name}={.resources.limits.memory}{end}{"\\n"}{end}'`;
+
 /** 붙여 넣은 글 → 잰 순서대로 스냅숏. 머리줄이 다시 나오거나 같은 컨테이너가 다시 나오면 다음 스냅숏 */
 export function parseStats(text: string): Parsed {
 	// 스트리밍 출력의 화면 지우기(ESC[H ESC[J ESC[K ESC[2J)와 색은 지운다. 표마다 머리줄이 다시 나와 스냅숏이 나뉜다.
@@ -162,6 +187,9 @@ export function parseStats(text: string): Parsed {
 	const snapshots: Snapshot[] = [];
 	const skipped: Parsed['skipped'] = [];
 	let cols: ReturnType<typeof header> = null;
+	let k8s: { ns: boolean; pod: boolean } | null = null;
+	// 파드 → 컨테이너 → 한도 (null: 걸지 않음). "ns/파드" 와 "파드" 둘 다로 찾는다
+	const limits = new Map<string, Map<string, number | null>>();
 	let cur: Snapshot | null = null;
 	const push = (row: Row) => {
 		if (!cur || cur.rows.some((r) => r.name === row.name)) {
@@ -174,7 +202,54 @@ export function parseStats(text: string): Parsed {
 		const line = i + 1;
 		const t = raw.trim();
 		if (!t) return;
-		if (/^(\$|#|>)?\s*(sudo\s+)?(docker|podman)(\s+compose)?\s+(container\s+)?stats\b/.test(t)) return;
+		if (/^(\$|#|>)?\s*(sudo\s+)?((docker|podman)(\s+compose)?\s+(container\s+)?stats|kubectl\s+(top|get))\b/.test(t)) return;
+		const kh = K8S_HEAD.exec(t);
+		if (kh) {
+			k8s = { ns: !!kh[1], pod: !!kh[2] };
+			cols = null;
+			cur = { line, rows: [] };
+			snapshots.push(cur);
+			return;
+		}
+		const lm = K8S_LIMIT.exec(t);
+		if (lm) {
+			const m = new Map<string, number | null>();
+			for (const kv of lm[2].trim().split(/\s+/)) {
+				const [c, v] = [kv.slice(0, kv.indexOf('=')), kv.slice(kv.indexOf('=') + 1)];
+				m.set(c, v ? parseQuantity(v) : null);
+			}
+			limits.set(lm[1], m);
+			if (lm[1].includes('/')) limits.set(lm[1].slice(lm[1].indexOf('/') + 1), m);
+			return;
+		}
+		if (k8s) {
+			const tok = t.split(/\s+/);
+			const want = 3 + (k8s.ns ? 1 : 0) + (k8s.pod ? 1 : 0);
+			const usage = tok.length === want ? parseQuantity(tok[want - 1]) : null;
+			const cpu = tok.length === want ? parseQuantity(tok[want - 2]) : null;
+			if (usage == null || cpu == null) {
+				skipped.push({ line, text: t });
+				return;
+			}
+			const [ns, pod, ctr] = k8s.ns ? [tok[0], tok[1], k8s.pod ? tok[2] : null] : [null, tok[0], k8s.pod ? tok[1] : null];
+			const name = `${ns ? ns + '/' : ''}${pod}${ctr ? '/' + ctr : ''}`;
+			// CPU 는 코어 하나를 100% 로 (docker stats 와 같은 기준)
+			push({
+				line,
+				name,
+				cpu: Math.round(cpu * 1000) / 10,
+				usage,
+				limit: null,
+				memPct: null,
+				netIn: null,
+				netOut: null,
+				blockIn: null,
+				blockOut: null,
+				pids: null,
+				k8s: { pod: ns ? `${ns}/${pod}` : pod, ctr }
+			} as Row);
+			return;
+		}
 		if (t.startsWith('{')) {
 			try {
 				const row = fromJson(JSON.parse(t), line);
@@ -197,7 +272,24 @@ export function parseStats(text: string): Parsed {
 		if (row) push(row);
 		else skipped.push({ line, text: t });
 	});
-	return { snapshots: snapshots.filter((s) => s.rows.length), skipped };
+	const snaps = snapshots.filter((s) => s.rows.length);
+	if (!k8s) return { snapshots: snaps, skipped, kind: 'docker' };
+	// kubectl top 의 줄에 한도 붙이기: 컨테이너 줄은 그 컨테이너, 파드 줄은 모든 컨테이너에 한도가 있을 때 합 (하나라도 없으면 파드 전체는 한도 없음)
+	let limited = 0;
+	for (const sn of snaps)
+		for (const r of sn.rows as (Row & { k8s?: { pod: string; ctr: string | null } })[]) {
+			const k = r.k8s!;
+			delete r.k8s;
+			const m = limits.get(k.pod) ?? limits.get(k.pod.slice(k.pod.indexOf('/') + 1));
+			if (!m) continue;
+			limited++;
+			const vals = k.ctr ? [m.get(k.ctr)] : [...m.values()];
+			if (vals.some((v) => v === undefined)) continue;
+			if (vals.some((v) => v == null)) r.unlimited = true;
+			else r.limit = (vals as number[]).reduce((a, b) => a + b, 0);
+		}
+	if (!limits.size) for (const sn of snaps) for (const r of sn.rows) delete (r as { k8s?: unknown }).k8s;
+	return { snapshots: snaps, skipped, kind: 'k8s', limited };
 }
 
 export type Level = 'error' | 'warn' | 'info';
@@ -230,6 +322,7 @@ export type Analysis = {
 	noLimit: number;
 	snapshots: number;
 	notes: Note[];
+	kind: Parsed['kind'];
 };
 
 const same = (a: number, b: number) => Math.abs(a - b) <= Math.max(a, b) * 0.001;
@@ -262,7 +355,7 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 	const live = rows.filter((r) => !(r.usage === 0 && r.limit === 0));
 
 	let host: Analysis['host'] = opt.host && opt.host > 0 ? { bytes: opt.host, from: 'input' } : null;
-	if (!host) {
+	if (!host && p.kind !== 'k8s') {
 		const limits = live.map((r) => r.limit).filter((x): x is number => x != null && x > 0);
 		const max = limits.length ? Math.max(...limits) : 0;
 		// 사람이 건 한도(-m 512m, 1g)는 MiB 로 딱 떨어지고, 호스트 메모리(7.748GiB)는 커널이 떼어 간 만큼 떨어지지 않는다
@@ -272,7 +365,7 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 	const items: Item[] = rows.map((row) => {
 		const stopped = row.usage === 0 && row.limit === 0;
 		const notes: Note[] = [];
-		const noLimit = !stopped && host != null && row.limit != null && (same(row.limit, host.bytes) || row.limit > host.bytes);
+		const noLimit = !!row.unlimited || (!stopped && host != null && row.limit != null && (same(row.limit, host.bytes) || row.limit > host.bytes));
 		const pct = !stopped && !noLimit && row.usage != null && row.limit ? (row.usage / row.limit) * 100 : null;
 		const free = pct != null ? row.limit! - row.usage! : null;
 		if (stopped) notes.push({ level: 'info', text: '멈춘 컨테이너입니다 (docker stats -a 로 보면 0B / 0B).' });
@@ -282,7 +375,12 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 				text: `한도의 ${pct.toFixed(1)}% 를 씁니다. 남은 ${fmt(free!)} 를 넘기면 커널이 컨테이너 안 프로세스를 죽입니다 (OOMKilled, 종료 코드 137). 다만 페이지 캐시가 많으면 커널이 먼저 비웁니다.`
 			});
 		else if (pct != null && pct >= 80) notes.push({ level: 'warn', text: `한도의 ${pct.toFixed(1)}% 를 씁니다 (남은 ${fmt(free!)}).` });
-		if (noLimit)
+		if (row.unlimited)
+			notes.push({
+				level: 'warn',
+				text: `메모리 한도(resources.limits.memory)가 없는 컨테이너가 있습니다. 메모리가 새면 노드 메모리를 다 쓰고, 노드가 모자라면 이 파드가 먼저 쫓겨납니다(Evicted). limits.memory 를 거세요.`
+			});
+		else if (noLimit)
 			notes.push({
 				level: 'warn',
 				text: `메모리 한도가 없습니다 (LIMIT 가 호스트 메모리 ${fmt(host!.bytes)}). 메모리가 새면 호스트 전체를 써 다른 컨테이너까지 함께 죽을 수 있습니다. docker run -m, compose 의 mem_limit 또는 deploy.resources.limits.memory 로 거세요.${row.limit! > host!.bytes * 1.001 ? '' : ' 호스트보다 큰 한도를 건 경우에도 이렇게 보입니다.'}`
@@ -308,7 +406,7 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 	items.sort((a, b) => RANK[a.level] - RANK[b.level] || (b.pct ?? -1) - (a.pct ?? -1) || (b.row.usage ?? 0) - (a.row.usage ?? 0));
 
 	const running = items.filter((x) => !x.stopped);
-	const limitedItems = running.filter((x) => !x.noLimit && x.row.limit != null && x.row.limit > 0 && host != null);
+	const limitedItems = running.filter((x) => !x.noLimit && x.row.limit != null && x.row.limit > 0 && (host != null || p.kind === 'k8s'));
 	const usage = running.reduce((a, x) => a + (x.row.usage ?? 0), 0);
 	const limitSum = limitedItems.reduce((a, x) => a + x.row.limit!, 0);
 	const notes: Note[] = [];
@@ -318,8 +416,10 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 			text: `한도를 건 컨테이너 ${limitedItems.length}개의 한도 합 ${fmt(limitSum)} 가 호스트 메모리 ${fmt(host.bytes)} 보다 큽니다. 모두 한도까지 차면 호스트 메모리가 모자랍니다.`
 		});
 	if (host && usage >= host.bytes * 0.85) notes.push({ level: 'warn', text: `컨테이너들이 호스트 메모리의 ${((usage / host.bytes) * 100).toFixed(0)}% 를 씁니다.` });
+	if (p.kind === 'k8s' && !p.limited)
+		notes.push({ level: 'info', text: `kubectl top 은 한도를 찍지 않습니다. 이 명령의 출력도 함께 붙여 넣으면 한도 대비 사용률·한도 없는 컨테이너를 봅니다: ${K8S_LIMIT_CMD}` });
 	// MiB 로 떨어지지 않는 한도(호스트 메모리처럼 보이는 값)가 있을 때만
-	if (!host && running.some((x) => x.row.limit != null && x.row.limit > 0 && x.row.limit % Ki ** 2 !== 0))
+	if (!host && p.kind !== 'k8s' && running.some((x) => x.row.limit != null && x.row.limit > 0 && x.row.limit % Ki ** 2 !== 0))
 		notes.push({ level: 'info', text: '한도를 안 건 컨테이너는 LIMIT 에 호스트 메모리가 찍힙니다. 어느 것인지 알려면 호스트 메모리를 넣으세요 (docker info 의 Total Memory).' });
 	return {
 		items,
@@ -331,7 +431,8 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 		limited: limitedItems.length,
 		noLimit: running.filter((x) => x.noLimit).length,
 		snapshots: snaps.length,
-		notes
+		notes,
+		kind: p.kind
 	};
 }
 

@@ -1,0 +1,4 @@
+Deleted Volumes:
+df4547947c80ba6de216dc8b37c2e91ad5ea9621f81da6bdd4981d06d94545f4
+
+Total reclaimed space: 6MB

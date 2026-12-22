@@ -160,8 +160,10 @@ export function checkSite(dir, routes) {
       clicked += s.clicked;
       for (const e of new Set(s.external)) {
         const [phase, host] = e.split(" ");
+        // 열 때 부르는 곳(load)은 항목마다 나눠 부르기도 해서, 느린 브라우저에서는 다음 단계 요청으로 적힐 수 있다 (CI 의 WebKit /links)
         assert.ok(
-          EXTERNAL[phase]?.[route]?.includes(host),
+          EXTERNAL[phase]?.[route]?.includes(host) ||
+            EXTERNAL.load[route]?.includes(host),
           `${at}: 바깥 요청 ${e}`,
         );
       }

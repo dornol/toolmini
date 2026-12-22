@@ -27,11 +27,12 @@
 	const parsed = $derived(V.parseInput(text));
 	const parsedAfter = $derived(compare ? V.parseInput(after) : null);
 	const comparing = $derived(!!parsedAfter?.targets.length && !!parsed.targets.length);
-	// 배포판 자체(Debian 12 등)는 패키지가 없고 지원 종료만: 결과 위에 따로
-	const osReport = $derived(reports.find((r) => r.target.os));
-	const pkgReports = $derived(reports.filter((r) => !r.target.os));
+	// 배포판 자체(Debian 12 등)·계열만 적은 것(node 16)은 지원 종료만: 결과 위에 따로. 취약점은 없어도 지원이 끝났거나 곧 끝나는 것도 여기서 보인다
+	const eolOnly = (r: V.Report) => !!r.target.os || !!r.target.series;
+	const osReports = $derived(reports.filter((r) => eolOnly(r) || (!V.total(r) && r.advice.lines.some((l) => l.level === 'error' || l.level === 'warning'))));
+	const pkgReports = $derived(reports.filter((r) => !eolOnly(r)));
 	const withVulns = $derived(pkgReports.filter((r) => V.total(r)));
-	const clean = $derived(pkgReports.filter((r) => !V.total(r)));
+	const clean = $derived(pkgReports.filter((r) => !V.total(r) && !osReports.includes(r)));
 
 	async function run() {
 		const { targets, ids } = parsed;
@@ -205,12 +206,12 @@
 				</div>
 			</div>
 			{#each notes as n (n)}<div role="note" class="alert alert-warning alert-soft text-sm">{n}</div>{/each}
-			{#if osReport}
+			{#each osReports as osReport, i (i)}
 				<div class="flex flex-col gap-2" aria-label="배포판">
-					<p class="text-sm"><strong>{osReport.target.product?.label}</strong>{#if osReport.eol}: <a class="link" href={osReport.eol.page} target="_blank" rel="noopener noreferrer">endoflife.date</a>{/if}</p>
+					<p class="text-sm"><strong>{osReport.target.os ? osReport.target.product?.label : `${osReport.target.label} ${osReport.target.version}`}</strong>{#if osReport.eol}: <a class="link" href={osReport.eol.page} target="_blank" rel="noopener noreferrer">endoflife.date</a>{/if}</p>
 					{#each osReport.advice.lines as l (l.text)}<p role={l.level === 'error' ? 'alert' : 'note'} class="alert alert-soft py-2 text-sm {LEVEL_CLASS[l.level]}">{l.text}</p>{/each}
 				</div>
-			{/if}
+			{/each}
 			{#if comparison}
 				{@const cmp = comparison}
 				<div class="flex flex-col gap-2" id="vuln-compare">

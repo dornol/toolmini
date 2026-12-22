@@ -128,6 +128,31 @@ export function versionLines(watch: Watch[]): string[] {
 		.map((w) => w.raw);
 }
 
+// ── 내 제품 목록 파일: 다른 브라우저·PC 로 옮기기 ──
+
+/** 파일로 저장할 글: 맨 위에 무엇인지 적은 # 줄 (읽을 때 건너뛴다) */
+export function watchFile(text: string, date: string): string {
+	return `# toolmini 실제 공격 취약점(KEV) 내 제품 목록 · ${date}\n${text.replace(/\r\n?/g, '\n').trim()}\n`;
+}
+
+/** 파일에서 불러온 줄을 지금 목록 뒤에 붙인다. 같은 줄(대소문자·앞뒤 공백 무시)은 한 번, # 줄·빈 줄은 건너뜀 */
+export function mergeWatch(cur: string, incoming: string): { text: string; added: number; dup: number } {
+	const have = new Set(cur.split(/\r?\n/).map((l) => l.trim().toLowerCase()).filter(Boolean));
+	const add: string[] = [];
+	let dup = 0;
+	for (const line of incoming.replace(/^\uFEFF/, '').split(/\r?\n/)) {
+		const t = line.trim();
+		if (!t || t.startsWith('#')) continue;
+		if (have.has(t.toLowerCase())) dup++;
+		else {
+			have.add(t.toLowerCase());
+			add.push(t);
+		}
+	}
+	const base = cur.replace(/\s+$/, '');
+	return { text: add.length ? (base ? `${base}\n` : '') + add.join('\n') : cur, added: add.length, dup };
+}
+
 // ── 이 브라우저에 저장: 내 제품, 이미 본 항목 ──
 
 const WATCH_KEY = 'kev-watch';
