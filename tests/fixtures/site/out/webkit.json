@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "7d5b8e15e2a71d52"
+     "hash": "78872fa3a3e0e9f7"
     }
    ]
   },
@@ -823,27 +823,31 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "22b892a7c0f3d72c"
+     "hash": "d3ac0ca6d7d7c539"
     },
     {
      "step": "run ↔ compose · 예시",
-     "hash": "22b892a7c0f3d72c"
+     "hash": "d3ac0ca6d7d7c539"
+    },
+    {
+     "step": "docker stats · 예시",
+     "hash": "766139cf6a031c09"
     },
     {
      "step": "compose → K8s · 예시",
-     "hash": "66c2570ad7d21dae"
+     "hash": "51fbe4fb9d960607"
     },
     {
      "step": "구조 그림 · 점검 · 예시: compose (프록시·API·DB·캐시)",
-     "hash": "c10d4f050064ce93"
+     "hash": "f7651287e0178239"
     },
     {
      "step": "구조 그림 · 점검 · 예시: compose 실수 모음",
-     "hash": "ac80b63849e57282"
+     "hash": "43294f6dd5ff2076"
     },
     {
      "step": "구조 그림 · 점검 · 예시: Kubernetes (끊긴 연결 포함)",
-     "hash": "8d6677575852f411"
+     "hash": "00b9d7a7cc0bef9b"
     }
    ]
   },

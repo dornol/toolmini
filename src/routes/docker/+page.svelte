@@ -5,13 +5,15 @@
 	import * as F from '#lib/dockerfile.js';
 	import * as J from '#lib/jvm.js';
 	import * as K from '#lib/k8s.js';
+	import * as S from '#lib/dockerstats.js';
 	import TopologyPanel from '#lib/TopologyPanel.svelte';
 
-	type Tab = 'run' | 'dockerfile' | 'jvm' | 'k8s' | 'topology';
+	type Tab = 'run' | 'dockerfile' | 'jvm' | 'stats' | 'k8s' | 'topology';
 	const TABS: [Tab, string][] = [
 		['run', 'run ↔ compose'],
 		['dockerfile', 'Dockerfile'],
 		['jvm', 'JVM 메모리'],
+		['stats', 'docker stats'],
 		['k8s', 'compose → K8s'],
 		['topology', '구조 그림 · 점검']
 	];
@@ -176,6 +178,34 @@ CMD java -Xmx512m -jar app.jar`;
 	let k8sRes = $derived(mem ? `resources:\n  requests:\n    memory: ${K.k8sMemory(mem) ?? mem}${cpus && !cpuBad ? `\n    cpu: ${K.k8sCpu(cpus)}` : ''}\n  limits:\n    memory: ${K.k8sMemory(mem) ?? mem}` : '');
 	const GC_DESC: Record<string, string> = { G1: 'G1 GC', Serial: 'Serial GC', Parallel: 'Parallel GC', Z: 'ZGC' };
 
+	// ── docker stats ──
+	const STATS_HEAD = 'CONTAINER ID   NAME            CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS';
+	const STATS_SAMPLE = `${STATS_HEAD}
+3f2a9c1d7e40   shop-api-1      1.84%     441.2MiB / 512MiB     86.17%    18.4MB / 21.9MB   52.1MB / 4.1kB    61
+8b7c6d5e4f31   shop-batch-1    0.27%     958.6MiB / 1GiB       93.61%    2.1MB / 1.4MB     310MB / 88.2MB    44
+a1b2c3d4e5f6   shop-db-1       0.95%     212.7MiB / 15.53GiB   1.34%     9.8MB / 12.6MB    188MB / 402MB     12
+c0ffee123456   shop-redis-1    0.31%     9.43MiB / 15.53GiB    0.06%     3.2MB / 2.9MB     1.2MB / 0B        6
+0badc0de9876   shop-mail-1     0.02%     11.8MiB / 100MiB      11.80%    2.95kB / 1.9kB    918kB / 32.8kB    14`;
+	const frame = (api: string, apiPct: string, worker: string, workerPct: string) => `${STATS_HEAD}
+3f2a9c1d7e40   shop-api-1      2.10%     ${api} / 1GiB       ${apiPct}    18.4MB / 21.9MB   52.1MB / 4.1kB    63
+7d6e5f4a3b2c   shop-worker-1   0.40%     ${worker} / 512MiB   ${workerPct}    1.1MB / 0.9MB     8.2MB / 0B        21`;
+	const STATS_TREND = [frame('612.4MiB', '59.80%', '301.5MiB', '58.89%'), frame('655.1MiB', '63.97%', '298.2MiB', '58.24%'), frame('701.8MiB', '68.54%', '303.0MiB', '59.18%')].join('\n');
+	let statsIn = $state(STATS_SAMPLE);
+	let hostIn = $state('');
+	let hostBytes = $derived(hostIn.trim() ? (S.parseSize(hostIn.replace(/^.*:\s*/, '')) ?? J.parseMem(hostIn)) : null);
+	let hostBad = $derived(!!hostIn.trim() && hostBytes == null);
+	let statsParsed = $derived(statsIn.trim() ? S.parseStats(statsIn) : null);
+	let stats = $derived(statsParsed?.snapshots.length ? S.analyze(statsParsed, { host: hostBytes }) : null);
+	const STATS_BADGE: Record<S.Level | 'ok', string> = { error: 'badge-error', warn: 'badge-warning', info: 'badge-info', ok: 'badge-success' };
+	const STATS_LABEL: Record<S.Level | 'ok', string> = { error: '위험', warn: '주의', info: '참고', ok: '여유' };
+	/** 컨테이너 한도를 JVM 메모리 탭으로 넘기기 */
+	function toJvm(limit: number) {
+		memIn = limit % J.Gi === 0 ? `${limit / J.Gi}g` : `${Math.round(limit / J.Mi)}m`;
+		ramPct = null;
+		tab = 'jvm';
+		scrollTo({ top: 0 });
+	}
+
 	// ── compose → K8s ──
 	let kIn = $state(COMPOSE_SAMPLE);
 	let kOpt = $state<K.K8sOptions>({ ...K.K8S_DEFAULTS });
@@ -191,14 +221,14 @@ CMD java -Xmx512m -jar app.jar`;
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('docker', (h) => {
-		if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+		if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
 	});
 </script>
 
 <h1 class="page-title">Docker 도구</h1>
 <p class="page-lead">
-	docker run 과 compose 를 서로 바꾸고, Dockerfile 을 점검하거나 Spring Boot 용으로 새로 만들고, 컨테이너 메모리에서 JVM 힙이 얼마로 잡히는지 계산하고, compose 를 Kubernetes
-	매니페스트로 옮깁니다. <strong>구조 그림</strong> 탭은 compose·Kubernetes 매니페스트를 그림으로 그리고 끊긴 연결(없는 네트워크·볼륨, selector·targetPort 불일치 등)을 찾습니다.
+	docker run 과 compose 를 서로 바꾸고, Dockerfile 을 점검하거나 Spring Boot 용으로 새로 만들고, 컨테이너 메모리에서 JVM 힙이 얼마로 잡히는지 계산하고, <code>docker stats</code> 출력으로
+	컨테이너마다 메모리 여유·한도 없음·늘어나는 컨테이너를 짚고, compose 를 Kubernetes 매니페스트로 옮깁니다. <strong>구조 그림</strong> 탭은 compose·Kubernetes 매니페스트를 그림으로 그리고 끊긴 연결(없는 네트워크·볼륨, selector·targetPort 불일치 등)을 찾습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
@@ -549,6 +579,96 @@ CMD java -Xmx512m -jar app.jar`;
 					<span class="text-base-content/70">K8s 에서는 requests.memory 를 limits 와 같게 두면 노드 메모리가 모자라도 먼저 쫓겨나지 않습니다.</span>
 					<span class="ml-auto"><CopyButton text={k8sRes} label="resources 복사" /></span>
 				</div>
+			{/if}
+		</div>
+	</section>
+{:else if tab === 'stats'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3">
+			<div class="flex flex-wrap items-center gap-2">
+				<label class="text-sm font-semibold" for="stats-in">docker stats 출력</label>
+				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (statsIn = STATS_SAMPLE)}>예시</button>
+				<button class="btn btn-xs btn-ghost border-base-300" id="stats-trend-sample" onclick={() => (statsIn = STATS_TREND)}>세 번 잰 예시</button>
+				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (statsIn = '')}>지우기</button>
+			</div>
+			<textarea id="stats-in" class="textarea h-48 w-full font-mono text-xs" spellcheck="false" bind:value={statsIn} placeholder="docker stats --no-stream 결과를 붙여 넣으세요"></textarea>
+			<div class="flex flex-wrap items-end gap-3 text-sm">
+				<label class="block">
+					<span class="font-semibold">호스트 메모리</span> <span class="text-base-content/70">(선택, docker info 의 Total Memory)</span>
+					<input id="stats-host" class="input input-sm mt-1 block w-48 font-mono {hostBad ? 'input-error' : ''}" placeholder="7.748GiB" bind:value={hostIn} aria-invalid={hostBad} />
+				</label>
+				<p class="text-base-content/70 min-w-0 flex-1 text-xs">
+					<code>docker stats --no-stream</code>, 멈춘 것까지 <code>-a</code>, <code>docker compose stats --no-stream</code>, <code>--format json</code> 을 받습니다. 시간에 따라 늘어나는지 보려면 결과를 여러 번
+					이어 붙이거나 <code>timeout 30 docker stats &gt; stats.txt</code> 로 받은 파일을 그대로 넣으세요.
+				</p>
+			</div>
+
+			{#if statsIn.trim() && !stats}
+				<div role="alert" class="alert alert-warning alert-soft text-sm" id="stats-error">컨테이너 줄을 찾지 못했습니다. <code>docker stats --no-stream</code> 의 머리줄(CONTAINER ID · NAME · MEM USAGE / LIMIT)까지 함께 붙여 넣으세요.</div>
+			{:else if stats}
+				<dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4" id="stats-summary">
+					<div><dt class="text-base-content/70">컨테이너</dt><dd><span class="font-semibold">{stats.running}개</span>{#if stats.stopped}{' '}<span class="text-base-content/70">(멈춤 {stats.stopped}개)</span>{/if}</dd></div>
+					<div>
+						<dt class="text-base-content/70">사용 합계</dt>
+						<dd><span class="font-mono font-semibold" id="stats-usage">{S.fmt(stats.usage)}</span>{#if stats.host}{' '}<span class="text-base-content/70">(호스트의 {((stats.usage / stats.host.bytes) * 100).toFixed(0)}%)</span>{/if}</dd>
+					</div>
+					<div>
+						<dt class="text-base-content/70">한도 합계</dt>
+						<dd>{#if stats.host}<span class="font-mono font-semibold" id="stats-limits">{S.fmt(stats.limitSum)}</span>{' '}<span class="text-base-content/70">({stats.limited}개{stats.noLimit ? `, 한도 없음 ${stats.noLimit}개` : ''})</span>{:else}<span class="text-base-content/70">호스트 메모리를 알아야 셉니다</span>{/if}</dd>
+					</div>
+					<div>
+						<dt class="text-base-content/70">호스트 메모리</dt>
+						<dd>{#if stats.host}<span class="font-mono font-semibold" id="stats-hostval">{S.fmt(stats.host.bytes)}</span>{' '}<span class="text-base-content/70">{stats.host.from === 'input' ? '(넣은 값)' : '(한도 없는 컨테이너의 LIMIT)'}</span>{:else}<span class="text-base-content/70">모름</span>{/if}</dd>
+					</div>
+				</dl>
+				{#if stats.snapshots > 1}<p class="text-sm" id="stats-snaps">{stats.snapshots}번 잰 결과입니다. 표는 마지막 값이고, 처음과 비교한 변화를 함께 봅니다.</p>{/if}
+				{#each stats.notes as n, i (i)}
+					<div role="note" class="alert {n.level === 'warn' ? 'alert-warning' : 'alert-info'} alert-soft text-sm">{n.text}</div>
+				{/each}
+				<div class="overflow-x-auto">
+					<table class="table-sm table" id="stats-table">
+						<thead>
+							<tr><th>컨테이너</th><th class="text-right">사용</th><th class="text-right">한도</th><th class="w-40">사용률</th><th class="text-right">여유</th>{#if stats.snapshots > 1}<th class="text-right">변화</th>{/if}<th class="text-right">PIDS</th><th class="text-right">CPU</th><th></th></tr>
+						</thead>
+						<tbody>
+							{#each stats.items as x (x.row.name)}
+								<tr data-name={x.row.name}>
+									<td class="font-mono text-xs break-all"><span class="badge badge-xs {STATS_BADGE[x.level]} mr-1">{STATS_LABEL[x.level]}</span>{x.row.name}</td>
+									<td class="text-right font-mono">{x.row.usage != null ? S.fmt(x.row.usage) : '—'}</td>
+									<td class="text-right font-mono">{x.stopped ? '멈춤' : x.noLimit ? '없음' : x.row.limit != null ? S.fmt(x.row.limit) : '—'}</td>
+									<td>
+										{#if x.pct != null}
+											<div class="flex items-center gap-2">
+												<progress class="progress w-24 {x.pct >= 90 ? 'progress-error' : x.pct >= 80 ? 'progress-warning' : 'progress-success'}" value={Math.min(100, x.pct)} max="100" aria-label="{x.row.name} 사용률"></progress>
+												<span class="font-mono text-xs">{x.pct.toFixed(1)}%</span>
+											</div>
+										{:else if x.noLimit && stats.host && x.row.usage != null}
+											<span class="text-base-content/70 font-mono text-xs">호스트의 {((x.row.usage / stats.host.bytes) * 100).toFixed(1)}%</span>
+										{/if}
+									</td>
+									<td class="text-right font-mono">{x.free != null ? S.fmt(x.free) : ''}</td>
+									{#if stats.snapshots > 1}<td class="text-right font-mono text-xs {x.trend?.rising ? 'text-warning font-semibold' : ''}">{x.trend && x.trend.last !== x.trend.first ? `${x.trend.last > x.trend.first ? '+' : ''}${S.fmt(x.trend.last - x.trend.first)}` : ''}</td>{/if}
+									<td class="text-right font-mono">{x.row.pids ?? ''}</td>
+									<td class="text-right font-mono text-xs">{x.row.cpu != null ? `${x.row.cpu}%` : ''}</td>
+									<td>{#if !x.stopped && !x.noLimit && x.row.limit}<button class="btn btn-xs btn-ghost border-base-300 whitespace-nowrap" onclick={() => toJvm(x.row.limit!)} title="이 한도로 JVM 힙이 얼마로 잡히는지 계산">JVM 힙 계산</button>{/if}</td>
+								</tr>
+								{#each x.notes as n, i (i)}
+									<tr class="border-0"><td colspan={stats.snapshots > 1 ? 9 : 8} class="pt-0 pl-8 text-xs"><span class={n.level === 'error' ? 'text-error' : n.level === 'warn' ? 'text-warning' : 'text-base-content/70'}>{n.text}</span></td></tr>
+								{/each}
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				<div class="flex items-center gap-2"><span class="text-base-content/70 text-xs">요약을 글로 복사해 공유할 수 있습니다.</span><span class="ml-auto"><CopyButton text={S.summaryText(stats)} label="요약 복사" /></span></div>
+				{#if statsParsed?.skipped.length}<p class="text-base-content/70 text-xs" id="stats-skipped">읽지 못한 줄 {statsParsed.skipped.length}개: {statsParsed.skipped.slice(0, 3).map((s) => `${s.line}번째 줄`).join(', ')}</p>{/if}
+				<details class="text-sm">
+					<summary class="cursor-pointer font-semibold">MEM USAGE 는 무엇을 센 값인가</summary>
+					<div class="mt-2 space-y-1">
+						<p>cgroup 이 센 메모리에서 곧 비울 수 있는 페이지 캐시(inactive_file)를 뺀 값입니다. 프로세스 메모리 외에 최근 읽은 파일의 캐시(active_file)와 tmpfs(<code>/dev/shm</code>)도 들어갑니다.</p>
+						<p>그래서 JVM 의 힙 크기와 같지 않습니다. 힙 + Metaspace + 스레드 스택 + 코드 캐시 + Direct 버퍼 + 파일 캐시가 함께 잡힙니다. 한도에 닿으면 커널이 캐시부터 비우고, 그래도 모자라면 프로세스를 죽입니다(OOMKilled).</p>
+						<p>LIMIT 는 건 한도이고, 한도를 안 걸었거나 호스트보다 크게 걸면 호스트(Docker Desktop 은 VM) 메모리가 찍힙니다. 컨테이너 안에서 <code>cat /sys/fs/cgroup/memory.stat</code> 으로 anon(프로세스)·file(캐시)을 나눠 볼 수 있습니다.</p>
+					</div>
+				</details>
 			{/if}
 		</div>
 	</section>

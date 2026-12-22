@@ -1,0 +1,37 @@
+[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   0.00%     11.74MiB / 200MiB   5.87%     782B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   0.00%     11.74MiB / 200MiB   5.87%     782B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   0.76%     13.57MiB / 200MiB   6.78%     872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   0.76%     13.57MiB / 200MiB   6.78%     872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   1.88%     17.74MiB / 200MiB   8.87%     872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   1.88%     17.74MiB / 200MiB   8.87%     872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   2.24%     21.5MiB / 200MiB    10.75%    872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   2.24%     21.5MiB / 200MiB    10.75%    872B / 126B    0B / 0B     2[K
+[K
+[J[HCONTAINER ID   NAME       CPU %     MEM USAGE / LIMIT   MEM %     NET I/O        BLOCK I/O   PIDS[K
+840ce0816063   tms-a      0.00%     1.082MiB / 100MiB   1.08%     1.8kB / 126B   0B / 0B     1[K
+8309b5084723   tms-grow   2.76%     25.38MiB / 200MiB   12.69%    872B / 126B    0B / 0B     2[K
+[K
+[J

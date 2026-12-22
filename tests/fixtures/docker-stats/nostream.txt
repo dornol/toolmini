@@ -1,0 +1,5 @@
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O   PIDS
+840ce0816063   tms-a     0.00%     1.738MiB / 100MiB     1.74%     1.68kB / 126B   0B / 0B     1
+ed306e9d51cc   tms-b     0.00%     49MiB / 600MiB        8.17%     1.48kB / 126B   0B / 0B     1
+8179c5796f25   tms-c     0.00%     1.293MiB / 7.748GiB   0.02%     1.44kB / 126B   0B / 0B     1
+5f4f886c1c91   tms-hot   0.00%     58.68MiB / 64MiB      91.69%    1.4kB / 126B    0B / 0B     1

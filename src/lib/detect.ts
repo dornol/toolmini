@@ -177,6 +177,7 @@ const RULES: Rule[] = [
 	({ t }, add) => {
 		const s = t.slice(0, 8000);
 		if (/^\s*FROM\s+[\w./:@${}-]+(\s+AS\s+\w+)?\s*$/im.test(s) && /^\s*(RUN|COPY|CMD|ENTRYPOINT|WORKDIR|ADD|ENV|EXPOSE|ARG)\s/im.test(s)) add({ slug: 'docker', target: 'dockerfile', score: 94, reason: 'Dockerfile (FROM·RUN·COPY)', note: 'Dockerfile 점검' });
+		else if (/^\s*(CONTAINER( ID)?|NAME|ID)\s+.*\bMEM USAGE \/ LIMIT\b/m.test(s.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '')) || /^\{.*"MemUsage":".*"(Name|Container)":/m.test(s)) add({ slug: 'docker', target: 'stats', score: 95, reason: 'docker stats 출력 (컨테이너 메모리 사용·한도)', note: 'docker stats 탭' });
 		else if (/^\s*(\$\s*)?(sudo\s+)?docker\s+(container\s+)?(run|create)\s/m.test(s)) add({ slug: 'docker', target: 'run', score: 93, reason: 'docker run 명령 (compose 로 바꾸기)' });
 		else if (/^services:\s*$/m.test(s) && /^\s{2,}image:|^\s{2,}build:/m.test(s)) add({ slug: 'docker', target: 'compose', score: 90, reason: 'docker compose 파일 (services:)', note: 'compose → run' });
 		else if (/^apiVersion:\s*\S+/m.test(s) && /^kind:\s*\S+/m.test(s)) add({ slug: 'yaml', score: 55, reason: 'Kubernetes 매니페스트 (YAML 변환)' });
