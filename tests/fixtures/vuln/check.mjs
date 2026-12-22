@@ -52,6 +52,7 @@ export function checkBrowsers(dir) {
     "api.osv.dev/v1/vulns/CVE-2099-0404",
     "api.osv.dev/v1/vulns/CVE-2099-1001",
     "api.osv.dev/v1/vulns/CVE-2099-4001",
+    "api.osv.dev/v1/vulns/DEBIAN-CVE-2099-1001",
     "api.osv.dev/v1/vulns/GHSA-0001-aaaa-0001",
     "endoflife.date/api/v1/products/debian",
     "endoflife.date/api/v1/products/tomcat",
@@ -88,6 +89,14 @@ export function checkBrowsers(dir) {
   assert.equal(f.os.sections[0].advice[0], "3.0.11-1~deb12u2 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)");
   assert.deepEqual(f.os.sections[0].rows.map((r) => [r[0].split(" ")[0], r[1], r[2]]), [["CVE-2099-3001", "심각 9.8", "3.0.11-1~deb12u2"], ["CVE-2099-3002", "낮음", "없음"]]);
   assert.equal(f.osFixedRows, 1, "고친 버전 있는 것만");
+  // 커널: 알려진 261건 중 실제 공격 목록에 오른 1건만 상세
+  assert.equal(f.kernel.sections.length, 1);
+  assert.equal(f.kernel.sections[0].title, "linux 6.1.76-1");
+  assert.match(f.kernel.sections[0].advice[0], /^알려진 취약점이 261건이나 돼 .*: 1건$/);
+  assert.match(f.kernel.sections[0].advice[1], /^커널은 배포판의 최신 커널 패키지로/);
+  assert.ok(f.kernel.sections[0].advice.includes("6.1.99-1 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)"));
+  assert.deepEqual(f.kernel.sections[0].rows.map((r) => [r[0].split(" ")[0], r[2]]), [["CVE-2099-1001", "6.1.99-1"]]);
+  assert.equal(f.kernel.sections[0].kev, 1);
   // 올리기 전후 비교
   assert.equal(f.compareParsed, "3개 → 올린 뒤 2개 비교");
   assert.equal(f.compare.summary, "결과: 올린 뒤 2개 중 1개에 취약점");

@@ -28,8 +28,8 @@
 	// 배포판 자체(Debian 12 등)는 패키지가 없고 지원 종료만: 결과 위에 따로
 	const osReport = $derived(reports.find((r) => r.target.os));
 	const pkgReports = $derived(reports.filter((r) => !r.target.os));
-	const withVulns = $derived(pkgReports.filter((r) => r.findings.length));
-	const clean = $derived(pkgReports.filter((r) => !r.findings.length));
+	const withVulns = $derived(pkgReports.filter((r) => V.total(r)));
+	const clean = $derived(pkgReports.filter((r) => !V.total(r)));
 
 	async function run() {
 		const { targets, ids } = parsed;
@@ -50,7 +50,7 @@
 			// 위험한 것부터: 실제 공격 중 → 심각·높음 수 → 건수
 			const risk = (x: Report) => {
 				const c = V.counts(x.findings);
-				return c.kev * 1e6 + c.critical * 1e4 + c.high * 1e2 + x.findings.length;
+				return c.kev * 1e6 + c.critical * 1e4 + c.high * 1e2 + Math.min(V.total(x), 99);
 			};
 			reports = r.reports.sort((a, b) => risk(b) - risk(a));
 			notes = [...new Set([...looked.notes, ...r.notes])];
@@ -230,12 +230,13 @@
 								<tr>
 									<td class="break-all"><a class="link link-hover" href="#t-{i}">{r.target.label}</a></td>
 									<td class="font-mono">{r.target.version}</td>
-									<td class="text-right tabular-nums">{r.findings.length}</td>
+									<td class="text-right tabular-nums">{V.total(r)}</td>
 									<td class="whitespace-nowrap">
 										{#if c.kev}<span class="badge badge-sm badge-error">공격 중 {c.kev}</span>{/if}
 										{#if c.critical}<span class="badge badge-sm badge-error badge-soft">심각 {c.critical}</span>{/if}
 										{#if c.high}<span class="badge badge-sm badge-warning badge-soft">높음 {c.high}</span>{/if}
 										{#if c.medium + c.low + c.unknown}<span class="badge badge-sm badge-ghost">그 밖 {c.medium + c.low + c.unknown}</span>{/if}
+										{#if r.skipped}<span class="badge badge-sm badge-ghost" title="취약점이 너무 많아 상세를 받지 않았습니다">상세 생략</span>{/if}
 									</td>
 									<td class="font-mono whitespace-nowrap">{V.upgradeTo(r.advice)}</td>
 								</tr>
@@ -301,7 +302,7 @@
 			<div class="card-body gap-3">
 				<div class="flex flex-wrap items-baseline gap-2">
 					<h2 id="t-{i}-h" class="font-semibold break-all">{r.target.label} <span class="font-mono">{r.target.version}</span></h2>
-					<span class="text-base-content/70 text-sm">취약점 {r.findings.length}건{#if r.findings.length}: 심각 {c.critical} · 높음 {c.high} · 보통 {c.medium} · 낮음 {c.low}{c.unknown ? ` · 등급 없음 ${c.unknown}` : ''}{/if}</span>
+					<span class="text-base-content/70 text-sm">취약점 {V.total(r)}건{#if r.skipped} (상세는 실제 공격 중인 {r.findings.length}건만){:else if r.findings.length}: 심각 {c.critical} · 높음 {c.high} · 보통 {c.medium} · 낮음 {c.low}{c.unknown ? ` · 등급 없음 ${c.unknown}` : ''}{/if}</span>
 				</div>
 				<ul class="flex flex-col gap-2">
 					{#each r.advice.lines as l (l.text)}<li role={l.level === 'error' ? 'alert' : 'note'} class="alert alert-soft py-2 text-sm {LEVEL_CLASS[l.level]}">{l.text}</li>{/each}

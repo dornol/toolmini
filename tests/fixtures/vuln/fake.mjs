@@ -205,12 +205,29 @@ export const EOL = {
   },
 };
 
+// 커널처럼 공지가 아주 많은 패키지 (vuln.ts 의 HEAVY 를 넘는 수): 상세는 받지 않고 실제 공격 목록(KEV)에 오른 것만 따로 받아야 한다.
+// 고친 버전이 있는 것 250개 + 고친 버전이 없는 것 10개 + KEV 에 오른 CVE-2099-1001 하나
+const kernel = (id, fixed) => ({
+  id,
+  upstream: [id.replace("DEBIAN-", "")],
+  details: `Synthetic kernel issue ${id}.`,
+  affected: [{ package: { ecosystem: "Debian:12", name: "linux" }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, ...(fixed ? [{ fixed }] : [])] }] }],
+});
+export const KERNEL = [
+  ...Array.from({ length: 250 }, (_, i) => kernel(`DEBIAN-CVE-2098-${String(i + 1).padStart(4, "0")}`, "6.1.90-1")),
+  ...Array.from({ length: 10 }, (_, i) => kernel(`DEBIAN-CVE-2098-${String(i + 901).padStart(4, "0")}`)),
+  kernel("DEBIAN-CVE-2099-1001", "6.1.99-1"),
+];
+
 const PAGE = 2;
 const matches = (v, pkg) => v.affected.some((a) => a.package.ecosystem === pkg.ecosystem && a.package.name === pkg.name);
+const all = () => [...VULNS, ...KERNEL];
+// 한 쪽에 2개씩 (공지가 아주 많으면 100개씩: OSV 는 1000개씩)
 function page(list, token) {
+  const size = list.length > 50 ? 100 : PAGE;
   const start = token ? +token : 0;
-  const next = start + PAGE < list.length ? String(start + PAGE) : undefined;
-  return { part: list.slice(start, start + PAGE), next };
+  const next = start + size < list.length ? String(start + size) : undefined;
+  return { part: list.slice(start, start + size), next };
 }
 
 /** 요청 하나에 응답 하나: { status, body } (body 는 JSON 으로 보낼 값). 모르는 주소는 null. log 에 요청을 적는다 */
@@ -219,19 +236,19 @@ export function answer(url, body, log = []) {
   log.push(`${u.host}${u.pathname}`);
   if (u.host === "api.osv.dev" && u.pathname === "/v1/querybatch") {
     const results = JSON.parse(body).queries.map((q) => {
-      const { part, next } = page(VULNS.filter((v) => matches(v, q.package)), q.page_token);
+      const { part, next } = page(all().filter((v) => matches(v, q.package)), q.page_token);
       return { vulns: part.map((v) => ({ id: v.id, modified: "2099-01-01T00:00:00Z" })), ...(next ? { next_page_token: next } : {}) };
     });
     return { status: 200, body: { results } };
   }
   if (u.host === "api.osv.dev" && u.pathname === "/v1/query") {
     const q = JSON.parse(body);
-    const { part, next } = page(VULNS.filter((v) => matches(v, q.package)), q.page_token);
+    const { part, next } = page(all().filter((v) => matches(v, q.package)), q.page_token);
     return { status: 200, body: { vulns: part, ...(next ? { next_page_token: next } : {}) } };
   }
   if (u.host === "api.osv.dev" && u.pathname.startsWith("/v1/vulns/")) {
     const id = decodeURIComponent(u.pathname.slice("/v1/vulns/".length));
-    const v = [...CVE_RECORDS, ...VULNS].find((x) => x.id === id);
+    const v = [...CVE_RECORDS, ...all()].find((x) => x.id === id);
     return v ? { status: 200, body: v } : { status: 404, body: { code: 5, message: "Bug not found." } };
   }
   if (u.host === "raw.githubusercontent.com" && u.pathname.endsWith("/known_exploited_vulnerabilities.json")) return { status: 200, body: KEV };

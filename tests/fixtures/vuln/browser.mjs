@@ -172,6 +172,11 @@ async function fake() {
   await page.getByLabel("고친 버전 있는 것만").check();
   out.osFixedRows = await page.locator("main section[id^=t-] tbody tr").count();
   await page.getByLabel("고친 버전 있는 것만").uncheck();
+  // 공지가 아주 많은 패키지(커널): 개수만, 상세는 실제 공격 목록에 오른 것만
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill('ID=debian\nVERSION_ID="12"\nlinux 6.1.76-1\nzlib 1:1.2.13.dfsg-1');
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => /2개 중 1개/.test(document.querySelector("#sum-h")?.textContent ?? "") && !document.querySelector("[aria-busy=true]"), null, { timeout: 60000 });
+  out.kernel = await read(page);
   // 올리기 전후 비교
   await page.getByLabel("올리기 전후 비교").check();
   await page.getByLabel("검사할 제품·라이브러리와 버전").fill("tomcat 9.0.80\nnpm:lodash@4.17.20\norg.example:gone:1.0");

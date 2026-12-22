@@ -107,6 +107,46 @@ it('OS 패키지 검사 (가짜 API): 배포판 비교로 걸림 판정, CVE 는
 	assert.deepEqual(fixed.findings, [], '고친 버전 그대로면 걸리지 않음');
 });
 
+it('공지가 아주 많은 패키지(커널): 개수만 세고 상세는 실제 공격 목록(KEV)에 오른 것만 받아, 그것으로 올릴 버전을 권한다', async () => {
+	const log = [];
+	const p = V.parseInput('ID=debian\nVERSION_ID="12"\nlinux 6.1.76-1\nopenssl 3.0.11-1~deb12u1');
+	const said = [];
+	const r = await V.check(fakeFetch(log), p.targets, { now: NOW, onProgress: (s) => said.push(s) });
+	const linux = r.reports.find((x) => x.target.label === 'linux');
+	assert.equal(linux.skipped, 261, 'CVE 기준으로 센 알려진 전체');
+	assert.equal(V.total(linux), 261);
+	assert.deepEqual(
+		linux.findings.map((f) => `${f.key}|${f.fixed}|${!!f.kev}`),
+		['CVE-2099-1001|6.1.99-1|true']
+	);
+	assert.match(linux.advice.lines[0].text, /^알려진 취약점이 261건이나 돼 .*실제 공격 목록\(KEV\)에 오른 것만 자세히 봤습니다: 1건$/);
+	assert.equal(linux.advice.lines[0].level, 'error');
+	assert.match(linux.advice.lines[1].text, /^커널은 배포판의 최신 커널 패키지로 올린 뒤 재부팅/);
+	assert.ok(linux.advice.lines.some((l) => l.text.startsWith('6.1.99-1 이상으로 올리세요')));
+	assert.ok(!linux.advice.lines.some((l) => l.level === 'ok'), '알려진 취약점 없음이라고 하지 않음');
+	// 상세 질의(/v1/query)는 openssl 에만 (공지 3개라 두 쪽), linux 는 KEV 에 오른 하나만 따로
+	const osv = log.filter((u) => u.startsWith('api.osv.dev'));
+	assert.equal(osv.filter((u) => u === 'api.osv.dev/v1/query').length, 2);
+	assert.deepEqual(
+		osv.filter((u) => u.includes('/vulns/')),
+		['api.osv.dev/v1/vulns/DEBIAN-CVE-2099-1001']
+	);
+	assert.equal(log.filter((u) => u.includes('known_exploited')).length, 1, 'KEV 는 한 번만 받는다');
+	assert.ok(said.some((s) => /공지 \d+건 받음, 2쪽째$/.test(s)), said.join(' / '));
+	// 글로 옮길 때도 전체 수와 생략을 알림
+	assert.match(V.reportText(r.reports), /## linux 6\.1\.76-1: 취약점 261건 \(상세는 실제 공격 중인 1건만\)\n/);
+	// 고친 버전으로 올린 커널: KEV 에 오른 것도 고쳐져 남는 것은 고친 버전 없는 10건뿐 → 상세를 받는다
+	const up = await V.check(fakeFetch(), V.parseInput('ID=debian\nVERSION_ID="12"\nlinux 6.1.99-1').targets, { now: NOW });
+	assert.equal(up.reports[1].skipped, 261, 'OSV 처럼 가짜는 버전과 상관없이 돌려주므로 여전히 많음');
+	assert.deepEqual(up.reports[1].findings, []);
+	assert.equal(up.reports[1].advice.lines[0].level, 'warning', 'KEV 에 오른 것이 없으면 경고');
+	// KEV 를 못 받아도 멈추지 않고 알림
+	const noKev = async (u, o) => (String(u).includes('known_exploited') ? new Response('x', { status: 503 }) : fakeFetch()(u, o));
+	const nk = await V.check(noKev, p.targets, { now: NOW });
+	assert.equal(nk.reports.find((x) => x.target.label === 'linux').skipped, 261);
+	assert.ok(nk.notes.some((n) => n.startsWith('취약점이 아주 많은 패키지의 실제 공격 여부를 보지 못했습니다: CISA KEV 응답 503')), nk.notes.join('\n'));
+});
+
 it('올리기 전후 비교: 같은 대상·버전은 한 번만 묻고, 대상별로 해결·새로 생김·남음, 뺀 것·더한 것', async () => {
 	const log = [];
 	const before = V.parseInput('tomcat 9.0.80\nnpm:lodash@4.17.20\norg.example:gone:1.0').targets;

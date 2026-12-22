@@ -360,6 +360,47 @@
    ]
   },
   "osFixedRows": 1,
+  "kernel": {
+   "ids": [],
+   "summary": "결과: 2개 중 1개에 취약점",
+   "table": [
+    [
+     "linux",
+     "6.1.76-1",
+     "261",
+     "공격 중 1 그 밖 1 상세 생략",
+     "6.1.99-1"
+    ]
+   ],
+   "clean": "알려진 취약점 없음 1개: zlib 1:1.2.13.dfsg-1",
+   "notes": [],
+   "os": [
+    "Debian 12: endoflife.date",
+    "이 판의 최신 포인트 릴리스: 12.15",
+    "12 (Bookworm) 계열은 2026-06-10 에 지원이 끝났습니다. 새 취약점은 고쳐지지 않습니다. 지원 중인 13 · 13.3 계열로 옮기세요."
+   ],
+   "compare": null,
+   "sections": [
+    {
+     "title": "linux 6.1.76-1",
+     "advice": [
+      "알려진 취약점이 261건이나 돼 하나하나의 상세(건당 수백 KB)는 받지 않았습니다. 실제 공격 목록(KEV)에 오른 것만 자세히 봤습니다: 1건",
+      "커널은 배포판의 최신 커널 패키지로 올린 뒤 재부팅해야 적용됩니다. 컨테이너에서 받은 목록이면 헤더 패키지(linux-libc-dev·kernel-headers)일 뿐이고, 실제로 도는 커널은 호스트의 것입니다",
+      "6.1.99-1 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)"
+     ],
+     "rows": [
+      [
+       "CVE-2099-1001",
+       "등급 없음 실제 공격 중 · 랜섬웨어",
+       "6.1.99-1",
+       "97%",
+       "Synthetic kernel issue DEBIAN-CVE-2099-1001.Debian"
+      ]
+     ],
+     "kev": 1
+    }
+   ]
+  },
   "compareParsed": "3개 → 올린 뒤 2개 비교",
   "compare": {
    "ids": [],
@@ -692,6 +733,7 @@
    "api.osv.dev/v1/vulns/CVE-2099-0404",
    "api.osv.dev/v1/vulns/CVE-2099-1001",
    "api.osv.dev/v1/vulns/CVE-2099-4001",
+   "api.osv.dev/v1/vulns/DEBIAN-CVE-2099-1001",
    "api.osv.dev/v1/vulns/GHSA-0001-aaaa-0001",
    "endoflife.date/api/v1/products/debian",
    "endoflife.date/api/v1/products/tomcat",
@@ -722,7 +764,7 @@
   },
   "kev": {
    "title": "목록 71건",
-   "total": "전체 1861건 · 7일 37 · 30일 71 · 목록 날짜 2026-12-18"
+   "total": "전체 1861건 · 7일 35 · 30일 71 · 목록 날짜 2026-12-18"
   },
   "summary": "결과: 취약점 번호 1개 · 2개 중 2개에 취약점",
   "notes": [],

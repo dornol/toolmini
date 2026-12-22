@@ -17,7 +17,7 @@ fail() {
 }
 # 소스맵은 첫 로딩 크기를 패키지별로 나누는 데만 쓴다 (빌드 결과의 JS 는 끝의 주석 한 줄만 다르다)
 (cd "$ROOT" && npx vite build --sourcemap >"$T/build.log" 2>&1) || fail "소스맵 빌드 실패" "$T/build.log"
-cp "$HERE/run.mjs" "$HERE/scenarios.mjs" "$T/"
+cp "$HERE/run.mjs" "$HERE/scenarios.mjs" "$HERE/check.mjs" "$T/"
 # 브라우저마다 결과 JSON 이 없으면 그 로그 끝을 보여 주고 실패. 파일 주인은 바깥 사용자로 (바꾸지 못해도 계속)
 docker run --rm --ipc=host -e ONLY="$ONLY" -e KEEP_LOG="$KEEP_LOG" -e DEBUG_HYD="$DEBUG_HYD" -e FIXTURES=/fixtures/ -v "$ROOT/tests/fixtures":/fixtures:ro -v "$T":/w -v "$ROOT/build":/site:ro -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json

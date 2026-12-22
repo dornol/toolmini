@@ -1011,7 +1011,7 @@ async function json<T>(f: Fetch, url: string, init: RequestInit | undefined, wha
 }
 
 /** 여러 패키지·버전을 한 번에 물어 취약점 id 목록을 받는다 (한 번에 1000개, 결과가 많으면 다음 쪽까지) */
-export async function queryIds(f: Fetch, queries: { pkg: Pkg; version: string }[]): Promise<string[][]> {
+export async function queryIds(f: Fetch, queries: { pkg: Pkg; version: string }[], onPage?: (page: number, found: number) => void): Promise<string[][]> {
 	const out: string[][] = queries.map(() => []);
 	for (let start = 0; start < queries.length; start += 1000) {
 		let todo = queries.slice(start, start + 1000).map((q, i) => ({
@@ -1046,6 +1046,7 @@ export async function queryIds(f: Fetch, queries: { pkg: Pkg; version: string }[
 				if (res?.next_page_token) next.push({ ...t, token: res.next_page_token });
 			});
 			todo = next;
+			if (todo.length) onPage?.(round + 2, out.reduce((n, x) => n + x.length, 0));
 		}
 	}
 	return out;
@@ -1147,7 +1148,23 @@ export type Report = {
 	findings: Finding[];
 	advice: Advice;
 	eol?: EolInfo;
+	/** 알려진 취약점이 너무 많아(커널 등) 상세를 받지 않은 것의 수. findings 에는 그중 실제 공격 목록(KEV)에 오른 것만 */
+	skipped?: number;
 };
+
+/** 패키지 하나에 공지가 이보다 많으면 상세를 받지 않는다 (Ubuntu linux 는 1만 건 넘고 건당 200~700KB: 다 받으면 1GB 를 넘는다) */
+export const HEAVY = 200;
+/** 상세를 생략한 패키지에서 실제 공격 목록(KEV)에 오른 것은 이만큼까지 따로 받는다 */
+const HEAVY_KEV = 40;
+
+/** 보고서의 취약점 수 (상세를 생략했으면 알려진 전체) */
+export function total(r: Report): number {
+	return r.skipped ?? r.findings.length;
+}
+/** OSV id 의 CVE 번호 (UBUNTU-CVE-…·DEBIAN-CVE-… 포함), 없으면 id 그대로 */
+function cveOfId(id: string): string {
+	return id.match(/CVE-\d+-\d+/)?.[0] ?? id;
+}
 export type CheckResult = { reports: Report[]; notes: string[] };
 
 /**
@@ -1166,21 +1183,48 @@ export async function check(
 	const say = opt.onProgress ?? (() => {});
 	const flat = targets.flatMap((t, ti) => t.pkgs.map((pkg) => ({ ti, pkg, version: t.version })));
 	say(`OSV 에 ${targets.length}개 질의 중`);
-	const ids = await queryIds(f, flat);
-	// 취약점이 하나라도 나온 패키지만 상세까지
-	const hit = flat.filter((_, i) => ids[i].length);
+	const ids = await queryIds(f, flat, (page, found) => say(`OSV 에 ${targets.length}개 질의 중 · 공지 ${found}건 받음, ${page}쪽째`));
+	let kevP: Promise<Map<string, KevEntry>> | undefined;
+	const getKev = () => (kevP ??= kev(f, opt.now));
+	// 취약점이 하나라도 나온 패키지만 상세까지. 너무 많은 것(커널)은 개수만 세고 실제 공격 목록에 오른 것만
+	const hit = flat.filter((_, i) => ids[i].length && ids[i].length <= HEAVY);
+	const heavy = flat.map((q, i) => ({ ...q, ids: ids[i] })).filter((q) => q.ids.length > HEAVY);
 	const full = hit.length ? await fullQuery(f, hit, (d, n) => say(`취약점 내용 받는 중 ${d}/${n}`)) : [];
 	const perTarget = targets.map(() => new Map<string, OsvVuln>());
 	hit.forEach((q, i) => full[i].forEach((v) => perTarget[q.ti].set(v.id, v)));
+	const skipped = new Map<number, Set<string>>();
+	if (heavy.length) {
+		for (const q of heavy) {
+			const s = skipped.get(q.ti) ?? new Set<string>();
+			for (const id of q.ids) s.add(cveOfId(id));
+			skipped.set(q.ti, s);
+		}
+		say('취약점이 아주 많은 패키지에서 실제 공격 중인 것 찾는 중');
+		try {
+			const k = await getKev();
+			const want = heavy.flatMap((q) => [...new Set(q.ids)].filter((id) => k.has(cveOfId(id))).map((id) => ({ ti: q.ti, id }))).slice(0, HEAVY_KEV * heavy.length);
+			let next = 0;
+			const worker = async () => {
+				while (next < want.length) {
+					const w = want[next++];
+					perTarget[w.ti].set(w.id, await json<OsvVuln>(f, OSV + 'vulns/' + encodeURIComponent(w.id), undefined, 'OSV'));
+				}
+			};
+			await Promise.all(Array.from({ length: Math.min(6, want.length) }, worker));
+		} catch (e) {
+			notes.push(`취약점이 아주 많은 패키지의 실제 공격 여부를 보지 못했습니다: ${(e as Error).message}`);
+		}
+	}
 	const reports: Report[] = targets.map((target, ti) => ({
 		target,
 		findings: findings(target, [...perTarget[ti].values()]),
-		advice: undefined as unknown as Advice
+		advice: undefined as unknown as Advice,
+		...(skipped.has(ti) ? { skipped: skipped.get(ti)!.size } : {})
 	}));
 	const cves = reports.flatMap((r) => r.findings.flatMap(cvesOf));
 	if (cves.length) {
 		say('실제 공격 목록(KEV)·악용 가능성(EPSS) 받는 중');
-		const [k, e] = await Promise.allSettled([kev(f, opt.now), epss(f, cves)]);
+		const [k, e] = await Promise.allSettled([getKev(), epss(f, cves)]);
 		if (k.status === 'fulfilled')
 			for (const r of reports)
 				for (const x of r.findings)
@@ -1210,8 +1254,26 @@ export async function check(
 		r.findings = sortFindings(r.findings);
 		r.eol = r.target.product?.eol ? eols.get(r.target.product.eol) : undefined;
 		r.advice = advise(r.target, r.findings, r.eol, opt.now);
+		if (r.skipped) r.advice.lines = [...skippedLines(r), ...r.advice.lines.filter((l) => l.level !== 'ok')];
 	}
 	return { reports, notes };
+}
+
+/** 상세를 생략한 보고서의 안내 (커널이면 재부팅·컨테이너 안내까지) */
+function skippedLines(r: Report): Advice['lines'] {
+	const k = r.findings.length;
+	const out: Advice['lines'] = [
+		{
+			level: k ? 'error' : 'warning',
+			text: `알려진 취약점이 ${r.skipped}건이나 돼 하나하나의 상세(건당 수백 KB)는 받지 않았습니다. 실제 공격 목록(KEV)에 오른 것만 자세히 봤습니다: ${k}건`
+		}
+	];
+	if (/^(linux|kernel)\b/.test(r.target.label))
+		out.push({
+			level: 'info',
+			text: '커널은 배포판의 최신 커널 패키지로 올린 뒤 재부팅해야 적용됩니다. 컨테이너에서 받은 목록이면 헤더 패키지(linux-libc-dev·kernel-headers)일 뿐이고, 실제로 도는 커널은 호스트의 것입니다'
+		});
+	return out;
 }
 
 export function counts(list: Finding[]): Record<Severity, number> & { kev: number } {
@@ -1252,7 +1314,7 @@ export function reportText(reports: Report[]): string {
 	for (const r of reports) {
 		const c = counts(r.findings);
 		out.push(
-			`## ${r.target.label} ${r.target.version}: 취약점 ${r.findings.length}건${r.findings.length ? ` (심각 ${c.critical} · 높음 ${c.high} · 보통 ${c.medium} · 낮음 ${c.low}${c.kev ? ` · 실제 공격 중 ${c.kev}` : ''})` : ''}`
+			`## ${r.target.label} ${r.target.version}: 취약점 ${total(r)}건${r.skipped ? ` (상세는 실제 공격 중인 ${r.findings.length}건만)` : r.findings.length ? ` (심각 ${c.critical} · 높음 ${c.high} · 보통 ${c.medium} · 낮음 ${c.low}${c.kev ? ` · 실제 공격 중 ${c.kev}` : ''})` : ''}`
 		);
 		for (const l of r.advice.lines) out.push(`- ${l.text}`);
 		for (const f of r.findings) out.push(`  - ${f.key} [${SEVERITY_LABEL[f.severity]}${f.kev ? ' · KEV' : ''}] ${f.summary}${f.fixed ? ` → ${f.fixed}` : ''}`);

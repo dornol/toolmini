@@ -13,6 +13,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import * as pw from "playwright";
 import { SCENARIOS } from "./scenarios.mjs";
+import { EXTERNAL } from "./check.mjs";
 
 const [root, outDir, which] = process.argv.slice(2);
 const TYPES = {
@@ -139,6 +140,10 @@ async function open(
   await page.goto(base + route, { waitUntil: "load" });
   await page.waitForLoadState("networkidle").catch(() => {});
   await page.waitForTimeout(300);
+  // 열 때 바깥에서 받는 페이지(EXTERNAL.load)는 그 요청이 나올 때까지 (느린 CI 의 WebKit 은 onMount 가 늦어 다음 단계 요청으로 잘못 적힌다)
+  for (const host of EXTERNAL.load[route] ?? [])
+    for (let i = 0; i < 100 && !rec.external.includes(`load ${host}`); i++)
+      await page.waitForTimeout(100);
   const r = { rec, page, ctx, loaded };
   if (click) {
     phase = "fill";
