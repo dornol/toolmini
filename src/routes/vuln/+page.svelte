@@ -5,6 +5,8 @@
 	import * as V from '#lib/vuln.js';
 	import type { Report, Finding, Severity, IdReport, Comparison } from '#lib/vuln.js';
 	import { OS_COMMANDS } from '#lib/vuln-os.js';
+	import * as X from '#lib/vuln-export.js';
+	import { saveFile } from '#lib/download.js';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 
 	let text = $state('');
@@ -70,6 +72,16 @@
 	const SEV_CLASS: Record<Severity, string> = { critical: 'badge-error', high: 'badge-warning', medium: 'badge-info', low: 'badge-ghost', unknown: 'badge-ghost' };
 	const LEVEL_CLASS = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', ok: 'alert-success' } as const;
 	const shown = (list: Finding[]) => list.filter((f) => (!onlyHigh || f.kev || f.severity === 'critical' || f.severity === 'high') && (!onlyFixed || f.fixed));
+	// 내려받기: 화면의 거르기와 상관없이 받은 결과 전부
+	function saveCsv() {
+		saveFile(X.reportCsv(reports), X.exportName('vuln', X.today(), 'csv'), 'text/csv;charset=utf-8');
+	}
+	async function saveXlsx() {
+		saveFile((await X.reportXlsx(reports, { comparison })) as Uint8Array<ArrayBuffer>, X.exportName('vuln', X.today(), 'xlsx'), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+	}
+	function saveMd() {
+		saveFile(X.reportMarkdown(reports, { date: X.today(), notes, comparison, ids: idReports }), X.exportName('vuln', X.today(), 'md'), 'text/markdown;charset=utf-8');
+	}
 	const copyText = $derived((comparison ? V.compareText(comparison) + '\n' : '') + (idReports.length ? V.idText(idReports) + '\n' : '') + (reports.length ? V.reportText(reports) : ''));
 	const summaryTitle = $derived(
 		[idReports.length ? `취약점 번호 ${idReports.length}개` : '', pkgReports.length ? `${comparison ? '올린 뒤 ' : ''}${pkgReports.length}개 중 ${withVulns.length}개에 취약점` : ''].filter(Boolean).join(' · ')
@@ -149,7 +161,7 @@
 				<p><strong>제품 이름 + 버전</strong>: <code>tomcat 9.0.80</code>, <code>톰캣 버전: 9.0.80</code>. 같은 코드를 담은 Maven 패키지들(Tomcat 이면 tomcat-embed-core·catalina·coyote …)과 서버 배포판 자료(Bitnami)를 함께 묻고, 같은 CVE 는 하나로 합칩니다.</p>
 				<p>알아듣는 이름: {V.PRODUCTS.map((p) => p.label).join(', ')}</p>
 				<p><strong>패키지</strong>: Maven <code>group:artifact:버전</code>, npm <code>이름@버전</code>, PyPI <code>이름==버전</code>, 그 밖에는 <code>go:모듈 버전</code>·<code>cargo:</code>·<code>nuget:</code>·<code>gem:</code>·<code>composer:</code> 를 앞에 붙입니다.</p>
-				<p><strong>통째로</strong>: <code>gradle dependencies</code>·<code>mvn dependency:tree</code> 출력(모든 구성을 합쳐서, 실제 쓰는 버전), <code>pom.xml</code>·<code>build.gradle(.kts)</code>·<code>libs.versions.toml</code>(적힌 버전만: 부모 pom·BOM·플러그인이 정하는 버전은 모르므로 줄 번호와 함께 알림), <code>package-lock.json</code>·<code>yarn.lock</code>·<code>pnpm-lock.yaml</code>, <code>requirements.txt</code>(<code>==</code> 고정 버전), <code>go.mod</code>·<code>go.sum</code>, <code>Cargo.lock</code>, CycloneDX·SPDX JSON(SBOM), purl(<code>pkg:maven/…@버전</code>). 의존성 트리 분석·JAR 분석 화면의 「취약점 전체 검사」로도 넘어옵니다.</p>
+				<p><strong>통째로</strong>: <code>gradle dependencies</code>·<code>mvn dependency:tree</code> 출력(모든 구성을 합쳐서, 실제 쓰는 버전), <code>pom.xml</code>·<code>build.gradle(.kts)</code>·<code>libs.versions.toml</code>(적힌 버전만: 부모 pom·BOM·플러그인이 정하는 버전은 모르므로 줄 번호와 함께 알림), <code>package-lock.json</code>·<code>yarn.lock</code>·<code>pnpm-lock.yaml</code>, <code>requirements.txt</code>(<code>==</code> 고정 버전)·<code>poetry.lock</code>·<code>uv.lock</code>·<code>Pipfile.lock</code>, <code>composer.lock</code>, <code>Gemfile.lock</code>, NuGet <code>packages.lock.json</code>, <code>go.mod</code>·<code>go.sum</code>, <code>Cargo.lock</code>, CycloneDX·SPDX JSON(SBOM), purl(<code>pkg:maven/…@버전</code>). 의존성 트리 분석·JAR 분석 화면의 「취약점 전체 검사」로도 넘어옵니다.</p>
 				<p><strong>운영체제 패키지</strong>: 서버·컨테이너에서 아래 명령의 출력을 통째로 넣으면 배포판 보안 공지(Debian·Ubuntu·Alpine·Rocky·AlmaLinux, RHEL·CentOS Stream 8~10 은 AlmaLinux 자료로)로 설치된 패키지를 보고, 배포판 판의 지원 종료도 알려 줍니다. 버전은 배포판 규칙(dpkg·rpm·apk)으로 비교합니다.</p>
 				<ul class="ml-4 list-disc">
 					<li>Debian·Ubuntu: <code>{OS_COMMANDS.dpkg}</code> (소스 패키지 이름. <code>dpkg -l</code> 도 읽지만 바이너리 이름이라 일부를 못 찾음)</li>
@@ -157,6 +169,7 @@
 					<li>Rocky·Alma·RHEL: <code>{OS_COMMANDS.rpm}</code> (epoch 포함. <code>rpm -qa</code> 도 읽음)</li>
 				</ul>
 				<p><strong>올리기 전후 비교</strong>: 「올리기 전후 비교」를 켜고 지금과 올린 뒤의 목록(어떤 형식이든)을 넣으면 대상별로 해결되는 것·새로 생기는 것·그대로 남는 것을 나눠 보여 줍니다.</p>
+				<p><strong>내보내기</strong>: 결과를 「엑셀 저장」(요약·취약점·전후 비교 시트, 버전·날짜를 글 그대로), 「CSV 저장」(취약점 한 건에 한 줄, 스크립트·시트용), 「Markdown 저장」(이슈·위키·보고서용 표)으로 받습니다. 화면의 거르기와 상관없이 받은 결과를 모두 담습니다. CSV 를 엑셀로 열면 <code>2.10</code> 같은 버전이 숫자 2.1 로 바뀌므로 엑셀에서는 엑셀 저장을 쓰세요.</p>
 				<p><strong>취약점 번호</strong>: <code>CVE-2021-44228</code>·<code>GHSA-…</code> 를 한 줄에 하나씩 넣으면 그 취약점의 설명·등급, 걸리는 패키지와 버전 범위·고쳐진 버전, 실제 공격 여부를 봅니다.</p>
 				<p>고쳐진 버전은 OSV 자료의 범위로 계산하고, 「올리세요」 버전은 같은 계열(endoflife.date 의 9.0·18 같은 계열, 모르면 메이저)에서 모두 고쳐지는 가장 낮은 버전과 그 계열의 최신 버전입니다. 자료에 없는 취약점은 모르고, 제품 이름(tomcat 9.0.80)으로 넣으면 배포판이 따로 고친(백포트) 것은 모르므로 배포판 패키지는 패키지 목록으로 넣으세요.</p>
 			</div>
@@ -180,6 +193,15 @@
 					<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={onlyHigh} /> 높음 이상·실제 공격만</label>
 					<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={onlyFixed} /> 고친 버전 있는 것만</label>
 					<CopyButton text={copyText} label="결과 복사" />
+					{#if reports.length || idReports.length}
+						<div class="join">
+							{#if reports.length}
+								<button class="btn btn-xs btn-ghost border-base-300 join-item" onclick={saveXlsx} title="요약·취약점·전후 비교 시트. 버전·날짜를 글 그대로">엑셀 저장</button>
+								<button class="btn btn-xs btn-ghost border-base-300 join-item" onclick={saveCsv} title="취약점 한 건에 한 줄 (스크립트·시트용. 엑셀은 2.10 같은 버전을 숫자로 바꿔 열므로 엑셀 저장을 쓰세요)">CSV 저장</button>
+							{/if}
+							<button class="btn btn-xs btn-ghost border-base-300 join-item" onclick={saveMd} title="이슈·위키·보고서에 붙일 Markdown">Markdown 저장</button>
+						</div>
+					{/if}
 				</div>
 			</div>
 			{#each notes as n (n)}<div role="note" class="alert alert-warning alert-soft text-sm">{n}</div>{/each}

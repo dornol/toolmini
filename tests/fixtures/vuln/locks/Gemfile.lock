@@ -1,0 +1,29 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    crass (1.0.10)
+    loofah (2.25.2)
+      crass (~> 1.0.2)
+      nokogiri (>= 1.12.0)
+    mini_portile2 (2.8.9)
+    nokogiri (1.13.9)
+      mini_portile2 (~> 2.8.0)
+      racc (~> 1.4)
+    racc (1.8.1)
+    rack (2.2.3)
+    rails-html-sanitizer (1.4.3)
+      loofah (~> 2.3)
+
+PLATFORMS
+  aarch64-linux
+  arm64-darwin
+  ruby
+  x86_64-linux
+
+DEPENDENCIES
+  nokogiri (= 1.13.9)
+  rack (= 2.2.3)
+  rails-html-sanitizer (= 1.4.3)
+
+BUNDLED WITH
+   2.5.22

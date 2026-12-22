@@ -1,6 +1,7 @@
 /**
  * 취약점 검사(vuln.ts)가 읽는 프로젝트 파일: pom.xml, build.gradle(.kts), libs.versions.toml, requirements.txt,
- * go.mod·go.sum, Cargo.lock, yarn.lock(v1·berry), pnpm-lock.yaml, CycloneDX·SPDX JSON(SBOM), purl.
+ * go.mod·go.sum, Cargo.lock, yarn.lock(v1·berry), pnpm-lock.yaml, poetry.lock, uv.lock, Pipfile.lock, composer.lock, Gemfile.lock,
+ * NuGet packages.lock.json, CycloneDX·SPDX JSON(SBOM), purl.
  * 정규식으로만 읽는다 (빌드 도구를 돌리지 않으므로 부모 pom·BOM·플러그인이 정하는 버전은 모른다: 그런 것은 오류로 알린다).
  * 결과는 (생태계, 이름, 버전, 줄 번호) 목록. 대상 만들기·중복 제거는 vuln.ts 의 parseInput 이 한다.
  */
@@ -10,7 +11,7 @@ export type Entry =
 	/** 이름으로 묻는 제품 (Spring Boot 부모 pom·플러그인) */
 	| { product: string; version: string; line: number }
 	| { line: number; input: string; error: string };
-export type FileKind = 'pom' | 'gradle' | 'catalog' | 'requirements' | 'go' | 'cargo' | 'yarn' | 'pnpm' | 'sbom';
+export type FileKind = 'pom' | 'gradle' | 'catalog' | 'requirements' | 'go' | 'cargo' | 'yarn' | 'pnpm' | 'poetry' | 'uv' | 'pipfile' | 'composer' | 'gemfile' | 'nuget' | 'sbom';
 export const FILE_LABEL: Record<FileKind, string> = {
 	pom: 'pom.xml',
 	gradle: 'build.gradle',
@@ -20,6 +21,12 @@ export const FILE_LABEL: Record<FileKind, string> = {
 	cargo: 'Cargo.lock',
 	yarn: 'yarn.lock',
 	pnpm: 'pnpm-lock.yaml',
+	poetry: 'poetry.lock',
+	uv: 'uv.lock',
+	pipfile: 'Pipfile.lock',
+	composer: 'composer.lock',
+	gemfile: 'Gemfile.lock',
+	nuget: 'packages.lock.json',
 	sbom: 'SBOM'
 };
 
@@ -272,6 +279,120 @@ export function pnpm(text: string): Entry[] {
 	return out;
 }
 
+// ── poetry.lock · uv.lock: [[package]] 마다 name·version. 레지스트리(PyPI)가 아닌 것(git·경로·작업공간)은 뺀다 ──
+
+function pyLock(text: string, kind: 'poetry' | 'uv'): Entry[] {
+	const out: Entry[] = [];
+	const seen = new Set<string>();
+	const starts = [...text.matchAll(/^\[\[package\]\][ \t]*$/gm)].map((m) => m.index);
+	starts.forEach((start, i) => {
+		const block = text.slice(start, starts[i + 1] ?? text.length);
+		const name = /^name\s*=\s*"([^"]+)"/m.exec(block)?.[1];
+		const version = /^version\s*=\s*"([^"]+)"/m.exec(block)?.[1];
+		if (!name || !version) return;
+		if (kind === 'uv') {
+			// source = { registry = "…" } 만 (virtual·editable·directory·git·path·url 은 내 프로젝트이거나 레지스트리 밖)
+			const src = /^source\s*=\s*\{\s*(\w+)/m.exec(block)?.[1];
+			if (src !== 'registry') return;
+		} else {
+			// [package.source] type = "git" | "directory" | "file" | "url" (legacy 는 사설 PyPI 저장소: 묻는다)
+			const type = /^\[package\.source\][^[]*?^type\s*=\s*"([^"]+)"/ms.exec(block)?.[1];
+			if (type && type !== 'legacy') return;
+		}
+		const k = `${name}@${version}`;
+		if (seen.has(k)) return;
+		seen.add(k);
+		out.push({ eco: 'PyPI', name, version, line: lineAt(text, start) });
+	});
+	return out;
+}
+
+// ── Pipfile.lock: default·develop 의 "version": "==1.2.3" (git·경로로 받은 것은 version 이 없다) ──
+
+function pipfile(json: unknown): Entry[] {
+	const j = json as Record<string, Record<string, { version?: string; git?: string; path?: string; file?: string }>>;
+	const out: Entry[] = [];
+	const seen = new Set<string>();
+	for (const sec of ['default', 'develop'])
+		for (const [name, v] of Object.entries(j[sec] ?? {})) {
+			const version = v?.version?.replace(/^==/, '');
+			if (!version) {
+				out.push({ line: 0, input: name, error: v?.git || v?.path || v?.file ? 'PyPI 가 아닌 곳(git·경로)에서 받은 패키지라 묻지 않습니다' : '버전이 없습니다' });
+				continue;
+			}
+			const k = `${name}@${version}`;
+			if (seen.has(k)) continue;
+			seen.add(k);
+			out.push({ eco: 'PyPI', name, version, line: 0 });
+		}
+	return out;
+}
+
+// ── composer.lock: packages·packages-dev 의 name·version (v 접두사는 떼고, dev-브랜치는 버전이 아니다) ──
+
+function composer(json: unknown): Entry[] {
+	const j = json as Record<string, { name?: string; version?: string }[]>;
+	const out: Entry[] = [];
+	for (const sec of ['packages', 'packages-dev'])
+		for (const p of j[sec] ?? []) {
+			if (!p?.name || !p.version) continue;
+			if (/^dev-|-dev$/.test(p.version)) {
+				out.push({ line: 0, input: `${p.name} ${p.version}`, error: '브랜치(dev-…)라 버전을 모릅니다' });
+				continue;
+			}
+			out.push({ eco: 'Packagist', name: p.name, version: p.version.replace(/^v(?=\d)/, ''), line: 0 });
+		}
+	return out;
+}
+
+// ── Gemfile.lock: GEM 절의 specs (4칸 들여쓴 「이름 (버전[-플랫폼])」). GIT·PATH 절은 rubygems.org 것이 아니다 ──
+
+function gemfile(text: string): Entry[] {
+	const out: Entry[] = [];
+	const seen = new Set<string>();
+	let sec = '';
+	let specs = false;
+	text.split(/\r?\n/).forEach((raw, i) => {
+		if (/^\S/.test(raw)) {
+			sec = raw.trim();
+			specs = false;
+			return;
+		}
+		if (/^ {2}specs:\s*$/.test(raw)) return void (specs = true);
+		if (/^ {2}\S/.test(raw)) return void (specs = false);
+		const m = /^ {4}([\w.-]+) \(([^)\s]+)\)\s*$/.exec(raw);
+		if (!m || !specs) return;
+		if (sec !== 'GEM') {
+			if (sec === 'GIT' || sec === 'PATH') out.push({ line: i + 1, input: `${m[1]} ${m[2]}`, error: `${sec} 로 받은 gem 이라 묻지 않습니다 (rubygems.org 것이 아님)` });
+			return;
+		}
+		// 플랫폼 gem: nokogiri (1.16.0-x86_64-linux) · (1.16.0-x86_64-linux-gnu) · (1.16.0-java)
+		const version = m[2].replace(/-(?:x86|x64|arm|aarch|universal|java|mswin|mingw|darwin|i[3-6]86)[\w.-]*$/, '');
+		const k = `${m[1]}@${version}`;
+		if (seen.has(k)) return;
+		seen.add(k);
+		out.push({ eco: 'RubyGems', name: m[1], version, line: i + 1 });
+	});
+	return out;
+}
+
+// ── NuGet packages.lock.json: 대상 프레임워크마다 패키지의 resolved (Project 는 같은 솔루션의 프로젝트) ──
+
+function nuget(json: unknown): Entry[] {
+	const j = json as { dependencies?: Record<string, Record<string, { type?: string; resolved?: string }>> };
+	const out: Entry[] = [];
+	const seen = new Set<string>();
+	for (const deps of Object.values(j.dependencies ?? {}))
+		for (const [name, v] of Object.entries(deps ?? {})) {
+			if (!v?.resolved || v.type === 'Project') continue;
+			const k = `${name.toLowerCase()}@${v.resolved}`;
+			if (seen.has(k)) continue;
+			seen.add(k);
+			out.push({ eco: 'NuGet', name, version: v.resolved, line: 0 });
+		}
+	return out;
+}
+
 // ── SBOM: CycloneDX JSON (components, 안쪽 components) · SPDX JSON (packages 의 purl) ──
 
 export function sbom(json: unknown): Entry[] | null {
@@ -313,7 +434,18 @@ export function sbom(json: unknown): Entry[] | null {
 /** 글이 어떤 프로젝트 파일인지 (아니면 null: 한 줄씩 읽는다) */
 export function fileKind(text: string, json: unknown): FileKind | null {
 	if (json && typeof json === 'object' && ((json as { bomFormat?: string }).bomFormat === 'CycloneDX' || typeof (json as { spdxVersion?: unknown }).spdxVersion === 'string')) return 'sbom';
+	if (json && typeof json === 'object') {
+		const j = json as Record<string, unknown>;
+		if (j._meta && typeof j._meta === 'object' && ('default' in j || 'develop' in j)) return 'pipfile';
+		if (Array.isArray(j.packages) && ('content-hash' in j || 'packages-dev' in j)) return 'composer';
+		if (typeof j.version === 'number' && j.dependencies && typeof j.dependencies === 'object' && Object.values(j.dependencies).some((d) => d && typeof d === 'object' && Object.values(d).some((p) => p && typeof p === 'object' && 'resolved' in p))) return 'nuget';
+	}
 	const t = text.trimStart();
+	if (/^GEM\s*$/m.test(t) && /^ {2}specs:\s*$/m.test(t)) return 'gemfile';
+	if (/^\[\[package\]\]\s*$/m.test(t) && /^name\s*=\s*"/m.test(t)) {
+		if (/^# This file is automatically @generated by Poetry/m.test(t) || /^python-versions\s*=/m.test(t)) return 'poetry';
+		if (/^source\s*=\s*\{\s*(registry|virtual|editable|directory|git|path|url)\s*=/m.test(t) || /^requires-python\s*=/m.test(t)) return 'uv';
+	}
 	if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<project[\s>]/.test(t) && /<artifactId>/.test(t)) return 'pom';
 	if (/^\[\[package\]\]\s*$/m.test(t) && /^name\s*=\s*"/m.test(t)) return 'cargo';
 	if (/^# yarn lockfile v1/m.test(t) || (/^__metadata:/m.test(t) && /^\s+version:/m.test(t))) return 'yarn';
@@ -345,6 +477,17 @@ export function readFile(kind: FileKind, text: string, json: unknown): Entry[] {
 			return yarn(text);
 		case 'pnpm':
 			return pnpm(text);
+		case 'poetry':
+		case 'uv':
+			return pyLock(text, kind);
+		case 'pipfile':
+			return pipfile(json);
+		case 'composer':
+			return composer(json);
+		case 'gemfile':
+			return gemfile(text);
+		case 'nuget':
+			return nuget(json);
 		case 'sbom':
 			return sbom(json) ?? [];
 	}

@@ -518,7 +518,8 @@ function npmLock(json: unknown): Target[] | null {
 		packages?: Record<string, { version?: string; link?: boolean }>;
 		dependencies?: Record<string, { version?: string }>;
 	};
-	if (!j || typeof j !== 'object' || (!j.packages && !j.dependencies)) return null;
+	// lockfileVersion 이 있어야 npm 것 (composer.lock 의 packages·NuGet packages.lock.json 의 dependencies 와 구별)
+	if (!j || typeof j !== 'object' || typeof j.lockfileVersion !== 'number' || (!j.packages && !j.dependencies)) return null;
 	const seen = new Map<string, Target>();
 	const add = (name: string, version?: string) => {
 		if (!name || !version || !/^\d/.test(version)) return;

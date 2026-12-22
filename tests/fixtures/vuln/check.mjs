@@ -11,6 +11,92 @@ const API_HOSTS = ["api.first.org", "api.osv.dev", "endoflife.date", "raw.github
  * live(실제 API): 세 브라우저 모두 CORS 가 통해 OSV·KEV·EPSS·endoflife.date 를 받아 알림 없이 결과를 낸다.
  * 자료는 날마다 바뀌므로 수는 넉넉하게 (Tomcat 9.0.80 은 2026-12 에 75건, KEV 3건)
  */
+/** 내려받은 CSV·Markdown (세 브라우저가 같은 파일을 내야 한다: 위의 fake 비교에 들어 있다) */
+function checkExports(f) {
+  const e = f.exports;
+  const rows = (t) => t.replace(/^\uFEFF/, "").split("\r\n").filter(Boolean);
+  assert.equal(e.csv.name, "vuln-2026-12-21.csv");
+  assert.ok(e.csv.text.startsWith("\uFEFF대상,버전,생태계,취약점,CVE,등급,점수,고쳐진 버전,다른 계열,실제 공격(KEV 추가일),랜섬웨어,EPSS,공개일,출처,내용,올릴 버전,링크\r\n"), "BOM·머리줄·CRLF");
+  // 거르기 전 전부: 취약점 있는 대상의 줄 수 + 취약점 없는 대상 한 줄씩
+  const found = f.direct.sections.reduce((n, s) => n + s.rows.length, 0);
+  assert.equal(rows(e.csv.text).length, 1 + found + 1);
+  assert.match(e.csv.text, /\r\nApache Tomcat,9\.0\.80,Maven,CVE-2099-1001,CVE-2099-1001,심각,9\.8,9\.0\.99,,2099-01-05,예,0\.97,/);
+  assert.match(e.csv.text, /\r\nlodash \(npm\),4\.17\.21,npm,,,없음,.*,알려진 취약점 없음,,\r\n/);
+  // 엑셀: 요약·취약점 시트 (전후 비교를 켰으면 셋째 시트), 글은 inlineStr
+  assert.equal(e.xlsx.name, "vuln-2026-12-21.xlsx");
+  assert.deepEqual(Object.keys(e.xlsx.parts).sort(), ["[Content_Types].xml", "_rels/.rels", "xl/_rels/workbook.xml.rels", "xl/styles.xml", "xl/workbook.xml", "xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml"]);
+  assert.match(e.xlsx.parts["xl/workbook.xml"], /<sheet name="요약" sheetId="1" r:id="rId1"\/><sheet name="취약점" sheetId="2" r:id="rId2"\/>/);
+  assert.match(e.xlsx.parts["xl/worksheets/sheet2.xml"], /<c r="B2" t="inlineStr"><is><t xml:space="preserve">9\.0\.80<\/t><\/is><\/c>/);
+  assert.match(e.compareXlsx.parts["xl/workbook.xml"], /<sheet name="전후 비교" sheetId="3"/);
+  assert.equal(e.md.name, "vuln-2026-12-21.md");
+  assert.match(e.md.text, /^# 취약점 검사 결과\n\n- 검사한 날: 2026-12-21\n- 대상 4개 중 3개에 취약점\n/);
+  assert.match(e.md.text, /\n## 요약\n\n\| 대상 \| 버전 \| 취약점 \|/);
+  assert.match(e.md.text, /\n## 알려진 취약점 없음 \(1개\)\n\nlodash \(npm\) 4\.17\.21\n$/);
+  assert.match(e.compareMd.text, /\n## 올리기 전후: 해결 \d+ · 새로 생김 \d+ · 남음 \d+\n- Apache Tomcat: 9\.0\.80 → 9\.0\.107/);
+  assert.equal(e.kev.name, "kev-2026-12-21.csv");
+  assert.ok(e.kev.text.startsWith("\uFEFFCVE,추가일,업체,제품,이름,랜섬웨어,조치 기한,조치,설명,CWE,내 제품\r\n"));
+  // 화면의 「전체」 그대로 4건, 내 제품(예시의 tomcat·Fortinet) 표시, 수식은 ' 로 막고 따옴표·줄바꿈은 따옴표 안에
+  assert.equal(e.kev.text.match(/\r\nCVE-2099-\d+,/g).length, 4);
+  assert.deepEqual([...e.kev.text.matchAll(/\r\n(CVE-2099-\d+),.*?,(예)?(?=\r\n)/gs)].filter((m) => m[2]).map((m) => m[1]), ["CVE-2099-1001", "CVE-2099-4002"]);
+  assert.ok(e.kev.text.includes(`,"'=HYPERLINK(""http://example.invalid"",""Discontinue use"")","Synthetic injection, see ""notes"".\nSecond line.",,\r\n`), "수식 막기·따옴표·줄바꿈");
+}
+
+/**
+ * make-export.sh 가 실제 프로그램으로 연 결과 (export-readers.json): CSV 는 LibreOffice·Python csv, xlsx 는 openpyxl·LibreOffice, Markdown 은 cmark-gfm
+ * f 는 browser-chromium.json 의 fake (내려받은 것과 화면을 맞춰 본다)
+ */
+export function checkExportReaders(r, f) {
+  const c = r.csv;
+  // 대조군: 막지 않은 수식은 정말 수식으로 읽힌다 → 막은 칸은 글
+  assert.equal(c.control.calc[1][1][1], "f", "대조군: LibreOffice 가 =… 를 수식으로 읽어야 막은 것이 의미가 있다");
+  const k4003 = c.kev.calc.find((row) => row[0][0] === "CVE-2099-4003");
+  assert.deepEqual(k4003[7], [`'=HYPERLINK("http://example.invalid","Discontinue use")`, "s"], "수식으로 읽히지 않음");
+  assert.deepEqual(k4003[8], ['Synthetic injection, see "notes".\nSecond line.', "s"], "따옴표·쉼표·줄바꿈이 한 칸에");
+  for (const name of ["vuln", "kev"]) {
+    assert.equal(c[name].calc.length, c[name].python.length, `${name}: LibreOffice 와 Python csv 의 줄 수`);
+    assert.ok(c[name].python.every((row) => row.length === c[name].python[0].length), `${name}: 칸 수가 모두 같음`);
+    assert.deepEqual(c[name].calc[0].map((x) => x[0]), c[name].python[0], `${name}: 머리줄(한글)이 그대로`);
+  }
+  assert.equal(c.vuln.python.length, f.exports.csv.text.split("\r\n").filter(Boolean).length);
+  // 같은 값을 CSV 와 xlsx 로: CSV 는 LibreOffice 가 형식을 바꾸고, xlsx 는 글 그대로 (그래서 엑셀로 볼 때는 xlsx)
+  const vals = ["2.10", "2.0", "1.10", "00123", "2099-01-05", "1e5", "TRUE", "=1+1", "9.0.80"];
+  assert.deepEqual(c.probe.calc.slice(1).map((row) => row[0]), [[2.1, "n"], [2, "n"], [1.1, "n"], [123, "n"], ["2099-01-05T00:00:00", "d"], [100000, "n"], [true, "b"], ["'=1+1", "s"], ["9.0.80", "s"]]);
+  for (const who of ["openpyxl", "libreoffice"]) {
+    const p = c["xlsx-probe"][who].probe.cells;
+    assert.deepEqual(p.slice(1).map((row) => row[0]), vals.map((v) => [v, "s"]), `${who}: xlsx 의 글은 글 그대로`);
+    assert.deepEqual(p.slice(1).map((row) => row[1][1]), vals.map(() => "n"), `${who}: 숫자 칸은 숫자`);
+    // 내려받은 결과: 시트·머리줄·틀 고정·필터, 버전·날짜는 글, 건수·점수·EPSS 는 숫자
+    const book = c["xlsx-ours"][who];
+    assert.deepEqual(Object.keys(book), ["요약", "취약점"], who);
+    assert.deepEqual(Object.keys(c["xlsx-ours-compare"][who]), ["요약", "취약점", "전후 비교"], who);
+    for (const sh of Object.values(book)) {
+      assert.equal(sh.freeze, "A2", `${who}: 머리줄 틀 고정`);
+      assert.equal(sh.bold, true, `${who}: 굵은 머리줄`);
+      assert.match(sh.filter, /^A1:[A-Z]+\d+$/, `${who}: 자동 필터`);
+    }
+    const rows = book["취약점"].cells;
+    assert.deepEqual(rows.map((row) => row.map((x) => x[0] ?? "")), c.vuln.python.map((row, ri) => row.map((x, i) => ri && (i === 6 || i === 11) && x !== "" ? Number(x) : x)), `${who}: xlsx 취약점 시트 = CSV 와 같은 값`);
+    const col = (n) => rows[0].findIndex((x) => x[0] === n);
+    for (const row of rows.slice(1)) {
+      assert.equal(row[col("버전")][1], "s");
+      if (row[col("공개일")][0]) assert.equal(row[col("공개일")][1], "s", "날짜도 글 그대로");
+      if (row[col("점수")][0] != null) assert.equal(row[col("점수")][1], "n");
+      if (row[col("EPSS")][0] != null) assert.equal(row[col("EPSS")][1], "n");
+    }
+    const sum = book["요약"].cells;
+    assert.deepEqual(sum.slice(1).map((row) => [row[0][0], row[1][0], row[3]]), f.direct.table.map((t) => [t[0], t[1], [Number(t[2]), "n"]]).concat([["lodash (npm)", "4.17.21", [0, "n"]]]), `${who}: 요약 = 화면의 요약 표 + 취약점 없는 것`);
+  }
+  // Markdown: cmark-gfm 이 표로 그리고, 줄마다 칸 수가 머리줄과 같고, 취약점 링크는 OSV
+  const m = r.md.vuln;
+  assert.deepEqual(m.heads, ["취약점 검사 결과", "요약", ...f.direct.sections.map((x) => x.title), "알려진 취약점 없음 (1개)"]);
+  assert.equal(m.tables.length, 1 + f.direct.sections.length, "요약 표 + 대상마다 표");
+  for (const t of m.tables) assert.ok(t.every((row) => row.length === t[0].length), "표의 칸 수");
+  assert.deepEqual(m.tables[0].slice(1).map((row) => [row[0], row[1], row[2]]), f.direct.table.map((t) => [t[0], t[1], t[2]]));
+  assert.deepEqual(m.tables.slice(1).map((t) => t.length - 1), f.direct.sections.map((x) => x.rows.length), "대상마다 취약점 줄 수 = 화면");
+  assert.ok(m.links.length >= 1 && m.links.every((u) => u.startsWith("https://osv.dev/vulnerability/")), m.links.join(" "));
+  assert.ok(r.md.compare.heads.some((h) => /^올리기 전후: 해결 \d+ · 새로 생김 \d+ · 남음 \d+$/.test(h)));
+}
+
 export function checkBrowsers(dir) {
   const R = Object.fromEntries(BROWSERS.map((b) => [b, JSON.parse(fs.readFileSync(path.join(dir, `browser-${b}.json`), "utf8"))]));
   for (const b of BROWSERS) assert.deepEqual(R[b].fake, R.chromium.fake, `${b}: 합성 자료 결과가 Chromium 과 다르다`);
@@ -20,6 +106,7 @@ export function checkBrowsers(dir) {
   assert.equal(f.inputErrors.length, 1);
   assert.match(f.inputErrors[0], /^3째 줄 foo 1\.0: 모르는 이름/);
   assert.equal(f.direct.summary, "결과: 4개 중 3개에 취약점");
+  checkExports(f);
   assert.deepEqual(f.direct.table.map((r) => [r[0], r[1], r[2], r[4]]), [
     ["Apache Tomcat", "9.0.80", "4", "9.0.125"],
     ["lodash (npm)", "4.17.20", "1", "4.17.21"],

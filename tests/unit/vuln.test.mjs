@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fakeFetch, NOW, VULNS } from '../fixtures/vuln/fake.mjs';
-import { checkBrowsers, BROWSERS } from '../fixtures/vuln/check.mjs';
+import { checkBrowsers, checkExportReaders, BROWSERS } from '../fixtures/vuln/check.mjs';
 
 const FX = new URL('../fixtures/vuln/', import.meta.url).pathname;
 
@@ -280,6 +280,19 @@ it('제품 이름이 겹치지 않는다 (한 이름은 한 제품)', () => {
 
 it('저장한 판정: 세 브라우저의 /vuln (합성 자료 결과가 같고, 실제 API 가 CORS 로 통함)', () => {
 	checkBrowsers(FX);
+});
+
+it('저장한 판정: 내려받은 CSV·엑셀·Markdown 을 실제 프로그램(LibreOffice·openpyxl·Python csv·cmark-gfm)이 연 결과', () => {
+	const r = JSON.parse(fs.readFileSync(path.join(FX, 'export-readers.json'), 'utf8'));
+	const f = JSON.parse(fs.readFileSync(path.join(FX, 'browser-chromium.json'), 'utf8')).fake;
+	checkExportReaders(r, f);
+	// 판정이 잡는다: xlsx 의 버전이 숫자로 바뀌면 · CSV 수식 막기가 빠지면
+	const bad1 = structuredClone(r);
+	bad1.csv['xlsx-ours'].openpyxl['취약점'].cells[1][1] = [9, 'n'];
+	assert.throws(() => checkExportReaders(bad1, f), assert.AssertionError);
+	const bad2 = structuredClone(r);
+	bad2.csv.kev.calc.find((row) => row[0][0] === 'CVE-2099-4003')[7] = ['=HYPERLINK(1)', 'f'];
+	assert.throws(() => checkExportReaders(bad2, f), assert.AssertionError);
 });
 
 it.each([

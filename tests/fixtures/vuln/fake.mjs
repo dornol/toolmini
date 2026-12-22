@@ -172,8 +172,9 @@ export const KEV = {
       product: "Legacy Portal",
       vulnerabilityName: "Synthetic Old Portal Injection",
       dateAdded: "2025-03-01",
-      shortDescription: "Synthetic injection.",
-      requiredAction: "Discontinue use.",
+      // 내려받은 CSV 를 엑셀·LibreOffice 가 열 때: 수식으로 읽히면 안 되고, 따옴표·쉼표·줄바꿈이 칸을 깨면 안 된다
+      shortDescription: 'Synthetic injection, see "notes".\nSecond line.',
+      requiredAction: '=HYPERLINK("http://example.invalid","Discontinue use")',
       dueDate: "2025-03-22",
       knownRansomwareCampaignUse: "Unknown",
       notes: "",

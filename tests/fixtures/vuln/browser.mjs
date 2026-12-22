@@ -7,7 +7,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import * as pw from "playwright";
-import { zipSync, strToU8 } from "fflate";
+import { zipSync, strToU8, unzipSync, strFromU8 } from "fflate";
 import { answer, NOW } from "./fake.mjs";
 
 const [root, outDir, which] = process.argv.slice(2);
@@ -85,6 +85,18 @@ async function hydrated(page) {
   await page.waitForFunction(() => (localStorage.getItem("recent-tools") ?? "").length > 2, null, { timeout: 20000 });
 }
 
+/** 내려받은 xlsx 그대로 (base64) */
+const files = {};
+/** 단추를 눌러 내려받은 파일의 이름과 내용 */
+async function download(page, name) {
+  const [d] = await Promise.all([page.waitForEvent("download", { timeout: 20000 }), page.getByRole("button", { name, exact: true }).click()]);
+  const b = fs.readFileSync(await d.path());
+  // xlsx 는 zip: 압축(CompressionStream)한 바이트는 브라우저마다 달라 세 브라우저 비교는 푼 XML 로, 파일 그대로는 files 에 따로 (make-export.sh 가 연다)
+  if (!d.suggestedFilename().endsWith(".xlsx")) return { name: d.suggestedFilename(), text: b.toString("utf8") };
+  files[`${which}-${name}-${Object.keys(files).length}`] = b.toString("base64");
+  return { name: d.suggestedFilename(), parts: Object.fromEntries(Object.entries(unzipSync(new Uint8Array(b))).map(([k, v]) => [k, strFromU8(v)])), file: Object.keys(files).length - 1 };
+}
+
 /** 결과 화면을 글로: 요약 표, 대상별 제목·권고·취약점 줄 */
 async function read(page) {
   await page.waitForFunction(() => /^결과:/.test(document.querySelector("#sum-h")?.textContent ?? "") && !document.querySelector("[aria-busy=true]"), null, { timeout: 120000 });
@@ -128,6 +140,8 @@ async function fake() {
   out.inputErrors = await page.locator("ul[aria-label='읽지 못한 줄'] li").allTextContents();
   await page.getByRole("button", { name: "검사", exact: true }).click();
   out.direct = await read(page);
+  // 내려받기 (화면의 거르기와 상관없이 전부)
+  out.exports = { csv: await download(page, "CSV 저장"), xlsx: await download(page, "엑셀 저장"), md: await download(page, "Markdown 저장") };
   // 높음 이상·실제 공격만
   await page.getByLabel("높음 이상·실제 공격만").check();
   out.onlyHighRows = await page.locator("main section[id^=t-] tbody tr").count();
@@ -186,6 +200,8 @@ async function fake() {
   await page.waitForFunction(() => /올린 뒤/.test(document.querySelector("#sum-h")?.textContent ?? ""), null, { timeout: 60000 });
   out.compare = await read(page);
   out.compareCopy = await page.evaluate(() => document.querySelector("#vuln-compare h3")?.textContent);
+  out.exports.compareMd = await download(page, "Markdown 저장");
+  out.exports.compareXlsx = await download(page, "엑셀 저장");
   // 실제 공격 취약점(KEV): 지난번에 본 것은 1001·4003 → 4001·4002 가 새 것
   await page.goto(`${base}/kev`);
   await page.evaluate(() => {
@@ -211,6 +227,7 @@ async function fake() {
   out.kev.watched = await kevRead();
   out.kev.stored = await page.evaluate(() => localStorage.getItem("kev-watch"));
   await page.getByRole("button", { name: "전체" }).click();
+  out.exports.kev = await download(page, "CSV 저장");
   await page.getByLabel("내 제품만").check();
   out.kev.mine = await kevRead();
   await page.getByLabel("내 제품만").uncheck();
@@ -271,6 +288,7 @@ async function live() {
 }
 
 const out = { browser: `${which} ${browser.version()}`, fake: await fake(), live: await live() };
+out.files = Object.values(files);
 await browser.close();
 server.close();
 fs.writeFileSync(path.join(outDir, `browser-${which}.json`), JSON.stringify(out, null, 1) + "\n");

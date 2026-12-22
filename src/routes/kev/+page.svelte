@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
+	import { kevCsv, exportName, today } from '#lib/vuln-export.js';
+	import { saveFile } from '#lib/download.js';
 	import * as K from '#lib/kev.js';
 	import type { KevCatalog, KevItem } from '#lib/kev.js';
 	import * as V from '#lib/vuln.js';
@@ -156,6 +158,7 @@
 				<div class="ml-auto flex items-center gap-2">
 					{#if newCount}<button class="btn btn-xs btn-soft" onclick={markSeen}>모두 확인함</button>{/if}
 					<CopyButton text={K.itemsText(shown)} label="목록 복사" />
+					<button class="btn btn-xs btn-ghost border-base-300" onclick={() => saveFile(kevCsv(shown, (x) => K.matches(x, watchList).length > 0), exportName('kev', today(), 'csv'), 'text/csv;charset=utf-8')} disabled={!shown.length}>CSV 저장</button>
 				</div>
 			</div>
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
