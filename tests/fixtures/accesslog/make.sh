@@ -9,7 +9,7 @@ OUT=$(pwd)
 P=toolmini-alfx
 NET=$P-net
 W=$(mktemp -d)
-cleanup() { docker rm -f $P-nginx $P-echo $P-hang >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W"; }
+cleanup() { docker rm -f $P-nginx $P-echo $P-hang >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W" 2>/dev/null || :; }
 trap cleanup EXIT
 cleanup; W=$(mktemp -d)
 docker network create $NET >/dev/null

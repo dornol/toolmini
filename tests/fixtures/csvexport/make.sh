@@ -17,7 +17,7 @@ NET=toolmini-csvx-$$
 PW='Tm1n1-Pass!'
 G=$(mktemp -d)
 B=$(mktemp -d)
-cleanup() { docker rm -f cx-pg-$$ cx-my-$$ cx-ma-$$ cx-ms-$$ cx-or-$$ >/dev/null 2>&1; docker network rm $NET >/dev/null 2>&1; rm -rf "$G" "$B"; }
+cleanup() { docker rm -f cx-pg-$$ cx-my-$$ cx-ma-$$ cx-ms-$$ cx-or-$$ >/dev/null 2>&1; docker network rm $NET >/dev/null 2>&1; rm -rf "$G" "$B" 2>/dev/null || :; }
 trap cleanup EXIT
 
 db_up() {

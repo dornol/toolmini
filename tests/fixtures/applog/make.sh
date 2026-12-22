@@ -11,7 +11,7 @@ cd "$(dirname "$0")"
 OUT=$(pwd)
 GRADLE=${GRADLE:-gradle}
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+trap 'rm -rf "$W" 2>/dev/null || :' EXIT
 
 ( cd ../spring/app
   $GRADLE -q bootJar --no-daemon -PbootVersion=3.5.16 && cp build/libs/demo-0.0.1.jar "$W/plain.jar"

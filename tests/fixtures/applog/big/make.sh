@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 ROOT=$(cd "$HERE/../../../.." && pwd)
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 cp "$HERE/gen.py" "$T/"
 docker run --rm -v "$T":/w python:3.13-slim python3 -I /w/gen.py /w/big.log /w/truth.json
 node "$ROOT/node_modules/.bin/jiti" "$HERE/compare.mjs" "$T/big.log" "$T/truth.json" "$T/summary.json"

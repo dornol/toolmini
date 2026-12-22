@@ -6,7 +6,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 TAG=0.29.0.gfm.13
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 docker run --rm -v "$T":/w alpine/git:2.47.2 clone -q --depth 1 -b "$TAG" https://github.com/github/cmark-gfm.git /w/cmark-gfm 2>/dev/null
 cp "$HERE/extract.py" "$T/"
 # Debian trixie 의 cmark-gfm 꾸러미도 0.29.0.gfm.13

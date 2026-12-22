@@ -9,7 +9,7 @@ OUT=$(pwd)
 P=toolmini-sshfx
 NET=$P-net
 W=$(mktemp -d)
-cleanup() { docker rm -f $P-srv $P-srv-rsa $P-srv-max $P-srv-pen $P-srv-close >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W"; }
+cleanup() { docker rm -f $P-srv $P-srv-rsa $P-srv-max $P-srv-pen $P-srv-close >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W" 2>/dev/null || :; }
 trap cleanup EXIT
 cleanup; W=$(mktemp -d)
 docker network create $NET >/dev/null

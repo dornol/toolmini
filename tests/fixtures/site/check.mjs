@@ -8,12 +8,16 @@ export const EXTERNAL = {
   load: {
     "/links": ["endoflife.date"],
     "/trending": ["api.github.com", "huggingface.co"],
+    // 실제 공격 취약점: 열 때 CISA KEV 공개 목록을 받는다 (보내는 것 없음)
+    "/kev": ["raw.githubusercontent.com"],
   },
   click: {
     "/dns": ["cloudflare-dns.com", "dns.google"],
     // 「검사」: 넣은 이름·버전을 OSV 에 묻는다 (예시를 넣고 누를 때). 의존성 분석의 「취약점 전체 검사」는 /vuln 으로 넘어가 바로 묻는다
     "/vuln": ["api.osv.dev"],
     "/deps": ["api.osv.dev"],
+    // 「다시 시도」는 목록을 다시 받고, 예시의 「내 버전 검사」는 버전 줄을 OSV 에 묻는다
+    "/kev": ["raw.githubusercontent.com", "api.osv.dev"],
     "/links": ["endoflife.date"],
     "/trending": ["api.github.com", "huggingface.co"],
     // 모델은 처음 누를 때 Hugging Face 에서 받는다

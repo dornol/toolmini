@@ -13,13 +13,21 @@ const time = (f) => {
 };
 
 it('YAML 한 맵에 키 1만6천 개·properties 1만6천 줄도 금방 (예전에는 중복 키 찾기가 제곱 시간: 1.2초·0.4초, 4배면 16배)', () => {
-	const y = Array.from({ length: 16000 }, (_, i) => `app${i}:\n  name: x${i}\n  nested:\n    deep: ${i}`).join('\n');
-	const [r, ms] = time(() => CF.parseYaml(y));
+	// 절대 시간은 기계마다 다르므로(CI 는 느림) 4배 입력의 시간 비로 본다: 선형이면 약 4배, 제곱이면 16배. 가장 빠른 세 번 중 최솟값
+	const best = (f) => Math.max(1, Math.min(...[0, 1, 2].map(() => time(f)[1])));
+	const yaml = (n) => Array.from({ length: n }, (_, i) => `app${i}:\n  name: x${i}\n  nested:\n    deep: ${i}`).join('\n');
+	const props = (n) => Array.from({ length: n }, (_, i) => `app.list[${i}].name=x${i}`).join('\n') + '\napp.list[3].name=again';
+	const y = yaml(16000);
+	const r = CF.parseYaml(y);
 	assert.equal(r.docs[0].entries.length, 32000);
-	assert.ok(ms < 1500, `${ms}ms`);
-	const p = Array.from({ length: 16000 }, (_, i) => `app.list[${i}].name=x${i}`).join('\n') + '\napp.list[3].name=again';
-	const [rp, mp] = time(() => CF.parseProperties(p));
-	assert.ok(mp < 300, `${mp}ms`);
+	const y4 = yaml(4000);
+	const [ys, yl] = [best(() => CF.parseYaml(y4)), best(() => CF.parseYaml(y))];
+	assert.ok(yl / ys < 9 && yl < 10000, `YAML 4천 ${ys}ms → 1만6천 ${yl}ms`);
+	const p = props(16000);
+	const p4 = props(4000);
+	const [ps, pl] = [best(() => CF.parseProperties(p4)), best(() => CF.parseProperties(p))];
+	assert.ok(pl / Math.max(ps, 5) < 9 && pl < 3000, `properties 4천 ${ps}ms → 1만6천 ${pl}ms`);
+	const rp = CF.parseProperties(p);
 	assert.equal(rp.docs[0].entries.length, 16000);
 	assert.equal(rp.docs[0].entries[3].value, 'again');
 	assert.deepEqual(rp.warnings, ['16001행: 키 app.list[3].name가 중복됩니다 — 뒤의 값이 이깁니다']);

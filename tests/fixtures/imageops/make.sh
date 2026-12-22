@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 # 타입만 지워 브라우저용 스크립트로 (window.ImageOps)
 node -e "
 const ts = require('$ROOT/node_modules/typescript');

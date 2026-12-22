@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")"
 OUT=$(pwd)
-W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
+W=$(mktemp -d); trap 'rm -rf "$W" 2>/dev/null || :' EXIT
 GRADLE=${GRADLE:-gradle}
 J21=${JAVA21_HOME:?JAVA21_HOME}/bin
 J25=${JAVA25_HOME:?JAVA25_HOME}/bin

@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 OUT=${1:-$(pwd)}
 LOGS=$(cd .. && pwd)
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+trap 'rm -rf "$W" 2>/dev/null || :' EXIT
 mkdir -p "$OUT"
 docker run --rm -v "$(pwd)":/r:ro -v "$LOGS":/logs:ro python:3.13-slim python3 -I /r/ref.py /logs > "$OUT/stats.json"
 docker run --rm -v toolmini-m2:/root/.m2 -v "$W":/o maven:3.9-eclipse-temurin-21 \

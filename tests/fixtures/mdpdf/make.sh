@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 (cd "$ROOT" && npx vite build >/dev/null 2>&1)
 cat > "$T/ex.mjs" <<JS
 import { EXAMPLES } from '$ROOT/src/lib/mermaid.ts';

@@ -11,7 +11,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 "$ROOT/node_modules/.bin/jiti" "$HERE/gen.mjs" "$T"
 cp "$HERE"/cases/*.md "$T/"
 for f in "$T"/*.docx; do

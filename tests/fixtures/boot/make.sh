@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 OUT=$(pwd)
 GRADLE=${GRADLE:-gradle}
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+trap 'rm -rf "$W" 2>/dev/null || :' EXIT
 for v in 3.5.16 4.0.10; do
   ( cd ../spring/app && $GRADLE -q bootJar --no-daemon -PbootVersion=$v -Pmigrator && cp build/libs/demo-0.0.1.jar "$W/app.jar" )
   java -jar "$W/app.jar" --spring.config.additional-location="file:$OUT/legacy.yml" --server.port=0 \

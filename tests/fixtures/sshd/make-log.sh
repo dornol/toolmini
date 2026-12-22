@@ -13,7 +13,7 @@ P=toolmini-sshdlog
 NET=$P-net
 W=$(mktemp -d)
 cleanup() { docker rm -f $P-srv $P-web >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; }
-trap 'cleanup; rm -rf "$W"' EXIT
+trap 'cleanup; rm -rf "$W" 2>/dev/null || :' EXIT
 cleanup
 rm -rf "$OUT" && mkdir -p "$OUT"
 docker network create --subnet 203.0.113.0/24 $NET >/dev/null

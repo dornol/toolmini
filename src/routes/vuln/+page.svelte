@@ -1,8 +1,10 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as V from '#lib/vuln.js';
-	import type { Report, Finding, Severity, IdReport } from '#lib/vuln.js';
+	import type { Report, Finding, Severity, IdReport, Comparison } from '#lib/vuln.js';
+	import { OS_COMMANDS } from '#lib/vuln-os.js';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
 
 	let text = $state('');
@@ -13,11 +15,21 @@
 	let idReports = $state<IdReport[]>([]);
 	let notes = $state<string[]>([]);
 	let onlyHigh = $state(false);
+	let onlyFixed = $state(false);
+	// 올리기 전후 비교: 지금(text)과 올린 뒤(after)
+	let compare = $state(false);
+	let after = $state('');
+	let comparison = $state<Comparison | null>(null);
 	let req = 0;
 
 	const parsed = $derived(V.parseInput(text));
-	const withVulns = $derived(reports.filter((r) => r.findings.length));
-	const clean = $derived(reports.filter((r) => !r.findings.length));
+	const parsedAfter = $derived(compare ? V.parseInput(after) : null);
+	const comparing = $derived(!!parsedAfter?.targets.length && !!parsed.targets.length);
+	// 배포판 자체(Debian 12 등)는 패키지가 없고 지원 종료만: 결과 위에 따로
+	const osReport = $derived(reports.find((r) => r.target.os));
+	const pkgReports = $derived(reports.filter((r) => !r.target.os));
+	const withVulns = $derived(pkgReports.filter((r) => r.findings.length));
+	const clean = $derived(pkgReports.filter((r) => !r.findings.length));
 
 	async function run() {
 		const { targets, ids } = parsed;
@@ -30,8 +42,10 @@
 			const onProgress = (t: string) => id === req && (progress = t);
 			// CVE 번호를 먼저 (적다), 그다음 제품·패키지
 			const looked = ids.length ? await V.lookup(fetch, ids, { onProgress }) : { reports: [], notes: [] };
-			const r = targets.length ? await V.check(fetch, targets, { onProgress }) : { reports: [], notes: [] };
+			const pair = comparing ? await V.checkPair(fetch, targets, parsedAfter!.targets, { onProgress }) : null;
+			const r = pair ? { reports: pair.after, notes: pair.notes } : targets.length ? await V.check(fetch, targets, { onProgress }) : { reports: [], notes: [] };
 			if (id !== req) return;
+			comparison = pair ? V.compareReports(pair.before, pair.after) : null;
 			idReports = looked.reports;
 			// 위험한 것부터: 실제 공격 중 → 심각·높음 수 → 건수
 			const risk = (x: Report) => {
@@ -55,10 +69,10 @@
 
 	const SEV_CLASS: Record<Severity, string> = { critical: 'badge-error', high: 'badge-warning', medium: 'badge-info', low: 'badge-ghost', unknown: 'badge-ghost' };
 	const LEVEL_CLASS = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', ok: 'alert-success' } as const;
-	const shown = (list: Finding[]) => (onlyHigh ? list.filter((f) => f.kev || f.severity === 'critical' || f.severity === 'high') : list);
-	const copyText = $derived((idReports.length ? V.idText(idReports) + '\n' : '') + (reports.length ? V.reportText(reports) : ''));
+	const shown = (list: Finding[]) => list.filter((f) => (!onlyHigh || f.kev || f.severity === 'critical' || f.severity === 'high') && (!onlyFixed || f.fixed));
+	const copyText = $derived((comparison ? V.compareText(comparison) + '\n' : '') + (idReports.length ? V.idText(idReports) + '\n' : '') + (reports.length ? V.reportText(reports) : ''));
 	const summaryTitle = $derived(
-		[idReports.length ? `취약점 번호 ${idReports.length}개` : '', reports.length ? `${reports.length}개 중 ${withVulns.length}개에 취약점` : ''].filter(Boolean).join(' · ')
+		[idReports.length ? `취약점 번호 ${idReports.length}개` : '', pkgReports.length ? `${comparison ? '올린 뒤 ' : ''}${pkgReports.length}개 중 ${withVulns.length}개에 취약점` : ''].filter(Boolean).join(' · ')
 	);
 	const pct = (x: number) => (x >= 0.1 ? `${Math.round(x * 100)}%` : `${(x * 100).toFixed(1)}%`);
 
@@ -66,6 +80,14 @@
 	onHandoff('vuln', (h) => {
 		text = h.text;
 		if (h.target === 'run') run();
+	});
+	// 실제 공격 취약점(KEV) 화면의 링크: /vuln?q=CVE-… 는 바로 찾아본다
+	onMount(() => {
+		const q = new URLSearchParams(location.search).get('q');
+		if (q && !text) {
+			text = q;
+			run();
+		}
 	});
 </script>
 
@@ -80,18 +102,30 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<h2 id="in-h" class="font-semibold">검사할 것</h2>
 			<div class="ml-auto flex flex-wrap gap-2">
-				<button class="btn btn-xs btn-soft" onclick={() => (text = V.SAMPLE)}>예시</button>
+				<label class="flex cursor-pointer items-center gap-1.5 text-sm"><input type="checkbox" class="toggle toggle-xs" bind:checked={compare} /> 올리기 전후 비교</label>
+				<button class="btn btn-xs btn-soft" onclick={() => (compare ? ((text = V.COMPARE_SAMPLE[0]), (after = V.COMPARE_SAMPLE[1])) : (text = V.SAMPLE))}>예시</button>
 				<label class="btn btn-xs btn-ghost border-base-300">파일 열기<input type="file" class="hidden" accept=".txt,.log,.json,text/*,application/json" onchange={onFile} /></label>
 			</div>
 		</div>
-		<textarea
-			wrap="off"
-			class="textarea h-40 w-full font-mono text-sm"
-			bind:value={text}
-			spellcheck="false"
-			aria-label="검사할 제품·라이브러리와 버전"
-			placeholder={'한 줄에 하나씩\ntomcat 9.0.80\nspring-boot 2.7.18\norg.springframework:spring-web:5.3.20\nnpm:lodash@4.17.20\nrequests==2.25.0\n\n또는 gradle dependencies·mvn dependency:tree 출력, package-lock.json'}
-		></textarea>
+		<div class="grid gap-3 {compare ? 'md:grid-cols-2' : ''}">
+			<label class="flex flex-col gap-1">
+				{#if compare}<span class="text-sm font-semibold">지금</span>{/if}
+				<textarea
+					wrap="off"
+					class="textarea h-40 w-full font-mono text-sm"
+					bind:value={text}
+					spellcheck="false"
+					aria-label="검사할 제품·라이브러리와 버전"
+					placeholder={'한 줄에 하나씩\ntomcat 9.0.80\nspring-boot 2.7.18\norg.springframework:spring-web:5.3.20\nnpm:lodash@4.17.20\nCVE-2021-44228\n\n또는 의존성 트리, pom.xml·build.gradle, lock 파일, SBOM,\n/etc/os-release + 설치 패키지 목록(dpkg·apk·rpm)'}
+				></textarea>
+			</label>
+			{#if compare}
+				<label class="flex flex-col gap-1">
+					<span class="text-sm font-semibold">올린 뒤</span>
+					<textarea wrap="off" class="textarea h-40 w-full font-mono text-sm" bind:value={after} spellcheck="false" aria-label="올린 뒤 제품·라이브러리와 버전" placeholder={'같은 형식으로 올린 뒤의 목록\ntomcat 9.0.113\nnpm:lodash@4.17.21'}></textarea>
+				</label>
+			{/if}
+		</div>
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<button class="btn btn-primary btn-sm" onclick={run} disabled={(!parsed.targets.length && !parsed.ids.length) || status === 'loading'}>
 				{#if status === 'loading'}<span class="loading loading-spinner loading-xs"></span>{/if}검사
@@ -99,10 +133,11 @@
 			<span class="text-base-content/70 text-sm" aria-live="polite">
 				{#if status === 'loading'}{progress || '시작하는 중'}
 				{:else if parsed.targets.length || parsed.ids.length}
-					{V.KIND_LABEL[parsed.kind] ? `${V.KIND_LABEL[parsed.kind]} 에서 ` : ''}{[parsed.targets.length ? `${parsed.targets.length}개` : '', parsed.ids.length ? `취약점 번호 ${parsed.ids.length}개` : ''].filter(Boolean).join(' · ')}
+					{parsed.os ? `${parsed.os.label} 패키지 ${parsed.targets.length - 1}개` : `${V.KIND_LABEL[parsed.kind] ? `${V.KIND_LABEL[parsed.kind]} 에서 ` : ''}${[parsed.targets.length ? `${parsed.targets.length}개` : '', parsed.ids.length ? `취약점 번호 ${parsed.ids.length}개` : ''].filter(Boolean).join(' · ')}`}{#if comparing}{` → 올린 뒤 ${parsedAfter!.targets.length}개 비교`}{/if}
 				{/if}
 			</span>
 		</div>
+		{#each parsed.notes ?? [] as n (n)}<p role="note" class="alert alert-info alert-soft py-2 text-sm">{n}</p>{/each}
 		{#if parsed.errors.length}
 			<ul class="text-warning flex flex-col gap-0.5 text-sm" aria-label="읽지 못한 줄">
 				{#each parsed.errors as e, i (i)}<li>{e.line ? `${e.line}째 줄 ` : ''}<code>{e.input}</code>: {e.error}</li>{/each}
@@ -115,8 +150,15 @@
 				<p>알아듣는 이름: {V.PRODUCTS.map((p) => p.label).join(', ')}</p>
 				<p><strong>패키지</strong>: Maven <code>group:artifact:버전</code>, npm <code>이름@버전</code>, PyPI <code>이름==버전</code>, 그 밖에는 <code>go:모듈 버전</code>·<code>cargo:</code>·<code>nuget:</code>·<code>gem:</code>·<code>composer:</code> 를 앞에 붙입니다.</p>
 				<p><strong>통째로</strong>: <code>gradle dependencies</code>·<code>mvn dependency:tree</code> 출력(모든 구성을 합쳐서, 실제 쓰는 버전), <code>pom.xml</code>·<code>build.gradle(.kts)</code>·<code>libs.versions.toml</code>(적힌 버전만: 부모 pom·BOM·플러그인이 정하는 버전은 모르므로 줄 번호와 함께 알림), <code>package-lock.json</code>·<code>yarn.lock</code>·<code>pnpm-lock.yaml</code>, <code>requirements.txt</code>(<code>==</code> 고정 버전), <code>go.mod</code>·<code>go.sum</code>, <code>Cargo.lock</code>, CycloneDX·SPDX JSON(SBOM), purl(<code>pkg:maven/…@버전</code>). 의존성 트리 분석·JAR 분석 화면의 「취약점 전체 검사」로도 넘어옵니다.</p>
+				<p><strong>운영체제 패키지</strong>: 서버·컨테이너에서 아래 명령의 출력을 통째로 넣으면 배포판 보안 공지(Debian·Ubuntu·Alpine·Rocky·AlmaLinux, RHEL·CentOS Stream 8~10 은 AlmaLinux 자료로)로 설치된 패키지를 보고, 배포판 판의 지원 종료도 알려 줍니다. 버전은 배포판 규칙(dpkg·rpm·apk)으로 비교합니다.</p>
+				<ul class="ml-4 list-disc">
+					<li>Debian·Ubuntu: <code>{OS_COMMANDS.dpkg}</code> (소스 패키지 이름. <code>dpkg -l</code> 도 읽지만 바이너리 이름이라 일부를 못 찾음)</li>
+					<li>Alpine: <code>{OS_COMMANDS.apk}</code></li>
+					<li>Rocky·Alma·RHEL: <code>{OS_COMMANDS.rpm}</code> (epoch 포함. <code>rpm -qa</code> 도 읽음)</li>
+				</ul>
+				<p><strong>올리기 전후 비교</strong>: 「올리기 전후 비교」를 켜고 지금과 올린 뒤의 목록(어떤 형식이든)을 넣으면 대상별로 해결되는 것·새로 생기는 것·그대로 남는 것을 나눠 보여 줍니다.</p>
 				<p><strong>취약점 번호</strong>: <code>CVE-2021-44228</code>·<code>GHSA-…</code> 를 한 줄에 하나씩 넣으면 그 취약점의 설명·등급, 걸리는 패키지와 버전 범위·고쳐진 버전, 실제 공격 여부를 봅니다.</p>
-				<p>고쳐진 버전은 OSV 자료의 범위로 계산하고, 「올리세요」 버전은 같은 계열(endoflife.date 의 9.0·18 같은 계열, 모르면 메이저)에서 모두 고쳐지는 가장 낮은 버전과 그 계열의 최신 버전입니다. 자료에 없는 취약점·배포판(RHEL·Ubuntu 패키지)의 백포트 수정은 모릅니다.</p>
+				<p>고쳐진 버전은 OSV 자료의 범위로 계산하고, 「올리세요」 버전은 같은 계열(endoflife.date 의 9.0·18 같은 계열, 모르면 메이저)에서 모두 고쳐지는 가장 낮은 버전과 그 계열의 최신 버전입니다. 자료에 없는 취약점은 모르고, 제품 이름(tomcat 9.0.80)으로 넣으면 배포판이 따로 고친(백포트) 것은 모르므로 배포판 패키지는 패키지 목록으로 넣으세요.</p>
 			</div>
 		</details>
 	</div>
@@ -136,11 +178,49 @@
 				<h2 id="sum-h" class="font-semibold">결과: {summaryTitle}</h2>
 				<div class="ml-auto flex items-center gap-3">
 					<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={onlyHigh} /> 높음 이상·실제 공격만</label>
+					<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={onlyFixed} /> 고친 버전 있는 것만</label>
 					<CopyButton text={copyText} label="결과 복사" />
 				</div>
 			</div>
 			{#each notes as n (n)}<div role="note" class="alert alert-warning alert-soft text-sm">{n}</div>{/each}
-			{#if reports.length > 1}
+			{#if osReport}
+				<div class="flex flex-col gap-2" aria-label="배포판">
+					<p class="text-sm"><strong>{osReport.target.product?.label}</strong>{#if osReport.eol}: <a class="link" href={osReport.eol.page} target="_blank" rel="noopener noreferrer">endoflife.date</a>{/if}</p>
+					{#each osReport.advice.lines as l (l.text)}<p role={l.level === 'error' ? 'alert' : 'note'} class="alert alert-soft py-2 text-sm {LEVEL_CLASS[l.level]}">{l.text}</p>{/each}
+				</div>
+			{/if}
+			{#if comparison}
+				{@const cmp = comparison}
+				<div class="flex flex-col gap-2" id="vuln-compare">
+					<h3 class="font-semibold">올리기 전후: 해결 {cmp.resolved} · 새로 생김 {cmp.added} · 남음 {cmp.kept}</h3>
+					{#if cmp.rows.length}
+						<div class="overflow-x-auto">
+							<table class="table-sm table">
+								<thead><tr><th>대상</th><th>지금 → 올린 뒤</th><th class="text-right">해결</th><th class="text-right">새로</th><th class="text-right">남음</th><th>새로 생기는 것·남는 높음 이상</th></tr></thead>
+								<tbody>
+									{#each cmp.rows as row (row.label)}
+										{@const worry = [...row.added.map((f) => ({ f, tag: '새로' })), ...row.kept.filter((f) => f.kev || f.severity === 'critical' || f.severity === 'high').map((f) => ({ f, tag: '남음' }))]}
+										<tr>
+											<td class="break-all">{row.label}</td>
+											<td class="font-mono whitespace-nowrap">{row.from ?? '(없음)'} → {row.to ?? '(뺌)'}</td>
+											<td class="text-right tabular-nums">{row.resolved.length}</td>
+											<td class="text-right tabular-nums {row.added.length ? 'text-error font-semibold' : ''}">{row.added.length}</td>
+											<td class="text-right tabular-nums">{row.kept.length}</td>
+											<td class="text-sm">
+												{#each worry as w (w.tag + w.f.key)}<div><span class="badge badge-xs {w.tag === '새로' ? 'badge-error' : 'badge-ghost'}">{w.tag}</span> <a class="link link-hover font-mono" href={V.osvLink(w.f.ids[0])} target="_blank" rel="noopener noreferrer">{w.f.key}</a> <span class="badge badge-xs badge-soft {SEV_CLASS[w.f.severity]}">{V.SEVERITY_LABEL[w.f.severity]}</span>{#if w.f.kev} <span class="badge badge-xs badge-error">실제 공격 중</span>{/if}</div>{/each}
+											</td>
+										</tr>
+									{/each}
+								</tbody>
+							</table>
+						</div>
+					{:else}
+						<p class="text-base-content/70 text-sm">두 목록에서 달라진 것이 없습니다.</p>
+					{/if}
+					<p class="text-base-content/60 text-xs">아래는 올린 뒤의 결과입니다.</p>
+				</div>
+			{/if}
+			{#if pkgReports.length > 1}
 				<div class="overflow-x-auto">
 					<table class="table-sm table" id="vuln-summary">
 						<thead><tr><th>대상</th><th>버전</th><th class="text-right">취약점</th><th>등급</th><th>올릴 버전</th></tr></thead>
@@ -164,7 +244,7 @@
 					</table>
 				</div>
 				{#if clean.length}
-					<p class="text-base-content/70 text-sm">알려진 취약점 없음: {clean.map((r) => `${r.target.label} ${r.target.version}`).join(', ')}</p>
+					<p class="text-base-content/70 text-sm">알려진 취약점 없음 {clean.length}개: {clean.slice(0, 30).map((r) => `${r.target.label} ${r.target.version}`).join(', ')}{clean.length > 30 ? ` 외 ${clean.length - 30}개` : ''}</p>
 				{/if}
 			{/if}
 		</div>
@@ -214,7 +294,7 @@
 		</section>
 	{/each}
 
-	{#each reports.length > 1 ? withVulns : reports as r, i (i)}
+	{#each pkgReports.length > 1 ? withVulns : pkgReports as r, i (i)}
 		{@const c = V.counts(r.findings)}
 		{@const list = shown(r.findings)}
 		<section class="panel" id="t-{i}" aria-labelledby="t-{i}-h">
@@ -250,7 +330,7 @@
 						</table>
 					</div>
 				{:else if r.findings.length}
-					<p class="text-base-content/70 text-sm">높음 이상이거나 실제 공격 중인 취약점은 없습니다.</p>
+					<p class="text-base-content/70 text-sm">고른 조건({[onlyHigh ? '높음 이상·실제 공격' : '', onlyFixed ? '고친 버전 있음' : ''].filter(Boolean).join(', ')})에 맞는 취약점은 없습니다.</p>
 				{/if}
 				{#if r.eol}
 					<p class="text-base-content/60 text-xs">지원 종료: <a class="link" href={r.eol.page} target="_blank" rel="noopener noreferrer">endoflife.date</a></p>

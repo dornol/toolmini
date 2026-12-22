@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "${1:-$HERE}" && pwd)
 ROOT=$(cd "$HERE/../../../.." && pwd)
 G=$(mktemp -d)
-trap 'rm -rf "$G"' EXIT
+trap 'rm -rf "$G" 2>/dev/null || :' EXIT
 node -e "import('$HERE/gen.mjs').then((m) => { m.writeGen('$G/30'); m.writeGen('$G/31', m.to31); })"
 docker run --rm --entrypoint sh -v "$G":/g:ro -v "$OUT":/out tufin/oasdiff:v1.46.0 -c '
 for v in 30 31; do

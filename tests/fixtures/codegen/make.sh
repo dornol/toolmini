@@ -10,7 +10,7 @@ ROOT=$(cd "$HERE/../../.." && pwd)
 OUT=${1:-$HERE/out}
 mkdir -p "$OUT" && OUT=$(cd "$OUT" && pwd)
 W=$(mktemp -d)
-trap 'rm -rf "$W"' EXIT
+trap 'rm -rf "$W" 2>/dev/null || :' EXIT
 "$ROOT/node_modules/.bin/jiti" "$HERE/gen.mjs" "$W"
 cp -R "$HERE/jvm/." "$W/jvm/"
 cp "$HERE"/samples/*.json "$W/jvm/" 2>/dev/null; mkdir -p "$W/samples" && cp "$HERE"/samples/*.json "$W/samples/"

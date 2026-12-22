@@ -49,6 +49,9 @@ const WAR = zipSync({
   "WEB-INF/classes/app/Main.class": CLS,
 });
 
+// 운영체제 패키지: Debian 12 의 openssl(고친 것 하나·못 고친 것 하나)과 걸리지 않는 zlib. 같은 소스가 두 번
+const OS_LIST = ['PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"', 'ID=debian', 'VERSION_ID="12"', "openssl 3.0.11-1~deb12u1", "openssl 3.0.11-1~deb12u1", "zlib 1:1.2.13.dfsg-1"].join("\n");
+
 const browser = await pw[which].launch();
 
 async function context(mode) {
@@ -104,7 +107,11 @@ async function read(page) {
       summary: t(document.querySelector("#sum-h")),
       table: [...document.querySelectorAll("#vuln-summary tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map(t)),
       clean: t([...document.querySelectorAll("main p")].find((p) => p.textContent.startsWith("알려진 취약점 없음"))),
-      notes: [...document.querySelectorAll("main [role=note].alert")].filter((e) => !e.matches("li")).map(t),
+      notes: [...document.querySelectorAll("main [role=note].alert")].filter((e) => !e.matches("li") && !e.closest("[aria-label=배포판]")).map(t),
+      os: [...document.querySelectorAll("[aria-label=배포판] p")].map(t),
+      compare: document.querySelector("#vuln-compare")
+        ? { title: t(document.querySelector("#vuln-compare h3")), rows: [...document.querySelectorAll("#vuln-compare tbody tr")].map((tr) => [...tr.querySelectorAll("td")].map(t)) }
+        : null,
       sections,
     };
   });
@@ -156,6 +163,72 @@ async function fake() {
   await page.waitForURL(/\/vuln\/?$/);
   out.jar = await read(page);
   out.jarInput = await page.getByLabel("검사할 제품·라이브러리와 버전").inputValue();
+  // 운영체제 패키지 목록 (dpkg-query 꼴 + os-release): 배포판 지원 종료, dpkg 규칙의 버전 비교, 고친 버전 있는 것만
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill(OS_LIST);
+  out.osParsed = (await page.locator("[aria-live=polite]").first().textContent()).trim();
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => /2개 중 1개/.test(document.querySelector("#sum-h")?.textContent ?? ""), null, { timeout: 60000 });
+  out.os = await read(page);
+  await page.getByLabel("고친 버전 있는 것만").check();
+  out.osFixedRows = await page.locator("main section[id^=t-] tbody tr").count();
+  await page.getByLabel("고친 버전 있는 것만").uncheck();
+  // 올리기 전후 비교
+  await page.getByLabel("올리기 전후 비교").check();
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill("tomcat 9.0.80\nnpm:lodash@4.17.20\norg.example:gone:1.0");
+  await page.getByLabel("올린 뒤 제품·라이브러리와 버전").fill("tomcat 9.0.107\nnpm:lodash@4.17.21");
+  out.compareParsed = (await page.locator("[aria-live=polite]").first().textContent()).trim();
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => /올린 뒤/.test(document.querySelector("#sum-h")?.textContent ?? ""), null, { timeout: 60000 });
+  out.compare = await read(page);
+  out.compareCopy = await page.evaluate(() => document.querySelector("#vuln-compare h3")?.textContent);
+  // 실제 공격 취약점(KEV): 지난번에 본 것은 1001·4003 → 4001·4002 가 새 것
+  await page.goto(`${base}/kev`);
+  await page.evaluate(() => {
+    localStorage.setItem("kev-seen", JSON.stringify({ at: "2026-12-01", ids: ["CVE-2099-1001", "CVE-2099-4003"] }));
+    localStorage.removeItem("kev-watch");
+  });
+  await page.reload();
+  await hydrated(page);
+  const kevRead = () =>
+    page.evaluate(() => {
+      const t = (e) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
+      return {
+        title: t(document.querySelector("#list-h")),
+        fresh: t(document.querySelector("main section[aria-labelledby=list-h] .card-body > div .badge-primary")),
+        rows: [...document.querySelectorAll("#kev-list tbody tr")].map((tr) => ({ cve: t(tr.querySelector("td:nth-child(2) a")), cells: [...tr.querySelectorAll(":scope > td")].map((td) => t(td).replace(/설명·조치.*$/, "").trim()), mine: tr.classList.contains("bg-warning/10") })),
+        watch: t(document.querySelector("section[aria-labelledby=watch-h] [aria-live=polite]")),
+        versions: [...document.querySelectorAll("[aria-label='내 버전 검사 결과'] li")].map(t),
+      };
+    });
+  await page.waitForSelector("#kev-list", { timeout: 30000 });
+  out.kev = { first: await kevRead() };
+  await page.getByRole("button", { name: "예시" }).click();
+  out.kev.watched = await kevRead();
+  out.kev.stored = await page.evaluate(() => localStorage.getItem("kev-watch"));
+  await page.getByRole("button", { name: "전체" }).click();
+  await page.getByLabel("내 제품만").check();
+  out.kev.mine = await kevRead();
+  await page.getByLabel("내 제품만").uncheck();
+  await page.getByLabel("새 것만").check();
+  out.kev.fresh = await kevRead();
+  await page.getByLabel("새 것만").uncheck();
+  await page.getByLabel("검색").fill("fortios");
+  out.kev.search = await kevRead();
+  await page.getByLabel("검색").fill("");
+  await page.getByRole("button", { name: /내 버전 검사/ }).click();
+  await page.waitForSelector("[aria-label='내 버전 검사 결과'] li", { timeout: 60000 });
+  out.kev.versions = (await kevRead()).versions;
+  await page.getByRole("button", { name: "모두 확인함" }).click();
+  out.kev.afterSeen = await kevRead();
+  // 다시 열어도 내 제품·확인함이 남는다
+  await page.reload();
+  await page.waitForSelector("#kev-list", { timeout: 30000 });
+  out.kev.reloaded = await kevRead();
+  // CVE 를 누르면 /vuln?q= 로 바로 찾아본다
+  await page.locator("#kev-list a", { hasText: "CVE-2099-4001" }).click();
+  await page.waitForURL(/\/vuln\/?\?q=CVE-2099-4001$/);
+  await page.waitForFunction(() => document.querySelectorAll("main section[id^=id-]").length === 1, null, { timeout: 60000 });
+  out.kev.link = await read(page);
   out.requests = [...new Set(log)].sort();
   out.errors = errors;
   await ctx.close();
@@ -169,7 +242,18 @@ async function live() {
   await page.getByLabel("검사할 제품·라이브러리와 버전").fill("tomcat 9.0.80\nnpm:lodash@4.17.20\nCVE-2021-44228");
   await page.getByRole("button", { name: "검사", exact: true }).click();
   const r = await read(page);
+  // 운영체제 패키지 (실제 배포판 공지): 오래된 openssl 은 걸린다
+  await page.getByLabel("검사할 제품·라이브러리와 버전").fill('ID=debian\nVERSION_ID="12"\nopenssl 3.0.11-1~deb12u1\ncurl 7.88.1-10+deb12u1');
+  await page.getByRole("button", { name: "검사", exact: true }).click();
+  await page.waitForFunction(() => /2개 중/.test(document.querySelector("#sum-h")?.textContent ?? ""), null, { timeout: 120000 });
+  const os = await read(page);
+  // 실제 공격 취약점 목록
+  await page.goto(`${base}/kev`);
+  await page.waitForSelector("#kev-list", { timeout: 60000 });
+  const kev = await page.evaluate(() => ({ title: document.querySelector("#list-h")?.textContent, total: document.querySelector("section[aria-labelledby=list-h] .text-xs")?.textContent }));
   const out = {
+    os: { summary: os.summary, os: os.os, sections: os.sections.map((s) => ({ title: s.title, first: s.advice[0], rows: s.rows.length })) },
+    kev,
     summary: r.summary,
     notes: r.notes,
     sections: r.sections.map((s) => ({ title: s.title, first: s.advice[0], advice: s.advice.length, rows: s.rows.length, kev: s.kev })),

@@ -483,6 +483,15 @@ const RULES: Rule[] = [
 		const s0 = t.trimStart();
 		if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<project[\s>]/.test(s0) && /<dependency>/.test(s0)) add({ slug: 'vuln', score: 50, reason: 'pom.xml 의존성 버전의 취약점 검사' });
 		else if (/(^|\n)\s*dependencies\s*\{/.test(s0) && /\b(implementation|api|runtimeOnly)\s*\(?\s*["'][\w.-]+:[\w.-]+:/.test(s0)) add({ slug: 'vuln', score: 48, reason: 'build.gradle 의존성 버전의 취약점 검사' });
+		// 운영체제 패키지 목록 (dpkg·apk·rpm), os-release 와 함께면 더 확실
+		const osRel = /^ID="?[a-z]+"?\s*$/m.test(t) && /^VERSION_ID=/m.test(t);
+		const dpkgL = count(lines, /^(ii|hi)\s+\S+\s+\S+\s+\S+/, 400);
+		const apkL = count(lines, /^\S+-\d\S*-r\d+ \S+ \{[^}]+\} \(.*\) \[installed\]/, 400);
+		const rpmL = count(lines, /^[\w.+-]+-\d[\w.+~^]*-[\w.+~^]+\.(x86_64|aarch64|noarch|i686|ppc64le|s390x)$/, 400);
+		const pairL = count(lines, /^[a-z0-9][\w.+-]*\s+(\d+:)?\d[\w.+~:-]*$/, 400);
+		const apkV = count(lines, /^[a-z0-9][\w.+-]*-\d[\w.]*(_[a-z]+\d*)*-r\d+$/, 400);
+		if (dpkgL >= 3 || apkL >= 2 || rpmL >= 3 || (osRel && (pairL >= 3 || apkV >= 3)))
+			add({ slug: 'vuln', score: osRel ? 93 : 88, reason: `설치된 운영체제 패키지 ${Math.max(dpkgL, apkL, rpmL, pairL, apkV)}개 (배포판 보안 공지로 취약점 검사)` });
 		// requirements.txt (== 고정), 이름 + 버전 목록 (tomcat 9.0.80)
 		if (ne.length && ne.every((l) => /^[A-Za-z0-9][\w.-]*(\[[^\]]*\])?\s*==\s*[\w.+!-]+(\s*;.*)?(\s*\\)?$|^--hash=/.test(l))) add({ slug: 'vuln', score: 85, reason: `requirements.txt 고정 버전 ${ne.length}줄 (취약점 검사)` });
 		else if (ne.length && ne.length <= 50 && ne.every((l) => /^[A-Za-z가-힣][\w가-힣 .\-/]{0,30}?(\s*버전)?\s*[:=]?\s+v?\d+(\.\d+)+[\w.+-]*$/.test(l) || /^[\w.-]+\.[\w.-]+:[\w.-]+:v?\d[\w.+-]*$/.test(l) || /^pkg:[a-z]+\/\S+@\S+$/.test(l)))

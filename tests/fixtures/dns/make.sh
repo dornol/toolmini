@@ -20,7 +20,7 @@ zone "example.test" { type primary; file "/w/example.test.zone"; };
 CONF
 NET=toolmini-dns-$$
 docker network create $NET >/dev/null
-trap 'docker rm -f tm-bind-$$ >/dev/null 2>&1; docker network rm $NET >/dev/null 2>&1; rm -rf "$W"' EXIT
+trap 'docker rm -f tm-bind-$$ >/dev/null 2>&1; docker network rm $NET >/dev/null 2>&1; rm -rf "$W" 2>/dev/null || :' EXIT
 docker run -d --name tm-bind-$$ --network $NET -v "$W":/w:ro internetsystemsconsortium/bind9:9.20 -g -c /w/named.conf >/dev/null
 IP=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$NET\").IPAddress}}" tm-bind-$$)
 docker run --rm --network $NET -v "$FX":/fx:ro -v "$W":/w:ro -v "$OUT":/out debian:trixie-slim sh -c '

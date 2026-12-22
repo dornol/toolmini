@@ -8,7 +8,7 @@ OUT=$(pwd)/keycloak
 P=toolmini-kc
 B=http://localhost:18080
 J=$(mktemp -d)
-cleanup() { docker rm -f $P >/dev/null 2>&1 || true; rm -rf "$J"; }
+cleanup() { docker rm -f $P >/dev/null 2>&1 || true; rm -rf "$J" 2>/dev/null || :; }
 trap cleanup EXIT
 cleanup; J=$(mktemp -d)
 docker run -d --name $P -p 18080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \

@@ -69,6 +69,42 @@ export const VULNS = [
     database_specific: { severity: "HIGH" },
     affected: [{ package: { ecosystem: "npm", name: "lodash" }, ranges: [{ type: "SEMVER", events: [{ introduced: "0" }, { fixed: "4.17.21" }] }] }],
   },
+  // 운영체제 패키지: CVE 번호는 upstream 에, 등급은 CVSS·Ubuntu 우선순위·Red Hat 계열 제목·Debian 긴급도로
+  {
+    id: "DEBIAN-CVE-2099-3001",
+    upstream: ["CVE-2099-3001"],
+    details: "Synthetic OpenSSL key length issue.\nMore.",
+    published: "2099-02-01T00:00:00Z",
+    severity: [{ type: "CVSS_V3", score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" }],
+    affected: [{ package: { ecosystem: "Debian:12", name: "openssl" }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, { fixed: "3.0.11-1~deb12u2" }] }], ecosystem_specific: { urgency: "high" } }],
+  },
+  {
+    id: "DEBIAN-CVE-2099-3002",
+    upstream: ["CVE-2099-3002"],
+    details: "Synthetic OpenSSL issue nobody plans to fix.",
+    affected: [{ package: { ecosystem: "Debian:12", name: "openssl" }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }] }], ecosystem_specific: { urgency: "unimportant" } }],
+  },
+  {
+    // 위 두 CVE 를 묶은 공지: CVE 마다 기록이 따로 있으므로 겹쳐서 빠진다
+    id: "DSA-9999-1",
+    upstream: ["CVE-2099-3001", "CVE-2099-3002"],
+    summary: "openssl - security update",
+    affected: [{ package: { ecosystem: "Debian:12", name: "openssl" }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, { fixed: "3.0.11-1~deb12u2" }] }] }],
+  },
+  {
+    id: "UBUNTU-CVE-2099-3004",
+    upstream: ["CVE-2099-3004"],
+    details: "Synthetic Ubuntu-rated issue.",
+    severity: [{ type: "Ubuntu", score: "medium" }],
+    affected: [{ package: { ecosystem: "Ubuntu:22.04:LTS", name: "openssl" }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, { fixed: "3.0.2-0ubuntu1.12" }] }] }],
+  },
+  {
+    // 공지 하나가 CVE 두 개: 그중 하나(CVE-2099-1001)가 실제 공격 중
+    id: "RLSA-2099:0001",
+    upstream: ["CVE-2099-1001", "CVE-2099-3003"],
+    summary: "Important: openssl security update",
+    affected: ["openssl", "openssl-libs"].map((name) => ({ package: { ecosystem: "Rocky Linux:9", name }, ranges: [{ type: "ECOSYSTEM", events: [{ introduced: "0" }, { fixed: "1:3.0.7-28.el9_4" }] }] })),
+  },
 ];
 
 // CVE 원본 기록: 패키지 없이(GIT 범위뿐) 설명·CVSS·별칭·배포판 공지만 (OSV 의 CVE-… 기록과 같은 꼴)
@@ -88,10 +124,74 @@ export const CVE_RECORDS = [
 export const KEV = {
   title: "synthetic",
   count: 1,
-  vulnerabilities: [{ cveID: "CVE-2099-1001", dateAdded: "2099-01-05", dueDate: "2099-01-26", knownRansomwareCampaignUse: "Known" }],
+  catalogVersion: "2026.12.20",
+  dateReleased: "2026-12-20T15:00:00.000Z",
+  vulnerabilities: [
+    {
+      cveID: "CVE-2099-1001",
+      vendorProject: "Apache",
+      product: "Tomcat",
+      vulnerabilityName: "Synthetic Apache Tomcat Partial PUT Vulnerability",
+      dateAdded: "2099-01-05",
+      shortDescription: "Synthetic description of a partial PUT issue.",
+      requiredAction: "Apply mitigations per vendor instructions.",
+      dueDate: "2099-01-26",
+      knownRansomwareCampaignUse: "Known",
+      notes: "",
+      cwes: ["CWE-502"],
+    },
+    {
+      cveID: "CVE-2099-4001",
+      vendorProject: "Example Networks",
+      product: "Edge Gateway",
+      vulnerabilityName: "Synthetic Example Edge Gateway Authentication Bypass",
+      dateAdded: "2026-12-18",
+      shortDescription: "Synthetic authentication bypass.",
+      requiredAction: "Apply updates.",
+      dueDate: "2027-01-08",
+      knownRansomwareCampaignUse: "Unknown",
+      notes: "",
+      cwes: ["CWE-287"],
+    },
+    {
+      cveID: "CVE-2099-4002",
+      vendorProject: "Fortinet",
+      product: "FortiOS",
+      vulnerabilityName: "Synthetic Fortinet FortiOS Heap Overflow",
+      dateAdded: "2026-11-10",
+      shortDescription: "Synthetic heap overflow.",
+      requiredAction: "Apply updates.",
+      dueDate: "2026-12-01",
+      knownRansomwareCampaignUse: "Known",
+      notes: "",
+      cwes: [],
+    },
+    {
+      cveID: "CVE-2099-4003",
+      vendorProject: "Old Vendor",
+      product: "Legacy Portal",
+      vulnerabilityName: "Synthetic Old Portal Injection",
+      dateAdded: "2025-03-01",
+      shortDescription: "Synthetic injection.",
+      requiredAction: "Discontinue use.",
+      dueDate: "2025-03-22",
+      knownRansomwareCampaignUse: "Unknown",
+      notes: "",
+      cwes: [],
+    },
+  ],
 };
 export const EPSS = { "CVE-2099-1001": [0.97, 0.999], "CVE-2099-1002": [0.0123, 0.5], "CVE-2099-2001": [0.2, 0.9] };
 export const EOL = {
+  debian: {
+    result: {
+      links: { html: "https://endoflife.date/debian" },
+      releases: [
+        { name: "13", label: "13 (Trixie)", isEol: false, isMaintained: true, eolFrom: "2028-08-09", latest: { name: "13.3" } },
+        { name: "12", label: "12 (Bookworm)", isEol: false, isMaintained: true, eolFrom: "2026-06-10", latest: { name: "12.15" } },
+      ],
+    },
+  },
   tomcat: {
     result: {
       links: { html: "https://endoflife.date/tomcat" },

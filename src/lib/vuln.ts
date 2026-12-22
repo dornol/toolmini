@@ -9,11 +9,14 @@
  * - api.first.org: CVE 번호 (EPSS)
  * - endoflife.date: 제품 이름 (지원 종료)
  */
+import { osPackages, osCompare, isOsEco, type OsInfo } from './vuln-os';
 import { compareVersions, parse as parseTree, analyze } from './deps';
 import { parseEol, type EolInfo, type Release } from './links';
 import { fileKind, readFile, parsePurl, FILE_LABEL, type FileKind, type Entry } from './vuln-files';
 
-export type Ecosystem = 'Maven' | 'npm' | 'PyPI' | 'Go' | 'crates.io' | 'NuGet' | 'RubyGems' | 'Packagist' | 'Bitnami';
+/** 운영체제 패키지: Debian:12 · Ubuntu:22.04:LTS · Alpine:v3.19 · Rocky Linux:9 · AlmaLinux:9 (vuln-os.ts) */
+export type OsEcosystem = `${'Debian' | 'Ubuntu' | 'Alpine' | 'Rocky Linux' | 'AlmaLinux'}:${string}`;
+export type Ecosystem = 'Maven' | 'npm' | 'PyPI' | 'Go' | 'crates.io' | 'NuGet' | 'RubyGems' | 'Packagist' | 'Bitnami' | OsEcosystem;
 export type Pkg = { ecosystem: Ecosystem; name: string };
 
 /** 이름으로 넣는 제품: 같은 코드를 담은 Maven 패키지들과 서버 배포판(Bitnami)을 함께 묻는다 */
@@ -371,16 +374,22 @@ export type Target = {
 	product?: Product;
 	/** 어디서 왔나: 입력 줄 번호 (트리·lock 이면 0) */
 	line: number;
+	/** 운영체제 패키지 목록의 배포판 자체 (Debian 12): 묻는 패키지 없이 지원 종료만 */
+	os?: true;
 };
 export type InputError = { line: number; input: string; error: string };
 export type Parsed = {
 	targets: Target[];
 	errors: InputError[];
-	kind: 'lines' | 'tree' | 'npm-lock' | FileKind;
+	kind: 'lines' | 'tree' | 'npm-lock' | 'os' | FileKind;
 	/** CVE·GHSA 번호 (그 취약점 자체를 찾아본다) */
 	ids: string[];
+	/** 운영체제 패키지 목록이면 그 배포판 */
+	os?: OsInfo;
+	/** 읽기는 했지만 알아 둘 것 (바이너리 이름이라 일부를 못 찾음 등) */
+	notes?: string[];
 };
-export const KIND_LABEL: Record<Parsed['kind'], string> = { lines: '', tree: '의존성 트리', 'npm-lock': 'package-lock.json', ...FILE_LABEL };
+export const KIND_LABEL: Record<Parsed['kind'], string> = { lines: '', tree: '의존성 트리', 'npm-lock': 'package-lock.json', os: '운영체제 패키지 목록', ...FILE_LABEL };
 /** CVE-2021-44228 · GHSA-jfh8-c2jp-5v3q (대소문자 무시, 정규형으로) */
 export function idOf(s: string): string | null {
 	const t = s.trim();
@@ -439,7 +448,7 @@ function pkgTarget(ecosystem: Ecosystem, name: string, version: string, line: nu
 	// 알려진 제품의 Maven 패키지면 지원 종료를 붙인다 (그 패키지 하나만 묻는다)
 	const product = ecosystem === 'Maven' ? BY_MAVEN.get(name) : undefined;
 	return {
-		label: ecosystem === 'Maven' ? name : `${name} (${ecosystem})`,
+		label: ecosystem === 'Maven' || isOsEco(ecosystem) ? name : `${name} (${ecosystem})`,
 		version: cleanVersion(version, ecosystem),
 		pkgs: [{ ecosystem, name }],
 		product: product ? { ...product, note: undefined } : undefined,
@@ -569,6 +578,19 @@ export function parseInput(text: string): Parsed {
 			targets.push(r);
 		}
 	};
+	// 운영체제: /etc/os-release + dpkg·apk·rpm 목록. 배포판 자체(지원 종료)도 하나로
+	const os = json === undefined ? osPackages(t) : null;
+	if (os) {
+		if (os.unknownOs) errors.push({ line: 0, input: os.unknownOs, error: 'OSV 에 보안 공지가 없는 배포판입니다 (Debian·Ubuntu·Alpine·Rocky·AlmaLinux·RHEL 8~10 을 봅니다)' });
+		else if (!os.os) errors.push({ line: 0, input: os.format ?? '패키지 목록', error: '어느 배포판인지 모릅니다: cat /etc/os-release 의 출력도 함께 넣으세요' });
+		errors.push(...os.errors);
+		if (os.os) {
+			const o = os.os;
+			targets.push({ label: o.name, version: o.release, pkgs: [], product: { id: o.eol, label: o.label, names: [], eol: o.eol }, line: 0, os: true });
+			for (const e of os.entries) push(pkgTarget(o.eco as OsEcosystem, e.name, e.version, e.line));
+		}
+		return { targets, errors, kind: 'os', ids, os: os.os, notes: os.notes };
+	}
 	const kind = fileKind(t, json);
 	if (kind) {
 		for (const e of readFile(kind, t, json) as Entry[]) {
@@ -604,12 +626,15 @@ export type OsvAffected = {
 	ranges?: OsvRange[];
 	versions?: string[];
 	database_specific?: Record<string, unknown>;
+	ecosystem_specific?: Record<string, unknown>;
 };
 export type OsvVuln = {
 	id: string;
 	summary?: string;
 	details?: string;
 	aliases?: string[];
+	/** 배포판 공지(DEBIAN-CVE·RLSA 등)가 가리키는 원래 번호 */
+	upstream?: string[];
 	published?: string;
 	modified?: string;
 	withdrawn?: string;
@@ -648,7 +673,21 @@ export function severityOf(v: OsvVuln): { level: Severity; score?: number } {
 	const vec = v.severity?.find((x) => x.type === 'CVSS_V3')?.score;
 	const score = vec ? cvss3(vec) : undefined;
 	if (map[s]) return { level: map[s], score };
-	if (score == null) return { level: 'unknown' };
+	if (score == null) {
+		// 배포판 자체 등급: Ubuntu 우선순위, Red Hat 계열 공지 제목(Important: …), Debian 긴급도
+		const distro: Record<string, Severity> = { ...map, important: 'high', negligible: 'low', unimportant: 'low' };
+		const ubuntu = v.severity?.find((x) => x.type === 'Ubuntu')?.score?.toLowerCase();
+		const title = /^(Critical|Important|Moderate|Low):/.exec(v.summary ?? '')?.[1].toLowerCase();
+		const urgency = v.affected
+			?.map((a) =>
+				String(a.ecosystem_specific?.urgency ?? a.database_specific?.urgency ?? '')
+					.toLowerCase()
+					.replace(/\*+$/, '')
+			)
+			.find((u) => distro[u]);
+		const d = distro[ubuntu ?? ''] ?? distro[title ?? ''] ?? (urgency ? distro[urgency] : undefined);
+		return { level: d ?? 'unknown' };
+	}
 	return {
 		level: score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : score > 0 ? 'low' : 'unknown',
 		score
@@ -693,12 +732,14 @@ export function cvss3(vector: string): number | undefined {
 }
 
 const cmp = (a: string, b: string) => compareVersions(a.replace(/^v(?=\d)/, ''), b.replace(/^v(?=\d)/, ''));
+/** 생태계에 맞는 버전 비교: 운영체제 패키지는 dpkg·rpm·apk 규칙, 나머지는 semver 비슷하게 */
+export const cmpFor = (eco?: string) => (eco && osCompare(eco)) || cmp;
 
 /**
  * 한 범위(OSV ranges[i].events)에서 그 버전이 걸리는지와, 걸리면 그 뒤로 처음 고쳐진 버전.
  * 사건을 버전 순으로 늘어놓고 그 버전 이하의 마지막 사건이 "도입"이면 걸린 것 (OSV 명세의 판정)
  */
-export function rangeFix(events: OsvEvent[], version: string): { affected: boolean; fixed?: string } {
+export function rangeFix(events: OsvEvent[], version: string, cmp: (a: string, b: string) => number = cmpFor()): { affected: boolean; fixed?: string } {
 	type E = {
 		kind: 'introduced' | 'fixed' | 'last_affected';
 		ver: string | null;
@@ -745,12 +786,12 @@ export function fixFor(v: OsvVuln, pkgs: Pkg[], version: string): { affected: bo
 		let here = (a.versions ?? []).includes(ver);
 		for (const r of a.ranges ?? []) {
 			if (r.type === 'GIT') continue;
-			const f = rangeFix(r.events, ver);
+			const f = rangeFix(r.events, ver, cmpFor(a.package?.ecosystem));
 			if (!f.affected) continue;
 			here = true;
 			// Bitnami 는 배포판 빌드 번호를 붙인다 (17.0.21-1115-0 → 17.0.21)
-			const fx = f.fixed && a.package?.ecosystem === 'Bitnami' ? f.fixed.replace(/^(\d+(?:\.\d+)*)(?:-\d+)+$/, '$1') : f.fixed;
-			if (fx && (!fixed || cmp(fx, fixed) < 0)) fixed = fx;
+			const fx = f.fixed && a.package?.ecosystem === 'Bitnami' ? f.fixed.replace(/^(\d+(?:\.\d+)*)(?:-\d+)+$/, '$1') : f.fixed?.replace(/^0:/, ''); // rpm 의 epoch 0 은 보이지 않게
+			if (fx && (!fixed || cmpFor(a.package?.ecosystem)(fx, fixed) < 0)) fixed = fx;
 		}
 		if (here) affected = true;
 	}
@@ -771,6 +812,8 @@ export type Finding = {
 	/** 고친 버전이 다른 계열에만 있다 (advise 가 채운다) */
 	otherLine?: boolean;
 	sources: string[];
+	/** 공지 하나가 여러 CVE 를 고칠 때(Rocky·Alma 공지) 그 번호들. 실제 공격·악용 가능성은 이 중 하나라도로 */
+	cves?: string[];
 	kev?: { added: string; due?: string; ransomware?: boolean };
 	epss?: { score: number; percentile: number };
 };
@@ -781,17 +824,29 @@ const SOURCE: Record<string, string> = {
 	PYSEC: 'PyPA',
 	GO: 'Go',
 	RUSTSEC: 'RustSec',
-	CVE: 'CVE'
+	CVE: 'CVE',
+	DEBIAN: 'Debian',
+	DSA: 'Debian',
+	DLA: 'Debian',
+	UBUNTU: 'Ubuntu',
+	USN: 'Ubuntu',
+	ALPINE: 'Alpine',
+	RLSA: 'Rocky',
+	ALSA: 'AlmaLinux'
 };
+/** 이 결과에 걸린 CVE 번호들 */
+export const cvesOf = (f: Finding) => f.cves ?? (f.cve ? [f.cve] : []);
 
 /** 같은 CVE 를 여러 DB(GitHub·Bitnami)가 따로 적은 것을 하나로 합친다 */
 export function findings(target: Target, vulns: OsvVuln[]): Finding[] {
 	const out = new Map<string, Finding>();
+	const cmp = cmpFor(target.pkgs[0]?.ecosystem);
 	for (const v of vulns) {
 		if (v.withdrawn) continue;
 		const f = fixFor(v, target.pkgs, target.version);
 		if (!f.affected) continue;
-		const cve = [v.id, ...(v.aliases ?? [])].find((x) => /^CVE-\d+-\d+$/.test(x));
+		const all = [...new Set([v.id, ...(v.aliases ?? []), ...(v.upstream ?? [])].filter((x) => /^CVE-\d+-\d+$/.test(x)))];
+		const cve = all.length === 1 ? all[0] : undefined;
 		const key = cve ?? v.id;
 		const sev = severityOf(v);
 		const src = SOURCE[v.id.split('-')[0]] ?? v.id.split('-')[0];
@@ -806,7 +861,8 @@ export function findings(target: Target, vulns: OsvVuln[]): Finding[] {
 				score: sev.score,
 				published: v.published?.slice(0, 10),
 				fixed: f.fixed,
-				sources: [src]
+				sources: [src],
+				cves: all.length > 1 ? all : undefined
 			});
 			continue;
 		}
@@ -820,6 +876,8 @@ export function findings(target: Target, vulns: OsvVuln[]): Finding[] {
 		if (f.fixed && (!prev.fixed || cmp(f.fixed, prev.fixed) > 0)) prev.fixed = f.fixed;
 		if (v.published && (!prev.published || v.published.slice(0, 10) < prev.published)) prev.published = v.published.slice(0, 10);
 	}
+	// 여러 CVE 를 묶은 공지(DSA·DLA)는 그 CVE 가 모두 따로 나와 있으면 겹치므로 뺀다 (Debian 은 CVE 마다 DEBIAN-CVE 기록이 있다)
+	for (const [k, f] of out) if (f.cves && f.cves.every((c) => out.has(c))) out.delete(k);
 	return [...out.values()];
 }
 
@@ -857,7 +915,10 @@ export function advise(target: Target, list: Finding[], eol?: EolInfo, now = Dat
 	// 계열: endoflife.date 의 계열 이름(9.0·18·2.7), 모르면 메이저
 	const rel = eol ? releaseOf(eol, target.version) : undefined;
 	const lineName = rel?.name ?? target.version.split(/[.-]/)[0];
-	for (const f of list) if (f.fixed) f.otherLine = !(f.fixed === lineName || f.fixed.startsWith(lineName + '.'));
+	const eco = target.pkgs[0]?.ecosystem;
+	const cmp = cmpFor(eco);
+	// 배포판 패키지는 그 배포판 판이 곧 계열 (보안 업데이트가 새 업스트림 버전을 들여와도 같은 판 안의 것)
+	for (const f of list) if (f.fixed) f.otherLine = eco && isOsEco(eco) ? false : !(f.fixed === lineName || f.fixed.startsWith(lineName + '.'));
 	const same = list.filter((f) => f.fixed && !f.otherLine);
 	const minFix = same.reduce<string | undefined>((m, f) => (!m || cmp(f.fixed!, m) > 0 ? f.fixed : m), undefined);
 	const noFix = list.filter((f) => !f.fixed).length;
@@ -869,7 +930,10 @@ export function advise(target: Target, list: Finding[], eol?: EolInfo, now = Dat
 	const latest = release?.latest ?? undefined;
 	const lines: Advice['lines'] = [];
 	const v = target.version;
-	if (list.length) {
+	if (target.os) {
+		// 배포판 자체(Debian 12 등): 패키지는 따로, 여기는 지원 종료만
+		if (latest) lines.push({ level: 'info', text: `이 판의 최신 포인트 릴리스: ${latest}` });
+	} else if (list.length) {
 		if (minFix) {
 			if (latest && cmp(latest, minFix) >= 0)
 				lines.push({
@@ -901,7 +965,8 @@ export function advise(target: Target, list: Finding[], eol?: EolInfo, now = Dat
 	if (release) {
 		const end = release.eolFrom ? Date.parse(release.eolFrom + 'T00:00:00Z') : NaN;
 		const to = supported && supported.name !== release.name ? ` 지원 중인 ${supported.name}${supported.lts ? ' (LTS)' : ''}${supported.latest ? ` · ${supported.latest}` : ''} 계열로 옮기세요.` : '';
-		if (release.eol)
+		// endoflife.date 의 isEol 이 늦게 바뀌어도 날짜가 지났으면 끝난 것
+		if (release.eol || (!Number.isNaN(end) && end <= now))
 			lines.push({
 				level: 'error',
 				text: `${release.label} 계열은 ${release.eolFrom ?? ''} 에 지원이 끝났습니다. 새 취약점은 고쳐지지 않습니다.${to}`
@@ -1112,13 +1177,23 @@ export async function check(
 		findings: findings(target, [...perTarget[ti].values()]),
 		advice: undefined as unknown as Advice
 	}));
-	const cves = reports.flatMap((r) => r.findings.map((x) => x.cve).filter((c): c is string => !!c));
+	const cves = reports.flatMap((r) => r.findings.flatMap(cvesOf));
 	if (cves.length) {
 		say('실제 공격 목록(KEV)·악용 가능성(EPSS) 받는 중');
 		const [k, e] = await Promise.allSettled([kev(f, opt.now), epss(f, cves)]);
-		if (k.status === 'fulfilled') for (const r of reports) for (const x of r.findings) x.kev = x.cve ? k.value.get(x.cve) : undefined;
+		if (k.status === 'fulfilled')
+			for (const r of reports)
+				for (const x of r.findings)
+					x.kev = cvesOf(x)
+						.map((c) => k.value.get(c))
+						.find(Boolean);
 		else notes.push(`실제 공격 목록(CISA KEV)을 받지 못했습니다: ${(k.reason as Error).message}`);
-		if (e.status === 'fulfilled') for (const r of reports) for (const x of r.findings) x.epss = x.cve ? e.value.get(x.cve) : undefined;
+		if (e.status === 'fulfilled')
+			for (const r of reports)
+				for (const x of r.findings)
+					x.epss = cvesOf(x)
+						.map((c) => e.value.get(c))
+						.reduce<{ score: number; percentile: number } | undefined>((m, y) => (y && (!m || y.score > m.score) ? y : m), undefined);
 		else notes.push(`악용 가능성(EPSS)을 받지 못했습니다: ${(e.reason as Error).message}`);
 	}
 	const products = [...new Set(targets.map((t) => t.product?.eol).filter((p): p is string => !!p))];
@@ -1159,6 +1234,12 @@ export const SAMPLE = [
 	'CVE-2021-44228'
 ].join('\n');
 
+/** 「올리기 전후 비교」 예시: 지금 → 올린 뒤 */
+export const COMPARE_SAMPLE = [
+	['tomcat 9.0.80', 'com.fasterxml.jackson.core:jackson-databind:2.13.0', 'npm:lodash@4.17.20', 'npm:minimist@1.2.5'].join('\n'),
+	['tomcat 9.0.113', 'com.fasterxml.jackson.core:jackson-databind:2.13.4', 'npm:lodash@4.17.21'].join('\n')
+] as const;
+
 /** 요약 표의 「올릴 버전」: 같은 계열 최신(고칠 것이 있을 때) → 같은 계열에서 고친 버전 → 새 계열에서만 고친 버전 */
 export function upgradeTo(a: Advice): string {
 	if (a.minFix) return a.latest && cmp(a.latest, a.minFix) >= 0 ? a.latest : a.minFix;
@@ -1178,6 +1259,72 @@ export function reportText(reports: Report[]): string {
 		out.push('');
 	}
 	return out.join('\n').trim() + '\n';
+}
+
+// ── 올리기 전후 비교 ──
+
+/** 두 목록을 한 번에 묻는다 (같은 대상·버전은 한 번만) */
+export async function checkPair(f: Fetch, before: Target[], after: Target[], opt: Parameters<typeof check>[2] = {}): Promise<{ before: Report[]; after: Report[]; notes: string[] }> {
+	const key = (t: Target) => `${t.label}@${t.version}`;
+	const uniq = new Map<string, Target>();
+	for (const t of [...before, ...after]) if (!uniq.has(key(t))) uniq.set(key(t), t);
+	const r = await check(f, [...uniq.values()], opt);
+	const by = new Map(r.reports.map((x) => [key(x.target), x]));
+	return { before: before.map((t) => by.get(key(t))!), after: after.map((t) => by.get(key(t))!), notes: r.notes };
+}
+
+export type ChangeRow = {
+	label: string;
+	/** 그 대상의 버전 (같은 이름이 여러 버전이면 쉼표로). 없으면 그쪽 목록에 없음 */
+	from?: string;
+	to?: string;
+	resolved: Finding[];
+	added: Finding[];
+	kept: Finding[];
+};
+export type Comparison = { rows: ChangeRow[]; resolved: number; added: number; kept: number };
+
+/** 대상(이름)별로 지금·올린 뒤의 취약점을 맞춰 본다: 해결됨 · 새로 생김 · 그대로 남음 */
+export function compareReports(before: Report[], after: Report[]): Comparison {
+	type Side = { versions: string[]; found: Map<string, Finding> };
+	const group = (list: Report[]) => {
+		const m = new Map<string, Side>();
+		for (const r of list) {
+			const g: Side = m.get(r.target.label) ?? { versions: [], found: new Map() };
+			if (!g.versions.includes(r.target.version)) g.versions.push(r.target.version);
+			for (const x of r.findings) if (!g.found.has(x.key)) g.found.set(x.key, x);
+			m.set(r.target.label, g);
+		}
+		return m;
+	};
+	const b = group(before);
+	const a = group(after);
+	const rows: ChangeRow[] = [];
+	for (const label of new Set([...b.keys(), ...a.keys()])) {
+		const x = b.get(label);
+		const y = a.get(label);
+		const resolved = [...(x?.found.values() ?? [])].filter((f) => !y?.found.has(f.key));
+		const added = [...(y?.found.values() ?? [])].filter((f) => !x?.found.has(f.key));
+		const kept = [...(y?.found.values() ?? [])].filter((f) => x?.found.has(f.key));
+		const from = x?.versions.join(', ');
+		const to = y?.versions.join(', ');
+		if (from === to && !resolved.length && !added.length && !kept.length) continue;
+		rows.push({ label, from, to, resolved: sortFindings(resolved), added: sortFindings(added), kept: sortFindings(kept) });
+	}
+	// 새로 생긴 것 → 남은 것 → 해결된 것 순으로 눈에 띄게
+	rows.sort((p, q) => q.added.length - p.added.length || q.kept.length - p.kept.length || q.resolved.length - p.resolved.length || p.label.localeCompare(q.label));
+	const sum = (k: 'resolved' | 'added' | 'kept') => rows.reduce((n, r) => n + r[k].length, 0);
+	return { rows, resolved: sum('resolved'), added: sum('added'), kept: sum('kept') };
+}
+
+export function compareText(c: Comparison): string {
+	const out = [`## 올리기 전후: 해결 ${c.resolved} · 새로 생김 ${c.added} · 남음 ${c.kept}`];
+	for (const r of c.rows) {
+		out.push(`- ${r.label}: ${r.from ?? '(없음)'} → ${r.to ?? '(뺌)'} — 해결 ${r.resolved.length} · 새로 ${r.added.length} · 남음 ${r.kept.length}`);
+		for (const f of r.added) out.push(`  - 새로: ${f.key} [${SEVERITY_LABEL[f.severity]}${f.kev ? ' · KEV' : ''}] ${f.summary}`);
+		for (const f of r.kept.filter((f) => f.kev || f.severity === 'critical' || f.severity === 'high')) out.push(`  - 남음: ${f.key} [${SEVERITY_LABEL[f.severity]}${f.kev ? ' · KEV' : ''}] ${f.summary}`);
+	}
+	return out.join('\n') + '\n';
 }
 
 /** 의존성 분석 결과의 라이브러리 → 이 도구에 넘길 줄 (group:artifact:version) */
@@ -1287,7 +1434,12 @@ export function mergeRecords(id: string, records: OsvVuln[]): IdReport {
 		published,
 		cwe: [...new Set(records.flatMap((r) => r.database_specific?.cwe_ids ?? []))],
 		// Maven·npm 같은 패키지 먼저, Bitnami(서버 배포판)는 뒤로
-		packages: [...pkgs.values()].map((p) => ({ ...p, ranges: [...p.ranges].sort((x, y) => (x.fixed && y.fixed ? cmp(x.fixed, y.fixed) : +!x.fixed - +!y.fixed)) })).sort((a, b) => +(a.ecosystem === 'Bitnami') - +(b.ecosystem === 'Bitnami') || +!BY_MAVEN.has(a.name) - +!BY_MAVEN.has(b.name) || a.ecosystem.localeCompare(b.ecosystem) || a.name.localeCompare(b.name)),
+		packages: [...pkgs.values()]
+			.map((p) => ({ ...p, ranges: [...p.ranges].sort((x, y) => (x.fixed && y.fixed ? cmp(x.fixed, y.fixed) : +!x.fixed - +!y.fixed)) }))
+			.sort(
+				(a, b) =>
+					+(a.ecosystem === 'Bitnami') - +(b.ecosystem === 'Bitnami') || +!BY_MAVEN.has(a.name) - +!BY_MAVEN.has(b.name) || a.ecosystem.localeCompare(b.ecosystem) || a.name.localeCompare(b.name)
+			),
 		related: new Set(records.flatMap((r) => (r as OsvVuln & { related?: string[] }).related ?? [])).size,
 		refs
 	};

@@ -9,7 +9,7 @@ mkdir -p "${1:-$HERE/out}"
 OUT=$(cd "${1:-$HERE/out}" && pwd)
 ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT
+trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 fail() {
   echo "make.sh: $1" >&2
   [ -f "$2" ] && tail -n 50 "$2" >&2

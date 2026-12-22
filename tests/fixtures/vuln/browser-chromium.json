@@ -31,8 +31,10 @@
      "11.0.2 (새 계열)"
     ]
    ],
-   "clean": "알려진 취약점 없음: lodash (npm) 4.17.21",
+   "clean": "알려진 취약점 없음 1개: lodash (npm) 4.17.21",
    "notes": [],
+   "os": [],
+   "compare": null,
    "sections": [
     {
      "title": "Apache Tomcat 9.0.80",
@@ -122,8 +124,10 @@
      "9.0.125"
     ]
    ],
-   "clean": "알려진 취약점 없음: com.example:util 1.0.0",
+   "clean": "알려진 취약점 없음 1개: com.example:util 1.0.0",
    "notes": [],
+   "os": [],
+   "compare": null,
    "sections": [
     {
      "title": "org.apache.tomcat.embed:tomcat-embed-core 9.0.80",
@@ -209,6 +213,8 @@
    "notes": [
     "OSV 에서 찾지 못했습니다. 번호가 맞는지, 아직 공개되지 않았거나 예약만 된 번호인지 확인하세요."
    ],
+   "os": [],
+   "compare": null,
    "sections": []
   },
   "pomParsed": "pom.xml 에서 1개",
@@ -221,6 +227,8 @@
    "table": [],
    "clean": "",
    "notes": [],
+   "os": [],
+   "compare": null,
    "sections": [
     {
      "title": "org.apache.tomcat.embed:tomcat-embed-core 9.0.80",
@@ -264,6 +272,8 @@
    "table": [],
    "clean": "",
    "notes": [],
+   "os": [],
+   "compare": null,
    "sections": [
     {
      "title": "org.apache.tomcat.embed:tomcat-embed-core 9.0.80",
@@ -301,6 +311,379 @@
    ]
   },
   "jarInput": "org.apache.tomcat.embed:tomcat-embed-core:9.0.80",
+  "osParsed": "Debian 12 패키지 2개",
+  "os": {
+   "ids": [],
+   "summary": "결과: 2개 중 1개에 취약점",
+   "table": [
+    [
+     "openssl",
+     "3.0.11-1~deb12u1",
+     "2",
+     "심각 1 그 밖 1",
+     "3.0.11-1~deb12u2"
+    ]
+   ],
+   "clean": "알려진 취약점 없음 1개: zlib 1:1.2.13.dfsg-1",
+   "notes": [],
+   "os": [
+    "Debian 12: endoflife.date",
+    "이 판의 최신 포인트 릴리스: 12.15",
+    "12 (Bookworm) 계열은 2026-06-10 에 지원이 끝났습니다. 새 취약점은 고쳐지지 않습니다. 지원 중인 13 · 13.3 계열로 옮기세요."
+   ],
+   "compare": null,
+   "sections": [
+    {
+     "title": "openssl 3.0.11-1~deb12u1",
+     "advice": [
+      "3.0.11-1~deb12u2 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)",
+      "1건은 자료에 고친 버전이 없습니다: 아직 고쳐지지 않았거나 설정으로 막는 취약점일 수 있으니 원문을 보세요"
+     ],
+     "rows": [
+      [
+       "CVE-2099-3001 2099-02-01",
+       "심각 9.8",
+       "3.0.11-1~deb12u2",
+       "",
+       "Synthetic OpenSSL key length issue.Debian"
+      ],
+      [
+       "CVE-2099-3002",
+       "낮음",
+       "없음",
+       "",
+       "Synthetic OpenSSL issue nobody plans to fix.Debian"
+      ]
+     ],
+     "kev": 0
+    }
+   ]
+  },
+  "osFixedRows": 1,
+  "compareParsed": "3개 → 올린 뒤 2개 비교",
+  "compare": {
+   "ids": [],
+   "summary": "결과: 올린 뒤 2개 중 1개에 취약점",
+   "table": [
+    [
+     "Apache Tomcat",
+     "9.0.107",
+     "2",
+     "그 밖 2",
+     "9.0.125"
+    ]
+   ],
+   "clean": "알려진 취약점 없음 1개: lodash (npm) 4.17.21",
+   "notes": [],
+   "os": [],
+   "compare": {
+    "title": "올리기 전후: 해결 3 · 새로 생김 0 · 남음 2",
+    "rows": [
+     [
+      "Apache Tomcat",
+      "9.0.80 → 9.0.107",
+      "2",
+      "0",
+      "2",
+      ""
+     ],
+     [
+      "lodash (npm)",
+      "4.17.20 → 4.17.21",
+      "1",
+      "0",
+      "0",
+      ""
+     ],
+     [
+      "org.example:gone",
+      "1.0 → (뺌)",
+      "0",
+      "0",
+      "0",
+      ""
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "title": "Apache Tomcat 9.0.107",
+     "advice": [
+      "9.0.125 로 올리세요 (9.0 계열 최신. 이 계열에서 고친 취약점 1건은 9.0.107 부터 모두 고쳐짐)",
+      "1건은 다른 계열에서만 고쳐졌습니다: 모두 고치려면 11.0.2 이상(새 계열)으로 옮겨야 합니다",
+      "9.0 계열은 2027-03-31 에 지원이 끝납니다 (100일 남음). 지원 중인 11.0 · 11.0.30 계열로 옮기세요."
+     ],
+     "rows": [
+      [
+       "CVE-2099-1002 2099-02-01",
+       "보통",
+       "9.0.107",
+       "1.2%",
+       "Synthetic: denial of service in HTTP/2Bitnami"
+      ],
+      [
+       "CVE-2099-1003 2099-03-01",
+       "보통",
+       "11.0.2다른 계열",
+       "",
+       "Synthetic: fixed only in the next major lineGitHub"
+      ]
+     ],
+     "kev": 0
+    }
+   ]
+  },
+  "compareCopy": "올리기 전후: 해결 3 · 새로 생김 0 · 남음 2",
+  "kev": {
+   "first": {
+    "title": "목록 2건",
+    "fresh": "지난번 뒤로 새로 2건",
+    "rows": [
+     {
+      "cve": "CVE-2099-1001",
+      "cells": [
+       "2099-01-05",
+       "CVE-2099-1001 NVD 랜섬웨어",
+       "Apache · Tomcat",
+       "Synthetic Apache Tomcat Partial PUT Vulnerability",
+       "2099-01-26"
+      ],
+      "mine": false
+     },
+     {
+      "cve": "CVE-2099-4001",
+      "cells": [
+       "2026-12-18새",
+       "CVE-2099-4001 NVD",
+       "Example Networks · Edge Gateway",
+       "Synthetic Example Edge Gateway Authentication Bypass",
+       "2027-01-08"
+      ],
+      "mine": false
+     }
+    ],
+    "watch": "",
+    "versions": []
+   },
+   "watched": {
+    "title": "목록 2건",
+    "fresh": "지난번 뒤로 새로 2건",
+    "rows": [
+     {
+      "cve": "CVE-2099-1001",
+      "cells": [
+       "2099-01-05",
+       "CVE-2099-1001 NVD 랜섬웨어",
+       "Apache · Tomcat내 제품: tomcat 9.0.80",
+       "Synthetic Apache Tomcat Partial PUT Vulnerability",
+       "2099-01-26"
+      ],
+      "mine": true
+     },
+     {
+      "cve": "CVE-2099-4001",
+      "cells": [
+       "2026-12-18새",
+       "CVE-2099-4001 NVD",
+       "Example Networks · Edge Gateway",
+       "Synthetic Example Edge Gateway Authentication Bypass",
+       "2027-01-08"
+      ],
+      "mine": false
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": []
+   },
+   "stored": "tomcat 9.0.80\nFortinet\nIvanti\nMicrosoft Exchange\nCitrix NetScaler",
+   "mine": {
+    "title": "목록 2건",
+    "fresh": "지난번 뒤로 새로 2건",
+    "rows": [
+     {
+      "cve": "CVE-2099-1001",
+      "cells": [
+       "2099-01-05",
+       "CVE-2099-1001 NVD 랜섬웨어",
+       "Apache · Tomcat내 제품: tomcat 9.0.80",
+       "Synthetic Apache Tomcat Partial PUT Vulnerability",
+       "2099-01-26"
+      ],
+      "mine": true
+     },
+     {
+      "cve": "CVE-2099-4002",
+      "cells": [
+       "2026-11-10새",
+       "CVE-2099-4002 NVD 랜섬웨어",
+       "Fortinet · FortiOS내 제품: Fortinet",
+       "Synthetic Fortinet FortiOS Heap Overflow",
+       "2026-12-01"
+      ],
+      "mine": true
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": []
+   },
+   "fresh": {
+    "title": "목록 2건",
+    "fresh": "지난번 뒤로 새로 2건",
+    "rows": [
+     {
+      "cve": "CVE-2099-4001",
+      "cells": [
+       "2026-12-18새",
+       "CVE-2099-4001 NVD",
+       "Example Networks · Edge Gateway",
+       "Synthetic Example Edge Gateway Authentication Bypass",
+       "2027-01-08"
+      ],
+      "mine": false
+     },
+     {
+      "cve": "CVE-2099-4002",
+      "cells": [
+       "2026-11-10새",
+       "CVE-2099-4002 NVD 랜섬웨어",
+       "Fortinet · FortiOS내 제품: Fortinet",
+       "Synthetic Fortinet FortiOS Heap Overflow",
+       "2026-12-01"
+      ],
+      "mine": true
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": []
+   },
+   "search": {
+    "title": "목록 1건",
+    "fresh": "지난번 뒤로 새로 2건",
+    "rows": [
+     {
+      "cve": "CVE-2099-4002",
+      "cells": [
+       "2026-11-10새",
+       "CVE-2099-4002 NVD 랜섬웨어",
+       "Fortinet · FortiOS내 제품: Fortinet",
+       "Synthetic Fortinet FortiOS Heap Overflow",
+       "2026-12-01"
+      ],
+      "mine": true
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": []
+   },
+   "versions": [
+    "Apache Tomcat 9.0.80: 실제 공격 중인 취약점 1건 (CVE-2099-1001). 9.0.125 로 올리세요. 자세히"
+   ],
+   "afterSeen": {
+    "title": "목록 4건",
+    "fresh": "",
+    "rows": [
+     {
+      "cve": "CVE-2099-1001",
+      "cells": [
+       "2099-01-05",
+       "CVE-2099-1001 NVD 랜섬웨어",
+       "Apache · Tomcat내 제품: tomcat 9.0.80",
+       "Synthetic Apache Tomcat Partial PUT Vulnerability",
+       "2099-01-26"
+      ],
+      "mine": true
+     },
+     {
+      "cve": "CVE-2099-4001",
+      "cells": [
+       "2026-12-18",
+       "CVE-2099-4001 NVD",
+       "Example Networks · Edge Gateway",
+       "Synthetic Example Edge Gateway Authentication Bypass",
+       "2027-01-08"
+      ],
+      "mine": false
+     },
+     {
+      "cve": "CVE-2099-4002",
+      "cells": [
+       "2026-11-10",
+       "CVE-2099-4002 NVD 랜섬웨어",
+       "Fortinet · FortiOS내 제품: Fortinet",
+       "Synthetic Fortinet FortiOS Heap Overflow",
+       "2026-12-01"
+      ],
+      "mine": true
+     },
+     {
+      "cve": "CVE-2099-4003",
+      "cells": [
+       "2025-03-01",
+       "CVE-2099-4003 NVD",
+       "Old Vendor · Legacy Portal",
+       "Synthetic Old Portal Injection",
+       "2025-03-22"
+      ],
+      "mine": false
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": [
+     "Apache Tomcat 9.0.80: 실제 공격 중인 취약점 1건 (CVE-2099-1001). 9.0.125 로 올리세요. 자세히"
+    ]
+   },
+   "reloaded": {
+    "title": "목록 2건",
+    "fresh": "",
+    "rows": [
+     {
+      "cve": "CVE-2099-1001",
+      "cells": [
+       "2099-01-05",
+       "CVE-2099-1001 NVD 랜섬웨어",
+       "Apache · Tomcat내 제품: tomcat 9.0.80",
+       "Synthetic Apache Tomcat Partial PUT Vulnerability",
+       "2099-01-26"
+      ],
+      "mine": true
+     },
+     {
+      "cve": "CVE-2099-4001",
+      "cells": [
+       "2026-12-18",
+       "CVE-2099-4001 NVD",
+       "Example Networks · Edge Gateway",
+       "Synthetic Example Edge Gateway Authentication Bypass",
+       "2027-01-08"
+      ],
+      "mine": false
+     }
+    ],
+    "watch": "5개 · 전체 목록에서 2건이 이름이 맞음",
+    "versions": []
+   },
+   "link": {
+    "ids": [
+     {
+      "title": "CVE-2099-4001",
+      "badges": [],
+      "text": [
+       "OSV 에서 찾지 못했습니다. 번호가 맞는지, 아직 공개되지 않았거나 예약만 된 번호인지 확인하세요."
+      ],
+      "rows": []
+     }
+    ],
+    "summary": "결과: 취약점 번호 1개",
+    "table": [],
+    "clean": "",
+    "notes": [
+     "OSV 에서 찾지 못했습니다. 번호가 맞는지, 아직 공개되지 않았거나 예약만 된 번호인지 확인하세요."
+    ],
+    "os": [],
+    "compare": null,
+    "sections": []
+   }
+  },
   "requests": [
    "api.first.org/data/v1/epss",
    "api.osv.dev/v1/query",
@@ -308,13 +691,39 @@
    "api.osv.dev/v1/vulns/BIT-tomcat-2099-1001",
    "api.osv.dev/v1/vulns/CVE-2099-0404",
    "api.osv.dev/v1/vulns/CVE-2099-1001",
+   "api.osv.dev/v1/vulns/CVE-2099-4001",
    "api.osv.dev/v1/vulns/GHSA-0001-aaaa-0001",
+   "endoflife.date/api/v1/products/debian",
    "endoflife.date/api/v1/products/tomcat",
    "raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
   ],
   "errors": []
  },
  "live": {
+  "os": {
+   "summary": "결과: 2개 중 2개에 취약점",
+   "os": [
+    "Debian 12: endoflife.date",
+    "이 판의 최신 포인트 릴리스: 12.15",
+    "12 (Bookworm) 계열 지원 종료: 2028-06-30"
+   ],
+   "sections": [
+    {
+     "title": "curl 7.88.1-10+deb12u1",
+     "first": "7.88.1-10+deb12u15 이상으로 올리세요 (이 계열에서 고친 취약점 19건이 모두 고쳐지는 버전)",
+     "rows": 64
+    },
+    {
+     "title": "openssl 3.0.11-1~deb12u1",
+     "first": "3.0.22-1~deb12u2 이상으로 올리세요 (이 계열에서 고친 취약점 49건이 모두 고쳐지는 버전)",
+     "rows": 56
+    }
+   ]
+  },
+  "kev": {
+   "title": "목록 71건",
+   "total": "전체 1861건 · 7일 37 · 30일 71 · 목록 날짜 2026-12-18"
+  },
   "summary": "결과: 취약점 번호 1개 · 2개 중 2개에 취약점",
   "notes": [],
   "sections": [

@@ -10,7 +10,7 @@ OUT=$(pwd)/tunnel
 P=toolmini-sshtun
 NET=$P-net
 W=$(mktemp -d)
-cleanup() { docker rm -f $P-srv $P-nofwd $P-open $P-web >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W"; }
+cleanup() { docker rm -f $P-srv $P-nofwd $P-open $P-web >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; rm -rf "$W" 2>/dev/null || :; }
 trap cleanup EXIT
 cleanup; W=$(mktemp -d)
 rm -rf "$OUT" && mkdir -p "$OUT"

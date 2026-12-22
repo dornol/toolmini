@@ -25,7 +25,7 @@ export function checkBrowsers(dir) {
     ["lodash (npm)", "4.17.20", "1", "4.17.21"],
     ["Apache Tomcat", "8.5.100", "1", "11.0.2 (새 계열)"],
   ]);
-  assert.equal(f.direct.clean, "알려진 취약점 없음: lodash (npm) 4.17.21");
+  assert.equal(f.direct.clean, "알려진 취약점 없음 1개: lodash (npm) 4.17.21");
   const tc = f.direct.sections[0];
   assert.equal(tc.title, "Apache Tomcat 9.0.80");
   assert.equal(tc.advice[0], "9.0.125 로 올리세요 (9.0 계열 최신. 이 계열에서 고친 취약점 2건은 9.0.107 부터 모두 고쳐짐)");
@@ -42,7 +42,7 @@ export function checkBrowsers(dir) {
   assert.equal(f.handoff.summary, "결과: 2개 중 1개에 취약점");
   assert.equal(f.handoff.sections[0].rows.length, 3);
   assert.match(f.handoff.sections[0].advice.at(-1), /9\.0 계열은 2027-03-31 에 지원이 끝납니다/);
-  assert.equal(f.handoff.clean, "알려진 취약점 없음: com.example:util 1.0.0");
+  assert.equal(f.handoff.clean, "알려진 취약점 없음 1개: com.example:util 1.0.0");
   // 바깥 요청은 이 네 곳뿐. 패키지 검사는 취약점마다 상세를 따로 묻지 않고, 번호로 찾을 때만 그 번호와 별칭을 묻는다
   assert.deepEqual(f.requests, [
     "api.first.org/data/v1/epss",
@@ -51,7 +51,9 @@ export function checkBrowsers(dir) {
     "api.osv.dev/v1/vulns/BIT-tomcat-2099-1001",
     "api.osv.dev/v1/vulns/CVE-2099-0404",
     "api.osv.dev/v1/vulns/CVE-2099-1001",
+    "api.osv.dev/v1/vulns/CVE-2099-4001",
     "api.osv.dev/v1/vulns/GHSA-0001-aaaa-0001",
+    "endoflife.date/api/v1/products/debian",
     "endoflife.date/api/v1/products/tomcat",
     "raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
   ]);
@@ -77,8 +79,51 @@ export function checkBrowsers(dir) {
   assert.equal(f.jarInput, "org.apache.tomcat.embed:tomcat-embed-core:9.0.80");
   assert.equal(f.jar.summary, "결과: 1개 중 1개에 취약점");
 
+  // 운영체제 패키지: 배포판 지원 종료(날짜가 지났으면 끝남), dpkg 규칙, 겹치는 공지(DSA)는 빠지고 못 고친 것은 「없음」
+  assert.equal(f.osParsed, "Debian 12 패키지 2개");
+  assert.equal(f.os.summary, "결과: 2개 중 1개에 취약점");
+  assert.deepEqual(f.os.os, ["Debian 12: endoflife.date", "이 판의 최신 포인트 릴리스: 12.15", "12 (Bookworm) 계열은 2026-06-10 에 지원이 끝났습니다. 새 취약점은 고쳐지지 않습니다. 지원 중인 13 · 13.3 계열로 옮기세요."]);
+  assert.equal(f.os.sections.length, 1);
+  assert.equal(f.os.sections[0].title, "openssl 3.0.11-1~deb12u1");
+  assert.equal(f.os.sections[0].advice[0], "3.0.11-1~deb12u2 이상으로 올리세요 (이 계열에서 고친 취약점 1건이 모두 고쳐지는 버전)");
+  assert.deepEqual(f.os.sections[0].rows.map((r) => [r[0].split(" ")[0], r[1], r[2]]), [["CVE-2099-3001", "심각 9.8", "3.0.11-1~deb12u2"], ["CVE-2099-3002", "낮음", "없음"]]);
+  assert.equal(f.osFixedRows, 1, "고친 버전 있는 것만");
+  // 올리기 전후 비교
+  assert.equal(f.compareParsed, "3개 → 올린 뒤 2개 비교");
+  assert.equal(f.compare.summary, "결과: 올린 뒤 2개 중 1개에 취약점");
+  assert.equal(f.compare.compare.title, "올리기 전후: 해결 3 · 새로 생김 0 · 남음 2");
+  assert.deepEqual(f.compare.compare.rows.map((r) => r.slice(0, 5).join(" | ")), ["Apache Tomcat | 9.0.80 → 9.0.107 | 2 | 0 | 2", "lodash (npm) | 4.17.20 → 4.17.21 | 1 | 0 | 0", "org.example:gone | 1.0 → (뺌) | 0 | 0 | 0"]);
+  // 실제 공격 취약점(KEV): 기본 30일, 지난번 뒤 새 것, 내 제품 강조·저장, 내 버전 검사, 확인함, CVE → /vuln?q=
+  const k = f.kev;
+  const cves = (x) => x.rows.map((r) => `${r.cve}${r.mine ? "*" : ""}`);
+  assert.equal(k.first.title, "목록 2건");
+  assert.equal(k.first.fresh, "지난번 뒤로 새로 2건");
+  assert.deepEqual(cves(k.first), ["CVE-2099-1001", "CVE-2099-4001"]);
+  assert.match(k.first.rows[1].cells[0], /^2026-12-18\s*새$/);
+  assert.equal(k.watched.watch, "5개 · 전체 목록에서 2건이 이름이 맞음");
+  assert.deepEqual(cves(k.watched), ["CVE-2099-1001*", "CVE-2099-4001"]);
+  assert.match(k.watched.rows[0].cells[2], /^Apache · Tomcat\s*내 제품: tomcat 9\.0\.80$/);
+  assert.equal(k.stored, "tomcat 9.0.80\nFortinet\nIvanti\nMicrosoft Exchange\nCitrix NetScaler");
+  assert.deepEqual(cves(k.mine), ["CVE-2099-1001*", "CVE-2099-4002*"]);
+  assert.deepEqual(cves(k.fresh), ["CVE-2099-4001", "CVE-2099-4002*"]);
+  assert.deepEqual(cves(k.search), ["CVE-2099-4002*"]);
+  assert.match(k.search.rows[0].cells[1], /랜섬웨어/);
+  assert.deepEqual(k.versions, ["Apache Tomcat 9.0.80: 실제 공격 중인 취약점 1건 (CVE-2099-1001). 9.0.125 로 올리세요. 자세히"]);
+  assert.equal(k.afterSeen.title, "목록 4건");
+  assert.equal(k.afterSeen.fresh, "");
+  assert.equal(k.reloaded.title, "목록 2건");
+  assert.equal(k.reloaded.fresh, "");
+  assert.equal(k.reloaded.watch, "5개 · 전체 목록에서 2건이 이름이 맞음");
+  assert.equal(k.link.summary, "결과: 취약점 번호 1개");
+  assert.equal(k.link.ids[0].title, "CVE-2099-4001");
+
   for (const b of BROWSERS) {
     const l = R[b].live;
+    // 실제 배포판 공지·KEV 목록도 CORS 로 통한다
+    assert.match(l.os.summary, /^결과: 2개 중 [12]개에 취약점$/, b);
+    assert.match(l.os.os.at(-1), /^12 \(Bookworm\) 계열/, b);
+    assert.ok(l.os.sections.some((s) => s.title === "openssl 3.0.11-1~deb12u1" && s.rows > 5 && /^3\.0\.\d+-\S+ 이상으로 올리세요/.test(s.first)), `${b}: ${JSON.stringify(l.os.sections)}`);
+    assert.match(l.kev.total, /^전체 \d{4,}건 · 7일 \d+ · 30일 \d+ · 목록 날짜 \d{4}-\d\d-\d\d$/, b);
     assert.deepEqual(l.errors, [], `${b}: 실제 API 페이지 오류`);
     assert.deepEqual(l.notes, [], `${b}: 받지 못한 자료 (CORS?)`);
     assert.deepEqual(l.hosts, API_HOSTS, `${b}: 요청한 곳`);

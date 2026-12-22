@@ -11,7 +11,7 @@ NET=$P-net
 cleanup() { docker rm -f $P-nginx >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; }
 cleanup
 W=$(mktemp -d)
-trap 'cleanup; rm -rf "$W"' EXIT
+trap 'cleanup; rm -rf "$W" 2>/dev/null || :' EXIT
 docker network create $NET >/dev/null
 
 # ---- 인증서: 루트 → 중간 → 서버들 (alpine 의 OpenSSL 3.5 로 만든다: -not_before/-not_after 로 지난 날짜)

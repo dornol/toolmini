@@ -9,7 +9,7 @@ OUT=${1:-$HERE/out}
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
 G=$(mktemp -d)
-trap 'docker rm -f toolmini-systemd-$$ >/dev/null 2>&1; rm -rf "$G"' EXIT
+trap 'docker rm -f toolmini-systemd-$$ >/dev/null 2>&1; rm -rf "$G" 2>/dev/null || :' EXIT
 "$ROOT/node_modules/.bin/jiti" "$HERE/gen.mjs" "$G"
 cp "$HERE/Env.java" "$HERE/run.sh" "$G/"
 cp -R "$G/expect" "$OUT/"

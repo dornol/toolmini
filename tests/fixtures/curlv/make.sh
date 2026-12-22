@@ -12,7 +12,7 @@ NET=$P-net
 cleanup() { docker rm -f $P-nginx $P-hang $P-proxy >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; }
 cleanup
 W=$(mktemp -d)
-trap 'cleanup; rm -rf "$W"' EXIT
+trap 'cleanup; rm -rf "$W" 2>/dev/null || :' EXIT
 docker network create $NET >/dev/null
 
 # ---- 인증서: 루트 → 서버(app·api)

@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 OUT=$(cd "${1:-.}" && pwd)
 CTX=$(mktemp -d)
-trap 'rm -rf "$CTX"' EXIT
+trap 'rm -rf "$CTX" 2>/dev/null || :' EXIT
 for f in *.Dockerfile; do
   docker buildx build -q --call=check,format=json -f "$f" "$CTX" > "$OUT/${f%.Dockerfile}.check.json" 2>/dev/null || true
 done

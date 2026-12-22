@@ -12,7 +12,7 @@ SPRING=7.1.1
 QUARTZ=2.5.2
 M=https://repo1.maven.org/maven2
 J=$(mktemp -d)
-trap 'rm -rf "$J"' EXIT
+trap 'rm -rf "$J" 2>/dev/null || :' EXIT
 for j in org/springframework/spring-context/$SPRING/spring-context-$SPRING.jar org/springframework/spring-core/$SPRING/spring-core-$SPRING.jar \
   commons-logging/commons-logging/1.3.5/commons-logging-1.3.5.jar org/quartz-scheduler/quartz/$QUARTZ/quartz-$QUARTZ.jar org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar; do
   curl -fsSL -o "$J/$(basename $j)" "$M/$j"
