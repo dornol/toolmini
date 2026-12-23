@@ -41,6 +41,9 @@
 	const parsed = $derived.by((): ParseResult | null => (text.trim() ? A.parseLog(text, { format, unit: unit || undefined }) : null));
 	const a = $derived.by((): Analysis | null => (parsed && parsed.recs.length ? A.analyze(parsed) : null));
 	const mk = $derived(mask && text ? A.makeMasker(text) : (s: string) => s);
+	// 로그가 아니라 User-Agent 만 붙여 넣었으면 줄마다 해석
+	const uaOnly = $derived(parsed && !a ? UA.uaLines(text) : null);
+	const DEVICE_LABEL: Record<UA.UaInfo['device'], string> = { desktop: 'PC', mobile: '휴대폰', tablet: '태블릿', other: '기타' };
 
 	const LEVEL: Record<Finding['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info', success: 'alert-success' };
 	const LEVEL_LABEL: Record<Finding['level'], string> = { error: '문제', warning: '주의', info: '참고', success: '정상' };
@@ -137,7 +140,32 @@
 	</div>
 </section>
 
-{#if parsed && !a}
+{#if uaOnly}
+	<section class="panel" aria-labelledby="uao-h">
+		<div class="card-body gap-2">
+			<h2 id="uao-h" class="font-semibold">User-Agent 해석 <span class="text-base-content/60 text-xs font-normal">({uaOnly.length}줄)</span></h2>
+			<div class="overflow-x-auto">
+				<table class="table-xs table" id="ua-only">
+					<thead><tr><th>User-Agent</th><th>브라우저·도구</th><th>버전</th><th>OS</th><th>기기</th><th>종류</th></tr></thead>
+					<tbody>
+						{#each uaOnly as ua, i (i)}
+							{@const p = UA.parseUA(ua)}
+							<tr>
+								<td class="max-w-md font-mono text-xs break-all">{ua}</td>
+								<td>{p.browser}{p.inApp ? ` (${p.inApp} 앱 안)` : ''}</td>
+								<td class="font-mono">{p.version ?? '-'}</td>
+								<td>{p.os}{p.osVersion ? ' ' + p.osVersion : ''}</td>
+								<td>{DEVICE_LABEL[p.device]}</td>
+								<td>{UA.KIND_LABEL[p.kind]}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="text-base-content/70 text-xs">User-Agent 는 보내는 쪽이 마음대로 바꿀 수 있어 참고용입니다. Chrome 110 부터는 OS 버전·기기 이름을 줄여 보내므로(예: Windows 11 도 <code>Windows NT 10.0</code>, Android 는 <code>Android 10; K</code>) 정확한 값은 Client Hints(<code>Sec-CH-UA-*</code>)로 받아야 합니다.</p>
+		</div>
+	</section>
+{:else if parsed && !a}
 	<div role="alert" class="alert alert-warning alert-soft mb-4 text-sm">읽을 수 있는 줄이 없습니다. 형식이 다르면 위의 "형식 직접 지정"에 log_format·pattern 을 넣어 주세요.</div>
 {:else if parsed && a}
 	<section class="panel" aria-labelledby="sum-h">

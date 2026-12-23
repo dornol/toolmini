@@ -134,3 +134,21 @@ export function summarize(counts: Iterable<[string, number]>): UaSummary {
 	const sorted = <K>(m: Map<K, number>) => [...m.entries()].sort((a, b) => b[1] - a[1]);
 	return { kinds: sorted(k), browsers: sorted(br), oses: sorted(os), devices: sorted(dev), inApps: sorted(app) };
 }
+
+// ── User-Agent 만 붙여 넣었을 때 (홈 감지·access log 페이지가 같이 쓴다) ──
+const UA_BROWSER = /^Mozilla\/[45]\.0 \S/;
+const UA_TOOL = /^(curl|Wget|okhttp|python-requests|python-urllib3|Python-urllib|Apache-HttpClient|Go-http-client|axios|node-fetch|undici|PostmanRuntime|insomnia|Java|ReactorNetty|Dalvik|kube-probe|ELB-HealthChecker|Googlebot|bingbot)\/\d[\w.]*( \(.*\))?$/i;
+/** 로그 한 줄(상태 코드·[날짜])이 아닌, Mozilla/5.0 (…) 로 시작하는 브라우저 UA */
+export const isBrowserUA = (l: string) => UA_BROWSER.test(l) && !/"\s*\d{3}\s/.test(l) && !/\[\d\d\/\w{3}\/\d{4}/.test(l);
+/** curl/8.5.0 같은 잘 알려진 도구 UA */
+export const isToolUA = (l: string) => UA_TOOL.test(l);
+/** 이름/버전 (설명) 꼴이면 무엇이든 (Prometheus/2.53.0, Slackbot-LinkExpanding 1.0 (+https://…)) — 한 줄일 때만 쓴다 */
+const isNamedUA = (l: string) => /^[A-Za-z][\w.-]{1,40}\/\d[\w.]*( \(.*\))?$/.test(l) || /^[A-Za-z][\w.-]{1,40} \d[\d.]* \(\+?https?:\/\/[^)]*\)$/.test(l);
+
+/** 줄마다 User-Agent 하나씩이면 그 줄들 (앞의 "User-Agent:" 는 떼고), 아니면 null. 여러 줄이면 브라우저 UA 가 하나는 있어야 한다 (이름/버전 목록과 가르려고) */
+export function uaLines(text: string): string[] | null {
+	const ne = text.split(/\r?\n/).map((l) => l.trim().replace(/^user-agent\s*:\s*/i, '')).filter(Boolean);
+	if (ne.length === 1) return isBrowserUA(ne[0]) || isToolUA(ne[0]) || isNamedUA(ne[0]) ? ne : null;
+	if (!ne.length || ne.length > 2000 || !ne.every((l) => isBrowserUA(l) || isToolUA(l) || isNamedUA(l))) return null;
+	return ne.some(isBrowserUA) ? ne : null;
+}

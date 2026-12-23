@@ -307,3 +307,130 @@ t('버전 범위 → 버전 비교 · 범위', () => {
 t('otpauth:// → OTP', () => {
 	assert.equal(detect('otpauth://totp/Example:kim?secret=JBSWY3DPEHPK3PXP&issuer=Example')[0].slug, 'otp');
 });
+
+t('User-Agent 만 붙여 넣으면 → access log 의 User-Agent 해석 (실제 UA 모음 전부, 한 줄씩·통째로)', async () => {
+	const { uaLines } = await import('../../src/lib/useragent.ts');
+	const uas = read('useragent/uas.txt').split('\n').filter(Boolean);
+	const browsers = uas.filter((u) => u.startsWith('Mozilla/'));
+	assert.ok(browsers.length >= 20);
+	for (const u of browsers) assert.equal(detect(u)[0]?.slug, 'accesslog', u);
+	for (const u of [...browsers.slice(0, 3).map((x) => 'User-Agent: ' + x), 'curl/8.5.0', 'okhttp/4.12.0', 'python-requests/2.32.3']) assert.equal(detect(u)[0]?.slug, 'accesslog', u);
+	// 이름/버전 꼴 봇·모니터(Prometheus/2.53.0, Slackbot …)도 후보로는 나온다
+	for (const u of uas.filter((u) => u !== '-')) assert.ok(detect(u).some((c) => c.slug === 'accesslog'), u);
+	// 여러 줄도: 브라우저 UA 와 도구 UA 가 섞여도 한 표로
+	const many = [...browsers.slice(0, 5), 'curl/8.5.0'].join('\n');
+	assert.equal(detect(many)[0].slug, 'accesslog');
+	assert.equal(uaLines(many)?.length, 6);
+	// 진짜 access log 는 그대로 로그 분석 (UA 가 줄 안에 있어도 UA 목록으로 읽지 않는다)
+	for (const f of files('accesslog', /\.log$/)) assert.equal(uaLines(read(f)), null, f);
+	assert.equal(uaLines('203.0.113.10 - - [12/Dec/2026:09:20:11 +0900] "GET / HTTP/1.1" 200 1 "-" "Mozilla/5.0 (X11; Linux x86_64)"'), null);
+	// 도구 UA 여러 줄만 있으면 목록일 수도 있어 받지 않는다
+	assert.equal(uaLines('curl/8.5.0\nWget/1.21'), null);
+	assert.equal(uaLines('Mozilla 는 브라우저 이름'), null);
+});
+
+t('0x·0o·0b 정수 → 바이트 변환의 진수 변환 칸 (진수 변환 고정 자료의 접두어 표기)', () => {
+	const top = (x) => [detect(x)[0]?.slug, detect(x)[0]?.target];
+	for (const c of JSON.parse(read('radix/cases.json')).filter((c) => !c.dec.startsWith('-')).slice(0, 40)) {
+		const n = BigInt(c.dec);
+		for (const s of ['0x' + n.toString(16).toUpperCase(), '0b' + n.toString(2), '0o' + n.toString(8)]) if (s.length <= 42) assert.deepEqual(top(s), ['bytes', 'radix'], s);
+	}
+	for (const s of ['0xCAFE_BABE', '-0x80', '0b1011_0010', '+0o755']) assert.deepEqual(top(s), ['bytes', 'radix'], s);
+	// 0x 없는 16진수·10진수는 그대로 (Unix 시각·바이트 규칙이 본다)
+	assert.equal(top('1700000000')[0], 'timestamp');
+	assert.notDeepEqual(top('cafebabe'), ['bytes', 'radix']);
+	assert.notDeepEqual(top('0x'), ['bytes', 'radix']);
+	assert.notDeepEqual(top('0b102'), ['bytes', 'radix']);
+});
+
+t('MIME 형식·Content-Type → HTTP 도구 MIME 탭 (nginx·Tomcat·Spring 표의 값 전부)', () => {
+	const top = (x) => [detect(x)[0]?.slug, detect(x)[0]?.target];
+	const ref = JSON.parse(read('mime/ref.json'));
+	const types = [...new Set(Object.values(ref).flatMap((r) => [r.nginx, r.tomcat, r.spring]).filter((v) => typeof v === 'string' && v.includes('/')))];
+	assert.ok(types.length >= 30);
+	for (const v of types) assert.deepEqual(top(v), ['http', 'mime'], v);
+	for (const v of ['text/html; charset=utf-8', 'Content-Type: application/json;charset=UTF-8', 'multipart/form-data; boundary="----x"']) assert.deepEqual(top(v), ['http', 'mime'], v);
+	for (const v of ['src/main/java', 'application/json 으로 보내세요', 'foo/bar']) assert.notDeepEqual(top(v), ['http', 'mime'], v);
+});
+
+t('Base32 OTP 비밀키 → OTP (낮은 점수 후보), 평범한 대문자 낱말은 아님', () => {
+	const secrets = [...new Set(Object.values(JSON.parse(read('otp/cases.json'))).flat().map((c) => c.secret).filter(Boolean))];
+	assert.ok(secrets.length);
+	for (const s of [...secrets, 'JBSWY3DPEHPK3PXP', 'jbsw y3dp ehpk 3pxp', 'JBSWY3DPEHPK3PXP====']) {
+		const c = detect(s).find((x) => x.slug === 'otp');
+		assert.ok(c && c.score < 60, s);
+	}
+	for (const s of ['HELLOWORLDABCDEF', 'JbSwY3DpEhPk3PxP', 'ABC2', '01234567ABCDEFGHIJ']) assert.ok(!detect(s).some((x) => x.slug === 'otp'), s);
+});
+
+t('겹치는 줄이 있는 짧은 목록 → 텍스트 도구 목록 탭 (낮은 점수), 겹침 없는 글은 아님', () => {
+	const r = detect('apple\nbanana\ncherry\napple\nbanana');
+	assert.deepEqual([r[0].slug, r[0].target], ['text', 'list']);
+	assert.ok(r[0].score < 50 && /겹치는 줄 2개/.test(r[0].reason));
+	assert.ok(!detect('apple\nbanana\ncherry').some((c) => c.target === 'list'));
+	// 다른 형식이 분명하면 그쪽이 먼저
+	const log = read(files('accesslog', /\.log$/)[0]);
+	assert.notEqual(detect(log)[0].target, 'list');
+	assert.ok(!detect(log).some((c) => c.target === 'list'));
+});
+
+t('새 감지의 경계: 점수·탭·안내 문구, 길이 한도, 다른 형식과의 순서', () => {
+	const top = (x) => detect(x)[0] ?? {};
+	const of = (x, slug) => detect(x).find((c) => c.slug === slug);
+	// UA: 브라우저 90·도구 70·이름/버전 꼴 45, 모두 「User-Agent 해석」
+	const chrome = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+	assert.deepEqual([of(chrome, 'accesslog').score, of(chrome, 'accesslog').note], [90, 'User-Agent 해석']);
+	assert.equal(of('curl/8.5.0', 'accesslog').score, 70);
+	assert.equal(of('Prometheus/2.53.0', 'accesslog').score, 45);
+	assert.equal(of(`${chrome}\n${chrome}\ncurl/8.5.0`, 'accesslog').reason, 'User-Agent 3줄 (브라우저·OS·기기 해석)');
+	// 여러 UA 줄은 겹쳐도 목록 탭이 아니라 UA (점수 60 이상이 있으면 목록 탭은 빠진다)
+	assert.ok(!detect(`${chrome}\n${chrome}\n${chrome}`).some((c) => c.target === 'list'));
+	// 진법: 0x 는 16진 숫자 40개까지 (그보다 길면 바이트 쪽), 접두어만·잘못된 숫자는 아님
+	assert.deepEqual([top('0x' + 'f'.repeat(40)).slug, top('0x' + 'f'.repeat(40)).target], ['bytes', 'radix']);
+	assert.notEqual(of('0x' + 'f'.repeat(41), 'bytes')?.target, 'radix');
+	for (const s of ['0x', '0b', '0o', '0xg1', '0o8', '0b2', '0x_1', '0b_1', '1x10', '0x1 0x2']) assert.ok(!detect(s).some((c) => c.target === 'radix'), s);
+	assert.equal(of('0B11', 'bytes').target, 'radix');
+	assert.equal(of('0XFF', 'bytes').target, 'radix');
+	assert.deepEqual([of('0b1', 'bytes').score, of('0o7', 'bytes').score, of('0x1', 'bytes').score], [90, 90, 86]);
+	// MIME: 매개변수 꼴(따옴표·여러 개·끝 ;), 최상위 형식 9가지, 그 밖은 아님
+	for (const top9 of ['application', 'text', 'image', 'audio', 'video', 'font', 'multipart', 'message', 'model']) assert.equal(of(`${top9}/x-test`, 'http')?.target, 'mime', top9);
+	for (const v of ['text/plain;', 'text/plain; charset="utf-8"; format=flowed', 'CONTENT-TYPE: Text/HTML']) assert.equal(of(v, 'http')?.target, 'mime', v);
+	for (const v of ['chemical/x-pdb', 'text/', '/json', 'text/plain; charset', 'text/plain charset=utf-8', 'application/json\napplication/xml']) assert.ok(!detect(v).some((c) => c.target === 'mime'), v);
+	// OTP Base32: 16~128자, 대소문자 섞이면 아님, 숫자 2-7 하나는 있어야, 0·1·8·9 는 Base32 가 아님
+	assert.ok(of('A2'.repeat(8), 'otp'));
+	assert.ok(!of('A2'.repeat(7) + 'A', 'otp'));
+	assert.ok(of('A2'.repeat(64), 'otp'));
+	assert.ok(!of('A2'.repeat(64) + 'A', 'otp'));
+	for (const s of ['ABCDEFGHIJKLMNOP', 'JBSWY3DPEHPK3PX8', 'JBSWY3DPEHPK3PX1', 'JBSWY3DPeHPK3PXP', '2222222222222222']) assert.ok(!of(s, 'otp'), s);
+	assert.equal(of('JBSW-Y3DP-EHPK-3PXP', 'otp')?.score, 45);
+	// 목록: 3줄부터, 120자 넘는 줄이 있으면 아님, 거의 다 같은 줄(90% 넘게 겹침)은 아님
+	assert.ok(!detect('a\na').some((c) => c.target === 'list'));
+	assert.ok(detect('a\nb\na').some((c) => c.target === 'list'));
+	assert.ok(!detect(`a\nb\na\n${'x'.repeat(121)}`).some((c) => c.target === 'list'));
+	assert.ok(detect(`a\nb\na\n${'x'.repeat(120)}`).some((c) => c.target === 'list'));
+	assert.ok(!detect(Array(20).fill('same').join('\n')).some((c) => c.target === 'list'));
+	assert.ok(detect([...Array(9).fill('same'), 'other'].join('\n')).some((c) => c.target === 'list'));
+});
+
+t('감지가 보내는 탭(target)은 받는 페이지가 모두 가른다', () => {
+	const src = fs.readFileSync(new URL('../../src/lib/detect.ts', import.meta.url), 'utf8');
+	const routes = new URL('../../src/routes/', import.meta.url).pathname;
+	const bySlug = new Map();
+	for (const m of src.matchAll(/slug: '([a-z0-9-]+)', target: (?:'([a-z0-9-]+)'|([^,]+\?[^,]+))/g)) {
+		const ts = m[2] ? [m[2]] : [...m[3].matchAll(/'([a-z0-9-]+)'/g)].map((x) => x[1]);
+		for (const t of ts) bySlug.set(m[1], new Set([...(bySlug.get(m[1]) ?? []), t]));
+	}
+	assert.ok([...bySlug.values()].reduce((n, s) => n + s.size, 0) >= 30);
+	const bad = [];
+	for (const [slug, targets] of bySlug) {
+		const page = fs.readFileSync(path.join(routes, slug, '+page.svelte'), 'utf8');
+		// onHandoff('slug', (h) => { … }); 의 몸통 (takeHandoff 를 직접 쓰는 페이지는 그 뒤 40줄)
+		const at = page.search(new RegExp(`(onHandoff|takeHandoff)\\('${slug}'`));
+		const body = page.slice(at, page.indexOf('\n\t});', at) > 0 ? page.indexOf('\n\t});', at) : at + 4000);
+		const named = [...targets].filter((t) => new RegExp(`'${t}'`).test(body));
+		const missing = [...targets].filter((t) => !named.includes(t));
+		// h.target 으로 가르면 이름 없이 받는 탭은 기본(else) 하나뿐, 가르지 않으면 탭은 하나만 보내야 한다
+		if (missing.length > 1 || (missing.length === 1 && targets.size > 1 && !/\btarget\b/.test(body))) bad.push(`${slug}: ${[...targets].join(',')} (이름 없음: ${missing.join(',')})`);
+	}
+	assert.deepEqual(bad, []);
+});

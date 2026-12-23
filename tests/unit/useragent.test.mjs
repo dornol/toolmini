@@ -71,3 +71,37 @@ it('/accesslog analyze 가 User-Agent 요약을 함께 낸다', async () => {
 	assert.deepEqual(a.uaSummary.kinds, [['browser', 3], ['monitor', 1], ['bot', 1]]);
 	assert.deepEqual(a.uaSummary.browsers[0], ['Chrome 131', 3]);
 });
+
+it('uaLines: UA 만 붙여 넣은 글 가르기 (접두어·CRLF·빈 줄·섞임·로그 줄·한도)', async () => {
+	const { uaLines, isBrowserUA, isToolUA } = await import('../../src/lib/useragent.ts');
+	const ua = fs.readFileSync(new URL('uas.txt', FX), 'utf8').split('\n').filter((l) => l && l !== '-');
+	const chrome = ua.find((l) => l.includes('Chrome/') && l.includes('Windows'));
+	// 실제 UA 모음은 한 줄씩이면 모두 받는다 ("-" 는 UA 가 없는 로그 칸)
+	for (const l of ua) assert.deepEqual(uaLines(l), [l], l);
+	assert.equal(uaLines('-'), null);
+	// 브라우저 UA 가 섞인 모음 전체도 (이름/버전 꼴 봇·도구 포함)
+	assert.deepEqual(uaLines(ua.join('\n')), ua);
+	// 접두어(대소문자 무관)·앞뒤 공백·CRLF·빈 줄
+	assert.deepEqual(uaLines(`user-agent:   ${chrome}  `), [chrome]);
+	assert.deepEqual(uaLines(`\r\n  User-Agent: ${chrome}\r\n\r\ncurl/8.5.0\r\n`), [chrome, 'curl/8.5.0']);
+	// 비었거나 UA 가 아닌 줄이 하나라도 있으면 null
+	for (const s of ['', '  \n \n', `${chrome}\nhello world`, `${chrome}\n{"a":1}`, 'Mozilla 는 브라우저', 'Mozilla/ 5.0']) assert.equal(uaLines(s), null, JSON.stringify(s));
+	// 「Mozilla/5.0」 만 보내는 스캐너도 있어 이름/버전 꼴로 받는다 (브라우저 UA 로 치지는 않는다)
+	assert.deepEqual(uaLines('Mozilla/5.0 '), ['Mozilla/5.0']);
+	assert.equal(isBrowserUA('Mozilla/5.0'), false);
+	assert.deepEqual(uaLines(`${chrome}\nMozilla/5.0`), [chrome, 'Mozilla/5.0']);
+	// 여러 줄인데 브라우저 UA 가 없으면 (도구 이름/버전 목록일 수도) null, 한 줄이면 받는다
+	assert.equal(uaLines('curl/8.5.0\nWget/1.21.4'), null);
+	assert.equal(uaLines('Prometheus/2.53.0\nkube-probe/1.30'), null);
+	assert.deepEqual(uaLines('Wget/1.21.4'), ['Wget/1.21.4']);
+	// access log 한 줄 (상태 코드·[날짜]) 은 UA 가 아니다
+	assert.equal(isBrowserUA(`${chrome} "GET / HTTP/1.1" 200 12`), false);
+	assert.equal(isBrowserUA(`Mozilla/5.0 [12/Dec/2026:09:20:11 +0900]`), false);
+	assert.equal(uaLines(`203.0.113.10 - - [12/Dec/2026:09:20:11 +0900] "GET / HTTP/1.1" 200 1 "-" "${chrome}"`), null);
+	// 2000줄까지
+	assert.equal(uaLines(Array(2000).fill(chrome).join('\n'))?.length, 2000);
+	assert.equal(uaLines(Array(2001).fill(chrome).join('\n')), null);
+	// 잘 알려진 도구 이름
+	for (const s of ['curl/8.5.0', 'okhttp/4.12.0', 'python-requests/2.32.3', 'Go-http-client/2.0', 'Apache-HttpClient/5.3 (Java/21)', 'PostmanRuntime/7.39.0', 'kube-probe/1.30', 'ELB-HealthChecker/2.0']) assert.ok(isToolUA(s), s);
+	for (const s of ['curl', 'curl/', 'curl/x', 'mycurl/8.5.0 extra']) assert.ok(!isToolUA(s), s);
+});

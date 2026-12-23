@@ -41,7 +41,7 @@
 	onHandoff('http', (h) => {
 		if (h.target === 'mime') {
 			tab = 'mime';
-			mq = h.text.trim();
+			mq = h.text.trim().replace(/^content-type\s*:\s*/i, '');
 			return;
 		}
 		tab = 'cors';

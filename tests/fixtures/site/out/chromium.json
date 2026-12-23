@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 323,
+     "js": 331,
      "css": 189,
      "wasm": 0
     },
     "packages": {
-     "src": 158,
+     "src": 166,
      "svelte": 60,
      "@lucide/svelte": 57,
      "@sveltejs/kit": 35
@@ -61,12 +61,12 @@
    },
    "weight": {
     "kb": {
-     "js": 291,
+     "js": 294,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 128,
+     "src": 130,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35
@@ -106,6 +106,10 @@
     {
      "step": "예시: AWS ALB",
      "hash": "f928f39ab5467a0c"
+    },
+    {
+     "step": "User-Agent 만 붙여 넣기 (브라우저·봇·도구)",
+     "hash": "1395037b00cc8060"
     }
    ]
   },
@@ -669,6 +673,10 @@
     {
      "step": "진법 변환 (음수·밑줄)",
      "hash": "0e5af2f3f95a7613"
+    },
+    {
+     "step": "홈에서 넘긴 0b 정수 → 진법 변환",
+     "hash": "9bd2a0b3a5098aee"
     }
    ]
   },
@@ -749,7 +757,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 91,
+     "src": 92,
      "svelte": 60,
      "@lucide/svelte": 57,
      "@sveltejs/kit": 35
@@ -1420,7 +1428,7 @@
    },
    "weight": {
     "kb": {
-     "js": 289,
+     "js": 290,
      "css": 189,
      "wasm": 0
     },
@@ -1833,7 +1841,7 @@
    },
    "weight": {
     "kb": {
-     "js": 316,
+     "js": 317,
      "css": 189,
      "wasm": 0
     },
@@ -1870,6 +1878,10 @@
     {
      "step": "MIME 형식 찾기",
      "hash": "11d564ff8ab47605"
+    },
+    {
+     "step": "홈에서 넘긴 Content-Type → MIME 탭",
+     "hash": "b78536f369204fbd"
     }
    ]
   },
@@ -2094,7 +2106,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 122,
+     "src": 123,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35
@@ -2777,7 +2789,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 87,
+     "src": 88,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35
@@ -3589,7 +3601,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 94,
+     "src": 95,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35
@@ -3979,7 +3991,7 @@
    },
    "weight": {
     "kb": {
-     "js": 547,
+     "js": 548,
      "css": 190,
      "wasm": 0
     },
@@ -4543,7 +4555,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 90,
+     "src": 91,
      "svelte": 60,
      "@lucide/svelte": 56,
      "@sveltejs/kit": 35

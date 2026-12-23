@@ -71,6 +71,7 @@ export const SCENARIOS = {
     },
     { label: "바이트 (Base64)", send: "AAECA/7/gIE=" },
     { label: "진법 변환 (음수·밑줄)", fill: { "#rx-in": "-0x8000_0000" } },
+    { label: "홈에서 넘긴 0b 정수 → 진법 변환", send: "0b1011_0010", target: "radix" },
   ],
   "/color": [
     { label: "oklch", send: "oklch(62% 0.19 255 / 0.8)" },
@@ -266,7 +267,16 @@ export const SCENARIOS = {
     },
   ],
   "/json": [{ label: "JSON Schema 탭", click: "JSON Schema" }],
-  "/http": [{ label: "MIME 형식 찾기", click: "MIME 형식", fill: { "#mime-q": "json" } }],
+  "/http": [
+    { label: "MIME 형식 찾기", click: "MIME 형식", fill: { "#mime-q": "json" } },
+    { label: "홈에서 넘긴 Content-Type → MIME 탭", send: "Content-Type: application/json;charset=UTF-8", target: "mime" },
+  ],
+  "/accesslog": [
+    {
+      label: "User-Agent 만 붙여 넣기 (브라우저·봇·도구)",
+      send: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1\nMozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\ncurl/8.5.0",
+    },
+  ],
   "/fakedata": [{ label: "더미 글 개수", fill: { "#dt-count": "7" } }],
   "/codegen": [
     { label: "Zod", click: "Zod" },

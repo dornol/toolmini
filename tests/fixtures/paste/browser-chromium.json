@@ -1,0 +1,421 @@
+{
+ "which": "chromium",
+ "cases": {
+  "ua-many": {
+   "home": {
+    "items": [
+     {
+      "name": "Access log 분석",
+      "note": "User-Agent 해석",
+      "sure": "확실",
+      "reason": "User-Agent 5줄 (브라우저·OS·기기 해석)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/accesslog/",
+   "tool": {
+    "title": "User-Agent 해석 (5줄)",
+    "rows": [
+     [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "Mobile Safari",
+      "17.5",
+      "iOS 17.5",
+      "휴대폰",
+      "사람(브라우저)"
+     ],
+     [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Chrome",
+      "131.0.0.0",
+      "Windows 10",
+      "PC",
+      "사람(브라우저)"
+     ],
+     [
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Googlebot",
+      "2.1",
+      "Other",
+      "기타",
+      "검색·미리보기 봇"
+     ],
+     [
+      "Mozilla/5.0 (Linux; Android 14; SM-S921N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36;KAKAOTALK 2410960",
+      "Chrome Mobile WebView (KakaoTalk 앱 안)",
+      "131.0.6778.135",
+      "Android 14",
+      "휴대폰",
+      "사람(브라우저)"
+     ],
+     [
+      "curl/8.5.0",
+      "curl",
+      "8.5.0",
+      "Other",
+      "기타",
+      "HTTP 도구·라이브러리"
+     ]
+    ],
+    "warning": 0,
+    "input": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1\nMozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\nMozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\nMozilla/5.0 (Linux; Android 14; SM-S921N Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.6778.135 Mobile Safari/537.36;KAKAOTALK 2410960\ncurl/8.5.0"
+   },
+   "handoffLeft": null
+  },
+  "ua-one-header": {
+   "home": {
+    "items": [
+     {
+      "name": "Access log 분석",
+      "note": "User-Agent 해석",
+      "sure": "확실",
+      "reason": "User-Agent (브라우저·OS·기기 해석)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/accesslog/",
+   "tool": {
+    "title": "User-Agent 해석 (1줄)",
+    "rows": [
+     [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Chrome",
+      "131.0.0.0",
+      "Windows 10",
+      "PC",
+      "사람(브라우저)"
+     ]
+    ],
+    "warning": 0,
+    "input": "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+   },
+   "handoffLeft": null
+  },
+  "ua-crlf-blank": {
+   "home": {
+    "items": [
+     {
+      "name": "Access log 분석",
+      "note": "User-Agent 해석",
+      "sure": "확실",
+      "reason": "User-Agent 2줄 (브라우저·OS·기기 해석)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/accesslog/",
+   "tool": {
+    "title": "User-Agent 해석 (2줄)",
+    "rows": [
+     [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "Mobile Safari",
+      "17.5",
+      "iOS 17.5",
+      "휴대폰",
+      "사람(브라우저)"
+     ],
+     [
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Googlebot",
+      "2.1",
+      "Other",
+      "기타",
+      "검색·미리보기 봇"
+     ]
+    ],
+    "warning": 0,
+    "input": "\nMozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1\n\nMozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)\n"
+   },
+   "handoffLeft": null
+  },
+  "ua-tool": {
+   "home": {
+    "items": [
+     {
+      "name": "Access log 분석",
+      "note": "User-Agent 해석",
+      "sure": "아마",
+      "reason": "HTTP 도구 User-Agent (이름·버전 해석)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/accesslog/",
+   "tool": {
+    "title": "User-Agent 해석 (1줄)",
+    "rows": [
+     [
+      "okhttp/4.12.0",
+      "okhttp",
+      "4.12.0",
+      "Other",
+      "기타",
+      "HTTP 도구·라이브러리"
+     ]
+    ],
+    "warning": 0,
+    "input": "okhttp/4.12.0"
+   },
+   "handoffLeft": null
+  },
+  "radix-bin": {
+   "home": {
+    "items": [
+     {
+      "name": "바이트 변환",
+      "note": "진수 변환",
+      "sure": "확실",
+      "reason": "2진수 정수 (10·16진수·2의 보수로)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/bytes/",
+   "tool": {
+    "input": "0b1011_0010",
+    "rows": [
+     [
+      "2진",
+      "1011_0010"
+     ],
+     [
+      "8진",
+      "262"
+     ],
+     [
+      "10진",
+      "178"
+     ],
+     [
+      "16진",
+      "b2"
+     ]
+    ],
+    "twos": "비트 부호 없는 값 부호 있는 값 (2의 보수) 16진 8 178 -78 b2 16 178 178 00b2 32 178 178 0000_00b2 64 178 178 0000_0000_0000_00b2",
+    "inView": true
+   },
+   "handoffLeft": null
+  },
+  "radix-hex-neg": {
+   "home": {
+    "items": [
+     {
+      "name": "바이트 변환",
+      "note": "진수 변환",
+      "sure": "아마",
+      "reason": "16진수 정수 (10·2진수·2의 보수로)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/bytes/",
+   "tool": {
+    "input": "-0x8000_0000",
+    "rows": [
+     [
+      "2진",
+      "-1000_0000_0000_0000_0000_0000_0000_0000"
+     ],
+     [
+      "8진",
+      "-20_000_000_000"
+     ],
+     [
+      "10진",
+      "-2,147,483,648"
+     ],
+     [
+      "16진",
+      "-8000_0000"
+     ]
+    ],
+    "twos": "비트 부호 없는 값 부호 있는 값 (2의 보수) 16진 8 (넘침, 아래 비트만) 0 0 00 16 (넘침, 아래 비트만) 0 0 0000 32 2147483648 -2147483648 8000_0000 64 18446744071562067968 -2147483648 ffff_ffff_8000_0000",
+    "inView": true
+   },
+   "handoffLeft": null
+  },
+  "radix-oct": {
+   "home": {
+    "items": [
+     {
+      "name": "바이트 변환",
+      "note": "진수 변환",
+      "sure": "확실",
+      "reason": "8진수 정수 (10·16진수·2의 보수로)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/bytes/",
+   "tool": {
+    "input": "0o755",
+    "rows": [
+     [
+      "2진",
+      "1_1110_1101"
+     ],
+     [
+      "8진",
+      "755"
+     ],
+     [
+      "10진",
+      "493"
+     ],
+     [
+      "16진",
+      "1ed"
+     ]
+    ],
+    "twos": "비트 부호 없는 값 부호 있는 값 (2의 보수) 16진 8 (넘침, 아래 비트만) 237 -19 ed 16 493 493 01ed 32 493 493 0000_01ed 64 493 493 0000_0000_0000_01ed",
+    "inView": true
+   },
+   "handoffLeft": null
+  },
+  "mime-header": {
+   "home": {
+    "items": [
+     {
+      "name": "HTTP 상태 코드 · 헤더",
+      "note": "MIME 탭",
+      "sure": "아마",
+      "reason": "MIME 형식 (확장자·nginx·Tomcat·Spring 값 비교)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/http/",
+   "tool": {
+    "tab": "MIME 형식",
+    "query": "application/json;charset=UTF-8",
+    "ct": "형식 application/json· charset=UTF-8",
+    "first": [
+     [
+      ".json",
+      "application/json"
+     ],
+     [
+      ".map",
+      "application/json"
+     ]
+    ]
+   },
+   "handoffLeft": null
+  },
+  "mime-xlsx": {
+   "home": {
+    "items": [
+     {
+      "name": "HTTP 상태 코드 · 헤더",
+      "note": "MIME 탭",
+      "sure": "아마",
+      "reason": "MIME 형식 (확장자·nginx·Tomcat·Spring 값 비교)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/http/",
+   "tool": {
+    "tab": "MIME 형식",
+    "query": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "ct": "형식 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "first": [
+     [
+      ".xlsx",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+     ]
+    ]
+   },
+   "handoffLeft": null
+  },
+  "otp-secret": {
+   "home": {
+    "items": [
+     {
+      "name": "OTP (TOTP · HOTP)",
+      "note": null,
+      "sure": "그럴 수도",
+      "reason": "Base32 문자열 (OTP 비밀키라면 지금 코드)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/otp/",
+   "tool": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "error": null
+   },
+   "handoffLeft": null
+  },
+  "otp-spaced": {
+   "home": {
+    "items": [
+     {
+      "name": "OTP (TOTP · HOTP)",
+      "note": null,
+      "sure": "그럴 수도",
+      "reason": "Base32 문자열 (OTP 비밀키라면 지금 코드)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/otp/",
+   "tool": {
+    "secret": "jbsw y3dp ehpk 3pxp",
+    "error": null
+   },
+   "handoffLeft": null
+  },
+  "list-dups": {
+   "home": {
+    "items": [
+     {
+      "name": "문자열 · 한글 도구",
+      "note": "목록 탭",
+      "sure": "그럴 수도",
+      "reason": "줄 5개 중 겹치는 줄 2개 (중복 제거·목록 비교)"
+     }
+    ],
+    "status": null
+   },
+   "url": "/text/",
+   "tool": {
+    "tab": "목록 비교 · 정렬",
+    "a": "apple\nbanana\ncherry\napple\nbanana",
+    "count": "결과 5개",
+    "dups": "A 에서 여러 번 나온 것 2개: apple ×2 · banana ×2"
+   },
+   "handoffLeft": null
+  },
+  "plain": {
+   "home": {
+    "items": [
+     {
+      "name": "문자열 · 한글 도구",
+      "note": null,
+      "sure": "그럴 수도",
+      "reason": "짧은 글 (대소문자·바이트 수·보이지 않는 문자)"
+     }
+    ],
+    "status": null
+   }
+  },
+  "curl-not-list": {
+   "home": {
+    "items": [
+     {
+      "name": "curl 변환 · -v 분석",
+      "note": "-v 분석 탭",
+      "sure": "확실",
+      "reason": "curl -v 출력 (* 3줄, > 3줄, < 2줄)"
+     }
+    ],
+    "status": null
+   }
+  }
+ },
+ "errors": []
+}

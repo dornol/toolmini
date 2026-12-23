@@ -206,6 +206,12 @@
 
 	// 홈 화면에서 넘긴 byte[]·\x..·16진수 → 바이트 해석
 	onHandoff('bytes', (h) => {
+		if (h.target === 'radix') {
+			rxIn = h.text.trim();
+			rxBase = 'auto';
+			requestAnimationFrame(() => document.getElementById('rx-in')?.scrollIntoView({ block: 'center' }));
+			return;
+		}
 		kind = 'bytes';
 		bytesFmt = 'auto';
 		bytesValue = h.text.trim();

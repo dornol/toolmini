@@ -6,6 +6,7 @@ import { findAll, KINDS, type Kind } from './redact.js';
 import { MERMAID_START } from './mermaid.js';
 import { parseRegexLiteral } from './regexlit.js';
 import { parseToml } from './toml.js';
+import { uaLines, isBrowserUA, isToolUA } from './useragent.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
 
@@ -101,6 +102,34 @@ const RULES: Rule[] = [
 	},
 	({ one }, add) => {
 		if (/^otpauth:\/\/(totp|hotp)\//i.test(one)) add({ slug: 'otp', score: 97, reason: 'OTP 등록 주소 (지금 코드·QR)' });
+		// OTP 비밀키: Base32(A-Z 2-7) 16·26·32자 무렵, 4자씩 띄어 쓴 것도. 평범한 대문자 낱말과 가르려고 숫자 2-7 을 하나 이상 요구 (그래도 낮은 점수)
+		const b32 = one.replace(/[\s-]/g, '');
+		if (/^[A-Z2-7]{16,128}=*$/i.test(b32) && /[2-7]/.test(b32) && /[A-Z]/i.test(b32) && (b32 === b32.toUpperCase() || b32 === b32.toLowerCase())) add({ slug: 'otp', score: 45, reason: 'Base32 문자열 (OTP 비밀키라면 지금 코드)' });
+	},
+	({ t }, add) => {
+		// User-Agent 한 줄 또는 여러 줄 (Mozilla/5.0 (…) 또는 curl/8.5 같은 도구 이름/버전)
+		const ua = uaLines(t);
+		if (!ua) return;
+		if (ua.some(isBrowserUA)) add({ slug: 'accesslog', score: 90, reason: ua.length > 1 ? `User-Agent ${ua.length}줄 (브라우저·OS·기기 해석)` : 'User-Agent (브라우저·OS·기기 해석)', note: 'User-Agent 해석' });
+		else if (isToolUA(ua[0])) add({ slug: 'accesslog', score: 70, reason: 'HTTP 도구 User-Agent (이름·버전 해석)', note: 'User-Agent 해석' });
+		else add({ slug: 'accesslog', score: 45, reason: '이름/버전 꼴 (User-Agent 라면 봇·도구 해석)', note: 'User-Agent 해석' });
+	},
+	({ one }, add) => {
+		// 0x·0o·0b 접두어가 붙은 정수 → 진수 변환 (긴 16진수는 바이트 쪽 규칙이 본다)
+		if (/^[+-]?0[bB][01][01_]*$/.test(one) || /^[+-]?0[oO][0-7][0-7_]*$/.test(one)) add({ slug: 'bytes', target: 'radix', score: 90, reason: `${/^[+-]?0[bB]/.test(one) ? '2' : '8'}진수 정수 (10·16진수·2의 보수로)`, note: '진수 변환' });
+		else if (/^[+-]?0[xX][0-9a-fA-F][0-9a-fA-F_]*$/.test(one) && one.replace(/^[+-]?0[xX]|_/g, '').length <= 40) add({ slug: 'bytes', target: 'radix', score: 86, reason: '16진수 정수 (10·2진수·2의 보수로)', note: '진수 변환' });
+	},
+	({ one }, add) => {
+		// MIME 형식·Content-Type 헤더 → HTTP 도구 MIME 탭
+		const v = one.replace(/^content-type\s*:\s*/i, '');
+		if (/^(application|text|image|audio|video|font|multipart|message|model)\/[\w.+-]+(\s*;\s*[\w-]+=("[^"]*"|[^\s;]+))*\s*;?$/i.test(v)) add({ slug: 'http', target: 'mime', score: 88, reason: 'MIME 형식 (확장자·nginx·Tomcat·Spring 값 비교)', note: 'MIME 탭' });
+	},
+	({ lines }, add) => {
+		// 줄 목록에 같은 줄이 되풀이되면 → 목록 비교(중복·정렬). 평범한 글과 가르려고 짧은 줄만, 낮은 점수
+		const ne = lines.map((l) => l.trim()).filter(Boolean);
+		if (ne.length < 3 || ne.length > 20000 || ne.some((l) => l.length > 120)) return;
+		const dup = ne.length - new Set(ne).size;
+		if (dup >= 1 && dup / ne.length <= 0.9) add({ slug: 'text', target: 'list', score: 40, reason: `줄 ${ne.length}개 중 겹치는 줄 ${dup}개 (중복 제거·목록 비교)`, note: '목록 탭' });
 	},
 	({ one, lines }, add) => {
 		// 버전 범위: npm ^1.2.3·~1.2·>=1 <2·1.x, Maven [1.0,2.0)·(,1.0], Gradle 1.+ (첫 줄이 범위, 다음 줄부터 버전 목록이어도)
@@ -606,6 +635,8 @@ export function detect(text: string, max = 4): Candidate[] {
 	// 강한 표식이 있으면 일반 JSON·YAML 후보는 내린다 (예: OpenAPI JSON 을 JSON 포매터보다 먼저)
 	const top = Math.max(0, ...out.map((c) => c.score));
 	for (const c of out) if (top >= 90 && (c.slug === 'json' || c.slug === 'yaml' || c.slug === 'xml' || c.slug === 'md-to-pdf' || (c.slug === 'codegen' && !c.target)) && c.score < 80) c.score = Math.min(c.score, 45);
+	// 목록 탭 제안은 다른 형식이 짚이지 않을 때만 (로그·출력에도 겹치는 줄은 흔하다)
+	if (top >= 60) for (let i = out.length - 1; i >= 0; i--) if (out[i].slug === 'text' && out[i].target === 'list') out.splice(i, 1);
 	const tls = out.find((c) => c.slug === 'tls');
 	const x509 = out.find((c) => c.slug === 'x509');
 	if (tls && x509 && tls.score >= 90) {
