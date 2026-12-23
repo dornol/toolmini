@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import PageView from './PageView.svelte';
@@ -47,6 +48,7 @@
 	let pending = $state('');
 	const pendingWord = $derived(/\.docx$/i.test(pending));
 	let seq = 0;
+	onFileHandoff('hwp', (h) => open(h.file));
 	async function open(file: File) {
 		const my = ++seq;
 		error = '';

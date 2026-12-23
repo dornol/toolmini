@@ -3,7 +3,10 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { detect, type Candidate } from '#lib/detect.js';
-	import { sendTo } from '#lib/handoff.js';
+	import { sendTo, sendFileTo } from '#lib/handoff.js';
+	import { detectFile, fileNote, withMime, HEAD_BYTES, TEXT_MAX, type FileCandidate, type FileKind } from '#lib/filedetect.js';
+	import { formatBytes } from '#lib/utils.js';
+	import Paperclip from '@lucide/svelte/icons/paperclip';
 	import ClipboardPaste from '@lucide/svelte/icons/clipboard-paste';
 	import { tools, categories, searchTools, getRecent, type Tool } from '#lib/tools.js';
 	import Search from '@lucide/svelte/icons/search';
@@ -19,11 +22,56 @@
 	// ── 아무거나 붙여 넣기 → 도구 추천 ──
 	let pasted = $state('');
 	let sendError = $state('');
-	const cands = $derived(detect(pasted));
+	const textCands = $derived(detect(pasted));
 	const bySlug = (s: string) => tools.find((t) => t.slug === s);
 	const sure = (c: Candidate) => (c.score >= 90 ? '확실' : c.score >= 60 ? '아마' : '그럴 수도');
-	function open(c: Candidate) {
+
+	// ── 파일 넣기 (끌어다 놓기·붙여 넣기·고르기) → 파일째 넘기거나, 글 파일이면 위 칸에 글로 ──
+	type Dropped = { file: File; kind: FileKind; cands: FileCandidate[]; note?: string; big: boolean; more: number };
+	let dropped = $state.raw<Dropped | null>(null);
+	let dragging = $state(false);
+	let fileInput = $state<HTMLInputElement>();
+	async function takeFiles(files: FileList | File[] | null | undefined) {
+		const list = [...(files ?? [])];
+		const file = list[0];
+		if (!file) return;
 		sendError = '';
+		const head = new Uint8Array(await file.slice(0, HEAD_BYTES).arrayBuffer());
+		const { kind, cands } = detectFile(file.name, head, file.size);
+		const big = kind.text && file.size > TEXT_MAX;
+		if (kind.text && !big) pasted = await file.text();
+		else pasted = '';
+		dropped = { file, kind, cands, note: big ? `글 파일이 ${formatBytes(file.size)} 라 칸에 넣지 않았습니다. 도구를 연 뒤 파일로 여세요${cands.length ? ' (아래 도구는 파일째 받습니다)' : ''}.` : fileNote(kind), big, more: list.length - 1 };
+	}
+	function clearFile() {
+		dropped = null;
+		pasted = '';
+	}
+	function onDrop(e: DragEvent) {
+		dragging = false;
+		if (!e.dataTransfer?.files.length) return;
+		e.preventDefault();
+		takeFiles(e.dataTransfer.files);
+	}
+	function onPaste(e: ClipboardEvent) {
+		const files = e.clipboardData?.files;
+		if (!files?.length) return;
+		e.preventDefault();
+		takeFiles(files);
+	}
+	/** 파일째 넘기는 도구를 앞에, 같은 도구의 글 추천은 뺀다 (파일 쪽이 인코딩·바이너리를 제대로 읽는다) */
+	const cands = $derived.by((): (Candidate & { mode?: 'file' })[] => {
+		const f = dropped?.cands ?? [];
+		const t = dropped && (!dropped.kind.text || dropped.big) ? [] : textCands.filter((c) => !f.some((x) => x.slug === c.slug));
+		return [...f, ...t].sort((a, b) => b.score - a.score);
+	});
+	function open(c: Candidate & { mode?: 'file' }) {
+		sendError = '';
+		if (c.mode === 'file' && dropped) {
+			sendFileTo(c.slug, withMime(dropped.file, dropped.kind), c.target);
+			goto(`${home}${c.slug}/`);
+			return;
+		}
 		if (!sendTo(c.slug, pasted, c.target)) {
 			sendError = '내용이 너무 커서 넘기지 못했습니다. 도구를 연 뒤 직접 붙여 넣거나 파일로 여세요.';
 			return;
@@ -71,27 +119,52 @@
 	</span>
 </p>
 
-<section class="panel mb-6" aria-labelledby="paste-h">
+<section
+	class="panel mb-6 {dragging ? 'outline-primary outline-2' : ''}"
+	aria-labelledby="paste-h"
+	ondragover={(e) => {
+		if (e.dataTransfer?.types.includes('Files')) {
+			e.preventDefault();
+			dragging = true;
+		}
+	}}
+	ondragleave={() => (dragging = false)}
+	ondrop={onDrop}
+>
 	<div class="card-body gap-3">
 		<h2 id="paste-h" class="flex items-center gap-2 font-semibold"><ClipboardPaste class="text-primary size-4" aria-hidden="true" />아무거나 붙여 넣기</h2>
 		<textarea
 			id="home-paste"
 			class="textarea h-24 w-full font-mono text-xs"
 			bind:value={pasted}
-			oninput={() => (sendError = '')}
+			oninput={() => {
+				sendError = '';
+				// 고친 글은 더는 그 파일이 아니다
+				if (dropped?.kind.text) dropped = null;
+			}}
+			onpaste={onPaste}
 			spellcheck="false"
 			aria-label="붙여 넣을 내용"
 			aria-describedby="paste-hint"
-			placeholder={'로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣으면 맞는 도구를 골라 드립니다.\n예) eyJhbGciOi… · curl -v 출력 · GC 로그 · APPLICATION FAILED TO START · 1765529400'}
+			placeholder={'로그·명령·JSON·토큰·인증서·SQL·cron 식 등을 붙여 넣거나 파일(PDF·한글·그림·키스토어·jar·덤프·gzip…)을 끌어다 놓으면 맞는 도구를 골라 드립니다.\n예) eyJhbGciOi… · curl -v 출력 · GC 로그 · APPLICATION FAILED TO START · 1765529400'}
 		></textarea>
-		{#if pasted.trim()}
+		<div class="flex flex-wrap items-center gap-2 text-sm">
+			<button class="btn btn-sm btn-ghost" onclick={() => fileInput?.click()} id="home-file-btn"><Paperclip class="size-4" aria-hidden="true" />파일 열기</button>
+			<input bind:this={fileInput} id="home-file" type="file" class="hidden" aria-label="파일 고르기" onchange={(e) => takeFiles((e.currentTarget as HTMLInputElement).files)} />
+			{#if dropped}
+				<span class="badge badge-ghost h-auto max-w-full gap-1 py-1 break-all" id="home-file-info">{dropped.file.name || '붙여 넣은 파일'} · {dropped.kind.label} · {formatBytes(dropped.file.size)}{dropped.more ? ` (첫 파일만, ${dropped.more}개 더)` : ''}</span>
+				<button class="btn btn-xs btn-ghost" onclick={clearFile} aria-label="파일 지우기"><X class="size-3" aria-hidden="true" /></button>
+			{/if}
+		</div>
+		{#if dropped?.note}<p class="text-base-content/70 text-sm" id="home-file-note">{dropped.note}</p>{/if}
+		{#if pasted.trim() || dropped}
 			{#if cands.length}
 				<ul class="grid gap-2 md:grid-cols-2" aria-label="추천 도구">
-					{#each cands as c, i (`${c.slug}#${c.target ?? ''}`)}
+					{#each cands as c, i (`${c.mode ?? 'text'}:${c.slug}#${c.target ?? ''}`)}
 						{@const t = bySlug(c.slug)}
 						{#if t}
 							<li>
-								<button class="rounded-box border-base-300 hover:border-primary/60 flex w-full items-start gap-3 border p-3 text-left transition-colors {i === 0 ? 'border-primary/50 bg-primary/5' : ''}" onclick={() => open(c)}>
+								<button class="rounded-box border-base-300 hover:border-primary/60 flex w-full items-start gap-3 border p-3 text-left transition-colors {i === 0 ? 'border-primary/50 bg-primary/5' : ''}" data-cand="{c.mode === 'file' ? 'file' : 'text'}:{c.slug}#{c.target ?? ''}" onclick={() => open(c)}>
 									<span class="rounded-field bg-primary/10 text-primary grid size-8 shrink-0 place-items-center"><t.icon class="size-4" aria-hidden="true" /></span>
 									<span class="min-w-0 flex-1">
 										<span class="flex flex-wrap items-baseline gap-x-2">
@@ -106,7 +179,7 @@
 						{/if}
 					{/each}
 				</ul>
-			{:else}
+			{:else if !dropped?.note}
 				<p class="text-base-content/70 text-sm" role="status">어느 도구에 맞는지 알아보지 못했습니다. 아래에서 이름이나 하는 일로 찾아보세요.</p>
 			{/if}
 			{#if sendError}<div role="alert" class="alert alert-warning alert-soft text-sm">{sendError}</div>{/if}

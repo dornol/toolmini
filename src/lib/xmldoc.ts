@@ -46,6 +46,9 @@ function legalChar(c: number): boolean {
 	return c === 0x9 || c === 0xa || c === 0xd || (c >= 0x20 && c <= 0xd7ff) || (c >= 0xe000 && c <= 0xfffd) || (c >= 0x10000 && c <= 0x10ffff);
 }
 
+/** 호출 스택을 넘기 전에 멈춘다 (JSON 의 1000단계와 같게) */
+export const MAX_XML_DEPTH = 1000;
+
 export function parseXml(input: string): XmlDoc {
 	// XML 은 줄 끝을 \n 하나로 읽는다
 	const s = input.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
@@ -191,6 +194,7 @@ export function parseXml(input: string): XmlDoc {
 		const attrs: Attr[] = [];
 		elements++;
 		maxDepth = Math.max(maxDepth, depth);
+		if (depth > MAX_XML_DEPTH) fail(`요소 중첩이 너무 깊습니다 (${MAX_XML_DEPTH}단계 넘음 — libxml2 는 기본 256, XML_PARSE_HUGE 로 2048 에서 멈춤)`, at);
 		for (;;) {
 			const hadWs = /[ \t\n]/.test(s[i] ?? '');
 			skipWs();
@@ -256,6 +260,7 @@ export function parseXml(input: string): XmlDoc {
 		}
 	};
 	const root = readElement(1);
+	if (maxDepth > 256) notes.add(`요소가 ${maxDepth}단계로 중첩되어 libxml2(xmllint·lxml·PHP) 기본 한도 256단계를 넘습니다 — 그쪽에서는 Excessive depth 오류 (XML_PARSE_HUGE·huge_tree 로 2048 까지)`);
 	const after: XNode[] = [];
 	misc(after);
 	if (i < s.length) fail(startsWith('<') && !startsWith('<!') && !startsWith('<?') ? '뿌리 요소는 하나여야 합니다' : '뿌리 요소 뒤에 글이 있습니다');

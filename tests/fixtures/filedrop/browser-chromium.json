@@ -1,0 +1,435 @@
+{
+ "which": "chromium",
+ "cases": {
+  "pdf": {
+   "info": "a.pdf · PDF · 15.5 KB",
+   "note": null,
+   "cands": [
+    "file:pdf#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:pdf#": {
+    "path": "/pdf/",
+    "seen": [
+     "a.pdf · 3쪽",
+     "한 PDF 로 받기 (3쪽)"
+    ]
+   }
+  },
+  "hwp": {
+   "info": "merging-cell.hwp · 한글 문서 (HWP) · 10.5 KB",
+   "note": null,
+   "cands": [
+    "file:hwp#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:hwp#": {
+    "path": "/hwp/",
+    "seen": [
+     "merging-cell.hwp",
+     "HWP 5.0.5.0",
+     "표 1",
+     "6,6"
+    ]
+   }
+  },
+  "hwpx": {
+   "info": "report.hwpx · 한글 문서 (HWPX) · 13.6 KB",
+   "note": null,
+   "cands": [
+    "file:hwp#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:hwp#": {
+    "path": "/hwp/",
+    "seen": [
+     "report.hwpx",
+     "장애 보고서",
+     "커넥션 풀 크기 조정"
+    ]
+   }
+  },
+  "docx": {
+   "info": "minutes.docx · Word 문서 (DOCX) · 38.1 KB",
+   "note": null,
+   "cands": [
+    "file:hwp#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:hwp#": {
+    "path": "/hwp/",
+    "seen": [
+     "minutes.docx",
+     "Word (DOCX)",
+     "주간 회의록"
+    ]
+   }
+  },
+  "xlsx": {
+   "info": "orders.xlsx · 엑셀 (XLSX) · 5.9 KB",
+   "note": null,
+   "cands": [
+    "file:csv#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:csv#": {
+    "path": "/csv/",
+    "seen": [
+     "3행 × 11열",
+     "주문번호",
+     "카드번호"
+    ]
+   }
+  },
+  "jar-renamed": {
+   "info": "library.bin · Java 압축 (JAR) · 2.5 KB",
+   "note": null,
+   "cands": [
+    "file:jar#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:jar#": {
+    "path": "/jar/",
+    "seen": [
+     "library.bin",
+     "Java 11 이상에서 실행됩니다",
+     "META-INF/versions/17"
+    ]
+   }
+  },
+  "class": {
+   "info": "Hello.class · Java class · 405 B",
+   "note": null,
+   "cands": [
+    "file:jar#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:jar#": {
+    "path": "/jar/",
+    "seen": [
+     "Hello.class",
+     "class 파일 버전 61.0"
+    ]
+   }
+  },
+  "jks": {
+   "info": "keystore.ks · Java 키스토어 (JKS) · 3.0 KB",
+   "note": null,
+   "cands": [
+    "file:keystore#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:keystore#": {
+    "path": "/keystore/",
+    "seen": [
+     "keystore.ks",
+     "항목 3개",
+     "ec.example.com"
+    ]
+   }
+  },
+  "p12": {
+   "info": "server.ks · PKCS#12 키스토어 · 4.0 KB",
+   "note": null,
+   "cands": [
+    "file:keystore#",
+    "file:x509#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:keystore#": {
+    "path": "/keystore/",
+    "seen": [
+     "server.ks",
+     "PKCS12",
+     "항목 3개"
+    ]
+   }
+  },
+  "der": {
+   "info": "ca.der · 인증서 (DER) · 754 B",
+   "note": null,
+   "cands": [
+    "file:x509#",
+    "file:keystore#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:x509#": {
+    "path": "/x509/",
+    "seen": [
+     "파일: ca.der",
+     "CN=Test Root CA",
+     "자체 서명 확인"
+    ]
+   }
+  },
+  "pem": {
+   "info": "int.crt · 글 파일 · 1.0 KB",
+   "note": null,
+   "cands": [
+    "text:x509#"
+   ],
+   "pasted": 1042,
+   "text:x509#": {
+    "path": "/x509/",
+    "seen": [
+     "CN=Test Intermediate",
+     "발급자 CN=Test Root CA"
+    ]
+   }
+  },
+  "gzip": {
+   "info": "data.gz · gzip · 6.6 KB",
+   "note": null,
+   "cands": [
+    "file:base64#gzip",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:base64#gzip": {
+    "path": "/base64/",
+    "seen": [
+     "data.gz (6.6 KB)",
+     "6.6 KB → 52.4 KB",
+     "A-00000,상품0"
+    ]
+   }
+  },
+  "gc-gz": {
+   "info": "gc.log.gz · gzip · 6.0 KB",
+   "note": null,
+   "cands": [
+    "file:gclog#",
+    "file:base64#gzip",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:gclog#": {
+    "path": "/gclog/",
+    "seen": [
+     "21.0.13.1+2-LTS",
+     "GC 멈춤 38번"
+    ]
+   }
+  },
+  "gc-text": {
+   "info": "gc.log · 글 파일 · 71.4 KB",
+   "note": null,
+   "cands": [
+    "text:gclog#"
+   ],
+   "pasted": 73098,
+   "text:gclog#": {
+    "path": "/gclog/",
+    "seen": [
+     "17.0.21.1+2",
+     "GC 멈춤 42번"
+    ]
+   }
+  },
+  "png": {
+   "info": "dot.png · 그림 (PNG) · 313 B",
+   "note": null,
+   "cands": [
+    "file:image-edit#edit",
+    "file:ocr#",
+    "file:qr#read",
+    "file:image-edit#convert",
+    "file:image-edit#bg",
+    "file:ascii#art",
+    "file:pdf#",
+    "file:base64#file",
+    "file:hash#"
+   ],
+   "pasted": 0,
+   "file:image-edit#edit": {
+    "path": "/image-edit/",
+    "seen": [
+     "다른 이미지"
+    ]
+   },
+   "file:image-edit#convert": {
+    "path": "/image-edit/?tab=convert",
+    "seen": [
+     "dot.png",
+     "40×30"
+    ]
+   },
+   "file:qr#read": {
+    "path": "/qr/",
+    "seen": [
+     "코드를 찾지 못했습니다"
+    ]
+   },
+   "file:ascii#art": {
+    "path": "/ascii/?tab=art",
+    "seen": [
+     "dot.png"
+    ]
+   },
+   "file:pdf#": {
+    "path": "/pdf/",
+    "seen": [
+     "dot.png · 그림 · 313 B"
+    ]
+   },
+   "file:base64#file": {
+    "path": "/base64/",
+    "seen": [
+     "dot.png · 313 B → 442 B"
+    ]
+   },
+   "file:hash#": {
+    "path": "/hash/",
+    "seen": [
+     "dot.png (313 B)",
+     "f6c9f7d42621e9efb0baf9c90fa0f433bd288324a6c6b87fe69a35d7bc18b7a8"
+    ]
+   }
+  },
+  "jpg-as-png": {
+   "info": "photo.png · 그림 (JPEG) · 485 B",
+   "note": null,
+   "cands": [
+    "file:image-edit#edit",
+    "file:ocr#",
+    "file:qr#read",
+    "file:image-edit#convert",
+    "file:image-edit#bg",
+    "file:ascii#art",
+    "file:pdf#",
+    "file:base64#file",
+    "file:hash#"
+   ],
+   "pasted": 0,
+   "file:image-edit#edit": {
+    "path": "/image-edit/",
+    "seen": [
+     "다른 이미지"
+    ]
+   }
+  },
+  "csv": {
+   "info": "status.csv · 글 파일 · 3.3 KB",
+   "note": null,
+   "cands": [
+    "file:csv#"
+   ],
+   "pasted": 3258,
+   "file:csv#": {
+    "path": "/csv/",
+    "seen": [
+     "75행 × 3열",
+     "Switching Protocols"
+    ]
+   }
+  },
+  "svg": {
+   "info": "icon.svg · 그림 (SVG) · 129 B",
+   "note": null,
+   "cands": [
+    "file:image-edit#edit",
+    "text:xml#",
+    "file:image-edit#convert"
+   ],
+   "pasted": 129,
+   "file:image-edit#edit": {
+    "path": "/image-edit/",
+    "seen": [
+     "다른 이미지"
+    ]
+   }
+  },
+  "hprof": {
+   "info": "heap.hprof · Java 힙 덤프 (hprof) · 23 B",
+   "note": "hprof 힙 덤프는 브라우저에서 열기엔 너무 커서 읽지 않습니다. jmap -histo 출력이나 jcmd GC.class_histogram 을 붙여 넣으면 힙 히스토그램 분석으로 봅니다.",
+   "cands": [
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0
+  },
+  "ole-doc": {
+   "info": "old.doc · MS Office 97~2003 문서 (OLE) · 512 B",
+   "note": ".doc·.xls·.ppt (97~2003) 는 읽지 않습니다. DOCX·XLSX 로 저장하면 열 수 있습니다.",
+   "cands": [
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0
+  },
+  "empty": {
+   "info": "empty.txt · 글 파일 · 0 B",
+   "note": null,
+   "cands": [],
+   "pasted": 0
+  },
+  "epub": {
+   "info": "book.epub · 전자책 (EPUB) · 2.4 KB",
+   "note": null,
+   "cands": [
+    "file:epub#view",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:epub#view": {
+    "path": "/epub/?tab=view",
+    "seen": [
+     "둘째 문단"
+    ]
+   }
+  },
+  "dmp": {
+   "info": "crash.dmp · Windows 덤프 (minidump) · 4.8 KB",
+   "note": null,
+   "cands": [
+    "file:dmp#",
+    "file:hash#",
+    "file:base64#file"
+   ],
+   "pasted": 0,
+   "file:dmp#": {
+    "path": "/dmp/",
+    "seen": [
+     "crash.dmp",
+     "null 포인터 쓰기",
+     "demo.exe+0x1a2b3"
+    ]
+   }
+  }
+ },
+ "afterReload": false,
+ "storage": {
+  "session": [
+   "sveltekit:history-info",
+   "sveltekit:navigation-snapshot",
+   "sveltekit:snapshot"
+  ],
+  "local": [
+   "toolmini.reader.pos:urn:uuid:00000000-0000-4000-8000-000000000000|2436"
+  ]
+ },
+ "errors": []
+}

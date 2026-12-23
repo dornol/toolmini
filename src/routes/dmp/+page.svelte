@@ -3,7 +3,7 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import FindingList from '#lib/FindingList.svelte';
 	import { parsePdb } from '#lib/pdb.js';
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import { formatBytes } from '#lib/utils.js';
 	import * as D from '#lib/dmp.js';
 	import type { Dump, Report, KernelDump, Finding, Module } from '#lib/dmp.js';
@@ -61,6 +61,7 @@
 		threadStack = { id: t.id, frames: await D.walkStack(source, dump, t, t.id === dump.exception?.threadId ? dump.exception.ctx : undefined) };
 	}
 
+	onFileHandoff('dmp', (h) => open(h.file));
 	async function open(f: File) {
 		error = '';
 		dump = null;

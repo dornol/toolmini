@@ -1,0 +1,365 @@
+{
+ "inputs": {
+  "": null,
+  "  aa:bb:cc:dd:ee:ff  ": "aa:bb:cc:dd:ee:ff",
+  "0xaabbccddeeff": null,
+  "1:0:5e:0:0:fb": "01:00:5e:00:00:fb",
+  "AA-BB-CC-DD-EE-FF": "aa:bb:cc:dd:ee:ff",
+  "AABBCCDDEEFF": "aa:bb:cc:dd:ee:ff",
+  "a:b:c:d:e:f": "0a:0b:0c:0d:0e:0f",
+  "aa:bb-cc:dd:ee:ff": null,
+  "aa:bb:cc:dd:ee": null,
+  "aa:bb:cc:dd:ee:ff:00": null,
+  "aabb-ccdd-eeff": "aa:bb:cc:dd:ee:ff",
+  "aabb.ccdd": null,
+  "aabb.ccdd.eeff": "aa:bb:cc:dd:ee:ff",
+  "aabbcc-ddeeff": "aa:bb:cc:dd:ee:ff",
+  "aabbcc:ddeeff": "aa:bb:cc:dd:ee:ff",
+  "gg:bb:cc:dd:ee:ff": null
+ },
+ "macs": {
+  "00:00:00:00:00:01": {
+   "link_local": "fe80::200:ff:fe00:1",
+   "mac_bare": "000000000001",
+   "mac_cisco": "0000.0000.0001",
+   "mac_eui48": "00-00-00-00-00-01",
+   "mac_pgsql": "000000:000001",
+   "mac_unix": "0:0:0:0:0:1",
+   "mac_unix_expanded": "00:00:00:00:00:01",
+   "modified_eui64": "02-00-00-FF-FE-00-00-01",
+   "packed_first": 0,
+   "words": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "00:00:0c:07:ac:0a": {
+   "link_local": "fe80::200:cff:fe07:ac0a",
+   "mac_bare": "00000C07AC0A",
+   "mac_cisco": "0000.0c07.ac0a",
+   "mac_eui48": "00-00-0C-07-AC-0A",
+   "mac_pgsql": "00000c:07ac0a",
+   "mac_unix": "0:0:c:7:ac:a",
+   "mac_unix_expanded": "00:00:0c:07:ac:0a",
+   "modified_eui64": "02-00-0C-FF-FE-07-AC-0A",
+   "packed_first": 0,
+   "words": [
+    0,
+    0,
+    12,
+    7,
+    172,
+    10
+   ]
+  },
+  "00:00:5e:00:01:0a": {
+   "link_local": "fe80::200:5eff:fe00:10a",
+   "mac_bare": "00005E00010A",
+   "mac_cisco": "0000.5e00.010a",
+   "mac_eui48": "00-00-5E-00-01-0A",
+   "mac_pgsql": "00005e:00010a",
+   "mac_unix": "0:0:5e:0:1:a",
+   "mac_unix_expanded": "00:00:5e:00:01:0a",
+   "modified_eui64": "02-00-5E-FF-FE-00-01-0A",
+   "packed_first": 0,
+   "words": [
+    0,
+    0,
+    94,
+    0,
+    1,
+    10
+   ]
+  },
+  "00:1a:2b:3c:4d:5e": {
+   "link_local": "fe80::21a:2bff:fe3c:4d5e",
+   "mac_bare": "001A2B3C4D5E",
+   "mac_cisco": "001a.2b3c.4d5e",
+   "mac_eui48": "00-1A-2B-3C-4D-5E",
+   "mac_pgsql": "001a2b:3c4d5e",
+   "mac_unix": "0:1a:2b:3c:4d:5e",
+   "mac_unix_expanded": "00:1a:2b:3c:4d:5e",
+   "modified_eui64": "02-1A-2B-FF-FE-3C-4D-5E",
+   "packed_first": 0,
+   "words": [
+    0,
+    26,
+    43,
+    60,
+    77,
+    94
+   ]
+  },
+  "01:00:5e:00:00:fb": {
+   "link_local": "fe80::300:5eff:fe00:fb",
+   "mac_bare": "01005E0000FB",
+   "mac_cisco": "0100.5e00.00fb",
+   "mac_eui48": "01-00-5E-00-00-FB",
+   "mac_pgsql": "01005e:0000fb",
+   "mac_unix": "1:0:5e:0:0:fb",
+   "mac_unix_expanded": "01:00:5e:00:00:fb",
+   "modified_eui64": "03-00-5E-FF-FE-00-00-FB",
+   "packed_first": 1,
+   "words": [
+    1,
+    0,
+    94,
+    0,
+    0,
+    251
+   ]
+  },
+  "01:80:c2:00:00:0e": {
+   "link_local": "fe80::380:c2ff:fe00:e",
+   "mac_bare": "0180C200000E",
+   "mac_cisco": "0180.c200.000e",
+   "mac_eui48": "01-80-C2-00-00-0E",
+   "mac_pgsql": "0180c2:00000e",
+   "mac_unix": "1:80:c2:0:0:e",
+   "mac_unix_expanded": "01:80:c2:00:00:0e",
+   "modified_eui64": "03-80-C2-FF-FE-00-00-0E",
+   "packed_first": 1,
+   "words": [
+    1,
+    128,
+    194,
+    0,
+    0,
+    14
+   ]
+  },
+  "02:42:ac:11:00:02": {
+   "link_local": "fe80::42:acff:fe11:2",
+   "mac_bare": "0242AC110002",
+   "mac_cisco": "0242.ac11.0002",
+   "mac_eui48": "02-42-AC-11-00-02",
+   "mac_pgsql": "0242ac:110002",
+   "mac_unix": "2:42:ac:11:0:2",
+   "mac_unix_expanded": "02:42:ac:11:00:02",
+   "modified_eui64": "00-42-AC-FF-FE-11-00-02",
+   "packed_first": 2,
+   "words": [
+    2,
+    66,
+    172,
+    17,
+    0,
+    2
+   ]
+  },
+  "10:00:00:00:00:00": {
+   "link_local": "fe80::1200:ff:fe00:0",
+   "mac_bare": "100000000000",
+   "mac_cisco": "1000.0000.0000",
+   "mac_eui48": "10-00-00-00-00-00",
+   "mac_pgsql": "100000:000000",
+   "mac_unix": "10:0:0:0:0:0",
+   "mac_unix_expanded": "10:00:00:00:00:00",
+   "modified_eui64": "12-00-00-FF-FE-00-00-00",
+   "packed_first": 16,
+   "words": [
+    16,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "33:33:00:00:00:01": {
+   "link_local": "fe80::3133:ff:fe00:1",
+   "mac_bare": "333300000001",
+   "mac_cisco": "3333.0000.0001",
+   "mac_eui48": "33-33-00-00-00-01",
+   "mac_pgsql": "333300:000001",
+   "mac_unix": "33:33:0:0:0:1",
+   "mac_unix_expanded": "33:33:00:00:00:01",
+   "modified_eui64": "31-33-00-FF-FE-00-00-01",
+   "packed_first": 51,
+   "words": [
+    51,
+    51,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "3c:22:fb:12:34:56": {
+   "link_local": "fe80::3e22:fbff:fe12:3456",
+   "mac_bare": "3C22FB123456",
+   "mac_cisco": "3c22.fb12.3456",
+   "mac_eui48": "3C-22-FB-12-34-56",
+   "mac_pgsql": "3c22fb:123456",
+   "mac_unix": "3c:22:fb:12:34:56",
+   "mac_unix_expanded": "3c:22:fb:12:34:56",
+   "modified_eui64": "3E-22-FB-FF-FE-12-34-56",
+   "packed_first": 60,
+   "words": [
+    60,
+    34,
+    251,
+    18,
+    52,
+    86
+   ]
+  },
+  "70:b3:d5:12:34:56": {
+   "link_local": "fe80::72b3:d5ff:fe12:3456",
+   "mac_bare": "70B3D5123456",
+   "mac_cisco": "70b3.d512.3456",
+   "mac_eui48": "70-B3-D5-12-34-56",
+   "mac_pgsql": "70b3d5:123456",
+   "mac_unix": "70:b3:d5:12:34:56",
+   "mac_unix_expanded": "70:b3:d5:12:34:56",
+   "modified_eui64": "72-B3-D5-FF-FE-12-34-56",
+   "packed_first": 112,
+   "words": [
+    112,
+    179,
+    213,
+    18,
+    52,
+    86
+   ]
+  },
+  "88:36:6c:aa:bb:01": {
+   "link_local": "fe80::8a36:6cff:feaa:bb01",
+   "mac_bare": "88366CAABB01",
+   "mac_cisco": "8836.6caa.bb01",
+   "mac_eui48": "88-36-6C-AA-BB-01",
+   "mac_pgsql": "88366c:aabb01",
+   "mac_unix": "88:36:6c:aa:bb:1",
+   "mac_unix_expanded": "88:36:6c:aa:bb:01",
+   "modified_eui64": "8A-36-6C-FF-FE-AA-BB-01",
+   "packed_first": 136,
+   "words": [
+    136,
+    54,
+    108,
+    170,
+    187,
+    1
+   ]
+  },
+  "8c:1f:64:ab:cd:ef": {
+   "link_local": "fe80::8e1f:64ff:feab:cdef",
+   "mac_bare": "8C1F64ABCDEF",
+   "mac_cisco": "8c1f.64ab.cdef",
+   "mac_eui48": "8C-1F-64-AB-CD-EF",
+   "mac_pgsql": "8c1f64:abcdef",
+   "mac_unix": "8c:1f:64:ab:cd:ef",
+   "mac_unix_expanded": "8c:1f:64:ab:cd:ef",
+   "modified_eui64": "8E-1F-64-FF-FE-AB-CD-EF",
+   "packed_first": 140,
+   "words": [
+    140,
+    31,
+    100,
+    171,
+    205,
+    239
+   ]
+  },
+  "a4:83:e7:00:00:00": {
+   "link_local": "fe80::a683:e7ff:fe00:0",
+   "mac_bare": "A483E7000000",
+   "mac_cisco": "a483.e700.0000",
+   "mac_eui48": "A4-83-E7-00-00-00",
+   "mac_pgsql": "a483e7:000000",
+   "mac_unix": "a4:83:e7:0:0:0",
+   "mac_unix_expanded": "a4:83:e7:00:00:00",
+   "modified_eui64": "A6-83-E7-FF-FE-00-00-00",
+   "packed_first": 164,
+   "words": [
+    164,
+    131,
+    231,
+    0,
+    0,
+    0
+   ]
+  },
+  "ba:9f:4e:01:02:03": {
+   "link_local": "fe80::b89f:4eff:fe01:203",
+   "mac_bare": "BA9F4E010203",
+   "mac_cisco": "ba9f.4e01.0203",
+   "mac_eui48": "BA-9F-4E-01-02-03",
+   "mac_pgsql": "ba9f4e:010203",
+   "mac_unix": "ba:9f:4e:1:2:3",
+   "mac_unix_expanded": "ba:9f:4e:01:02:03",
+   "modified_eui64": "B8-9F-4E-FF-FE-01-02-03",
+   "packed_first": 186,
+   "words": [
+    186,
+    159,
+    78,
+    1,
+    2,
+    3
+   ]
+  },
+  "de:ad:be:ef:00:01": {
+   "link_local": "fe80::dcad:beff:feef:1",
+   "mac_bare": "DEADBEEF0001",
+   "mac_cisco": "dead.beef.0001",
+   "mac_eui48": "DE-AD-BE-EF-00-01",
+   "mac_pgsql": "deadbe:ef0001",
+   "mac_unix": "de:ad:be:ef:0:1",
+   "mac_unix_expanded": "de:ad:be:ef:00:01",
+   "modified_eui64": "DC-AD-BE-FF-FE-EF-00-01",
+   "packed_first": 222,
+   "words": [
+    222,
+    173,
+    190,
+    239,
+    0,
+    1
+   ]
+  },
+  "fe:ff:ff:ff:ff:ff": {
+   "link_local": "fe80::fcff:ffff:feff:ffff",
+   "mac_bare": "FEFFFFFFFFFF",
+   "mac_cisco": "feff.ffff.ffff",
+   "mac_eui48": "FE-FF-FF-FF-FF-FF",
+   "mac_pgsql": "feffff:ffffff",
+   "mac_unix": "fe:ff:ff:ff:ff:ff",
+   "mac_unix_expanded": "fe:ff:ff:ff:ff:ff",
+   "modified_eui64": "FC-FF-FF-FF-FE-FF-FF-FF",
+   "packed_first": 254,
+   "words": [
+    254,
+    255,
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "ff:ff:ff:ff:ff:ff": {
+   "link_local": "fe80::fdff:ffff:feff:ffff",
+   "mac_bare": "FFFFFFFFFFFF",
+   "mac_cisco": "ffff.ffff.ffff",
+   "mac_eui48": "FF-FF-FF-FF-FF-FF",
+   "mac_pgsql": "ffffff:ffffff",
+   "mac_unix": "ff:ff:ff:ff:ff:ff",
+   "mac_unix_expanded": "ff:ff:ff:ff:ff:ff",
+   "modified_eui64": "FD-FF-FF-FF-FE-FF-FF-FF",
+   "packed_first": 255,
+   "words": [
+    255,
+    255,
+    255,
+    255,
+    255,
+    255
+   ]
+  }
+ },
+ "version": "1.3.0"
+}

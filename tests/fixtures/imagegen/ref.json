@@ -1,0 +1,2302 @@
+{
+ "avatar-circle": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 128,
+   "ImageWidth": 128,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 128,
+   "interlace": "None",
+   "w": 128
+  },
+  "rsvg": {
+   "h": 128,
+   "w": 128
+  },
+  "xmllint": true
+ },
+ "avatar-rounded": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 128,
+   "ImageWidth": 128,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 128,
+   "interlace": "None",
+   "w": 128
+  },
+  "rsvg": {
+   "h": 128,
+   "w": 128
+  },
+  "xmllint": true
+ },
+ "avatar-square": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 128,
+   "ImageWidth": 128,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 128,
+   "interlace": "None",
+   "w": 128
+  },
+  "rsvg": {
+   "h": 128,
+   "w": 128
+  },
+  "xmllint": true
+ },
+ "bmp-alpha": {
+  "exiftool": {
+   "FileType": "BMP",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "BMP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "BMP3",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "exif-1-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 1
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 1,
+  "pixels": {
+   "mae": 2.59,
+   "max": 77,
+   "psnr": 31.19
+  },
+  "size": [
+   120,
+   80
+  ],
+  "upright": {
+   "mae": 2.59,
+   "max": 77,
+   "psnr": 31.19
+  }
+ },
+ "exif-1-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 1
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 1,
+  "pixels": "same",
+  "size": [
+   120,
+   80
+  ],
+  "upright": "same"
+ },
+ "exif-2-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 2
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 2,
+  "pixels": {
+   "mae": 2.68,
+   "max": 76,
+   "psnr": 31.05
+  },
+  "size": [
+   120,
+   80
+  ],
+  "upright": {
+   "mae": 2.68,
+   "max": 76,
+   "psnr": 31.05
+  }
+ },
+ "exif-2-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 2
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 2,
+  "pixels": "same",
+  "size": [
+   120,
+   80
+  ],
+  "upright": "same"
+ },
+ "exif-3-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 3
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 3,
+  "pixels": {
+   "mae": 2.66,
+   "max": 76,
+   "psnr": 31.09
+  },
+  "size": [
+   120,
+   80
+  ],
+  "upright": {
+   "mae": 2.66,
+   "max": 76,
+   "psnr": 31.09
+  }
+ },
+ "exif-3-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 3
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 3,
+  "pixels": "same",
+  "size": [
+   120,
+   80
+  ],
+  "upright": "same"
+ },
+ "exif-4-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 4
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 4,
+  "pixels": {
+   "mae": 2.59,
+   "max": 78,
+   "psnr": 31.13
+  },
+  "size": [
+   120,
+   80
+  ],
+  "upright": {
+   "mae": 2.59,
+   "max": 78,
+   "psnr": 31.13
+  }
+ },
+ "exif-4-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 80,
+   "ImageWidth": 120,
+   "Orientation": 4
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 80,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": 4,
+  "pixels": "same",
+  "size": [
+   120,
+   80
+  ],
+  "upright": "same"
+ },
+ "exif-5-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 5
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 5,
+  "pixels": {
+   "mae": 2.6,
+   "max": 78,
+   "psnr": 31.15
+  },
+  "size": [
+   80,
+   120
+  ],
+  "upright": {
+   "mae": 2.6,
+   "max": 78,
+   "psnr": 31.15
+  }
+ },
+ "exif-5-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 5
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 5,
+  "pixels": "same",
+  "size": [
+   80,
+   120
+  ],
+  "upright": "same"
+ },
+ "exif-6-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 6
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 6,
+  "pixels": {
+   "mae": 2.66,
+   "max": 81,
+   "psnr": 31.07
+  },
+  "size": [
+   80,
+   120
+  ],
+  "upright": {
+   "mae": 2.66,
+   "max": 81,
+   "psnr": 31.07
+  }
+ },
+ "exif-6-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 6
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 6,
+  "pixels": "same",
+  "size": [
+   80,
+   120
+  ],
+  "upright": "same"
+ },
+ "exif-7-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 7
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 7,
+  "pixels": {
+   "mae": 2.62,
+   "max": 81,
+   "psnr": 31.14
+  },
+  "size": [
+   80,
+   120
+  ],
+  "upright": {
+   "mae": 2.62,
+   "max": 81,
+   "psnr": 31.14
+  }
+ },
+ "exif-7-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 7
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 7,
+  "pixels": "same",
+  "size": [
+   80,
+   120
+  ],
+  "upright": "same"
+ },
+ "exif-8-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 8
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 8,
+  "pixels": {
+   "mae": 2.62,
+   "max": 78,
+   "psnr": 31.05
+  },
+  "size": [
+   80,
+   120
+  ],
+  "upright": {
+   "mae": 2.62,
+   "max": 78,
+   "psnr": 31.05
+  }
+ },
+ "exif-8-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 120,
+   "ImageWidth": 80,
+   "Orientation": 8
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 80
+  },
+  "mode": "RGB",
+  "orientation": 8,
+  "pixels": "same",
+  "size": [
+   80,
+   120
+  ],
+  "upright": "same"
+ },
+ "gif-dither": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 90,
+   "ImageWidth": 120,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 90,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": {
+   "mae": 13.06,
+   "max": 49,
+   "psnr": 23.08
+  },
+  "size": [
+   120,
+   90
+  ]
+ },
+ "gif-transparent": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 40,
+   "ImageWidth": 60,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 40,
+   "interlace": "None",
+   "w": 60
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   60,
+   40
+  ]
+ },
+ "ico": {
+  "exiftool": {
+   "FileType": "ICO",
+   "ImageHeight": 16,
+   "ImageWidth": 16,
+   "Orientation": null
+  },
+  "format": "ICO",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 3,
+   "h": 16,
+   "interlace": "None",
+   "w": 16
+  },
+  "mode": "RGBA",
+  "pixels": {
+   "16": "same",
+   "32": "same",
+   "48": "same"
+  },
+  "size": [
+   48,
+   48
+  ],
+  "sizes": [
+   [
+    16,
+    16
+   ],
+   [
+    32,
+    32
+   ],
+   [
+    48,
+    48
+   ]
+  ]
+ },
+ "identicon-alice": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 120,
+   "ImageWidth": 120,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 120
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   120,
+   120
+  ]
+ },
+ "identicon-alice-svg": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 120,
+   "ImageWidth": 120,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 120,
+   "interlace": "None",
+   "w": 120
+  },
+  "pixels": "same",
+  "rsvg": {
+   "h": 120,
+   "w": 120
+  },
+  "xmllint": true
+ },
+ "identicon-bob": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 64,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 64,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   64,
+   64
+  ]
+ },
+ "identicon-bob-svg": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 64,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 64,
+   "interlace": "None",
+   "w": 64
+  },
+  "pixels": "same",
+  "rsvg": {
+   "h": 64,
+   "w": 64
+  },
+  "xmllint": true
+ },
+ "identicon-toolmini": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 100,
+   "ImageWidth": 100,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 100,
+   "interlace": "None",
+   "w": 100
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   100,
+   100
+  ]
+ },
+ "identicon-toolmini-svg": {
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 100,
+   "ImageWidth": 100,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 100,
+   "interlace": "None",
+   "w": 100
+  },
+  "pixels": "same",
+  "rsvg": {
+   "h": 100,
+   "w": 100
+  },
+  "xmllint": true
+ },
+ "jpg-cmyk": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "CMYK",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "CMYK",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.13,
+   "max": 1,
+   "psnr": 56.94
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "jpg-gray": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "L",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.18,
+   "max": 1,
+   "psnr": 55.69
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "jpg-q100": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.34,
+   "max": 1,
+   "psnr": 52.81
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "jpg-q50-420": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 1.23,
+   "max": 5,
+   "psnr": 44.05
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "jpg-q90-444": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.52,
+   "max": 2,
+   "psnr": 50.31
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "odd-alpha": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 256,
+   "ImageWidth": 256,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 256,
+   "interlace": "None",
+   "w": 256
+  },
+  "mode": "RGBA",
+  "orientation": null,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "odd-animated": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 120,
+   "ImageWidth": 160,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 3,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 3,
+   "h": 120,
+   "interlace": "None",
+   "w": 160
+  },
+  "mode": "P",
+  "orientation": null,
+  "size": [
+   160,
+   120
+  ]
+ },
+ "odd-bomb": {
+  "error": "DecompressionBombError: Image size (400000000 pixels) exceeds limit of 178956970 pixels, could be decompression bomb DOS attack.",
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 20000,
+   "ImageWidth": 20000,
+   "Orientation": null
+  },
+  "magick": {
+   "error": "identify: cache resources exhausted `/w/files/odd-bomb.png' @ error/cache.c/OpenPixelCache/4075."
+  }
+ },
+ "odd-cmyk": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "CMYK",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "CMYK",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-double": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-empty": {
+  "error": "UnidentifiedImageError: cannot identify image file '/w/files/odd-empty.jpg'",
+  "exiftool": {
+   "FileType": null,
+   "ImageHeight": null,
+   "ImageWidth": null,
+   "Orientation": null
+  },
+  "magick": {
+   "error": "identify: insufficient image data in file `/w/files/odd-empty.jpg' @ error/jpeg.c/ReadOneJPEGImage/1125."
+  }
+ },
+ "odd-exif6": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 360,
+   "ImageWidth": 240,
+   "Orientation": 6
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 360,
+   "interlace": "None",
+   "w": 240
+  },
+  "mode": "RGB",
+  "orientation": 6,
+  "size": [
+   240,
+   360
+  ]
+ },
+ "odd-gray16": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 16,
+   "format": "PNG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "I;16",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-interlaced": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "PNG",
+   "w": 320
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-korean": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-mismatch": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-nfd": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-svg": {
+  "error": "UnidentifiedImageError: cannot identify image file '/w/files/odd-svg.svg'",
+  "exiftool": {
+   "FileType": "SVG",
+   "ImageHeight": 100,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 100,
+   "interlace": "None",
+   "w": 200
+  }
+ },
+ "odd-text": {
+  "error": "UnidentifiedImageError: cannot identify image file '/w/files/odd-text.png'",
+  "exiftool": {
+   "FileType": "TXT",
+   "ImageHeight": null,
+   "ImageWidth": null,
+   "Orientation": null
+  },
+  "magick": {
+   "error": "identify: improper image header `/w/files/odd-text.png' @ error/png.c/ReadPNGImage/3948."
+  }
+ },
+ "odd-truncated": {
+  "error": "OSError: image file is truncated (55 bytes not processed)",
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 240,
+   "interlace": "None",
+   "w": 320
+  },
+  "mode": "RGB",
+  "size": [
+   320,
+   240
+  ]
+ },
+ "odd-truncated-png": {
+  "error": "OSError: image file is truncated",
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 240,
+   "ImageWidth": 320,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "error": "identify: Expected 2539 bytes; found 1257 bytes `/w/files/odd-truncated-png.png' @ warning/png.c/MagickPNGWarningHandler/1527."
+  },
+  "mode": "RGB",
+  "size": [
+   320,
+   240
+  ]
+ },
+ "pat-blobs": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-checker": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-linear": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-noise": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-noise-webp": {
+  "exiftool": {
+   "FileType": "WEBP (lossless)",
+   "ImageHeight": 77,
+   "ImageWidth": 131,
+   "Orientation": null
+  },
+  "format": "WEBP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "WEBP",
+   "frames": 1,
+   "h": 77,
+   "interlace": "None",
+   "w": 131
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   131,
+   77
+  ]
+ },
+ "pat-radial": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-stripes": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "pat-tri-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 201,
+   "ImageWidth": 333,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 201,
+   "interlace": "None",
+   "w": 333
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 2.24,
+   "max": 25,
+   "psnr": 38.08
+  },
+  "size": [
+   333,
+   201
+  ]
+ },
+ "pat-triangles": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 150,
+   "ImageWidth": 200,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 150,
+   "interlace": "None",
+   "w": 200
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   200,
+   150
+  ]
+ },
+ "ph-bmp": {
+  "exiftool": {
+   "FileType": "BMP",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "BMP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "BMP3",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "ph-default": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 600,
+   "ImageWidth": 800,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 600,
+   "interlace": "None",
+   "w": 800
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   800,
+   600
+  ]
+ },
+ "ph-gif": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "ph-jpg": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 2.21,
+   "max": 20,
+   "psnr": 37.51
+  },
+  "size": [
+   97,
+   61
+  ]
+ },
+ "ph-png": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "ph-webp": {
+  "exiftool": {
+   "FileType": "WEBP (lossless)",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "WEBP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "WEBP",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-1x1": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 1,
+   "ImageWidth": 1,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 1,
+   "interlace": "None",
+   "w": 1
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   1,
+   1
+  ]
+ },
+ "png-gray": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "L",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-gray1": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 1,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "1",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-gray16": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 16,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "I;16",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-interlaced": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "PNG",
+   "w": 97
+  },
+  "mode": "RGBA",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-interlaced-gray1": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "Gray",
+   "depth": 1,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "PNG",
+   "w": 97
+  },
+  "mode": "1",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-rgb": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-rgb16": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 16,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-rgba": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGBA",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ },
+ "png-tiny-interlaced": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 7,
+   "ImageWidth": 13,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 7,
+   "interlace": "PNG",
+   "w": 13
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   13,
+   7
+  ]
+ },
+ "size-bmp-100000": {
+  "exiftool": {
+   "FileType": "BMP",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "BMP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "BMP3",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-gif-1048577": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": {
+   "mae": 12.02,
+   "max": 49,
+   "psnr": 23.48
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-gif-3000": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": {
+   "mae": 12.02,
+   "max": 49,
+   "psnr": 23.48
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-gif-7256": {
+  "exiftool": {
+   "FileType": "GIF",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "GIF",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "GIF",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "P",
+  "orientation": null,
+  "pixels": {
+   "mae": 12.02,
+   "max": 49,
+   "psnr": 23.48
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-jpeg-131075": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.84,
+   "max": 5,
+   "psnr": 46.87
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-jpeg-50000": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.84,
+   "max": 5,
+   "psnr": 46.87
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-jpeg-70539": {
+  "exiftool": {
+   "FileType": "JPEG",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "JPEG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "JPEG",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": {
+   "mae": 0.84,
+   "max": 5,
+   "psnr": 46.87
+  },
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-png-10000": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-png-1048577": {
+  "exiftool": {
+   "FileType": "PNG",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "PNG",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "PNG",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   64,
+   48
+  ]
+ },
+ "size-webp-20002": {
+  "exiftool": {
+   "FileType": "WEBP (lossless)",
+   "ImageHeight": 48,
+   "ImageWidth": 64,
+   "Orientation": null
+  },
+  "format": "WEBP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "WEBP",
+   "frames": 1,
+   "h": 48,
+   "interlace": "None",
+   "w": 64
+  },
+  "mode": "RGB",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   64,
+   48
+  ]
+ },
+ "webp-alpha": {
+  "exiftool": {
+   "FileType": "WEBP (lossless)",
+   "ImageHeight": 61,
+   "ImageWidth": 97,
+   "Orientation": null
+  },
+  "format": "WEBP",
+  "frames": 1,
+  "magick": {
+   "colorspace": "sRGB",
+   "depth": 8,
+   "format": "WEBP",
+   "frames": 1,
+   "h": 61,
+   "interlace": "None",
+   "w": 97
+  },
+  "mode": "RGBA",
+  "orientation": null,
+  "pixels": "same",
+  "size": [
+   97,
+   61
+  ]
+ }
+}

@@ -38,3 +38,29 @@ export function onHandoff(slug: string, apply: (h: Handoff) => void) {
 		if (h) apply(h);
 	});
 }
+
+// ── 파일 넘기기 ──
+// 홈에 끌어다 놓은 파일을 고른 도구로. 화면 안 이동(goto)이라 모듈 변수에 두면 그대로 이어진다 (sessionStorage 에는 파일을 못 담는다).
+// 새로 고치면 사라지고, 받는 쪽이 읽으면 바로 지운다.
+export type FileHandoff = { slug: string; file: File; target?: string };
+let pendingFile: (FileHandoff & { at: number }) | null = null;
+
+export function sendFileTo(slug: string, file: File, target?: string): void {
+	pendingFile = { slug, file, target, at: Date.now() };
+}
+
+export function takeFileHandoff(slug: string): FileHandoff | undefined {
+	const h = pendingFile;
+	if (!h || h.slug !== slug) return;
+	pendingFile = null;
+	if (Date.now() - h.at > TTL) return;
+	return { slug: h.slug, file: h.file, target: h.target };
+}
+
+/** onHandoff 와 같이 컴포넌트 초기화 중에 부른다 */
+export function onFileHandoff(slug: string, apply: (h: FileHandoff) => void) {
+	onMount(() => {
+		const h = takeFileHandoff(slug);
+		if (h) apply(h);
+	});
+}

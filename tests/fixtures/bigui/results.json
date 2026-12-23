@@ -29,5 +29,55 @@
   "result": "200000행 × 5열",
   "seconds": "<10",
   "errors": []
+ },
+ "chromium-textarea-20k-lines": {
+  "result": "빈 textarea 에 넣고 그리기만",
+  "seconds": "<10",
+  "errors": []
+ },
+ "xml-2mb": {
+  "result": "잘 짜인 XML · 요소 120001개 · 속성 40000개 · 깊이 4",
+  "seconds": "<10",
+  "errors": []
+ },
+ "xml-xpath-20k": {
+  "result": "2857개, 그린 항목 500",
+  "seconds": "<10",
+  "errors": []
+ },
+ "xml-depth-1001": {
+  "result": "1줄 3001칸: 요소 중첩이 너무 깊습니다 (1000단계 넘음 — libxml2 는 기본 256, XML_PARSE_HUGE 로 2048 에서 멈춤)",
+  "seconds": "<10",
+  "errors": []
+ },
+ "xml-depth-100k": {
+  "result": "1줄 3001칸: 요소 중첩이 너무 깊습니다 (1000단계 넘음 — libxml2 는 기본 256, XML_PARSE_HUGE 로 2048 에서 멈춤)",
+  "seconds": "<10",
+  "errors": []
+ },
+ "schema-unique-80k": {
+  "result": "오류 1개, 그린 줄 1",
+  "seconds": "<10",
+  "errors": []
+ },
+ "schema-80k-errors": {
+  "result": "오류 80000개, 그린 줄 500, 앞 500개만",
+  "seconds": "<10",
+  "errors": []
+ },
+ "schema-ref-depth-1000": {
+  "result": "$ref 를 250단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 도 300단계에서 RecursionError)",
+  "seconds": "<10",
+  "errors": []
+ },
+ "toml-25k-lines": {
+  "result": "출력 0.8MB",
+  "seconds": "<10",
+  "errors": []
+ },
+ "toml-depth-1001": {
+  "result": "1행: 배열·인라인 표 중첩이 너무 깊습니다 (1000단계 넘음) (1005칸)",
+  "seconds": "<10",
+  "errors": []
  }
 }

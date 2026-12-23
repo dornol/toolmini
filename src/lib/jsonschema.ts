@@ -108,7 +108,27 @@ function isMultiple(x: number, d: number): boolean {
 }
 
 // ── 검사 ──
-type Ctx = { root: Schema; anchors: Map<string, Schema>; notes: Set<string>; opts: ValidateOptions; draft7: boolean; depth: number };
+// active: 지금 따라가는 중인 ($ref 대상 → 그때의 값들). JSON 값에는 고리가 없어 같은 쌍이 다시 나오면 값은 그대로인데 스키마만 도는 것
+// (anyOf 등은 경로를 새로 세므로 경로가 아니라 값 자체로 본다. 원시값은 아래로 내려갈 곳이 없어 같은 값이 다시 나오면 역시 고리)
+type Ctx = { root: Schema; anchors: Map<string, Schema>; notes: Set<string>; opts: ValidateOptions; draft7: boolean; depth: number; active: Map<Schema, Set<unknown>> };
+/** 재귀 스키마로 따라 들어가는 $ref 단계 한도: 브라우저마다 다른 호출 스택을 넘기 전에 같은 자리에서 멈춘다
+ * (Node·Chromium 에서 anyOf 를 낀 재귀는 약 400단계에서 스택이 넘친다. Python jsonschema 4.26 은 300단계에 RecursionError) */
+export const MAX_REF_DEPTH = 250;
+
+/** uniqueItems 용: jsonEqual 이 같다고 보는 값은 같은 글 (객체 키 순서 무시) */
+function canonical(v: unknown): string {
+	if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+	if (isObj(v))
+		return (
+			'{' +
+			Object.keys(v)
+				.sort()
+				.map((k) => JSON.stringify(k) + ':' + canonical(v[k]))
+				.join(',') +
+			'}'
+		);
+	return JSON.stringify(v) ?? 'undefined';
+}
 
 function resolveRef(ref: string, ctx: Ctx): Schema {
 	if (!ref.startsWith('#')) {
@@ -140,16 +160,25 @@ function collectAnchors(s: unknown, m: Map<string, Schema>) {
 }
 
 function check(schema: Schema, inst: unknown, path: (string | number)[], sp: string, ctx: Ctx, out: SchemaError[]): void {
-	if (ctx.depth > 200) throw new Error('$ref 가 끝없이 돌고 있습니다 (스키마가 자기 자신을 가리킴)');
+	if (ctx.depth > MAX_REF_DEPTH) throw new Error(`$ref 를 ${MAX_REF_DEPTH}단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 도 300단계에서 RecursionError)`);
 	if (schema === true || schema === undefined) return;
 	if (schema === false) return void out.push({ path: ptr(path), schemaPath: sp, keyword: 'false', message: '스키마가 false 라 어떤 값도 받지 않습니다' });
 	const s = schema;
 	const err = (keyword: string, message: string, at = path) => out.push({ path: ptr(at), schemaPath: `${sp}/${keyword}`, keyword, message });
 	for (const k of Object.keys(s)) if (UNSUPPORTED.has(k)) ctx.notes.add(`${k} 는 지원하지 않아 건너뜁니다`);
 	if (typeof s.$ref === 'string') {
+		const target = resolveRef(s.$ref, ctx);
+		let seen = ctx.active.get(target as Schema);
+		if (seen?.has(inst)) throw new Error(`$ref 가 끝없이 돌고 있습니다 (${s.$ref} 가 값은 그대로인 채 자기 자신을 다시 가리킴)`);
+		if (!seen) ctx.active.set(target as Schema, (seen = new Set()));
+		seen.add(inst);
 		ctx.depth++;
-		check(resolveRef(s.$ref, ctx), inst, path, `${sp}/$ref`, ctx, out);
-		ctx.depth--;
+		try {
+			check(target, inst, path, `${sp}/$ref`, ctx, out);
+		} finally {
+			ctx.depth--;
+			seen.delete(inst);
+		}
 		// Draft-07 에서는 $ref 옆의 키워드를 무시한다
 		if (ctx.draft7) return;
 	}
@@ -189,13 +218,18 @@ function check(schema: Schema, inst: unknown, path: (string | number)[], sp: str
 	if (Array.isArray(inst)) {
 		if (typeof s.minItems === 'number' && inst.length < s.minItems) err('minItems', `항목이 ${s.minItems}개 이상이어야 합니다 (지금 ${inst.length})`);
 		if (typeof s.maxItems === 'number' && inst.length > s.maxItems) err('maxItems', `항목이 ${s.maxItems}개 이하여야 합니다 (지금 ${inst.length})`);
-		if (s.uniqueItems === true)
-			for (let i = 0; i < inst.length; i++)
-				for (let j = i + 1; j < inst.length; j++)
-					if (jsonEqual(inst[i], inst[j])) {
-						err('uniqueItems', `${i}번째와 ${j}번째 항목이 같습니다`);
-						i = j = inst.length;
-					}
+		// 짝마다 비교하면 제곱 시간 (8만 개에 76초): 정규화한 글로 한 번에. 알리는 짝은 예전과 같이 가장 앞의 i 와 그 다음 같은 j
+		if (s.uniqueItems === true) {
+			const first = new Map<string, number>();
+			let best: [number, number] | null = null;
+			for (let j = 0; j < inst.length; j++) {
+				const k = canonical(inst[j]);
+				const i = first.get(k);
+				if (i === undefined) first.set(k, j);
+				else if (!best || i < best[0]) best = [i, j];
+			}
+			if (best) err('uniqueItems', `${best[0]}번째와 ${best[1]}번째 항목이 같습니다`);
+		}
 		// 2020-12: prefixItems + items, Draft-07: items(배열) + additionalItems
 		const prefix = Array.isArray(s.prefixItems) ? (s.prefixItems as Schema[]) : Array.isArray(s.items) ? (s.items as Schema[]) : [];
 		const rest = Array.isArray(s.items) ? s.additionalItems : s.items;
@@ -265,9 +299,15 @@ export function validate(schema: Schema, instance: unknown, opts: ValidateOption
 	const anchors = new Map<string, Schema>();
 	collectAnchors(schema, anchors);
 	const draft7 = isObj(schema) && typeof schema.$schema === 'string' && /draft-0[4-7]/.test(schema.$schema);
-	const ctx: Ctx = { root: schema, anchors, notes: new Set(), opts, draft7, depth: 0 };
+	const ctx: Ctx = { root: schema, anchors, notes: new Set(), opts, draft7, depth: 0, active: new Map() };
 	const errors: SchemaError[] = [];
-	check(schema, instance, [], '#', ctx, errors);
+	try {
+		check(schema, instance, [], '#', ctx, errors);
+	} catch (e) {
+		// $ref 없이 깊은 값(items 만 1만 겹 등) — 호출 스택이 넘치면 알아볼 수 있는 말로
+		if (e instanceof RangeError) throw new Error('값이 너무 깊어 검사하다 호출 스택이 넘쳤습니다');
+		throw e;
+	}
 	const unknown = new Set<string>();
 	const walk = (s: unknown) => {
 		if (Array.isArray(s)) return s.forEach(walk);

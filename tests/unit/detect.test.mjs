@@ -434,3 +434,63 @@ t('감지가 보내는 탭(target)은 받는 페이지가 모두 가른다', () 
 	}
 	assert.deepEqual(bad, []);
 });
+
+t('보안 헤더: 응답 헤더·CSP 값만 → HTTP 보안 헤더 탭', () => {
+	const top = (s) => detect(s)[0];
+	const sample = fs.readFileSync(new URL('../fixtures/sechead/nginx-1.24.txt', import.meta.url), 'utf8').split('### /\n')[1].split('\n\n')[0];
+	assert.equal(`${top(sample).slug}#${top(sample).target}`, 'http#security');
+	assert.equal(top(sample).score, 84);
+	const spring = fs.readFileSync(new URL('../fixtures/sechead/boot4.plain.txt', import.meta.url), 'utf8').split('### https /\n')[1].split('\n\n')[0];
+	assert.equal(top(spring).target, 'security');
+	const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'";
+	assert.equal(`${top(csp).slug}#${top(csp).target}`, 'http#security');
+	assert.equal(top('x-frame-options: DENY').target, 'security');
+	// 글에 default-src 라는 말이 있을 뿐인 것은 아님
+	assert.ok(!detect('default-src 를 설정하세요.\n그리고 script-src 도\n다른 줄\n또 다른 줄').some((c) => c.target === 'security'));
+});
+
+t('HTML·SVG → 웹 자산 (SVG 줄이기·OG 미리보기·HTML → Markdown)', async () => {
+	const W = await import('../../src/lib/webasset.ts');
+	const { SVGS, HTMLS } = await import('../fixtures/webasset/cases.mjs');
+	const { PAGES } = await import('../fixtures/html2md/cases.mjs');
+	const top = (s) => `${detect(s)[0].slug}#${detect(s)[0].target}`;
+	assert.equal(top(W.SAMPLE_SVG), 'web#svg');
+	for (const [k, v] of Object.entries(SVGS)) if (v) assert.equal(top(v), 'web#svg', k);
+	assert.equal(top(W.SAMPLE_HTML), 'web#meta');
+	assert.equal(top(HTMLS.basic), 'web#meta');
+	assert.equal(top(HTMLS.noHead), 'web#meta');
+	assert.equal(top(HTMLS.equiv), 'web#meta');
+	assert.ok(detect(HTMLS.basic).some((c) => c.slug === 'web' && c.target === 'md'));
+	for (const k of ['mail', 'escape', 'nested', 'keep', 'links', 'docs']) assert.equal(top(PAGES[k].replace(/^<meta[^>]*>/, '')), 'web#md', k);
+	// XML 은 그대로 XML
+	assert.equal(detect('<?xml version="1.0"?><root><a>1</a></root>')[0].slug, 'xml');
+	assert.ok(!detect('<p>문단 하나</p>').some((c) => c.slug === 'xml' && c.score > 80));
+});
+
+t('.htpasswd → 패스워드 해시 .htpasswd 탭 (Apache htpasswd 가 만든 줄, 우리 줄)', () => {
+	const theirs = fs.readFileSync(new URL('../fixtures/htpasswd/theirs.htpasswd', import.meta.url), 'utf8');
+	assert.equal(`${detect(theirs)[0].slug}#${detect(theirs)[0].target}`, 'password-hash#htpasswd');
+	const one = theirs.split('\n')[0];
+	assert.equal(detect(one)[0].target, 'htpasswd');
+	assert.equal(detect('# users\nalice:$apr1$abcdefgh$0123456789012345678901\n')[0].target, 'htpasswd');
+	// 해시만 있으면 확인 탭, 그 밖의 a:b 줄은 아님
+	assert.equal(detect(one.slice(one.indexOf(':') + 1))[0].target, 'verify');
+	assert.ok(!detect('key:value\nother:thing').some((c) => c.target === 'htpasswd'));
+});
+
+t('MAC 주소 → IP 의 MAC 주소 탭 (하나·arp 목록)', async () => {
+	const { SAMPLE_ARP } = await import('../../src/lib/mac.ts');
+	for (const s of ['3c:22:fb:12:34:56', 'AA-BB-CC-DD-EE-FF', '0000.0c07.ac0a', 'aabb-ccdd-eeff']) assert.equal(`${detect(s)[0].slug}#${detect(s)[0].target}`, 'ip#mac', s);
+	assert.ok(detect(SAMPLE_ARP).some((c) => c.slug === 'ip' && c.target === 'mac'));
+	// IPv6·시각은 아님
+	assert.ok(!detect('2001:db8::1').some((c) => c.target === 'mac'));
+	assert.ok(!detect('12:34:56').some((c) => c.target === 'mac'));
+});
+
+t('이모지·MySQL Incorrect string value → 이모지 · 글자 정보', async () => {
+	const { SAMPLES } = await import('../fixtures/emoji/cases.mjs');
+	for (const s of SAMPLES.filter((x) => /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x) && !/[a-z한]/.test(x) && x !== '©')) assert.equal(detect(s)[0].slug, 'emoji', s);
+	assert.equal(detect("java.sql.SQLException: Incorrect string value: '\\xF0\\x9F\\x98\\x80' for column 'title' at row 1")[0].slug, 'emoji');
+	assert.ok(!detect('그냥 글 😀 이 섞인 문장입니다').some((c) => c.slug === 'emoji' && c.score > 80));
+	assert.ok(!detect('123').some((c) => c.slug === 'emoji'));
+});

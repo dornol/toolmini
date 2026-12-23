@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { maxOf } from '#lib/utils.js';
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import * as C from '#lib/csv.js';
@@ -25,6 +25,7 @@
 	let sort = $state<{ col: number; desc: boolean } | null>(null);
 	const LIMIT = 300;
 
+	onFileHandoff('csv', (h) => onfiles([h.file]));
 	async function onfiles(files: File[]) {
 		const f = files[0];
 		if (!f) return;

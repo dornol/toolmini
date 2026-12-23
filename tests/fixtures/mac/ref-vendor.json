@@ -1,0 +1,123 @@
+{
+ "count": 54895,
+ "vendors": {
+  "00:00:00:00:00:01": [
+   "XEROX CORPORATION",
+   "000000",
+   "MA-L"
+  ],
+  "00:0c:29:aa:bb:cc": [
+   "VMware, Inc.",
+   "000C29",
+   "MA-L"
+  ],
+  "00:15:5d:01:02:03": [
+   "Microsoft Corporation",
+   "00155D",
+   "MA-L"
+  ],
+  "00:1a:2b:3c:4d:5e": [
+   "Ayecom Technology Co., Ltd.",
+   "001A2B",
+   "MA-L"
+  ],
+  "00:1b:21:01:02:03": [
+   "Intel Corporate",
+   "001B21",
+   "MA-L"
+  ],
+  "00:50:56:01:02:03": [
+   "VMware, Inc.",
+   "005056",
+   "MA-L"
+  ],
+  "00:50:c2:00:00:00": [
+   "IEEE Registration Authority",
+   "0050C2",
+   "MA-L"
+  ],
+  "00:e0:4c:68:00:01": [
+   "REALTEK SEMICONDUCTOR CORP.",
+   "00E04C",
+   "MA-L"
+  ],
+  "02:42:ac:11:00:02": null,
+  "08:00:27:aa:bb:cc": [
+   "PCS Systemtechnik GmbH",
+   "080027",
+   "MA-L"
+  ],
+  "3c:22:fb:12:34:56": [
+   "Apple, Inc.",
+   "3C22FB",
+   "MA-L"
+  ],
+  "40:d8:55:12:34:56": [
+   "IEEE Registration Authority",
+   "40D855",
+   "MA-L"
+  ],
+  "52:54:00:12:34:56": null,
+  "70:b3:d5:12:34:56": [
+   "Amfitech ApS",
+   "70B3D5123",
+   "MA-S"
+  ],
+  "70:b3:d5:ff:ff:ff": [
+   "Private",
+   "70B3D5FFF",
+   "MA-S"
+  ],
+  "88:36:6c:aa:bb:01": [
+   "EFM Networks",
+   "88366C",
+   "MA-L"
+  ],
+  "8c:1f:64:00:00:00": [
+   "Suzhou Xingxiangyi Precision Manufacturing Co.,Ltd.",
+   "8C1F64000",
+   "MA-S"
+  ],
+  "8c:1f:64:ab:cd:ef": [
+   "IEEE Registration Authority",
+   "8C1F64",
+   "MA-L"
+  ],
+  "a4:83:e7:00:00:00": [
+   "Apple, Inc.",
+   "A483E7",
+   "MA-L"
+  ],
+  "b8:27:eb:01:02:03": [
+   "Raspberry Pi Foundation",
+   "B827EB",
+   "MA-L"
+  ],
+  "ba:9f:4e:01:02:03": null,
+  "c8:5c:e2:70:00:01": [
+   "SYNERGY SYSTEMS AND SOLUTIONS",
+   "C85CE27",
+   "MA-M"
+  ],
+  "c8:5c:e2:7f:ff:ff": [
+   "SYNERGY SYSTEMS AND SOLUTIONS",
+   "C85CE27",
+   "MA-M"
+  ],
+  "dc:a6:32:01:02:03": [
+   "Raspberry Pi Trading Ltd",
+   "DCA632",
+   "MA-L"
+  ],
+  "f8:ff:c2:01:02:03": [
+   "Apple, Inc.",
+   "F8FFC2",
+   "MA-L"
+  ],
+  "fc:ec:da:00:00:00": [
+   "Ubiquiti Inc",
+   "FCECDA",
+   "MA-L"
+  ]
+ }
+}

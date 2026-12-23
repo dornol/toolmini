@@ -614,12 +614,16 @@ async function keyboard(page) {
     order.push(f);
     if (!f.ring) noRing.add(f.name);
   }
-  // 라디오는 한 묶음에서 하나만 Tab 으로 닿고 나머지는 화살표로 옮긴다
+  // 라디오는 한 묶음에서 하나만 Tab 으로 닿고 나머지는 화살표로 옮긴다 (data-roving 묶음의 tabindex=-1 단추도 같게: /emoji 의 이모지 2천 개)
   const missed = await page.evaluate(() =>
     [...document.querySelectorAll("main [data-kb-idx]:not([data-kb-seen])")]
       .filter(
         (e) =>
           e.checkVisibility() &&
+          !(
+            e.getAttribute("tabindex") === "-1" &&
+            e.closest("[data-roving]")?.querySelector("[data-kb-seen]")
+          ) &&
           !(
             e.type === "radio" &&
             e.name &&

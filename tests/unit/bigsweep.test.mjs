@@ -66,3 +66,85 @@ it('실제 Chromium 에서 큰 입력: diff 2만 줄은 3000줄만 그리고 더
 	assert.equal(R['json-16mb'].result, 'ok');
 	assert.equal(R['csv-200k'].result, '200000행 × 5열');
 });
+
+it('JSON Schema uniqueItems: 8만 개도 금방 (예전 짝마다 비교는 2만 개 4.6초·8만 개 76초), 같다는 판정·알리는 짝은 그대로', async () => {
+	const S = await import('../../src/lib/jsonschema.ts');
+	const best = (f) => Math.max(1, Math.min(...[0, 1, 2].map(() => time(f)[1])));
+	const arr = (n) => Array.from({ length: n }, (_, i) => ({ id: i, t: ['a'], o: { y: 1, x: i } }));
+	const big = [...arr(80000), { o: { x: 7, y: 1 }, t: ['a'], id: 7 }];
+	const [r, ms] = time(() => S.validate({ uniqueItems: true }, big));
+	assert.deepEqual(r.errors.map((e) => e.message), ['7번째와 80000번째 항목이 같습니다']);
+	assert.ok(ms < 3000, `${ms}ms`);
+	const a4 = arr(20000);
+	const a16 = arr(80000);
+	const [s, l] = [best(() => S.validate({ uniqueItems: true }, a4)), best(() => S.validate({ uniqueItems: true }, a16))];
+	assert.ok(l / s < 9, `2만 ${s}ms → 8만 ${l}ms`);
+	// jsonEqual 과 같은 판정: 1 과 1.0 같음, true 와 1 다름, 0 과 -0 같음, 키 순서 무관, 배열 순서는 따짐. 짝은 가장 앞 i 와 그 다음 같은 j
+	const msg = (v) => S.validate({ uniqueItems: true }, v).errors.map((e) => e.message);
+	assert.deepEqual(msg([1, 1.0]), ['0번째와 1번째 항목이 같습니다']);
+	assert.deepEqual(msg([true, 1, '1', null, [1, 2], [2, 1], { a: 1, b: 2 }]), []);
+	assert.deepEqual(msg([0, -0]), ['0번째와 1번째 항목이 같습니다']);
+	assert.deepEqual(msg([{ a: 1, b: [null] }, { b: [null], a: 1 }]), ['0번째와 1번째 항목이 같습니다']);
+	assert.deepEqual(msg(['x', 'b', 'b', 'x']), ['0번째와 3번째 항목이 같습니다']);
+	for (const v of [[1, 2, 3], ['a', 'b', 'a'], [{ a: 1 }, { a: 2 }, { a: 1 }], [[1], [1, 1], [1]]]) {
+		const pairs = v.flatMap((x, i) => v.slice(i + 1).map((y, k) => [i, i + 1 + k, S.jsonEqual(x, y)]));
+		assert.equal(msg(v).length > 0, pairs.some((p) => p[2]), JSON.stringify(v));
+	}
+});
+
+it('JSON Schema $ref: 값이 깊은 재귀(200겹)는 검사하고, 스키마만 도는 고리는 바로, 너무 깊으면 호출 스택 전에 같은 말로 멈춤', async () => {
+	const S = await import('../../src/lib/jsonschema.ts');
+	const rec = { $ref: '#/$defs/n', $defs: { n: { anyOf: [{ type: 'integer' }, { type: 'array', items: { $ref: '#/$defs/n' } }] } } };
+	const nest = (d, leaf) => { let v = leaf; for (let i = 0; i < d; i++) v = [v]; return v; };
+	// 예전에는 $ref 200번이면 「끝없이 돈다」로 잘못 알렸다
+	assert.deepEqual(S.validate(rec, nest(240, 0)).errors, []);
+	assert.equal(S.validate(rec, nest(240, 'x')).errors.length, 1);
+	const tree = { $ref: '#/$defs/p', $defs: { p: { type: 'object', properties: { c: { $ref: '#/$defs/p' } } } } };
+	let o = {};
+	for (let i = 0; i < 240; i++) o = { c: o };
+	assert.deepEqual(S.validate(tree, o).errors, []);
+	assert.throws(() => S.validate(rec, nest(1000, 0)), /250단계 넘게/);
+	assert.throws(() => S.validate({ $ref: '#/$defs/a', $defs: { a: { $ref: '#/$defs/b' }, b: { $ref: '#/$defs/a' } } }, 1), /끝없이 돌고/);
+	assert.throws(() => S.validate({ $ref: '#/$defs/a', $defs: { a: { allOf: [{ $ref: '#/$defs/a' }] } } }, { x: [1] }), /끝없이 돌고/);
+	assert.throws(() => S.validate({ $ref: '#/$defs/a', $defs: { a: { anyOf: [{ $ref: '#/$defs/a' }] } } }, [1]), /끝없이 돌고/);
+	// 같은 원시값이 여러 자리에 있어도 고리가 아니다
+	assert.equal(S.validate({ items: { $ref: '#/$defs/n' }, $defs: { n: { anyOf: [{ const: 1 }, { type: 'array', items: { $ref: '#/$defs/n' } }] } } }, [1, [1, [1]], 1]).errors.length, 0);
+	// 뿌리를 가리키는 재귀로 2만 겹도 호출 스택 전에 멈춤
+	assert.throws(() => S.validate({ items: { $ref: '#' } }, nest(20000, 0)), /250단계 넘게/);
+});
+
+it('XML·TOML 깊은 중첩: 1000단계까지는 되고 넘으면 줄·칸이 있는 오류 (예전에는 5000겹에서 RangeError), libxml2 한도 256 을 넘으면 알림', async () => {
+	const X = await import('../../src/lib/xmldoc.ts');
+	const T = await import('../../src/lib/toml.ts');
+	const xml = (d) => '<a>'.repeat(d) + '</a>'.repeat(d);
+	assert.deepEqual(X.parseXml(xml(256)).notes, []);
+	assert.match(X.parseXml(xml(257)).notes.join(), /257단계.*256단계/);
+	const d1000 = X.parseXml(xml(1000));
+	assert.equal(d1000.stats.depth, 1000);
+	assert.ok(X.writeXml(d1000, { indent: '  ' }).length > 1000);
+	assert.ok(X.xmlToJson(xml(1000)).a);
+	for (const d of [1001, 100000]) {
+		const e = (() => { try { X.parseXml(xml(d)); } catch (e) { return e; } })();
+		assert.ok(e instanceof X.XmlError, String(e));
+		assert.equal(e.line, 1);
+		assert.equal(e.col, 3001);
+		assert.match(e.message, /1000단계 넘음/);
+	}
+	assert.equal(T.MAX_NEST, 1000);
+	assert.ok(T.parseToml('a = ' + '['.repeat(1000) + ']'.repeat(1000)).a);
+	assert.ok(T.parseToml('a = ' + '{b='.repeat(500) + '[1]' + '}'.repeat(500) + '\nb = [' + '['.repeat(999) + ']'.repeat(999) + ']').b);
+	for (const s of ['a = ' + '['.repeat(1001) + ']'.repeat(1001), 'a = ' + '{b='.repeat(100000) + '1' + '}'.repeat(100000), 'a = [' + '{b=['.repeat(501) + ']}'.repeat(501) + ']'])
+		assert.throws(() => T.parseToml(s), (e) => e instanceof T.TomlError && /1000단계 넘음/.test(e.message));
+});
+
+it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML·JSON Schema·TOML 도 10초 안, 페이지 오류 없음, 한도는 알아볼 수 있는 말로', () => {
+	const r = JSON.parse(fs.readFileSync('tests/fixtures/bigui/results.json', 'utf8'));
+	for (const [k, v] of Object.entries(r)) if (k !== 'browser') assert.ok(v.seconds === '<10' && !v.errors.length && !String(v.result).startsWith('timeout'), `${k}: ${JSON.stringify(v)}`);
+	assert.match(r['xml-2mb'].result, /요소 120001개/);
+	assert.equal(r['xml-xpath-20k'].result, '2857개, 그린 항목 500');
+	assert.match(r['xml-depth-100k'].result, /1000단계 넘음/);
+	assert.equal(r['schema-unique-80k'].result, '오류 1개, 그린 줄 1');
+	assert.equal(r['schema-80k-errors'].result, '오류 80000개, 그린 줄 500, 앞 500개만');
+	assert.match(r['schema-ref-depth-1000'].result, /250단계/);
+	assert.match(r['toml-depth-1001'].result, /1000단계 넘음/);
+});

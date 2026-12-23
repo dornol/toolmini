@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -39,6 +40,7 @@
 		};
 	});
 
+	onFileHandoff('ocr', (h) => load(h.file));
 	async function load(file: Blob) {
 		error = '';
 		result = null;

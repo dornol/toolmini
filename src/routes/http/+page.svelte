@@ -6,8 +6,18 @@
 	import type { CorsMessage } from '#lib/corsdiag.js';
 	import * as M from '#lib/mime.js';
 
-	type Tab = 'status' | 'headers' | 'cors' | 'mime';
+	type Tab = 'status' | 'headers' | 'cors' | 'mime' | 'security';
+	// 보안 헤더 탭은 누를 때 불러온다
+	let secText = $state('');
+	const SecurityHeaders = () => import('./SecurityHeaders.svelte');
 	let tab = $state<Tab>('status');
+	function setTab(t: Tab) {
+		tab = t;
+		const u = new URL(location.href);
+		if (t === 'status') u.searchParams.delete('tab');
+		else u.searchParams.set('tab', t);
+		history.replaceState(history.state, '', u);
+	}
 	// CORS 오류 문구·curl 출력 읽기 (corsdiag.ts 는 curl -v 분석기를 함께 불러와서 CORS 탭에서만 읽는다)
 	let CD = $state<typeof import('#lib/corsdiag.js') | null>(null);
 	$effect(() => {
@@ -36,9 +46,15 @@
 	}
 	onMount(() => {
 		const t = new URLSearchParams(location.search).get('tab');
-		if (t === 'cors' || t === 'headers' || t === 'mime') tab = t;
+		if (t === 'cors' || t === 'headers' || t === 'mime' || t === 'security') tab = t;
 	});
 	onHandoff('http', (h) => {
+		if (h.target === 'security') {
+			tab = 'security';
+			// CSP 값만 붙여 넣었으면 헤더 이름을 붙여 준다
+			secText = /^\s*[\w-]+\s*:/m.test(h.text) ? h.text : `Content-Security-Policy: ${h.text.trim()}`;
+			return;
+		}
 		if (h.target === 'mime') {
 			tab = 'mime';
 			mq = h.text.trim().replace(/^content-type\s*:\s*/i, '');
@@ -189,11 +205,11 @@
 </script>
 
 <h1 class="page-title">HTTP 상태 코드 · 헤더</h1>
-<p class="page-lead">상태 코드와 헤더의 뜻, Spring 상수와 어떤 예외가 그 코드가 되는지 찾고, CORS 오류가 왜 나는지 단계별로 짚어 Spring·nginx 설정을 만들어 줍니다. 브라우저 콘솔의 CORS 오류 문구나 curl 출력을 붙여 넣으면 값을 채워 줍니다. 판정은 Chromium 에서 32가지 응답으로 확인했습니다.</p>
+<p class="page-lead">상태 코드와 헤더의 뜻, Spring 상수와 어떤 예외가 그 코드가 되는지 찾고, CORS 오류가 왜 나는지 단계별로 짚어 Spring·nginx 설정을 만들어 줍니다. <strong>보안 헤더</strong> 탭은 응답 헤더의 CSP·HSTS·쿠키 속성 등을 점검합니다. 브라우저 콘솔의 CORS 오류 문구나 curl 출력을 붙여 넣으면 값을 채워 줍니다. 판정은 Chromium 에서 32가지 응답으로 확인했습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검'], ['mime', 'MIME 형식']] as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
+	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검'], ['security', '보안 헤더'], ['mime', 'MIME 형식']] as [k, l] (k)}
+		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => setTab(k as Tab)}>{l}</button>
 	{/each}
 </div>
 
@@ -277,6 +293,10 @@
 			</ul>
 		</div>
 	</section>
+{:else if tab === 'security'}
+	{#await SecurityHeaders() then m}
+		<m.default initial={secText} />
+	{/await}
 {:else if tab === 'mime'}
 	<section class="panel rounded-tl-none">
 		<div class="card-body gap-3">

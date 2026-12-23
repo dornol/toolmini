@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { bytesToBase64, toUrlSafe, formatBytes } from '#lib/utils.js';
@@ -38,6 +38,12 @@
 	let asDataUrl = $state(true);
 	let fileOut = $derived(fileInfo ? (asDataUrl ? `data:${fileInfo.type || 'application/octet-stream'};base64,${fileInfo.b64}` : fileInfo.b64) : '');
 
+	onFileHandoff('base64', (h) => {
+		if (h.target === 'gzip') {
+			zMode = 'inflate';
+			onZFiles([h.file]);
+		} else if (!h.target || h.target === 'file') onfiles([h.file]);
+	});
 	async function onfiles([f]: File[]) {
 		const b64 = bytesToBase64(new Uint8Array(await f.arrayBuffer()));
 		fileInfo = { name: f.name, size: f.size, type: f.type, b64 };

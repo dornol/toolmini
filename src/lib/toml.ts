@@ -103,7 +103,9 @@ const RE_TIME = new RegExp(`^${TIME}`);
 const RE_NUMBER = /^(?:0(?:x[0-9A-Fa-f](?:_?[0-9A-Fa-f])*|b[01](?:_?[01])*|o[0-7](?:_?[0-7])*)|[+-]?(?:0|[1-9](?:_?[0-9])*)((?:\.[0-9](?:_?[0-9])*)?(?:[eE][+-]?[0-9](?:_?[0-9])*)?))/;
 const I64_MIN = -(2n ** 63n), I64_MAX = 2n ** 63n - 1n;
 
+export const MAX_NEST = 1000;
 class Parser {
+	nest = 0;
 	pos = 0;
 	constructor(public src: string) {}
 	fail(msg: string, at = this.pos): never {
@@ -247,8 +249,15 @@ class Parser {
 		if (ch === "'") return this.startsWith("'''") ? this.multiLiteral() : this.literalString(false);
 		if (this.startsWith('true')) return (this.pos += 4), true;
 		if (this.startsWith('false')) return (this.pos += 5), false;
-		if (ch === '[') return this.array();
-		if (ch === '{') return this.inlineTable();
+		if (ch === '[' || ch === '{') {
+			// 호출 스택을 넘기 전에 (Python tomllib 은 1000겹 가까이에서 RecursionError)
+			if (++this.nest > MAX_NEST) this.fail(`배열·인라인 표 중첩이 너무 깊습니다 (${MAX_NEST}단계 넘음)`);
+			try {
+				return ch === '[' ? this.array() : this.inlineTable();
+			} finally {
+				this.nest--;
+			}
+		}
 		const rest = this.src.slice(this.pos, this.pos + 64);
 		const dm = RE_DATETIME.exec(rest);
 		if (dm) return this.datetime(dm);

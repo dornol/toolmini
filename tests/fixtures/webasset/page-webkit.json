@@ -1,0 +1,135 @@
+{
+ "browser": "webkit",
+ "md": {
+  "pasted": true,
+  "md": "# 배포 절차\n\n운영 서버는 **순서대로** 내립니다. 자세한 건 [배포 문서](https://example.com/docs/deploy?a=1&b=2 \"문서\")를 보세요.\n\n3. 트래픽을 뺀다\n4. 새 버전을 올린다\n   - 헬스 체크 `/actuator/health`\n   - 로그 확인\n5. 트래픽을 넣는다\n\n> 주의: 금요일 배포 금지\n\n```bash\nkubectl rollout restart deploy/api\nkubectl rollout status deploy/api\n```\n\n| 환경 | 노드 | 메모리 |\n| :-- | :-: | --: |\n| dev | 1 | 2Gi |\n| prod \\| main | 3 | 8Gi |\n\n- [x] 백업\n- [ ] 공지\n\n줄바꿈\\\n둘째 줄 · *기울임* · ~~취소~~ · ![그림 \\[1\\]](<https://example.com/a b.png>)\n\n***\n",
+  "note": "복사한 서식(text/html 1.2 KB)을 읽었습니다."
+ },
+ "svg": {
+  "out": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"grad1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:#2563eb;stop-opacity:1\"/><stop offset=\"1\" style=\"stop-color:#7c3aed;stop-opacity:1\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"14.222\" fill=\"url(#grad1)\"/><path d=\"M18 22 46 22 46 28 35.5 28 35.5 46 28.5 46 28.5 28 18 28Z\" fill=\"#fff\"/></svg>",
+  "info": "1.5 KB → 436 B (71% 줄임) · <sodipodi:namedview> · svg version · 쓰이지 않는 id ×7 · inkscape:* 속성 ×3 · sodipodi:* 속성 · xmlns:inkscape · xmlns:sodipodi · 기본값 속성 ×5 · 속성 없는 <g> 풀기 · 안 쓰는 xmlns:svg",
+  "saved": "<svg width=\"64\" height=\"64\" viewBox=\"0 0 64 64\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"grad1\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:#2563eb;stop-opacity:1\"/><stop offset=\"1\" style=\"stop-color:#7c3aed;stop-opacity:1\"/></linearGradient></defs><rect width=\"64\" height=\"64\" rx=\"14.222\" fill=\"url(#grad1)\"/><path d=\"M18 22 46 22 46 28 35.5 28 35.5 46 28.5 46 28.5 28 18 28Z\" fill=\"#fff\"/></svg>",
+  "name": "image.min.svg"
+ },
+ "datauri": {
+  "info": "a.png · image/png · 원래 42.6 KB → data URI 56.9 KB· 10KB 가 넘으면 따로 두고 캐시하는 편이 대개 낫습니다",
+  "last": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAADICAYAAABS39xVAACqT0lEQVR4AWP07YplYARCKGJgZASRIBqVDSQhYkAWRC2YACE0deh8sEoQBaXR+CB5qD6sYkAAYaPaAQIwe2AAwYU5BM5CALgAQgbMwlCICf7DFOFQ+x+7MEQcSRJZHSobwUPWg009XAzIQBdDUf8fwsOpBo9+VHOwiGFhYxODAUJ8EMAQwxJfGACrFPa4Qo1rCAM9/hHSSPIggJSe4DJoaQyqBSqGSMdwfUiGwexFMRPOxy8PlYWQhNyAVRxJD5CBIQZkYZMHAWQ2CBDigwA2MYzYxpYgYAAs95+BBeQsuEeADGQ2CIAoYgsnZHUQGpmPu6CC0ZhiCDfAAMxdIICkBAhQCzkwQLILBeDiYhiAAKDwwi2LG8D1QTXjNwdJEQigKUToBbKgav5D/YhiLkwOJAb0E5hGVgNiQMF/RkgxjK4GVECB1QIBxBxUNSCAjQ2iQQw4GwiwqQcBmJnIAKIH4macAGYwCkASxCqPmqZgAD3KIUoQgsha4KLo8iAAZMDcjsUaVIVAADMCJgzh4ylc0OQRDCQAdgPMFUAAdxMajSSO0AFkYQlCZGsw/YoAOJyDFcDFQYkXGSAkEGIwJtThLGBHQj0KczAokSM8BhWHBQbUsSA1IIBLD0wdnA8EyGpBAM6HK4aJgUUQYmACTKKJAxlQNgggy8EYUG2YAEkCQwkuPXBAUAEJABojSHGEbDxIGM6FKwX6HJsTgPJg9cBCCKYPq35osEHkkAo0IAMuDtWEag7UXCQnw+RAAM5GMh8E0NkQkyAA5jZk74MALC7RxVEBPCHgBmC3oCnApg3mYSSALISSRhGCcICeFkEAph9mP4IPASTLgzUh6YfzwSwoCaShDDgfSuBSBwJwMSgNAtjkEaZAADIbBND5IAARwxKTWM0HASAPJYEg+h4sIFeBxCCOg2QEKBPIRhQcIBaQCwaECidkdSCAk4+mFyqCUwwEIGyoOWASCKAMqEokCVRzMACmciBA10w7ACkgIJbAChEQQClkQABcEAGLKTT3YBQ0cDOQFCIXLkBhsDnY9MLl0dwBJGBi4IISRIMIIACzkWgQIIaNrg4E0PkwALUKbDcYwARwAbg8PDVAAJo+CBdIIomDmdg0odsJF8aUh5kBNx8EsOpH14QEsMjDeAjzUWxAylMQAFGHCANc6kAA3c0YciCAGlQ42TCAKYYWH+gAlBCRAVo8gNIhCAC7hEAuLABACJkNlgORMHEgADKgQkAauYCBKEDmA6XBAG4GlCBcUCF5DqIUCJD0gACyOAigyaHJIjGQAZqZOAAog2JXgxCFZVxkgC4G5iNHDAGLYYUJEgExA24WsjkwDkIOTAPlwDRMHAhxFVKwwgxIgRBEDEgg9KLSIIBaoEEAMWx0dSAAthsIwK6AcaAAjQtUAwUoEhAOXAhdExgAQwCLOKoYKJSAACqGbB6KDVjkUSxF8gZMCmoyhMSQh8liyoMBUB4ZwLh4zQAC7OogBJgCAhQaykGXAwEMNpIAshwMYBMDAXjahQE0v0EANHGBAFQa3CVELZTABAhBxJHZQICuBkIjEgE5XUWgdhACEkgBCHc/UgKDqYORaKGH0A0EaIEOVYAVoJgDBriCGQjwSGEFOCIGlslBAIONXBoAAbI8GCBFIqKwgPges7WF5AC0yEcBYDmoDqhejEIKuaADkjAt6GpBAOQ0qHIwgRAH6UQAZDkYwCYGByjxisUjWOMHEffYohrFLGzJBO4LKEBXA5WHi6EbgJ7ACMjDuDB3ofIxjUMWQFcD50MFwTQUwNhY1UIBRB+EAFNQgIsNAuh8EEAVg6UMTAAWRq6NgAieC4AIWGAhahN4wYPMBgLixrTAKoFqQTREDwhgmAEEEDEgAUFw+0AAXT8IIJgI80EAbg4UIMuBAZKdcIAiALUTQxwBMAoLUgGxmtFyMcReVM2wEg … (58,230자)"
+ },
+ "favPng": {
+  "name": "favicons.zip",
+  "entries": {
+   "favicon.ico": {
+    "length": 3573,
+    "sha256": "7957ce438903b61262d6b8b8a66547ca11f14d756271e743f4d321cd894dda46",
+    "head": "00000100030010100000010020001e020000360000002020"
+   },
+   "favicon-16x16.png": {
+    "length": 542,
+    "sha256": "607a3c0b075eeed5540677897cff037f16651d9141f735867f66b08cd256a8ed",
+    "head": "89504e470d0a1a0a0000000d494844520000001000000010"
+   },
+   "favicon-32x32.png": {
+    "length": 1172,
+    "sha256": "5638a08aab567ef533d19caa3fb179346e37658f20db6f72072c151235a0a66d",
+    "head": "89504e470d0a1a0a0000000d494844520000002000000020"
+   },
+   "apple-touch-icon.png": {
+    "length": 8510,
+    "sha256": "c106013b9b0804d237b8dfad43364b473373668ae8d9724d746f7353edb72c81",
+    "head": "89504e470d0a1a0a0000000d49484452000000b4000000b4"
+   },
+   "android-chrome-192x192.png": {
+    "length": 12738,
+    "sha256": "e763d3ba6e09071e68bc206dfe9ca6d9b51d68a8821a6e93a40d7c71d89a6761",
+    "head": "89504e470d0a1a0a0000000d49484452000000c0000000c0"
+   },
+   "android-chrome-512x512.png": {
+    "length": 48734,
+    "sha256": "8af0369fcccc1468fd54fc546eab38c5ad5b797c16c0d68c41d905a11a15f372",
+    "head": "89504e470d0a1a0a0000000d494844520000020000000200"
+   },
+   "maskable-512x512.png": {
+    "length": 35464,
+    "sha256": "80406af57e98d233b03ee4e949fedc454973bf7e525fe2cbd45e37bf69853ab2",
+    "head": "89504e470d0a1a0a0000000d494844520000020000000200"
+   },
+   "site.webmanifest": {
+    "length": 538,
+    "sha256": "680aea3ea14c8cbcf834f70c70d42d89d64dc84d767158fda29ad9c9b66696b8",
+    "head": "7b0a2020226e616d65223a2022eb82b420ec82acec9db4ed",
+    "text": "{\n  \"name\": \"내 사이트\",\n  \"short_name\": \"내 사이트\",\n  \"icons\": [\n    {\n      \"src\": \"/android-chrome-192x192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\"\n    },\n    {\n      \"src\": \"/android-chrome-512x512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\"\n    },\n    {\n      \"src\": \"/maskable-512x512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"maskable\"\n    }\n  ],\n  \"theme_color\": \"#ffffff\",\n  \"background_color\": \"#ffffff\",\n  \"display\": \"standalone\",\n  \"start_url\": \"/\"\n}\n"
+   }
+  },
+  "html": "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"48x48\">\n<link rel=\"icon\" href=\"/favicon-32x32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<meta name=\"theme-color\" content=\"#ffffff\">"
+ },
+ "favSvg": {
+  "name": "favicons.zip",
+  "entries": {
+   "favicon.ico": {
+    "length": 2231,
+    "sha256": "8d3624301fd3cfcf8a6b8ed63709a15f1ddbecda5bac36cede59b9027b4810de",
+    "head": "000001000300101000000100200055010000360000002020"
+   },
+   "favicon-16x16.png": {
+    "length": 341,
+    "sha256": "4ae623182f8df406ee48e98ad96294adf4e925d5359dd9ddc296c7a7cd4f8131",
+    "head": "89504e470d0a1a0a0000000d494844520000001000000010"
+   },
+   "favicon-32x32.png": {
+    "length": 650,
+    "sha256": "fa8007447012829cfc6881277366c37c0c73387c8b253501f90e7118b17f1b34",
+    "head": "89504e470d0a1a0a0000000d494844520000002000000020"
+   },
+   "apple-touch-icon.png": {
+    "length": 5066,
+    "sha256": "b18d408decd9a866e3d5901518507074ac6bbedf3bfbea826692e4620b30fdf8",
+    "head": "89504e470d0a1a0a0000000d49484452000000b4000000b4"
+   },
+   "android-chrome-192x192.png": {
+    "length": 5250,
+    "sha256": "2b65ed297737c59772fceba2912f94eb31120714cf6efa4fdbb9ba74970e89fd",
+    "head": "89504e470d0a1a0a0000000d49484452000000c0000000c0"
+   },
+   "android-chrome-512x512.png": {
+    "length": 25408,
+    "sha256": "6574e1609e3806c8e4ab3ac503dcad3ef3f696e90e12f6a8d4ccdcadc7333b96",
+    "head": "89504e470d0a1a0a0000000d494844520000020000000200"
+   },
+   "maskable-512x512.png": {
+    "length": 19746,
+    "sha256": "a12567827b0e03794fa080a2ff3eaae065dacffae395274f02c533c2ec5c416e",
+    "head": "89504e470d0a1a0a0000000d494844520000020000000200"
+   },
+   "icon.svg": {
+    "length": 1489,
+    "sha256": "7fb1f5448bd6e800018ceeeb6fc2957cb0a8ae2fbfedc9c0d772bb4d3e3f63c4",
+    "head": "3c3f786d6c2076657273696f6e3d22312e302220656e636f",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!-- Created with Inkscape (http://www.inkscape.org/) -->\n<svg\n   width=\"64\"\n   height=\"64\"\n   viewBox=\"0 0 64.000000 64.000000\"\n   version=\"1.1\"\n   id=\"svg5\"\n   inkscape:version=\"1.3 (0e150ed6c4, 2023-07-21)\"\n   sodipodi:docname=\"logo.svg\"\n   xmlns:inkscape=\"http://www.inkscape.org/namespaces/inkscape\"\n   xmlns:sodipodi=\"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd\"\n   xmlns=\"http://www.w3.org/2000/svg\"\n   xmlns:svg=\"http://www.w3.org/2000/svg\">\n  <sodipodi:namedview\n     id=\"namedview7\"\n     pagecolor=\"#ffffff\"\n     inkscape:zoom=\"8\" />\n  <defs\n     id=\"defs2\">\n    <linearGradient id=\"grad1\" x1=\"0.000000\" y1=\"0.000000\" x2=\"1.000000\" y2=\"1.000000\">\n      <stop offset=\"0.000000\" style=\"stop-color:#2563EB;stop-opacity:1\" id=\"stop1\" />\n      <stop offset=\"1.000000\" style=\"stop-color:#7C3AED;stop-opacity:1\" id=\"stop2\" />\n    </linearGradient>\n  </defs>\n  <g\n     inkscape:label=\"Layer 1\"\n     inkscape:groupmode=\"layer\"\n     id=\"layer1\">\n    <rect\n       x=\"0\"\n       y=\"0\"\n       width=\"64.000000\"\n       height=\"64.000000\"\n       rx=\"14.222222\"\n       fill=\"url(#grad1)\"\n       fill-opacity=\"1\"\n       stroke=\"none\"\n       id=\"rect1\" />\n    <path\n       d=\"M 18.000000,22.000000 L 46.000000,22.000000 L 46.000000,28.000000 L 35.500000,28.000000 L 35.500000,46.000000 L 28.500000,46.000000 L 28.500000,28.000000 L 18.000000,28.000000 Z\"\n       fill=\"#FFFFFF\"\n       stroke-width=\"1\"\n       id=\"path1\" />\n  </g>\n</svg>\n"
+   },
+   "site.webmanifest": {
+    "length": 538,
+    "sha256": "680aea3ea14c8cbcf834f70c70d42d89d64dc84d767158fda29ad9c9b66696b8",
+    "head": "7b0a2020226e616d65223a2022eb82b420ec82acec9db4ed",
+    "text": "{\n  \"name\": \"내 사이트\",\n  \"short_name\": \"내 사이트\",\n  \"icons\": [\n    {\n      \"src\": \"/android-chrome-192x192.png\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/png\"\n    },\n    {\n      \"src\": \"/android-chrome-512x512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\"\n    },\n    {\n      \"src\": \"/maskable-512x512.png\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/png\",\n      \"purpose\": \"maskable\"\n    }\n  ],\n  \"theme_color\": \"#ffffff\",\n  \"background_color\": \"#ffffff\",\n  \"display\": \"standalone\",\n  \"start_url\": \"/\"\n}\n"
+   }
+  },
+  "html": "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"48x48\">\n<link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<meta name=\"theme-color\" content=\"#ffffff\">"
+ },
+ "meta": {
+  "findings": [
+   "참고title — <title> 78자 — 검색 결과에서 60자 안팎에서 잘림",
+   "위험og:image — og:image 가 상대 주소 (/images/boot4-cover.png)→ OG 는 절대 주소여야 합니다: https://blog.example.com/images/boot4-cover.png",
+   "참고og:image:width — og:image:width·height 없음→ 처음 공유할 때 그림을 미리 받지 않은 곳은 크기를 몰라 그림 없이 그린다. 1200·630 처럼 적어 두면 바로 그림",
+   "참고og:image:alt — og:image:alt 없음 (그림 설명)",
+   "참고twitter:card — twitter:card 없음 — X 는 작은 카드(summary)로→ 큰 그림 카드는 <meta name=\"twitter:card\" content=\"summary_large_image\">",
+   "참고og:type — og:* 를 name 으로 (1개) — 페이스북·카카오는 읽지만 OG 명세는 property",
+   "주의og:url — <body> 안의 메타 1개 — <head> 앞부분만 읽는 수집기가 있음",
+   "참고canonical — <link rel=\"canonical\"> 없음",
+   "참고viewport — <meta name=\"viewport\"> 없음 — 모바일에서 축소된 데스크톱 화면",
+   "참고lang — <html lang> 없음"
+  ],
+  "snippet": "<title>toolmini 블로그 — Spring Boot 4 로 올리며 겪은 일 정리 (설정·의존성·테스트·배포까지) | toolmini 개발 블로그</title>\n<meta name=\"description\" content=\"Spring Boot 3.5 에서 4.2 로 올리면서 바뀐 설정 키, Jackson 3, 테스트 슬라이스, 배포 스크립트를 정리했습니다.\">\n<link rel=\"canonical\" href=\"https://blog.example.com/boot4\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:site_name\" content=\"blog.example.com\">\n<meta property=\"og:title\" content=\"Spring Boot 4 로 올리며 겪은 일\">\n<meta property=\"og:description\" content=\"Spring Boot 3.5 에서 4.2 로 올리면서 바뀐 설정 키, Jackson 3, 테스트 슬라이스, 배포 스크립트를 정리했습니다.\">\n<meta property=\"og:url\" content=\"https://blog.example.com/boot4\">\n<meta property=\"og:image\" content=\"https://blog.example.com/images/boot4-cover.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta property=\"og:image:alt\" content=\"그림 설명\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">",
+  "cards": "큰 그림 카드 (이 페이지) 그림: https://blog.example.com/images/boot4-cover.png blog.example.com Spring Boot 4 로 올리며 겪은 일 Spring Boot 3.5 에서 4.2 로 올리면서 바뀐 설정 키, Jackson 3, 테스트 슬라이스, 배포 스크립트를 정리했습니다. 작은 카드 그림 Spring Boot 4 로 올리며 겪은 일 Spring Boot 3.5 에서 4.2 로 올리면서 바뀐 설정 키, Jackson 3, 테스트 슬라이스, 배포 스크립트를 정리했습니다. blog.example.com 그림은 불러오지 않습니다 (바깥 주소로 요청하지 않음). 서비스마다 자르는 길이·모양은 조금씩 다릅니다."
+ },
+ "errors": []
+}

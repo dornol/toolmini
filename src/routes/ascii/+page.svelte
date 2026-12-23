@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as A from '#lib/ascii.js';
@@ -24,6 +25,10 @@
 	let imgError = $state('');
 	const artOut = $derived(img ? Art.imageToAscii(img.px, img.w, img.h, ao) : null);
 	const MAX_SIDE = 1600;
+	onFileHandoff('ascii', (h) => {
+		setTab('art');
+		loadImage(h.file, h.file.name);
+	});
 	async function loadImage(file: Blob, name: string) {
 		imgError = '';
 		try {

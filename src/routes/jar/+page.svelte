@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jar.js';
@@ -23,6 +23,7 @@
 	let sort = $state<'name' | 'size' | 'java'>('name');
 	let errText = $state('');
 
+	onFileHandoff('jar', (h) => open(h.file));
 	async function open(f: File) {
 		error = '';
 		report = null;

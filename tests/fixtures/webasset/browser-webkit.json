@@ -1,0 +1,408 @@
+{
+ "browser": "webkit",
+ "version": "27.2",
+ "svg": {
+  "inkscape": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 8895,
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "illustrator": {
+   "min": {
+    "max": 12,
+    "n": 0
+   },
+   "ink": 2856,
+   "uri": {
+    "max": 12,
+    "n": 0
+   },
+   "b64": {
+    "max": 12,
+    "n": 0
+   },
+   "css": 1
+  },
+  "inherit": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 5069,
+   "bad": {
+    "max": 178,
+    "n": 1296
+   },
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "refs": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 3592,
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "style": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 8640,
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "arcs": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 1194,
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "text": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 9216,
+   "bad": {
+    "max": 0,
+    "n": 0
+   },
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  },
+  "sketch": {
+   "min": {
+    "max": 0,
+    "n": 0
+   },
+   "ink": 848,
+   "uri": {
+    "max": 0,
+    "n": 0
+   },
+   "b64": {
+    "max": 0,
+    "n": 0
+   },
+   "css": 1
+  }
+ },
+ "fav": {
+  "favicon.ico": {
+   "w": 48,
+   "h": 48,
+   "alpha": 185034,
+   "mid": [
+    83,
+    182,
+    122,
+    255
+   ],
+   "corner": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "favicon-16x16.png": {
+   "w": 16,
+   "h": 16,
+   "alpha": 20557,
+   "mid": [
+    77,
+    180,
+    122,
+    255
+   ],
+   "corner": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "favicon-32x32.png": {
+   "w": 32,
+   "h": 32,
+   "alpha": 82241,
+   "mid": [
+    81,
+    181,
+    122,
+    255
+   ],
+   "corner": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "apple-touch-icon.png": {
+   "w": 180,
+   "h": 180,
+   "alpha": 8262000,
+   "mid": [
+    86,
+    183,
+    122,
+    255
+   ],
+   "corner": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "android-chrome-192x192.png": {
+   "w": 192,
+   "h": 192,
+   "alpha": 2960594,
+   "mid": [
+    86,
+    183,
+    122,
+    255
+   ],
+   "corner": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "android-chrome-512x512.png": {
+   "w": 512,
+   "h": 512,
+   "alpha": 21054303,
+   "mid": [
+    86,
+    183,
+    123,
+    255
+   ],
+   "corner": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "maskable-512x512.png": {
+   "w": 512,
+   "h": 512,
+   "alpha": 66846720,
+   "mid": [
+    86,
+    183,
+    123,
+    255
+   ],
+   "corner": [
+    255,
+    255,
+    255,
+    255
+   ]
+  }
+ },
+ "meta": {
+  "basic": {
+   "title": "제목 & 부제",
+   "titles": 1,
+   "lang": "ko",
+   "canonical": "/page",
+   "icons": [
+    "/favicon.ico",
+    "/apple.png"
+   ],
+   "base": "https://example.com/dir/",
+   "charset": "utf-8",
+   "jsonLd": 0,
+   "tags": [
+    {
+     "key": "description",
+     "value": "설명입니다",
+     "attr": "name",
+     "inBody": false
+    },
+    {
+     "key": "og:title",
+     "value": "OG \"제목\"",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "og:image",
+     "value": "https://example.com/a.png",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "og:image",
+     "value": "https://example.com/b.png",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "twitter:card",
+     "value": "summary_large_image",
+     "attr": "name",
+     "inBody": false
+    }
+   ]
+  },
+  "messy": {
+   "title": "여러 줄 제목",
+   "titles": 2,
+   "lang": "en",
+   "icons": [
+    "fav.png"
+   ],
+   "charset": "euc-kr",
+   "jsonLd": 1,
+   "tags": [
+    {
+     "key": "og:title",
+     "value": "따옴표없음",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "og:description",
+     "value": "작은따옴표 <b>",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "OG:Image",
+     "value": "/rel.png",
+     "attr": "name",
+     "inBody": false
+    },
+    {
+     "key": "og:url",
+     "value": "https://example.com/x",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "og:locale",
+     "value": "",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "twitter:title",
+     "value": "본문 속",
+     "attr": "name",
+     "inBody": true
+    }
+   ]
+  },
+  "noHead": {
+   "titles": 0,
+   "icons": [],
+   "jsonLd": 0,
+   "tags": [
+    {
+     "key": "og:title",
+     "value": "머리 없음",
+     "attr": "property",
+     "inBody": false
+    },
+    {
+     "key": "description",
+     "value": "문단 속",
+     "attr": "name",
+     "inBody": true
+    }
+   ]
+  },
+  "equiv": {
+   "titles": 0,
+   "icons": [],
+   "jsonLd": 0,
+   "tags": [
+    {
+     "key": "content-type",
+     "value": "text/html; charset=Shift_JIS",
+     "attr": "http-equiv",
+     "inBody": false
+    },
+    {
+     "key": "viewport",
+     "value": "width=device-width",
+     "attr": "name",
+     "inBody": false
+    },
+    {
+     "key": "robots",
+     "value": "noindex,nofollow",
+     "attr": "name",
+     "inBody": false
+    },
+    {
+     "key": "theme-color",
+     "value": "#0ea5e9",
+     "attr": "name",
+     "inBody": false
+    }
+   ]
+  }
+ }
+}

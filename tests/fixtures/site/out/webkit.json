@@ -9,7 +9,7 @@
     "external": [],
     "leaks": [],
     "filled": 2,
-    "clicked": 1
+    "clicked": 2
    },
    "mobile": {
     "over": 0,
@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "7b7cf79b74a6661d"
+     "hash": "a76c209547491ce3"
     }
    ]
   },
@@ -903,6 +903,43 @@
     }
    ]
   },
+  "/emoji": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 20
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "bbdadc2dc9718ee1"
+    },
+    {
+     "step": "초성 찾기와 피부색",
+     "hash": "473d626046c213de"
+    },
+    {
+     "step": "글자 분석",
+     "hash": "715f9021c59bdeca"
+    },
+    {
+     "step": "홈에서 넘긴 MySQL 오류",
+     "hash": "8cdae0c44322ba15"
+    }
+   ]
+  },
   "/epub": {
    "smoke": {
     "errors": [],
@@ -1002,11 +1039,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "cd20c96aa85358fa"
+     "hash": "2a5e3cda2089ff73"
     },
     {
      "step": "더미 글 개수",
-     "hash": "3f1d153e3767d1f7"
+     "hash": "c6c3f0c667a2d9f1"
     }
    ]
   },
@@ -1162,7 +1199,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 4
+    "clicked": 5
    },
    "mobile": {
     "over": 0,
@@ -1175,15 +1212,27 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "5df681e4b069acc3"
+     "hash": "c2607c9940b76459"
+    },
+    {
+     "step": "보안 헤더 · 예시",
+     "hash": "5f444edda6933d5a"
     },
     {
      "step": "MIME 형식 찾기",
-     "hash": "11d564ff8ab47605"
+     "hash": "d647cbc64707f7b5"
     },
     {
      "step": "홈에서 넘긴 Content-Type → MIME 탭",
-     "hash": "b78536f369204fbd"
+     "hash": "d90ff802dc272831"
+    },
+    {
+     "step": "보안 헤더 예시",
+     "hash": "5f444edda6933d5a"
+    },
+    {
+     "step": "홈에서 넘긴 CSP 값 → 보안 헤더 탭",
+     "hash": "ca8de91b6670e601"
     }
    ]
   },
@@ -1262,6 +1311,47 @@
     }
    ]
   },
+  "/image-gen": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 2,
+    "clicked": 27
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "bc92841af7c23450"
+    },
+    {
+     "step": "자리 표시 97×61 JPEG",
+     "hash": "0943e94b7a020afa"
+    },
+    {
+     "step": "무늬 삼각형 시드",
+     "hash": "f5d2b4cc095dadf3"
+    },
+    {
+     "step": "아바타",
+     "hash": "ca0c78d8bae057db"
+    },
+    {
+     "step": "업로드 한도 10KB",
+     "hash": "b87f7ff93baccb24"
+    }
+   ]
+  },
   "/ip": {
    "smoke": {
     "errors": [],
@@ -1283,19 +1373,31 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "3070bd621a82b2fb"
+     "hash": "78d2f852a7eb9b26"
+    },
+    {
+     "step": "MAC · 예시 (arp -a 와 스위치 표)",
+     "hash": "244e7af87e5563e6"
     },
     {
      "step": "IPv6 계산",
-     "hash": "12d6f1de122306dd"
+     "hash": "364415767394d180"
     },
     {
      "step": "IPv4 계산",
-     "hash": "84be534a613df04a"
+     "hash": "628081436b19bb0d"
     },
     {
      "step": "합치기",
-     "hash": "397ca10d04c9e3ce"
+     "hash": "25cb44cd97180335"
+    },
+    {
+     "step": "MAC 주소 목록 예시",
+     "hash": "a0a0c389c02036a7"
+    },
+    {
+     "step": "홈에서 넘긴 MAC",
+     "hash": "2cbaa2e4b462cb5b"
     }
    ]
   },
@@ -2028,7 +2130,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 2
+    "clicked": 11
    },
    "mobile": {
     "over": 0,
@@ -2041,11 +2143,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "17f3db6457d9b6ed"
+     "hash": "e5823290f156a2bf"
     },
     {
      "step": "bcrypt 확인 (시험용 해시: correct horse)",
-     "hash": "1dfb8b1ded8156dc"
+     "hash": "57bf9a374ec5781b"
+    },
+    {
+     "step": ".htpasswd 만들기",
+     "hash": "b845db5672885609"
+    },
+    {
+     "step": "홈에서 넘긴 .htpasswd",
+     "hash": "7c029a1e88dcb90b"
     }
    ]
   },
@@ -2877,7 +2987,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 25
+    "clicked": 22
    },
    "mobile": {
     "over": 0,
@@ -2890,15 +3000,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "b8766c8eff0e76d1"
+     "hash": "b557da73d59e7e88"
     },
     {
      "step": "UUIDv7 해석",
-     "hash": "35a808f306f2d1f9"
+     "hash": "67a43959d6e5f33c"
     },
     {
      "step": "ULID 해석",
-     "hash": "0052e6f0f2868544"
+     "hash": "31096ee17ff54c8a"
+    },
+    {
+     "step": "NanoID 숫자 알파벳 길이 8",
+     "hash": "abe6391bf371fb06"
     }
    ]
   },
@@ -2964,6 +3078,59 @@
     {
      "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
      "hash": "1120ec18ae538049"
+    }
+   ]
+  },
+  "/web": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 8
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "298a8a186cd86cf3"
+    },
+    {
+     "step": "HTML → Markdown · 예시",
+     "hash": "5feba4075826e878"
+    },
+    {
+     "step": "SVG 줄이기 · 예시",
+     "hash": "c7b3a22a42e2f932"
+    },
+    {
+     "step": "OG · 공유 미리보기 · 예시",
+     "hash": "51c3b7317344c55c"
+    },
+    {
+     "step": "HTML → Markdown 예시",
+     "hash": "5feba4075826e878"
+    },
+    {
+     "step": "SVG 줄이기 예시",
+     "hash": "c7b3a22a42e2f932"
+    },
+    {
+     "step": "OG 예시",
+     "hash": "51c3b7317344c55c"
+    },
+    {
+     "step": "홈에서 넘긴 HTML 조각",
+     "hash": "b9090d826079a1e3"
     }
    ]
   },

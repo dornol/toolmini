@@ -2,6 +2,7 @@
 	import { fileToBitmap } from '#lib/image-convert.js';
 	import { onMount, tick } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
+	import { onFileHandoff } from '#lib/handoff.js';
 	import ImageConvertPanel from '#lib/ImageConvertPanel.svelte';
 	import BgRemovePanel from '#lib/BgRemovePanel.svelte';
 	import { formatBytes } from '#lib/utils.js';
@@ -631,6 +632,14 @@
 	type Tab = 'edit' | 'convert' | 'bg';
 	let tab = $state<Tab>('edit');
 	let bgPanel = $state<ReturnType<typeof BgRemovePanel>>();
+	let convertPanel = $state<ReturnType<typeof ImageConvertPanel>>();
+	onFileHandoff('image-edit', async (h) => {
+		if (h.target === 'convert' || h.target === 'bg') setTab(h.target);
+		await tick();
+		if (h.target === 'convert') convertPanel?.add([h.file]);
+		else if (h.target === 'bg') bgPanel?.load(h.file, h.file.name);
+		else load(h.file, h.file.name);
+	});
 	onMount(() => {
 		const t = new URLSearchParams(location.search).get('tab');
 		if (t === 'convert' || t === 'bg') tab = t;
@@ -767,7 +776,7 @@
 
 <!-- 탭을 바꿔도 편집 중인 그림·변환 목록을 잃지 않도록 숨기기만 한다 -->
 <div class:hidden={tab !== 'convert'}>
-	<ImageConvertPanel onedit={(f) => editFrom(f, f.name)} />
+	<ImageConvertPanel bind:this={convertPanel} onedit={(f) => editFrom(f, f.name)} />
 </div>
 <div class:hidden={tab !== 'bg'}>
 	<BgRemovePanel bind:this={bgPanel} active={tab === 'bg'} onedit={editFrom} />

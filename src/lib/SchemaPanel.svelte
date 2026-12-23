@@ -76,12 +76,13 @@
 						<table class="table-sm table" id="schema-errors">
 							<thead><tr><th>위치</th><th>내용</th><th>스키마</th></tr></thead>
 							<tbody>
-								{#each result.r.errors as e, i (i)}
+								{#each result.r.errors.slice(0, 500) as e, i (i)}
 									<tr><td class="font-mono">{e.path || '(맨 바깥)'}</td><td>{e.message}</td><td class="text-base-content/60 font-mono text-xs">{e.schemaPath}</td></tr>
 								{/each}
 							</tbody>
 						</table>
 					</div>
+					{#if result.r.errors.length > 500}<p class="text-base-content/70 text-xs" id="schema-more">앞 500개만 보입니다.</p>{/if}
 				{/if}
 				{#each result.r.notes as n (n)}<p class="text-warning text-sm">{n}</p>{/each}
 			{/if}

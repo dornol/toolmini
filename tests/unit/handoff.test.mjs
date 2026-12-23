@@ -29,3 +29,27 @@ t('저장 실패·깨진 값', () => {
 	store.set('toolmini-handoff', '{broken');
 	assert.equal(takeHandoff('jwt'), undefined);
 });
+
+t('파일 넘기기: 받는 도구만, 한 번만, 5분 지나면 버림', async () => {
+	const { sendFileTo, takeFileHandoff } = await import('../../src/lib/handoff.ts');
+	const f = new File([new Uint8Array([1, 2, 3])], 'a.bin');
+	sendFileTo('pdf', f, 'x');
+	assert.equal(takeFileHandoff('hwp'), undefined);
+	const h = takeFileHandoff('pdf');
+	assert.equal(h.file, f);
+	assert.equal(h.target, 'x');
+	assert.equal(takeFileHandoff('pdf'), undefined);
+	const now = Date.now;
+	sendFileTo('pdf', f);
+	Date.now = () => now() + 6 * 60 * 1000;
+	try {
+		assert.equal(takeFileHandoff('pdf'), undefined);
+	} finally {
+		Date.now = now;
+	}
+	// 새로 보낸 것이 앞의 것을 덮는다
+	sendFileTo('pdf', f);
+	sendFileTo('jar', f);
+	assert.equal(takeFileHandoff('pdf'), undefined);
+	assert.equal(takeFileHandoff('jar').slug, 'jar');
+});

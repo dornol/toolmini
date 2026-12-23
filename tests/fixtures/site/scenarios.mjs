@@ -119,6 +119,8 @@ export const SCENARIOS = {
       label: "합치기",
       send: "10.0.0.0/25\n10.0.0.128/25\n192.168.1.7\n192.168.1.6/31\n2001:db8::/33\n2001:db8:8000::/33",
     },
+    { label: "MAC 주소 목록 예시", click: "MAC", after: ["예시 (arp -a 와 스위치 표)", "10개 만들기"] },
+    { label: "홈에서 넘긴 MAC", send: "3c:22:fb:12:34:56", target: "mac" },
   ],
   "/jwt": [
     { label: "토큰 풀기", send: JWT },
@@ -137,6 +139,8 @@ export const SCENARIOS = {
       fill: { "#vpw": "correct horse" },
       after: "검증",
     },
+    { label: ".htpasswd 만들기", click: ".htpasswd", fill: { "#ht-users": "alice s3cret-pw\nbob" }, after: "파일 만들기" },
+    { label: "홈에서 넘긴 .htpasswd", send: "alice:$apr1$abcdefgh$0123456789012345678901", target: "htpasswd" },
   ],
   // 양자내성 키는 순수 JS(noble) 라 같은 난수 씨앗이면 같은 키 (RSA·EC 는 WebCrypto 라 비교하지 않는다)
   "/keypair": [
@@ -223,6 +227,7 @@ export const SCENARIOS = {
   "/uuid": [
     { label: "UUIDv7 해석", send: "019cee6d-7b4e-7c4a-9f6b-1c2d3e4f5a6b" },
     { label: "ULID 해석", send: "01KKQ6TYTE7H5A9V2Q0R3S4T5V" },
+    { label: "NanoID 숫자 알파벳 길이 8", click: "NanoID", fill: { "#nano-size": "8", "#nano-alpha": "0123456789" }, after: "생성" },
   ],
   "/x509": [
     { label: "체인", send: fix("x509/chain.pem") },
@@ -270,6 +275,8 @@ export const SCENARIOS = {
   "/http": [
     { label: "MIME 형식 찾기", click: "MIME 형식", fill: { "#mime-q": "json" } },
     { label: "홈에서 넘긴 Content-Type → MIME 탭", send: "Content-Type: application/json;charset=UTF-8", target: "mime" },
+    { label: "보안 헤더 예시", click: "보안 헤더", after: "예시" },
+    { label: "홈에서 넘긴 CSP 값 → 보안 헤더 탭", send: "default-src 'self'; script-src 'self' 'unsafe-inline'", target: "security" },
   ],
   "/accesslog": [
     {
@@ -285,4 +292,21 @@ export const SCENARIOS = {
   ],
   "/version": [{ label: "npm 범위와 목록", send: "^1.2.0 || 2.x\n1.1.0\n1.2.3\n2.0.0-rc.1\n2.5.0" }],
   "/otp": [{ label: "HOTP URI (시각과 무관)", send: "otpauth://hotp/Example:alice@example.com?secret=JBSWY3DPEHPK3PXP&counter=5&issuer=Example" }],
+  "/image-gen": [
+    { label: "자리 표시 97×61 JPEG", fill: { "#ph-w": "97", "#ph-h": "61", "#ph-text": "Hi 한글" } },
+    { label: "무늬 삼각형 시드", click: "무늬 · 배경", fill: { "#pa-seed": "site", "#pa-w": "300", "#pa-h": "200" } },
+    { label: "아바타", click: "아바타", fill: { "#id-in": "bob", "#av-name": "Jane Doe" } },
+    { label: "업로드 한도 10KB", click: "업로드 시험 파일", fill: { "#up-limit": "300KB" }, after: "목록 보기" },
+  ],
+  "/emoji": [
+    { label: "초성 찾기와 피부색", fill: { "#emoji-q": "ㅇㅈ" }, after: "✋🏽" },
+    { label: "글자 분석", fill: { "#emoji-probe": "👨‍👩‍👧‍👦 한글 e\u0301" } },
+    { label: "홈에서 넘긴 MySQL 오류", send: "Incorrect string value: '\\xF0\\x9F\\x98\\x80' for column 'title' at row 1" },
+  ],
+  "/web": [
+    { label: "HTML → Markdown 예시", after: "예시" },
+    { label: "SVG 줄이기 예시", click: "SVG 줄이기", after: "예시" },
+    { label: "OG 예시", click: "OG · 공유 미리보기", after: "예시" },
+    { label: "홈에서 넘긴 HTML 조각", send: "<p><b>굵게</b> 와 <a href=\"https://example.com\">링크</a></p><ul><li>하나</li></ul>", target: "md" },
+  ],
 };

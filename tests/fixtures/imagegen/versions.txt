@@ -1,0 +1,6 @@
+Pillow 12.0.0
+Version: ImageMagick 7.1.1-43 Q16 aarch64 22550 https://imagemagick.org
+exiftool 13.25
+rsvg-convert version 2.60.0
+openjdk version "1.8.0_514"
+openjdk version "21.0.13.1" 2026-11-17 LTS

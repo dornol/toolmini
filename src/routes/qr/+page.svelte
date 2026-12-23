@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -217,6 +218,10 @@
 		return readerReady;
 	}
 
+	onFileHandoff('qr', (h) => {
+		tab = 'read';
+		readFile(h.file);
+	});
 	async function readFile(file: Blob) {
 		reading = true;
 		readError = '';

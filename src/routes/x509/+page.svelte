@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -39,6 +39,7 @@
 	let leaf = $derived(chain ? certs[chain.order[0]] : null);
 	let hostResult = $derived(leaf && host.trim() ? matchHost(leaf, host) : null);
 
+	onFileHandoff('x509', (h) => onFiles([h.file]));
 	async function onFiles(files: File[]) {
 		const f = files[0];
 		if (!f) return;

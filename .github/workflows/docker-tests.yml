@@ -59,5 +59,7 @@ jobs:
           tests/docker/xml.test.mjs tests/docker/listops.test.mjs tests/docker/compress.test.mjs tests/docker/basicauth.test.mjs
           tests/docker/jsonschema.test.mjs tests/docker/toml.test.mjs tests/docker/useragent.test.mjs tests/docker/otp.test.mjs
           tests/docker/radix.test.mjs tests/docker/md-html.test.mjs tests/docker/asciiart.test.mjs tests/docker/paste.test.mjs
+          tests/docker/imagegen.test.mjs tests/docker/filedrop.test.mjs
+          tests/docker/html2md.test.mjs tests/docker/webasset.test.mjs tests/docker/htpasswd.test.mjs tests/docker/nanoid.test.mjs tests/docker/mac.test.mjs
         env:
           DOCKER_TESTS: 1

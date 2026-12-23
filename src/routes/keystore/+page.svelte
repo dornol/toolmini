@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -46,6 +46,7 @@
 
 	const FORMAT_LABEL: Record<string, string> = { jks: 'JKS', jceks: 'JCEKS', pkcs12: 'PKCS12' };
 
+	onFileHandoff('keystore', (h) => onFiles([h.file]));
 	async function onFiles(files: File[]) {
 		const f = files[0];
 		openError = '';

@@ -3,7 +3,9 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { ALGOS, DEFAULT_PARAMS, hashPassword, verifyPassword, detect, type Algo, type Params } from '#lib/crypt.js';
 
-	let tab = $state<'hash' | 'verify'>('hash');
+	let tab = $state<'hash' | 'verify' | 'htpasswd'>('hash');
+	let htText = $state('');
+	const Htpasswd = () => import('./Htpasswd.svelte');
 
 	// ── 생성 ──
 	let algo = $state<Algo>('bcrypt');
@@ -81,6 +83,11 @@
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('password-hash', (h) => {
+		if (h.target === 'htpasswd') {
+			tab = 'htpasswd';
+			htText = h.text;
+			return;
+		}
 		tab = 'verify'; vHash = h.text.trim();
 	});
 </script>
@@ -91,6 +98,7 @@
 <div role="tablist" class="tabs tabs-lift">
 	<button role="tab" aria-selected={tab === 'hash'} class="tab" class:tab-active={tab === 'hash'} onclick={() => (tab = 'hash')}>해시 생성</button>
 	<button role="tab" aria-selected={tab === 'verify'} class="tab" class:tab-active={tab === 'verify'} onclick={() => (tab = 'verify')}>검증</button>
+	<button role="tab" aria-selected={tab === 'htpasswd'} class="tab" class:tab-active={tab === 'htpasswd'} onclick={() => (tab = 'htpasswd')}>.htpasswd</button>
 </div>
 
 {#if tab === 'hash'}
@@ -189,6 +197,8 @@
 			{/if}
 		</div>
 	</section>
+{:else if tab === 'htpasswd'}
+	{#await Htpasswd() then m}<m.default initial={htText} />{/await}
 {:else}
 	<section class="panel rounded-tl-none">
 		<div class="card-body">

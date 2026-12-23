@@ -1,0 +1,257 @@
+{
+ "which": "firefox",
+ "files": {
+  "phDefault": {
+   "name": "placeholder-800x600.png",
+   "length": 10626,
+   "sha256": "5acca91a96db4641e8ce436d8812ef39927f06f61f9e45e9a2fe992c8936fb21"
+  },
+  "phJpeg": {
+   "name": "placeholder-97x61.jpg",
+   "length": 2421,
+   "sha256": "3cc92cf588de2d89c3dc7bdd35f289544e1d0cd38253420ad021449061157810"
+  },
+  "pattern-linear": {
+   "name": "linear-fixture-200x150.png",
+   "length": 2421,
+   "sha256": "d523f8b75102aad278394faddbd9232c1ed1a85b1a13f4ec5a2a115dae55d94a"
+  },
+  "pattern-radial": {
+   "name": "radial-fixture-200x150.png",
+   "length": 22732,
+   "sha256": "43e04af5ead6f9029a57575070be332f7956435b313d2adaf5485146bc7c3333"
+  },
+  "pattern-noise": {
+   "name": "noise-fixture-200x150.png",
+   "length": 34113,
+   "sha256": "0bf7912e1efe9fe1fd03a093008f6270d910f974917b5770efe18fe4640e2872"
+  },
+  "pattern-blobs": {
+   "name": "blobs-fixture-200x150.png",
+   "length": 21299,
+   "sha256": "b5f49c1ff87397bac81bf1087ae32f850ff1abd4c3b1325c4d2de2fc8ede7a03"
+  },
+  "pattern-checker": {
+   "name": "checker-fixture-200x150.png",
+   "length": 910,
+   "sha256": "ac4c118a61b1a5d6fcf4b1285258a73ba9043b977d75876552f83df941a0672e"
+  },
+  "pattern-stripes": {
+   "name": "stripes-fixture-200x150.png",
+   "length": 1715,
+   "sha256": "76dba47605c79760a8031a88225f375b6317d3d03cf17cb2482049fb118b0592"
+  },
+  "pattern-triangles": {
+   "name": "triangles-fixture-200x150.png",
+   "length": 10074,
+   "sha256": "61513e31e5237d5a7bb6dc1d9a7030ca7f70123da6f367b53366bd7a1dfbc18e"
+  },
+  "triWebp": {
+   "name": "triangles-fixture-200x150.webp",
+   "length": 8224,
+   "sha256": "851229e84f2092c94c5baa19bf3769b1529ebac4dceda86d45a269f68c74b24d"
+  },
+  "identiconPng": {
+   "name": "identicon-120.png",
+   "length": 532,
+   "sha256": "48f4ac5e7dc10092cdcc18ef81fecb02792404008bde05908c0baf79bf9ff125"
+  },
+  "identiconSvg": {
+   "name": "identicon-120.svg",
+   "length": 940,
+   "sha256": "4bdb777db42423c71d38117f3cde2fc97c3dc5329f8354504273edb6fe3631f9"
+  },
+  "avatarSvg": {
+   "name": "avatar.svg",
+   "length": 371,
+   "sha256": "d3a0a3085aae0136a95465e0e35b25116ebe2054c4b1b5428e4b8cdf8b085842"
+  },
+  "under": {
+   "name": "exact-5242879.jpg",
+   "length": 5242879,
+   "sha256": "957cd66a717e0f23bb1a394da4f0cdf0ed96313e355c5cb163b980f8cb9cf40b"
+  },
+  "limit": {
+   "name": "exact-5242880.jpg",
+   "length": 5242880,
+   "sha256": "617afdfefcecb26704a6e98a4107fedba37da71d40d3615862dee455c604eb6e"
+  },
+  "over": {
+   "name": "exact-5242881.jpg",
+   "length": 5242881,
+   "sha256": "5ecfb7806de94df4b6c3eb8e4ed733c54f52f2a82b6e7a76c53464c8f2a95bbb"
+  },
+  "exifZip": {
+   "name": "exif-orientation-1-8.zip",
+   "entries": {
+    "orientation-1.jpg": {
+     "length": 7765,
+     "sha256": "61c3b1f1c94cf47f2e1075adb08444516d0f438418a45dee1e399423191ba22b"
+    },
+    "orientation-1.png": {
+     "length": 2494,
+     "sha256": "c919d5f1c93669cf192b1efee35fd257c1f8c3e4e6b25691fda3fc0a9b4a64ec"
+    },
+    "orientation-2.jpg": {
+     "length": 7960,
+     "sha256": "a9a5cf126580cbd3be05fbdfe0bc867876d3f9a32e6ec60ef130846786786198"
+    },
+    "orientation-2.png": {
+     "length": 2515,
+     "sha256": "6209a90adc7dd8259cdc1fd3d776c724487960b970550b31c190a6f9ac3525c4"
+    },
+    "orientation-3.jpg": {
+     "length": 7881,
+     "sha256": "7f3eff58e8afc0e5e92e691166a26a5950d33daf73ed5d7c25934824c9612429"
+    },
+    "orientation-3.png": {
+     "length": 2514,
+     "sha256": "8b347fe88fb62fae3aae24191c46b9eeceb2f58b01fceb15d66b98e2745960c8"
+    },
+    "orientation-4.jpg": {
+     "length": 7808,
+     "sha256": "0891c81035442eb501024cba2e6b650b55decf19f3d49f27165d238837fa5d25"
+    },
+    "orientation-4.png": {
+     "length": 2509,
+     "sha256": "65d42cb0cef61657fc0e97e2bfcd0b9f4e4e3632fbc2b809afd13c7f58a084e5"
+    },
+    "orientation-5.jpg": {
+     "length": 8208,
+     "sha256": "c317f39520c2ca2561415abbbc3bd7f114f7492faddc9fb88be56653abacd49a"
+    },
+    "orientation-5.png": {
+     "length": 2708,
+     "sha256": "b9cdf8aa9cb6cb58d6ede1d7fcd0bfc810f43a721cdcc78f6c3ef7778fef06ec"
+    },
+    "orientation-6.jpg": {
+     "length": 7944,
+     "sha256": "572204b183715fa986199b2fc0c21ce8ffdb03a80bb1f581347a9ca3df19c807"
+    },
+    "orientation-6.png": {
+     "length": 2691,
+     "sha256": "f5397360e46f1beb2132a5cf307cfdbc185022b66b4cbc6d1a1998050012db8b"
+    },
+    "orientation-7.jpg": {
+     "length": 7861,
+     "sha256": "4472abc9b4228335363baf162686b90d923689ce87cffba06941b0bdf235921f"
+    },
+    "orientation-7.png": {
+     "length": 2700,
+     "sha256": "b266813987396bc798aca5f024d9b10e02cfdd2c92af58924054604028b8fb62"
+    },
+    "orientation-8.jpg": {
+     "length": 8221,
+     "sha256": "dd406b0eecc75135b404460cf0d240555b0a03d1daf90939e69453badf6ea987"
+    },
+    "orientation-8.png": {
+     "length": 2706,
+     "sha256": "4412fa1229e3d8c53783b4ffa23dbc023837d1f26c2be95d94dc78bec9dd9031"
+    }
+   }
+  },
+  "oddZip": {
+   "name": "upload-test-files.zip",
+   "entries": {
+    "cmyk.jpg": {
+     "length": 17377,
+     "sha256": "642e861ea32d4d030777de8950b187e34c51812cfb49dce82ca521e99eed249c"
+    },
+    "gray-16bit.png": {
+     "length": 1746,
+     "sha256": "b3b60f55aa52321b99bfcc34cb68032f21f48e4c5f669ca8a134d23e7dc84360"
+    },
+    "interlaced.png": {
+     "length": 3719,
+     "sha256": "dc56cfc48f4ec0ece8695fb8bb49dcd684be7b796901e7e205533b8d23f71d9e"
+    },
+    "transparent.png": {
+     "length": 2335,
+     "sha256": "e084c15cdb15f75ab6809f62bf62b3517276f8e39238c05f5d142f5fa8859f84"
+    },
+    "animated.gif": {
+     "length": 3521,
+     "sha256": "689448d178eb0955ead361cd70ee172202fe1752819609465f8e02ce050ec4d8"
+    },
+    "exif-orientation-6.jpg": {
+     "length": 7944,
+     "sha256": "572204b183715fa986199b2fc0c21ce8ffdb03a80bb1f581347a9ca3df19c807"
+    },
+    "bomb-20000x20000.png": {
+     "length": 357566,
+     "sha256": "9a73c09c5c8d3347e79aaf801ae5e2566bd393043c0fc09dda34e516150f68ff"
+    },
+    "jpeg-named.png": {
+     "length": 6395,
+     "sha256": "2cf1986e4a33ab50bad8ad31bfe96e36d90601a759e66c3adebb946c119611d7"
+    },
+    "truncated.jpg": {
+     "length": 3197,
+     "sha256": "0d0e56c3896a12823a4b3a9adc9da3251ba08babf8b387c0690940097eec02c2"
+    },
+    "truncated.png": {
+     "length": 1298,
+     "sha256": "da339f5dee3ba23ed51c06e65788ef8d855759bfa866d8e8a23203c2320ada5d"
+    },
+    "empty.jpg": {
+     "length": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "not-an-image.png": {
+     "length": 21,
+     "sha256": "b2d9765207ea5c5c6f953990f7eaacbbd45584a4b81162a4562f50fbf78eda2d"
+    },
+    "script.svg": {
+     "length": 244,
+     "sha256": "1b3c99f2c936cf5b6bd1eef8c8f8e3e71216182a2e75776df78d572deaa4ed65"
+    },
+    "한글 파일 이름 (1).png": {
+     "length": 2596,
+     "sha256": "203325262e672c3d2aff10809ab801bb8fd56adf87e273e31b543b6dd3fa85b6"
+    },
+    "한글 파일 이름.png": {
+     "length": 2596,
+     "sha256": "203325262e672c3d2aff10809ab801bb8fd56adf87e273e31b543b6dd3fa85b6"
+    },
+    "photo.jsp.png": {
+     "length": 2596,
+     "sha256": "203325262e672c3d2aff10809ab801bb8fd56adf87e273e31b543b6dd3fa85b6"
+    }
+   }
+  }
+ },
+ "phInfo": "800×600 · 10,626 B (10.4 KiB)",
+ "phUnsupported": "글꼴에 없는 글자는 ? 로 그립니다: 한 글",
+ "avatarText": "민준",
+ "upBytes": "한도 5,242,880 B (5.00 MiB) · 이 형식으로 그림만 담으면 17,529 B (17.1 KiB)",
+ "upSet": [
+  "한도 − 1 5,242,879 B 받기",
+  "딱 한도 5,242,880 B 받기",
+  "한도 + 1 5,242,881 B 받기"
+ ],
+ "upConfig": "# Spring Boot (application.properties) — 1MB = 1,048,576 바이트\nspring.servlet.multipart.max-file-size=5MB\nspring.servlet.multipart.max-request-size=5MB   # 요청 전체 (여러 파일·multipart 경계 포함)\n\n# nginx — 요청 본문 전체에 걸린다 (넘으면 413)\nclient_max_body_size 5m;",
+ "upSmall": [
+  "한도 − 1 9,999 B PNG 는 그림만으로 174,644 바이트라 9,999 바이트로 만들 수 없습니다 (그림을 줄이거나 JPEG 로)",
+  "딱 한도 10,000 B PNG 는 그림만으로 174,644 바이트라 10,000 바이트로 만들 수 없습니다 (그림을 줄이거나 JPEG 로)",
+  "한도 + 1 10,001 B PNG 는 그림만으로 174,644 바이트라 10,001 바이트로 만들 수 없습니다 (그림을 줄이거나 JPEG 로)"
+ ],
+ "odd": [
+  "cmyk.jpg",
+  "gray-16bit.png",
+  "interlaced.png",
+  "transparent.png",
+  "animated.gif",
+  "exif-orientation-6.jpg",
+  "bomb-20000x20000.png",
+  "jpeg-named.png",
+  "truncated.jpg",
+  "truncated.png",
+  "empty.jpg",
+  "not-an-image.png",
+  "script.svg",
+  "한글 파일 이름 (1).png",
+  "한글 파일 이름.png",
+  "photo.jsp.png"
+ ],
+ "errors": []
+}

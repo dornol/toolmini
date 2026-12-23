@@ -4,7 +4,9 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as I from '#lib/ip.js';
 
-	type Tab = 'calc' | 'contains' | 'merge';
+	type Tab = 'calc' | 'contains' | 'merge' | 'mac';
+	let macText = $state('');
+	const MacPanel = () => import('./MacPanel.svelte');
 	let tab = $state<Tab>('calc');
 
 	// ── CIDR 계산 ──
@@ -108,23 +110,26 @@
 	let mergedTotal = $derived(merged.reduce((s, x) => s + (x.v === 4 ? I.size(x) : 0n), 0n));
 
 	onMount(() => {
+		if (new URLSearchParams(location.search).get('tab') === 'mac') tab = 'mac';
 		const q = new URLSearchParams(location.search).get('q');
 		if (q) input = q;
 	});
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('ip', (h) => {
+		if (h.target === 'mac') { tab = 'mac'; macText = h.text.trim(); return; }
 		if (h.text.trim().includes('\n')) { tab = 'merge'; mergeText = h.text.trim(); } else { tab = 'calc'; input = h.text.trim(); }
 	});
 </script>
 
 <h1 class="page-title">IP · CIDR 계산기</h1>
-<p class="page-lead">IPv4·IPv6 대역의 범위·넷마스크·주소 수를 계산하고, 서브넷을 나누고, 허용 목록에 IP가 들어가는지 확인합니다.</p>
+<p class="page-lead">IPv4·IPv6 대역의 범위·넷마스크·주소 수를 계산하고, 서브넷을 나누고, 허용 목록에 IP가 들어가는지 확인합니다. MAC 주소 표기 바꾸기·제조사 찾기도 합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	<button role="tab" aria-selected={tab === 'calc'} class="tab" class:tab-active={tab === 'calc'} onclick={() => (tab = 'calc')}>CIDR 계산</button>
 	<button role="tab" aria-selected={tab === 'contains'} class="tab" class:tab-active={tab === 'contains'} onclick={() => (tab = 'contains')}>포함 확인</button>
 	<button role="tab" aria-selected={tab === 'merge'} class="tab" class:tab-active={tab === 'merge'} onclick={() => (tab = 'merge')}>병합 · 범위 변환</button>
+	<button role="tab" aria-selected={tab === 'mac'} class="tab" class:tab-active={tab === 'mac'} onclick={() => (tab = 'mac')}>MAC</button>
 </div>
 
 {#if tab === 'calc'}
@@ -326,6 +331,8 @@
 			</p>
 		</div>
 	</section>
+{:else if tab === 'mac'}
+	{#await MacPanel() then m}<m.default initial={macText} />{/await}
 {:else}
 	<section class="panel rounded-tl-none">
 		<div class="card-body">

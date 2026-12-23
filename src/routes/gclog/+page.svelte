@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
 	import * as G from '#lib/gclog.js';
@@ -14,6 +14,7 @@
 	let loadError = $state('');
 	let loading = $state(false);
 
+	onFileHandoff('gclog', (h) => onFiles([h.file]));
 	async function onFiles(files: File[]) {
 		const f = files[0];
 		loadError = '';

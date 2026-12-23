@@ -1,0 +1,15 @@
+00:1a:2b:3c:4d:5e	fe80::21a:2bff:fe3c:4d5e
+88:36:6c:aa:bb:01	fe80::8a36:6cff:feaa:bb01
+3c:22:fb:12:34:56	fe80::3e22:fbff:fe12:3456
+ba:9f:4e:01:02:03	fe80::b89f:4eff:fe01:203
+02:42:ac:11:00:02	fe80::42:acff:fe11:2
+fe:ff:ff:ff:ff:ff	fe80::fcff:ffff:feff:ffff
+00:00:5e:00:01:0a	fe80::200:5eff:fe00:10a
+00:00:0c:07:ac:0a	fe80::200:cff:fe07:ac0a
+70:b3:d5:12:34:56	fe80::72b3:d5ff:fe12:3456
+8c:1f:64:ab:cd:ef	fe80::8e1f:64ff:feab:cdef
+00:00:00:00:00:01	fe80::200:ff:fe00:1
+a4:83:e7:00:00:00	fe80::a683:e7ff:fe00:0
+de:ad:be:ef:00:01	fe80::dcad:beff:feef:1
+10:00:00:00:00:00	fe80::1200:ff:fe00:0
+# kernel 7.0.14-linuxkit

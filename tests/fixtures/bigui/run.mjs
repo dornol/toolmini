@@ -1,5 +1,5 @@
 // 빌드한 사이트를 Chromium 에서 열어 큰 입력을 넣고 결과가 나올 때까지의 시간과 페이지 오류를 잰다 → results.json
-// (diff: 2만 줄 뒤집기·4줄마다 바뀜, json: 1000·1001겹 중첩과 16MB, csv: 20만 행)
+// (diff: 2만 줄 뒤집기·4줄마다 바뀜, json: 1000·1001겹 중첩과 16MB, csv: 20만 행, xml: 2MB·XPath·1001겹, JSON Schema: uniqueItems 8만·오류 8만·재귀 1000겹, toml: 2.5만 줄·1001겹)
 // node run.mjs <빌드 폴더> <출력 json>
 import fs from 'node:fs';
 import http from 'node:http';
@@ -70,6 +70,32 @@ await run('csv-200k', '/csv', async (p) => {
 	for (let i = 0; i < 200000; i++) rows.push(`${String(i).padStart(9, '0')},${i}.${i % 100},이름${i},${String(i % 1000).padStart(6, '0')},${1012345678 + i}`);
 	await p.locator('input[type=file]').first().setInputFiles({ name: 'big.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) });
 }, async (page, timeout) => { await page.getByText(/200000행 ×/).waitFor({ timeout }); return (await page.getByText(/200000행 ×/).innerText()).trim(); });
+// 줄이 아주 많은 글은 Chromium 의 textarea 레이아웃이 느리다 (빈 페이지 textarea 하나에 4만 줄 5~7초, Firefox·WebKit 은 0.1초 — 앱과 무관): 그 기준을 같이 재고, 큰 글은 2만 줄(2MB)로
+// XML: 2MB(2만 항목) 정렬, 1001겹 중첩은 오류(호출 스택이 아니라 1000단계 한도), XPath 로 8만 개 고르기
+const xml20k = '<?xml version="1.0"?><root>' + Array.from({ length: 20000 }, (_, i) => `<item id="${i}" type="t${i % 7}"><name>이름 ${i} &amp; x</name><tags><t>a</t><t>b</t></tags><v>${i * 1.5}</v></item>`).join('\n') + '</root>';
+const text = async (page, sel, timeout) => { await page.locator(sel).first().waitFor({ timeout }); return (await page.locator(sel).first().innerText()).split('\n')[0].trim(); };
+await run('chromium-textarea-20k-lines', '/xml', async (p) => { await p.evaluate((v) => { const e = document.createElement('textarea'); document.body.append(e); e.value = v; e.offsetHeight; }, xml20k); }, async () => '빈 textarea 에 넣고 그리기만');
+await run('xml-2mb', '/xml', async (p) => { await put(p, '#xml-in', xml20k); }, async (page, timeout) => { const st = await text(page, '#xml-stats', timeout); await page.waitForFunction(() => (document.querySelector('#xml-out')?.textContent?.length ?? 0) > 2e6, null, { timeout }); return st; });
+await run('xml-xpath-20k', '/xml?tab=xpath', async (p) => { await put(p, '#xml-in', xml20k); await put(p, '#xpath-expr', '//item[@type="t3"]/name'); }, async (page, timeout) => `${await text(page, '#xpath-count', timeout)}, 그린 항목 ${await page.locator('#xpath-items li').count()}`);
+await run('xml-depth-1001', '/xml', async (p) => { await put(p, '#xml-in', '<a>'.repeat(1001) + '</a>'.repeat(1001)); }, (page, timeout) => text(page, '#xml-error', timeout));
+await run('xml-depth-100k', '/xml', async (p) => { await put(p, '#xml-in', '<a>'.repeat(100000) + '</a>'.repeat(100000)); }, (page, timeout) => text(page, '#xml-error', timeout));
+// JSON Schema: 8만 항목 uniqueItems (예전 짝마다 비교로 76초), 항목마다 틀린 8만 개 오류 표, 재귀 스키마로 1000겹
+const items80k = Array.from({ length: 80000 }, (_, i) => ({ id: i, name: `n${i}`, tags: ['a', 'b'], o: { y: 1, x: i } }));
+const schemaRun = (name, value, schema) => run(name, '/json', async (p) => { await put(p, '#json-input', JSON.stringify(value)); await p.locator('#tab-schema').click(); await p.getByRole('button', { name: '스키마로 검사', exact: true }).click(); await put(p, '#schema-in', JSON.stringify(schema)); }, async (page, timeout) => {
+	await page.locator('#schema-valid, #schema-count, #schema-error').first().waitFor({ timeout });
+	const r = await text(page, '#schema-valid, #schema-count, #schema-error', timeout);
+	return `${r}${await page.locator('#schema-errors tbody tr').count() ? `, 그린 줄 ${await page.locator('#schema-errors tbody tr').count()}` : ''}${await page.locator('#schema-more').count() ? ', 앞 500개만' : ''}`;
+});
+await schemaRun('schema-unique-80k', [...items80k, { o: { x: 7, y: 1 }, tags: ['a', 'b'], name: 'n7', id: 7 }], { type: 'array', uniqueItems: true, items: { type: 'object', required: ['id'] } });
+await schemaRun('schema-80k-errors', items80k, { type: 'array', items: { properties: { id: { type: 'string' } } } });
+let nest = 0;
+for (let i = 0; i < 1000; i++) nest = [nest];
+await schemaRun('schema-ref-depth-1000', nest, { $ref: '#/$defs/n', $defs: { n: { anyOf: [{ type: 'integer' }, { type: 'array', items: { $ref: '#/$defs/n' } }] } } });
+// TOML: [[server]] 5천 개(2.5만 줄 0.5MB — 줄이 짧아 줄 수로 맞춤)를 JSON 으로, 1001겹 배열은 오류
+const toml5k = Array.from({ length: 5000 }, (_, i) => `[[server]]\nname = "s${i}"\nport = ${8000 + (i % 1000)}\ntags = ["a", "b"]\nmeta = { x = ${i}, y = "z" }\n`).join('\n');
+const tomlRun = (name, src, done) => run(name, '/yaml', async (p) => { await p.locator('#in-fmt').selectOption('toml'); await p.getByRole('button', { name: 'JSON', exact: true }).click().catch(() => {}); await put(p, '#cfg-input', src); }, done);
+await tomlRun('toml-25k-lines', toml5k, async (page, timeout) => { await page.waitForFunction(() => (document.querySelector('#cfg-output')?.textContent ?? '').includes('s4999'), null, { timeout }); return `출력 ${Math.round((await page.evaluate(() => document.querySelector('#cfg-output').textContent.length)) / 1e5) / 10}MB`; });
+await tomlRun('toml-depth-1001', 'a = ' + '['.repeat(1001) + ']'.repeat(1001), (page, timeout) => text(page, '#cfg-error', timeout));
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
 await browser.close();
 server.close();

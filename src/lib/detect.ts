@@ -61,7 +61,15 @@ const RULES: Rule[] = [
 	({ t }, add) => {
 		if (/ENC\([A-Za-z0-9+/=_-]{8,}\)/.test(t)) add({ slug: 'jasypt', score: 92, reason: 'ENC(...) 로 감싼 값 (jasypt 암호문)' });
 	},
-	({ one }, add) => {
+	({ one, t }, add) => {
+		// 이모지만 (몇 글자) → 이모지·글자 정보
+		if (one && one.length <= 40 && /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[\u200d\ufe0f\u20e3#*0-9\u{1F3FB}-\u{1F3FF}\u{E0020}-\u{E007F}\s])+$/u.test(one) && /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(one)) add({ slug: 'emoji', score: 88, reason: '이모지 (코드 포인트·길이·utf8mb4·이스케이프)' });
+		if (/Incorrect string value: '\\xF0\\x9F/i.test(t)) add({ slug: 'emoji', score: 86, reason: 'MySQL utf8mb3 에 4바이트 글자(이모지) — 어느 글자인지·utf8mb4 로' });
+		// MAC 주소 하나 (mac.ts parseMac 의 꼴)
+		if (/^([0-9a-f]{2}([:-])(?:[0-9a-f]{2}\2){4}[0-9a-f]{2}|[0-9a-f]{4}([.-])[0-9a-f]{4}\3[0-9a-f]{4})$/i.test(one)) add({ slug: 'ip', target: 'mac', score: 90, reason: 'MAC 주소 (표기 바꾸기·제조사·IPv6 링크 로컬)', note: 'MAC 주소 탭' });
+		else if ((t.match(/(?<![0-9a-f:.-])[0-9a-f]{1,2}([:-])(?:[0-9a-f]{1,2}\1){4}[0-9a-f]{1,2}(?![0-9a-f:])|\b[0-9a-f]{4}\.[0-9a-f]{4}\.[0-9a-f]{4}\b/gi)?.length ?? 0) >= 2) add({ slug: 'ip', target: 'mac', score: 74, reason: 'MAC 주소 목록 (arp·ip neigh·스위치 표 — 제조사 찾기)', note: 'MAC 주소 탭' });
+		// .htpasswd 줄 (이름:해시)
+		if (/^[^:\s#][^:\s]*:(\$2[aby]\$\d\d\$|\$apr1\$|\{SHA\}|\$[156]\$|\{PLAIN\})\S+\s*$/m.test(t) && t.split('\n').filter((l) => l.trim() && !l.trim().startsWith('#')).every((l) => /^[^:\s]+:\S/.test(l))) add({ slug: 'password-hash', target: 'htpasswd', score: 92, reason: '.htpasswd (이름:해시 — 약한 해시·겹친 이름 점검, 로그인 확인)', note: '.htpasswd 탭' });
 		if (/^\$2[abxy]?\$\d\d\$[./A-Za-z0-9]{53}$/.test(one) || /^\{(bcrypt|argon2|pbkdf2|scrypt|noop|sha256)\}/.test(one) || /^\$argon2(id|i|d)\$/.test(one) || /^\$(scrypt|pbkdf2)/.test(one)) add({ slug: 'password-hash', target: 'verify', score: 93, reason: 'bcrypt·Argon2·Spring {id} 형식의 비밀번호 해시', note: '확인 탭' });
 	},
 	({ one }, add) => {
@@ -252,7 +260,7 @@ const RULES: Rule[] = [
 	},
 
 	// ── 메트릭·락·CORS·업그레이드·날짜 패턴 ──
-	({ t, jsonOk, json }, add) => {
+	({ t, jsonOk, json, lines }, add) => {
 		const s = t.slice(0, 30000);
 		// Prometheus·OpenMetrics (metrics.ts looksLikeMetrics 와 같은 판정)
 		const typed = (s.match(/^# (TYPE|HELP) [a-zA-Z_:][\w:]* /gm) ?? []).length;
@@ -268,6 +276,11 @@ const RULES: Rule[] = [
 		// CORS: 브라우저 콘솔 문구
 		if (/has been blocked by CORS policy|Cross-Origin Request Blocked|due to access control checks|is not allowed by Access-Control-Allow-(Origin|Headers|Methods)|Preflight response is not successful/.test(s)) add({ slug: 'http', target: 'cors', score: 96, reason: '브라우저 CORS 오류 (왜 막혔는지, Spring·nginx 설정)', note: 'CORS 점검 탭' });
 		else if (/^[<>]?\s*access-control-allow-origin:/im.test(s) || (/^>\s*OPTIONS /m.test(s) && /^>\s*Origin:/im.test(s))) add({ slug: 'http', target: 'cors', score: 60, reason: 'CORS 응답 헤더 (통과 여부 점검)', note: 'CORS 점검 탭' });
+		// 보안 헤더: 응답 헤더 속 CSP·HSTS·X-Frame-Options… 또는 CSP 값만
+		const sec = s.match(/^<?\s*(content-security-policy(-report-only)?|strict-transport-security|x-frame-options|referrer-policy|permissions-policy|x-content-type-options)\s*:/gim)?.length ?? 0;
+		if (sec >= 2) add({ slug: 'http', target: 'security', score: 84, reason: `보안 헤더 ${sec}개 (CSP·HSTS·쿠키 속성 점검, Spring Security·nginx 설정)`, note: '보안 헤더 탭' });
+		else if (sec === 1) add({ slug: 'http', target: 'security', score: 70, reason: '보안 헤더 (CSP·HSTS 등 점검)', note: '보안 헤더 탭' });
+		else if (lines.length <= 3 && /^\s*(default-src|script-src|frame-ancestors|object-src)\s+[^;]+(;\s*[a-z-]+(\s+[^;]*)?)*;?\s*$/i.test(s.trim())) add({ slug: 'http', target: 'security', score: 80, reason: 'Content-Security-Policy 값 (지시어마다 점검)', note: '보안 헤더 탭' });
 	},
 	({ t, one }, add) => {
 		const s = t.slice(0, 30000);
@@ -517,6 +530,13 @@ const RULES: Rule[] = [
 		const xs = t.trim();
 		if (/^(\uFEFF)?(<\?xml[\s\S]*?\?>\s*)?(<!--[\s\S]*?-->\s*|<\?[\s\S]*?\?>\s*|<!DOCTYPE[\s\S]*?>\s*)*<[^\s<>/!?\d-][^\s<>/]*[\s>/]/.test(xs) && /(<\/[^\s<>/]+\s*>|\/>)(\s*(<!--[\s\S]*?-->|<\?[\s\S]*?\?>))*\s*$/.test(xs) && !/^(<!DOCTYPE html|<html[\s>])/i.test(xs))
 			add({ slug: 'xml', score: 78, reason: /^(<\?xml[^>]*>\s*)?<([\w-]+:)?Envelope[\s>]/.test(xs) ? 'SOAP 메시지 (XML 정렬·XPath)' : 'XML 문서 (정렬·검사·XPath·JSON 으로)' });
+		// HTML·SVG → 웹 자산 (SVG 줄이기, 페이지면 OG 미리보기, 조각이면 Markdown 으로)
+		if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*|<!DOCTYPE[^>]*>\s*)*<svg[\s>]/i.test(xs) && /<\/svg>\s*$/i.test(xs)) add({ slug: 'web', target: 'svg', score: 86, reason: 'SVG (줄이기·data URI·파비콘)', note: 'SVG 줄이기 탭' });
+		else if (/^(<!DOCTYPE html|<html[\s>]|<head[\s>])/i.test(xs) || /<meta\s[^>]*(property|name)\s*=\s*["']?(og|twitter):/i.test(s)) {
+			add({ slug: 'web', target: 'meta', score: /<meta\s[^>]*(property|name)\s*=\s*["']?(og|twitter):/i.test(s) ? 88 : 76, reason: '웹 페이지 HTML (공유 미리보기 카드·OG 메타 점검)', note: 'OG 탭' });
+			add({ slug: 'web', target: 'md', score: 62, reason: 'HTML → Markdown', note: 'HTML → Markdown 탭' });
+		} else if (/^<(p|div|h[1-6]|ul|ol|table|blockquote|pre|section|article|span|b|strong|a)[\s>]/i.test(xs) && /<\/(p|div|h[1-6]|ul|ol|li|table|blockquote|pre|section|article|span|b|strong|a)>/i.test(xs))
+			add({ slug: 'web', target: 'md', score: 80, reason: 'HTML 조각 (Markdown 으로)', note: 'HTML → Markdown 탭' });
 		// DDL → JPA Entity
 		const tables = s.match(/\bcreate\s+table\s+(if\s+not\s+exists\s+)?[\w."`[\]]+\s*\(/gi)?.length ?? 0;
 		if (tables) add({ slug: 'codegen', target: 'ddl', score: 87, reason: `CREATE TABLE ${tables}개 (JPA Entity 로)`, note: 'DDL 탭' });

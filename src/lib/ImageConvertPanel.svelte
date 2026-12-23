@@ -43,6 +43,10 @@
 		if (it.out) URL.revokeObjectURL(it.out.url);
 	}
 
+	/** 바깥(홈에서 넘긴 파일)에서 넣기 */
+	export function add(files: File[]) {
+		return onfiles(files);
+	}
 	async function onfiles(files: File[]) {
 		for (const file of files) {
 			// SVG 는 크기를 채운 사본으로 (image-convert.ts 의 sizeSvg): 미리보기·변환이 같은 그림을 쓴다

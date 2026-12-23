@@ -1,5 +1,5 @@
 #!/bin/sh
-# 큰 입력을 실제 Chromium 에서: /diff·/json·/csv 에 큰 글을 넣어 10초 안에 결과가 나오는지, 페이지 오류가 없는지 → results.json
+# 큰 입력을 실제 Chromium 에서: /diff·/json(포맷·JSON Schema)·/csv·/xml·/yaml(TOML) 에 큰 글을 넣어 10초 안에 결과가 나오는지, 페이지 오류가 없는지 → results.json
 # 사용: sh make.sh [출력 폴더(기본: 이 폴더)]   (사이트를 먼저 빌드한다)
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)

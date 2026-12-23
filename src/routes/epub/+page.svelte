@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import * as E from '#lib/epub.js';
 	import { saveFile } from '#lib/download.js';
@@ -233,6 +234,7 @@ Nobody remembered who lit it first.
 		if (readerReady) postToReader(file);
 		else pending = file;
 	}
+	onFileHandoff('epub', (h) => openInViewer(h.file));
 	onMount(() => {
 		if (new URLSearchParams(location.search).get('tab') === 'view') setTab('view');
 		const onmsg = (e: MessageEvent) => {

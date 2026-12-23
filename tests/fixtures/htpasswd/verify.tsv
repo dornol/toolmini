@@ -1,0 +1,8 @@
+u_bcrypt	ok	fail
+u_bcrypt12	ok	fail
+u_sha512	ok	fail
+u_sha256	ok	fail
+u_apr1	ok	fail
+u_sha1	ok	fail
+u_hangul	ok	fail
+u_colon	ok	fail

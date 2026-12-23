@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onFileHandoff } from '#lib/handoff.js';
 	import { onDestroy } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import RotateCw from '@lucide/svelte/icons/rotate-cw';
@@ -35,6 +36,7 @@
 	let status = $state('');
 
 	// ── 파일 넣기 ──
+	onFileHandoff('pdf', (h) => onfiles([h.file]));
 	async function onfiles(files: File[]) {
 		busy = true;
 		errors = [];

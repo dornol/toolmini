@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onHandoff } from '#lib/handoff.js';
+	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
 	import { formatBytes } from '#lib/utils.js';
@@ -59,6 +59,10 @@
 	const matches = (hex: string) => hashMatches(compareTo, hex);
 	let anyMatch = $derived(results.some((r) => matches(r.hex)) || matches(hmacHex));
 
+	onFileHandoff('hash', (h) => {
+		mode = 'file';
+		onfiles([h.file]);
+	});
 	async function onfiles([f]: File[]) {
 		file = { name: f.name, data: new Uint8Array(await f.arrayBuffer()) };
 	}

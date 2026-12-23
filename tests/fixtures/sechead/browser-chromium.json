@@ -1,0 +1,953 @@
+{
+ "which": "chromium",
+ "version": "161.0.8219.4",
+ "csp": {
+  "none": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": []
+  },
+  "default-self": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 0,
+    "styleattr": 0,
+    "img": 0,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-attr",
+    "script-src-elem",
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "default-self-inline": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 1,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 0,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-elem"
+   ]
+  },
+  "inline-with-nonce": {
+   "got": {
+    "inline": 0,
+    "nonce": 1,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "nonce-strict-dynamic": {
+   "got": {
+    "inline": 0,
+    "nonce": 1,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 1,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "strict-dynamic-no-nonce": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "inline-strict-dynamic": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "unsafe-eval": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "star": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 1,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "scheme-http": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 1,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "scheme-data": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 1,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "host-port": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 1,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "host-path": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 1,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "host-dir": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "default-none": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 0,
+    "styleattr": 0,
+    "img": 0,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-attr",
+    "script-src-elem",
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "script-overrides-default": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 1,
+    "eval": 0,
+    "style": 0,
+    "styleattr": 0,
+    "img": 0,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-elem",
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "style-self": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 0,
+    "styleattr": 0,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "style-inline-img-self": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 0,
+    "fetch": 1
+   },
+   "violations": [
+    "img-src"
+   ]
+  },
+  "connect-self": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src"
+   ]
+  },
+  "two-headers": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "comma-two-policies": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "elem-vs-script": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "unsafe-hashes": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 1,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-elem"
+   ]
+  },
+  "hash-without-unsafe-hashes": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "inline-hash": {
+   "got": {
+    "inline": 1,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "style-hash": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 0,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "style-src-attr"
+   ]
+  },
+  "typo": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": []
+  },
+  "self-unquoted": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "style-attr-inline": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 0,
+    "styleattr": 1,
+    "img": 0,
+    "fetch": 0
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-attr",
+    "script-src-elem",
+    "style-src-elem"
+   ]
+  },
+  "duplicate-directive": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "uppercase": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  },
+  "report-only": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 1,
+    "data": 1,
+    "dyn": 1,
+    "attr": 1,
+    "eval": 1,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-attr",
+    "script-src-elem",
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "enforce-and-report-only": {
+   "got": {
+    "inline": 1,
+    "nonce": 1,
+    "self": 1,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 1,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "connect-src",
+    "img-src",
+    "script-src",
+    "script-src-attr",
+    "script-src-elem",
+    "style-src-attr",
+    "style-src-elem"
+   ]
+  },
+  "empty-script-src": {
+   "got": {
+    "inline": 0,
+    "nonce": 0,
+    "self": 0,
+    "cross": 0,
+    "data": 0,
+    "dyn": 0,
+    "attr": 0,
+    "eval": 0,
+    "style": 1,
+    "styleattr": 1,
+    "img": 1,
+    "fetch": 1
+   },
+   "violations": [
+    "script-src",
+    "script-src-attr",
+    "script-src-elem"
+   ]
+  }
+ },
+ "frame": {
+  "none": {
+   "same": 1,
+   "cross": 1
+  },
+  "xfo-deny": {
+   "same": 0,
+   "cross": 0
+  },
+  "xfo-sameorigin": {
+   "same": 1,
+   "cross": 0
+  },
+  "xfo-lower": {
+   "same": 1,
+   "cross": 0
+  },
+  "xfo-allow-from": {
+   "same": 1,
+   "cross": 1
+  },
+  "xfo-invalid": {
+   "same": 1,
+   "cross": 1
+  },
+  "xfo-list": {
+   "same": 0,
+   "cross": 0
+  },
+  "xfo-two-headers": {
+   "same": 0,
+   "cross": 0
+  },
+  "xfo-same-twice": {
+   "same": 1,
+   "cross": 0
+  },
+  "fa-none": {
+   "same": 0,
+   "cross": 0
+  },
+  "fa-self": {
+   "same": 1,
+   "cross": 0
+  },
+  "fa-cross": {
+   "same": 0,
+   "cross": 1
+  },
+  "fa-star": {
+   "same": 1,
+   "cross": 1
+  },
+  "fa-star-with-xfo-deny": {
+   "same": 1,
+   "cross": 1
+  },
+  "fa-self-with-xfo-allow": {
+   "same": 1,
+   "cross": 0
+  },
+  "fa-report-only": {
+   "same": 1,
+   "cross": 1
+  },
+  "default-none-no-fa": {
+   "same": 1,
+   "cross": 1
+  }
+ },
+ "referrer": {
+  "(없음)": {
+   "page": "http://127.0.0.1:8001/ref?secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/ref?secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"no-referrer\"": {
+   "page": "http://127.0.0.1:8001/ref?p=no-referrer&secret=s3cret&n=1#frag",
+   "img-same": null,
+   "img-cross": null,
+   "nav-same": null,
+   "nav-cross": null
+  },
+  "\"no-referrer-when-downgrade\"": {
+   "page": "http://127.0.0.1:8001/ref?p=no-referrer-when-downgrade&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=no-referrer-when-downgrade&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/ref?p=no-referrer-when-downgrade&secret=s3cret&n=1",
+   "nav-same": "http://127.0.0.1:8001/ref?p=no-referrer-when-downgrade&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/ref?p=no-referrer-when-downgrade&secret=s3cret&n=1"
+  },
+  "\"same-origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=same-origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=same-origin&secret=s3cret&n=1",
+   "img-cross": null,
+   "nav-same": "http://127.0.0.1:8001/ref?p=same-origin&secret=s3cret&n=1",
+   "nav-cross": null
+  },
+  "\"origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"strict-origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=strict-origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"origin-when-cross-origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=origin-when-cross-origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=origin-when-cross-origin&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/ref?p=origin-when-cross-origin&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"strict-origin-when-cross-origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=strict-origin-when-cross-origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=strict-origin-when-cross-origin&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/ref?p=strict-origin-when-cross-origin&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"unsafe-url\"": {
+   "page": "http://127.0.0.1:8001/ref?p=unsafe-url&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=unsafe-url&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/ref?p=unsafe-url&secret=s3cret&n=1",
+   "nav-same": "http://127.0.0.1:8001/ref?p=unsafe-url&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/ref?p=unsafe-url&secret=s3cret&n=1"
+  },
+  "\"foo\"": {
+   "page": "http://127.0.0.1:8001/ref?p=foo&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=foo&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/ref?p=foo&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"no-referrer, origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=no-referrer%2C%20origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"origin, foo\"": {
+   "page": "http://127.0.0.1:8001/ref?p=origin%2C%20foo&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"unsafe-url, bar, same-origin\"": {
+   "page": "http://127.0.0.1:8001/ref?p=unsafe-url%2C%20bar%2C%20same-origin&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=unsafe-url%2C%20bar%2C%20same-origin&secret=s3cret&n=1",
+   "img-cross": null,
+   "nav-same": "http://127.0.0.1:8001/ref?p=unsafe-url%2C%20bar%2C%20same-origin&secret=s3cret&n=1",
+   "nav-cross": null
+  },
+  "\"ORIGIN\"": {
+   "page": "http://127.0.0.1:8001/ref?p=ORIGIN&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/",
+   "nav-cross": "http://127.0.0.1:8001/"
+  },
+  "\"\"": {
+   "page": "http://127.0.0.1:8001/ref?p=&secret=s3cret&n=1#frag",
+   "img-same": "http://127.0.0.1:8001/ref?p=&secret=s3cret&n=1",
+   "img-cross": "http://127.0.0.1:8001/",
+   "nav-same": "http://127.0.0.1:8001/ref?p=&secret=s3cret&n=1",
+   "nav-cross": "http://127.0.0.1:8001/"
+  }
+ },
+ "cookies": {
+  "127.0.0.1": {
+   "c_plain": 1,
+   "c_secure": 1,
+   "c_httponly": 1,
+   "c_ss_none": 0,
+   "c_ss_none_secure": 1,
+   "c_ss_lax": 1,
+   "c_ss_bogus": 1,
+   "__Host-ok": 1,
+   "__Host-nosecure": 0,
+   "__Host-path": 0,
+   "__Host-domain": 1,
+   "__host-lower": 0,
+   "__Secure-ok": 1,
+   "__Secure-nosecure": 0,
+   "__SECURE-upper": 0,
+   "c_domain_other": 0,
+   "c_domain_self": 1,
+   "c_maxage0": 0,
+   "c_expired": 0,
+   "c_partitioned": 0,
+   "c_partitioned_secure": 1,
+   "c_long": 1
+  },
+  "localhost": {
+   "c_plain": 1,
+   "c_secure": 1,
+   "c_httponly": 1,
+   "c_ss_none": 0,
+   "c_ss_none_secure": 1,
+   "c_ss_lax": 1,
+   "c_ss_bogus": 1,
+   "__Host-ok": 1,
+   "__Host-nosecure": 0,
+   "__Host-path": 0,
+   "__Host-domain": 0,
+   "__host-lower": 0,
+   "__Secure-ok": 1,
+   "__Secure-nosecure": 0,
+   "__SECURE-upper": 0,
+   "c_domain_other": 0,
+   "c_domain_self": 0,
+   "c_maxage0": 0,
+   "c_expired": 0,
+   "c_partitioned": 0,
+   "c_partitioned_secure": 1,
+   "c_long": 1
+  }
+ }
+}

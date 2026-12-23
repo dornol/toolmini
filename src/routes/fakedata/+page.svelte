@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as F from '#lib/fakedata.js';
 	import type { Column, Dialect } from '#lib/fakedata.js';
@@ -176,7 +177,7 @@
 <h1 class="page-title">테스트 데이터</h1>
 <p class="page-lead">
 	한글 이름·주소·휴대폰·사업자등록번호 등 그럴듯한 가짜 데이터를 만들어 JSON·CSV·SQL INSERT 로 냅니다. CREATE TABLE 을 붙여 넣으면 컬럼 이름·타입·길이를 보고 알맞은 값을 고릅니다. 이메일은 example.com, 휴대폰은
-	010-0xxx 처럼 실제와 겹치지 않는 값만 쓰고, 주민등록번호는 만들지 않습니다.
+	010-0xxx 처럼 실제와 겹치지 않는 값만 쓰고, 주민등록번호는 만들지 않습니다. 시험용 그림·아바타·업로드 파일은 <a class="link" href={resolve('/image-gen')}>테스트 이미지 생성</a>에서.
 </p>
 
 <section class="panel">
