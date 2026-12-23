@@ -101,6 +101,8 @@ npm run build     # build/ 에 정적 파일 생성
 npm run preview
 ```
 
+의존성 메모: 타입 검사는 TypeScript 7 (svelte-check 의 TypeScript 7 지원은 아직 실험 단계라 `tsconfig.json` 의 `contentMappers` 에 `@sveltejs/ts-content-mapper` 를 둔다 — 빼면 .svelte 파일을 검사하지 않는다). `@iyulab/unhwp` 는 0.25 에 둔다: 0.26 은 HWPX 머리말 글을 버린다(`tests/unit/hwp.test.mjs` 가 알려 줌). mermaid 는 12 에 둔다: 13(처음부터 새로 짠 판)은 라벨을 HTML 대신 SVG 글자로 그리고(줄바꿈·서식이 달라짐) 다이어그램 SVG 에 접근성 이름(title)이 없으며, ERD 정답을 다시 그리는 mermaid-cli 가 아직 13 을 지원하지 않는다. 올릴 때는 `tests/fixtures/mdpdf` 의 테마 지시문·`securityLevel: 'strict'` 확인(라벨의 실행되는 HTML·`javascript:` 링크·click 콜백)과 ERD·DOCX Docker 시험을 다시 돌린다.
+
 개발 서버를 localhost 가 아닌 호스트 이름(VPN 등)으로 열려면 `.env.local` 에 `DEV_ALLOWED_HOSTS=.example.vpn,.example.vpn.` 처럼 쉼표로 적습니다 (앞의 `.` 은 하위 도메인 전체, `.env.local` 은 커밋되지 않음).
 
 화면 규칙 (`tests/fixtures/site` 점검이 본다): 흐린 글자는 `text-base-content/60` 보다 옅게 쓰지 않는다(테마마다 4.5:1 이 되게 `src/app.css` 의 `--faint-ink` 로 보정, 상태색 바탕 위에서는 더 진하게). 스크롤되는 결과 상자(`overflow-auto` 인 `pre`·표 상자)에는 `tabindex="0"` 과 `aria-label` 을 단다. 넓은 표는 `overflow-x-auto` 상자로 감싼다. grid 칸·`panel`·`fieldset` 안의 긴 줄이 360px 화면을 넘지 않게 `app.css` 가 칸의 `min-width` 를 0 으로, 문단·알림의 긴 이름은 넘칠 때만 끊게 해 두었다. 입력칸에는 보이는 `<label>` 이나 `aria-label` 을 준다.

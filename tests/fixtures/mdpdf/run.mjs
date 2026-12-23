@@ -109,6 +109,37 @@ const s = pdf.toString('latin1');
 out.pdf = { pages: Math.max(...(s.match(/\/Count (\d+)/g) ?? ['/Count 0']).map((x) => +x.slice(7))), pngImage: /\/Subtype \/Image\s*\/Width 12\s*\/Height 8\b/.test(s) };
 // SVG 그림(초록 사각형 #22aa77)은 그림이 아니라 벡터로 들어간다: 채우기 색 .1333 .6667 .4667
 out.pdf.svgVector = inflated(pdf).some((x) => /\.1333 \.6667 \.4667 rg/.test(x));
+// mermaid 를 올릴 때(13 은 처음부터 새로 짠 판) 다시 볼 것: 다이어그램마다 넣는 테마 지시문, securityLevel 'strict' 가 라벨의 HTML·javascript: 링크·click 콜백을 막는지
+const dialogs = [];
+page.on('dialog', (d) => (dialogs.push(d.message()), d.dismiss()));
+const mmd = [
+	'```mermaid', '%%{init: {"theme": "dark"}}%%', 'graph TD', '  A[다크] --> B', '```',
+	'```mermaid', 'graph TD', '  C[기본] --> D', '```',
+	'```mermaid', 'graph TD', '  E["<img src=x onerror=alert(1)>위험"] --> F', '  click E href "javascript:alert(2)"', '  click F callback', '```'
+].join('\n');
+await page.evaluate((v) => {
+	const t = document.querySelector('textarea.md-source');
+	t.value = v;
+	t.dispatchEvent(new Event('input', { bubbles: true }));
+}, mmd);
+await page.waitForFunction(() => document.querySelector('iframe').contentDocument.querySelectorAll('.mermaid-diagram svg').length === 3, null, { timeout: 60000 });
+await page.waitForTimeout(500);
+// 다이어그램을 누르고 둘러봐도 대화상자가 뜨지 않아야
+await frame.locator('.mermaid-diagram svg').nth(2).locator('.node').first().click().catch(() => {});
+await page.waitForTimeout(300);
+out.mermaidSafety = await frame.locator('body').evaluate((body) => {
+	const svgs = [...body.querySelectorAll('.mermaid-diagram svg')];
+	const fill = (svg) => getComputedStyle(svg.querySelector('.node rect, .node polygon, .node path')).fill;
+	return {
+		themeDiffers: fill(svgs[0]) !== fill(svgs[1]),
+		// 12 는 라벨 HTML 을 DOMPurify 로 걸러 <img src="x"> 만 남기고(onerror 없음), 13 은 글자로만 그린다: 위험한 것은 실행되는 요소·on* 속성
+		scriptElements: svgs[2].querySelectorAll('script, iframe, object, embed').length,
+		eventAttrs: [...svgs[2].querySelectorAll('*')].some((e) => [...e.attributes].some((a) => /^on/i.test(a.name))),
+		jsLinks: svgs.some((s) => /javascript:/i.test(s.outerHTML)),
+		labelText: /위험/.test(svgs[2].textContent)
+	};
+});
+out.mermaidSafety.dialogs = dialogs.length;
 out.errors = errors;
 await browser.close();
 server.close();

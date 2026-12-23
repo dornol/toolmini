@@ -191,6 +191,7 @@ it.fails('알려진 한계: HWPX 꼬리말이 빠짐 (unhwp 0.25)', () => {
 	const p = read('hwpxlib/HeaderFooter.hwpx');
 	assert.match(p.text + JSON.stringify(p.json.sections.map((s) => s.footer)), /꼬리말/);
 });
+// unhwp 0.26 은 머리말 글을 아예 버린다(본문에도 header 에도 없음): 그래서 0.25 에 둔다. 올릴 때 이 시험이 먼저 알려 준다
 t('HWPX 머리말 글은 본문에 섞여 나옴', () => {
 	assert.equal(read('hwpxlib/HeaderFooter.hwpx').text.trim(), '머리말 테스트');
 });

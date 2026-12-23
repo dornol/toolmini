@@ -85,5 +85,13 @@
   "pngImage": true,
   "svgVector": true
  },
+ "mermaidSafety": {
+  "themeDiffers": true,
+  "scriptElements": 0,
+  "eventAttrs": false,
+  "jsLinks": false,
+  "labelText": true,
+  "dialogs": 0
+ },
  "errors": []
 }

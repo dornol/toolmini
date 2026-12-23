@@ -31,3 +31,7 @@ it('\\pagebreak 는 페이지 나눔 하나, 코드 블록 안의 \\pagebreak �
 	assert.equal(R.pagebreaks, 1);
 	assert.equal(R.codePagebreak, true);
 });
+
+it('mermaid: 다이어그램마다 넣은 테마가 먹고, strict 보안이 라벨의 HTML(script·on* 속성)·javascript: 링크·click 콜백을 막는다 (mermaid 13 으로 올릴 때 다시 확인)', () => {
+	assert.deepEqual(R.mermaidSafety, { themeDiffers: true, scriptElements: 0, eventAttrs: false, jsLinks: false, labelText: true, dialogs: 0 });
+});

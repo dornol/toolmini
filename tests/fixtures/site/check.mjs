@@ -59,7 +59,9 @@ const PACKAGES = {
     "/tls",
     "/x509",
   ],
-  "@noble/post-quantum": ["/keypair", "/pq-keypair"],
+  // x509.ts 가 ML-DSA 서명 인증서 체인도 검증해서(verifySignature) 인증서를 읽는 페이지는 처음부터 싣는다.
+  // 0.8.0 까지는 같은 코드가 @noble/hashes 로 잡혔고 0.8.1 에서 자체 해시 도우미(_hashes.js)가 생겨 이름이 바뀌었다 (실제 늘어난 것은 6~7KB)
+  "@noble/post-quantum": ["/keypair", "/pq-keypair", "/x509", "/tls", "/curl", "/keystore", "/jasypt"],
   bcryptjs: ["/password-hash"],
   "hash-wasm": ["/hash", "/password-hash"],
   diff: ["/diff"],
