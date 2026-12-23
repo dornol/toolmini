@@ -1,7 +1,7 @@
 #!/bin/sh
 # MAC 기준: Python netaddr(표기·EUI-64·링크 로컬)와 등록부 CSV 로 찾은 제조사 → ref-netaddr.json·ref-vendor.json,
 # Linux 커널이 더미 인터페이스에 MAC 을 주고 만든 fe80:: 주소 → ref-kernel.tsv, Docker 브리지가 컨테이너에 준 MAC(고정 IPv4) → ref-docker.tsv
-# 사용: sh make.sh [출력 폴더(기본: 이 폴더)] [IEEE CSV 폴더(oui.csv·mam.csv·oui36.csv — src/lib/oui-data.ts 를 만든 것). 없으면 제조사는 건너뜀]
+# 사용: sh make.sh [출력 폴더(기본: 이 폴더)] [IEEE CSV 폴더(oui.csv·mam.csv·oui36.csv — src/lib/oui/ 를 만든 것). 없으면 제조사는 건너뜀]
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 T=$(mktemp -d)

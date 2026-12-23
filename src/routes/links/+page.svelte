@@ -196,7 +196,10 @@
 {#snippet versions(product: string)}
 	{@const st = eol[product]}
 	<div class="border-base-300 mt-3 border-t pt-3 text-sm" use:whenVisible={product}>
-		{#if !st || st.status === 'loading'}
+		{#if !st}
+			<!-- 화면에 들어온 카드만 불러온다: 아직 시작하지 않은 것은 도는 표시 없이 -->
+			<p class="text-base-content/70">버전 정보는 화면에 들어오면 불러옵니다</p>
+		{:else if st.status === 'loading'}
 			<p class="text-base-content/70" aria-live="polite"><span class="loading loading-dots loading-xs align-middle"></span> 버전 정보 불러오는 중</p>
 		{:else if st.status === 'error'}
 			<p class="text-error flex flex-wrap items-center gap-2">

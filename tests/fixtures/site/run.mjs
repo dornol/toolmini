@@ -296,13 +296,20 @@ async function snapshot(page) {
     );
   });
 }
-// 화면이 0.4초 동안 바뀌지 않을 때까지 (계산이 비동기인 도구), 최대 8초
+// 화면이 0.4초 동안 바뀌지 않고 도는 표시(.loading·aria-busy)가 없을 때까지 (계산이 비동기인 도구), 최대 8초
+// (느린 CI 에서 /md-to-pdf 의 다이어그램이 「그리는 중」인 채 0.4초 멈춰 있어 그 화면을 결과로 적은 적이 있다)
+const busy = (page) =>
+  page
+    .evaluate(() =>
+      [...document.querySelectorAll("main .loading, main [aria-busy=true]")].some((e) => e.checkVisibility()),
+    )
+    .catch(() => false);
 async function settled(page) {
   let prev = null;
   for (let i = 0; i < 40; i++) {
     await page.waitForTimeout(200);
     const cur = await snapshot(page).catch(() => null);
-    if (cur !== null && cur === prev) {
+    if (cur !== null && cur === prev && !(await busy(page))) {
       await page.waitForTimeout(200);
       const again = await snapshot(page).catch(() => null);
       if (again === cur) return cur;

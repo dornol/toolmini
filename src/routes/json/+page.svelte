@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import JqPanel from '#lib/JqPanel.svelte';
@@ -212,13 +213,13 @@
 				<label class="btn btn-xs btn-ghost border-base-300 focus-within:outline-primary focus-within:outline-2 focus-within:outline-offset-2">파일 열기<input type="file" accept=".json,application/json,text/*" class="sr-only" onchange={openFile} /></label>
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (input = '')}>지우기</button>
 			</div>
-			<textarea
+			<BigText
 				id="json-input"
 				class="textarea h-[28rem] w-full font-mono text-xs leading-5 {!parsed.ok && debounced.trim() ? 'textarea-error' : ''}"
 				bind:value={input}
 				spellcheck="false"
 				placeholder="JSON을 붙여넣으세요"
-			></textarea>
+			/>
 
 			{#if !parsed.ok && debounced.trim()}
 				<div role="alert" class="alert alert-error alert-soft flex-col items-start gap-1 text-sm" id="json-error">

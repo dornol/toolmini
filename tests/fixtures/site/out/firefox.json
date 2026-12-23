@@ -1089,7 +1089,7 @@
     },
     {
      "step": "MAC · 예시 (arp -a 와 스위치 표)",
-     "hash": "244e7af87e5563e6"
+     "hash": "757ea16b71d33ba0"
     },
     {
      "step": "IPv6 계산",
@@ -1105,11 +1105,11 @@
     },
     {
      "step": "MAC 주소 목록 예시",
-     "hash": "a0a0c389c02036a7"
+     "hash": "951d8611ec16099b"
     },
     {
      "step": "홈에서 넘긴 MAC",
-     "hash": "2cbaa2e4b462cb5b"
+     "hash": "b86f07bc6fed13d3"
     }
    ]
   },
@@ -1415,7 +1415,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "2d545bcf10e15165"
+     "hash": "4c332434448caa03"
     }
    ]
   },

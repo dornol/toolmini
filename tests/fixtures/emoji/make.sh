@@ -13,7 +13,12 @@ trap 'docker rm -f $DB >/dev/null 2>&1; rm -rf "$T" 2>/dev/null || :' EXIT
 docker run -d --name $DB -e MYSQL_ROOT_PASSWORD=t -e MYSQL_DATABASE=t mysql:8.4 >/dev/null
 docker run --rm -v "$T":/w -w /w eclipse-temurin:21-jdk sh -c 'java Ref.java samples.txt; java -version 2>&1 | head -1 > jv.txt' > "$OUT/ref-java.tsv"
 docker run --rm -v "$T":/w -w /w python:3.13-slim sh -c 'pip install -q --disable-pip-version-check --root-user-action=ignore regex==2025.11.3 >/dev/null 2>&1 || { echo "pip install regex 실패 (네트워크?)" >&2; exit 1; }; python3 -I ref.py samples.txt; python3 -c "import sys,regex;print(\"Python\",sys.version.split()[0],\"regex\",regex.__version__)" > py.txt' > "$OUT/ref-python.tsv"
-until docker exec $DB mysql -uroot -pt -e 'select 1' t >/dev/null 2>&1; do sleep 2; done
+# 이미지의 첫 기동은 임시 서버(port: 0)를 띄웠다 다시 켠다: 3306 으로 준비된 뒤에 (CI 에서 끝없이 기다리지 않게 3분까지)
+n=0
+until docker logs $DB 2>&1 | grep -q 'ready for connections.*port: 3306'; do
+  n=$((n+1)); [ $n -gt 90 ] && { echo "MySQL 이 3분 안에 뜨지 않음" >&2; docker logs $DB 2>&1 | tail -5 >&2; exit 1; }
+  sleep 2
+done
 {
   echo "CREATE TABLE c (id INT PRIMARY KEY, m3 VARCHAR(20) CHARACTER SET utf8mb3, m4 VARCHAR(20) CHARACTER SET utf8mb4); SET SESSION sql_mode='STRICT_ALL_TABLES';"
   i=0; while read -r h; do i=$((i+1)); echo "INSERT INTO c (id, m4) VALUES ($i, CONVERT(X'$h' USING utf8mb4));"; done < "$T/samples.txt"

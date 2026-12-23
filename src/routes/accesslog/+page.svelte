@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import * as UA from '#lib/useragent.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
@@ -110,7 +111,7 @@
 				{/each}
 			</div>
 		</div>
-		<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (selLine = null)} spellcheck="false" aria-label="access log" placeholder={'203.0.113.10 - - [12/Dec/2026:09:20:11 +0900] "GET /api/orders/1001 HTTP/1.1" 200 253 "-" "Mozilla/5.0 ..."'}></textarea>
+		<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} onvalue={() => (selLine = null)} spellcheck="false" aria-label="access log" placeholder={'203.0.113.10 - - [12/Dec/2026:09:20:11 +0900] "GET /api/orders/1001 HTTP/1.1" 200 253 "-" "Mozilla/5.0 ..."'} />
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<label class="flex cursor-pointer items-center gap-2 text-sm">
 				<input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />

@@ -58,7 +58,7 @@ it('JS 이스케이프·HTML·URL 이 원래 글자로 돌아온다', () => {
 
 it('이모지 자료: 1923개 모두 한국어 이름, 피부색 틀 × 5 = 유니코드의 같은 피부색 fully-qualified 변형 전부', async () => {
 	const d = await E.loadEmoji();
-	assert.equal(d.version, '18.0');
+	assert.match(d.version, /^\d+\.\d+$/, '자료 갱신(refresh-data.yml)으로 버전이 바뀌어도 통과');
 	assert.ok(d.list.length >= 1900, `${d.list.length}`);
 	assert.ok(d.list.every((x) => x.ko && x.en));
 	assert.deepEqual(d.groups, Object.keys(E.GROUP_KO));

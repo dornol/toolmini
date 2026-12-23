@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -126,7 +127,7 @@
 				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={() => (input = SAMPLE)}>예시</button>
 				<button class="btn btn-xs btn-ghost border-base-300" onclick={() => (input = '')}>지우기</button>
 			</div>
-			<textarea id="xml-in" class="textarea h-56 w-full font-mono text-sm {parsed && !parsed.ok ? 'textarea-error' : ''}" spellcheck="false" bind:value={input} placeholder="XML 을 붙여 넣으세요"></textarea>
+			<BigText id="xml-in" class="textarea h-56 w-full font-mono text-sm {parsed && !parsed.ok ? 'textarea-error' : ''}" spellcheck="false" bind:value={input} placeholder="XML 을 붙여 넣으세요" />
 			{#if parsed && !parsed.ok}
 				<div role="alert" class="alert alert-error alert-soft block text-sm" id="xml-error">
 					<p>{parsed.error}</p>

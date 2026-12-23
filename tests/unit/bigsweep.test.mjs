@@ -137,10 +137,13 @@ it('XML·TOML 깊은 중첩: 1000단계까지는 되고 넘으면 줄·칸이 �
 		assert.throws(() => T.parseToml(s), (e) => e instanceof T.TomlError && /1000단계 넘음/.test(e.message));
 });
 
-it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML·JSON Schema·TOML 도 10초 안, 페이지 오류 없음, 한도는 알아볼 수 있는 말로', () => {
+it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML 8MB·붙여 넣기·JSON Schema·TOML 10만 줄도 10초 안 (1만 줄 넘으면 입력칸 대신 요약), 페이지 오류 없음, 한도는 알아볼 수 있는 말로', () => {
 	const r = JSON.parse(fs.readFileSync('tests/fixtures/bigui/results.json', 'utf8'));
 	for (const [k, v] of Object.entries(r)) if (k !== 'browser') assert.ok(v.seconds === '<10' && !v.errors.length && !String(v.result).startsWith('timeout'), `${k}: ${JSON.stringify(v)}`);
-	assert.match(r['xml-2mb'].result, /요소 120001개/);
+	assert.match(r['xml-8mb'].result, /요소 480001개.*큰 입력 · 8\.4MB · 80,000줄, 입력칸 감춤/);
+	// 실제 붙여 넣기(Ctrl+A 뒤 ClipboardEvent)도 입력칸에 그리기 전에 받아 요약으로, 비우기·고치기 단추
+	assert.match(r['xml-paste-8mb'].result, /요소 480001개 .* \/ 큰 입력 · 8\.4MB · 80,001줄, 입력칸 감춤 \/ 비우기 뒤 입력칸 보임 값 0글자 \/ 고치기 뒤 입력칸 보임, 요약 0개$/);
+	assert.equal(r['toml-100k-lines'].result, '출력 3.3MB');
 	assert.equal(r['xml-xpath-20k'].result, '2857개, 그린 항목 500');
 	assert.match(r['xml-depth-100k'].result, /1000단계 넘음/);
 	assert.equal(r['schema-unique-80k'].result, '오류 1개, 그린 줄 1');

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/config.js';
@@ -131,13 +132,13 @@ server:
 					<option value="toml">TOML</option>
 				</select>
 			</div>
-			<textarea
+			<BigText
 				id="cfg-input"
 				aria-label="변환할 설정"
 				class="textarea h-[28rem] w-full font-mono text-sm {result && !result.ok ? 'textarea-error' : ''}"
 				bind:value={input}
 				spellcheck="false"
-			></textarea>
+			/>
 			{#if result && !result.ok}
 				<p class="text-error text-sm" role="alert" id="cfg-error">{result.line ? `${result.line}행: ` : ''}{result.error}</p>
 			{/if}

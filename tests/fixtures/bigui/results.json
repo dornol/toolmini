@@ -35,8 +35,13 @@
   "seconds": "<10",
   "errors": []
  },
- "xml-2mb": {
-  "result": "잘 짜인 XML · 요소 120001개 · 속성 40000개 · 깊이 4",
+ "xml-8mb": {
+  "result": "잘 짜인 XML · 요소 480001개 · 속성 160000개 · 깊이 4 / 큰 입력 · 8.4MB · 80,000줄, 입력칸 감춤",
+  "seconds": "<10",
+  "errors": []
+ },
+ "xml-paste-8mb": {
+  "result": "잘 짜인 XML · 요소 480001개 · 속성 160000개 · 깊이 4 / 큰 입력 · 8.4MB · 80,001줄, 입력칸 감춤 / 비우기 뒤 입력칸 보임 값 0글자 / 고치기 뒤 입력칸 보임, 요약 0개",
   "seconds": "<10",
   "errors": []
  },
@@ -70,8 +75,8 @@
   "seconds": "<10",
   "errors": []
  },
- "toml-25k-lines": {
-  "result": "출력 0.8MB",
+ "toml-100k-lines": {
+  "result": "출력 3.3MB",
   "seconds": "<10",
   "errors": []
  },

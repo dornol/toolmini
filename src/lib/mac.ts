@@ -1,5 +1,5 @@
 // MAC 주소: 여러 표기 읽기·바꾸기, 비트 뜻(멀티캐스트·로컬 관리), 알려진 범위(VRRP·HSRP·IPv4/IPv6 멀티캐스트·Docker 브리지), EUI-64 와 IPv6 링크 로컬,
-// 로컬 관리 MAC 만들기, IEEE 등록부(MA-L·MA-M·MA-S)로 제조사 찾기(oui-data.ts 는 찾을 때만 불러온다).
+// 로컬 관리 MAC 만들기, IEEE 등록부(MA-L·MA-M·MA-S)로 제조사 찾기(src/lib/oui/ 의 29 조각 가운데 찾는 MAC 의 조각만 불러온다).
 // 표기·EUI-64 는 Python netaddr 와, 링크 로컬은 Linux 커널이 만든 주소와, 제조사는 등록부 CSV 를 따로 읽은 Python 과 맞춘다 (tests/fixtures/mac)
 
 export type Mac = { bytes: Uint8Array; eui64: boolean };
@@ -127,32 +127,65 @@ export function extractMacs(text: string): { raw: string; mac: Mac }[] {
 }
 
 // ── 제조사 ──
+import { OUI_DATE, OUI_COUNT, STARTS, CHUNKS } from './oui/index.js';
 type Table = Map<string, string>;
-let table: Promise<{ map: Table; date: string; count: number }> | null = null;
+/** 불러온 조각들의 항목을 모은 표 (조각은 한 번만 불러온다) */
+const table: Table = new Map();
+const loading = new Map<number, Promise<void>>();
+const done = new Set<number>();
+const hexOf = (bytes: Uint8Array) => [...bytes.slice(0, 6)].map(hx).join('').toUpperCase();
+/** MA-S 9자 → MA-M 7자 → MA-L 6자 */
+const KEYS = [
+	[9, 'MA-S'],
+	[7, 'MA-M'],
+	[6, 'MA-L']
+] as const;
 
-/** oui-data.ts 를 처음 찾을 때 불러온다 (약 1.8MB, gzip 으로 580KB) */
-export function loadOui() {
-	table ??= import('./oui-data.js').then((d) => {
-		const map: Table = new Map();
-		for (const l of d.OUI.split('\n')) {
-			const t = l.indexOf('\t');
-			map.set(l.slice(0, t), l.slice(t + 1));
-		}
-		return { map, date: d.OUI_DATE, count: d.OUI_COUNT };
-	});
-	return table;
+/** 접두사 글이 들어 있을 조각: 첫 접두사가 그 글보다 작거나 같은 마지막 조각 */
+export function chunkOf(key: string): number {
+	let lo = 0;
+	let hi = STARTS.length - 1;
+	while (lo < hi) {
+		const m = (lo + hi + 1) >> 1;
+		if (STARTS[m] <= key) lo = m;
+		else hi = m - 1;
+	}
+	return lo;
 }
+const chunksFor = (bytes: Uint8Array) => [...new Set(KEYS.map(([n]) => chunkOf(hexOf(bytes).slice(0, n))))];
+
+function load(i: number): Promise<void> {
+	let p = loading.get(i);
+	if (!p) {
+		p = CHUNKS[i]().then((m) => {
+			for (const l of m.default.split('\n')) {
+				const t = l.indexOf('\t');
+				table.set(l.slice(0, t), l.slice(t + 1));
+			}
+			done.add(i);
+		});
+		p.catch(() => loading.delete(i));
+		loading.set(i, p);
+	}
+	return p;
+}
+
+/** 이 MAC 들을 찾는 데 드는 조각만 불러온다 (주지 않으면 전부: 등록부 전체 gzip 약 600KB, 조각 하나 8~24KB) */
+export async function loadOui(macs?: Uint8Array[]) {
+	const need = macs ? [...new Set(macs.flatMap(chunksFor))] : CHUNKS.map((_, i) => i);
+	await Promise.all(need.map(load));
+	return { map: table, date: OUI_DATE, count: OUI_COUNT, chunks: done.size, total: CHUNKS.length };
+}
+
+/** 이 MAC 의 조각을 다 불러왔는지 (아직이면 「등록부에 없음」이 아니라 기다림) */
+export const ouiReady = (bytes: Uint8Array) => chunksFor(bytes).every((i) => done.has(i));
 
 export type Vendor = { name: string; prefix: string; registry: 'MA-L' | 'MA-M' | 'MA-S' } | null;
 
 /** 가장 긴 접두사 (MA-S 36비트 → MA-M 28비트 → MA-L 24비트) */
 export function lookup(map: Table, bytes: Uint8Array): Vendor {
-	const hex = [...bytes.slice(0, 6)].map(hx).join('').toUpperCase();
-	for (const [n, reg] of [
-		[9, 'MA-S'],
-		[7, 'MA-M'],
-		[6, 'MA-L']
-	] as const) {
+	const hex = hexOf(bytes);
+	for (const [n, reg] of KEYS) {
 		const v = map.get(hex.slice(0, n));
 		if (v) return { name: v, prefix: hex.slice(0, n), registry: reg };
 	}

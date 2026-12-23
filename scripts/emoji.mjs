@@ -64,7 +64,14 @@ export function build(files) {
 if (process.argv[1]?.endsWith("emoji.mjs")) {
   const dir = process.argv[2];
   const files = {};
-  for (const [f, url] of Object.entries(SRC)) files[f] = dir && fs.existsSync(`${dir}/${f}`) ? fs.readFileSync(`${dir}/${f}`, "utf8") : await (await fetch(url)).text();
+  for (const [f, url] of Object.entries(SRC)) {
+    if (dir && fs.existsSync(`${dir}/${f}`)) files[f] = fs.readFileSync(`${dir}/${f}`, "utf8");
+    else {
+      const r = await fetch(url, { headers: { "user-agent": "toolmini-data-refresh" } });
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      files[f] = await r.text();
+    }
+  }
   const d = build(files);
   fs.writeFileSync(
     new URL("../src/lib/emoji-data.ts", import.meta.url),

@@ -1,5 +1,5 @@
 // 빌드한 사이트를 Chromium 에서 열어 큰 입력을 넣고 결과가 나올 때까지의 시간과 페이지 오류를 잰다 → results.json
-// (diff: 2만 줄 뒤집기·4줄마다 바뀜, json: 1000·1001겹 중첩과 16MB, csv: 20만 행, xml: 2MB·XPath·1001겹, JSON Schema: uniqueItems 8만·오류 8만·재귀 1000겹, toml: 2.5만 줄·1001겹)
+// (diff: 2만 줄 뒤집기·4줄마다 바뀜, json: 1000·1001겹 중첩과 16MB, csv: 20만 행, xml: 8MB·붙여 넣기·XPath·1001겹, JSON Schema: uniqueItems 8만·오류 8만·재귀 1000겹, toml: 10만 줄·1001겹)
 // node run.mjs <빌드 폴더> <출력 json>
 import fs from 'node:fs';
 import http from 'node:http';
@@ -70,12 +70,31 @@ await run('csv-200k', '/csv', async (p) => {
 	for (let i = 0; i < 200000; i++) rows.push(`${String(i).padStart(9, '0')},${i}.${i % 100},이름${i},${String(i % 1000).padStart(6, '0')},${1012345678 + i}`);
 	await p.locator('input[type=file]').first().setInputFiles({ name: 'big.csv', mimeType: 'text/csv', buffer: Buffer.from(rows.join('\n')) });
 }, async (page, timeout) => { await page.getByText(/200000행 ×/).waitFor({ timeout }); return (await page.getByText(/200000행 ×/).innerText()).trim(); });
-// 줄이 아주 많은 글은 Chromium 의 textarea 레이아웃이 느리다 (빈 페이지 textarea 하나에 4만 줄 5~7초, Firefox·WebKit 은 0.1초 — 앱과 무관): 그 기준을 같이 재고, 큰 글은 2만 줄(2MB)로
-// XML: 2MB(2만 항목) 정렬, 1001겹 중첩은 오류(호출 스택이 아니라 1000단계 한도), XPath 로 8만 개 고르기
+// 줄이 아주 많은 글은 Chromium 의 textarea 레이아웃이 느리다 (빈 페이지 textarea 하나에 2만 줄 1.4~3.4초, 8만 줄 34~56초, Firefox·WebKit 은 4만 줄 0.1초): 그 기준을 같이 재고,
+// 1만 줄이 넘으면 BigText 가 입력칸을 감추고 요약을 보여 큰 글도 금방이다
+// XML: 8MB(8만 항목·8만 줄) 정렬, 1001겹 중첩은 오류(호출 스택이 아니라 1000단계 한도), XPath 로 8만 개 고르기
 const xml20k = '<?xml version="1.0"?><root>' + Array.from({ length: 20000 }, (_, i) => `<item id="${i}" type="t${i % 7}"><name>이름 ${i} &amp; x</name><tags><t>a</t><t>b</t></tags><v>${i * 1.5}</v></item>`).join('\n') + '</root>';
+const xml80k = '<?xml version="1.0"?><root>' + Array.from({ length: 80000 }, (_, i) => `<item id="${i}" type="t${i % 7}"><name>이름 ${i} &amp; x</name><tags><t>a</t><t>b</t></tags><v>${i * 1.5}</v></item>`).join('\n') + '</root>';
 const text = async (page, sel, timeout) => { await page.locator(sel).first().waitFor({ timeout }); return (await page.locator(sel).first().innerText()).split('\n')[0].trim(); };
 await run('chromium-textarea-20k-lines', '/xml', async (p) => { await p.evaluate((v) => { const e = document.createElement('textarea'); document.body.append(e); e.value = v; e.offsetHeight; }, xml20k); }, async () => '빈 textarea 에 넣고 그리기만');
-await run('xml-2mb', '/xml', async (p) => { await put(p, '#xml-in', xml20k); }, async (page, timeout) => { const st = await text(page, '#xml-stats', timeout); await page.waitForFunction(() => (document.querySelector('#xml-out')?.textContent?.length ?? 0) > 2e6, null, { timeout }); return st; });
+const big = async (page, id) => `${(await page.locator(`[data-big-for=${id}] p`).first().innerText()).trim()}, 입력칸 ${(await page.locator('#' + id).isVisible()) ? '보임' : '감춤'}`;
+await run('xml-8mb', '/xml', async (p) => { await put(p, '#xml-in', xml80k); }, async (page, timeout) => { const st = await text(page, '#xml-stats', timeout); await page.waitForFunction(() => (document.querySelector('#xml-out')?.textContent?.length ?? 0) > 8e6, null, { timeout }); return `${st} / ${await big(page, 'xml-in')}`; });
+// 실제 붙여 넣기 (ClipboardEvent): 입력칸에 그리기 전에 받아 요약으로. 비우기 → 빈 입력칸, 1만 1줄은 「입력칸에서 고치기」로 다시 입력칸에
+await run('xml-paste-8mb', '/xml', async (p) => {
+	// 예시 XML 이 들어 있어 Ctrl+A 로 고른 뒤 붙여 넣는다
+	await p.locator('#xml-in').focus();
+	await p.keyboard.press('ControlOrMeta+A');
+	await p.evaluate((v) => { const dt = new DataTransfer(); dt.setData('text/plain', v); document.querySelector('#xml-in').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); }, xml80k.replace('<root>', '<root>\n'));
+}, async (page, timeout) => {
+	const st = await text(page, '#xml-stats', timeout);
+	const b = await big(page, 'xml-in');
+	await page.locator('[data-big-for=xml-in]').getByRole('button', { name: '비우기' }).click();
+	const cleared = `비우기 뒤 입력칸 ${(await page.locator('#xml-in').isVisible()) ? '보임' : '감춤'} 값 ${await page.locator('#xml-in').inputValue().then((v) => v.length)}글자`;
+	await put(page, '#xml-in', '<r>' + '<a/>\n'.repeat(10000) + '</r>');
+	await page.locator('[data-big-for=xml-in]').getByRole('button', { name: '입력칸에서 고치기 (느릴 수 있음)' }).click();
+	const forced = `고치기 뒤 입력칸 ${(await page.locator('#xml-in').isVisible()) ? '보임' : '감춤'}, 요약 ${await page.locator('[data-big-for=xml-in]').count()}개`;
+	return `${st} / ${b} / ${cleared} / ${forced}`;
+});
 await run('xml-xpath-20k', '/xml?tab=xpath', async (p) => { await put(p, '#xml-in', xml20k); await put(p, '#xpath-expr', '//item[@type="t3"]/name'); }, async (page, timeout) => `${await text(page, '#xpath-count', timeout)}, 그린 항목 ${await page.locator('#xpath-items li').count()}`);
 await run('xml-depth-1001', '/xml', async (p) => { await put(p, '#xml-in', '<a>'.repeat(1001) + '</a>'.repeat(1001)); }, (page, timeout) => text(page, '#xml-error', timeout));
 await run('xml-depth-100k', '/xml', async (p) => { await put(p, '#xml-in', '<a>'.repeat(100000) + '</a>'.repeat(100000)); }, (page, timeout) => text(page, '#xml-error', timeout));
@@ -91,10 +110,10 @@ await schemaRun('schema-80k-errors', items80k, { type: 'array', items: { propert
 let nest = 0;
 for (let i = 0; i < 1000; i++) nest = [nest];
 await schemaRun('schema-ref-depth-1000', nest, { $ref: '#/$defs/n', $defs: { n: { anyOf: [{ type: 'integer' }, { type: 'array', items: { $ref: '#/$defs/n' } }] } } });
-// TOML: [[server]] 5천 개(2.5만 줄 0.5MB — 줄이 짧아 줄 수로 맞춤)를 JSON 으로, 1001겹 배열은 오류
-const toml5k = Array.from({ length: 5000 }, (_, i) => `[[server]]\nname = "s${i}"\nport = ${8000 + (i % 1000)}\ntags = ["a", "b"]\nmeta = { x = ${i}, y = "z" }\n`).join('\n');
+// TOML: [[server]] 2만 개(10만 줄 2MB)를 JSON 으로, 1001겹 배열은 오류
+const toml20k = Array.from({ length: 20000 }, (_, i) => `[[server]]\nname = "s${i}"\nport = ${8000 + (i % 1000)}\ntags = ["a", "b"]\nmeta = { x = ${i}, y = "z" }\n`).join('\n');
 const tomlRun = (name, src, done) => run(name, '/yaml', async (p) => { await p.locator('#in-fmt').selectOption('toml'); await p.getByRole('button', { name: 'JSON', exact: true }).click().catch(() => {}); await put(p, '#cfg-input', src); }, done);
-await tomlRun('toml-25k-lines', toml5k, async (page, timeout) => { await page.waitForFunction(() => (document.querySelector('#cfg-output')?.textContent ?? '').includes('s4999'), null, { timeout }); return `출력 ${Math.round((await page.evaluate(() => document.querySelector('#cfg-output').textContent.length)) / 1e5) / 10}MB`; });
+await tomlRun('toml-100k-lines', toml20k, async (page, timeout) => { await page.waitForFunction(() => (document.querySelector('#cfg-output')?.textContent ?? '').includes('s19999'), null, { timeout }); return `출력 ${Math.round((await page.evaluate(() => document.querySelector('#cfg-output').textContent.length)) / 1e5) / 10}MB`; });
 await tomlRun('toml-depth-1001', 'a = ' + '['.repeat(1001) + ']'.repeat(1001), (page, timeout) => text(page, '#cfg-error', timeout));
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
 await browser.close();

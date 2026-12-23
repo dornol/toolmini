@@ -1,0 +1,66 @@
+name: Refresh data
+
+# 사이트에 넣어 둔 바깥 자료를 다시 받아, 바뀌었으면 PR 을 연다 (바로 main 에 넣지 않는다):
+#   IEEE MAC 등록부(MA-L·MA-M·MA-S)   → src/lib/oui/            (scripts/oui.mjs)
+#     제조사 정답 tests/fixtures/mac/ref-vendor.json 도 같은 CSV 를 Python 으로 따로 읽어 다시 만든다
+#   유니코드 emoji-test.txt·CLDR 이름 → src/lib/emoji-data.ts  (scripts/emoji.mjs, tests/fixtures/emoji/toned.txt)
+# PR 을 열려면 저장소 설정 Actions → General → "Allow GitHub Actions to create and approve pull requests" 를 켜 둬야 한다
+on:
+  schedule:
+    - cron: '23 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: IEEE 등록부 받기
+        run: |
+          mkdir -p "$RUNNER_TEMP/oui"
+          for f in oui/oui.csv oui28/mam.csv oui36/oui36.csv; do
+            curl -fsSL -A toolmini-data-refresh -o "$RUNNER_TEMP/oui/$(basename $f)" "https://standards-oui.ieee.org/$f"
+          done
+      - run: node scripts/oui.mjs "$RUNNER_TEMP/oui"
+      - name: 제조사 정답 (Python netaddr·csv)
+        run: |
+          mkdir -p "$RUNNER_TEMP/mac"
+          sh tests/fixtures/mac/make.sh "$RUNNER_TEMP/mac" "$RUNNER_TEMP/oui"
+          cp "$RUNNER_TEMP/mac/ref-vendor.json" tests/fixtures/mac/ref-vendor.json
+      - run: node scripts/emoji.mjs
+      - name: 바뀐 것
+        id: diff
+        run: |
+          git status --short
+          if [ -n "$(git status --porcelain)" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+      - name: 시험 (제조사·이모지·감지·전체 단위 시험)
+        if: steps.diff.outputs.changed == '1'
+        run: npm test
+      - name: PR
+        if: steps.diff.outputs.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b="refresh-data/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$b"
+          git add -A
+          git commit -q -m "Refresh the IEEE MAC registry and Unicode emoji data from their sources, regenerating the vendor reference with Python and the skin tone list."
+          git push -q -f origin "$b"
+          body=$(printf '자동 자료 갱신 (%s)\n\n```\n%s\n```\n\n이모지 버전이 바뀌었으면 README 의 `/emoji` 줄(버전·개수)과 tests/unit/emoji.test.mjs 를 같이 고칠 것.' "$(date -u +%Y-%m-%d)" "$(git show --stat --format= HEAD | tail -15)")
+          gh pr create --base main --head "$b" --title "Refresh MAC registry and emoji data ($(date -u +%Y-%m-%d))" --body "$body" || gh pr edit "$b" --body "$body"

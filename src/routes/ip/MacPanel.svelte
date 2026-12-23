@@ -5,7 +5,7 @@
 	let { initial = '' }: { initial?: string } = $props();
 	// svelte-ignore state_referenced_locally
 	let text = $state(initial || '3c:22:fb:12:34:56');
-	let oui = $state<Awaited<ReturnType<typeof M.loadOui>> | null>(null);
+	let oui = $state.raw<Awaited<ReturnType<typeof M.loadOui>> | null>(null);
 	let ouiErr = $state('');
 	// 여러 줄이면 목록(arp -a·ip neigh·show mac address-table), 한 줄이면 자세히
 	const many = $derived(M.extractMacs(text));
@@ -13,14 +13,16 @@
 	const single = $derived(one && !('error' in one) ? one : null);
 	const info = $derived(single ? M.inspect(single) : null);
 	const e64 = $derived(single ? M.eui64(single) : null);
+	// 지금 보이는 MAC 의 조각만 불러온다 (등록부를 29 조각으로 나눠 둠)
 	$effect(() => {
-		if ((single || many.length) && !oui)
-			M.loadOui()
-				.then((t) => (oui = t))
-				.catch((e) => (ouiErr = String(e)));
+		const need = [...(single ? [single.bytes] : []), ...many.map((m) => m.mac.bytes)];
+		if (!need.length || need.every(M.ouiReady)) return;
+		M.loadOui(need)
+			.then((t) => (oui = { ...t }))
+			.catch((e) => (ouiErr = String(e)));
 	});
 	const vendor = (b: Uint8Array) => {
-		if (!oui) return '…';
+		if (!oui || !M.ouiReady(b)) return '…';
 		const v = M.lookup(oui.map, b);
 		return v ? `${v.name} (${v.registry} ${v.prefix})` : (b[0] & 2) === 2 ? '— (로컬 관리)' : '등록부에 없음';
 	};
@@ -69,7 +71,7 @@
 		{:else if one && 'error' in one}
 			<p class="text-warning text-sm">{one.error}</p>
 		{/if}
-		{#if oui}<p class="text-base-content/70 text-xs">IEEE 등록부 {oui.count.toLocaleString()}개 ({oui.date} 기준)</p>{/if}
+		{#if oui}<p class="text-base-content/70 text-xs">IEEE 등록부 {oui.count.toLocaleString()}개 ({oui.date} 기준, 필요한 조각만 불러옴: {oui.chunks}/{oui.total})</p>{/if}
 	</div>
 </section>
 

@@ -55,9 +55,38 @@ it('링크 로컬 = Linux 커널이 더미 인터페이스에 만든 fe80:: 주�
 	}
 });
 
+it('제조사 조각: 찾는 MAC 의 조각만 불러와도 결과가 같고, 모든 항목이 chunkOf 가 고르는 조각에 있다', async () => {
+	const ref = J('ref-vendor.json');
+	const idx = await import('../../src/lib/oui/index.ts');
+	assert.equal(idx.CHUNKS.length, idx.STARTS.length);
+	assert.ok(idx.CHUNKS.length >= 20, `${idx.CHUNKS.length}`);
+	assert.deepEqual([...idx.STARTS].sort(), idx.STARTS);
+	// 조각 하나씩: 각 항목을 chunkOf 가 바로 그 조각으로 고른다 (조각 경계가 70B3D5 같은 MA-S 블록 가운데여도)
+	let n = 0;
+	for (const [i, load] of idx.CHUNKS.entries()) {
+		const lines = (await load()).default.split('\n');
+		n += lines.length;
+		assert.equal(lines[0].split('\t')[0], idx.STARTS[i]);
+		for (const l of lines) assert.equal(M.chunkOf(l.split('\t')[0]), i, l);
+	}
+	assert.equal(n, ref.count);
+	// 처음에는 아무 조각도 없고, MAC 하나를 찾으면 그 조각(1~3개)만
+	const one = mac(VENDOR_MACS[0]).bytes;
+	assert.equal(M.ouiReady(one), false);
+	const t1 = await M.loadOui([one]);
+	assert.ok(t1.chunks >= 1 && t1.chunks <= 3, `${t1.chunks}`);
+	assert.equal(M.ouiReady(one), true);
+	const v = M.lookup(t1.map, one);
+	assert.deepEqual(v ? [v.name, v.prefix, v.registry] : null, ref.vendors[VENDOR_MACS[0]]);
+	// MA-S 블록(70B3D5)·MA-M 이 조각 경계를 걸쳐도: 9·7·6자마다 다른 조각일 수 있다
+	const span = idx.STARTS.find((p) => p.length > 6 && idx.STARTS.some((q) => q.length === 6 && q < p));
+	assert.ok(span, '조각 경계가 7·9자 접두사에 걸친 곳이 있어야 시험이 된다');
+});
+
 it('제조사: 가장 긴 접두사(MA-S → MA-M → MA-L) = 등록부 CSV 를 따로 읽은 Python', async () => {
 	const ref = J('ref-vendor.json');
 	const t = await M.loadOui();
+	assert.equal(t.chunks, t.total);
 	assert.equal(t.count, ref.count);
 	assert.equal(t.map.size, ref.count);
 	for (const s of VENDOR_MACS) {

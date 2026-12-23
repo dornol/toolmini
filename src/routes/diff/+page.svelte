@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DiffView from '#lib/DiffView.svelte';
@@ -126,7 +127,7 @@ features:
 			{#if onFormat}<button class="btn btn-xs btn-ghost border-base-300" onclick={onFormat} disabled={!!error}>포맷</button>{/if}
 			<label class="btn btn-xs btn-ghost border-base-300 focus-within:outline-primary focus-within:outline-2 focus-within:outline-offset-2">파일 열기<input type="file" class="sr-only" onchange={(e) => openFile(e, set)} /></label>
 		</legend>
-		<textarea {id} aria-label={label} class="textarea h-56 w-full font-mono text-xs {error ? 'textarea-error' : ''}" {value} oninput={(e) => set(e.currentTarget.value)} spellcheck="false"></textarea>
+		<BigText {id} aria-label={label} class="textarea h-56 w-full font-mono text-xs {error ? 'textarea-error' : ''}" {value} onvalue={set} spellcheck="false" />
 		{#if error}<p class="label text-error whitespace-normal">{error}</p>{/if}
 	</fieldset>
 {/snippet}
