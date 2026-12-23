@@ -71,7 +71,7 @@
   "errors": []
  },
  "schema-ref-depth-1000": {
-  "result": "$ref 를 250단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 도 300단계에서 RecursionError)",
+  "result": "$ref 를 250단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 은 약 160단계에서 RecursionError)",
   "seconds": "<10",
   "errors": []
  },

@@ -1,0 +1,82 @@
+[
+ {
+  "hex": "f09f9880",
+  "java": "\\uD83D\\uDE00",
+  "python": "\\U0001F600"
+ },
+ {
+  "hex": "f09f918df09f8fbd",
+  "java": "\\uD83D\\uDC4D\\uD83C\\uDFFD",
+  "python": "\\U0001F44D\\U0001F3FD"
+ },
+ {
+  "hex": "f09fa791f09f8fbbe2808df09fa49de2808df09fa791f09f8fbf",
+  "java": "\\uD83E\\uDDD1\\uD83C\\uDFFB\\u200D\\uD83E\\uDD1D\\u200D\\uD83E\\uDDD1\\uD83C\\uDFFF",
+  "python": "\\U0001F9D1\\U0001F3FB\\u200D\\U0001F91D\\u200D\\U0001F9D1\\U0001F3FF"
+ },
+ {
+  "hex": "f09f91a8e2808df09f91a9e2808df09f91a7e2808df09f91a6",
+  "java": "\\uD83D\\uDC68\\u200D\\uD83D\\uDC69\\u200D\\uD83D\\uDC67\\u200D\\uD83D\\uDC66",
+  "python": "\\U0001F468\\u200D\\U0001F469\\u200D\\U0001F467\\u200D\\U0001F466"
+ },
+ {
+  "hex": "f09f87b0f09f87b7",
+  "java": "\\uD83C\\uDDF0\\uD83C\\uDDF7",
+  "python": "\\U0001F1F0\\U0001F1F7"
+ },
+ {
+  "hex": "23efb88fe283a3",
+  "java": "#\\uFE0F\\u20E3",
+  "python": "#\\uFE0F\\u20E3"
+ },
+ {
+  "hex": "e2989defb88f",
+  "java": "\\u261D\\uFE0F",
+  "python": "\\u261D\\uFE0F"
+ },
+ {
+  "hex": "e29da4efb88f",
+  "java": "\\u2764\\uFE0F",
+  "python": "\\u2764\\uFE0F"
+ },
+ {
+  "hex": "f09f8fb3efb88fe2808df09f8c88",
+  "java": "\\uD83C\\uDFF3\\uFE0F\\u200D\\uD83C\\uDF08",
+  "python": "\\U0001F3F3\\uFE0F\\u200D\\U0001F308"
+ },
+ {
+  "hex": "f09f8fb4f3a081a7f3a081a2f3a081b3f3a081a3f3a081b4f3a081bf",
+  "java": "\\uD83C\\uDFF4\\uDB40\\uDC67\\uDB40\\uDC62\\uDB40\\uDC73\\uDB40\\uDC63\\uDB40\\uDC74\\uDB40\\uDC7F",
+  "python": "\\U0001F3F4\\U000E0067\\U000E0062\\U000E0073\\U000E0063\\U000E0074\\U000E007F"
+ },
+ {
+  "hex": "c2a9",
+  "java": "\\u00A9",
+  "python": "\\u00A9"
+ },
+ {
+  "hex": "ed959ceab880",
+  "java": "\\uD55C\\uAE00",
+  "python": "\\uD55C\\uAE00"
+ },
+ {
+  "hex": "65cc81",
+  "java": "e\\u0301",
+  "python": "e\\u0301"
+ },
+ {
+  "hex": "f09d849e",
+  "java": "\\uD834\\uDD1E",
+  "python": "\\U0001D11E"
+ },
+ {
+  "hex": "61f09f988062",
+  "java": "a\\uD83D\\uDE00b",
+  "python": "a\\U0001F600b"
+ },
+ {
+  "hex": "f09faba8",
+  "java": "\\uD83E\\uDEE8",
+  "python": "\\U0001FAE8"
+ }
+]

@@ -250,7 +250,7 @@ class Parser {
 		if (this.startsWith('true')) return (this.pos += 4), true;
 		if (this.startsWith('false')) return (this.pos += 5), false;
 		if (ch === '[' || ch === '{') {
-			// 호출 스택을 넘기 전에 (Python tomllib 은 1000겹 가까이에서 RecursionError)
+			// 호출 스택을 넘기 전에 (Python 3.13 tomllib 은 배열 약 500겹·인라인 표 약 330겹에서 RecursionError — tests/fixtures/limits)
 			if (++this.nest > MAX_NEST) this.fail(`배열·인라인 표 중첩이 너무 깊습니다 (${MAX_NEST}단계 넘음)`);
 			try {
 				return ch === '[' ? this.array() : this.inlineTable();

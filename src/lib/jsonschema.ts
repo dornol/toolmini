@@ -112,7 +112,7 @@ function isMultiple(x: number, d: number): boolean {
 // (anyOf 등은 경로를 새로 세므로 경로가 아니라 값 자체로 본다. 원시값은 아래로 내려갈 곳이 없어 같은 값이 다시 나오면 역시 고리)
 type Ctx = { root: Schema; anchors: Map<string, Schema>; notes: Set<string>; opts: ValidateOptions; draft7: boolean; depth: number; active: Map<Schema, Set<unknown>> };
 /** 재귀 스키마로 따라 들어가는 $ref 단계 한도: 브라우저마다 다른 호출 스택을 넘기 전에 같은 자리에서 멈춘다
- * (Node·Chromium 에서 anyOf 를 낀 재귀는 약 400단계에서 스택이 넘친다. Python jsonschema 4.26 은 300단계에 RecursionError) */
+ * (Node·Chromium 에서 anyOf 를 낀 재귀는 약 400단계에서 스택이 넘친다. Python jsonschema 4.26 은 약 160단계에서 RecursionError — tests/fixtures/limits) */
 export const MAX_REF_DEPTH = 250;
 
 /** uniqueItems 용: jsonEqual 이 같다고 보는 값은 같은 글 (객체 키 순서 무시) */
@@ -160,7 +160,7 @@ function collectAnchors(s: unknown, m: Map<string, Schema>) {
 }
 
 function check(schema: Schema, inst: unknown, path: (string | number)[], sp: string, ctx: Ctx, out: SchemaError[]): void {
-	if (ctx.depth > MAX_REF_DEPTH) throw new Error(`$ref 를 ${MAX_REF_DEPTH}단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 도 300단계에서 RecursionError)`);
+	if (ctx.depth > MAX_REF_DEPTH) throw new Error(`$ref 를 ${MAX_REF_DEPTH}단계 넘게 따라 들어갔습니다 — 값이 너무 깊어 검사를 멈춥니다 (Python jsonschema 4.26 은 약 160단계에서 RecursionError)`);
 	if (schema === true || schema === undefined) return;
 	if (schema === false) return void out.push({ path: ptr(path), schemaPath: sp, keyword: 'false', message: '스키마가 false 라 어떤 값도 받지 않습니다' });
 	const s = schema;

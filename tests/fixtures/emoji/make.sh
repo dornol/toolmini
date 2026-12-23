@@ -1,6 +1,6 @@
 #!/bin/sh
 # 글자 정보 기준: Java 21(리터럴·length·codePointCount·UTF-8·BreakIterator) → ref-java.tsv, Python 3.13 + regex(리터럴·len·UTF-16·\X) → ref-python.tsv,
-# MySQL 8.4 utf8mb3·utf8mb4 열에 넣기·CHAR_LENGTH·LENGTH → ref-mysql.tsv, 버전 → versions.txt
+# MySQL 8.4 utf8mb3·utf8mb4 열에 넣기·CHAR_LENGTH·LENGTH → ref-mysql.tsv, 버전 → versions.txt, Java·Python 에 넣은 이스케이프 → literals.json
 # 사용: sh make.sh [출력 폴더(기본: 이 폴더)]
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -32,3 +32,4 @@ while read -r h; do
   printf "%s\t%s\t%s\n" "$h" "$r" "$l"
 done < "$T/samples.txt" > "$OUT/ref-mysql.tsv"
 { cat "$T/jv.txt" "$T/py.txt"; docker exec $DB mysql -V; } > "$OUT/versions.txt"
+cp "$T/literals.json" "$OUT/literals.json"

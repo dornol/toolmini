@@ -59,6 +59,28 @@ export function chunks(e, target = 60000) {
   return out;
 }
 
+/** 조각 파일(c00.ts…)과 index.ts 를 out 폴더(URL, / 로 끝남)에 쓴다. 항목이 그대로면 index.ts 의 날짜를 그대로 둔다 → { date, parts } */
+export function writeOui(e, out, today, target = 60000) {
+  const parts = chunks(e, target);
+  // 항목이 그대로면 날짜도 그대로 (자료 갱신 작업이 날짜만 바뀐 PR 을 만들지 않게)
+  const old = fs.existsSync(new URL("index.ts", out)) ? fs.readFileSync(new URL("index.ts", out), "utf8") : "";
+  const oldBody = fs.existsSync(out) ? fs.readdirSync(out).filter((f) => /^c\d+\.ts$/.test(f)).sort().map((f) => fs.readFileSync(new URL(f, out), "utf8")).join("") : "";
+  const same = oldBody.includes("export default") && parts.map(([, l]) => JSON.stringify(l.join("\n"))).every((b) => oldBody.includes(b)) && old.includes(`OUI_COUNT = ${e.length};`);
+  const date = (same && /OUI_DATE = '([\d-]+)'/.exec(old)?.[1]) || today;
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out);
+  const head = "// scripts/oui.mjs 가 IEEE 등록부(MA-L·MA-M·MA-S)에서 만든 파일 — 손으로 고치지 않는다\n";
+  parts.forEach(([, lines], i) => fs.writeFileSync(new URL(`c${String(i).padStart(2, "0")}.ts`, out), head + `// 「접두사\\t회사」 줄 (접두사 6자 MA-L·7자 MA-M·9자 MA-S, 사전 순)\nexport default ${JSON.stringify(lines.join("\n"))};\n`));
+  fs.writeFileSync(
+    new URL("index.ts", out),
+    head +
+      `// 조각마다 첫 접두사: 찾는 MAC 의 9·7·6자 접두사가 들어갈 조각만 불러온다 (전체 gzip 약 570KB, 조각 하나 약 20KB)\n` +
+      `export const OUI_DATE = '${date}';\nexport const OUI_COUNT = ${e.length};\nexport const STARTS: string[] = ${JSON.stringify(parts.map((p) => p[0]))};\n` +
+      `export const CHUNKS: (() => Promise<{ default: string }>)[] = [\n${parts.map((_, i) => `\t() => import('./c${String(i).padStart(2, "0")}.js')`).join(",\n")}\n];\n`
+  );
+  return { date, parts };
+}
+
 if (process.argv[1]?.endsWith("oui.mjs")) {
   const dir = process.argv[2];
   const texts = [];
@@ -72,23 +94,6 @@ if (process.argv[1]?.endsWith("oui.mjs")) {
   }
   const e = entries(texts);
   if (e.length < 40000) throw new Error(`항목이 ${e.length}개뿐 — 등록부를 제대로 받지 못한 듯`);
-  const parts = chunks(e);
-  const out = new URL("../src/lib/oui/", import.meta.url);
-  // 항목이 그대로면 날짜도 그대로 (자료 갱신 작업이 날짜만 바뀐 PR 을 만들지 않게)
-  const old = fs.existsSync(new URL("index.ts", out)) ? fs.readFileSync(new URL("index.ts", out), "utf8") : "";
-  const oldBody = fs.existsSync(out) ? fs.readdirSync(out).filter((f) => /^c\d+\.ts$/.test(f)).sort().map((f) => fs.readFileSync(new URL(f, out), "utf8")).join("") : "";
-  const same = oldBody.includes("export default") && parts.map(([, l]) => JSON.stringify(l.join("\n"))).every((b) => oldBody.includes(b)) && old.includes(`OUI_COUNT = ${e.length};`);
-  const date = (same && /OUI_DATE = '([\d-]+)'/.exec(old)?.[1]) || new Date().toISOString().slice(0, 10);
-  fs.rmSync(out, { recursive: true, force: true });
-  fs.mkdirSync(out);
-  const head = "// scripts/oui.mjs 가 IEEE 등록부(MA-L·MA-M·MA-S)에서 만든 파일 — 손으로 고치지 않는다\n";
-  parts.forEach(([, lines], i) => fs.writeFileSync(new URL(`c${String(i).padStart(2, "0")}.ts`, out), head + `// 「접두사\\t회사」 줄 (접두사 6자 MA-L·7자 MA-M·9자 MA-S, 사전 순)\nexport default ${JSON.stringify(lines.join("\n"))};\n`));
-  fs.writeFileSync(
-    new URL("index.ts", out),
-    head +
-      `// 조각마다 첫 접두사: 찾는 MAC 의 9·7·6자 접두사가 들어갈 조각만 불러온다 (전체 gzip 약 570KB, 조각 하나 약 20KB)\n` +
-      `export const OUI_DATE = '${date}';\nexport const OUI_COUNT = ${e.length};\nexport const STARTS: string[] = ${JSON.stringify(parts.map((p) => p[0]))};\n` +
-      `export const CHUNKS: (() => Promise<{ default: string }>)[] = [\n${parts.map((_, i) => `\t() => import('./c${String(i).padStart(2, "0")}.js')`).join(",\n")}\n];\n`
-  );
+  const { date, parts } = writeOui(e, new URL("../src/lib/oui/", import.meta.url), new Date().toISOString().slice(0, 10));
   console.log(`${e.length} 항목, ${parts.length} 조각, ${date}`);
 }

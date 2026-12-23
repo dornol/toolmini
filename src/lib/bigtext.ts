@@ -41,17 +41,25 @@ export function head(s: string, lines = 20, width = 300): string {
 /** 선택한 곳에 붙여 넣은 결과 */
 export const splice = (s: string, start: number, end: number, t: string) => s.slice(0, start) + t + s.slice(end);
 
-export function sizeLabel(s: string): string {
-	// UTF-8 바이트 (TextEncoder 로 8MB 를 다시 만드는 대신 셈)
+/** UTF-8 바이트 수 (TextEncoder 로 8MB 를 다시 만들지 않고 셈. 짝 없는 서로게이트는 TextEncoder 처럼 U+FFFD 3바이트) */
+export function utf8Bytes(s: string): number {
 	let b = 0;
 	for (let i = 0; i < s.length; i++) {
 		const c = s.charCodeAt(i);
 		if (c < 0x80) b += 1;
 		else if (c < 0x800) b += 2;
-		else if (c >= 0xd800 && c < 0xdc00 && i + 1 < s.length) {
-			b += 4;
-			i++;
+		else if (c >= 0xd800 && c < 0xdc00) {
+			const d = s.charCodeAt(i + 1);
+			if (d >= 0xdc00 && d < 0xe000) {
+				b += 4;
+				i++;
+			} else b += 3;
 		} else b += 3;
 	}
+	return b;
+}
+
+export function sizeLabel(s: string): string {
+	const b = utf8Bytes(s);
 	return b < 1024 * 1024 ? `${(b / 1024).toFixed(1)}KB` : `${(b / 1024 / 1024).toFixed(1)}MB`;
 }

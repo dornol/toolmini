@@ -34,7 +34,14 @@
 		set(e.currentTarget.value);
 		(rest.oninput as ((e: Event) => void) | undefined)?.(e);
 	}
+	let summary = $state<HTMLElement>();
+	/** Firefox 는 글을 넣을 수 없는 요소(요약 칸)에 초점이 있을 때 붙여 넣기 이벤트를 그 요소로 보내지 않는다: 문서에서 받아 요약 칸 몫이면 처리 */
+	function docPaste(e: ClipboardEvent) {
+		if (e.defaultPrevented || !summary || document.activeElement !== summary) return;
+		onpaste(e);
+	}
 	function onpaste(e: ClipboardEvent) {
+		if (e.defaultPrevented) return;
 		const t = e.clipboardData?.getData('text/plain');
 		if (!t) return;
 		const ta = e.currentTarget instanceof HTMLTextAreaElement ? e.currentTarget : null;
@@ -59,10 +66,11 @@
 	}
 </script>
 
+<svelte:document onpaste={docPaste} />
 <textarea {...rest} {id} class="{cls} {hide ? 'hidden' : ''}" {value} {oninput} {onpaste} {ondragover} {ondrop}></textarea>
 {#if stats}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (붙여 넣기를 받으려면 초점을 받아야 한다) -->
-	<div class="border-base-300 bg-base-200 rounded-box flex flex-col gap-2 border p-3" role="region" aria-label="큰 입력 요약 (여기에 붙여 넣으면 바꿈)" tabindex="0" data-big-for={id} {onpaste} {ondragover} {ondrop}>
+	<div class="border-base-300 bg-base-200 rounded-box flex flex-col gap-2 border p-3" role="region" aria-label="큰 입력 요약 (여기에 붙여 넣으면 바꿈)" tabindex="0" data-big-for={id} bind:this={summary} {onpaste} {ondragover} {ondrop}>
 		<p class="text-sm font-semibold">큰 입력 · {stats.size} · {stats.lines}줄</p>
 		<p class="text-base-content/70 text-xs">줄이 아주 많은 글은 브라우저(특히 Chrome)의 입력칸이 그리는 데만 몇 초~몇십 초 걸려, 입력칸 대신 요약을 보입니다. 결과는 그대로 계산합니다. 여기를 눌러 붙여 넣거나 파일을 끌어 놓으면 바꿉니다.</p>
 		<pre class="bg-base-100 max-h-40 overflow-auto rounded p-2 font-mono text-xs">{stats.head}</pre>

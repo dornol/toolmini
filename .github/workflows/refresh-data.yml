@@ -62,5 +62,7 @@ jobs:
           git add -A
           git commit -q -m "Refresh the IEEE MAC registry and Unicode emoji data from their sources, regenerating the vendor reference with Python and the skin tone list."
           git push -q -f origin "$b"
-          body=$(printf '자동 자료 갱신 (%s)\n\n```\n%s\n```\n\n이모지 버전이 바뀌었으면 README 의 `/emoji` 줄(버전·개수)과 tests/unit/emoji.test.mjs 를 같이 고칠 것.' "$(date -u +%Y-%m-%d)" "$(git show --stat --format= HEAD | tail -15)")
+          # PR 본문의 ` 는 Markdown 코드 표시라 펼치지 않는다
+          # shellcheck disable=SC2016
+          body=$(printf '자동 자료 갱신 (%s)\n\n```\n%s\n```\n\n이모지 버전이 바뀌었으면 README 의 `/emoji` 줄(버전·개수)을 같이 고칠 것.' "$(date -u +%Y-%m-%d)" "$(git show --stat --format= HEAD | tail -15)")
           gh pr create --base main --head "$b" --title "Refresh MAC registry and emoji data ($(date -u +%Y-%m-%d))" --body "$body" || gh pr edit "$b" --body "$body"

@@ -1,4 +1,4 @@
-import { it } from 'vitest';
+import { it, vi } from 'vitest';
 // mac.ts: 표기·EUI-64·링크 로컬을 Python netaddr 1.3 과, 링크 로컬을 Linux 커널(더미 인터페이스에 MAC 을 준 주소)과, 제조사를 등록부 CSV 를 따로 읽은 Python 과,
 // Docker 브리지 MAC 이 무작위 로컬 관리 주소인지 (tests/fixtures/mac/make.sh)
 import assert from 'node:assert/strict';
@@ -81,6 +81,36 @@ it('제조사 조각: 찾는 MAC 의 조각만 불러와도 결과가 같고, �
 	// MA-S 블록(70B3D5)·MA-M 이 조각 경계를 걸쳐도: 9·7·6자마다 다른 조각일 수 있다
 	const span = idx.STARTS.find((p) => p.length > 6 && idx.STARTS.some((q) => q.length === 6 && q < p));
 	assert.ok(span, '조각 경계가 7·9자 접두사에 걸친 곳이 있어야 시험이 된다');
+});
+
+it('제조사 조각 경계: 조각이 MA-S·MA-M 블록 가운데서 나뉘어도, 그 MAC 의 조각만 불러온 새 모듈의 결과 = 등록부 전체', async () => {
+	const idx = await import('../../src/lib/oui/index.ts');
+	const full = await M.loadOui();
+	const lines = (await Promise.all(idx.CHUNKS.map((c) => c()))).flatMap((m) => m.default.split('\n').map((l) => l.split('\t')[0]));
+	// 경계마다 양옆 항목과, 경계가 걸친 6자 블록의 MA-L 자리·다음 블록 첫 자리로 MAC 을 만든다
+	const pad = (p) => (p + '000000000000').slice(0, 12);
+	const probes = new Set();
+	for (const start of idx.STARTS.slice(1)) {
+		const at = lines.indexOf(start);
+		for (const p of [lines[at - 1], start, lines[at + 1], start.slice(0, 6), start.slice(0, 7)]) if (p) probes.add(pad(p));
+		probes.add(pad(start).slice(0, 9) + 'FFF');
+	}
+	const inner = idx.STARTS.filter((p, i) => i && lines.some((l) => l.length === 6 && l === p.slice(0, 6) && l < p));
+	assert.ok(inner.length >= 1, '6자 MA-L 항목과 그 안의 MA-S·MA-M 이 다른 조각에 있는 경계가 있어야 시험이 된다');
+	let k = 0;
+	for (const h of probes) {
+		const bytes = Uint8Array.from(h.match(/../g).map((x) => parseInt(x, 16)));
+		vi.resetModules();
+		k++;
+		const F = await import('../../src/lib/mac.ts');
+		assert.notEqual(F, M, '새 모듈이어야 불러온 조각이 비어 있다');
+		assert.equal(F.ouiReady(bytes), false);
+		const t = await F.loadOui([bytes]);
+		assert.ok(t.chunks <= 3 && t.chunks < t.total, `${h}: ${t.chunks}`);
+		assert.equal(F.ouiReady(bytes), true);
+		assert.deepEqual(F.lookup(t.map, bytes), M.lookup(full.map, bytes), h);
+	}
+	assert.ok(k >= 50, `${k}`);
 });
 
 it('제조사: 가장 긴 접두사(MA-S → MA-M → MA-L) = 등록부 CSV 를 따로 읽은 Python', async () => {

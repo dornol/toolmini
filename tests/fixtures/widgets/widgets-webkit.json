@@ -1,0 +1,119 @@
+{
+ "browser": "webkit",
+ "smallPaste": {
+  "prevented": false,
+  "trusted": true
+ },
+ "smallPasteValue": "<a/><b/>",
+ "bigPaste": {
+  "prevented": true,
+  "trusted": true
+ },
+ "splice": {
+  "len": 168906,
+  "start": "HEAD<r>\n<i n",
+  "end": "</r>TAIL",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "splicedRight": true,
+ "pasteFast": true,
+ "summaryPaste0": {
+  "prevented": true,
+  "trusted": true
+ },
+ "summaryPaste": {
+  "len": 168898,
+  "start": "<r>\n<i n=\"0\"",
+  "end": "\"/>\n</r>",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "summaryPasteStats": "잘 짜인 XML · 요소 12001개",
+ "cleared": {
+  "len": 0,
+  "start": "",
+  "end": "",
+  "textarea": true,
+  "summary": null
+ },
+ "dragoverFiles": true,
+ "dragoverText": false,
+ "dropPrevented": true,
+ "dropped": {
+  "len": 168898,
+  "start": "<f>\n<i n=\"0\"",
+  "end": "\"/>\n</f>",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "summaryDropPrevented": true,
+ "summaryDropped": {
+  "len": 168898,
+  "start": "<r>\n<i n=\"0\"",
+  "end": "\"/>\n</r>",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "forced": {
+  "len": 168898,
+  "start": "<r>\n<i n=\"0\"",
+  "end": "\"/>\n</r>",
+  "textarea": true,
+  "summary": null
+ },
+ "shrunk": {
+  "len": 8,
+  "start": "<small/>",
+  "end": "<small/>",
+  "textarea": true,
+  "summary": null
+ },
+ "bigAgain": {
+  "len": 168898,
+  "start": "<r>\n<i n=\"0\"",
+  "end": "\"/>\n</r>",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "summaryFocusable": true,
+ "diffPaste": {
+  "prevented": true,
+  "trusted": true
+ },
+ "diffLeft": {
+  "len": 168898,
+  "start": "<r>\n<i n=\"0\"",
+  "end": "\"/>\n</r>",
+  "textarea": false,
+  "summary": "큰 입력 · 164.9KB · 12,002줄"
+ },
+ "diffStat": "+1",
+ "emojiTotal": 1923,
+ "emojiTabStops": 1,
+ "emojiPerRow": 20,
+ "emojiMoves": [
+  1,
+  2,
+  1,
+  21,
+  41,
+  21,
+  20,
+  19,
+  18,
+  1922,
+  1922,
+  1922,
+  0,
+  0
+ ],
+ "emojiLeft": -1,
+ "emojiBack": true,
+ "emojiPicked": {
+  "label": "활짝 웃는 얼굴",
+  "shown": "😀",
+  "name": "활짝 웃는 얼굴"
+ },
+ "errors": []
+}

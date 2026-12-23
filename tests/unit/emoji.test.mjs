@@ -10,6 +10,18 @@ const FX = 'tests/fixtures/emoji/';
 const tsv = (f) => fs.readFileSync(FX + f, 'utf8').trim().split('\n').map((l) => l.split('\t'));
 const hex = (s) => Buffer.from(s).toString('hex');
 
+it('Java·Python 에 넣은 리터럴(literals.json)이 지금 코드의 이스케이프와 같다 (그래야 아래 「같은 문자열」 판정이 지금 코드에 대한 것)', () => {
+	const lit = JSON.parse(fs.readFileSync(FX + 'literals.json', 'utf8'));
+	assert.equal(lit.length, SAMPLES.length);
+	for (const [i, s] of SAMPLES.entries()) {
+		const esc = Object.fromEntries(E.charInfo(s).escapes.map((e) => [e.label, e.value]));
+		assert.deepEqual(lit[i], { hex: hex(s), java: esc['Java·Kotlin (UTF-16)'], python: esc['Python·C# (\\U)'] }, s);
+	}
+	// BMP 밖 글자는 Java 에서 서로게이트 둘, Python 에서 \U 8자리
+	assert.ok(lit.some((x) => /\\uD83D\\uDE00/.test(x.java)));
+	assert.ok(lit.some((x) => /\\U0001F600/.test(x.python)));
+});
+
 it('Java 21: 우리 Java 이스케이프가 같은 문자열, length·codePointCount·UTF-8·BreakIterator 글자 수', () => {
 	const rows = tsv('ref-java.tsv');
 	assert.equal(rows.length, SAMPLES.length);

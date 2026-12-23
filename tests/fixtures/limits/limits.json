@@ -1,0 +1,19 @@
+{
+ "versions": {
+  "python": "3.13.18",
+  "lxml": "6.0.2",
+  "libxml2": "2.14.6",
+  "jsonschema": "4.26.0"
+ },
+ "libxml2_default": 256,
+ "libxml2_huge": 2048,
+ "tomllib_array": 495,
+ "tomllib_inline": 329,
+ "jsonschema_ref": 163,
+ "errors": {
+  "libxml2_default": "XMLSyntaxError: Excessive depth in document: 256",
+  "libxml2_huge": "XMLSyntaxError: Excessive depth in document: 2048",
+  "tomllib_array": "RecursionError: maximum recursion depth exceeded",
+  "jsonschema_ref": "RecursionError: maximum recursion depth exceeded"
+ }
+}

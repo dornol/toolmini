@@ -16,6 +16,8 @@ if (process.argv[1]?.endsWith("gen.mjs")) {
   const dir = process.argv[2];
   const o = await ours();
   fs.writeFileSync(`${dir}/ours.json`, JSON.stringify(o, null, 1));
+  // Java·Python 소스에 넣은 이스케이프 그대로 (단위 시험이 지금 코드의 이스케이프와 맞춘다: 두 언어가 원래 글자로 읽은 것이 이 글)
+  fs.writeFileSync(`${dir}/literals.json`, JSON.stringify(o.map((x) => ({ hex: x.hex, java: x.java, python: x.python })), null, 1) + "\n");
   fs.writeFileSync(`${dir}/samples.txt`, o.map((x) => x.hex).join("\n") + "\n");
   const java = `import java.nio.charset.StandardCharsets; import java.nio.file.*; import java.text.BreakIterator; import java.util.*;
 public class Ref { public static void main(String[] a) throws Exception {

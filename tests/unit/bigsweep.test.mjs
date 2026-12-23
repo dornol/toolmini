@@ -151,3 +151,31 @@ it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML 8MB·붙
 	assert.match(r['schema-ref-depth-1000'].result, /250단계/);
 	assert.match(r['toml-depth-1001'].result, /1000단계 넘음/);
 });
+
+it('한도 문구의 숫자 = 실제 라이브러리에서 잰 한도 (tests/fixtures/limits: libxml2 2.14 기본·huge, Python 3.13 tomllib·jsonschema 4.26)', async () => {
+	const L = JSON.parse(fs.readFileSync('tests/fixtures/limits/limits.json', 'utf8'));
+	assert.match(L.versions.libxml2, /^2\.1[4-9]\./);
+	assert.match(L.errors.libxml2_default, new RegExp(`Excessive depth in document: ${L.libxml2_default}`));
+	assert.match(L.errors.libxml2_huge, new RegExp(`Excessive depth in document: ${L.libxml2_huge}`));
+	assert.match(L.errors.tomllib_array, /RecursionError/);
+	assert.match(L.errors.jsonschema_ref, /RecursionError/);
+	const X = await import('../../src/lib/xmldoc.ts');
+	const S = await import('../../src/lib/jsonschema.ts');
+	const xml = (d) => '<a>'.repeat(d) + '</a>'.repeat(d);
+	// XML: libxml2 기본 한도까지는 알림 없고 하나 넘으면 알림, 오류 문구의 두 숫자
+	assert.deepEqual(X.parseXml(xml(L.libxml2_default)).notes, []);
+	assert.match(X.parseXml(xml(L.libxml2_default + 1)).notes[0], new RegExp(`기본 한도 ${L.libxml2_default}단계.*${L.libxml2_huge} 까지`));
+	assert.throws(() => X.parseXml(xml(X.MAX_XML_DEPTH + 1)), new RegExp(`기본 ${L.libxml2_default}, XML_PARSE_HUGE 로 ${L.libxml2_huge} 에서`));
+	// Python 은 호출 스택(1000 프레임)에 걸리는 한도라 「약 N」: 10단계 안
+	const about = (re, s) => +re.exec(s)[1];
+	const nest = (d) => { let v = 0; for (let i = 0; i < d; i++) v = [v]; return v; };
+	const msg = (() => { try { S.validate({ $ref: '#/$defs/n', $defs: { n: { anyOf: [{ type: 'integer' }, { type: 'array', items: { $ref: '#/$defs/n' } }] } } }, nest(1000)); } catch (e) { return e.message; } })();
+	assert.ok(Math.abs(about(/jsonschema 4\.26 은 약 (\d+)단계/, msg) - L.jsonschema_ref) <= 10, `${msg} / ${L.jsonschema_ref}`);
+	const readme = fs.readFileSync('README.md', 'utf8');
+	assert.ok(Math.abs(about(/Python jsonschema 는 약 (\d+)단계/, readme) - L.jsonschema_ref) <= 10);
+	assert.ok(Math.abs(about(/tomllib 은 약 (\d+)단계/, readme) - L.tomllib_array) <= 10);
+	assert.match(readme, new RegExp(`libxml2 는 기본 ${L.libxml2_default}·huge ${L.libxml2_huge}`));
+	const toml = fs.readFileSync('src/lib/toml.ts', 'utf8');
+	assert.ok(Math.abs(about(/tomllib 은 배열 약 (\d+)겹/, toml) - L.tomllib_array) <= 10);
+	assert.ok(Math.abs(about(/인라인 표 약 (\d+)겹/, toml) - L.tomllib_inline) <= 10);
+});
