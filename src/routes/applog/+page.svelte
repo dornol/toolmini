@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { onHandoff, sendTo } from '#lib/handoff.js';
@@ -112,7 +113,7 @@
 				<label class="btn btn-xs btn-ghost border-base-300">파일 열기<input type="file" class="hidden" accept=".log,.txt,.json,.ndjson,text/*" onchange={onFile} /></label>
 			</div>
 		</div>
-		<textarea id="al-in" wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={reset} spellcheck="false" aria-label="애플리케이션 로그" placeholder={'2026-03-10T09:15:30.123Z ERROR 7 --- [shop] [nio-8080-exec-1] [4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] c.e.shop.OrderService : Payment failed\njava.net.SocketTimeoutException: Read timed out\n\tat ...'}></textarea>
+		<BigText id="al-in" wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={reset} spellcheck="false" aria-label="애플리케이션 로그" placeholder={'2026-03-10T09:15:30.123Z ERROR 7 --- [shop] [nio-8080-exec-1] [4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7] c.e.shop.OrderService : Payment failed\njava.net.SocketTimeoutException: Read timed out\n\tat ...'} />
 		<details class="text-base-content/70 text-xs">
 			<summary class="cursor-pointer">traceId 를 로그에 남기려면</summary>
 			<div class="mt-2 flex flex-col gap-1">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -76,7 +77,7 @@
 				<button class="btn btn-xs btn-soft" onclick={() => loadSample('JDK8_WINDOWS')}>예시: JDK 8 Windows GC</button>
 			</div>
 		</div>
-		<textarea class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="hs_err 로그" placeholder={'#\n# A fatal error has been detected by the Java Runtime Environment:\n#\n#  SIGSEGV (0xb) at pc=0x00007f…, pid=1, tid=87\n…'}></textarea>
+		<BigText class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="hs_err 로그" placeholder={'#\n# A fatal error has been detected by the Java Runtime Environment:\n#\n#  SIGSEGV (0xb) at pc=0x00007f…, pid=1, tid=87\n…'} />
 		<DropZone onfiles={onFiles} accept=".log,.txt" label="또는 hs_err_pid*.log 파일을 끌어다 놓기" />
 		{#if fileName}<p class="text-base-content/70 text-xs">파일: <span class="font-mono">{fileName}</span></p>{/if}
 		{#if loadError}<div role="alert" class="alert alert-error alert-soft text-sm">{loadError}</div>{/if}

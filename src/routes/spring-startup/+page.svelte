@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -157,7 +158,7 @@
 				{/each}
 			</div>
 		</div>
-		<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => { runIdx = 0; selLine = null; }} spellcheck="false" aria-label="시작 로그" placeholder={'  .   ____          _            __ _ _\n :: Spring Boot ::               (v3.5.0)\n2026-01-01T09:00:00.000+09:00  INFO 1234 --- [demo] [           main] c.e.DemoApplication : Starting DemoApplication using Java 21 ...\n...\nAPPLICATION FAILED TO START'}></textarea>
+		<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => { runIdx = 0; selLine = null; }} spellcheck="false" aria-label="시작 로그" placeholder={'  .   ____          _            __ _ _\n :: Spring Boot ::               (v3.5.0)\n2026-01-01T09:00:00.000+09:00  INFO 1234 --- [demo] [           main] c.e.DemoApplication : Starting DemoApplication using Java 21 ...\n...\nAPPLICATION FAILED TO START'} />
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<label class="flex cursor-pointer items-center gap-2 text-sm">
 				<input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />

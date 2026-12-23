@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { diffDocs, toMarkdown, type Severity, type Change } from '#lib/openapi-diff.js';
@@ -70,9 +71,9 @@
 						<label class="btn btn-xs btn-ghost border-base-300 ml-auto">파일 열기<input type="file" class="hidden" accept=".json,.yaml,.yml" onchange={(e) => onFile(e, side as 'before' | 'after')} /></label>
 					</div>
 					{#if side === 'before'}
-						<textarea id="oad-before" wrap="off" class="textarea h-64 w-full font-mono text-xs" bind:value={before} spellcheck="false" aria-label={label} placeholder="openapi: 3.0.3 ..."></textarea>
+						<BigText id="oad-before" wrap="off" class="textarea h-64 w-full font-mono text-xs" bind:value={before} spellcheck="false" aria-label={label} placeholder="openapi: 3.0.3 ..." />
 					{:else}
-						<textarea id="oad-after" wrap="off" class="textarea h-64 w-full font-mono text-xs" bind:value={after} spellcheck="false" aria-label={label} placeholder="openapi: 3.1.0 ..."></textarea>
+						<BigText id="oad-after" wrap="off" class="textarea h-64 w-full font-mono text-xs" bind:value={after} spellcheck="false" aria-label={label} placeholder="openapi: 3.1.0 ..." />
 					{/if}
 				</div>
 			{/each}

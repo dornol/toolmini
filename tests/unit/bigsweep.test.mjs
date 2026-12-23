@@ -58,7 +58,7 @@ it('JSON 중첩은 1000겹까지 (Jackson 2.23 StreamReadConstraints 와 같은 
 
 it('실제 Chromium 에서 큰 입력: diff 2만 줄은 3000줄만 그리고 더 보기, JSON 16MB·1000겹, CSV 20만 행이 10초 안에, 페이지 오류 없이', () => {
 	const R = JSON.parse(fs.readFileSync(new URL('../fixtures/bigui/results.json', import.meta.url), 'utf8'));
-	for (const [k, v] of Object.entries(R)) if (k !== 'browser') assert.deepEqual([k, v.seconds, v.errors], [k, '<10', []]);
+	for (const [k, v] of Object.entries(R)) if (k !== 'browser' && k !== 'bigtextPages') assert.deepEqual([k, v.seconds, v.errors], [k, '<10', []]);
 	assert.match(R['diff-reversed'].result, /^\+19999 −19999, 처음 그린 줄 3000, 더 보기 뒤 12000/);
 	assert.match(R['diff-every4'].result, /^\+5000 −5000, 처음 그린 줄 3000, 더 보기 뒤 12000/);
 	assert.equal(R['json-depth-1000'].result, 'ok');
@@ -139,7 +139,7 @@ it('XML·TOML 깊은 중첩: 1000단계까지는 되고 넘으면 줄·칸이 �
 
 it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML 8MB·붙여 넣기·JSON Schema·TOML 10만 줄도 10초 안 (1만 줄 넘으면 입력칸 대신 요약), 페이지 오류 없음, 한도는 알아볼 수 있는 말로', () => {
 	const r = JSON.parse(fs.readFileSync('tests/fixtures/bigui/results.json', 'utf8'));
-	for (const [k, v] of Object.entries(r)) if (k !== 'browser') assert.ok(v.seconds === '<10' && !v.errors.length && !String(v.result).startsWith('timeout'), `${k}: ${JSON.stringify(v)}`);
+	for (const [k, v] of Object.entries(r)) if (k !== 'browser' && k !== 'bigtextPages') assert.ok(v.seconds === '<10' && !v.errors.length && !String(v.result).startsWith('timeout'), `${k}: ${JSON.stringify(v)}`);
 	assert.match(r['xml-8mb'].result, /요소 480001개.*큰 입력 · 8\.4MB · 80,000줄, 입력칸 감춤/);
 	// 실제 붙여 넣기(Ctrl+A 뒤 ClipboardEvent)도 입력칸에 그리기 전에 받아 요약으로, 비우기·고치기 단추
 	assert.match(r['xml-paste-8mb'].result, /요소 480001개 .* \/ 큰 입력 · 8\.4MB · 80,001줄, 입력칸 감춤 \/ 비우기 뒤 입력칸 보임 값 0글자 \/ 고치기 뒤 입력칸 보임, 요약 0개$/);
@@ -150,6 +150,16 @@ it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML 8MB·붙
 	assert.equal(r['schema-80k-errors'].result, '오류 80000개, 그린 줄 500, 앞 500개만');
 	assert.match(r['schema-ref-depth-1000'].result, /250단계/);
 	assert.match(r['toml-depth-1001'].result, /1000단계 넘음/);
+});
+
+it('긴 글을 붙여 넣을 만한 입력칸은 모두 큰 입력 요약으로 (bigui: 페이지마다 보이는 칸에 2만 줄 → 요약으로 바뀐 칸/보이는 칸, 3초 넘은 칸·페이지 오류 없음)', () => {
+	const r = JSON.parse(fs.readFileSync('tests/fixtures/bigui/results.json', 'utf8'));
+	// Chromium textarea 는 2만 줄만으로 1.4초 넘게 멈춰서 (Firefox·WebKit 은 빠름) 로그·설정·덤프를 붙여 넣는 칸은 BigText 를 쓴다
+	const want = { '/text#길이 · 바이트': 1, '/text#목록 비교 · 정렬': 2, '/json': 1, '/xml': 1, '/yaml': 1, '/diff': 2, '/accesslog': 1, '/applog': 1, '/gclog': 1, '/hserr': 1, '/stacktrace': 1, '/spring-startup': 1, '/build': 1, '/k8s': 1, '/mask': 3, '/csv': 1, '/base64': 2, '/hash': 1, '/regex': 1, '/sql': 1, '/explain': 1, '/heap-histo': 2, '/metrics': 1, '/openapi-diff': 2 };
+	assert.deepEqual(r.bigtextPages, Object.fromEntries(Object.entries(want).map(([k, n]) => [k, `${n}/${n}`])));
+	// 결과 목록과 실제 소스가 어긋나지 않게: 각 페이지가 BigText 를 쓰고, 목록 밖 페이지에서 새로 쓰면 여기 넣으라고 알린다
+	const users = fs.globSync('src/routes/**/*.svelte').filter((f) => fs.readFileSync(f, 'utf8').includes('<BigText')).map((f) => '/' + f.split('/')[2]);
+	assert.deepEqual([...new Set(users)].sort(), [...new Set(Object.keys(want).map((k) => k.split('#')[0]))].sort());
 });
 
 it('한도 문구의 숫자 = 실제 라이브러리에서 잰 한도 (tests/fixtures/limits: libxml2 2.14 기본·huge, Python 3.13 tomllib·jsonschema 4.26)', async () => {

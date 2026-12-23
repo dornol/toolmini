@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -251,7 +252,7 @@
 					<button class="btn btn-xs btn-ghost border-base-300 font-normal" onclick={() => loadSample('CAUSE_CHAIN')}>예시: 원인 사슬</button>
 				</span>
 			</div>
-			<textarea id="trace-input" class="textarea h-48 w-full font-mono text-xs" bind:value={traceText} oninput={() => (selGroup = 0)} spellcheck="false" placeholder={'java.lang.IllegalStateException: ...\n\tat com.acme.OrderService.pay(OrderService.java:42)\n\t...\nCaused by: java.net.SocketTimeoutException: Read timed out'}></textarea>
+			<BigText id="trace-input" class="textarea h-48 w-full font-mono text-xs" bind:value={traceText} oninput={() => (selGroup = 0)} spellcheck="false" placeholder={'java.lang.IllegalStateException: ...\n\tat com.acme.OrderService.pay(OrderService.java:42)\n\t...\nCaused by: java.net.SocketTimeoutException: Read timed out'} />
 			{@render settings(traceGuess)}
 		</div>
 	</section>
@@ -332,7 +333,7 @@
 					<button class="btn btn-xs btn-ghost border-base-300 font-normal" onclick={() => loadSample('BUSY_DUMP')}>예시: 요청 스레드 경합</button>
 				</span>
 			</div>
-			<textarea id="dump-input" class="textarea h-48 w-full font-mono text-xs" bind:value={dumpText} oninput={() => { selDump = 0; stateFilter = ''; threadQuery = ''; }} spellcheck="false" placeholder={'"http-nio-8080-exec-1" #35 daemon prio=5 ... waiting for monitor entry\n   java.lang.Thread.State: BLOCKED (on object monitor)\n\tat com.acme.OrderService.pay(OrderService.java:42)\n\t- waiting to lock <0x000000071a2b3c4d> (a java.lang.Object)'}></textarea>
+			<BigText id="dump-input" class="textarea h-48 w-full font-mono text-xs" bind:value={dumpText} oninput={() => { selDump = 0; stateFilter = ''; threadQuery = ''; }} spellcheck="false" placeholder={'"http-nio-8080-exec-1" #35 daemon prio=5 ... waiting for monitor entry\n   java.lang.Thread.State: BLOCKED (on object monitor)\n\tat com.acme.OrderService.pay(OrderService.java:42)\n\t- waiting to lock <0x000000071a2b3c4d> (a java.lang.Object)'} />
 			{@render settings(dumpGuess)}
 			{#if dumpError}<p class="text-error text-sm" role="alert">{dumpError}</p>{/if}
 		</div>

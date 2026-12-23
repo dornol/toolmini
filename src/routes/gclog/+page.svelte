@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
@@ -137,7 +138,7 @@
 				<button class="btn btn-xs btn-ghost border-base-300 ml-auto" onclick={clearFile}>닫기</button>
 			</div>
 		{:else}
-			<textarea id="gc-input" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="GC 로그" placeholder={'[2026-12-10T10:00:00.123+0900][0.123s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(256M) 2.345ms\n...'}></textarea>
+			<BigText id="gc-input" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" aria-label="GC 로그" placeholder={'[2026-12-10T10:00:00.123+0900][0.123s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 24M->3M(256M) 2.345ms\n...'} />
 		{/if}
 		<DropZone onfiles={onFiles} accept=".log,.txt,.gz,.current,.0,.1,.2,.3,.4,.5" label="또는 GC 로그 파일을 끌어다 놓기 (gc.log, .gz 도 됨)" />
 		{#if loading}<p class="text-sm" aria-live="polite">파일을 읽는 중…</p>{/if}

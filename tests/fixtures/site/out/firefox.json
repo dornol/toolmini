@@ -31,23 +31,23 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "20aafffa0434d95b"
+     "hash": "82f40a92ab96df98"
     },
     {
      "step": "예시: nginx (시간 포함)",
-     "hash": "786e9435ef75fa18"
+     "hash": "8708f8bed69321c3"
     },
     {
      "step": "예시: Tomcat·Spring Boot",
-     "hash": "295c0c7e773ff11e"
+     "hash": "68abe3500b2598f1"
     },
     {
      "step": "예시: AWS ALB",
-     "hash": "f928f39ab5467a0c"
+     "hash": "c29f63ae90437796"
     },
     {
      "step": "User-Agent 만 붙여 넣기 (브라우저·봇·도구)",
-     "hash": "1395037b00cc8060"
+     "hash": "5932905a3879a307"
     }
    ]
   },
@@ -222,59 +222,59 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "a8c2ecbaa52bcb3e"
+     "hash": "f01bc9a45556717a"
     },
     {
      "step": "예시: Gradle 컴파일",
-     "hash": "dd180925d430d1e1"
+     "hash": "d432800982fc27a6"
     },
     {
      "step": "예시: Gradle 테스트",
-     "hash": "3f8b06c003179151"
+     "hash": "915d8c43f9db5c5d"
     },
     {
      "step": "예시: 의존성 없음",
-     "hash": "6424ab68ca181a59"
+     "hash": "3898f45d777642fb"
     },
     {
      "step": "예시: 저장소 접속",
-     "hash": "a35c2b0a1a0fe302"
+     "hash": "6c54ddc21dbed52f"
     },
     {
      "step": "예시: toolchain",
-     "hash": "8b6f0ac7a1dbab55"
+     "hash": "ee6aa264596fd5f2"
     },
     {
      "step": "예시: 플러그인",
-     "hash": "329eb06bba5b3d62"
+     "hash": "d3c46f5caf22888d"
     },
     {
      "step": "예시: 스크립트 오타",
-     "hash": "b1d0562746f6b7c0"
+     "hash": "8a6e0e413f5a6a3c"
     },
     {
      "step": "예시: Gradle JVM",
-     "hash": "53f6e9b3e3e24e9c"
+     "hash": "a4ae92066a7f21b0"
     },
     {
      "step": "예시: Maven 컴파일",
-     "hash": "4faceefae58d035f"
+     "hash": "bb7511e452671a72"
     },
     {
      "step": "예시: Maven 테스트",
-     "hash": "237a27e43eb33144"
+     "hash": "02210ebcce75a904"
     },
     {
      "step": "예시: Maven 의존성",
-     "hash": "bee442110b97b422"
+     "hash": "14509776c1839fac"
     },
     {
      "step": "예시: release 버전",
-     "hash": "f694023e96be17cd"
+     "hash": "96bed42f157befff"
     },
     {
      "step": "예시: pom 문법",
-     "hash": "6c763dd731d45ef3"
+     "hash": "c0d02eac19594ed0"
     }
    ]
   },
@@ -436,11 +436,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "15126d397b5d9f76"
+     "hash": "4aba02707c032889"
     },
     {
      "step": "예시 (엑셀이 망가뜨린 CSV)",
-     "hash": "6bf9213191ffa310"
+     "hash": "181bb299f7947bf8"
     }
    ]
   },
@@ -881,11 +881,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "286412d8026749c7"
+     "hash": "8f34e6f34d400f02"
     },
     {
      "step": "비교 값 넣기",
-     "hash": "7f17149bb62f5e67"
+     "hash": "bf86f22154aafc8d"
     }
    ]
   },
@@ -902,19 +902,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "89fcc609be852254"
+     "hash": "f4d0531aff1c4f61"
     },
     {
      "step": "예시: 앞·뒤 비교 (JDK 21 jcmd)",
-     "hash": "3a7938a1087f8a84"
+     "hash": "8cc042479d54fb08"
     },
     {
      "step": "예시: 3개 이어 붙임 (JDK 8 jmap)",
-     "hash": "f65b845c955e0008"
+     "hash": "14f2574f1fdbe924"
     },
     {
      "step": "예시: 하나만",
-     "hash": "29e806284b389a53"
+     "hash": "1653e2741848b47e"
     }
    ]
   },
@@ -931,23 +931,23 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "752cd9314104d662"
+     "hash": "1c9b379dde3b51ca"
     },
     {
      "step": "예시: 네이티브 라이브러리",
-     "hash": "334159d462f8bd00"
+     "hash": "15ea616b558bab95"
     },
     {
      "step": "예시: 컨테이너 메모리 부족",
-     "hash": "cba9f73833f25409"
+     "hash": "0af94efacba3804f"
     },
     {
      "step": "예시: JIT 코드",
-     "hash": "aa781aa95a5f2100"
+     "hash": "bce192159ee515f8"
     },
     {
      "step": "예시: JDK 8 Windows GC",
-     "hash": "331ba32721431bef"
+     "hash": "8123f92b855a487a"
     }
    ]
   },
@@ -1259,75 +1259,75 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "f13106de5e5b9fd5"
+     "hash": "c9afa46ded06197f"
     },
     {
      "step": "예시: 오류로 종료",
-     "hash": "d2103fb653e1b571"
+     "hash": "9928d4be319f936e"
     },
     {
      "step": "예시: OOMKilled (JVM)",
-     "hash": "5dd3e2ddbffd7452"
+     "hash": "fe281d7800480ba7"
     },
     {
      "step": "예시: Spring 시작 실패",
-     "hash": "5a72fdb8d324db6c"
+     "hash": "35c1e4fd08641318"
     },
     {
      "step": "예시: 이미지 태그",
-     "hash": "9d6f923889cff218"
+     "hash": "bfcac852c0b7b0d7"
     },
     {
      "step": "예시: 레지스트리 주소",
-     "hash": "005f9cc8ef0b52bb"
+     "hash": "c3dbaa0bdfdc2b3e"
     },
     {
      "step": "예시: CPU 부족",
-     "hash": "a3578422b49b47fb"
+     "hash": "0b330ee79d44d341"
     },
     {
      "step": "예시: nodeSelector",
-     "hash": "ce89c25e527d2f56"
+     "hash": "7128112cade9602d"
     },
     {
      "step": "예시: PVC",
-     "hash": "660c2632e8fefdf4"
+     "hash": "d3c68bcde467d815"
     },
     {
      "step": "예시: ConfigMap 없음",
-     "hash": "98192544dc70ab9f"
+     "hash": "d06d226e2319d7de"
     },
     {
      "step": "예시: Secret 마운트",
-     "hash": "4fe9de1b1c9689c0"
+     "hash": "8900812c5a0db6b7"
     },
     {
      "step": "예시: liveness",
-     "hash": "214db989d11f02e8"
+     "hash": "6ae669e06b553ebb"
     },
     {
      "step": "예시: readiness",
-     "hash": "8a3801a886f0a3ae"
+     "hash": "690b29b56578675e"
     },
     {
      "step": "예시: 실행 파일 없음",
-     "hash": "b8b5d3fac78f314a"
+     "hash": "aff7b75e30ca358c"
     },
     {
      "step": "예시: 끝나는 작업",
-     "hash": "0ad72e6999b59531"
+     "hash": "c9b643e1025bc2dd"
     },
     {
      "step": "예시: init 컨테이너",
-     "hash": "68e828becf3d1e52"
+     "hash": "5ef1ee38dcbfe271"
     },
     {
      "step": "예시: 파드 목록",
-     "hash": "8c9611efddbbba9a"
+     "hash": "1ff4dff2195fb3ad"
     },
     {
      "step": "예시: 정상",
-     "hash": "2dcee1fe530cb5d2"
+     "hash": "7c7fb149247f8b21"
     }
    ]
   },
@@ -1457,11 +1457,11 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "e1d4681d61ac5f44"
+     "hash": "cd032d5fadde7d0d"
     },
     {
      "step": "예시",
-     "hash": "07eb4d1de08fb36e"
+     "hash": "8b5b2e4fd03b79b3"
     }
    ]
   },
@@ -1920,43 +1920,43 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "972fe085794ab1c9"
+     "hash": "654fe9aa4f34a91a"
     },
     {
      "step": "예시: 성공",
-     "hash": "c36cf5f23172779c"
+     "hash": "05c9c3f5ac3792dd"
     },
     {
      "step": "예시: 느린 시작",
-     "hash": "01a4e4807db46d46"
+     "hash": "f8f9741a89d10130"
     },
     {
      "step": "예시: 빈 없음",
-     "hash": "573d4ea3966bfbc1"
+     "hash": "83b10dc576d7a3b3"
     },
     {
      "step": "예시: 순환 참조",
-     "hash": "7893c5e4214ef7fd"
+     "hash": "f5ab407384e3a41a"
     },
     {
      "step": "예시: 포트 충돌",
-     "hash": "69ad7a7ff455e4ea"
+     "hash": "8977774a6f5570aa"
     },
     {
      "step": "예시: DB 로그인 실패",
-     "hash": "c96859f886728bf2"
+     "hash": "6085d53e4b0dfc54"
     },
     {
      "step": "예시: 설정 값 없음",
-     "hash": "2f1d179911fe75d3"
+     "hash": "593d9102946d63b5"
     },
     {
      "step": "예시: Java 버전",
-     "hash": "e0998b4d912c1de6"
+     "hash": "8bee6ce9d03d0cfc"
     },
     {
      "step": "예시: /actuator/startup",
-     "hash": "a350b15779e7c257"
+     "hash": "59426a0ff8edf6f7"
     }
    ]
   },
@@ -2293,7 +2293,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 15
+    "clicked": 16
    },
    "outputs": [
     {

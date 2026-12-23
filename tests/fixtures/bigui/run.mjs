@@ -115,6 +115,49 @@ const toml20k = Array.from({ length: 20000 }, (_, i) => `[[server]]\nname = "s${
 const tomlRun = (name, src, done) => run(name, '/yaml', async (p) => { await p.locator('#in-fmt').selectOption('toml'); await p.getByRole('button', { name: 'JSON', exact: true }).click().catch(() => {}); await put(p, '#cfg-input', src); }, done);
 await tomlRun('toml-100k-lines', toml20k, async (page, timeout) => { await page.waitForFunction(() => (document.querySelector('#cfg-output')?.textContent ?? '').includes('s19999'), null, { timeout }); return `출력 ${Math.round((await page.evaluate(() => document.querySelector('#cfg-output').textContent.length)) / 1e5) / 10}MB`; });
 await tomlRun('toml-depth-1001', 'a = ' + '['.repeat(1001) + ']'.repeat(1001), (page, timeout) => text(page, '#cfg-error', timeout));
+// BigText 를 쓰는 페이지마다: 보이는 입력칸에 2만 줄 → 요약으로 바뀐 칸 수 / 보이는 칸 수, 모두 3초 안인지 (그대로 두면 Chromium textarea 만으로 1.4초 넘음)
+const lines20k = Array.from({ length: 20000 }, (_, i) => `2026-12-23 10:${String(i % 60).padStart(2, '0')}:00.123 INFO [main] c.e.App - line ${i} user=u${i % 97} took=${i % 500}ms`).join('\n');
+const BIGTEXT_PAGES = ['/text#길이 · 바이트', '/text#목록 비교 · 정렬', '/json', '/xml', '/yaml', '/diff', '/accesslog', '/applog', '/gclog', '/hserr', '/stacktrace', '/spring-startup', '/build', '/k8s', '/mask', '/csv', '/base64', '/hash', '/regex', '/sql', '/explain', '/heap-histo', '/metrics', '/openapi-diff'];
+out.bigtextPages = {};
+for (const r of BIGTEXT_PAGES) {
+	const page = await browser.newPage();
+	const errors = [];
+	page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 120)));
+	// '/페이지#탭' 이면 그 탭을 눌러 연 뒤 (탭 안에만 있는 칸)
+	const [route, tab] = r.split('#');
+	await page.goto(base + route);
+	await page.waitForLoadState('networkidle');
+	if (tab) {
+		await page.getByRole('tab', { name: tab, exact: true }).click();
+		await page.waitForTimeout(300);
+	}
+	// id 없는 작은 칸(예: /mask 의 사용자 단어)도 있어 순번 표시를 붙여 고른다
+	const ids = await page.evaluate(() => [...document.querySelectorAll('main textarea')].filter((t) => t.checkVisibility() && !t.readOnly).map((t, i) => ((t.dataset.bt = String(i)), t.id)));
+	let summaries = 0;
+	let slow = 0;
+	for (const [i, id] of ids.entries()) {
+		const ms = await page.evaluate(async ([i, v]) => {
+			const t = document.querySelector(`[data-bt="${i}"]`);
+			const s = performance.now();
+			t.value = v;
+			t.dispatchEvent(new Event('input', { bubbles: true }));
+			await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+			document.body.offsetHeight;
+			return performance.now() - s;
+		}, [i, lines20k]);
+		if (id && (await page.locator(`[data-big-for="${id}"]`).count())) summaries++;
+		// 칸마다 따로 잰다 (앞 칸 2만 줄이 남아 있으면 /mask 처럼 가릴 말 2만 개 × 원문 2만 줄 계산이 섞인다)
+		await page.evaluate((i) => {
+			const t = document.querySelector(`[data-bt="${i}"]`);
+			t.value = '';
+			t.dispatchEvent(new Event('input', { bubbles: true }));
+		}, i);
+		if (ms > 3000) slow++;
+	}
+	out.bigtextPages[r] = `${summaries}/${ids.length}${slow ? `, 3초 넘음 ${slow}` : ''}${errors.length ? `, 오류 ${errors.join(' | ')}` : ''}`;
+	console.log(r, out.bigtextPages[r]);
+	await page.close();
+}
 fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n');
 await browser.close();
 server.close();

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import * as M from '#lib/metrics.js';
 	import type { HttpRow } from '#lib/metrics.js';
@@ -115,11 +116,11 @@
 				<label class="btn btn-xs btn-ghost">파일 열기<input type="file" class="hidden" accept=".txt,.prom,.json,text/plain,application/json" onchange={(e) => onFile(e, 'cur')} /></label>
 			</div>
 		</div>
-		<textarea id="m-cur" class="textarea h-40 w-full font-mono text-xs" bind:value={cur} spellcheck="false" aria-label="지금 메트릭" placeholder={'curl -s localhost:8080/actuator/prometheus 결과\n# HELP hikaricp_connections_active Active connections\n# TYPE hikaricp_connections_active gauge\nhikaricp_connections_active{pool="HikariPool-1"} 10.0'}></textarea>
+		<BigText id="m-cur" class="textarea h-40 w-full font-mono text-xs" bind:value={cur} spellcheck="false" aria-label="지금 메트릭" placeholder={'curl -s localhost:8080/actuator/prometheus 결과\n# HELP hikaricp_connections_active Active connections\n# TYPE hikaricp_connections_active gauge\nhikaricp_connections_active{pool="HikariPool-1"} 10.0'} />
 		<label class="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={showPrev} />이전 스냅숏과 비교 (카운터·히스토그램을 그 사이 증가량으로)</label>
 		{#if showPrev}
 			<div class="flex items-center gap-2 text-sm"><span>이전 스냅숏</span><label class="btn btn-xs btn-ghost ml-auto">파일 열기<input type="file" class="hidden" accept=".txt,.prom,text/plain" onchange={(e) => onFile(e, 'prev')} /></label></div>
-			<textarea id="m-prev" class="textarea h-28 w-full font-mono text-xs" bind:value={prev} spellcheck="false" aria-label="이전 메트릭" placeholder="몇 초~몇 분 전에 찍은 같은 앱의 /actuator/prometheus"></textarea>
+			<BigText id="m-prev" class="textarea h-28 w-full font-mono text-xs" bind:value={prev} spellcheck="false" aria-label="이전 메트릭" placeholder="몇 초~몇 분 전에 찍은 같은 앱의 /actuator/prometheus" />
 		{/if}
 		{#if parsedCur?.errors.length}<p class="text-warning text-sm">읽지 못한 줄: <code>{parsedCur.errors.join(' / ')}</code></p>{/if}
 		<details class="text-sm">

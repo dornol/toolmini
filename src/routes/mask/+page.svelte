@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -91,7 +92,7 @@ at /home/minjun/app/lib/shop.jar`;
 				<label class="btn btn-xs btn-ghost border-base-300 ml-auto">파일 열기<input type="file" class="hidden" onchange={onfile} /></label>
 				<button class="btn btn-xs btn-soft" onclick={() => (text = SAMPLE)}>예시</button>
 			</div>
-			<textarea class="textarea h-80 w-full font-mono text-xs" wrap="off" bind:value={text} spellcheck="false" aria-label="원문" placeholder="로그·설정·문서를 붙여 넣으세요"></textarea>
+			<BigText class="textarea h-80 w-full font-mono text-xs" wrap="off" bind:value={text} spellcheck="false" aria-label="원문" placeholder="로그·설정·문서를 붙여 넣으세요" />
 		</div>
 	</section>
 
@@ -133,11 +134,11 @@ at /home/minjun/app/lib/shop.jar`;
 		<div class="grid gap-3 md:grid-cols-2">
 			<label class="text-sm">
 				<span class="mb-1 block">직접 가릴 말 <span class="text-base-content/60 text-xs">(회사·서버·사람 이름, 줄이나 쉼표로 나눔)</span></span>
-				<textarea class="textarea h-16 w-full font-mono text-xs" bind:value={customText} placeholder="acme, prod-db-01, 홍길동"></textarea>
+				<BigText class="textarea h-16 w-full font-mono text-xs" bind:value={customText} placeholder="acme, prod-db-01, 홍길동" />
 			</label>
 			<label class="text-sm">
 				<span class="mb-1 block">그대로 둘 도메인 <span class="text-base-content/60 text-xs">(도메인을 켰을 때, 하위 도메인 포함)</span></span>
-				<textarea class="textarea h-16 w-full font-mono text-xs" bind:value={keepText} placeholder="mycompany.com"></textarea>
+				<BigText class="textarea h-16 w-full font-mono text-xs" bind:value={keepText} placeholder="mycompany.com" />
 			</label>
 		</div>
 		<p class="text-base-content/60 text-xs">

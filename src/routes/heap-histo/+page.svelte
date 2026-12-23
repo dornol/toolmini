@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { maxOf } from '#lib/utils.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import FindingList from '#lib/FindingList.svelte';
@@ -76,14 +77,14 @@
 					<span>앞 (기준) <span class="text-base-content/60 text-xs">· 여러 개 이어 붙여도 됨</span></span>
 					<label class="btn btn-xs btn-ghost border-base-300 ml-auto">파일<input type="file" class="hidden" accept=".txt,.log,text/*" onchange={(e) => onFile(e, 'before')} /></label>
 				</div>
-				<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={before} spellcheck="false" aria-label="앞 히스토그램" placeholder={' num     #instances         #bytes  class name (module)\n-------------------------------------------------------\n   1:         48733        5293544  [B (java.base@21)\n   2:         43520        1044480  java.lang.String (java.base@21)\n…\nTotal        262814       13358216'}></textarea>
+				<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={before} spellcheck="false" aria-label="앞 히스토그램" placeholder={' num     #instances         #bytes  class name (module)\n-------------------------------------------------------\n   1:         48733        5293544  [B (java.base@21)\n   2:         43520        1044480  java.lang.String (java.base@21)\n…\nTotal        262814       13358216'} />
 			</div>
 			<div class="flex flex-col gap-1">
 				<div class="flex items-center gap-2 text-sm">
 					<span>뒤 <span class="text-base-content/60 text-xs">· 비교할 때만</span></span>
 					<label class="btn btn-xs btn-ghost border-base-300 ml-auto">파일<input type="file" class="hidden" accept=".txt,.log,text/*" onchange={(e) => onFile(e, 'after')} /></label>
 				</div>
-				<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={after} spellcheck="false" aria-label="뒤 히스토그램" placeholder="몇 분 뒤(부하가 비슷할 때) 같은 방법으로 뜬 히스토그램"></textarea>
+				<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={after} spellcheck="false" aria-label="뒤 히스토그램" placeholder="몇 분 뒤(부하가 비슷할 때) 같은 방법으로 뜬 히스토그램" />
 			</div>
 		</div>
 		<details class="text-base-content/70 text-xs">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as Q from '#lib/sql.js';
@@ -108,14 +109,14 @@
 			{/if}
 			<button class="btn btn-sm btn-ghost border-base-300 ml-auto" onclick={() => (input = '')}>지우기</button>
 		</div>
-		<textarea
+		<BigText
 			id="sql-input"
 			aria-label="로그 또는 SQL"
 			class="textarea mt-2 h-56 w-full font-mono text-sm"
 			bind:value={input}
 			spellcheck="false"
 			placeholder="==>  Preparing: … / ==> Parameters: … 로그, Hibernate 로그, 또는 SQL"
-		></textarea>
+		 />
 		<p class="text-base-content/70 text-sm" id="detected">
 			{#if stmts.length}
 				로그에서 SQL {stmts.length}개를 찾았습니다 ({[...new Set(stmts.map((s) => SOURCE_LABEL[s.source]))].join(', ')})

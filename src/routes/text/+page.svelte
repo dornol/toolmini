@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as T from '#lib/text.js';
@@ -203,7 +204,7 @@
 {:else if tab === 'length'}
 	<section class="panel rounded-tl-none">
 		<div class="card-body">
-			<textarea id="len-input" aria-label="길이를 셀 문자열" class="textarea h-32 w-full" bind:value={lenInput}></textarea>
+			<BigText id="len-input" aria-label="길이를 셀 문자열" class="textarea h-32 w-full" bind:value={lenInput} />
 			<div class="stats stats-vertical sm:stats-horizontal bg-base-200 w-full" id="len-stats">
 				<div class="stat px-4 py-3"><div class="stat-title">글자 (화면 기준)</div><div class="stat-value text-2xl" data-stat="graphemes">{stats.graphemes}</div><div class="stat-desc">이모지 조합도 한 글자</div></div>
 				<div class="stat px-4 py-3"><div class="stat-title">코드 포인트</div><div class="stat-value text-2xl" data-stat="codepoints">{stats.codePoints}</div><div class="stat-desc">MySQL·PostgreSQL 글자 수</div></div>
@@ -420,8 +421,8 @@
 	<section class="panel rounded-tl-none">
 		<div class="card-body gap-3">
 			<div class="grid gap-3 md:grid-cols-2">
-				<label class="flex flex-col gap-1 text-sm"><span>목록 A <span class="text-base-content/70">({la.length}줄)</span></span><textarea id="list-a" class="textarea h-40 w-full font-mono text-sm" bind:value={listA} spellcheck="false"></textarea></label>
-				<label class="flex flex-col gap-1 text-sm"><span>목록 B <span class="text-base-content/70">({lb.length}줄, 두 목록을 비교할 때만)</span></span><textarea id="list-b" class="textarea h-40 w-full font-mono text-sm" bind:value={listB} spellcheck="false"></textarea></label>
+				<label class="flex flex-col gap-1 text-sm"><span>목록 A <span class="text-base-content/70">({la.length}줄)</span></span><BigText id="list-a" class="textarea h-40 w-full font-mono text-sm" bind:value={listA} spellcheck="false" /></label>
+				<label class="flex flex-col gap-1 text-sm"><span>목록 B <span class="text-base-content/70">({lb.length}줄, 두 목록을 비교할 때만)</span></span><BigText id="list-b" class="textarea h-40 w-full font-mono text-sm" bind:value={listB} spellcheck="false" /></label>
 			</div>
 			<div class="flex flex-wrap items-center gap-3 text-sm">
 				<label class="flex items-center gap-1"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={listTrim} />앞뒤 공백 지우기</label>

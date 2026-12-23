@@ -16,6 +16,9 @@
 		/** 안에서 값이 바뀔 때 (bind:value 대신 쓸 때) */
 		onvalue?: (v: string) => void;
 	} = $props();
+	/** id 를 주지 않은 입력칸도 요약 칸과 짝을 짓게 (data-big-for) */
+	const uid = $props.id();
+	const tid = $derived(id ?? `bigtext-${uid}`);
 
 	/** 「입력칸에서 고치기」를 누르면 큰 글도 입력칸에 (값이 한도 밑으로 내려가면 풀림) */
 	let forced = $state(false);
@@ -67,10 +70,10 @@
 </script>
 
 <svelte:document onpaste={docPaste} />
-<textarea {...rest} {id} class="{cls} {hide ? 'hidden' : ''}" {value} {oninput} {onpaste} {ondragover} {ondrop}></textarea>
+<textarea {...rest} id={tid} class="{cls} {hide ? 'hidden' : ''}" {value} {oninput} {onpaste} {ondragover} {ondrop}></textarea>
 {#if stats}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex (붙여 넣기를 받으려면 초점을 받아야 한다) -->
-	<div class="border-base-300 bg-base-200 rounded-box flex flex-col gap-2 border p-3" role="region" aria-label="큰 입력 요약 (여기에 붙여 넣으면 바꿈)" tabindex="0" data-big-for={id} bind:this={summary} {onpaste} {ondragover} {ondrop}>
+	<div class="border-base-300 bg-base-200 rounded-box flex flex-col gap-2 border p-3" role="region" aria-label="큰 입력 요약 (여기에 붙여 넣으면 바꿈)" tabindex="0" data-big-for={tid} bind:this={summary} {onpaste} {ondragover} {ondrop}>
 		<p class="text-sm font-semibold">큰 입력 · {stats.size} · {stats.lines}줄</p>
 		<p class="text-base-content/70 text-xs">줄이 아주 많은 글은 브라우저(특히 Chrome)의 입력칸이 그리는 데만 몇 초~몇십 초 걸려, 입력칸 대신 요약을 보입니다. 결과는 그대로 계산합니다. 여기를 눌러 붙여 넣거나 파일을 끌어 놓으면 바꿉니다.</p>
 		<pre class="bg-base-100 max-h-40 overflow-auto rounded p-2 font-mono text-xs">{stats.head}</pre>

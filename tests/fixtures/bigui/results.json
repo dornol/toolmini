@@ -84,5 +84,31 @@
   "result": "1행: 배열·인라인 표 중첩이 너무 깊습니다 (1000단계 넘음) (1005칸)",
   "seconds": "<10",
   "errors": []
+ },
+ "bigtextPages": {
+  "/text#길이 · 바이트": "1/1",
+  "/text#목록 비교 · 정렬": "2/2",
+  "/json": "1/1",
+  "/xml": "1/1",
+  "/yaml": "1/1",
+  "/diff": "2/2",
+  "/accesslog": "1/1",
+  "/applog": "1/1",
+  "/gclog": "1/1",
+  "/hserr": "1/1",
+  "/stacktrace": "1/1",
+  "/spring-startup": "1/1",
+  "/build": "1/1",
+  "/k8s": "1/1",
+  "/mask": "3/3",
+  "/csv": "1/1",
+  "/base64": "2/2",
+  "/hash": "1/1",
+  "/regex": "1/1",
+  "/sql": "1/1",
+  "/explain": "1/1",
+  "/heap-histo": "2/2",
+  "/metrics": "1/1",
+  "/openapi-diff": "2/2"
  }
 }

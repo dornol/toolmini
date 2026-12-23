@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { maxOf } from '#lib/utils.js';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -142,14 +143,14 @@
 			<button class="btn btn-xs btn-soft ml-auto" onclick={loadSample}>예시 (엑셀이 망가뜨린 CSV)</button>
 		</div>
 		<DropZone {onfiles} accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" label="xlsx·csv 파일을 끌어다 놓거나 클릭해서 선택" />
-		<textarea
+		<BigText
 			class="textarea h-28 w-full font-mono text-xs"
 			wrap="off"
 			bind:value={text}
 			spellcheck="false"
 			aria-label="CSV 붙여넣기"
 			placeholder="또는 CSV·엑셀에서 복사한 표(탭 구분)를 붙여 넣으세요"
-		></textarea>
+		 />
 		{#if error}<div role="alert" class="alert alert-error alert-soft text-sm">{error}</div>{/if}
 	</div>
 </section>

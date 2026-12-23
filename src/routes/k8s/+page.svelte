@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import FindingList from '#lib/FindingList.svelte';
@@ -83,7 +84,7 @@
 				{/each}
 			</div>
 		</div>
-		<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (selLine = null)} spellcheck="false" aria-label="kubectl 출력" placeholder={'$ kubectl describe pod -n shop api-7d9c…\nName:             api-7d9c…\nNamespace:        shop\n…\nEvents:\n  Type     Reason   Age  From     Message\n  ----     ------   ---- ----     -------\n  Warning  BackOff  10s  kubelet  Back-off restarting failed container'}></textarea>
+		<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (selLine = null)} spellcheck="false" aria-label="kubectl 출력" placeholder={'$ kubectl describe pod -n shop api-7d9c…\nName:             api-7d9c…\nNamespace:        shop\n…\nEvents:\n  Type     Reason   Age  From     Message\n  ----     ------   ---- ----     -------\n  Warning  BackOff  10s  kubelet  Back-off restarting failed container'} />
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<label class="flex cursor-pointer items-center gap-2 text-sm">
 				<input type="checkbox" class="toggle toggle-sm" bind:checked={mask} />

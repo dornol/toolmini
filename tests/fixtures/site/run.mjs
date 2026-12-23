@@ -382,7 +382,8 @@ async function outputs(route) {
           .first()
           .click({ timeout: 3000 })
           .catch(() => {});
-        await page.waitForTimeout(100);
+        // 탭 내용이 따로 불러오는 조각(import())이면 느린 CI 에서 100ms 로는 아직 안 그려져 그 탭의 예시가 빠졌다 (Firefox /http 보안 헤더)
+        await settled(page);
       }
       const n = await page.locator("main button:visible").count();
       for (let i = 0; i < n; i++) {

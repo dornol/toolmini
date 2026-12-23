@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -84,7 +85,7 @@
 		</div>
 
 		{#if mode === 'text'}
-			<textarea class="textarea w-full font-mono" bind:value={text} rows="4" placeholder="해시할 텍스트 (UTF-8)"></textarea>
+			<BigText class="textarea w-full font-mono" bind:value={text} rows={4} placeholder="해시할 텍스트 (UTF-8)" />
 		{:else}
 			<DropZone {onfiles} label={file ? `📎 ${file.name} (${formatBytes(file.data.length)}) — 다른 파일 선택` : undefined} />
 		{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -146,7 +147,7 @@
 		<div class="grid gap-4 lg:grid-cols-2">
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">입력</legend>
-				<textarea id="in" aria-label="입력" class="textarea w-full font-mono" bind:value={input} rows="8"></textarea>
+				<BigText id="in" aria-label="입력" class="textarea w-full font-mono" bind:value={input} rows={8} />
 			</fieldset>
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend flex w-full items-center gap-2">
@@ -207,7 +208,7 @@
 		{#if zFile}
 			<p class="text-sm">파일 <code>{zFile.name}</code> ({formatBytes(zFile.bytes.length)}) <button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((zFile = null), (zRes = null))}>파일 빼기</button></p>
 		{:else}
-			<textarea id="gz-in" aria-label="압축할 글 또는 풀 Base64·16진수" class="textarea h-28 w-full font-mono text-sm" bind:value={zIn} spellcheck="false" placeholder={zMode === 'inflate' ? 'H4sI… (gzip Base64), eJ… (zlib Base64) 또는 1f8b… 16진수' : '압축할 글'}></textarea>
+			<BigText id="gz-in" aria-label="압축할 글 또는 풀 Base64·16진수" class="textarea h-28 w-full font-mono text-sm" bind:value={zIn} spellcheck="false" placeholder={zMode === 'inflate' ? 'H4sI… (gzip Base64), eJ… (zlib Base64) 또는 1f8b… 16진수' : '압축할 글'} />
 		{/if}
 		<DropZone onfiles={onZFiles} />
 		{#if zRes?.error}

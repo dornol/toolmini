@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import * as E from '#lib/explain.js';
 	import type { PlanNode } from '#lib/explain.js';
@@ -83,7 +84,7 @@
 				{/each}
 			</div>
 		</div>
-		<textarea id="plan-input" wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (sampleSql = '')} spellcheck="false" aria-label="EXPLAIN 결과" placeholder={'Hash Join  (cost=1.09..2.20 rows=4 width=8) (actual time=0.020..0.024 rows=4 loops=1)\n  ->  Seq Scan on orders ...'}></textarea>
+		<BigText id="plan-input" wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (sampleSql = '')} spellcheck="false" aria-label="EXPLAIN 결과" placeholder={'Hash Join  (cost=1.09..2.20 rows=4 width=8) (actual time=0.020..0.024 rows=4 loops=1)\n  ->  Seq Scan on orders ...'} />
 		{#if sampleSql}<p class="text-base-content/70 text-xs">쿼리: <code class="break-all">{sampleSql}</code></p>{/if}
 		<details class="text-base-content/70 text-xs">
 			<summary class="cursor-pointer">실행 계획 얻는 법</summary>

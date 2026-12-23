@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import { parseRegexLiteral } from '#lib/regexlit.js';
 	import { onMount } from 'svelte';
@@ -189,7 +190,7 @@ https://example.com/docs?id=42`);
 		<div class="grid gap-4 lg:grid-cols-2">
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">테스트 문자열</legend>
-				<textarea id="text" aria-label="테스트 문자열" class="textarea h-56 w-full font-mono" bind:value={text} spellcheck="false"></textarea>
+				<BigText id="text" aria-label="테스트 문자열" class="textarea h-56 w-full font-mono" bind:value={text} spellcheck="false" />
 			</fieldset>
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">하이라이트</legend>

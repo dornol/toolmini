@@ -1,0 +1,14 @@
+# 워크플로의 액션(actions/checkout 등) 새 버전이 나오면 PR 을 연다. 합치는 것은 사람이 본 뒤에.
+# npm 패키지는 넣지 않았다 (라이브러리 올리기는 영향 범위를 먼저 보고 정한다).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # 한 달 치를 PR 하나로
+    groups:
+      actions:
+        patterns:
+          - "*"
+    labels: []

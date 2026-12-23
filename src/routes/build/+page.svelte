@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import FindingList from '#lib/FindingList.svelte';
 	import * as B from '#lib/buildlog.js';
@@ -78,7 +79,7 @@
 				{/each}
 			</div>
 		</div>
-		<textarea wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (selLine = null)} spellcheck="false" aria-label="빌드 출력" placeholder={'FAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task \':compileJava\'.\n…\nBUILD FAILED in 5s\n\n또는\n\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile …'}></textarea>
+		<BigText wrap="off" class="textarea h-48 w-full font-mono text-xs" bind:value={text} oninput={() => (selLine = null)} spellcheck="false" aria-label="빌드 출력" placeholder={'FAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task \':compileJava\'.\n…\nBUILD FAILED in 5s\n\n또는\n\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile …'} />
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 			<label class="btn btn-xs btn-ghost border-base-300 ml-auto">파일 열기<input type="file" class="hidden" accept=".log,.txt,text/*" onchange={onFile} /></label>
 		</div>
