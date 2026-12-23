@@ -14,6 +14,9 @@
 	// ── 대소문자 ──
 	let caseInput = $state('userAccountId\nHTTPRequestHandler\nspring.datasource.hikari.maximum-pool-size');
 	let caseResults = $derived(T.CASES.map((c) => ({ ...c, out: T.convertCase(caseInput, c.key) })));
+	// 결과 상자 12개에 2만 줄을 다 그리면 배치만 1초 가까이 걸린다: 보이는 것은 앞 200줄, 복사는 전체
+	const CASE_PREVIEW = 200;
+	let caseLines = $derived(caseInput.split('\n').length);
 
 	// ── 길이·바이트 ──
 	let lenInput = $state('안녕하세요 😀 똠방각하');
@@ -184,7 +187,7 @@
 		<div class="card-body">
 			<fieldset class="fieldset">
 				<legend class="fieldset-legend">입력 (줄마다 따로 변환)</legend>
-				<textarea id="case-input" aria-label="변환할 식별자" class="textarea h-28 w-full font-mono" bind:value={caseInput} spellcheck="false"></textarea>
+				<BigText id="case-input" aria-label="변환할 식별자" class="textarea h-28 w-full font-mono" bind:value={caseInput} spellcheck="false" />
 				<p class="label whitespace-normal">camelCase, snake_case, 띄어쓰기, 점·하이픈 구분 등 어떤 형식이든 단어로 나눠 다시 붙입니다. HTTPServer처럼 약어가 이어진 경우도 나눕니다.</p>
 			</fieldset>
 			<div class="grid gap-2 md:grid-cols-2" id="case-results">
@@ -195,7 +198,8 @@
 							{#if c.hint}<span class="text-base-content/70 text-xs">{c.hint}</span>{/if}
 							<span class="ml-auto"><CopyButton text={c.out} /></span>
 						</div>
-						<pre class="font-mono text-sm break-all whitespace-pre-wrap">{c.out}</pre>
+						<pre class="font-mono text-sm break-all whitespace-pre-wrap">{caseLines > CASE_PREVIEW ? T.headLines(c.out, CASE_PREVIEW) : c.out}</pre>
+						{#if caseLines > CASE_PREVIEW}<p class="text-base-content/70 mt-1 text-xs" data-case-more>앞 {CASE_PREVIEW}줄만 보임 · 전체 {caseLines.toLocaleString()}줄은 복사로</p>{/if}
 					</div>
 				{/each}
 			</div>

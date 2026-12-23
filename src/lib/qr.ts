@@ -6,7 +6,11 @@ export const ECC_INFO: Record<Ecc, string> = { L: '약 7% 복구', M: '약 15% �
 
 export type QrMatrix = { size: number; data: Uint8Array; version: number; mode: string };
 
+/** 가장 큰 QR(버전 40·오류 정정 L)에 숫자만 넣어도 7089자: 이보다 길면 라이브러리가 조각 그래프를 다 만든 뒤에야 실패해(2만 줄에 1.4초) 먼저 막는다 */
+export const QR_MAX_CHARS = 7089;
+
 export function makeQr(text: string, ecc: Ecc): QrMatrix {
+	if (text.length > QR_MAX_CHARS) throw new Error('The amount of data is too big to be stored in a QR Code');
 	const q = QRCode.create(text, { errorCorrectionLevel: ecc });
 	return {
 		size: q.modules.size,

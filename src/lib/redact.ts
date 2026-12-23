@@ -164,11 +164,26 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 			if (/^(com|org|net|io)\.[a-z0-9]+(\.[a-z0-9]+)+$/.test(v)) return;
 			push('domain', m.index!, v);
 		});
-	if (on('custom'))
-		for (const w of o.custom.map((x) => x.trim()).filter((x) => x.length >= 2)) {
+	if (on('custom')) {
+		// 낱말마다 정규식을 따로 돌리면 낱말 수 × 원문 길이라 (2만 개 × 2만 줄) 한 정규식으로: 같은 자리에서는 긴 낱말이 먼저
+		const ws = [...new Set(o.custom.map((x) => x.trim()).filter((x) => x.length >= 2))].sort((a, b) => b.length - a.length);
+		// 정규식 하나가 너무 크면 V8 이 만들지 못한다(2만 줄 ≈ 2MB 에서 Invalid regular expression): 10만 글자씩 나눠 돌리고, 겹침은 아래에서 정리
+		let alt: string[] = [];
+		let size = 0;
+		const flush = () => {
+			if (alt.length) each(new RegExp(alt.join('|'), 'gi'), (m) => push('custom', m.index!, m[0]));
+			alt = [];
+			size = 0;
+		};
+		for (const w of ws) {
 			const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-			each(new RegExp(/^\w/.test(w) ? `(?<![\\w])${esc}(?![\\w])` : esc, 'gi'), (m) => push('custom', m.index!, m[0]));
+			const one = /^\w/.test(w) ? `(?<![\\w])${esc}(?![\\w])` : esc;
+			if (size + one.length > 100000) flush();
+			alt.push(one);
+			size += one.length + 1;
 		}
+		flush();
+	}
 
 	// 겹치면 먼저 놓인 종류(위 순서)·더 긴 것을 남긴다
 	const order = new Map(KINDS.map((k, i) => [k.kind, i]));

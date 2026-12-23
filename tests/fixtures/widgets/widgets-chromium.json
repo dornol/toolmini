@@ -124,5 +124,16 @@
   "gone": 0,
   "reset": 240
  },
+ "mdDelay": {
+  "chars": 24389,
+  "shortNow": true,
+  "longNow": false,
+  "longLater": true,
+  "beforeSave": false,
+  "saved": {
+   "last": true,
+   "stale": false
+  }
+ },
  "errors": []
 }

@@ -206,6 +206,27 @@ await settle();
 await page.locator("#emoji-q").fill("");
 await settle();
 out.emojiMore.reset = await page.locator("#emoji-grid button").count();
+// /md-to-pdf: 2만 글자 넘는 문서는 미리보기를 입력이 멈춘 뒤에 (글자마다 전체를 다시 그리지 않게), 바로 「HTML 저장」해도 마지막 글이 들어간다
+step = "mdDelay";
+await tool("md-to-pdf");
+await page.waitForFunction(() => document.querySelector("iframe")?.contentDocument?.body?.childElementCount > 0, null, { timeout: 15000 });
+const frameText = () => page.evaluate(() => document.querySelector("iframe").contentDocument.body.textContent);
+const LONG = Array.from({ length: 1500 }, (_, i) => `- 항목 ${i} **굵게**`).join("\n");
+out.mdDelay = { chars: LONG.length };
+await put("textarea.md-source", "# 짧은 글 끝-1");
+await page.waitForTimeout(50);
+out.mdDelay.shortNow = (await frameText()).includes("짧은 글 끝-1");
+await put("textarea.md-source", LONG + "\n\n긴 글 끝-2");
+await page.waitForTimeout(50);
+out.mdDelay.longNow = (await frameText()).includes("긴 글 끝-2");
+await page.waitForTimeout(600);
+out.mdDelay.longLater = (await frameText()).includes("긴 글 끝-2");
+// 타이핑 직후(미리보기가 아직 예전 글) 바로 저장
+await put("textarea.md-source", LONG + "\n\n긴 글 끝-3");
+out.mdDelay.beforeSave = (await frameText()).includes("긴 글 끝-3");
+const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML 저장", exact: true }).click()]);
+const saved = fs.readFileSync(await dl.path(), "utf8");
+out.mdDelay.saved = { last: saved.includes("긴 글 끝-3"), stale: saved.includes("긴 글 끝-2") };
 step = "errors";
 out.errors = errors;
 fs.writeFileSync(path.join(outDir, `widgets-${which}.json`), JSON.stringify(out, null, 1) + "\n");

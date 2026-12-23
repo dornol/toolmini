@@ -155,7 +155,7 @@ it('큰 입력 Chromium 결과 (tests/fixtures/bigui/results.json): XML 8MB·붙
 it('긴 글을 붙여 넣을 만한 입력칸은 모두 큰 입력 요약으로 (bigui: 페이지마다 보이는 칸에 2만 줄 → 요약으로 바뀐 칸/보이는 칸, 3초 넘은 칸·페이지 오류 없음)', () => {
 	const r = JSON.parse(fs.readFileSync('tests/fixtures/bigui/results.json', 'utf8'));
 	// Chromium textarea 는 2만 줄만으로 1.4초 넘게 멈춰서 (Firefox·WebKit 은 빠름) 로그·설정·덤프를 붙여 넣는 칸은 BigText 를 쓴다
-	const want = { '/text#길이 · 바이트': 1, '/text#목록 비교 · 정렬': 2, '/json': 1, '/xml': 1, '/yaml': 1, '/diff': 2, '/accesslog': 1, '/applog': 1, '/gclog': 1, '/hserr': 1, '/stacktrace': 1, '/spring-startup': 1, '/build': 1, '/k8s': 1, '/mask': 3, '/csv': 1, '/base64': 2, '/hash': 1, '/regex': 1, '/sql': 1, '/explain': 1, '/heap-histo': 2, '/metrics': 1, '/openapi-diff': 2 };
+	const want = { '/text': 1, '/text#길이 · 바이트': 1, '/text#목록 비교 · 정렬': 2, '/json': 1, '/xml': 1, '/yaml': 1, '/diff': 2, '/accesslog': 1, '/applog': 1, '/gclog': 1, '/hserr': 1, '/stacktrace': 1, '/spring-startup': 1, '/build': 1, '/k8s': 1, '/mask': 3, '/csv': 1, '/base64': 2, '/hash': 1, '/regex': 1, '/sql': 1, '/explain': 1, '/heap-histo': 2, '/metrics': 1, '/openapi-diff': 2 };
 	assert.deepEqual(r.bigtextPages, Object.fromEntries(Object.entries(want).map(([k, n]) => [k, `${n}/${n}`])));
 	// 결과 목록과 실제 소스가 어긋나지 않게: 각 페이지가 BigText 를 쓰고, 목록 밖 페이지에서 새로 쓰면 여기 넣으라고 알린다
 	const users = fs.globSync('src/routes/**/*.svelte').filter((f) => fs.readFileSync(f, 'utf8').includes('<BigText')).map((f) => '/' + f.split('/')[2]);

@@ -42,6 +42,9 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 		// 이모지 격자: Tab 은 한 곳, → ← ↓ ↑ 는 한 칸·한 줄, End·Home, 끝에서는 멈춤, 나갔다 들어오면 마지막 자리, Enter 로 고름
 		// 처음에는 앞 240개만 그린다 (2천 개를 한 번에 그리면 느린 CI 의 Firefox 에서 글자 칠 때 5초를 넘겼다)
 		assert.equal(o.emojiTotal, 240);
+		// 2만 글자 넘는 문서: 50ms 뒤엔 아직 예전 미리보기, 0.6초 뒤엔 새 글. 짧은 글은 바로. 저장은 늘 마지막 글
+		assert.deepEqual(o.mdDelay, { chars: o.mdDelay.chars, shortNow: true, longNow: false, longLater: true, beforeSave: false, saved: { last: true, stale: false } });
+		assert.ok(o.mdDelay.chars > 20000);
 		assert.deepEqual(o.emojiMore, { label: '더 보기 (1,683개 남음)', after: 720, label2: '더 보기 (1,203개 남음)', clicks: 4, all: 1923, gone: 0, reset: 240 });
 		assert.equal(o.emojiTabStops, 1);
 		const p = o.emojiPerRow;

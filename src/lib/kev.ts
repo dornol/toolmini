@@ -105,10 +105,12 @@ export function parseWatch(text: string): Watch[] {
 }
 
 /** 그 항목의 업체·제품에 맞는 내 제품들 */
+// 항목마다 정규화한 업체·제품 (목록 걸러내기·「내 제품」 수 세기에서 같은 항목을 여러 번 본다)
+const normed = new WeakMap<KevItem, { hay: string; vendor: string; prod: string }>();
 export function matches(item: KevItem, watch: Watch[]): Watch[] {
-	const hay = norm(`${item.vendor} ${item.product}`);
-	const vendor = norm(item.vendor);
-	const prod = norm(item.product);
+	let n = normed.get(item);
+	if (!n) normed.set(item, (n = { hay: norm(`${item.vendor} ${item.product}`), vendor: norm(item.vendor), prod: norm(item.product) }));
+	const { hay, vendor, prod } = n;
 	// 내 낱말이 업체·제품 안에 있거나("fortinet" ⊂ fortinetfortios), 업체와 제품이 모두 내 낱말 안에 있을 때("microsoftexchangeserver2019" ⊃ microsoft·exchangeserver)
 	const inside = (t: string) => prod.length >= 4 && vendor.length >= 3 && prod !== vendor && t.includes(prod) && t.includes(vendor);
 	return watch.filter((w) => w.terms.some((t) => hay.includes(t) || inside(t)));

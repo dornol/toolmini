@@ -117,7 +117,7 @@ await tomlRun('toml-100k-lines', toml20k, async (page, timeout) => { await page.
 await tomlRun('toml-depth-1001', 'a = ' + '['.repeat(1001) + ']'.repeat(1001), (page, timeout) => text(page, '#cfg-error', timeout));
 // BigText 를 쓰는 페이지마다: 보이는 입력칸에 2만 줄 → 요약으로 바뀐 칸 수 / 보이는 칸 수, 모두 3초 안인지 (그대로 두면 Chromium textarea 만으로 1.4초 넘음)
 const lines20k = Array.from({ length: 20000 }, (_, i) => `2026-12-23 10:${String(i % 60).padStart(2, '0')}:00.123 INFO [main] c.e.App - line ${i} user=u${i % 97} took=${i % 500}ms`).join('\n');
-const BIGTEXT_PAGES = ['/text#길이 · 바이트', '/text#목록 비교 · 정렬', '/json', '/xml', '/yaml', '/diff', '/accesslog', '/applog', '/gclog', '/hserr', '/stacktrace', '/spring-startup', '/build', '/k8s', '/mask', '/csv', '/base64', '/hash', '/regex', '/sql', '/explain', '/heap-histo', '/metrics', '/openapi-diff'];
+const BIGTEXT_PAGES = ['/text', '/text#길이 · 바이트', '/text#목록 비교 · 정렬', '/json', '/xml', '/yaml', '/diff', '/accesslog', '/applog', '/gclog', '/hserr', '/stacktrace', '/spring-startup', '/build', '/k8s', '/mask', '/csv', '/base64', '/hash', '/regex', '/sql', '/explain', '/heap-histo', '/metrics', '/openapi-diff'];
 out.bigtextPages = {};
 for (const r of BIGTEXT_PAGES) {
 	const page = await browser.newPage();
@@ -137,7 +137,9 @@ for (const r of BIGTEXT_PAGES) {
 	let slow = 0;
 	for (const [i, id] of ids.entries()) {
 		const ms = await page.evaluate(async ([i, v]) => {
-			const t = document.querySelector(`[data-bt="${i}"]`);
+			// 앞 칸을 채우고 비우는 사이에 페이지가 입력칸을 다시 만들 수 있어 (표시가 사라짐) 칸마다 다시 고른다
+			const t = [...document.querySelectorAll('main textarea')].filter((t) => (t.checkVisibility() || t.dataset.bt !== undefined) && !t.readOnly)[i] ?? document.querySelector(`[data-bt="${i}"]`);
+			t.dataset.bt = String(i);
 			const s = performance.now();
 			t.value = v;
 			t.dispatchEvent(new Event('input', { bubbles: true }));
@@ -149,6 +151,7 @@ for (const r of BIGTEXT_PAGES) {
 		// 칸마다 따로 잰다 (앞 칸 2만 줄이 남아 있으면 /mask 처럼 가릴 말 2만 개 × 원문 2만 줄 계산이 섞인다)
 		await page.evaluate((i) => {
 			const t = document.querySelector(`[data-bt="${i}"]`);
+			if (!t) return;
 			t.value = '';
 			t.dispatchEvent(new Event('input', { bubbles: true }));
 		}, i);

@@ -37,6 +37,16 @@ export function convertCase(s: string, key: CaseKey): string {
 		.join('\n');
 }
 
+/** 앞 n줄 (줄바꿈 n개 앞까지, 전체를 쪼개지 않고) */
+export function headLines(s: string, n: number): string {
+	let i = -1;
+	for (let k = 0; k < n; k++) {
+		i = s.indexOf('\n', i + 1);
+		if (i < 0) return s;
+	}
+	return s.slice(0, i);
+}
+
 // ── 길이 ──
 
 let segmenter: Intl.Segmenter | null = null;

@@ -65,21 +65,31 @@ export function toBytes(s: string, charset: Charset): { bytes: number[]; unmappa
 }
 
 const hex = (b: number) => '%' + b.toString(16).toUpperCase().padStart(2, '0');
+// 글자마다 TextEncoder 를 새로 만들고 %XX 를 그때그때 만들면 2만 줄(2MB)에 모드 5개를 돌려 3초 넘게 걸렸다
+const HEX_UP = Array.from({ length: 256 }, (_, b) => hex(b));
+const HEX_LOW = HEX_UP.map((x) => x.toLowerCase());
+const utf8 = new TextEncoder();
 
+/** 쪼개진 서로게이트(짝 없는 반쪽)는 TextEncoder 처럼 U+FFFD 로 */
 export function encode(s: string, mode: EncodeMode, charset: Charset = 'utf-8', lowercase = false) {
 	const keep = KEEP[mode];
-	let out = '';
-	const unmappable: string[] = [];
+	const H = lowercase ? HEX_LOW : HEX_UP;
+	const parts: string[] = [];
+	const unmappable = new Set<string>();
+	const buf = new Uint8Array(4);
 	for (const ch of s) {
-		if (ch.length === 1 && keep.test(ch)) out += ch;
-		else if (mode === 'form' && ch === ' ') out += '+';
-		else {
+		if (ch.length === 1 && keep.test(ch)) parts.push(ch);
+		else if (mode === 'form' && ch === ' ') parts.push('+');
+		else if (charset === 'utf-8') {
+			const { written } = utf8.encodeInto(ch, buf);
+			for (let i = 0; i < written; i++) parts.push(H[buf[i]]);
+		} else {
 			const r = toBytes(ch, charset);
-			unmappable.push(...r.unmappable);
-			for (const b of r.bytes) out += lowercase ? hex(b).toLowerCase() : hex(b);
+			for (const u of r.unmappable) unmappable.add(u);
+			for (const b of r.bytes) parts.push(H[b]);
 		}
 	}
-	return { text: out, unmappable: [...new Set(unmappable)] };
+	return { text: parts.join(''), unmappable: [...unmappable] };
 }
 
 export type DecodeResult = { text: string; invalidEscapes: number; invalidBytes: boolean };

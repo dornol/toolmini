@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
 	import { onHandoff } from '#lib/handoff.js';
-	import { untrack } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { browser } from '$app/env';
 	import { renderMarkdown } from '#lib/md-render.js';
 	import hljsCss from 'highlight.js/styles/github.css?raw';
@@ -61,9 +61,27 @@ flowchart LR
 	let fontSize = $state(14);
 	let pageNumbers = $state(false);
 
+	// 미리보기는 글자마다 문서 전체를 다시 그려서 긴 문서(1만 줄)는 한 글자에 0.5초 걸렸다:
+	// 2만 글자가 넘으면 입력이 0.25초 멈춘 뒤에 그린다 (내보내기·인쇄 전에는 바로 맞춘다)
+	const PREVIEW_DELAY_CHARS = 20000;
+	let previewSource = $state(untrack(() => source));
+	$effect(() => {
+		const s = source;
+		if (s.length < PREVIEW_DELAY_CHARS) {
+			previewSource = s;
+			return;
+		}
+		const t = setTimeout(() => (previewSource = s), 250);
+		return () => clearTimeout(t);
+	});
+	async function flushPreview() {
+		if (previewSource === source) return;
+		previewSource = source;
+		await tick();
+	}
 	let html = $derived.by(() => {
 		if (!browser) return '';
-		return DOMPurify.sanitize(renderMarkdown(source));
+		return DOMPurify.sanitize(renderMarkdown(previewSource));
 	});
 	let css = $derived(hljsCss + docStyle({ pageSize, margin, fontSize, pageNumbers }));
 
@@ -173,6 +191,7 @@ flowchart LR
 	onMount(() => () => setAssets([]));
 
 	async function printPdf() {
+		await flushPreview();
 		await pending;
 		const win = frame?.contentWindow;
 		if (!win) return;
@@ -195,6 +214,7 @@ flowchart LR
 	let htmlNote = $state('');
 	/** 내보낼 본문: iframe 본문(mermaid 는 SVG 로 그려짐)에 올린 그림을 data: 로 */
 	async function exportBody() {
+		await flushPreview();
 		await pending;
 		// iframe 본문에는 mermaid가 SVG로 그려져 있다
 		const live = frame?.contentDocument?.body;

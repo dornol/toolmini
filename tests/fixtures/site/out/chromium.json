@@ -376,7 +376,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 170,
+     "src": 171,
      "@lucide/svelte": 75,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -2022,7 +2022,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 170,
+     "src": 171,
      "@lucide/svelte": 75,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -2070,7 +2070,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 170,
+     "src": 171,
      "@lucide/svelte": 75,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -2992,7 +2992,7 @@
      "elkjs": 1382,
      "mermaid": 685,
      "highlight.js": 178,
-     "src": 109,
+     "src": 110,
      "svelte": 62,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35,
@@ -4397,12 +4397,12 @@
    },
    "weight": {
     "kb": {
-     "js": 302,
+     "js": 303,
      "css": 189,
      "wasm": 0
     },
     "packages": {
-     "src": 135,
+     "src": 136,
      "svelte": 62,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
