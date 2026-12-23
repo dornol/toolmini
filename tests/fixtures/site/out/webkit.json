@@ -924,19 +924,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "bbdadc2dc9718ee1"
+     "hash": "3d53bb704adadf3f"
     },
     {
      "step": "초성 찾기와 피부색",
-     "hash": "473d626046c213de"
+     "hash": "b6a6fbe30dbe01a0"
     },
     {
      "step": "글자 분석",
-     "hash": "715f9021c59bdeca"
+     "hash": "3c077aed0ec93e06"
     },
     {
      "step": "홈에서 넘긴 MySQL 오류",
-     "hash": "8cdae0c44322ba15"
+     "hash": "125f1640ba3839e7"
     }
    ]
   },

@@ -89,7 +89,7 @@
   "summary": "큰 입력 · 164.9KB · 12,002줄"
  },
  "diffStat": "+1",
- "emojiTotal": 1923,
+ "emojiTotal": 240,
  "emojiTabStops": 1,
  "emojiPerRow": 20,
  "emojiMoves": [
@@ -102,9 +102,9 @@
   20,
   19,
   18,
-  1922,
-  1922,
-  1922,
+  239,
+  239,
+  239,
   0,
   0
  ],
@@ -114,6 +114,15 @@
   "label": "활짝 웃는 얼굴",
   "shown": "😀",
   "name": "활짝 웃는 얼굴"
+ },
+ "emojiMore": {
+  "label": "더 보기 (1,683개 남음)",
+  "after": 720,
+  "label2": "더 보기 (1,203개 남음)",
+  "clicks": 4,
+  "all": 1923,
+  "gone": 0,
+  "reset": 240
  },
  "errors": []
 }

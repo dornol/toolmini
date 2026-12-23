@@ -185,6 +185,27 @@ await page.keyboard.press("Enter");
 await settle();
 step = "emojiPicked";
 out.emojiPicked = { label, shown: (await page.locator("#emoji-shown").innerText()).trim(), name: (await page.locator("#emoji-shown + div p").first().innerText()).trim() };
+// 앞 240개만 그리고 「더 보기」로 더, 찾는 말을 바꾸면 다시 240개부터
+step = "emojiMore";
+out.emojiMore = { label: (await page.locator("#emoji-more").innerText()).trim() };
+await page.locator("#emoji-more").click();
+await settle();
+out.emojiMore.after = await page.locator("#emoji-grid button").count();
+out.emojiMore.label2 = (await page.locator("#emoji-more").innerText()).trim();
+// 단추가 없어질 때까지 눌러 모두
+out.emojiMore.clicks = 1;
+while ((await page.locator("#emoji-more").count()) && out.emojiMore.clicks < 10) {
+  await page.locator("#emoji-more").click();
+  out.emojiMore.clicks++;
+}
+await settle();
+out.emojiMore.all = await page.locator("#emoji-grid button").count();
+out.emojiMore.gone = await page.locator("#emoji-more").count();
+await page.locator("#emoji-q").fill("ㅇ");
+await settle();
+await page.locator("#emoji-q").fill("");
+await settle();
+out.emojiMore.reset = await page.locator("#emoji-grid button").count();
 step = "errors";
 out.errors = errors;
 fs.writeFileSync(path.join(outDir, `widgets-${which}.json`), JSON.stringify(out, null, 1) + "\n");

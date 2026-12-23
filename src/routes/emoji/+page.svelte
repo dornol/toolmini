@@ -36,6 +36,16 @@
 
 	const mod = $derived(E.TONES.find((t) => t.id === tone)?.mod ?? '');
 	const results = $derived(data ? E.search(group ? data.list.filter((x) => x.group === group) : data.list, q, q.trim() ? 300 : 2000) : []);
+	// 단추 2천 개를 한 번에 그리면 느린 기계에서 몇 초 멈춘다(WebKit 첫 그리기 1초, Firefox 는 글자 칠 때마다 0.35초): 앞 240개만, 나머지는 「더 보기」
+	const PAGE = 240;
+	let limit = $state(PAGE);
+	const visible = $derived(results.slice(0, limit));
+	$effect(() => {
+		void q;
+		void group;
+		limit = PAGE;
+		focusAt = 0;
+	});
 	const shown = $derived(picked ? E.withTone(picked, mod) : '');
 	const target = $derived(probe || shown);
 	const info = $derived(target ? E.charInfo(target) : null);
@@ -87,10 +97,13 @@
 		<!-- 이모지가 2천 개라 Tab 은 한 번만 멈추고 안에서는 화살표·Home·End 로 옮긴다 (roving tabindex) -->
 		<!-- svelte-ignore a11y_interactive_supports_focus (초점은 안의 단추 하나가 받는다) -->
 		<div class="flex max-h-96 flex-wrap gap-1 overflow-y-auto p-1" id="emoji-grid" role="toolbar" aria-orientation="horizontal" aria-label="이모지 (화살표로 옮기고 Enter 로 복사)" data-roving onkeydown={gridKey}>
-			{#each results as x, i (x.e)}
-				<button class="btn btn-ghost btn-sm h-10 w-10 p-0 text-2xl" tabindex={i === Math.min(focusAt, results.length - 1) ? 0 : -1} title={`${x.ko} · ${x.en}`} aria-label={x.ko} onclick={() => pick(x)} onfocus={() => (focusAt = i)}>{E.withTone(x, mod)}</button>
+			{#each visible as x, i (x.e)}
+				<button class="btn btn-ghost btn-sm h-10 w-10 p-0 text-2xl" tabindex={i === Math.min(focusAt, visible.length - 1) ? 0 : -1} title={`${x.ko} · ${x.en}`} aria-label={x.ko} onclick={() => pick(x)} onfocus={() => (focusAt = i)}>{E.withTone(x, mod)}</button>
 			{/each}
 		</div>
+		{#if results.length > visible.length}
+			<button class="btn btn-sm btn-ghost border-base-300 self-start" id="emoji-more" onclick={() => (limit += PAGE * 2)}>더 보기 ({(results.length - visible.length).toLocaleString()}개 남음)</button>
+		{/if}
 		{#if copied}<p class="text-success text-sm" role="status">{copied} 복사함</p>{/if}
 	</div>
 </section>
