@@ -17,6 +17,7 @@ import * as SVC from '../../src/lib/systemctl.ts';
 import * as DPS from '../../src/lib/dockerps.ts';
 import * as LS from '../../src/lib/lsof.ts';
 import * as TS from '../../src/lib/tcpstat.ts';
+import * as SC from '../../src/lib/sysctl.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
@@ -227,8 +228,18 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.tcpstat.rows.includes('TcpExtListenOverflows accept 대기열 넘침 160'), `${b} ${o.tcpstat.rows}`);
 			assert.match(o.tcpstat.meta, /^nstat -az · 카운터 \d+개 · 이전 스냅숏을 뺀 값/, b);
 		}
-		// 진단 탭 열셋의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
-		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'tcpstat', 'top', 'vmstat'], b);
+		// /server-tools 커널 설정 (?tab=sysctl, Alpine busybox sysctl <키...>, --sysctl 로 건 나쁜 값): 알림 제목이 sysctl.ts 와 같고, 고치기 설정·표
+		{
+			const s = SC.parseSysctl(fs.readFileSync(new URL('../fixtures/sysctl/alpine-3.20.bad.sysctl-keys.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.sysctl.hints, SC.sysctlHints(s).map((x) => x.title), b);
+			assert.equal(o.sysctl.hints[0], 'accept 대기열 상한 somaxconn 128', b);
+			assert.equal(o.sysctl.fix, SC.fixConf(s), b);
+			assert.equal(o.sysctl.rows.length, SC.keyRows(s).length, b);
+			assert.ok(o.sysctl.rows.includes('net.ipv4.ip_local_port_range 40000 41000 나가는 연결에 쓰는 포트 범위 32768 60999'), `${b} ${o.sysctl.rows}`);
+			assert.equal(o.sysctl.meta, 'sysctl <키...> · 키 8개', b);
+		}
+		// 진단 탭 열넷의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
+		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
 		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
 		assert.deepEqual(o.samples.oom, o.oom.hints, b);
 		assert.deepEqual(o.samples.svc, o.svc.hints, b);

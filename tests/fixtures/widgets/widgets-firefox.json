@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjA4NTcwLCJleHAiOjE3OTgyMTIxNzB9.2o7cyxKRiCFymn8M3hjuPVAPu9_gvUVj2s5s_GALbxKUcqv_YTpkWq4t10imE-yN5qs9lHXatXixnRikmiJoDQ",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEwNDg0LCJleHAiOjE3OTgyMTQwODR9.BoDz9Sh4tbpSBwBbm8Yld4ZaB2AhF3MGzWLnc1hZenCMg4h7FaiR8djrXIB_lrfPSvU2L4bb_3uNYJyrJA7mDQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjA4NTczLCJleHAiOjE3OTgyMTIxNzN9.AhjhCgQqBeBRR0ITSC28Pbl4kjrVN70EBcivnL8sZZS2uQkB6AX61rJF4IOYIiDygVeDx3COIcmkts1zaZ6fAA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEwNDg4LCJleHAiOjE3OTgyMTQwODh9.uy1gmI1miFVlMrtbLbHCU1k9nNIB8FyUlw7xTMsx5O667By29-8fM_UdwC2e8U2hFl3pySHw_wCCrn6Od69nDA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAezoImHs6C\nJgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKC/HY/Mvx2P\nzAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -640,6 +640,27 @@
   "head": "카운터 뜻 그 사이",
   "meta": "nstat -az · 카운터 346개 · 이전 스냅숏을 뺀 값 (CurrEstab 은 지금 값)"
  },
+ "sysctl": {
+  "hints": [
+   "accept 대기열 상한 somaxconn 128",
+   "SYN 대기열 tcp_max_syn_backlog 128",
+   "나가는 포트 1,001개 (ip_local_port_range 40000-41000)",
+   "keepalive 시작 7,200초",
+   "swappiness 60"
+  ],
+  "fix": "# /etc/sysctl.d/99-server.conf — sudo sysctl --system 으로 적용\nnet.core.somaxconn = 4096\nnet.ipv4.tcp_max_syn_backlog = 4096\nnet.ipv4.ip_local_port_range = 10240 65000\nvm.swappiness = 10",
+  "rows": [
+   "net.core.somaxconn 128 listen() backlog 상한 (accept 대기열) 4096 (커널 5.4 전 128)",
+   "net.ipv4.tcp_max_syn_backlog 128 연결 맺는 중(SYN 받음) 대기열 메모리에 따라 128~1024 이상",
+   "net.ipv4.ip_local_port_range 40000 41000 나가는 연결에 쓰는 포트 범위 32768 60999",
+   "net.ipv4.tcp_keepalive_time 7200 연결이 놀면 keepalive 를 보내기까지 (초) 7200",
+   "vm.swappiness 60 메모리가 모자랄 때 스왑으로 내보내려는 정도 60",
+   "vm.overcommit_memory 1 메모리 약속(0 추정 · 1 항상 · 2 비율까지만) 0",
+   "vm.max_map_count 1048576 프로세스 하나의 메모리 매핑 수 상한 65530",
+   "fs.file-max 9223372036854775807 시스템 전체 열린 파일 상한 메모리에 따라 (보통 매우 큼)"
+  ],
+  "meta": "sysctl <키...> · 키 8개"
+ },
  "samples": {
   "mem": [
    "컨테이너 안에서 찍었다면 호스트 메모리입니다"
@@ -675,6 +696,13 @@
   "tcpstat": [
    "accept 대기열 넘침 159번 (버린 SYN 159개)",
    "재전송 14% (보낸 세그먼트 907개 중 131개)"
+  ],
+  "sysctl": [
+   "accept 대기열 상한 somaxconn 128",
+   "SYN 대기열 tcp_max_syn_backlog 128",
+   "나가는 포트 1,001개 (ip_local_port_range 40000-41000)",
+   "keepalive 시작 7,200초",
+   "swappiness 60"
   ],
   "oom": [
    "java (PID 48282) 이 컨테이너(cgroup) 메모리 한도로 죽었습니다: RSS 283.9 MiB / 한도 256 MiB",

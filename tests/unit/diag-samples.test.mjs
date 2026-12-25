@@ -12,6 +12,7 @@ import { parseTop, topHints } from '../../src/lib/top.ts';
 import { parseIostat, iostatHints } from '../../src/lib/iostat.ts';
 import { parseSockets, socketHints } from '../../src/lib/sockets.ts';
 import { parseTcpStat, tcpStatHints } from '../../src/lib/tcpstat.ts';
+import { parseSysctl, sysctlHints } from '../../src/lib/sysctl.ts';
 import { parseOomKill, oomHints } from '../../src/lib/oomkill.ts';
 import { parseSystemctl, systemctlHints } from '../../src/lib/systemctl.ts';
 import { parseLsof, lsofHints } from '../../src/lib/lsof.ts';
@@ -31,6 +32,7 @@ const HINTS = {
 	iostat: (t) => iostatHints(parseIostat(t)),
 	sockets: (t) => socketHints(parseSockets(t)),
 	tcpstat: (t) => tcpStatHints(parseTcpStat(t)),
+	sysctl: (t) => sysctlHints(parseSysctl(t)),
 	oom: (t) => oomHints(parseOomKill(t)),
 	svc: (t) => systemctlHints(parseSystemctl(t)),
 	lsof: (t) => lsofHints(parseLsof(t)),
@@ -38,7 +40,7 @@ const HINTS = {
 	errlog: (t) => nginxHints(parseNginxError(t))
 };
 
-it('예시 열세 개: 파일이 있고, 홈 감지가 그 탭으로 보낸다', () => {
+it('예시 열네 개: 파일이 있고, 홈 감지가 그 탭으로 보낸다', () => {
 	assert.deepEqual(Object.keys(samples).sort(), Object.keys(HINTS).sort());
 	for (const [key, file] of Object.entries(samples)) {
 		assert.ok(fs.existsSync(new URL(`../../${file}`, import.meta.url)), file);
@@ -52,7 +54,7 @@ it('예시마다 그 탭이 알림을 하나 이상 낸다', () => {
 });
 
 it('예시 단추는 진단 탭마다 있고, sample 이름은 diag-samples.ts 의 열쇠', () => {
-	const files = ['server-tools/MemTab', 'server-tools/DiskTab', 'server-tools/LimitsTab', 'server-tools/VmstatTab', 'server-tools/TopTab', 'server-tools/IostatTab', 'server-tools/SocketsTab', 'server-tools/TcpStatTab', 'server-tools/OomTab', 'server-tools/SvcTab', 'server-tools/LsofTab', 'docker/PsTab', 'nginx/ErrorLog'];
+	const files = ['server-tools/MemTab', 'server-tools/DiskTab', 'server-tools/LimitsTab', 'server-tools/VmstatTab', 'server-tools/TopTab', 'server-tools/IostatTab', 'server-tools/SocketsTab', 'server-tools/TcpStatTab', 'server-tools/SysctlTab', 'server-tools/OomTab', 'server-tools/SvcTab', 'server-tools/LsofTab', 'docker/PsTab', 'nginx/ErrorLog'];
 	const used = files.map((f) => /<SampleButtons bind:text sample="(\w+)"[^\n]*? for="([\w-]+)"/.exec(fs.readFileSync(new URL(`../../src/routes/${f}.svelte`, import.meta.url), 'utf8')));
 	assert.ok(used.every(Boolean), files.filter((_, i) => !used[i]).join());
 	assert.deepEqual(used.map((m) => m[1]).sort(), Object.keys(samples).sort());

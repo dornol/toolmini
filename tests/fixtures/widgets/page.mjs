@@ -630,10 +630,23 @@ out.tcpstat.rows = (await page.locator("#tcp-table tbody tr").allInnerTexts()).m
 out.tcpstat.head = (await page.locator("#tcp-table thead").innerText()).replace(/\s+/g, " ").trim();
 out.tcpstat.meta = await page.locator("#tcp-meta").innerText();
 
-// 진단 탭 열셋의 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
+// /server-tools 커널 설정 탭: busybox sysctl <키...> → 알림, 고치기 설정, 표
+step = "sysctl";
+await page.goto(`${base}/server-tools/?tab=sysctl`);
+await settle();
+await put("#sysctl-in", fs.readFileSync("sysctl-alpine.txt", "utf8"));
+await settle();
+out.sysctl = {
+	hints: await page.locator(".sysctl-hint strong").allInnerTexts(),
+	fix: await page.locator("#sysctl-fix").innerText(),
+	rows: (await page.locator("#sysctl-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	meta: await page.locator("#sysctl-meta").innerText()
+};
+
+// 진단 탭 열넷의 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
 step = "samples";
 out.samples = {};
-for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
+for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
 	await page.goto(`${base}/${path}/?tab=${key}`);
 	await settle();
 	await page.locator(".sample-btn").first().click();

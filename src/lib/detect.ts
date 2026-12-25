@@ -22,6 +22,7 @@ import { isSystemctlStatus } from './systemctl.js';
 import { isDockerPs } from './dockerps.js';
 import { isLsof } from './lsof.js';
 import { isTcpStat } from './tcpstat.js';
+import { isSysctl } from './sysctl.js';
 import { isNginxError } from './nginxerr.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
@@ -488,6 +489,7 @@ const RULES: Rule[] = [
 		else if (isVmstat(t)) add({ slug: 'server-tools', target: 'vmstat', score: 92, reason: 'vmstat 출력 (CPU 대기·스왑 입출력·I/O 대기·steal)', note: 'CPU·I/O 탭' });
 		else if (isTop(t)) add({ slug: 'server-tools', target: 'top', score: 92, reason: 'top -b 출력 (load average·좀비·바쁜 프로세스·메모리)', note: '프로세스 탭' });
 		else if (isIostat(t)) add({ slug: 'server-tools', target: 'iostat', score: 92, reason: 'iostat -x 출력 (장치별 응답 시간·처리량·%util)', note: '디스크 I/O 탭' });
+		else if (isSysctl(t)) add({ slug: 'server-tools', target: 'sysctl', score: 93, reason: 'sysctl -a · sysctl.conf (somaxconn·나가는 포트 범위·keepalive·overcommit)', note: '커널 설정 탭' });
 		else if (isTcpStat(t)) add({ slug: 'server-tools', target: 'tcpstat', score: 93, reason: 'netstat -s · nstat · /proc/net/netstat (accept 대기열 넘침·재전송·RST)', note: 'TCP 통계 탭' });
 		else if (isSockets(t) || isSsSummary(t)) add({ slug: 'server-tools', target: 'sockets', score: 92, reason: 'ss·netstat·/proc/net/tcp 출력 (CLOSE_WAIT·TIME_WAIT·accept 대기)', note: '소켓 탭' });
 		else if (isOomKill(t)) add({ slug: 'server-tools', target: 'oom', score: 94, reason: '커널 OOM killer 로그 (누가 죽었고 한도가 얼마였나)', note: 'OOM 탭' });

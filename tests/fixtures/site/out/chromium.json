@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 461,
+     "js": 470,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 290,
+     "src": 299,
      "svelte": 61,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -45,7 +45,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "4c8095012f18895c"
+     "hash": "da4d11cf1398d2ad"
     }
    ]
   },
@@ -179,7 +179,7 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 378,
      "css": 191,
      "wasm": 0
     },
@@ -371,7 +371,7 @@
    },
    "weight": {
     "kb": {
-     "js": 373,
+     "js": 374,
      "css": 190,
      "wasm": 0
     },
@@ -472,7 +472,7 @@
    },
    "weight": {
     "kb": {
-     "js": 287,
+     "js": 288,
      "css": 190,
      "wasm": 0
     },
@@ -877,7 +877,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 120,
+     "src": 121,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -1020,7 +1020,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 110,
+     "src": 111,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -1182,7 +1182,7 @@
    },
    "weight": {
     "kb": {
-     "js": 346,
+     "js": 347,
      "css": 190,
      "wasm": 0
     },
@@ -1304,7 +1304,7 @@
    },
    "weight": {
     "kb": {
-     "js": 263,
+     "js": 264,
      "css": 190,
      "wasm": 0
     },
@@ -1433,7 +1433,7 @@
    },
    "weight": {
     "kb": {
-     "js": 537,
+     "js": 538,
      "css": 190,
      "wasm": 0
     },
@@ -1554,7 +1554,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 110,
+     "src": 111,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -1623,8 +1623,8 @@
     },
     "packages": {
      "src": 137,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1842,7 +1842,7 @@
    },
    "weight": {
     "kb": {
-     "js": 291,
+     "js": 292,
      "css": 191,
      "wasm": 0
     },
@@ -2022,7 +2022,7 @@
    },
    "weight": {
     "kb": {
-     "js": 373,
+     "js": 374,
      "css": 190,
      "wasm": 0
     },
@@ -2070,7 +2070,7 @@
    },
    "weight": {
     "kb": {
-     "js": 373,
+     "js": 374,
      "css": 190,
      "wasm": 0
     },
@@ -2118,7 +2118,7 @@
    },
    "weight": {
     "kb": {
-     "js": 368,
+     "js": 369,
      "css": 190,
      "wasm": 0
     },
@@ -2187,7 +2187,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 100,
+     "src": 101,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -2423,7 +2423,7 @@
    },
    "weight": {
     "kb": {
-     "js": 309,
+     "js": 310,
      "css": 190,
      "wasm": 0
     },
@@ -2551,7 +2551,7 @@
    },
    "weight": {
     "kb": {
-     "js": 357,
+     "js": 358,
      "css": 190,
      "wasm": 0
     },
@@ -2786,7 +2786,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 89,
+     "src": 90,
      "@noble/post-quantum": 72,
      "svelte": 61,
      "@lucide/svelte": 58,
@@ -2901,7 +2901,7 @@
     },
     "packages": {
      "src": 87,
-     "@lucide/svelte": 62,
+     "@lucide/svelte": 63,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -3171,7 +3171,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 84,
+     "src": 85,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -3290,12 +3290,12 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 378,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 135,
+     "src": 136,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@noble/curves": 51,
@@ -3392,7 +3392,7 @@
    },
    "weight": {
     "kb": {
-     "js": 418,
+     "js": 419,
      "css": 190,
      "wasm": 0
     },
@@ -3616,7 +3616,7 @@
      "@cantoo/pdf-lib": 422,
      "src": 87,
      "svelte": 61,
-     "@lucide/svelte": 59,
+     "@lucide/svelte": 60,
      "culori": 54,
      "fflate": 38,
      "@sveltejs/kit": 35,
@@ -3665,7 +3665,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 89,
+     "src": 90,
      "@noble/post-quantum": 72,
      "svelte": 61,
      "@lucide/svelte": 58,
@@ -3770,7 +3770,7 @@
    },
    "weight": {
     "kb": {
-     "js": 297,
+     "js": 298,
      "css": 190,
      "wasm": 0
     },
@@ -3823,7 +3823,7 @@
    },
    "weight": {
     "kb": {
-     "js": 269,
+     "js": 270,
      "css": 190,
      "wasm": 0
     },
@@ -3960,16 +3960,16 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 17
+    "clicked": 18
    },
    "weight": {
     "kb": {
-     "js": 376,
+     "js": 389,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 208,
+     "src": 220,
      "svelte": 62,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -3978,8 +3978,8 @@
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 40,
-    "focusable": 40,
+    "reached": 41,
+    "focusable": 41,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -3996,59 +3996,63 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "f81442dce54e3c14"
+     "hash": "2a385f111afc011c"
     },
     {
      "step": "메모리 (free) · 예시",
-     "hash": "9ed8bb979d28592a"
+     "hash": "531aa33d0e3b0e5d"
     },
     {
      "step": "디스크 (df) · 예시",
-     "hash": "f2c41506573bf259"
+     "hash": "d90df3a4e1f70fda"
     },
     {
      "step": "한도 (ulimit) · 예시",
-     "hash": "df79ef96d6a47262"
+     "hash": "f2f9b462444484f8"
     },
     {
      "step": "CPU·I/O (vmstat) · 예시",
-     "hash": "370a5dce2527d3c7"
+     "hash": "9c2652f88e1fd472"
     },
     {
      "step": "프로세스 (top) · 예시",
-     "hash": "f5521977884664f6"
+     "hash": "cb5bb91500606b3e"
     },
     {
      "step": "디스크 I/O (iostat) · 예시",
-     "hash": "b084fc8bc6143d0a"
+     "hash": "8177cce7edd17744"
     },
     {
      "step": "소켓 (ss·netstat) · 예시",
-     "hash": "2c81ce875f61e731"
+     "hash": "3a69bf0ab252c456"
     },
     {
      "step": "TCP 통계 (netstat -s) · 예시",
-     "hash": "375836b095e92e3e"
+     "hash": "03b4e5d94ff9bc20"
+    },
+    {
+     "step": "커널 설정 (sysctl) · 예시",
+     "hash": "2dc1f05dfedfa26a"
     },
     {
      "step": "OOM (dmesg) · 예시",
-     "hash": "39e3fa63e8a82ba2"
+     "hash": "c3fb4b856e01cc9e"
     },
     {
      "step": "서비스 상태 (systemctl) · 예시",
-     "hash": "95fe91cfc26a6299"
+     "hash": "8c934d4c1db1d9cb"
     },
     {
      "step": "열린 파일 (lsof) · 예시",
-     "hash": "3f6c9767370d3658"
+     "hash": "3e7eb5b44e6232f4"
     },
     {
      "step": "ls -l 권한",
-     "hash": "a8ab2bc6ae9ed9b6"
+     "hash": "bddc2ef96e941145"
     },
     {
      "step": "chmod",
-     "hash": "863dd2a9728ef4f1"
+     "hash": "3c02af66cf1fca1c"
     }
    ]
   },
@@ -4262,12 +4266,12 @@
    },
    "weight": {
     "kb": {
-     "js": 563,
+     "js": 564,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 342,
+     "src": 343,
      "@lucide/svelte": 62,
      "svelte": 61,
      "@sveltejs/kit": 35,
@@ -4448,12 +4452,12 @@
    },
    "weight": {
     "kb": {
-     "js": 325,
+     "js": 326,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 157,
+     "src": 158,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -4512,7 +4516,7 @@
    },
    "weight": {
     "kb": {
-     "js": 306,
+     "js": 307,
      "css": 190,
      "wasm": 0
     },
@@ -4688,7 +4692,7 @@
    },
    "weight": {
     "kb": {
-     "js": 440,
+     "js": 441,
      "css": 191,
      "wasm": 0
     },
@@ -4774,12 +4778,12 @@
    },
    "weight": {
     "kb": {
-     "js": 257,
+     "js": 258,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 86,
+     "src": 87,
      "@lucide/svelte": 62,
      "svelte": 61,
      "@sveltejs/kit": 35
@@ -4827,7 +4831,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 95,
+     "src": 96,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -4998,7 +5002,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 186,
+     "src": 187,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -5130,7 +5134,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 124,
+     "src": 125,
      "svelte": 61,
      "@noble/curves": 59,
      "@lucide/svelte": 58,

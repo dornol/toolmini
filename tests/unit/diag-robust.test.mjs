@@ -1,5 +1,5 @@
 import { it } from 'vitest';
-// 진단 탭 열셋의 파서·알림과 홈 감지는 덜 붙인 입력에도 죽지 않는다: 예시(정답 자료)를 아무 데서나 자르고, 줄을 빼고, 섞고, 다른 탭 자료를 넣어도
+// 진단 탭 열넷의 파서·알림과 홈 감지는 덜 붙인 입력에도 죽지 않는다: 예시(정답 자료)를 아무 데서나 자르고, 줄을 빼고, 섞고, 다른 탭 자료를 넣어도
 // 예외 없이 null 이나 결과를 낸다 (탭에서 예외가 나면 화면 전체가 멈춘다)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,6 +13,7 @@ import { parseTop, topHints } from '../../src/lib/top.ts';
 import { parseIostat, iostatHints } from '../../src/lib/iostat.ts';
 import { parseSockets, socketHints, parseSsSummary, summaryHints } from '../../src/lib/sockets.ts';
 import { parseOomKill, oomHints } from '../../src/lib/oomkill.ts';
+import { parseSysctl, sysctlHints, keyRows as sysctlRows, fixConf } from '../../src/lib/sysctl.ts';
 import { parseTcpStat, tcpStatHints, keyRows, diffTcpStat } from '../../src/lib/tcpstat.ts';
 import { parseSystemctl, systemctlHints } from '../../src/lib/systemctl.ts';
 import { parseLsof, lsofHints, summarize } from '../../src/lib/lsof.ts';
@@ -32,6 +33,7 @@ const TABS = {
 	top: run(parseTop, topHints),
 	iostat: run(parseIostat, iostatHints),
 	sockets: (t) => (run(parseSockets, socketHints)(t), run(parseSsSummary, summaryHints)(t)),
+	sysctl: run(parseSysctl, (s) => (sysctlHints(s), sysctlRows(s), fixConf(s))),
 	tcpstat: run(parseTcpStat, (s) => (tcpStatHints(s), keyRows(s), tcpStatHints(diffTcpStat(s, s), true))),
 	oom: run(parseOomKill, oomHints),
 	svc: run(parseSystemctl, systemctlHints),
@@ -44,14 +46,14 @@ const SAMPLES = Object.fromEntries([...src.matchAll(/^\t(\w+): \(\) => import\('
 
 const variants = makeVariants();
 
-it('예시를 자르고·빼고·섞어도 열세 탭의 파서·알림이 예외를 내지 않는다', () => {
+it('예시를 자르고·빼고·섞어도 열네 탭의 파서·알림이 예외를 내지 않는다', () => {
 	for (const [key, text] of Object.entries(SAMPLES))
 		for (const [i, v] of variants(text).entries())
 			assert.doesNotThrow(() => TABS[key](v), `${key} #${i}: ${JSON.stringify(v.slice(0, 80))}`);
 });
 
 // 탭마다 정답 자료 폴더의 모든 출력 파일 (배포판·버전·옵션별): 예시 하나보다 꼴이 다양하다
-const DIRS = { mem: 'linuxmem', disk: 'df', limits: 'ulimit', vmstat: 'vmstat', top: 'top', iostat: 'iostat', sockets: 'sockets', tcpstat: 'netstat', oom: 'oomkill', svc: 'systemctl', lsof: 'lsof', ps: 'dockerps', errlog: 'nginxerr' };
+const DIRS = { mem: 'linuxmem', disk: 'df', limits: 'ulimit', vmstat: 'vmstat', top: 'top', iostat: 'iostat', sockets: 'sockets', tcpstat: 'netstat', sysctl: 'sysctl', oom: 'oomkill', svc: 'systemctl', lsof: 'lsof', ps: 'dockerps', errlog: 'nginxerr' };
 const FILES = Object.entries(DIRS).flatMap(([k, d]) => {
 	const dir = new URL(`../fixtures/${d}/`, import.meta.url);
 	return fs.readdirSync(dir).filter((f) => !/\.(sh|py|java|conf|c|mjs)$/.test(f)).map((f) => [k, `${d}/${f}`, fs.readFileSync(new URL(f, dir), 'utf8')]);
@@ -77,5 +79,5 @@ it('홈 감지도 잘린 예시에 예외가 없고, 앞쪽 절반만 붙여도 
 		const top = detect(half)[0];
 		if (top && top.slug === (SLUG[key] ?? 'server-tools') && top.target === key) same++;
 	}
-	assert.ok(same >= 11, `${same}/13`);
+	assert.ok(same >= 12, `${same}/14`);
 });

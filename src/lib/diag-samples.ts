@@ -11,6 +11,7 @@ export const SAMPLES = {
 	top: () => import('../../tests/fixtures/top/ubuntu-24.04.txt?raw'),
 	iostat: () => import('../../tests/fixtures/iostat/ubuntu-24.04.xz.txt?raw'),
 	sockets: () => import('../../tests/fixtures/sockets/rocky-9.ss-tanp.txt?raw'),
+	sysctl: () => import('../../tests/fixtures/sysctl/debian-12.bad.sysctl-a.txt?raw'),
 	tcpstat: () => import('../../tests/fixtures/netstat/debian-12.overflow.netstat-s.txt?raw'),
 	oom: () => import('../../tests/fixtures/oomkill/java-xmx.dmesg-T.txt?raw'),
 	svc: () => import('../../tests/fixtures/systemctl/ubuntu-24.04.many.txt?raw'),
