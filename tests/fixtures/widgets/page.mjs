@@ -643,7 +643,7 @@ out.sysctl = {
 	meta: await page.locator("#sysctl-meta").innerText()
 };
 
-// 진단 탭 열넷의 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
+// 진단 탭마다 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
 step = "samples";
 out.samples = {};
 for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {

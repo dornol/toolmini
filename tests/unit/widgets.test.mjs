@@ -238,7 +238,7 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.sysctl.rows.includes('net.ipv4.ip_local_port_range 40000 41000 나가는 연결에 쓰는 포트 범위 32768 60999'), `${b} ${o.sysctl.rows}`);
 			assert.equal(o.sysctl.meta, 'sysctl <키...> · 키 8개', b);
 		}
-		// 진단 탭 열넷의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
+		// 진단 탭마다 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
 		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
 		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
 		assert.deepEqual(o.samples.oom, o.oom.hints, b);
