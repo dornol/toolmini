@@ -1,9 +1,14 @@
 <script lang="ts">
+	import { NEED_KEY_PW } from '#lib/key-messages.js';
+	import { urlTab } from '#lib/url-tab.svelte.js';
+	import { asyncResult } from '#lib/async-result.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as J from '#lib/jwt.js';
 
 	let tab = $state<'decode' | 'sign'>('decode');
+
+	urlTab(['decode', 'sign'], () => tab, (t) => (tab = t));
 	let now = $state(Date.now());
 	$effect(() => {
 		const id = setInterval(() => (now = Date.now()), 1000);
@@ -26,10 +31,20 @@
 		if (parts.length === 5) return { error: '점(.)이 4개인 JWE(암호화된 토큰)입니다 — 키 없이는 내용을 볼 수 없습니다.' };
 		if (parts.length !== 3) return { error: 'JWT는 점(.)으로 구분된 3개 부분이어야 합니다.' };
 		try {
-			return {
-				header: decodePart(parts[0]) as Record<string, unknown>,
-				payload: decodePart(parts[1]) as Record<string, unknown>
-			};
+			const header = decodePart(parts[0]) as Record<string, unknown>;
+			// RFC 7797: b64:false 면 가운데가 base64url 이 아닌 내용 그대로이고, 떼어 낸(detached) 토큰은 가운데가 비어 있다
+			if (header.b64 === false || parts[1] === '') {
+				let payload: Record<string, unknown> = {};
+				if (parts[1]) {
+					try {
+						payload = JSON.parse(parts[1]);
+					} catch {
+						/* JSON 이 아닌 내용 */
+					}
+				}
+				return { header, payload, note: parts[1] ? 'b64:false 토큰입니다: 가운데는 base64url 이 아닌 내용 그대로입니다.' : '내용을 떼어 낸(detached) 토큰입니다: 가운데가 비어 있고, 내용은 따로 전달됩니다 (RFC 7515 부록 F·RFC 7797).' };
+			}
+			return { header, payload: decodePart(parts[1]) as Record<string, unknown> };
 		} catch (e) {
 			return { error: `디코딩 실패: ${e instanceof Error ? e.message : e}` };
 		}
@@ -52,6 +67,8 @@
 
 	let verification = $derived.by((): { ok: boolean; note?: string } | { error: string } | null => {
 		if (!decoded || 'error' in decoded || !verifyKey.trim()) return null;
+		// 떼어 낸 토큰: 서명한 내용이 토큰에 없어 맞는지 알 수 없다 ("불일치"로 보이지 않게)
+		if ('note' in decoded && token.trim().split('.')[1] === '') return { error: '내용을 떼어 낸 토큰이라 서명을 확인할 수 없습니다: 따로 받은 내용을 가운데에 넣으세요 (b64:false 면 내용 그대로, 아니면 base64url 로)' };
 		try {
 			const key = isHs ? J.secretKey(verifyKey, verifyEnc) : J.parseKey(verifyKey, decoded.header.kid as string | undefined).key;
 			const ok = J.verifyToken(token, key);
@@ -62,6 +79,10 @@
 		}
 	});
 
+	// 헤더가 담은·가리키는 키 (jwk·x5c·jku·x5u·kid·alg none·HS 에 공개 키): 검증 키를 넣지 않아도 보인다
+	const headerIssues = $derived(decoded && !('error' in decoded) ? J.headerFindings(token, verifyKey) : []);
+	const LV: Record<string, string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' };
+
 	// ── 서명 ──
 	const nowSec = () => Math.floor(Date.now() / 1000);
 	let sAlg = $state<J.Alg>('HS256');
@@ -70,6 +91,26 @@
 	let sKey = $state('');
 	let sEnc = $state<'utf8' | 'base64' | 'hex'>('utf8');
 	let sIsHs = $derived(sAlg.startsWith('HS'));
+	// 풀어야 쓰는 개인 키: 암호 걸린 PKCS#8(ENCRYPTED PRIVATE KEY)은 평문 PEM 으로, OpenSSH 개인키(암호 있음·없음)는 JWK 로.
+	// 푸는 모듈은 이때만 불러오고, 입력이 멈춘 뒤 (scrypt·bcrypt 는 무겁다)
+	let sKeyPw = $state('');
+	const sOpenSsh = $derived(sIsHs ? null : J.openSshEncrypted(sKey));
+	// PuTTY .ppk 도: MAC·비밀번호를 확인하고 OpenSSH 키로 바꾼 뒤 JWK 로 (/ssh 키 탭과 같은 ppk-decrypt.ts)
+	const sPpk = $derived(sIsHs ? null : J.ppkEncrypted(sKey));
+	const sEncrypted = $derived(!sIsHs && (J.isEncryptedPem(sKey) || sOpenSsh === true || sPpk === true));
+	const sNeedsDec = $derived(sEncrypted || sOpenSsh !== null || sPpk !== null);
+	const sDecReq = $derived(
+		!sIsHs && (sOpenSsh === false || sPpk === false || (sEncrypted && sKeyPw)) ? { src: sKey, pw: sKeyPw, kind: sOpenSsh !== null ? 'openssh' : sPpk !== null ? 'ppk' : 'pkcs8' } : null
+	);
+	const sDecrypted = asyncResult(
+		() => sDecReq,
+		async (r) => {
+			if (r.kind === 'pkcs8') return J.decryptPrivatePem(r.src, r.pw);
+			const O = await import('#lib/openssh-jwk.js');
+			return JSON.stringify((r.kind === 'openssh' ? O.openSshPrivateJwk : O.ppkPrivateJwk)(r.src, r.pw).jwk);
+		},
+		(r) => (r.pw ? 300 : 0)
+	);
 
 	function setClaim(name: string, offset: number) {
 		try {
@@ -97,9 +138,28 @@
 		try {
 			let key: J.Key;
 			let kid = sKid.trim() || undefined;
-			if (sIsHs) key = J.secretKey(sKey, sEnc);
+			if (sIsHs) {
+				// 키(PEM·OpenSSH·JWK)를 시크릿 칸에 넣었으면 서명하지 않는다: 키 글자를 HMAC 비밀로 쓴 토큰은 공개 키를 아는 누구나 만들 수 있다 (알고리즘 혼동)
+				if (/-----BEGIN [A-Z0-9 ]*(KEY|CERTIFICATE)-----|^\s*(ssh-(ed25519|rsa)|ecdsa-sha2-nistp\d+) AAAA|"kty"\s*:\s*"(RSA|EC|OKP)"|^PuTTY-User-Key-File-/m.test(sKey)) {
+					const alg = J.signAlgFor(sKey);
+					const isPublic = /PUBLIC KEY-----|CERTIFICATE-----|^\s*(ssh-|ecdsa-)/.test(sKey) || (/"kty"/.test(sKey) && !/"d"\s*:/.test(sKey));
+					const how = isPublic
+						? `공개 키로는 서명할 수 없으니 짝인 개인 키를 넣고 알고리즘을 ${alg ?? '키에 맞는 것'}(으)로 바꾸세요`
+						: `이 키로 서명하려면 알고리즘을 ${alg ?? 'RS256·ES256·EdDSA 중 키에 맞는 것'}(으)로 바꾸세요`;
+					return { error: `${sAlg} 시크릿 칸에 ${isPublic ? '공개 ' : ''}키가 들어 있습니다. 키 글자를 HMAC 비밀로 쓰면 그 키를 아는 누구나 같은 토큰을 만듭니다. ${how}` };
+				}
+				key = J.secretKey(sKey, sEnc);
+			}
 			else {
-				const p = J.parseKey(sKey);
+				let keyText = sKey;
+				if (sNeedsDec) {
+					const d = sDecrypted.current;
+					if (sEncrypted && !sKeyPw) return { error: NEED_KEY_PW };
+					if (!d) return { error: '키를 푸는 중…' };
+					if (d.error !== undefined) return { error: d.error };
+					keyText = d.value;
+				}
+				const p = J.parseKey(keyText);
 				key = p.key;
 				kid ??= p.kid;
 				if (!J.isPrivate(key)) return { error: '공개 키로는 서명할 수 없습니다 — 개인 키를 넣으세요' };
@@ -125,7 +185,14 @@
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('jwt', (h) => {
-		if (h.target === 'sign') { tab = 'sign'; sKey = h.text; } else token = h.text.trim().replace(/^Bearer\s+/i, '');
+		if (h.target === 'sign') {
+			tab = 'sign';
+			sKey = h.text;
+			// 키에 맞는 알고리즘으로 (HS256 그대로면 키 글자를 HMAC 비밀로 써 버린다). 암호 걸린 PKCS#8 은 풀기 전엔 몰라 RS256 으로 두고 안내에 맡긴다
+			const alg = J.signAlgFor(h.text);
+			if (alg) sAlg = alg;
+			else if (sAlg.startsWith('HS') && /PRIVATE KEY-----/.test(h.text)) sAlg = 'RS256';
+		} else token = h.text.trim().replace(/^Bearer\s+/i, '');
 	});
 </script>
 
@@ -133,8 +200,8 @@
 <p class="page-lead">토큰을 풀어 보고, 시크릿이나 공개 키(PEM·JWK·JWKS)로 서명을 검증하고, 직접 서명한 토큰을 만듭니다. 토큰과 키는 브라우저 밖으로 나가지 않습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'decode'} aria-selected={tab === 'decode'} onclick={() => (tab = 'decode')}>디코드 · 검증</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'sign'} aria-selected={tab === 'sign'} onclick={() => (tab = 'sign')}>서명 · 생성</button>
+	<button role="tab" class={['tab', { 'tab-active': tab === 'decode' }]} aria-selected={tab === 'decode'} onclick={() => (tab = 'decode')}>디코드 · 검증</button>
+	<button role="tab" class={['tab', { 'tab-active': tab === 'sign' }]} aria-selected={tab === 'sign'} onclick={() => (tab = 'sign')}>서명 · 생성</button>
 </div>
 
 {#if tab === 'decode'}
@@ -150,14 +217,15 @@
 					rows="4"
 					placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 				></textarea>
-				{#if decoded && 'error' in decoded}<p class="label text-error">{decoded.error}</p>{/if}
+				{#if decoded && 'error' in decoded}<p class="label text-error">{decoded.error}</p>
+				{:else if decoded && 'note' in decoded && decoded.note}<p class="label text-info" id="jwt-detached-note">{decoded.note}</p>{/if}
 			</fieldset>
 		</div>
 	</section>
 
 	{#if decoded && !('error' in decoded)}
-		{@const exp = typeof decoded.payload.exp === 'number' ? decoded.payload.exp : null}
-		{@const times = timeClaims.filter((c) => typeof decoded.payload[c] === 'number')}
+		{const exp = $derived(typeof decoded.payload.exp === 'number' ? decoded.payload.exp : null)}
+		{const times = $derived(timeClaims.filter((c) => typeof decoded.payload[c] === 'number'))}
 		<div class="mb-4 flex flex-wrap gap-2">
 			<span class="badge badge-neutral">alg: {alg}</span>
 			{#if decoded.header.kid}<span class="badge badge-ghost">kid: {String(decoded.header.kid)}</span>{/if}
@@ -194,7 +262,7 @@
 					<table class="table table-sm">
 						<tbody>
 							{#each times as c (c)}
-								{@const v = decoded.payload[c] as number}
+								{const v = $derived(decoded.payload[c] as number)}
 								<tr><th class="w-24">{c}</th><td>{fmtTime(v)}</td><td class="text-base-content/70">{relative(v)}</td></tr>
 							{/each}
 						</tbody>
@@ -232,6 +300,15 @@
 					{:else if verification}<span class="badge badge-error badge-soft">✗ 서명 불일치</span>{/if}
 					{#if verification && 'note' in verification && verification.note}<p class="text-warning text-sm">{verification.note}</p>{/if}
 				</div>
+				{#if headerIssues.length}
+					<ul class="flex flex-col gap-2" id="jwt-header-issues" aria-label="헤더 점검">
+						{#each headerIssues as f, i (i)}
+							<li role={f.level === 'info' ? undefined : 'alert'} class={['alert alert-soft py-2 text-sm', LV[f.level]]}>
+								<div><div class="font-semibold">{f.title}</div><div class="text-xs">{f.detail}</div></div>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</div>
 		</section>
 	{/if}
@@ -282,7 +359,13 @@
 							id="sign-key"
 							spellcheck="false"
 						></textarea>
-						<p class="text-base-content/70 text-xs">PKCS#8·PKCS#1(RSA)·SEC1(EC) PEM 또는 JWK. 키가 없으면 <a class="link" href="../keypair/">비대칭키 생성기</a>에서 만드세요.</p>
+						{#if sEncrypted}
+							<label class="flex items-center gap-2 text-sm">
+								<span class="whitespace-nowrap">키 비밀번호</span>
+								<input type="password" class="input input-sm min-w-0 flex-1" bind:value={sKeyPw} id="sign-key-pw" autocomplete="off" />
+							</label>
+						{/if}
+						<p class="text-base-content/70 text-xs">PKCS#8(암호 걸린 것도: PBKDF2·scrypt × AES·3DES)·PKCS#1(RSA)·SEC1(EC) PEM, OpenSSH 개인키(id_ed25519·id_ecdsa·id_rsa, 암호 걸린 것도), PuTTY .ppk(v2·v3, 암호 걸린 것도) 또는 JWK. 키와 비밀번호는 브라우저 밖으로 나가지 않습니다. 키가 없으면 <a class="link" href="../keypair/">비대칭키 생성기</a>에서 만드세요.</p>
 					{/if}
 				</div>
 			</div>

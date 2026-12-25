@@ -10,6 +10,7 @@ import { sha1, md5 } from '@noble/hashes/legacy.js';
 import { sha224, sha256, sha384, sha512, sha512_224, sha512_256 } from '@noble/hashes/sha2.js';
 import { hmac } from '@noble/hashes/hmac.js';
 import { pbkdf2 } from '@noble/hashes/pbkdf2.js';
+import { scrypt } from '@noble/hashes/scrypt.js';
 import { cbc } from '@noble/ciphers/aes.js';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { p256, p384, p521 } from '@noble/curves/nist.js';
@@ -25,6 +26,7 @@ export class BadPassword extends KeystoreError {}
 // ── 바이트 ──
 
 import { concatBytes as concat, bytesToHex as hex } from './utils.js';
+import { NEED_KEY_PW, WRONG_KEY_PW } from './key-messages.js';
 export { concat };
 const eq = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((v, i) => v === b[i]);
 const utf8 = (s: string) => new TextEncoder().encode(s);
@@ -215,6 +217,7 @@ const O = {
 	anyEku: '2.5.29.37.0',
 	pbes2: '1.2.840.113549.1.5.13',
 	pbkdf2: '1.2.840.113549.1.5.12',
+	scrypt: '1.3.6.1.4.1.11591.4.11',
 	pbmac1: '1.2.840.113549.1.5.14',
 	aes128: '2.16.840.1.101.3.4.1.2',
 	aes192: '2.16.840.1.101.3.4.1.22',
@@ -332,6 +335,27 @@ function pbkdf2Params(p: Ber, password: string, defaultLen?: number): { key: Uin
 
 const AES_LEN: Record<string, number> = { [O.aes128]: 16, [O.aes192]: 24, [O.aes256]: 32 };
 
+/** scrypt 가 쓸 메모리 상한 (바이트) */
+export const SCRYPT_MAX_BYTES = 256 * 2 ** 20;
+
+/** PBES2 의 키 유도: PBKDF2(HMAC-SHA*) 또는 scrypt (RFC 7914 §7, openssl pkcs8 -scrypt). 반복·메모리가 터무니없으면 거부 */
+function pbes2Key(kdf: Ber, password: string, dkLen: number): { key: Uint8Array; kdf: string; iterations: number } {
+	const id = berOid(kdf.kids[0]);
+	if (id === O.pbkdf2) {
+		const { key, prf, iterations } = pbkdf2Params(kdf.kids[1], password, dkLen);
+		return { key, kdf: `PBKDF2-${prf}`, iterations };
+	}
+	if (id === O.scrypt) {
+		const [saltN, nN, rN, pN, lenN] = kdf.kids[1].kids;
+		const [N, r, p] = [berInt(nN), berInt(rN), berInt(pN)];
+		// 메모리 128 × N × r 바이트: openssl 기본(N=16384, r=8)은 16MB (openssl 자신도 기본 32MB 까지만 쓴다).
+		// 256MB 넘는 값은 브라우저 탭을 멈추거나 죽일 수 있어 거부 (.ppk 의 Argon2 상한 MAX_ARGON2_KIB 와 같은 크기)
+		if (128 * N * r > SCRYPT_MAX_BYTES || p > 16) throw new KeystoreError(`scrypt 값이 너무 큽니다: N=${N} r=${r} p=${p} (메모리 ${Math.round((128 * N * r) / 2 ** 20)}MB, 이 화면은 ${SCRYPT_MAX_BYTES / 2 ** 20}MB 까지)`);
+		return { key: scrypt(utf8(password), saltN.value, { N, r, p, dkLen: lenN ? berInt(lenN) : dkLen }), kdf: `scrypt N=${N} r=${r} p=${p}`, iterations: N };
+	}
+	throw new KeystoreError(`지원하지 않는 키 유도: ${id}`);
+}
+
 /** EncryptedPrivateKeyInfo·EncryptedContentInfo 의 알고리즘으로 복호화 */
 export function pbeDecrypt(alg: Ber, data: Uint8Array, password: string): { plain: Uint8Array; info: PbeInfo } {
 	const id = berOid(alg.kids[0]);
@@ -339,22 +363,21 @@ export function pbeDecrypt(alg: Ber, data: Uint8Array, password: string): { plai
 	try {
 		if (id === O.pbes2) {
 			const [kdf, enc] = params.kids;
-			if (berOid(kdf.kids[0]) !== O.pbkdf2) throw new KeystoreError(`지원하지 않는 키 유도: ${berOid(kdf.kids[0])}`);
 			const encId = berOid(enc.kids[0]);
 			const iv = enc.kids[1]?.value;
 			if (AES_LEN[encId]) {
-				const { key, prf, iterations } = pbkdf2Params(kdf.kids[1], password, AES_LEN[encId]);
+				const { key, kdf: prf, iterations } = pbes2Key(kdf, password, AES_LEN[encId]);
 				let plain: Uint8Array;
 				try {
 					plain = cbc(key, iv).decrypt(data);
 				} catch {
 					throw new BadDecrypt('패딩이 맞지 않습니다');
 				}
-				return { plain, info: { name: `PBES2 (PBKDF2-${prf}, AES-${AES_LEN[encId] * 8}-CBC)`, iterations } };
+				return { plain, info: { name: `PBES2 (${prf}, AES-${AES_LEN[encId] * 8}-CBC)`, iterations } };
 			}
 			if (encId === O.desEde3) {
-				const { key, prf, iterations } = pbkdf2Params(kdf.kids[1], password, 24);
-				return { plain: des3CbcDecrypt(key, iv, data), info: { name: `PBES2 (PBKDF2-${prf}, 3DES-CBC)`, iterations } };
+				const { key, kdf: prf, iterations } = pbes2Key(kdf, password, 24);
+				return { plain: des3CbcDecrypt(key, iv, data), info: { name: `PBES2 (${prf}, 3DES-CBC)`, iterations } };
 			}
 			throw new KeystoreError(`지원하지 않는 암호: ${encId}`);
 		}
@@ -471,7 +494,8 @@ export function keyInfo(pkcs8: Uint8Array): KeyInfo {
 }
 
 /** 개인키와 인증서 공개키가 짝인지. 알 수 없으면 null */
-export function keyMatchesCert(pkcs8: Uint8Array, cert: Certificate): boolean | null {
+/** 개인 키(PKCS#8)가 인증서·CSR 의 공개 키와 짝인지 (공개 키만 보므로 CSR 도 된다). 판단 못 하면 null */
+export function keyMatchesCert(pkcs8: Uint8Array, cert: Pick<Certificate, 'publicKey'>): boolean | null {
 	try {
 		const n = parseBer(pkcs8);
 		const oid = berOid(n.kids[1].kids[0]);
@@ -633,7 +657,7 @@ export function jksUnprotect(epki: Uint8Array, password: string): Uint8Array {
 		d = sha1(concat(pw, d));
 		for (let k = 0; k < 20 && i + k < enc.length; k++) plain[i + k] = enc[i + k] ^ d[k];
 	}
-	if (!eq(sha1(concat(pw, plain)), check)) throw new BadPassword('키 비밀번호가 틀렸습니다');
+	if (!eq(sha1(concat(pw, plain)), check)) throw new BadPassword(WRONG_KEY_PW);
 	return plain;
 }
 function jksProtect(pkcs8: Uint8Array, password: string): Uint8Array {
@@ -864,7 +888,7 @@ function unsealJceksSecret(data: Uint8Array, password: string): { algorithm: str
 	try {
 		plain = des3CbcDecrypt(key, iv, f.encryptedContent as Uint8Array);
 	} catch {
-		throw new BadPassword('키 비밀번호가 틀렸습니다');
+		throw new BadPassword(WRONG_KEY_PW);
 	}
 	const obj = new JavaReader(plain, 0).readStream().obj as JObject;
 	const keyBytes = (obj.fields.key ?? obj.fields.encoded) as Uint8Array | undefined;
@@ -1202,13 +1226,20 @@ export function toPkcs8(item: PemItem, password = ''): Uint8Array {
 			return seq(derInt(0), seq(derOid(O.ec), params.kids[0].raw), octet(item.der));
 		}
 		case 'ENCRYPTED PRIVATE KEY': {
-			if (!password) throw new BadPassword('암호화된 개인키입니다. 키 비밀번호를 넣으세요.');
+			if (!password) throw new BadPassword(NEED_KEY_PW);
 			const n = parseBer(item.der);
-			const plain = pbeDecrypt(n.kids[0], n.kids[1].value, password).plain;
+			// 키스토어 비밀번호와 헷갈리지 않게 "키" 비밀번호라고 밝힌다 (패딩이 틀린 경우와 우연히 맞았지만 DER 이 아닌 경우 모두)
+			let plain: Uint8Array;
+			try {
+				plain = pbeDecrypt(n.kids[0], n.kids[1].value, password).plain;
+			} catch (e) {
+				// 지원하지 않는 암호 같은 다른 오류는 그대로
+				throw e instanceof BadPassword ? new BadPassword(WRONG_KEY_PW) : e;
+			}
 			try {
 				parseBer(plain);
 			} catch {
-				throw new BadPassword('키 비밀번호가 틀렸습니다');
+				throw new BadPassword(WRONG_KEY_PW);
 			}
 			return Uint8Array.from(plain);
 		}

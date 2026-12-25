@@ -214,7 +214,8 @@ function splitOptions(s: string): { opts: string; rest: string } {
 }
 function parseOptions(s: string): AuthOption[] {
 	const out: AuthOption[] = [];
-	const re = /([A-Za-z-]+)(?:="((?:[^"\\]|\\.)*)")?(?:,|$)/g;
+	// 낱말 첫 글자에서만 시작한다: 이어지는 부분은 어디서 시작하든 같아 결과는 같고, 쉼표 없는 긴 낱말(키 값만 붙여 넣은 줄)에서 자리마다 끝까지 훑지 않는다
+	const re = /(?<![A-Za-z-])([A-Za-z-]+)(?:="((?:[^"\\]|\\.)*)")?(?:,|$)/g;
 	for (const m of s.matchAll(re)) {
 		if (!m[1]) continue;
 		const name = m[1];
@@ -485,6 +486,37 @@ export function analyzePrivate(text: string): PrivReport {
 	}
 	return finish(r, pairPub);
 }
+function encryptedNote(r: PrivReport) {
+	r.problems.push({ level: 'info', title: '암호(passphrase)가 걸린 키', detail: `${r.cipher ?? ''}${r.kdf && r.kdf !== 'none' ? ` · ${r.kdf}` : ''}${r.rounds ? ` ${r.rounds}회` : ''}. CI·자동화에서 쓰면 암호 입력에서 멈춥니다 (ssh-agent 에 미리 넣거나 암호 없는 배포 전용 키를 쓰세요).` });
+}
+/**
+ * 암호 걸린 키를 푼 뒤 다시 읽는다: 붙여 넣은 글에서 그 블록만 평문 PEM 으로 바꿔 공개키·지문·주석·함께 넣은 .pub 짝 확인까지
+ * 평문 키와 똑같이 하고, 원래 형식과 암호(방식·KDF·반복)는 남긴다.
+ * PKCS#8 은 pkcs8-decrypt.ts, OpenSSH(bcrypt) 는 ssh-decrypt.ts 가 푼다
+ */
+export function analyzeUnlocked(text: string, plainPem: string, orig: PrivReport, scheme?: string): PrivReport {
+	const block = orig.format === 'openssh' ? /-----BEGIN OPENSSH PRIVATE KEY-----[\s\S]*?-----END OPENSSH PRIVATE KEY-----\n?/ : /-----BEGIN ENCRYPTED PRIVATE KEY-----[\s\S]*?-----END ENCRYPTED PRIVATE KEY-----/;
+	const r = analyzePrivate(text.replace(block, () => plainPem));
+	r.format = orig.format;
+	r.formatLabel = orig.format === 'openssh' ? 'OpenSSH (openssh-key-v1, 암호 걸림 · 풀어서 읽음)' : 'PEM (PKCS#8, 암호 걸림 · 풀어서 읽음)';
+	r.encrypted = true;
+	r.cipher = scheme ?? orig.cipher ?? 'PKCS#8';
+	r.kdf = orig.kdf;
+	r.rounds = orig.rounds;
+	encryptedNote(r);
+	return r;
+}
+/**
+ * PuTTY .ppk 의 Private-MAC 을 확인한 결과를 더한다 (ppk-decrypt.ts checkPpk). 주석·공개키는 원래 밖에 있으므로 보고는 그대로 두고 확인 결과만:
+ * 맞으면 (암호 걸린 키는) 비밀번호가 맞고 파일이 온전하다는 것, 암호 없는 키가 안 맞으면 파일이 바뀌었다는 것
+ */
+export function ppkChecked(orig: PrivReport, macOk: boolean): PrivReport {
+	const r: PrivReport = { ...orig, problems: [...orig.problems] };
+	if (macOk) r.problems.push({ level: 'info', title: 'Private-MAC 확인: 파일이 온전함', detail: orig.encrypted ? '비밀번호로 개인 부분을 풀어 확인했습니다.' : '암호 없는 키라 비밀번호 없이 확인했습니다.' });
+	else r.problems.push({ level: 'error', title: 'Private-MAC 이 맞지 않음', detail: '파일 내용이 바뀌었거나 깨졌습니다 (복사 중 줄이 빠졌거나 손으로 고친 경우). PuTTY·puttygen 도 이 키를 읽지 않습니다.', fix: '원본 .ppk 를 다시 받으세요' });
+	return r;
+}
+/** 암호 걸린 PKCS#8 을 푼 뒤 (analyzeUnlocked 의 PKCS#8 경우) */
 function finish(r: PrivReport, pairPub?: PubKey): PrivReport {
 	if (r.pub?.weak) r.problems.push({ level: r.pub.weak.level, title: '약한 키', detail: r.pub.weak.why, fix: 'ssh-keygen -t ed25519' });
 	if (pairPub && r.pub && r.format !== 'public') {
@@ -492,7 +524,7 @@ function finish(r: PrivReport, pairPub?: PubKey): PrivReport {
 		r.pair = { pub: pairPub, match };
 		if (!match) r.problems.push({ level: 'error', title: '공개키와 짝이 안 맞음', detail: `개인키 ${r.pub.sha256} / 공개키 ${pairPub.sha256}. 다른 키의 .pub 입니다.`, fix: 'ssh-keygen -y -f id_ed25519 > id_ed25519.pub   # 개인키에서 공개키 다시 만들기' });
 	}
-	if (r.encrypted && r.format !== 'putty') r.problems.push({ level: 'info', title: '암호(passphrase)가 걸린 키', detail: `${r.cipher ?? ''}${r.kdf && r.kdf !== 'none' ? ` · ${r.kdf}` : ''}${r.rounds ? ` ${r.rounds}회` : ''}. CI·자동화에서 쓰면 암호 입력에서 멈춥니다 (ssh-agent 에 미리 넣거나 암호 없는 배포 전용 키를 쓰세요).` });
+	if (r.encrypted && r.format !== 'putty') encryptedNote(r);
 	return r;
 }
 

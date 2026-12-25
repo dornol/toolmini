@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as S from '#lib/sshlog.js';
@@ -16,6 +17,8 @@
 	import SshdLogPanel from '#lib/SshdLogPanel.svelte';
 
 	let tab = $state<'log' | 'slog' | 'key' | 'config' | 'tunnel' | 'sshd'>('log');
+
+	urlTab(['log', 'slog', 'key', 'config', 'tunnel', 'sshd'], () => tab, (t) => (tab = t));
 	let keyText = $state('');
 	let cfgText = $state('');
 	let tunText = $state('');
@@ -132,7 +135,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each [['log', '연결 로그 (ssh -vvv)'], ['slog', '서버 로그 (auth.log)'], ['key', '키 · authorized_keys · known_hosts'], ['config', '~/.ssh/config'], ['tunnel', '터널 (-L -R -D)'], ['sshd', '서버 sshd_config']] as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as typeof tab)}>{l}</button>
+		<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => (tab = k as typeof tab)}>{l}</button>
 	{/each}
 </div>
 
@@ -179,7 +182,7 @@
 {#if text.trim() && !a}
 	<div role="alert" class="alert alert-warning alert-soft mb-4 text-sm">ssh 출력으로 보이지 않습니다. <code>ssh -vvv</code> 로 실행한 출력 전체를 붙여 넣어 주세요.</div>
 {:else if a}
-	{@const hl = headline(a)}
+	{const hl = $derived(headline(a))}
 	{#if runs.length > 1}
 		<div class="mb-3 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="실행 선택">
 			<span class="text-base-content/70">실행 {runs.length}번이 들어 있습니다:</span>
@@ -221,10 +224,10 @@
 						</div>
 						<ol class="stage-list">
 							{#each h.stages as s, si (s.id)}
-								{@const st = STATUS[s.status]}
-								{@const ls = linesOf(h, s.id)}
-								{@const hot = s.status === 'fail' || s.status === 'stopped'}
-								<li class="stage" class:last={si === h.stages.length - 1}>
+								{const st = $derived(STATUS[s.status])}
+								{const ls = $derived(linesOf(h, s.id))}
+								{const hot = $derived(s.status === 'fail' || s.status === 'stopped')}
+								<li class={['stage', { last: si === h.stages.length - 1 }]}>
 									<span class="stage-dot bg-base-100 {st.cls}" aria-hidden="true">
 										{#if s.status === 'ok'}<CircleCheck size={20} />{:else if s.status === 'fail'}<CircleX size={20} />{:else if s.status === 'stopped'}<CirclePause size={20} />{:else}<CircleDashed size={20} />{/if}
 									</span>
@@ -270,7 +273,7 @@
 						<thead><tr><th>포워딩</th><th>기다리는 곳</th><th>목적지 (접속하는 쪽)</th><th>열기</th><th>지나간 연결</th></tr></thead>
 						<tbody>
 							{#each a.forwards as f, i (i)}
-								{@const bad = f.uses.filter((u) => !u.ok).length}
+								{const bad = $derived(f.uses.filter((u) => !u.ok).length)}
 								<tr>
 									<td class="font-mono">-{f.kind} {f.port}</td>
 									<td class="font-mono text-xs">{mk(listenOf(f))}{#if f.tried.length}<div class="text-base-content/60">{f.tried.join(' · ')}</div>{/if}</td>
@@ -357,7 +360,7 @@
 			<div class="card-body gap-4">
 				<h2 id="det-h" class="font-semibold">협상·인증 세부</h2>
 				{#each path as h (h.index)}
-					{@const keys = h.keys.filter((k) => k.result !== 'no-file')}
+					{const keys = $derived(h.keys.filter((k) => k.result !== 'no-file'))}
 					<div class="flex flex-col gap-2">
 						{#if path.length > 1}<h3 class="text-sm font-semibold">{hopName(h, path.length)} <span class="text-base-content/70 font-mono text-xs font-normal">{mk(hopTarget(h))}</span></h3>{/if}
 						{#if h.kex || h.hostKey}
@@ -371,8 +374,8 @@
 							</dl>
 						{/if}
 						{#if h.noMatch}
-							{@const k = h.noMatch.what === 'key exchange method' ? 'KEX algorithms' : h.noMatch.what === 'host key type' ? 'host key algorithms' : h.noMatch.what === 'cipher' ? 'ciphers ctos' : 'MACs ctos'}
-							{@const mine = h.proposals.client[k] ?? []}
+							{const k = $derived(h.noMatch.what === 'key exchange method' ? 'KEX algorithms' : h.noMatch.what === 'host key type' ? 'host key algorithms' : h.noMatch.what === 'cipher' ? 'ciphers ctos' : 'MACs ctos')}
+							{const mine = $derived(h.proposals.client[k] ?? [])}
 							<div class="grid gap-2 text-xs md:grid-cols-2">
 								<div>
 									<div class="text-base-content/70 mb-1">클라이언트 제안</div>
@@ -390,7 +393,7 @@
 									<thead><tr><th>키</th><th>형식</th><th>지문</th><th>결과</th></tr></thead>
 									<tbody>
 										{#each keys as k (k.path)}
-											{@const r = KEY_RESULT[k.result]}
+											{const r = $derived(KEY_RESULT[k.result])}
 											<tr>
 												<td class="font-mono break-all">{mk(k.path)}</td>
 												<td>{k.type ?? ''}</td>

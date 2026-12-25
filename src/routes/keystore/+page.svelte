@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { WRONG_KEY_PW } from '#lib/key-messages.js';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -12,6 +13,7 @@
 	import Eye from '@lucide/svelte/icons/eye';
 	import EyeOff from '@lucide/svelte/icons/eye-off';
 	import { saveFile as download } from '#lib/download.js';
+	import { parseKeytoolText, keytoolNotices, type KtCert } from '#lib/keytooltext.js';
 
 	const MAX_FILE = 10 * 1024 * 1024;
 
@@ -105,7 +107,7 @@
 	function unseal(i: number) {
 		const e = entries[i] as KeyEntry | SecretEntry;
 		const ok = K.tryUnseal(e, keyPasswords[i] ?? '');
-		unsealError[i] = ok ? '' : '키 비밀번호가 틀렸습니다';
+		unsealError[i] = ok ? '' : WRONG_KEY_PW;
 		entries[i] = { ...e };
 	}
 	function remove(i: number) {
@@ -273,10 +275,30 @@
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('keystore', (h) => {
+		if (h.target === 'keytool') {
+			ktText = h.text;
+			requestAnimationFrame(() => document.getElementById('keytool-h')?.scrollIntoView({ block: 'start' }));
+			return;
+		}
 		addTab = 'pem';
 		pemText = h.text;
 		requestAnimationFrame(() => document.getElementById('add-h')?.scrollIntoView({ block: 'start' }));
 	});
+
+	// ── keytool 출력 읽기 (파일 없이 keytool -list [-v] · -printcert 출력만) ──
+	let ktText = $state('');
+	const kt = $derived(ktText.trim() ? parseKeytoolText(ktText) : null);
+	const ktNotices = $derived(kt ? keytoolNotices(kt) : []);
+	const ktDays = (c: KtCert) => (c.notAfter ? Math.floor((c.notAfter.getTime() - Date.now()) / 86400000) : null);
+	/** 가장 먼저 끝나는 인증서 (체인 속 중간 CA 까지) */
+	const ktSoonest = (chain: KtCert[]) => chain.reduce<KtCert | null>((a, c) => (c.notAfter && (!a?.notAfter || c.notAfter < a.notAfter) ? c : a), null);
+	function ktBadge(c: KtCert | null) {
+		const d = c && ktDays(c);
+		if (d === null || d === undefined) return null;
+		if (c!.notBefore && c!.notBefore.getTime() > Date.now()) return { cls: 'badge-warning', text: '아직 유효하지 않음' };
+		if (d < 0) return { cls: 'badge-error', text: `만료됨 (${-d}일 지남)` };
+		return { cls: d < 30 ? 'badge-warning' : 'badge-success', text: `${d}일 남음` };
+	}
 </script>
 
 <h1 class="page-title">키스토어 (JKS · PKCS12)</h1>
@@ -341,11 +363,11 @@
 						{:else if e.kind === 'cert'}<span class="badge badge-info badge-soft badge-sm">신뢰 인증서</span>
 						{:else}<span class="badge badge-secondary badge-soft badge-sm">비밀 키</span>{/if}
 						{#if e.kind === 'key' && e.key}
-							{@const ki = K.keyInfo(e.key)}
+							{const ki = $derived(K.keyInfo(e.key))}
 							<span class="text-sm">{ki.algorithm}{ki.curve ? ` ${ki.curve}` : ki.bits ? ` ${ki.bits}` : ''}</span>
-							{@const leaf = e.chain[0] ? cert(e.chain[0]) : null}
+							{const leaf = $derived(e.chain[0] ? cert(e.chain[0]) : null)}
 							{#if leaf && !(leaf instanceof Error)}
-								{@const m = K.keyMatchesCert(e.key, leaf)}
+								{const m = $derived(K.keyMatchesCert(e.key, leaf))}
 								{#if m === false}<span class="badge badge-error badge-soft badge-sm">키와 인증서 짝 안 맞음</span>{:else if m}<span class="text-success text-xs">키·인증서 짝 맞음</span>{/if}
 							{/if}
 						{/if}
@@ -377,15 +399,15 @@
 					{/if}
 
 					{#if e.kind === 'key' || e.kind === 'cert'}
-						{@const chain = e.kind === 'key' ? e.chain : [e.cert]}
+						{const chain = $derived(e.kind === 'key' ? e.chain : [e.cert])}
 						<ol class="mt-2 flex flex-col gap-1">
 							{#each chain as der, ci (ci)}
-								{@const c = cert(der)}
+								{const c = $derived(cert(der))}
 								<li class="text-sm">
 									{#if c instanceof Error}
 										<span class="text-error">인증서를 읽지 못했습니다: {c.message}</span>
 									{:else}
-										{@const d = daysLeft(c)}
+										{const d = $derived(daysLeft(c))}
 										<details>
 											<summary class="cursor-pointer">
 												{#if chain.length > 1}<span class="text-base-content/60 text-xs">{ci === 0 ? '본인' : ci === chain.length - 1 && c.subjectRaw.length && nameToString(c.subject) === nameToString(c.issuer) ? '루트' : '중간'}</span>{/if}
@@ -415,7 +437,7 @@
 							<CopyButton text={chainPem(chain)} label={chain.length > 1 ? '인증서 사슬 PEM 복사' : '인증서 PEM 복사'} />
 							<button class="btn btn-xs btn-ghost border-base-300" onclick={() => download(chainPem(chain), `${e.alias}.crt`, 'application/x-pem-file')}><Download size={14} /> .crt</button>
 							{#if e.kind === 'key' && e.key}
-								{@const key = e.key}
+								{const key = $derived(e.key)}
 								<button class="btn btn-xs btn-ghost border-base-300" onclick={() => download(K.pem(key, 'PRIVATE KEY'), `${e.alias}.key`, 'application/x-pem-file')} title="암호화되지 않은 PKCS#8 PEM. 다루기에 주의하세요">
 									<Download size={14} /> 개인키 .key (암호화 안 됨)
 								</button>
@@ -428,12 +450,48 @@
 	</div>
 </section>
 
+<section class="panel" aria-labelledby="keytool-h">
+	<div class="card-body gap-3">
+		<h2 id="keytool-h" class="font-semibold">keytool 출력 읽기</h2>
+		<p class="text-base-content/70 text-sm">
+			키스토어 파일 대신 <code>keytool -list -v</code>·<code>keytool -list</code>·<code>keytool -printcert</code> 출력(영어·한국어)을 붙여 넣으면 항목·체인·만료일을 정리합니다. 개인 키는 출력에 없어 넣지 않습니다.
+		</p>
+		<textarea id="keytool-text" class="textarea h-32 w-full font-mono text-xs" bind:value={ktText} spellcheck="false" placeholder={'Keystore type: PKCS12\n...\nAlias name: server\nEntry type: PrivateKeyEntry\n...'}></textarea>
+		{#each ktNotices as n (n)}<div role="alert" class="alert alert-warning alert-soft text-sm keytool-notice">{n}</div>{/each}
+		{#if kt && (kt.entries.length || kt.certs.length)}
+			<p class="text-sm keytool-summary">
+				{kt.storeType ? `${kt.storeType} · ` : ''}항목 {kt.entries.length}개{kt.certs.length ? ` · 인증서 ${kt.certs.length}개` : ''}{kt.verbose || kt.certs.length ? '' : ' (-v 없이 찍어 만료일은 없음: keytool -list -v 로 찍으면 보입니다)'}
+			</p>
+			<div class="overflow-x-auto">
+				<table class="table-sm table" id="keytool-table">
+					<thead><tr><th>별칭</th><th>종류</th><th>주체 (체인)</th><th>가장 먼저 만료</th><th>SHA-256</th></tr></thead>
+					<tbody>
+						{#each [...kt.entries.map((e) => ({ alias: e.alias, type: e.type, chain: e.chain, fp: e.fingerprint })), ...kt.certs.map((c, i) => ({ alias: `#${i + 1}`, type: '인증서', chain: [c], fp: null }))] as e, i (i)}
+							{const soon = $derived(ktSoonest(e.chain))}
+							{const badge = $derived(ktBadge(soon))}
+							<tr>
+								<td class="font-mono">{e.alias}</td>
+								<td>{e.type}{e.chain.length > 1 ? ` · 체인 ${e.chain.length}` : ''}</td>
+								<td class="font-mono text-xs break-all">{e.chain.map((c) => c.owner).join(' ← ')}</td>
+								<td>{#if badge}<span class="badge badge-sm {badge.cls}">{badge.text}</span>{#if soon?.notAfter}{' '}<span class="text-xs">{fmtDate(soon.notAfter)}</span>{/if}{:else if soon?.validText}<span class="text-xs">{soon.validText}</span>{:else}—{/if}</td>
+								<td class="font-mono text-xs break-all">{e.chain[0]?.sha256 ?? e.fp ?? '—'}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		{:else if kt}
+			<p class="text-base-content/70 text-sm">keytool 출력에서 항목을 찾지 못했습니다.</p>
+		{/if}
+	</div>
+</section>
+
 <section class="panel" aria-labelledby="add-h">
 	<div class="card-body gap-3">
 		<h2 id="add-h" class="font-semibold">항목 추가</h2>
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" aria-selected={addTab === 'self'} class="tab" class:tab-active={addTab === 'self'} onclick={() => (addTab = 'self')}>자체 서명 인증서 만들기</button>
-			<button role="tab" aria-selected={addTab === 'pem'} class="tab" class:tab-active={addTab === 'pem'} onclick={() => (addTab = 'pem')}>PEM 에서 추가</button>
+			<button role="tab" aria-selected={addTab === 'self'} class={['tab', { 'tab-active': addTab === 'self' }]} onclick={() => (addTab = 'self')}>자체 서명 인증서 만들기</button>
+			<button role="tab" aria-selected={addTab === 'pem'} class={['tab', { 'tab-active': addTab === 'pem' }]} onclick={() => (addTab = 'pem')}>PEM 에서 추가</button>
 		</div>
 
 		{#if addTab === 'self'}

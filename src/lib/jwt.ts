@@ -1,4 +1,5 @@
 // JWT 서명·검증 (HS·RS·PS·ES·EdDSA). WebCrypto는 https에서만 되므로 @noble과 BigInt로 직접 계산한다.
+import { openSshHeader } from './openssh-header.js';
 import { hmac } from '@noble/hashes/hmac.js';
 import { sha256, sha384, sha512 } from '@noble/hashes/sha2.js';
 import { p256, p384, p521 } from '@noble/curves/nist.js';
@@ -7,6 +8,7 @@ import { ed448 } from '@noble/curves/ed448.js';
 import * as A from './asn1.js';
 import { sequence, tlv, oid as derOid, bitString } from './der.js';
 import * as R from './rsa.js';
+import { NEED_KEY_PW } from './key-messages.js';
 
 export class JwtError extends Error {}
 
@@ -198,8 +200,13 @@ export function parseKey(text: string, kid?: string): ParsedKey {
 		}
 		return { key: fromJwk(j), kid: j.kid as string | undefined, source: 'JWK' };
 	}
+	const ssh = /^(ssh-ed25519|ecdsa-sha2-nistp(?:256|384|521)|ssh-rsa)\s+([A-Za-z0-9+/]+={0,2})(?:\s+(.*))?$/.exec(t);
+	if (ssh) return { key: fromJwk(openSshPublicJwk(ssh[1], ssh[2])), source: `OpenSSH 공개 키${ssh[3] ? ` (${ssh[3].trim()})` : ''}` };
+	if (PPK_HEAD.test(t)) throw new JwtError('PuTTY .ppk 개인 키는 서명 탭에서 바로 쓸 수 있습니다. 검증에는 공개 키(puttygen -L 이 내는 .pub 한 줄)를 넣으세요');
 	const blocks = pemBlocks(t);
-	if (!blocks.length) throw new JwtError('PEM(-----BEGIN …-----)이나 JWK(JSON)가 아닙니다. HS 알고리즘이면 시크릿 칸에 넣으세요');
+	if (!blocks.length) throw new JwtError('PEM(-----BEGIN …-----)이나 JWK(JSON), OpenSSH 공개 키(ssh-ed25519 AAAA…)가 아닙니다. HS 알고리즘이면 시크릿 칸에 넣으세요');
+	if (blocks.some((b) => b.label === 'OPENSSH PRIVATE KEY'))
+		throw new JwtError('OpenSSH 개인 키(id_ed25519·id_ecdsa·id_rsa)는 서명 탭에서 바로 쓸 수 있습니다. 검증에는 공개 키(.pub 한 줄, 또는 서명 탭이 함께 보여 주는 PEM·JWKS)를 넣으세요');
 	const { label, der } = blocks.find((b) => b.label !== 'EC PARAMETERS') ?? blocks[0];
 	let n: A.Node;
 	try {
@@ -221,8 +228,19 @@ export function parseKey(text: string, kid?: string): ParsedKey {
 							: label === 'CERTIFICATE'
 								? fromCert(n)
 								: null;
-	if (!key) throw new JwtError(label === 'ENCRYPTED PRIVATE KEY' ? '암호화된 개인 키는 읽을 수 없습니다 (openssl pkcs8 -nocrypt로 풀어 주세요)' : `지원하지 않는 PEM 종류: ${label}`);
+	if (!key) throw new JwtError(label === 'ENCRYPTED PRIVATE KEY' ? NEED_KEY_PW : `지원하지 않는 PEM 종류: ${label}`);
 	return { key, source: label };
+}
+
+/** 암호 걸린 개인 키: /ssh 와 같이 쓰는 pkcs8-decrypt.ts 에. 오류는 JwtError 로 바꿔 준다 */
+export { isEncryptedPem } from './pkcs8-decrypt.js';
+export async function decryptPrivatePem(text: string, password: string): Promise<string> {
+	const { decryptPrivatePem: dec } = await import('./pkcs8-decrypt.js');
+	try {
+		return await dec(text, password);
+	} catch (e) {
+		throw new JwtError((e as Error).message);
+	}
 }
 
 /** 공개 키 부분만 */
@@ -369,3 +387,154 @@ export function weakSecret(alg: string, k: Key): string | null {
 	return k.k.length < need ? `시크릿이 ${k.k.length}바이트입니다. ${alg}는 ${need}바이트(${need * 8}비트) 이상이어야 하며, jjwt·Spring Security(Nimbus)는 짧은 키를 거부합니다` : null;
 }
 
+
+// ── 헤더 점검: 토큰이 스스로 키를 가리키는 헤더 (RFC 7515 §4.1.2~6, jwk·x5c·jku·x5u·kid) ──
+
+export type HeaderFinding = { level: 'error' | 'warning' | 'info'; title: string; detail: string };
+
+const derPem = (b64: string) => `-----BEGIN CERTIFICATE-----\n${b64.replace(/\s/g, '').match(/.{1,64}/g)?.join('\n') ?? ''}\n-----END CERTIFICATE-----`;
+
+/**
+ * 헤더가 담은·가리키는 키를 짚는다. 서명 검증에 쓸 키는 서버가 미리 정해 둔 것이어야 하는데,
+ * 토큰이 직접 넣은 jwk·x5c 로 맞춰 보면 위조 토큰도 통과한다 (CVE-2018-0114 node-jose, 2018 년 여러 라이브러리).
+ * 그래서 넣은 키로 서명이 맞는지까지 확인해 "스스로 보증한 토큰" 임을 알린다. jku·x5u 는 주소만 알린다 (이 화면은 받으러 가지 않는다)
+ */
+// RFC 7515·7516·7519 와 IANA 에 등록된 JOSE 헤더 이름: crit 에 넣을 수 없다
+const REGISTERED_HEADERS = new Set(['alg', 'jku', 'jwk', 'kid', 'x5u', 'x5c', 'x5t', 'x5t#S256', 'typ', 'cty', 'crit', 'enc', 'zip', 'epk', 'apu', 'apv', 'iv', 'tag', 'p2s', 'p2c']);
+
+/**
+ * 서명 탭에 넘겨받은 키에 맞는 알고리즘 (모르면 null). 기본값 HS256 그대로면 키 글자 전체를 HMAC 비밀로 써서 서명해 버린다.
+ * OpenSSH 개인키는 암호가 걸려도 공개 부분(키 종류)은 평문이라 머리말만 읽는다. 암호 걸린 PKCS#8 은 풀기 전엔 모른다
+ */
+export function signAlgFor(text: string): Alg | null {
+	const oh = openSshHeader(text);
+	if (oh) return SSH_ALG[(oh.keyType ?? '') as keyof typeof SSH_ALG] ?? null;
+	const ppk = PPK_HEAD.exec(text);
+	if (ppk) return SSH_ALG[ppk[2] as keyof typeof SSH_ALG] ?? null;
+	if (/-----BEGIN OPENSSH PRIVATE KEY-----/.test(text)) return null;
+	if (/-----BEGIN ENCRYPTED PRIVATE KEY-----/.test(text)) return null;
+	try {
+		const k = parseKey(text).key;
+		return k.kty === 'oct' ? null : algsFor(k)[0];
+	} catch {
+		return null;
+	}
+}
+
+/** OpenSSH 공개 키 한 줄(id_*.pub)의 blob → 공개 JWK. 줄 앞의 종류와 blob 안의 종류가 같아야 한다 */
+export function openSshPublicJwk(type: string, b64: string): Record<string, string> {
+	let blob: Uint8Array;
+	try {
+		blob = unb64url(b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
+	} catch {
+		throw new JwtError('OpenSSH 공개 키의 base64 가 깨졌습니다');
+	}
+	let o = 0;
+	const next = () => {
+		if (o + 4 > blob.length) throw new JwtError('OpenSSH 공개 키가 중간에 끊겼습니다');
+		const n = ((blob[o] << 24) | (blob[o + 1] << 16) | (blob[o + 2] << 8) | blob[o + 3]) >>> 0;
+		if (o + 4 + n > blob.length) throw new JwtError('OpenSSH 공개 키가 중간에 끊겼습니다');
+		const v = blob.subarray(o + 4, o + 4 + n);
+		o += 4 + n;
+		return v;
+	};
+	const txt = (b: Uint8Array) => new TextDecoder().decode(b);
+	const uint = (b: Uint8Array) => {
+		let i = 0;
+		while (i < b.length - 1 && b[i] === 0) i++;
+		return b64url(b.subarray(i));
+	};
+	const inner = txt(next());
+	if (inner !== type) throw new JwtError(`줄 앞의 종류(${type})와 키 안의 종류(${inner})가 다릅니다`);
+	if (type === 'ssh-ed25519') {
+		const x = next();
+		if (x.length !== 32) throw new JwtError('Ed25519 공개 키 길이가 맞지 않습니다');
+		return { kty: 'OKP', crv: 'Ed25519', x: b64url(x) };
+	}
+	if (type === 'ssh-rsa') {
+		const e = next();
+		return { kty: 'RSA', n: uint(next()), e: uint(e) };
+	}
+	const curve = txt(next());
+	const size = { nistp256: 32, nistp384: 48, nistp521: 66 }[curve];
+	if (!size || type !== `ecdsa-sha2-${curve}`) throw new JwtError(`곡선 이름이 맞지 않습니다: ${curve}`);
+	const q = next();
+	if (q.length !== 1 + 2 * size || q[0] !== 4) throw new JwtError('공개 점이 압축되지 않은 형식(04‖x‖y)이 아닙니다');
+	return { kty: 'EC', crv: { nistp256: 'P-256', nistp384: 'P-384', nistp521: 'P-521' }[curve]!, x: b64url(q.subarray(1, 1 + size)), y: b64url(q.subarray(1 + size)) };
+}
+
+/** OpenSSH 개인키(openssh-key-v1)에 암호가 걸렸는지: 머리말의 암호 이름만 읽는다 (푸는 모듈을 불러오지 않고). 읽지 못하면 null */
+const PPK_HEAD = /^PuTTY-User-Key-File-([23]):\s*(\S+)/m;
+const SSH_ALG = { 'ssh-ed25519': 'EdDSA', 'ssh-rsa': 'RS256', 'ecdsa-sha2-nistp256': 'ES256', 'ecdsa-sha2-nistp384': 'ES384', 'ecdsa-sha2-nistp521': 'ES512' } as const;
+
+/** PuTTY .ppk(v2·v3)에 암호가 걸렸는지: Encryption 줄만 읽는다 (푸는 모듈을 불러오지 않고). .ppk 가 아니면 null */
+export function ppkEncrypted(text: string): boolean | null {
+	if (!PPK_HEAD.test(text)) return null;
+	const e = /^Encryption:\s*(\S+)/m.exec(text);
+	return e ? e[1] !== 'none' : null;
+}
+
+export function openSshEncrypted(text: string): boolean | null {
+	const h = openSshHeader(text);
+	return h ? h.cipher !== 'none' : null;
+}
+
+export function headerFindings(token: string, verifyKeyText = ''): HeaderFinding[] {
+	const out: HeaderFinding[] = [];
+	const parts = token.trim().replace(/^Bearer\s+/i, '').split('.');
+	let h: Record<string, unknown>;
+	try {
+		h = JSON.parse(new TextDecoder().decode(unb64url(parts[0])));
+	} catch {
+		return out;
+	}
+	const alg = String(h.alg ?? '');
+	const selfCheck = (keyText: string, what: string, cve: string) => {
+		try {
+			const k = parseKey(keyText).key;
+			let ok = false;
+			try {
+				ok = verifyToken(parts.join('.'), k);
+			} catch {
+				/* 알고리즘이 맞지 않음 */
+			}
+			out.push(
+				ok
+					? { level: 'error', title: `헤더 키(${what})로 서명이 맞음: 토큰이 스스로 보증함`, detail: `이 토큰은 자기가 넣은 키로 서명했습니다. 누구나 키를 새로 만들어 이렇게 할 수 있으므로, 서버가 헤더의 키를 믿고 검증하면 위조 토큰을 받아들입니다 (${cve}). 서버는 미리 정해 둔 키(JWKS 주소·공개 키)로만 검증하세요.` }
+					: { level: 'warning', title: `헤더에 키(${what})가 있음 (그 키로는 서명이 맞지 않음)`, detail: `서버가 헤더의 키를 검증에 쓰지 않는지 확인하세요 (${cve}). 이 값은 아무나 넣을 수 있습니다.` }
+			);
+			return k;
+		} catch (e) {
+			out.push({ level: 'warning', title: `헤더 키(${what})를 읽지 못함`, detail: (e as Error).message });
+		}
+	};
+	if (h.jwk && typeof h.jwk === 'object') selfCheck(JSON.stringify(h.jwk), 'jwk', 'CVE-2018-0114 같은 "jwk 헤더 주입"');
+	if (Array.isArray(h.x5c) && typeof h.x5c[0] === 'string') {
+		selfCheck(derPem(h.x5c[0]), 'x5c 첫 인증서', '인증서 사슬을 신뢰 루트까지 검증하지 않으면 자체 서명 인증서로 위조 가능');
+		out.push({ level: 'info', title: `x5c 인증서 ${h.x5c.length}개`, detail: '사슬·만료·발급자는 X.509 디코더(/x509)에서 확인하세요. 서버는 이 사슬이 믿는 CA 로 이어지는지 확인해야 합니다.' });
+	}
+	for (const k of ['jku', 'x5u'] as const)
+		if (typeof h[k] === 'string')
+			out.push({ level: 'warning', title: `헤더 ${k}: ${h[k] as string}`, detail: `서버가 이 주소에서 키를 받아 검증하면, 공격자가 자기 서버 주소를 넣어 위조할 수 있습니다. 허용한 주소 목록과 정확히 같을 때만 쓰게 하세요.` });
+	if (typeof h.kid === 'string' && /\.\.|[/\\'";\0]|\s(or|union|select)\s/i.test(h.kid))
+		out.push({ level: 'warning', title: `kid 에 경로·SQL 로 보이는 글자: ${JSON.stringify(h.kid)}`, detail: 'kid 로 파일을 열거나 DB 를 찾는 서버라면 경로 조작(../../dev/null 로 빈 키)·SQL 주입이 됩니다. kid 는 정해 둔 목록에서만 찾으세요.' });
+	if (alg === 'none' || /^none$/i.test(alg)) out.push({ level: 'error', title: `alg: ${alg}`, detail: '서명이 없는 토큰입니다. 대소문자를 바꾼 "None"·"NONE" 도 받아들이는 서버가 있었습니다 (CVE-2015-9235 등). 서버는 허용 알고리즘을 정해 두어야 합니다.' });
+	// crit (RFC 7515 4.1.11): 받는 쪽이 모르는 확장이 있으면 토큰을 거절해야 한다. 빈 배열·등록된 헤더 이름·헤더에 없는 이름은 규칙 위반
+	if ('crit' in h) {
+		const crit = h.crit;
+		const bad = !Array.isArray(crit) || !crit.length || crit.some((c) => typeof c !== 'string' || !c)
+			? 'crit 은 비어 있지 않은 문자열 배열이어야 합니다'
+			: (crit as string[]).filter((c) => REGISTERED_HEADERS.has(c)).map((c) => `${c} 는 등록된 헤더라 crit 에 넣을 수 없습니다`)[0] ??
+				(crit as string[]).filter((c) => !(c in h)).map((c) => `crit 의 ${c} 가 헤더에 없습니다`)[0];
+		if (bad) out.push({ level: 'error', title: `crit 이 규칙에 맞지 않음: ${JSON.stringify(crit)}`, detail: `${bad} (RFC 7515 4.1.11). 규칙을 따르는 서버는 이 토큰을 거절합니다.` });
+		else out.push({ level: 'warning', title: `crit: ${(crit as string[]).join(', ')}`, detail: '받는 쪽이 이 확장을 모르면 토큰을 거절해야 합니다 (RFC 7515 4.1.11). crit 을 무시하고 서명만 보는 라이브러리라면 확장의 뜻이 빠진 채로 받아들입니다.' });
+	}
+	// b64: false (RFC 7797): 내용을 base64url 로 바꾸지 않고 "헤더.내용" 그대로를 서명한다. 가운데에 내용이 있으면 verifyToken 이 그대로 검증하고,
+	// 떼어 낸(detached) 토큰은 내용이 없어 검증할 수 없다
+	if (h.b64 === false)
+		out.push({ level: 'info', title: 'b64: false (서명 입력에 내용을 그대로 씀)', detail: `RFC 7797 의 인코딩하지 않은 내용입니다. ${parts[1] ? '가운데의 내용 그대로를 서명 입력으로 검증합니다' : '내용을 떼어 낸 토큰이라 내용 없이는 서명을 검증할 수 없습니다'}${Array.isArray(h.crit) && h.crit.includes('b64') ? '' : '. 또 b64 를 crit 에 넣어야 하는데 빠져 있습니다'}.` });
+	// RS→HS 알고리즘 혼동: HS 토큰을 공개 키 글자를 비밀로 검증하려 함
+	if (/^HS/.test(alg) && /-----BEGIN (RSA )?PUBLIC KEY-----|-----BEGIN CERTIFICATE-----|"kty"\s*:\s*"(RSA|EC|OKP)"|^\s*(ssh-ed25519|ecdsa-sha2-nistp\d+|ssh-rsa) AAAA/.test(verifyKeyText))
+		out.push({ level: 'error', title: 'HS 토큰을 공개 키로 검증하려 함 (알고리즘 혼동)', detail: '공개 키 글자를 HMAC 비밀로 쓰면, 공개 키를 아는 누구나 토큰을 만들 수 있습니다 (CVE-2016-10555 등). 서버가 토큰의 alg 를 따르지 말고, 키마다 알고리즘을 정해 두게 하세요.' });
+	return out;
+}

@@ -1,7 +1,13 @@
 <script lang="ts">
+	import { WRONG_KEY_PW } from '#lib/key-messages.js';
 	// /ssh 의 "키" 탭: 개인키·공개키·authorized_keys·known_hosts 를 붙여 넣으면 종류를 알아서 읽는다
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as K from '#lib/sshkey.js';
+	import { saveFile } from '#lib/download.js';
+	import { asyncResult } from '#lib/async-result.svelte.js';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { sendTo } from '#lib/handoff.js';
 
 	let { text = $bindable('') }: { text?: string } = $props();
 	let lookHost = $state('');
@@ -29,7 +35,42 @@
 	];
 
 	const kind = $derived(text.trim() ? K.sniff(text) : 'unknown');
-	const priv = $derived(kind === 'private' ? K.analyzePrivate(text) : null);
+	const raw = $derived(kind === 'private' ? K.analyzePrivate(text) : null);
+	// 암호 걸린 키(PKCS#8 · OpenSSH bcrypt · PuTTY .ppk): 비밀번호로 풀어 맞는지, 주석·.pub 짝까지 평문 키처럼 보인다.
+	// 암호 없는 .ppk 는 비밀번호 없이 Private-MAC 을 바로 확인한다.
+	// 푸는 모듈은 이때만 불러오고, bcrypt·Argon2 가 한 번에 0.2~1.5초 걸리므로 입력이 멈춘 뒤(0.3초) 푼다
+	let keyPw = $state('');
+	const lockable = $derived(!!raw?.encrypted && (raw.format === 'pkcs8-encrypted' || raw.format === 'openssh' || raw.format === 'putty'));
+	const autoCheck = $derived(raw?.format === 'putty' && !raw.encrypted);
+	const unlockReq = $derived(raw && (autoCheck || (lockable && keyPw)) ? { src: text, pw: keyPw, orig: raw } : null);
+	// openssh: .ppk 를 풀었을 때 바꾼 OpenSSH 개인키 (암호 없음, 내려받기용)
+	const unlocked = asyncResult(
+		() => unlockReq,
+		async ({ src, pw, orig }): Promise<{ report: K.PrivReport; openssh?: string }> => {
+			if (orig.format === 'putty') {
+				const D = await import('#lib/ppk-decrypt.js');
+				const c = D.checkPpk(src, pw);
+				if (!c.macOk && c.encrypted) throw new Error(`${WRONG_KEY_PW} (또는 파일이 바뀌었습니다)`);
+				return { report: K.ppkChecked(orig, c.macOk), openssh: c.priv ? D.ppkToOpenSsh(src, c.priv) : undefined };
+			}
+			const d =
+				orig.format === 'openssh'
+					? await import('#lib/ssh-decrypt.js').then((D) => ({ pem: D.decryptOpenSsh(src, pw).pem, scheme: undefined }))
+					: await import('#lib/pkcs8-decrypt.js').then((D) => D.decryptPrivateKey(src, pw));
+			return { report: K.analyzeUnlocked(src, d.pem, orig, d.scheme) };
+		},
+		({ orig }) => (orig.format === 'putty' && !orig.encrypted ? 0 : 300)
+	);
+	const unlock = $derived.by(() => {
+		const c = unlocked.current;
+		return c ? (c.error !== undefined ? { error: c.error, report: undefined, openssh: undefined } : { error: undefined, ...c.value }) : null;
+	});
+	const priv = $derived(unlock?.report ?? raw);
+	/** /jwt 서명 탭이 쓰는 키 (Ed25519·ECDSA P-256/384/521·RSA 개인키: OpenSSH·.ppk·PEM). 키 비밀번호는 넘기지 않는다 */
+	const jwtSignable = $derived(!!priv?.pub && priv.format !== 'public' && /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp(256|384|521))$/.test(priv.pub.type));
+	function signJwt() {
+		if (sendTo('jwt', text, 'sign')) goto(resolve('/jwt'));
+	}
 	const pubs = $derived(kind === 'public' || kind === 'authorized_keys' ? K.parsePublicKeys(text) : []);
 	const auth = $derived(kind === 'authorized_keys' && !/---- BEGIN SSH2/.test(text) ? K.parseAuthorizedKeys(text) : []);
 	const known = $derived(kind === 'known_hosts' ? K.parseKnownHosts(text) : []);
@@ -59,6 +100,20 @@
 	<section class="panel" aria-labelledby="priv-h">
 		<div class="card-body gap-3">
 			<h2 id="priv-h" class="font-semibold">개인키</h2>
+			{#if lockable}
+				<label class="flex max-w-md items-center gap-2 text-sm">
+					<span class="whitespace-nowrap">키 비밀번호</span>
+					<input type="password" class="input input-sm min-w-0 flex-1" bind:value={keyPw} id="ssh-key-pw" autocomplete="off" placeholder={raw?.format === 'openssh' ? '맞는 암호인지 확인하고 주석을 보여 줍니다' : raw?.format === 'putty' ? '맞는 암호인지와 Private-MAC 을 확인합니다' : '풀면 공개키·지문을 보여 줍니다'} />
+				</label>
+				{#if unlock?.error}<p class="text-error text-sm" role="alert" id="ssh-key-pw-error">{unlock.error}</p>
+				{:else if unlock?.report}<p class="text-success text-sm" role="status" id="ssh-key-pw-ok">키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)</p>{/if}
+			{/if}
+			{#if unlock?.openssh}
+				<div class="flex flex-wrap items-center gap-2 text-sm" id="ssh-ppk-convert">
+					<button class="btn btn-sm" onclick={() => saveFile(unlock.openssh!, `id_${/ed25519/.test(priv.pub?.type ?? '') ? 'ed25519' : /ecdsa/.test(priv.pub?.type ?? '') ? 'ecdsa' : 'rsa'}`)}>OpenSSH 형식으로 내려받기</button>
+					<span class="text-base-content/70 text-xs">puttygen key.ppk -O private-openssh-new 와 같은 내용, <strong>암호 없는 키</strong>입니다. 받은 뒤 <code>chmod 600</code> 하고, 암호를 다시 걸려면 <code>ssh-keygen -p -f id_…</code></span>
+				</div>
+			{/if}
 			<div class="overflow-x-auto">
 				<table class="table-sm table w-auto">
 					<tbody>
@@ -83,6 +138,12 @@
 						<CopyButton text={K.toOpenSshLine(priv.pub)} />
 					</div>
 				</div>
+				{#if jwtSignable}
+					<div class="flex flex-wrap items-center gap-2 text-sm">
+						<button class="btn btn-sm" id="ssh-key-to-jwt" onclick={signJwt}>이 키로 JWT 서명</button>
+						<span class="text-base-content/70 text-xs">JWT 서명 탭에 키를 넣어 엽니다 ({priv.encrypted ? '키 비밀번호는 그 화면에서 다시 넣습니다' : '키에 맞는 알고리즘으로'}). 브라우저 밖으로 나가지 않습니다.</span>
+					</div>
+				{/if}
 			{/if}
 			{#each priv.problems as p, i (i)}
 				<div role="note" class="alert {LV[p.level]} alert-soft flex-col items-start gap-1 text-sm">
@@ -106,7 +167,7 @@
 					<thead><tr><th>줄</th><th>종류</th>{#if auth.length}<th>옵션</th>{/if}<th>지문 (SHA256)</th><th>주석</th><th>점검</th></tr></thead>
 					<tbody>
 						{#each pubs as p, i (i)}
-							{@const al = auth.find((x) => x.n === p.n)}
+							{const al = $derived(auth.find((x) => x.n === p.n))}
 							<tr class={p.error || p.key?.weak?.level === 'error' ? 'bg-error/10' : p.key?.weak || al?.dupOf ? 'bg-warning/10' : ''}>
 								<td class="tabular-nums">{p.n}</td>
 								<td class="whitespace-nowrap">{p.key?.label ?? '—'}</td>
