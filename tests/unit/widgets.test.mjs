@@ -18,6 +18,7 @@ import * as DPS from '../../src/lib/dockerps.ts';
 import * as LS from '../../src/lib/lsof.ts';
 import * as TS from '../../src/lib/tcpstat.ts';
 import * as SC from '../../src/lib/sysctl.ts';
+import * as CG from '../../src/lib/cgroup.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
@@ -238,8 +239,17 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.sysctl.rows.includes('net.ipv4.ip_local_port_range 40000 41000 나가는 연결에 쓰는 포트 범위 32768 60999'), `${b} ${o.sysctl.rows}`);
 			assert.equal(o.sysctl.meta, 'sysctl <키...> · 키 8개', b);
 		}
+		// /server-tools 컨테이너 한도 (?tab=cgroup, --memory 1g --cpus 1.5): 알림이 cgroup.ts 와 같고 (JVM 기본값 SerialGC), 표에 CPU 1.5개·1 GiB
+		{
+			const c = CG.parseCgroup(fs.readFileSync(new URL('../fixtures/cgroup/java.grep.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.cgroup.hints, CG.cgroupHints(c).map((x) => x.title), b);
+			assert.equal(o.cgroup.hints[0], 'JVM 기본값: 최대 힙 256 MiB · CPU 2개 · SerialGC', b);
+			assert.deepEqual(o.cgroup.rows.slice(0, 1), ['CPU 한도 (cpu.max) 1.5개'], b);
+			assert.ok(o.cgroup.rows.includes('메모리 한도 (memory.max) 1 GiB'), `${b} ${o.cgroup.rows}`);
+			assert.match(o.cgroup.meta, /^grep \. · 파일 \d+개$/, b);
+		}
 		// 진단 탭마다 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
-		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
+		assert.deepEqual(Object.keys(o.samples).sort(), ['cgroup', 'disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
 		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
 		assert.deepEqual(o.samples.oom, o.oom.hints, b);
 		assert.deepEqual(o.samples.svc, o.svc.hints, b);

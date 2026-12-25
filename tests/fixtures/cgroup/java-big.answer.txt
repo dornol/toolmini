@@ -1,0 +1,6 @@
+answer size_t MaxHeapSize                              = 1073741824                                {product} {ergonomic}
+answer bool UseG1GC                                  = true                                      {product} {ergonomic}
+answer bool UseParallelGC                            = false                                     {product} {default}
+answer bool UseSerialGC                              = false                                     {product} {default}
+answer Effective CPU Count: 2
+answer Memory Limit: 4.00G

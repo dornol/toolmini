@@ -643,10 +643,22 @@ out.sysctl = {
 	meta: await page.locator("#sysctl-meta").innerText()
 };
 
+// /server-tools 컨테이너 한도 탭: --memory 1g --cpus 1.5 의 grep . → JVM 기본값 알림, 표
+step = "cgroup";
+await page.goto(`${base}/server-tools/?tab=cgroup`);
+await settle();
+await put("#cgroup-in", fs.readFileSync("cgroup-java.txt", "utf8"));
+await settle();
+out.cgroup = {
+	hints: await page.locator(".cgroup-hint strong").allInnerTexts(),
+	rows: (await page.locator("#cgroup-table tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	meta: await page.locator("#cgroup-meta").innerText()
+};
+
 // 진단 탭마다 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
 step = "samples";
 out.samples = {};
-for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
+for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "cgroup", "cgroup"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
 	await page.goto(`${base}/${path}/?tab=${key}`);
 	await settle();
 	await page.locator(".sample-btn").first().click();

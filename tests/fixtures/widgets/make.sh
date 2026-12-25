@@ -39,6 +39,7 @@ cp "$HERE/../lsof/rocky-9.lsof-nP.txt" "$T/lsof-rocky.txt"
 cp "$HERE/../netstat/ubuntu-24.04.overflow.before.nstat.txt" "$T/tcp-before.txt"
 cp "$HERE/../netstat/ubuntu-24.04.overflow.nstat.txt" "$T/tcp-after.txt"
 cp "$HERE/../sysctl/alpine-3.20.bad.sysctl-keys.txt" "$T/sysctl-alpine.txt"
+cp "$HERE/../cgroup/java.grep.txt" "$T/cgroup-java.txt"
 cp "$HERE/../nginxerr/nginx-1.28-debian.error.txt" "$T/nginx-error.txt"
 # /server-tools iostat 붙여 넣기: Ubuntu 24.04 -xz (w_await 105ms)
 cp "$HERE/../iostat/ubuntu-24.04.xz.txt" "$T/iostat-ubuntu.txt"

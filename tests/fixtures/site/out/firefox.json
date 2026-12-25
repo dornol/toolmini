@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "da4d11cf1398d2ad"
+     "hash": "46c14d178bedd04e"
     }
    ]
   },
@@ -1902,68 +1902,72 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 18
+    "clicked": 19
    },
    "outputs": [
     {
      "step": "열기",
-     "hash": "2a385f111afc011c"
+     "hash": "22b0c1599aaeff74"
     },
     {
      "step": "메모리 (free) · 예시",
-     "hash": "531aa33d0e3b0e5d"
+     "hash": "6d2d84e6306dfd83"
     },
     {
      "step": "디스크 (df) · 예시",
-     "hash": "d90df3a4e1f70fda"
+     "hash": "0c276361ecb57cfb"
     },
     {
      "step": "한도 (ulimit) · 예시",
-     "hash": "f2f9b462444484f8"
+     "hash": "d645d10f5c98d3c6"
     },
     {
      "step": "CPU·I/O (vmstat) · 예시",
-     "hash": "9c2652f88e1fd472"
+     "hash": "9f40ac87264191ef"
     },
     {
      "step": "프로세스 (top) · 예시",
-     "hash": "cb5bb91500606b3e"
+     "hash": "18e8280294df197c"
     },
     {
      "step": "디스크 I/O (iostat) · 예시",
-     "hash": "8177cce7edd17744"
+     "hash": "2441f922055c64fa"
     },
     {
      "step": "소켓 (ss·netstat) · 예시",
-     "hash": "3a69bf0ab252c456"
+     "hash": "7eecf032130c849f"
     },
     {
      "step": "TCP 통계 (netstat -s) · 예시",
-     "hash": "03b4e5d94ff9bc20"
+     "hash": "c838d15bde7a7584"
     },
     {
      "step": "커널 설정 (sysctl) · 예시",
-     "hash": "2dc1f05dfedfa26a"
+     "hash": "19bfa7dcd8706c91"
+    },
+    {
+     "step": "컨테이너 한도 (cgroup) · 예시",
+     "hash": "946b6e381c9453fc"
     },
     {
      "step": "OOM (dmesg) · 예시",
-     "hash": "c3fb4b856e01cc9e"
+     "hash": "f953464f505c80a3"
     },
     {
      "step": "서비스 상태 (systemctl) · 예시",
-     "hash": "8c934d4c1db1d9cb"
+     "hash": "cbea23db1010631d"
     },
     {
      "step": "열린 파일 (lsof) · 예시",
-     "hash": "3e7eb5b44e6232f4"
+     "hash": "fddf0566043aecc8"
     },
     {
      "step": "ls -l 권한",
-     "hash": "bddc2ef96e941145"
+     "hash": "8adc9e06fbf05b39"
     },
     {
      "step": "chmod",
-     "hash": "3c02af66cf1fca1c"
+     "hash": "efd8da3ca1355d82"
     }
    ]
   },
