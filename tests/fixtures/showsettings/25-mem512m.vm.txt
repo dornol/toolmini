@@ -1,0 +1,7 @@
+VM settings:
+    Max. Heap Size (Estimated): 123.75M
+    Using VM: OpenJDK 64-Bit Server VM
+
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)

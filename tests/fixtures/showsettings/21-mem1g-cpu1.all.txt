@@ -1,0 +1,105 @@
+VM settings:
+    Max. Heap Size (Estimated): 247.50M
+    Using VM: OpenJDK 64-Bit Server VM
+
+Property settings:
+    file.encoding = UTF-8
+    file.separator = /
+    java.class.path = 
+    java.class.version = 65.0
+    java.home = /opt/java/openjdk
+    java.io.tmpdir = /tmp
+    java.library.path = /usr/java/packages/lib
+        /usr/lib64
+        /lib64
+        /lib
+        /usr/lib
+    java.runtime.name = OpenJDK Runtime Environment
+    java.runtime.version = 21.0.13.1+2-LTS
+    java.specification.name = Java Platform API Specification
+    java.specification.vendor = Oracle Corporation
+    java.specification.version = 21
+    java.vendor = Eclipse Adoptium
+    java.vendor.url = https://adoptium.net/
+    java.vendor.url.bug = https://github.com/adoptium/adoptium-support/issues
+    java.vendor.version = Temurin-21.0.13.1+2
+    java.version = 21.0.13.1
+    java.version.date = 2026-11-17
+    java.vm.compressedOopsMode = 32-bit
+    java.vm.info = mixed mode, sharing
+    java.vm.name = OpenJDK 64-Bit Server VM
+    java.vm.specification.name = Java Virtual Machine Specification
+    java.vm.specification.vendor = Oracle Corporation
+    java.vm.specification.version = 21
+    java.vm.vendor = Eclipse Adoptium
+    java.vm.version = 21.0.13.1+2-LTS
+    jdk.debug = release
+    line.separator = \n 
+    native.encoding = UTF-8
+    os.arch = aarch64
+    os.name = Linux
+    os.version = 7.0.14-linuxkit
+    path.separator = :
+    stderr.encoding = UTF-8
+    stdout.encoding = UTF-8
+    sun.arch.data.model = 64
+    sun.boot.library.path = /opt/java/openjdk/lib
+    sun.cpu.endian = little
+    sun.io.unicode.encoding = UnicodeLittle
+    sun.java.launcher = SUN_STANDARD
+    sun.jnu.encoding = UTF-8
+    sun.management.compiler = HotSpot 64-Bit Tiered Compilers
+    user.country = US
+    user.dir = /
+    user.home = /root
+    user.language = en
+    user.name = root
+
+Locale settings summary:
+    Use "-XshowSettings:locale" option for verbose locale settings options
+    default locale = English (United States)
+    default display locale = English (United States)
+    default format locale = English (United States)
+    default timezone = Etc/UTC
+    tzdata version = 2026f
+
+Security settings summary: 
+    See "java -X" for verbose security settings options
+    Security provider static configuration: (in order of preference)
+        Provider name: SUN
+        Provider name: SunRsaSign
+        Provider name: SunEC
+        Provider name: SunJSSE
+        Provider name: SunJCE
+        Provider name: SunJGSS
+        Provider name: SunSASL
+        Provider name: XMLDSig
+        Provider name: SunPCSC
+        Provider name: JdkLDAP
+        Provider name: JdkSASL
+        Provider name: SunPKCS11
+    Security TLS configuration (SunJSSE provider):
+        Enabled Protocols:
+            TLSv1.3
+            TLSv1.2
+
+Operating System Metrics:
+    Provider: cgroupv2
+    Effective CPU Count: 1
+    CPU Period: 100000us
+    CPU Quota: 100000us
+    CPU Shares: -1
+    List of Processors: N/A
+    List of Effective Processors, 12 total: 
+    0 1 2 3 4 5 6 7 8 9 10 11 
+    List of Memory Nodes: N/A
+    List of Available Memory Nodes, 1 total: 
+    0 
+    Memory Limit: 1.00G
+    Memory Soft Limit: 0.00K
+    Memory & Swap Limit: 2.00G
+    Maximum Processes Limit: Unlimited
+
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)

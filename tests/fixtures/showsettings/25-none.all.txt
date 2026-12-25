@@ -1,0 +1,1020 @@
+VM settings:
+    Max. Heap Size (Estimated): 1.94G
+    Using VM: OpenJDK 64-Bit Server VM
+
+Property settings:
+    file.encoding = UTF-8
+    file.separator = /
+    java.class.path = 
+    java.class.version = 69.0
+    java.home = /opt/java/openjdk
+    java.io.tmpdir = /tmp
+    java.library.path = /usr/java/packages/lib
+        /usr/lib64
+        /lib64
+        /lib
+        /usr/lib
+    java.runtime.name = OpenJDK Runtime Environment
+    java.runtime.version = 25.0.5.1+2-LTS
+    java.specification.name = Java Platform API Specification
+    java.specification.vendor = Oracle Corporation
+    java.specification.version = 25
+    java.vendor = Eclipse Adoptium
+    java.vendor.url = https://adoptium.net/
+    java.vendor.url.bug = https://github.com/adoptium/adoptium-support/issues
+    java.vendor.version = Temurin-25.0.5.1+2
+    java.version = 25.0.5.1
+    java.version.date = 2026-11-17
+    java.vm.compressedOopsMode = 32-bit
+    java.vm.info = mixed mode, sharing
+    java.vm.name = OpenJDK 64-Bit Server VM
+    java.vm.specification.name = Java Virtual Machine Specification
+    java.vm.specification.vendor = Oracle Corporation
+    java.vm.specification.version = 25
+    java.vm.vendor = Eclipse Adoptium
+    java.vm.version = 25.0.5.1+2-LTS
+    jdk.debug = release
+    line.separator = \n 
+    native.encoding = UTF-8
+    os.arch = aarch64
+    os.name = Linux
+    os.version = 7.0.14-linuxkit
+    path.separator = :
+    stderr.encoding = UTF-8
+    stdin.encoding = UTF-8
+    stdout.encoding = UTF-8
+    sun.arch.data.model = 64
+    sun.boot.library.path = /opt/java/openjdk/lib
+    sun.cpu.endian = little
+    sun.io.unicode.encoding = UnicodeLittle
+    sun.java.launcher = SUN_STANDARD
+    sun.jnu.encoding = UTF-8
+    sun.management.compiler = HotSpot 64-Bit Tiered Compilers
+    user.country = US
+    user.dir = /
+    user.home = /root
+    user.language = en
+    user.name = root
+
+Locale settings:
+    default locale = English (United States)
+    default display locale = English (United States)
+    default format locale = English (United States)
+    default timezone = Etc/UTC
+    tzdata version = 2026f
+    available locales = , af, af_NA, af_ZA, af_ZA_#Latn, agq, agq_CM, agq_CM_#Latn, 
+        ak, ak_GH, ak_GH_#Latn, am, am_ET, am_ET_#Ethi, ann, ann_NG, 
+        ann_NG_#Latn, ar, ar_001, ar_AE, ar_BH, ar_DJ, ar_DZ, ar_EG, 
+        ar_EG_#Arab, ar_EH, ar_ER, ar_IL, ar_IQ, ar_JO, ar_KM, ar_KW, 
+        ar_LB, ar_LY, ar_MA, ar_MR, ar_OM, ar_PS, ar_QA, ar_SA, 
+        ar_SD, ar_SO, ar_SS, ar_SY, ar_TD, ar_TN, ar_YE, as, 
+        as_IN, as_IN_#Beng, asa, asa_TZ, asa_TZ_#Latn, ast, ast_ES, ast_ES_#Latn, 
+        az, az_AZ, az_AZ_#Cyrl, az_AZ_#Latn, az__#Cyrl, az__#Latn, bal_PK_#Latn, bal__#Latn, 
+        bas, bas_CM, bas_CM_#Latn, be, be_BY, be_BY_#Cyrl, be__TARASK, bem, 
+        bem_ZM, bem_ZM_#Latn, bez, bez_TZ, bez_TZ_#Latn, bg, bg_BG, bg_BG_#Cyrl, 
+        bgc, bgc_IN, bgc_IN_#Deva, bho, bho_IN, bho_IN_#Deva, blo, blo_BJ, 
+        blo_BJ_#Latn, bm, bm_ML, bm_ML_#Latn, bn, bn_BD, bn_BD_#Beng, bn_IN, 
+        bo, bo_CN, bo_CN_#Tibt, bo_IN, br, br_FR, br_FR_#Latn, brx, 
+        brx_IN, brx_IN_#Deva, bs, bs_BA, bs_BA_#Cyrl, bs_BA_#Latn, bs__#Cyrl, bs__#Latn, 
+        ca, ca_AD, ca_ES, ca_ES_#Latn, ca_ES_VALENCIA, ca_FR, ca_IT, ccp, 
+        ccp_BD, ccp_BD_#Cakm, ccp_IN, ce, ce_RU, ce_RU_#Cyrl, ceb, ceb_PH, 
+        ceb_PH_#Latn, cgg, cgg_UG, cgg_UG_#Latn, chr, chr_US, chr_US_#Cher, ckb, 
+        ckb_IQ, ckb_IQ_#Arab, ckb_IR, cs, cs_CZ, cs_CZ_#Latn, csw, csw_CA, 
+        csw_CA_#Cans, cv, cv_RU, cv_RU_#Cyrl, cy, cy_GB, cy_GB_#Latn, da, 
+        da_DK, da_DK_#Latn, da_GL, dav, dav_KE, dav_KE_#Latn, de, de_AT, 
+        de_BE, de_CH, de_DE, de_DE_#Latn, de_IT, de_LI, de_LU, dje, 
+        dje_NE, dje_NE_#Latn, doi, doi_IN, doi_IN_#Deva, dsb, dsb_DE, dsb_DE_#Latn, 
+        dua, dua_CM, dua_CM_#Latn, dyo, dyo_SN, dyo_SN_#Latn, dz, dz_BT, 
+        dz_BT_#Tibt, ebu, ebu_KE, ebu_KE_#Latn, ee, ee_GH, ee_GH_#Latn, ee_TG, 
+        el, el_CY, el_GR, el_GR_#Grek, el__POLYTON, en, en_001, en_150, 
+        en_AE, en_AG, en_AI, en_AS, en_AT, en_AU, en_BB, en_BE, 
+        en_BI, en_BM, en_BS, en_BW, en_BZ, en_CA, en_CC, en_CH, 
+        en_CK, en_CM, en_CX, en_CY, en_CZ, en_DE, en_DG, en_DK, 
+        en_DM, en_ER, en_ES, en_FI, en_FJ, en_FK, en_FM, en_FR, 
+        en_GB, en_GD, en_GG, en_GH, en_GI, en_GM, en_GS, en_GU, 
+        en_GY, en_HK, en_HU, en_ID, en_IE, en_IL, en_IM, en_IN, 
+        en_IO, en_IT, en_JE, en_JM, en_KE, en_KI, en_KN, en_KY, 
+        en_LC, en_LR, en_LS, en_MG, en_MH, en_MO, en_MP, en_MS, 
+        en_MT, en_MU, en_MV, en_MW, en_MY, en_NA, en_NF, en_NG, 
+        en_NL, en_NO, en_NR, en_NU, en_NZ, en_PG, en_PH, en_PK, 
+        en_PL, en_PN, en_PR, en_PT, en_PW, en_RO, en_RW, en_SB, 
+        en_SC, en_SD, en_SE, en_SG, en_SH, en_SI, en_SK, en_SL, 
+        en_SS, en_SX, en_SZ, en_TC, en_TK, en_TO, en_TT, en_TV, 
+        en_TZ, en_UG, en_UM, en_US, en_US_#Latn, en_US_POSIX, en_VC, en_VG, 
+        en_VI, en_VU, en_WS, en_ZA, en_ZM, en_ZW, eo, eo_001, 
+        eo_001_#Latn, es, es_419, es_AR, es_BO, es_BR, es_BZ, es_CL, 
+        es_CO, es_CR, es_CU, es_DO, es_EA, es_EC, es_ES, es_ES_#Latn, 
+        es_GQ, es_GT, es_HN, es_IC, es_MX, es_NI, es_PA, es_PE, 
+        es_PH, es_PR, es_PY, es_SV, es_US, es_UY, es_VE, et, 
+        et_EE, et_EE_#Latn, eu, eu_ES, eu_ES_#Latn, ewo, ewo_CM, ewo_CM_#Latn, 
+        fa, fa_AF, fa_IR, fa_IR_#Arab, ff, ff_BF_#Adlm, ff_BF_#Latn, ff_CM_#Adlm, 
+        ff_CM_#Latn, ff_GH_#Adlm, ff_GH_#Latn, ff_GM_#Adlm, ff_GM_#Latn, ff_GN, ff_GN_#Adlm, ff_GN_#Latn, 
+        ff_GW_#Adlm, ff_GW_#Latn, ff_LR_#Adlm, ff_LR_#Latn, ff_MR_#Adlm, ff_MR_#Latn, ff_NE_#Adlm, ff_NE_#Latn, 
+        ff_NG_#Adlm, ff_NG_#Latn, ff_SL_#Adlm, ff_SL_#Latn, ff_SN, ff_SN_#Adlm, ff_SN_#Latn, ff__#Adlm, 
+        ff__#Latn, fi, fi_FI, fi_FI_#Latn, fil, fil_PH, fil_PH_#Latn, fo, 
+        fo_DK, fo_FO, fo_FO_#Latn, fr, fr_BE, fr_BF, fr_BI, fr_BJ, 
+        fr_BL, fr_CA, fr_CD, fr_CF, fr_CG, fr_CH, fr_CI, fr_CM, 
+        fr_DJ, fr_DZ, fr_FR, fr_FR_#Latn, fr_GA, fr_GF, fr_GN, fr_GP, 
+        fr_GQ, fr_HT, fr_KM, fr_LU, fr_MA, fr_MC, fr_MF, fr_MG, 
+        fr_ML, fr_MQ, fr_MR, fr_MU, fr_NC, fr_NE, fr_PF, fr_PM, 
+        fr_RE, fr_RW, fr_SC, fr_SN, fr_SY, fr_TD, fr_TG, fr_TN, 
+        fr_VU, fr_WF, fr_YT, frr, frr_DE, frr_DE_#Latn, fur, fur_IT, 
+        fur_IT_#Latn, fy, fy_NL, fy_NL_#Latn, ga, ga_GB, ga_IE, ga_IE_#Latn, 
+        gaa, gaa_GH, gaa_GH_#Latn, gd, gd_GB, gd_GB_#Latn, gl, gl_ES, 
+        gl_ES_#Latn, gsw, gsw_CH, gsw_CH_#Latn, gsw_FR, gsw_LI, gu, gu_IN, 
+        gu_IN_#Gujr, guz, guz_KE, guz_KE_#Latn, gv, gv_IM, gv_IM_#Latn, ha, 
+        ha_GH, ha_NE, ha_NG, ha_NG_#Latn, haw, haw_US, haw_US_#Latn, he, 
+        he_IL, he_IL_#Hebr, hi, hi_IN, hi_IN_#Deva, hi_IN_#Latn, hi__#Latn, hr, 
+        hr_BA, hr_HR, hr_HR_#Latn, hsb, hsb_DE, hsb_DE_#Latn, ht, ht_HT, 
+        ht_HT_#Latn, hu, hu_HU, hu_HU_#Latn, hy, hy_AM, hy_AM_#Armn, ia, 
+        ia_001, ia_001_#Latn, id, id_ID, id_ID_#Latn, ie, ie_EE, ie_EE_#Latn, 
+        ig, ig_NG, ig_NG_#Latn, ii, ii_CN, ii_CN_#Yiii, is, is_IS, 
+        is_IS_#Latn, it, it_CH, it_IT, it_IT_#Latn, it_SM, it_VA, ja, 
+        ja_JP, ja_JP_#Jpan, ja_JP_JP_#u-ca-japanese, jgo, jgo_CM, jgo_CM_#Latn, jmc, jmc_TZ, 
+        jmc_TZ_#Latn, jv, jv_ID, jv_ID_#Latn, ka, ka_GE, ka_GE_#Geor, kab, 
+        kab_DZ, kab_DZ_#Latn, kam, kam_KE, kam_KE_#Latn, kde, kde_TZ, kde_TZ_#Latn, 
+        kea, kea_CV, kea_CV_#Latn, kgp, kgp_BR, kgp_BR_#Latn, khq, khq_ML, 
+        khq_ML_#Latn, ki, ki_KE, ki_KE_#Latn, kk, kk_KZ, kk_KZ_#Cyrl, kk__#Cyrl, 
+        kkj, kkj_CM, kkj_CM_#Latn, kl, kl_GL, kl_GL_#Latn, kln, kln_KE, 
+        kln_KE_#Latn, km, km_KH, km_KH_#Khmr, kn, kn_IN, kn_IN_#Knda, ko, 
+        ko_CN, ko_KP, ko_KR, ko_KR_#Kore, kok, kok_IN, kok_IN_#Deva, kok_IN_#Latn, 
+        kok__#Deva, kok__#Latn, ks, ks_IN, ks_IN_#Arab, ks_IN_#Deva, ks__#Arab, ks__#Deva, 
+        ksb, ksb_TZ, ksb_TZ_#Latn, ksf, ksf_CM, ksf_CM_#Latn, ksh, ksh_DE, 
+        ksh_DE_#Latn, ku, ku_TR, ku_TR_#Latn, kw, kw_GB, kw_GB_#Latn, kxv, 
+        kxv_IN, kxv_IN_#Deva, kxv_IN_#Latn, kxv_IN_#Orya, kxv_IN_#Telu, kxv__#Deva, kxv__#Latn, kxv__#Orya, 
+        kxv__#Telu, ky, ky_KG, ky_KG_#Cyrl, lag, lag_TZ, lag_TZ_#Latn, lb, 
+        lb_LU, lb_LU_#Latn, lg, lg_UG, lg_UG_#Latn, lij, lij_IT, lij_IT_#Latn, 
+        lkt, lkt_US, lkt_US_#Latn, lmo, lmo_IT, lmo_IT_#Latn, ln, ln_AO, 
+        ln_CD, ln_CD_#Latn, ln_CF, ln_CG, lo, lo_LA, lo_LA_#Laoo, lrc, 
+        lrc_IQ, lrc_IR, lrc_IR_#Arab, lt, lt_LT, lt_LT_#Latn, lu, lu_CD, 
+        lu_CD_#Latn, luo, luo_KE, luo_KE_#Latn, luy, luy_KE, luy_KE_#Latn, lv, 
+        lv_LV, lv_LV_#Latn, mai, mai_IN, mai_IN_#Deva, mas, mas_KE, mas_KE_#Latn, 
+        mas_TZ, mdf, mdf_RU, mdf_RU_#Cyrl, mer, mer_KE, mer_KE_#Latn, mfe, 
+        mfe_MU, mfe_MU_#Latn, mg, mg_MG, mg_MG_#Latn, mgh, mgh_MZ, mgh_MZ_#Latn, 
+        mgo, mgo_CM, mgo_CM_#Latn, mi, mi_NZ, mi_NZ_#Latn, mk, mk_MK, 
+        mk_MK_#Cyrl, ml, ml_IN, ml_IN_#Mlym, mn, mn_MN, mn_MN_#Cyrl, mni, 
+        mni_IN, mni_IN_#Beng, mni__#Beng, mr, mr_IN, mr_IN_#Deva, ms, ms_BN, 
+        ms_ID, ms_MY, ms_MY_#Latn, ms_SG, mt, mt_MT, mt_MT_#Latn, mua, 
+        mua_CM, mua_CM_#Latn, my, my_MM, my_MM_#Mymr, mzn, mzn_IR, mzn_IR_#Arab, 
+        naq, naq_NA, naq_NA_#Latn, nb, nb_NO, nb_NO_#Latn, nb_SJ, nd, 
+        nd_ZW, nd_ZW_#Latn, nds, nds_DE, nds_DE_#Latn, nds_NL, ne, ne_IN, 
+        ne_NP, ne_NP_#Deva, nl, nl_AW, nl_BE, nl_BQ, nl_CW, nl_NL, 
+        nl_NL_#Latn, nl_SR, nl_SX, nmg, nmg_CM, nmg_CM_#Latn, nn, nn_NO, 
+        nn_NO_#Latn, nnh, nnh_CM, nnh_CM_#Latn, no, no_NO, no_NO_#Latn, no_NO_NY, 
+        nqo, nqo_GN, nqo_GN_#Nkoo, nso, nso_ZA, nso_ZA_#Latn, nus, nus_SS, 
+        nus_SS_#Latn, nyn, nyn_UG, nyn_UG_#Latn, oc, oc_ES, oc_FR, oc_FR_#Latn, 
+        om, om_ET, om_ET_#Latn, om_KE, or, or_IN, or_IN_#Orya, os, 
+        os_GE, os_GE_#Cyrl, os_RU, pa, pa_IN, pa_IN_#Guru, pa_PK, pa_PK_#Arab, 
+        pa__#Arab, pa__#Guru, pcm, pcm_NG, pcm_NG_#Latn, pis, pis_SB, pis_SB_#Latn, 
+        pl, pl_PL, pl_PL_#Latn, ps, ps_AF, ps_AF_#Arab, ps_PK, pt, 
+        pt_AO, pt_BR, pt_BR_#Latn, pt_CH, pt_CV, pt_GQ, pt_GW, pt_LU, 
+        pt_MO, pt_MZ, pt_PT, pt_ST, pt_TL, qu, qu_BO, qu_EC, 
+        qu_PE, qu_PE_#Latn, raj, raj_IN, raj_IN_#Deva, rm, rm_CH, rm_CH_#Latn, 
+        rn, rn_BI, rn_BI_#Latn, ro, ro_MD, ro_RO, ro_RO_#Latn, rof, 
+        rof_TZ, rof_TZ_#Latn, ru, ru_BY, ru_KG, ru_KZ, ru_MD, ru_RU, 
+        ru_RU_#Cyrl, ru_UA, rw, rw_RW, rw_RW_#Latn, rwk, rwk_TZ, rwk_TZ_#Latn, 
+        sa, sa_IN, sa_IN_#Deva, sah, sah_RU, sah_RU_#Cyrl, saq, saq_KE, 
+        saq_KE_#Latn, sat, sat_IN, sat_IN_#Olck, sat__#Olck, sbp, sbp_TZ, sbp_TZ_#Latn, 
+        sc, sc_IT, sc_IT_#Latn, sd, sd_IN, sd_IN_#Deva, sd_PK, sd_PK_#Arab, 
+        sd__#Arab, sd__#Deva, se, se_FI, se_NO, se_NO_#Latn, se_SE, seh, 
+        seh_MZ, seh_MZ_#Latn, ses, ses_ML, ses_ML_#Latn, sg, sg_CF, sg_CF_#Latn, 
+        shi, shi_MA, shi_MA_#Latn, shi_MA_#Tfng, shi__#Latn, shi__#Tfng, si, si_LK, 
+        si_LK_#Sinh, sk, sk_SK, sk_SK_#Latn, sl, sl_SI, sl_SI_#Latn, smn, 
+        smn_FI, smn_FI_#Latn, sms, sms_FI, sms_FI_#Latn, sn, sn_ZW, sn_ZW_#Latn, 
+        so, so_DJ, so_ET, so_KE, so_SO, so_SO_#Latn, sq, sq_AL, 
+        sq_AL_#Latn, sq_MK, sq_XK, sr, sr_BA, sr_BA_#Cyrl, sr_BA_#Latn, sr_CS, 
+        sr_ME, sr_ME_#Cyrl, sr_ME_#Latn, sr_RS, sr_RS_#Cyrl, sr_RS_#Latn, sr_XK_#Cyrl, sr_XK_#Latn, 
+        sr__#Cyrl, sr__#Latn, st, st_LS, st_ZA, st_ZA_#Latn, su, su_ID, 
+        su_ID_#Latn, su__#Latn, sv, sv_AX, sv_FI, sv_SE, sv_SE_#Latn, sw, 
+        sw_CD, sw_KE, sw_TZ, sw_TZ_#Latn, sw_UG, syr, syr_IQ, syr_IQ_#Syrc, 
+        syr_SY, szl, szl_PL, szl_PL_#Latn, ta, ta_IN, ta_IN_#Taml, ta_LK, 
+        ta_MY, ta_SG, te, te_IN, te_IN_#Telu, teo, teo_KE, teo_UG, 
+        teo_UG_#Latn, tg, tg_TJ, tg_TJ_#Cyrl, th, th_TH, th_TH_#Thai, th_TH_TH_#u-nu-thai, 
+        ti, ti_ER, ti_ET, ti_ET_#Ethi, tk, tk_TM, tk_TM_#Latn, tn, 
+        tn_BW, tn_ZA, tn_ZA_#Latn, to, to_TO, to_TO_#Latn, tok, tok_001, 
+        tok_001_#Latn, tr, tr_CY, tr_TR, tr_TR_#Latn, tt, tt_RU, tt_RU_#Cyrl, 
+        twq, twq_NE, twq_NE_#Latn, tzm, tzm_MA, tzm_MA_#Latn, ug, ug_CN, 
+        ug_CN_#Arab, uk, uk_UA, uk_UA_#Cyrl, ur, ur_IN, ur_PK, ur_PK_#Arab, 
+        uz, uz_AF, uz_AF_#Arab, uz_UZ, uz_UZ_#Cyrl, uz_UZ_#Latn, uz__#Arab, uz__#Cyrl, 
+        uz__#Latn, vai, vai_LR, vai_LR_#Latn, vai_LR_#Vaii, vai__#Latn, vai__#Vaii, vec, 
+        vec_IT, vec_IT_#Latn, vi, vi_VN, vi_VN_#Latn, vmw, vmw_MZ, vmw_MZ_#Latn, 
+        vun, vun_TZ, vun_TZ_#Latn, wae, wae_CH, wae_CH_#Latn, wo, wo_SN, 
+        wo_SN_#Latn, xh, xh_ZA, xh_ZA_#Latn, xnr, xnr_IN, xnr_IN_#Deva, xog, 
+        xog_UG, xog_UG_#Latn, yav, yav_CM, yav_CM_#Latn, yi, yi_UA, yi_UA_#Hebr, 
+        yo, yo_BJ, yo_NG, yo_NG_#Latn, yrl, yrl_BR, yrl_BR_#Latn, yrl_CO, 
+        yrl_VE, yue, yue_CN, yue_CN_#Hans, yue_CN_#Hant, yue_HK, yue_HK_#Hant, yue_MO_#Hant, 
+        yue__#Hans, yue__#Hant, za, za_CN, za_CN_#Latn, zgh, zgh_MA, zgh_MA_#Tfng, 
+        zh, zh_CN, zh_CN_#Hans, zh_CN_#Latn, zh_HK, zh_HK_#Hans, zh_HK_#Hant, zh_MO, 
+        zh_MO_#Hans, zh_MO_#Hant, zh_MY_#Hans, zh_MY_#Hant, zh_SG, zh_SG_#Hans, zh_TW, zh_TW_#Hant, 
+        zh__#Hans, zh__#Hant, zh__#Latn, zu, zu_ZA, zu_ZA_#Latn
+
+Security settings:
+    Security properties:
+        com.sun.security.allowedAIALocations=
+        com.sun.security.crl.maxSize=20971520
+        crypto.policy=unlimited
+        http.auth.digest.disabledAlgorithms=MD5, SHA-1
+        jceks.key.serialFilter=
+            java.base/java.lang.Enum;
+            java.base/java.security.KeyRep;
+            java.base/java.security.KeyRep$Type;
+            java.base/javax.crypto.spec.SecretKeySpec;
+            !*
+        jdk.certpath.disabledAlgorithms=
+            MD2,
+            MD5,
+            SHA1 jdkCA & usage TLSServer,
+            RSA keySize < 1024,
+            DSA keySize < 1024,
+            EC keySize < 224,
+            SHA1 usage SignedJAR & denyAfter 2019-01-01
+        jdk.epkcs8.defaultAlgorithm=PBEWithHmacSHA256AndAES_128
+        jdk.includeInExceptions=hostInfoExclSocket
+        jdk.io.permissionsUseCanonicalPath=false
+        jdk.jar.disabledAlgorithms=
+            MD2,
+            MD5,
+            RSA keySize < 1024,
+            DSA keySize < 1024,
+            SHA1 denyAfter 2019-01-01
+        jdk.sasl.disabledMechanisms=
+        jdk.security.caDistrustPolicies=SYMANTEC_TLS,ENTRUST_TLS,CAMERFIRMA_TLS,CHUNGHWA_TLS
+        jdk.security.legacyAlgorithms=
+            SHA1,
+            RSA keySize < 2048,
+            DSA keySize < 2048,
+            DES,
+            DESede,
+            MD5,
+            RC2,
+            ARCFOUR
+        jdk.tls.alpnCharset=ISO_8859_1
+        jdk.tls.disabledAlgorithms=
+            SSLv3,
+            TLSv1,
+            TLSv1.1,
+            DTLSv1.0,
+            RC4,
+            DES,
+            MD5withRSA,
+            DH keySize < 1024,
+            EC keySize < 224,
+            3DES_EDE_CBC,
+            anon,
+            NULL,
+            ECDH,
+            TLS_RSA_*,
+            rsa_pkcs1_sha1 usage HandshakeSignature,
+            ecdsa_sha1 usage HandshakeSignature,
+            dsa_sha1 usage HandshakeSignature
+        jdk.tls.keyLimits=
+            AES/GCM/NoPadding KeyUpdate 2^37,
+            ChaCha20-Poly1305 KeyUpdate 2^37
+        jdk.tls.legacyAlgorithms=NULL, anon, RC4, DES, 3DES_EDE_CBC
+        jdk.xml.dsig.secureValidationPolicy=
+            disallowAlg http://www.w3.org/TR/1999/REC-xslt-19991116,
+            disallowAlg http://www.w3.org/2001/04/xmldsig-more#rsa-md5,
+            disallowAlg http://www.w3.org/2001/04/xmldsig-more#hmac-md5,
+            disallowAlg http://www.w3.org/2001/04/xmldsig-more#md5,
+            disallowAlg http://www.w3.org/2000/09/xmldsig#sha1,
+            disallowAlg http://www.w3.org/2000/09/xmldsig#dsa-sha1,
+            disallowAlg http://www.w3.org/2000/09/xmldsig#rsa-sha1,
+            disallowAlg http://www.w3.org/2007/05/xmldsig-more#sha1-rsa-MGF1,
+            disallowAlg http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha1,
+            maxTransforms 5,
+            maxReferences 30,
+            disallowReferenceUriSchemes file http https,
+            minKeySize RSA 1024,
+            minKeySize DSA 1024,
+            minKeySize EC 224,
+            noDuplicateIds,
+            noRetrievalMethodLoops
+        keystore.type=pkcs12
+        keystore.type.compat=true
+        krb5.kdc.bad.policy=tryLast
+        login.configuration.provider=sun.security.provider.ConfigFile
+        networkaddress.cache.negative.ttl=10
+        policy.allowSystemProperty=true
+        policy.expandProperties=true
+        securerandom.drbg.config=
+        securerandom.source=file:/dev/random
+        securerandom.strongAlgorithms=NativePRNGBlocking:SUN,DRBG:SUN
+        security.overridePropertiesFile=true
+        security.provider.1=SUN
+        security.provider.10=JdkLDAP
+        security.provider.11=JdkSASL
+        security.provider.12=SunPKCS11
+        security.provider.2=SunRsaSign
+        security.provider.3=SunEC
+        security.provider.4=SunJSSE
+        security.provider.5=SunJCE
+        security.provider.6=SunJGSS
+        security.provider.7=SunSASL
+        security.provider.8=XMLDSig
+        security.provider.9=SunPCSC
+        ssl.KeyManagerFactory.algorithm=SunX509
+        ssl.TrustManagerFactory.algorithm=PKIX
+        sun.security.krb5.acceptor.checkTransitedPolicy=true
+        sun.security.krb5.disableReferrals=false
+        sun.security.krb5.maxReferrals=5
+
+    Security provider static configuration: (in order of preference)
+        ----------------------------------------
+        Provider name: SUN
+        Provider information: SUN (DSA key/parameter generation; DSA signing;
+            SHA-1, MD5 digests; SecureRandom; X.509 certificates; PKCS12, JKS &
+            DKS keystores; PKIX CertPathValidator; PKIX CertPathBuilder; LDAP,
+            Collection CertStores, JavaPolicy Policy; JavaLoginConfig
+            Configuration)
+        Provider services: (type : algorithm)
+            AlgorithmParameterGenerator.DSA
+              aliases: [1.2.840.10040.4.1, OID.1.2.840.10040.4.1, 1.3.14.3.2.12]
+            AlgorithmParameters.DSA
+              aliases: [1.3.14.3.2.12, OID.1.2.840.10040.4.1, 1.2.840.10040.4.1]
+            CertPathBuilder.PKIX
+            CertPathValidator.PKIX
+            CertStore.Collection
+            CertStore.com.sun.security.IndexedCollection
+            CertificateFactory.X.509
+              aliases: [X509]
+            Configuration.JavaLoginConfig
+            KeyFactory.DSA
+              aliases: [1.3.14.3.2.12, 1.2.840.10040.4.1, OID.1.2.840.10040.4.1]
+            KeyFactory.HSS/LMS
+              aliases: [OID.1.2.840.113549.1.9.16.3.17,
+                1.2.840.113549.1.9.16.3.17]
+            KeyFactory.ML-DSA
+            KeyFactory.ML-DSA-44
+              aliases: [OID.2.16.840.1.101.3.4.3.17, 2.16.840.1.101.3.4.3.17]
+            KeyFactory.ML-DSA-65
+              aliases: [OID.2.16.840.1.101.3.4.3.18, 2.16.840.1.101.3.4.3.18]
+            KeyFactory.ML-DSA-87
+              aliases: [OID.2.16.840.1.101.3.4.3.19, 2.16.840.1.101.3.4.3.19]
+            KeyPairGenerator.DSA
+              aliases: [1.2.840.10040.4.1, OID.1.2.840.10040.4.1, 1.3.14.3.2.12]
+            KeyPairGenerator.ML-DSA
+            KeyPairGenerator.ML-DSA-44
+              aliases: [OID.2.16.840.1.101.3.4.3.17, 2.16.840.1.101.3.4.3.17]
+            KeyPairGenerator.ML-DSA-65
+              aliases: [OID.2.16.840.1.101.3.4.3.18, 2.16.840.1.101.3.4.3.18]
+            KeyPairGenerator.ML-DSA-87
+              aliases: [OID.2.16.840.1.101.3.4.3.19, 2.16.840.1.101.3.4.3.19]
+            KeyStore.CaseExactJKS
+            KeyStore.DKS
+            KeyStore.JKS
+            KeyStore.PKCS12
+            MessageDigest.MD2
+              aliases: [OID.1.2.840.113549.2.2, 1.2.840.113549.2.2]
+            MessageDigest.MD5
+              aliases: [OID.1.2.840.113549.2.5, 1.2.840.113549.2.5]
+            MessageDigest.SHA-1
+              aliases: [SHA, 1.3.14.3.2.26, SHA1, OID.1.3.14.3.2.26]
+            MessageDigest.SHA-224
+              aliases: [OID.2.16.840.1.101.3.4.2.4, SHA224,
+                2.16.840.1.101.3.4.2.4]
+            MessageDigest.SHA-256
+              aliases: [OID.2.16.840.1.101.3.4.2.1, SHA256,
+                2.16.840.1.101.3.4.2.1]
+            MessageDigest.SHA-384
+              aliases: [OID.2.16.840.1.101.3.4.2.2, SHA384,
+                2.16.840.1.101.3.4.2.2]
+            MessageDigest.SHA-512
+              aliases: [OID.2.16.840.1.101.3.4.2.3, SHA512,
+                2.16.840.1.101.3.4.2.3]
+            MessageDigest.SHA-512/224
+              aliases: [SHA512/224, OID.2.16.840.1.101.3.4.2.5,
+                2.16.840.1.101.3.4.2.5]
+            MessageDigest.SHA-512/256
+              aliases: [OID.2.16.840.1.101.3.4.2.6, SHA512/256,
+                2.16.840.1.101.3.4.2.6]
+            MessageDigest.SHA3-224
+              aliases: [OID.2.16.840.1.101.3.4.2.7, 2.16.840.1.101.3.4.2.7]
+            MessageDigest.SHA3-256
+              aliases: [OID.2.16.840.1.101.3.4.2.8, 2.16.840.1.101.3.4.2.8]
+            MessageDigest.SHA3-384
+              aliases: [OID.2.16.840.1.101.3.4.2.9, 2.16.840.1.101.3.4.2.9]
+            MessageDigest.SHA3-512
+              aliases: [2.16.840.1.101.3.4.2.10, OID.2.16.840.1.101.3.4.2.10]
+            MessageDigest.SHAKE128-256
+              aliases: [2.16.840.1.101.3.4.2.11, SHAKE128,
+                OID.2.16.840.1.101.3.4.2.11]
+            MessageDigest.SHAKE256-512
+              aliases: [SHAKE256, 2.16.840.1.101.3.4.2.12,
+                OID.2.16.840.1.101.3.4.2.12]
+            SecureRandom.DRBG
+            SecureRandom.NativePRNG
+            SecureRandom.NativePRNGBlocking
+            SecureRandom.NativePRNGNonBlocking
+            SecureRandom.SHA1PRNG
+            Signature.HSS/LMS
+              aliases: [OID.1.2.840.113549.1.9.16.3.17,
+                1.2.840.113549.1.9.16.3.17]
+            Signature.ML-DSA
+            Signature.ML-DSA-44
+              aliases: [2.16.840.1.101.3.4.3.17, OID.2.16.840.1.101.3.4.3.17]
+            Signature.ML-DSA-65
+              aliases: [2.16.840.1.101.3.4.3.18, OID.2.16.840.1.101.3.4.3.18]
+            Signature.ML-DSA-87
+              aliases: [2.16.840.1.101.3.4.3.19, OID.2.16.840.1.101.3.4.3.19]
+            Signature.NONEwithDSA
+              aliases: [RawDSA]
+            Signature.NONEwithDSAinP1363Format
+            Signature.SHA1withDSA
+              aliases: [SHA1/DSA, SHA-1/DSA, DSAWithSHA1, DSS, 1.3.14.3.2.13,
+                OID.1.2.840.10040.4.3, DSA, SHAwithDSA, SHA/DSA,
+                1.2.840.10040.4.3, 1.3.14.3.2.27]
+            Signature.SHA1withDSAinP1363Format
+            Signature.SHA224withDSA
+              aliases: [2.16.840.1.101.3.4.3.1, OID.2.16.840.1.101.3.4.3.1]
+            Signature.SHA224withDSAinP1363Format
+            Signature.SHA256withDSA
+              aliases: [2.16.840.1.101.3.4.3.2, OID.2.16.840.1.101.3.4.3.2]
+            Signature.SHA256withDSAinP1363Format
+            Signature.SHA3-224withDSA
+              aliases: [2.16.840.1.101.3.4.3.5, OID.2.16.840.1.101.3.4.3.5]
+            Signature.SHA3-224withDSAinP1363Format
+            Signature.SHA3-256withDSA
+              aliases: [2.16.840.1.101.3.4.3.6, OID.2.16.840.1.101.3.4.3.6]
+            Signature.SHA3-256withDSAinP1363Format
+            Signature.SHA3-384withDSA
+              aliases: [2.16.840.1.101.3.4.3.7, OID.2.16.840.1.101.3.4.3.7]
+            Signature.SHA3-384withDSAinP1363Format
+            Signature.SHA3-512withDSA
+              aliases: [2.16.840.1.101.3.4.3.8, OID.2.16.840.1.101.3.4.3.8]
+            Signature.SHA3-512withDSAinP1363Format
+            Signature.SHA384withDSA
+              aliases: [2.16.840.1.101.3.4.3.3, OID.2.16.840.1.101.3.4.3.3]
+            Signature.SHA384withDSAinP1363Format
+            Signature.SHA512withDSA
+              aliases: [2.16.840.1.101.3.4.3.4, OID.2.16.840.1.101.3.4.3.4]
+            Signature.SHA512withDSAinP1363Format
+        ----------------------------------------
+        Provider name: SunRsaSign
+        Provider information: Sun RSA signature provider
+        Provider services: (type : algorithm)
+            AlgorithmParameters.RSASSA-PSS
+              aliases: [PSS, 1.2.840.113549.1.1.10, OID.1.2.840.113549.1.1.10]
+            KeyFactory.RSA
+              aliases: [1.2.840.113549.1.1.1, OID.1.2.840.113549.1.1,
+                1.2.840.113549.1.1]
+            KeyFactory.RSASSA-PSS
+              aliases: [OID.1.2.840.113549.1.1.10, PSS, 1.2.840.113549.1.1.10]
+            KeyPairGenerator.RSA
+              aliases: [1.2.840.113549.1.1.1, 1.2.840.113549.1.1,
+                OID.1.2.840.113549.1.1]
+            KeyPairGenerator.RSASSA-PSS
+              aliases: [OID.1.2.840.113549.1.1.10, PSS, 1.2.840.113549.1.1.10]
+            Signature.MD2withRSA
+              aliases: [1.2.840.113549.1.1.2, OID.1.2.840.113549.1.1.2]
+            Signature.MD5withRSA
+              aliases: [1.2.840.113549.1.1.4, OID.1.2.840.113549.1.1.4]
+            Signature.RSASSA-PSS
+              aliases: [OID.1.2.840.113549.1.1.10, 1.2.840.113549.1.1.10, PSS]
+            Signature.SHA1withRSA
+              aliases: [1.2.840.113549.1.1.5, 1.3.14.3.2.29,
+                OID.1.2.840.113549.1.1.5]
+            Signature.SHA224withRSA
+              aliases: [OID.1.2.840.113549.1.1.14, 1.2.840.113549.1.1.14]
+            Signature.SHA256withRSA
+              aliases: [OID.1.2.840.113549.1.1.11, 1.2.840.113549.1.1.11]
+            Signature.SHA3-224withRSA
+              aliases: [OID.2.16.840.1.101.3.4.3.13, 2.16.840.1.101.3.4.3.13]
+            Signature.SHA3-256withRSA
+              aliases: [OID.2.16.840.1.101.3.4.3.14, 2.16.840.1.101.3.4.3.14]
+            Signature.SHA3-384withRSA
+              aliases: [OID.2.16.840.1.101.3.4.3.15, 2.16.840.1.101.3.4.3.15]
+            Signature.SHA3-512withRSA
+              aliases: [OID.2.16.840.1.101.3.4.3.16, 2.16.840.1.101.3.4.3.16]
+            Signature.SHA384withRSA
+              aliases: [OID.1.2.840.113549.1.1.12, 1.2.840.113549.1.1.12]
+            Signature.SHA512/224withRSA
+              aliases: [OID.1.2.840.113549.1.1.15, 1.2.840.113549.1.1.15]
+            Signature.SHA512/256withRSA
+              aliases: [OID.1.2.840.113549.1.1.16, 1.2.840.113549.1.1.16]
+            Signature.SHA512withRSA
+              aliases: [OID.1.2.840.113549.1.1.13, 1.2.840.113549.1.1.13]
+        ----------------------------------------
+        Provider name: SunEC
+        Provider information: Sun Elliptic Curve provider
+        Provider services: (type : algorithm)
+            AlgorithmParameters.EC
+              aliases: [EllipticCurve, 1.2.840.10045.2.1, OID.1.2.840.10045.2.1]
+            KeyAgreement.ECDH
+            KeyAgreement.X25519
+              aliases: [OID.1.3.101.110, 1.3.101.110]
+            KeyAgreement.X448
+              aliases: [OID.1.3.101.111, 1.3.101.111]
+            KeyAgreement.XDH
+            KeyFactory.EC
+              aliases: [1.2.840.10045.2.1, OID.1.2.840.10045.2.1, EllipticCurve]
+            KeyFactory.Ed25519
+              aliases: [1.3.101.112, OID.1.3.101.112]
+            KeyFactory.Ed448
+              aliases: [1.3.101.113, OID.1.3.101.113]
+            KeyFactory.EdDSA
+            KeyFactory.X25519
+              aliases: [1.3.101.110, OID.1.3.101.110]
+            KeyFactory.X448
+              aliases: [1.3.101.111, OID.1.3.101.111]
+            KeyFactory.XDH
+            KeyPairGenerator.EC
+              aliases: [EllipticCurve, OID.1.2.840.10045.2.1, 1.2.840.10045.2.1]
+            KeyPairGenerator.Ed25519
+              aliases: [OID.1.3.101.112, 1.3.101.112]
+            KeyPairGenerator.Ed448
+              aliases: [OID.1.3.101.113, 1.3.101.113]
+            KeyPairGenerator.EdDSA
+            KeyPairGenerator.X25519
+              aliases: [OID.1.3.101.110, 1.3.101.110]
+            KeyPairGenerator.X448
+              aliases: [OID.1.3.101.111, 1.3.101.111]
+            KeyPairGenerator.XDH
+            Signature.Ed25519
+              aliases: [1.3.101.112, OID.1.3.101.112]
+            Signature.Ed448
+              aliases: [1.3.101.113, OID.1.3.101.113]
+            Signature.EdDSA
+            Signature.NONEwithECDSA
+            Signature.NONEwithECDSAinP1363Format
+            Signature.SHA1withECDSA
+              aliases: [OID.1.2.840.10045.4.1, 1.2.840.10045.4.1]
+            Signature.SHA1withECDSAinP1363Format
+            Signature.SHA224withECDSA
+              aliases: [1.2.840.10045.4.3.1, OID.1.2.840.10045.4.3.1]
+            Signature.SHA224withECDSAinP1363Format
+            Signature.SHA256withECDSA
+              aliases: [1.2.840.10045.4.3.2, OID.1.2.840.10045.4.3.2]
+            Signature.SHA256withECDSAinP1363Format
+            Signature.SHA3-224withECDSA
+              aliases: [2.16.840.1.101.3.4.3.9, OID.2.16.840.1.101.3.4.3.9]
+            Signature.SHA3-224withECDSAinP1363Format
+            Signature.SHA3-256withECDSA
+              aliases: [OID.2.16.840.1.101.3.4.3.10, 2.16.840.1.101.3.4.3.10]
+            Signature.SHA3-256withECDSAinP1363Format
+            Signature.SHA3-384withECDSA
+              aliases: [OID.2.16.840.1.101.3.4.3.11, 2.16.840.1.101.3.4.3.11]
+            Signature.SHA3-384withECDSAinP1363Format
+            Signature.SHA3-512withECDSA
+              aliases: [OID.2.16.840.1.101.3.4.3.12, 2.16.840.1.101.3.4.3.12]
+            Signature.SHA3-512withECDSAinP1363Format
+            Signature.SHA384withECDSA
+              aliases: [1.2.840.10045.4.3.3, OID.1.2.840.10045.4.3.3]
+            Signature.SHA384withECDSAinP1363Format
+            Signature.SHA512withECDSA
+              aliases: [1.2.840.10045.4.3.4, OID.1.2.840.10045.4.3.4]
+            Signature.SHA512withECDSAinP1363Format
+        ----------------------------------------
+        Provider name: SunJSSE
+        Provider information: Sun JSSE provider(PKCS12, SunX509/PKIX key/trust
+            factories, SSLv3/TLSv1/TLSv1.1/TLSv1.2/TLSv1.3/DTLSv1.0/DTLSv1.2)
+        Provider services: (type : algorithm)
+            KeyManagerFactory.NewSunX509
+              aliases: [PKIX]
+            KeyManagerFactory.SunX509
+            KeyStore.PKCS12
+            SSLContext.DTLS
+            SSLContext.DTLSv1.0
+            SSLContext.DTLSv1.2
+            SSLContext.Default
+            SSLContext.TLS
+              aliases: [SSL]
+            SSLContext.TLSv1
+              aliases: [SSLv3]
+            SSLContext.TLSv1.1
+            SSLContext.TLSv1.2
+            SSLContext.TLSv1.3
+            Signature.MD5andSHA1withRSA
+            TrustManagerFactory.PKIX
+              aliases: [X.509, X509, SunPKIX]
+            TrustManagerFactory.SunX509
+        ----------------------------------------
+        Provider name: SunJCE
+        Provider information: SunJCE Provider (implements RSA, DES, Triple DES,
+            AES, Blowfish, ARCFOUR, RC2, PBE, Diffie-Hellman, HMAC, ChaCha20,
+            DHKEM, ML-KEM, and HKDF)
+        Provider services: (type : algorithm)
+            AlgorithmParameterGenerator.DiffieHellman
+              aliases: [1.2.840.113549.1.3.1, DH, OID.1.2.840.113549.1.3.1]
+            AlgorithmParameters.AES
+              aliases: [2.16.840.1.101.3.4.1, OID.2.16.840.1.101.3.4.1]
+            AlgorithmParameters.Blowfish
+            AlgorithmParameters.ChaCha20-Poly1305
+              aliases: [1.2.840.113549.1.9.16.3.18,
+                OID.1.2.840.113549.1.9.16.3.18]
+            AlgorithmParameters.DES
+            AlgorithmParameters.DESede
+              aliases: [TripleDES]
+            AlgorithmParameters.DiffieHellman
+              aliases: [OID.1.2.840.113549.1.3.1, DH, 1.2.840.113549.1.3.1]
+            AlgorithmParameters.GCM
+            AlgorithmParameters.OAEP
+              aliases: [1.2.840.113549.1.1.7, OID.1.2.840.113549.1.1.7]
+            AlgorithmParameters.PBES2
+              aliases: [1.2.840.113549.1.5.13, OID.1.2.840.113549.1.5.13]
+            AlgorithmParameters.PBEWithHmacSHA1AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA1AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA224AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA224AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA256AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA256AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA384AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA384AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA512/224AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA512/224AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA512/256AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA512/256AndAES_256
+            AlgorithmParameters.PBEWithHmacSHA512AndAES_128
+            AlgorithmParameters.PBEWithHmacSHA512AndAES_256
+            AlgorithmParameters.PBEWithMD5AndDES
+              aliases: [PBE, 1.2.840.113549.1.5.3, OID.1.2.840.113549.1.5.3]
+            AlgorithmParameters.PBEWithMD5AndTripleDES
+            AlgorithmParameters.PBEWithSHA1AndDESede
+              aliases: [OID.1.2.840.113549.1.12.1.3, 1.2.840.113549.1.12.1.3]
+            AlgorithmParameters.PBEWithSHA1AndRC2_128
+              aliases: [OID.1.2.840.113549.1.12.1.5, 1.2.840.113549.1.12.1.5]
+            AlgorithmParameters.PBEWithSHA1AndRC2_40
+              aliases: [OID.1.2.840.113549.1.12.1.6, 1.2.840.113549.1.12.1.6]
+            AlgorithmParameters.PBEWithSHA1AndRC4_128
+              aliases: [OID.1.2.840.113549.1.12.1.1, 1.2.840.113549.1.12.1.1]
+            AlgorithmParameters.PBEWithSHA1AndRC4_40
+              aliases: [OID.1.2.840.113549.1.12.1.2, 1.2.840.113549.1.12.1.2]
+            AlgorithmParameters.RC2
+            Cipher.AES
+              aliases: [2.16.840.1.101.3.4.1, OID.2.16.840.1.101.3.4.1]
+            Cipher.AES/GCM/NoPadding
+            Cipher.AES/KW/NoPadding
+              aliases: [AESWrap]
+            Cipher.AES/KW/PKCS5Padding
+            Cipher.AES/KWP/NoPadding
+              aliases: [AESWrapPad]
+            Cipher.AES_128/CBC/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.2, OID.2.16.840.1.101.3.4.1.2]
+            Cipher.AES_128/CFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.4, OID.2.16.840.1.101.3.4.1.4]
+            Cipher.AES_128/ECB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.1, OID.2.16.840.1.101.3.4.1.1]
+            Cipher.AES_128/GCM/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.6, OID.2.16.840.1.101.3.4.1.6]
+            Cipher.AES_128/KW/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.5, OID.2.16.840.1.101.3.4.1.5,
+                AESWrap_128]
+            Cipher.AES_128/KW/PKCS5Padding
+            Cipher.AES_128/KWP/NoPadding
+              aliases: [AESWrapPad_128, 2.16.840.1.101.3.4.1.8,
+                OID.2.16.840.1.101.3.4.1.8]
+            Cipher.AES_128/OFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.3, OID.2.16.840.1.101.3.4.1.3]
+            Cipher.AES_192/CBC/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.22, OID.2.16.840.1.101.3.4.1.22]
+            Cipher.AES_192/CFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.24, OID.2.16.840.1.101.3.4.1.24]
+            Cipher.AES_192/ECB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.21, OID.2.16.840.1.101.3.4.1.21]
+            Cipher.AES_192/GCM/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.26, OID.2.16.840.1.101.3.4.1.26]
+            Cipher.AES_192/KW/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.25, AESWrap_192,
+                OID.2.16.840.1.101.3.4.1.25]
+            Cipher.AES_192/KW/PKCS5Padding
+            Cipher.AES_192/KWP/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.28, AESWrapPad_192,
+                OID.2.16.840.1.101.3.4.1.28]
+            Cipher.AES_192/OFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.23, OID.2.16.840.1.101.3.4.1.23]
+            Cipher.AES_256/CBC/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.42, OID.2.16.840.1.101.3.4.1.42]
+            Cipher.AES_256/CFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.44, OID.2.16.840.1.101.3.4.1.44]
+            Cipher.AES_256/ECB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.41, OID.2.16.840.1.101.3.4.1.41]
+            Cipher.AES_256/GCM/NoPadding
+              aliases: [OID.2.16.840.1.101.3.4.1.46, 2.16.840.1.101.3.4.1.46]
+            Cipher.AES_256/KW/NoPadding
+              aliases: [AESWrap_256, OID.2.16.840.1.101.3.4.1.45,
+                2.16.840.1.101.3.4.1.45]
+            Cipher.AES_256/KW/PKCS5Padding
+            Cipher.AES_256/KWP/NoPadding
+              aliases: [AESWrapPad_256, OID.2.16.840.1.101.3.4.1.48,
+                2.16.840.1.101.3.4.1.48]
+            Cipher.AES_256/OFB/NoPadding
+              aliases: [2.16.840.1.101.3.4.1.43, OID.2.16.840.1.101.3.4.1.43]
+            Cipher.ARCFOUR
+              aliases: [1.2.840.113549.3.4, OID.1.2.840.113549.3.4, RC4]
+            Cipher.Blowfish
+            Cipher.ChaCha20
+            Cipher.ChaCha20-Poly1305
+              aliases: [OID.1.2.840.113549.1.9.16.3.18,
+                1.2.840.113549.1.9.16.3.18]
+            Cipher.DES
+            Cipher.DESede
+              aliases: [TripleDES]
+            Cipher.DESedeWrap
+            Cipher.PBEWithHmacSHA1AndAES_128
+            Cipher.PBEWithHmacSHA1AndAES_256
+            Cipher.PBEWithHmacSHA224AndAES_128
+            Cipher.PBEWithHmacSHA224AndAES_256
+            Cipher.PBEWithHmacSHA256AndAES_128
+            Cipher.PBEWithHmacSHA256AndAES_256
+            Cipher.PBEWithHmacSHA384AndAES_128
+            Cipher.PBEWithHmacSHA384AndAES_256
+            Cipher.PBEWithHmacSHA512/224AndAES_128
+            Cipher.PBEWithHmacSHA512/224AndAES_256
+            Cipher.PBEWithHmacSHA512/256AndAES_128
+            Cipher.PBEWithHmacSHA512/256AndAES_256
+            Cipher.PBEWithHmacSHA512AndAES_128
+            Cipher.PBEWithHmacSHA512AndAES_256
+            Cipher.PBEWithMD5AndDES
+              aliases: [PBE, 1.2.840.113549.1.5.3, OID.1.2.840.113549.1.5.3]
+            Cipher.PBEWithMD5AndTripleDES
+            Cipher.PBEWithSHA1AndDESede
+              aliases: [OID.1.2.840.113549.1.12.1.3, 1.2.840.113549.1.12.1.3]
+            Cipher.PBEWithSHA1AndRC2_128
+              aliases: [OID.1.2.840.113549.1.12.1.5, 1.2.840.113549.1.12.1.5]
+            Cipher.PBEWithSHA1AndRC2_40
+              aliases: [OID.1.2.840.113549.1.12.1.6, 1.2.840.113549.1.12.1.6]
+            Cipher.PBEWithSHA1AndRC4_128
+              aliases: [OID.1.2.840.113549.1.12.1.1, 1.2.840.113549.1.12.1.1]
+            Cipher.PBEWithSHA1AndRC4_40
+              aliases: [OID.1.2.840.113549.1.12.1.2, 1.2.840.113549.1.12.1.2]
+            Cipher.RC2
+            Cipher.RSA
+            KDF.HKDF-SHA256
+            KDF.HKDF-SHA384
+            KDF.HKDF-SHA512
+            KEM.DHKEM
+            KEM.ML-KEM
+            KEM.ML-KEM-1024
+              aliases: [OID.2.16.840.1.101.3.4.4.3, 2.16.840.1.101.3.4.4.3]
+            KEM.ML-KEM-512
+              aliases: [OID.2.16.840.1.101.3.4.4.1, 2.16.840.1.101.3.4.4.1]
+            KEM.ML-KEM-768
+              aliases: [OID.2.16.840.1.101.3.4.4.2, 2.16.840.1.101.3.4.4.2]
+            KeyAgreement.DiffieHellman
+              aliases: [DH, OID.1.2.840.113549.1.3.1, 1.2.840.113549.1.3.1]
+            KeyFactory.DiffieHellman
+              aliases: [DH, OID.1.2.840.113549.1.3.1, 1.2.840.113549.1.3.1]
+            KeyFactory.ML-KEM
+            KeyFactory.ML-KEM-1024
+              aliases: [OID.2.16.840.1.101.3.4.4.3, 2.16.840.1.101.3.4.4.3]
+            KeyFactory.ML-KEM-512
+              aliases: [OID.2.16.840.1.101.3.4.4.1, 2.16.840.1.101.3.4.4.1]
+            KeyFactory.ML-KEM-768
+              aliases: [OID.2.16.840.1.101.3.4.4.2, 2.16.840.1.101.3.4.4.2]
+            KeyGenerator.AES
+              aliases: [OID.2.16.840.1.101.3.4.1, 2.16.840.1.101.3.4.1]
+            KeyGenerator.ARCFOUR
+              aliases: [1.2.840.113549.3.4, RC4, OID.1.2.840.113549.3.4]
+            KeyGenerator.Blowfish
+            KeyGenerator.ChaCha20
+            KeyGenerator.DES
+            KeyGenerator.DESede
+              aliases: [TripleDES]
+            KeyGenerator.HmacMD5
+            KeyGenerator.HmacSHA1
+              aliases: [1.2.840.113549.2.7, OID.1.2.840.113549.2.7]
+            KeyGenerator.HmacSHA224
+              aliases: [1.2.840.113549.2.8, OID.1.2.840.113549.2.8]
+            KeyGenerator.HmacSHA256
+              aliases: [1.2.840.113549.2.9, OID.1.2.840.113549.2.9]
+            KeyGenerator.HmacSHA3-224
+              aliases: [2.16.840.1.101.3.4.2.13, OID.2.16.840.1.101.3.4.2.13]
+            KeyGenerator.HmacSHA3-256
+              aliases: [2.16.840.1.101.3.4.2.14, OID.2.16.840.1.101.3.4.2.14]
+            KeyGenerator.HmacSHA3-384
+              aliases: [2.16.840.1.101.3.4.2.15, OID.2.16.840.1.101.3.4.2.15]
+            KeyGenerator.HmacSHA3-512
+              aliases: [2.16.840.1.101.3.4.2.16, OID.2.16.840.1.101.3.4.2.16]
+            KeyGenerator.HmacSHA384
+              aliases: [1.2.840.113549.2.10, OID.1.2.840.113549.2.10]
+            KeyGenerator.HmacSHA512
+              aliases: [1.2.840.113549.2.11, OID.1.2.840.113549.2.11]
+            KeyGenerator.HmacSHA512/224
+              aliases: [1.2.840.113549.2.12, OID.1.2.840.113549.2.12]
+            KeyGenerator.HmacSHA512/256
+              aliases: [1.2.840.113549.2.13, OID.1.2.840.113549.2.13]
+            KeyGenerator.RC2
+            KeyGenerator.SunTls12Prf
+            KeyGenerator.SunTlsKeyMaterial
+              aliases: [SunTls12KeyMaterial]
+            KeyGenerator.SunTlsMasterSecret
+              aliases: [SunTls12MasterSecret, SunTlsExtendedMasterSecret]
+            KeyGenerator.SunTlsPrf
+            KeyGenerator.SunTlsRsaPremasterSecret
+              aliases: [SunTls12RsaPremasterSecret]
+            KeyPairGenerator.DiffieHellman
+              aliases: [DH, 1.2.840.113549.1.3.1, OID.1.2.840.113549.1.3.1]
+            KeyPairGenerator.ML-KEM
+            KeyPairGenerator.ML-KEM-1024
+              aliases: [OID.2.16.840.1.101.3.4.4.3, 2.16.840.1.101.3.4.4.3]
+            KeyPairGenerator.ML-KEM-512
+              aliases: [OID.2.16.840.1.101.3.4.4.1, 2.16.840.1.101.3.4.4.1]
+            KeyPairGenerator.ML-KEM-768
+              aliases: [OID.2.16.840.1.101.3.4.4.2, 2.16.840.1.101.3.4.4.2]
+            KeyStore.JCEKS
+            Mac.HmacMD5
+            Mac.HmacPBESHA1
+            Mac.HmacPBESHA224
+            Mac.HmacPBESHA256
+            Mac.HmacPBESHA384
+            Mac.HmacPBESHA512
+            Mac.HmacPBESHA512/224
+            Mac.HmacPBESHA512/256
+            Mac.HmacSHA1
+              aliases: [1.2.840.113549.2.7, OID.1.2.840.113549.2.7]
+            Mac.HmacSHA224
+              aliases: [1.2.840.113549.2.8, OID.1.2.840.113549.2.8]
+            Mac.HmacSHA256
+              aliases: [1.2.840.113549.2.9, OID.1.2.840.113549.2.9]
+            Mac.HmacSHA3-224
+              aliases: [2.16.840.1.101.3.4.2.13, OID.2.16.840.1.101.3.4.2.13]
+            Mac.HmacSHA3-256
+              aliases: [2.16.840.1.101.3.4.2.14, OID.2.16.840.1.101.3.4.2.14]
+            Mac.HmacSHA3-384
+              aliases: [2.16.840.1.101.3.4.2.15, OID.2.16.840.1.101.3.4.2.15]
+            Mac.HmacSHA3-512
+              aliases: [2.16.840.1.101.3.4.2.16, OID.2.16.840.1.101.3.4.2.16]
+            Mac.HmacSHA384
+              aliases: [1.2.840.113549.2.10, OID.1.2.840.113549.2.10]
+            Mac.HmacSHA512
+              aliases: [1.2.840.113549.2.11, OID.1.2.840.113549.2.11]
+            Mac.HmacSHA512/224
+              aliases: [1.2.840.113549.2.12, OID.1.2.840.113549.2.12]
+            Mac.HmacSHA512/256
+              aliases: [1.2.840.113549.2.13, OID.1.2.840.113549.2.13]
+            Mac.PBEWithHmacSHA1
+            Mac.PBEWithHmacSHA224
+            Mac.PBEWithHmacSHA256
+            Mac.PBEWithHmacSHA384
+            Mac.PBEWithHmacSHA512
+            Mac.PBEWithHmacSHA512/224
+            Mac.PBEWithHmacSHA512/256
+            Mac.SslMacMD5
+            Mac.SslMacSHA1
+            SecretKeyFactory.DES
+            SecretKeyFactory.DESede
+              aliases: [TripleDES]
+            SecretKeyFactory.PBEWithHmacSHA1AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA1AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA224AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA224AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA256AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA256AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA384AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA384AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA512/224AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA512/224AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA512/256AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA512/256AndAES_256
+            SecretKeyFactory.PBEWithHmacSHA512AndAES_128
+            SecretKeyFactory.PBEWithHmacSHA512AndAES_256
+            SecretKeyFactory.PBEWithMD5AndDES
+              aliases: [OID.1.2.840.113549.1.5.3, PBE, 1.2.840.113549.1.5.3]
+            SecretKeyFactory.PBEWithMD5AndTripleDES
+            SecretKeyFactory.PBEWithSHA1AndDESede
+              aliases: [OID.1.2.840.113549.1.12.1.3, 1.2.840.113549.1.12.1.3]
+            SecretKeyFactory.PBEWithSHA1AndRC2_128
+              aliases: [OID.1.2.840.113549.1.12.1.5, 1.2.840.113549.1.12.1.5]
+            SecretKeyFactory.PBEWithSHA1AndRC2_40
+              aliases: [OID.1.2.840.113549.1.12.1.6, 1.2.840.113549.1.12.1.6]
+            SecretKeyFactory.PBEWithSHA1AndRC4_128
+              aliases: [OID.1.2.840.113549.1.12.1.1, 1.2.840.113549.1.12.1.1]
+            SecretKeyFactory.PBEWithSHA1AndRC4_40
+              aliases: [OID.1.2.840.113549.1.12.1.2, 1.2.840.113549.1.12.1.2]
+            SecretKeyFactory.PBKDF2WithHmacSHA1
+              aliases: [OID.1.2.840.113549.1.5.12, 1.2.840.113549.1.5.12]
+            SecretKeyFactory.PBKDF2WithHmacSHA224
+            SecretKeyFactory.PBKDF2WithHmacSHA256
+            SecretKeyFactory.PBKDF2WithHmacSHA384
+            SecretKeyFactory.PBKDF2WithHmacSHA512
+            SecretKeyFactory.PBKDF2WithHmacSHA512/224
+            SecretKeyFactory.PBKDF2WithHmacSHA512/256
+            Signature.NONEwithRSA
+        ----------------------------------------
+        Provider name: SunJGSS
+        Provider information: Sun (Kerberos v5, SPNEGO)
+        Provider services: (type : algorithm)
+            GssApiMechanism.1.2.840.113554.1.2.2
+            GssApiMechanism.1.3.6.1.5.5.2
+        ----------------------------------------
+        Provider name: SunSASL
+        Provider information: Sun SASL provider(implements client mechanisms for:
+            DIGEST-MD5, EXTERNAL, PLAIN, CRAM-MD5, NTLM; server mechanisms for:
+            DIGEST-MD5, CRAM-MD5, NTLM)
+        Provider services: (type : algorithm)
+            SaslClientFactory.CRAM-MD5
+            SaslClientFactory.DIGEST-MD5
+            SaslClientFactory.EXTERNAL
+            SaslClientFactory.NTLM
+            SaslClientFactory.PLAIN
+            SaslServerFactory.CRAM-MD5
+            SaslServerFactory.DIGEST-MD5
+            SaslServerFactory.NTLM
+        ----------------------------------------
+        Provider name: XMLDSig
+        Provider information: XMLDSig (DOM XMLSignatureFactory; DOM
+            KeyInfoFactory; C14N 1.0, C14N 1.1, Exclusive C14N, Base64,
+            Enveloped, XPath, XPath2, XSLT TransformServices)
+        Provider services: (type : algorithm)
+            KeyInfoFactory.DOM
+            TransformService.http://www.w3.org/2000/09/xmldsig#base64
+              aliases: [BASE64]
+            TransformService.http://www.w3.org/2000/09/xmldsig#enveloped-signature
+              aliases: [ENVELOPED]
+            TransformService.http://www.w3.org/2001/10/xml-exc-c14n#
+              aliases: [EXCLUSIVE]
+            TransformService.http://www.w3.org/2001/10/xml-exc-c14n#WithComments
+              aliases: [EXCLUSIVE_WITH_COMMENTS]
+            TransformService.http://www.w3.org/2002/06/xmldsig-filter2
+              aliases: [XPATH2]
+            TransformService.http://www.w3.org/2006/12/xml-c14n11
+            TransformService.http://www.w3.org/2006/12/xml-c14n11#WithComments
+            TransformService.http://www.w3.org/TR/1999/REC-xpath-19991116
+              aliases: [XPATH]
+            TransformService.http://www.w3.org/TR/1999/REC-xslt-19991116
+              aliases: [XSLT]
+            TransformService.http://www.w3.org/TR/2001/REC-xml-c14n-20010315
+              aliases: [INCLUSIVE]
+            TransformService.http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments
+              aliases: [INCLUSIVE_WITH_COMMENTS]
+            XMLSignatureFactory.DOM
+        ----------------------------------------
+        Provider name: SunPCSC
+        Provider information: Sun PC/SC provider
+        Provider services: (type : algorithm)
+            TerminalFactory.PC/SC
+        ----------------------------------------
+        Provider name: JdkLDAP
+        Provider information: JdkLDAP Provider (implements LDAP CertStore)
+        Provider services: (type : algorithm)
+            CertStore.LDAP
+        ----------------------------------------
+        Provider name: JdkSASL
+        Provider information: JDK SASL provider(implements client and server
+            mechanisms for GSSAPI)
+        Provider services: (type : algorithm)
+            SaslClientFactory.GSSAPI
+            SaslServerFactory.GSSAPI
+        ----------------------------------------
+        Provider name: SunPKCS11
+        Provider information: Unconfigured and unusable PKCS11 provider
+        Provider services: (type : algorithm)
+            <none>
+
+    Security TLS configuration (SunJSSE provider):
+        Enabled Protocols:
+            TLSv1.3
+            TLSv1.2
+
+        Enabled Cipher Suites:
+            TLS_AES_256_GCM_SHA384
+            TLS_AES_128_GCM_SHA256
+            TLS_CHACHA20_POLY1305_SHA256
+            TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+            TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+            TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+            TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+            TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+            TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+            TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+            TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+            TLS_DHE_DSS_WITH_AES_256_GCM_SHA384
+            TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+            TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+            TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+            TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+            TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+            TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+            TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+            TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+            TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+            TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+            TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+            TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+            TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+            TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+            TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+            TLS_DHE_DSS_WITH_AES_256_CBC_SHA
+            TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+            TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+            TLS_EMPTY_RENEGOTIATION_INFO_SCSV
+
+Operating System Metrics:
+    Provider: cgroupv2
+    Effective CPU Count: 12
+    CPU Period: 100000us
+    CPU Quota: -1
+    CPU Shares: -1
+    List of Processors: N/A
+    List of Effective Processors, 12 total: 
+    0 1 2 3 4 5 6 7 8 9 10 11 
+    List of Memory Nodes: N/A
+    List of Available Memory Nodes, 1 total: 
+    0 
+    Memory Limit: Unlimited
+    Memory Soft Limit: 0.00K
+    Memory & Swap Limit: Unlimited
+    Maximum Processes Limit: Unlimited
+
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)

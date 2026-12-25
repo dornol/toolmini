@@ -1,0 +1,20 @@
+Operating System Metrics:
+    Provider: cgroupv2
+    Effective CPU Count: 2
+    CPU Period: 100000us
+    CPU Quota: 150000us
+    CPU Shares: -1
+    List of Processors: N/A
+    List of Effective Processors, 12 total: 
+    0 1 2 3 4 5 6 7 8 9 10 11 
+    List of Memory Nodes: N/A
+    List of Available Memory Nodes, 1 total: 
+    0 
+    Memory Limit: Unlimited
+    Memory Soft Limit: 0.00K
+    Memory & Swap Limit: Unlimited
+    Maximum Processes Limit: Unlimited
+
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
