@@ -9,12 +9,7 @@ ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
 trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 mkdir -p "$T/in" "$T/out"
-node -e "
-const ts = require('$ROOT/node_modules/typescript');
-const src = require('fs').readFileSync('$ROOT/src/lib/image-convert.ts', 'utf8');
-const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
-require('fs').writeFileSync('$T/conv.js', '(() => { const exports = {}; ' + js + '\nwindow.ImageConvert = exports; })();');
-"
+node "$HERE/../ts-to-script.mjs" "$ROOT/src/lib/image-convert.ts" "$T/conv.js" ImageConvert
 cp "$HERE/inputs.py" "$HERE/analyze.py" "$HERE/run.mjs" "$HERE/cases.json" "$T/"
 docker run --rm -v "$T":/w -v toolmini-hashpip:/root/.cache/pip python:3.13-slim sh -c 'pip install -q pillow==13.0.0 2>/dev/null; python3 -I /w/inputs.py /w/in'
 docker run --rm --ipc=host -v "$T":/w -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '

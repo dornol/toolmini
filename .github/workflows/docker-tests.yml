@@ -6,6 +6,7 @@ name: Docker tests
 #                코드가 아니라 엔진 버전이 움직였는지를 보는 시험이라 매주 한 번 (코드 회귀는 npm test 가 저장본으로 잡는다)
 #                고른 기준: 몇 초~수십 초, DB·Gradle·Maven 빌드·privileged 컨테이너·바깥 사이트 상태에 기대지 않는 것
 #                (DB 는 금방 뜨는 MySQL 8.4 하나만 예외: emoji 의 utf8mb3 판정은 MySQL 이 아니면 잴 수 없다)
+#                여기서 뺀 시험과 그 이유는 tests/unit/ci-workflow.test.mjs 의 NOT_IN_CI (새 시험을 어느 쪽에도 안 넣으면 그 시험이 실패한다)
 on:
   push:
     branches: [main]
@@ -61,7 +62,10 @@ jobs:
           tests/docker/jsonschema.test.mjs tests/docker/toml.test.mjs tests/docker/useragent.test.mjs tests/docker/otp.test.mjs
           tests/docker/radix.test.mjs tests/docker/md-html.test.mjs tests/docker/asciiart.test.mjs tests/docker/paste.test.mjs
           tests/docker/imagegen.test.mjs tests/docker/filedrop.test.mjs
-          tests/docker/html2md.test.mjs tests/docker/webasset.test.mjs tests/docker/htpasswd.test.mjs tests/docker/nanoid.test.mjs tests/docker/mac.test.mjs
+          tests/docker/html2md.test.mjs tests/docker/webasset.test.mjs tests/docker/htpasswd.test.mjs tests/docker/sshenc.test.mjs tests/docker/x509text.test.mjs tests/docker/keytooltext.test.mjs tests/docker/showsettings.test.mjs tests/docker/jwt-header.test.mjs tests/docker/nanoid.test.mjs tests/docker/mac.test.mjs
           tests/docker/emoji.test.mjs tests/docker/limits.test.mjs tests/docker/widgets.test.mjs tests/docker/actionlint.test.mjs
+          tests/docker/jvmflags.test.mjs tests/docker/bigui.test.mjs tests/docker/gclog-ref.test.mjs tests/docker/imageconv.test.mjs
+          tests/docker/imageops.test.mjs tests/docker/jvm-mem.test.mjs tests/docker/mddocx.test.mjs tests/docker/mdpdf.test.mjs
+          tests/docker/pdf-qpdf.test.mjs tests/docker/vuln-os.test.mjs tests/docker/dns.test.mjs tests/docker/nginx.test.mjs
         env:
           DOCKER_TESTS: 1

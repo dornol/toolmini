@@ -24,6 +24,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # 타입 검사: 경고(곧 없어질 Svelte 문법 등)도 실패로
+      - run: npm run check -- --fail-on-warnings
       - run: npm test
       - run: npm run build
         env:

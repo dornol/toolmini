@@ -362,6 +362,9 @@ async function outputs(route) {
   const a = await open(route, { fixed: true });
   const { page } = a;
   page.setDefaultTimeout(5000);
+  // 페이지 이동(시나리오 안의 page.goto)은 실패할 일이 없는 단계라 넉넉히: 5초 기본값이 이동에도 걸려
+  // 느린 CI 의 Firefox 가 /http 를 다시 여는 데 5초를 넘겨 실패한 적이 있다 (2026-12-23 run 51304279680). 동작 대기는 5초 그대로
+  page.setDefaultNavigationTimeout(30000);
   await hydrated(page, route);
   const res = [];
   const take = async (step) => {

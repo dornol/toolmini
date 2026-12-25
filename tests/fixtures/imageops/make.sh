@@ -9,12 +9,7 @@ ROOT=$(cd "$HERE/../../.." && pwd)
 T=$(mktemp -d)
 trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 # 타입만 지워 브라우저용 스크립트로 (window.ImageOps)
-node -e "
-const ts = require('$ROOT/node_modules/typescript');
-const src = require('fs').readFileSync('$ROOT/src/lib/image-ops.ts', 'utf8');
-const js = ts.transpileModule(src, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
-require('fs').writeFileSync('$T/ops.js', '(() => { const exports = {}; ' + js + '\nwindow.ImageOps = exports; })();');
-"
+node "$HERE/../ts-to-script.mjs" "$ROOT/src/lib/image-ops.ts" "$T/ops.js" ImageOps
 cp "$HERE/ref.mjs" "$HERE/run.mjs" "$T/"
 docker run --rm --ipc=host -v "$T":/w -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json
