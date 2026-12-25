@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkxNzUwLCJleHAiOjE3OTgxOTUzNTB9.RhqHeMG1EjFPy932hON9PdivMvnKxLX1LS9HPa_Xn9Pbh5a-hqL0Q9pewGkol2QLyWAT2zXp-NwbgaRXR_VsAA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkyODAyLCJleHAiOjE3OTgxOTY0MDJ9.VnJyj6l2R8-Gmts2Q8VpeOKLdQWZ_jAbBtC-HF2bOZ_AcpgTge9bWAvtaAn02TcynK0eY0GYRlr7vgZnOcP1AQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkxNzUzLCJleHAiOjE3OTgxOTUzNTN9.9Hmsq-15f-I0xsbm659ilIlprQH-dh2y_0_7Cgo6kAAR5FsG6pwEF8WCnJ_KDiDIVcYzGpLf6bRDcciwvsYtBA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkyODA1LCJleHAiOjE3OTgxOTY0MDV9.0-ZiwzSLdyFT0Jje5rAujLzWhSfRTft0ZK4Fcr49JXPVTfinHauXu6ofyL-CgV--hmdMxtM3e8eRLH07CWZUDg"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAlORWwJTkV\nsAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAyEzOMMhMz\njAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,

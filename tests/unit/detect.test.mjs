@@ -440,7 +440,8 @@ t('감지가 보내는 탭(target)은 받는 페이지가 모두 가른다', () 
 		// onHandoff('slug', (h) => { … }); 의 몸통 (takeHandoff 를 직접 쓰는 페이지는 그 뒤 40줄)
 		const at = page.search(new RegExp(`(onHandoff|takeHandoff)\\('${slug}'`));
 		const body = page.slice(at, page.indexOf('\n\t});', at) > 0 ? page.indexOf('\n\t});', at) : at + 4000);
-		const named = [...targets].filter((t) => new RegExp(`'${t}'`).test(body));
+		const keys = mapKeys(body, page);
+		const named = [...targets].filter((t) => new RegExp(`'${t}'`).test(body) || keys.includes(t));
 		const missing = [...targets].filter((t) => !named.includes(t));
 		// h.target 으로 가르면 이름 없이 받는 탭은 기본(else) 하나뿐, 가르지 않으면 탭은 하나만 보내야 한다
 		if (missing.length > 1 || (missing.length === 1 && targets.size > 1 && !/\btarget\b/.test(body))) bad.push(`${slug}: ${[...targets].join(',')} (이름 없음: ${missing.join(',')})`);
@@ -600,6 +601,11 @@ it('RFC 7797 JWS 도 /jwt 로: 내용을 떼어 낸 "헤더..서명"(PyJWT b64=F
 });
 
 /** 모든 .svelte 에서 fn('slug', …) 호출의 몸통을 괄호 짝으로 잘라 slug 별로 (탭 내용이 #lib 컴포넌트에 있는 경우도) */
+/** 받는 몸통이 쓰는 표의 열쇠: isDiag(h.target) 처럼 표로 가르면 (const DIAG = { mem: MemTab, … }) 그 열쇠도 이름을 부른 것으로 센다 */
+function mapKeys(body, page) {
+	const names = [...body.matchAll(/\bis([A-Z]\w*)\(h\.target\)/g)].map((m) => m[1].toUpperCase());
+	return names.flatMap((n) => [...(new RegExp(`const ${n} = \\{([^}]*)\\}`).exec(page)?.[1] ?? '').matchAll(/(\w+):/g)].map((m) => m[1]));
+}
 function handoffBodies(fn) {
 	const bodies = {};
 	for (const f of fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.svelte'))) {
@@ -610,7 +616,9 @@ function handoffBodies(fn) {
 				if (t[j] === '(') d++;
 				else if (t[j] === ')' && --d === 0) break;
 			}
-			(bodies[m[1]] ??= []).push(t.slice(m.index, j));
+			const body = t.slice(m.index, j);
+			// 표로 가르는 몸통: 그 열쇠를 견주는 줄로 덧붙여 아래 검사가 같게 본다
+			(bodies[m[1]] ??= []).push(body + mapKeys(body, t).map((k) => `\n.target === '${k}'`).join(''));
 		}
 	}
 	return bodies;

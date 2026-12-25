@@ -16,7 +16,7 @@
 	import SvcTab from './SvcTab.svelte';
 	import LsofTab from './LsofTab.svelte';
 
-	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top' | 'iostat' | 'sockets' | 'oom' | 'svc' | 'lsof';
+	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | Diag;
 	const TABS: [Tab, string][] = [
 		['chmod', 'chmod 권한'],
 		['gitignore', '.gitignore'],
@@ -138,53 +138,21 @@
 	const lrR = $derived(S.buildLogrotate(lr));
 	const lrName = $derived((lr.paths.split('/').filter(Boolean).at(-2) ?? 'myapp').replace(/[^\w.-]/g, '') || 'myapp');
 
-	// 붙여 넣기 진단 탭의 글 (홈에서 넘겨받으면 여기에 넣고 탭을 연다)
-	let memText = $state('');
-	let diskText = $state('');
-	let limText = $state('');
-	let vmText = $state('');
-	let topText = $state('');
-	let ioText = $state('');
-	let sockText = $state('');
-	let oomText = $state('');
-	let svcText = $state('');
-	let lsofText = $state('');
+	// 붙여 넣기 진단 탭: 탭 이름 → 컴포넌트. 글은 탭마다 diag 에 두어 탭을 오가도 남고, 홈에서 넘겨받으면 거기에 넣고 탭을 연다
+	const DIAG = { mem: MemTab, disk: DiskTab, limits: LimitsTab, vmstat: VmstatTab, top: TopTab, iostat: IostatTab, sockets: SocketsTab, oom: OomTab, svc: SvcTab, lsof: LsofTab };
+	type Diag = keyof typeof DIAG;
+	const isDiag = (t: string | undefined): t is Diag => t != null && Object.hasOwn(DIAG, t);
+	const diag = $state(Object.fromEntries(Object.keys(DIAG).map((k) => [k, ''])) as Record<Diag, string>);
+	const Panel = $derived(isDiag(tab) ? DIAG[tab] : null);
 
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
 		// ls -l 의 첫 권한 칸, chmod 명령의 8진수·기호 식
 		const ls = /^([-dlcbps][r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-])/m.exec(t)?.[1];
 		const ch = /chmod\s+(?:-\w+\s+)*(\S+)/.exec(t)?.[1];
-		if (h.target === 'mem') {
-			memText = h.text;
-			setTab('mem');
-		} else if (h.target === 'disk') {
-			diskText = h.text;
-			setTab('disk');
-		} else if (h.target === 'limits') {
-			limText = h.text;
-			setTab('limits');
-		} else if (h.target === 'vmstat') {
-			vmText = h.text;
-			setTab('vmstat');
-		} else if (h.target === 'top') {
-			topText = h.text;
-			setTab('top');
-		} else if (h.target === 'iostat') {
-			ioText = h.text;
-			setTab('iostat');
-		} else if (h.target === 'sockets') {
-			sockText = h.text;
-			setTab('sockets');
-		} else if (h.target === 'oom') {
-			oomText = h.text;
-			setTab('oom');
-		} else if (h.target === 'svc') {
-			svcText = h.text;
-			setTab('svc');
-		} else if (h.target === 'lsof') {
-			lsofText = h.text;
-			setTab('lsof');
+		if (isDiag(h.target)) {
+			diag[h.target] = h.text;
+			setTab(h.target);
 		} else if (h.target === 'systemd' || /^\[(Unit|Service|Install)\]/m.test(t)) setTab('systemd');
 		else if (h.target === 'gitignore') {
 			giMine = t;
@@ -326,26 +294,8 @@
 			<pre class="output text-xs">sudo logrotate -d /etc/logrotate.d/{lrName}   # 미리 보기 (아무것도 바꾸지 않음)
 sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			{#each lrR.notes as n (n)}<div class="alert alert-info alert-soft py-2 text-sm">{n}</div>{/each}
-		{:else if tab === 'mem'}
-			<MemTab bind:text={memText} />
-		{:else if tab === 'disk'}
-			<DiskTab bind:text={diskText} />
-		{:else if tab === 'limits'}
-			<LimitsTab bind:text={limText} />
-		{:else if tab === 'vmstat'}
-			<VmstatTab bind:text={vmText} />
-		{:else if tab === 'top'}
-			<TopTab bind:text={topText} />
-		{:else if tab === 'iostat'}
-			<IostatTab bind:text={ioText} />
-		{:else if tab === 'sockets'}
-			<SocketsTab bind:text={sockText} />
-		{:else if tab === 'oom'}
-			<OomTab bind:text={oomText} />
-		{:else if tab === 'svc'}
-			<SvcTab bind:text={svcText} />
-		{:else if tab === 'lsof'}
-			<LsofTab bind:text={lsofText} />
+		{:else if Panel && isDiag(tab)}
+			<Panel bind:text={diag[tab]} />
 		{/if}
 	</div>
 </section>
