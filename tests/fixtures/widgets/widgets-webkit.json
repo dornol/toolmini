@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc2OTE2LCJleHAiOjE3OTgxODA1MTZ9.27WKehV6NYNzviy7E99Cf2VNgNP0zh2nL8ZCKLDkIqRZVeD9fGPED18pAqgj7ScWfoTOa3qVQ0i0oEDNfOthCA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc3NTE3LCJleHAiOjE3OTgxODExMTd9.E3Tpdvz7lARGvg_oWJRzenH7vK_FsGb7U0FvwhB46ASN9d7siBXHlRrnDMfU2kbMydgtXL1BbQsAoF0Xpy0bCA",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc2OTE5LCJleHAiOjE3OTgxODA1MTl9.mhzYxC1MmEM-Wl2EmZjJpa9iUJb2j0SEfjvsRHLcvCnawNCeBGrf36WxU74y5EjcUpXb44DoFEwVbrtwBBFDCA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc3NTIwLCJleHAiOjE3OTgxODExMjB9.Uc9FgtYWGcR3w4XHrGXp6yP-t4WQCODlyXBrs1Nd-LXN7kJBD9cwljvnH0VBisn8iLVNdZYvKf4Tw3hxov1HCA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD+xsx4/sbM\neAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD7PA/2+zwP\n9gAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -468,6 +468,37 @@
    "파일 잠금\tunlimited\tunlimited",
    "실시간 우선순위\t0\t0"
   ]
+ },
+ "nmt": {
+  "meta": "전체 committed 275.1MiB · 예약 1,862.5MiB · 스레드 68개 · 클래스 668개",
+  "hints": [
+   "힙 밖에서 149.1 MiB 를 쓰고 있습니다 (전체 committed 275.1 MiB 중 힙 126 MiB)",
+   "Other 64 MiB: 대개 direct ByteBuffer 입니다",
+   "GC 자료구조가 힙 committed 의 44% (55 MiB)"
+  ],
+  "cats": [
+   "Java Heap",
+   "Other",
+   "GC",
+   "Shared class space",
+   "Code",
+   "Thread",
+   "Internal",
+   "Symbol",
+   "Arena Chunk",
+   "Metaspace",
+   "Class",
+   "Compiler",
+   "Native Memory Tracking",
+   "Synchronization",
+   "Module",
+   "GCCardSet",
+   "Serviceability",
+   "Safepoint",
+   "String Deduplication",
+   "Unknown"
+  ],
+  "heapinfo": 0
  },
  "jvmShowSettings": {
   "mem": "1024m",

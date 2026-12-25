@@ -1,0 +1,51 @@
+34:
+
+Native Memory Tracking:
+
+(Omitting categories weighting less than 1MB)
+
+Total: reserved=1797MB, committed=217MB
+       malloc: 67MB #7702
+       mmap:   reserved=1730MB, committed=150MB
+
+-                 Java Heap (reserved=256MB, committed=124MB)
+                            (mmap: reserved=256MB, committed=124MB) 
+ 
+-                     Class (reserved=1024MB, committed=0MB)
+                            (classes #640)
+                            (  instance classes #537, array classes #103)
+                            (mmap: reserved=1024MB, committed=0MB) 
+                            (  Metadata:   )
+                            (    reserved=64MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =20.31%)
+                            (  Class space:)
+                            (    reserved=1024MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =90.56%)
+ 
+-                    Thread (reserved=128MB, committed=6MB)
+                            (thread #64)
+                            (stack: reserved=128MB, committed=6MB)
+ 
+-                      Code (reserved=242MB, committed=7MB)
+                            (mmap: reserved=242MB, committed=7MB) 
+ 
+-                        GC (reserved=1MB, committed=0MB)
+                            (mmap: reserved=1MB, committed=0MB) 
+ 
+-                     Other (reserved=64MB, committed=64MB)
+                            (malloc=64MB #1) (at peak) 
+ 
+-                    Symbol (reserved=1MB, committed=1MB)
+                            (malloc=1MB #1972) (at peak) 
+ 
+-        Shared class space (reserved=16MB, committed=12MB)
+                            (mmap: reserved=16MB, committed=12MB) 
+ 
+-               Arena Chunk (reserved=1MB, committed=1MB)
+                            (malloc=1MB #165) (peak=1MB #166) 
+ 
+-                 Metaspace (reserved=64MB, committed=0MB)
+                            (mmap: reserved=64MB, committed=0MB) 
+ 

@@ -1,0 +1,4 @@
+   size_t MaxHeapSize                              = 268435456                                 {product} {command line}
+     bool UseG1GC                                  = true                                      {product} {command line}
+     bool UseSerialGC                              = false                                     {product} {default}
+     bool UseZGC                                   = false                                     {product} {default}

@@ -6,6 +6,7 @@
 	import * as G from '#lib/gclog.js';
 	import * as JS from '#lib/jstat.js';
 	import * as HI from '#lib/heapinfo.js';
+	import * as NM from '#lib/nmt.js';
 
 	const MAX_FILE = 200 * 1024 * 1024;
 	/** 이보다 크면 입력 칸에 넣지 않고 파일로만 다룬다 (textarea 가 느려진다) */
@@ -75,10 +76,16 @@
 		const h = HI.parseHeapInfo(source);
 		return h ? { h, old: HI.oldGen(h), hints: HI.heapHints(h) } : null;
 	});
+	// jcmd VM.native_memory summary (nmt.ts): 힙 밖 메모리 범주
+	const nmt = $derived.by(() => {
+		if (jstat || heap || !source.trim() || source.length > INLINE_LIMIT || !NM.isNmt(source)) return null;
+		const n = NM.parseNmt(source);
+		return n ? { n, hints: NM.nmtHints(n), sorted: [...n.categories].sort((a, b) => b.committed - a.committed) } : null;
+	});
 	const mib = (n: number) => `${fmt(n / 1048576, 1)}MiB`;
 	const pctOf = (a: number, b: number | null) => (b ? `${fmt((a / b) * 100, 1)}%` : '');
 	const parsed = $derived.by((): Parsed | null => {
-		if (!source.trim() || jstat || heap) return null;
+		if (!source.trim() || jstat || heap || nmt) return null;
 		try {
 			const log = G.parseGcLog(source);
 			const sum = G.summarize(log);
@@ -178,7 +185,7 @@
 			<div class="mt-2 flex flex-col gap-1">
 				<p>JDK 9+ (11·17·21·25): <code>-Xlog:gc*:file=gc.log:time,uptime,level,tags:filecount=5,filesize=20m</code></p>
 				<p>JDK 8: <code>-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20m</code></p>
-				<p>GC 로그를 못 켰다면 <code>jstat -gcutil -t &lt;pid&gt; 1s 60</code> (또는 <code>-gc</code>) 출력을 붙여 넣어도 Old 사용률·Full GC·GC 시간 비율을 보고, <code>jcmd &lt;pid&gt; GC.heap_info</code> 는 세대별 사용량을 봅니다.</p>
+				<p>GC 로그를 못 켰다면 <code>jstat -gcutil -t &lt;pid&gt; 1s 60</code> (또는 <code>-gc</code>) 출력을 붙여 넣어도 Old 사용률·Full GC·GC 시간 비율을 보고, <code>jcmd &lt;pid&gt; GC.heap_info</code> 는 세대별 사용량, <code>jcmd &lt;pid&gt; VM.native_memory summary</code> (-XX:NativeMemoryTracking=summary 로 띄운 JVM) 는 힙 밖 메모리를 봅니다.</p>
 				<p>멈춘 시간 전체(세이프포인트)도 보려면 JDK 9+ 는 <code>-Xlog:gc*,safepoint:...</code>, JDK 8 은 <code>-XX:+PrintGCApplicationStoppedTime</code>.</p>
 			</div>
 		</details>
@@ -238,6 +245,31 @@
 			{#each hints as x (x.title)}
 				{@render hintBox(x, 'heap-hint')}
 			{/each}
+		</div>
+	</section>
+{:else if nmt}
+	{const { n, hints, sorted } = $derived(nmt)}
+	<section class="panel" aria-labelledby="nmt-h" id="nmt">
+		<div class="card-body gap-3">
+			<h2 id="nmt-h" class="font-semibold">jcmd VM.native_memory (NMT)</h2>
+			<p class="text-base-content/70 text-sm" id="nmt-meta">
+				전체 committed {mib(n.total.committed)} · 예약 {mib(n.total.reserved)}{n.threads !== null ? ` · 스레드 ${n.threads}개` : ''}{n.classes !== null ? ` · 클래스 ${n.classes.toLocaleString('ko-KR')}개` : ''}{n.scale === 'MB' ? ' · scale=MB 라 1MB 아래 범주는 빠짐' : ''}
+			</p>
+			{#each hints as x (x.title)}{@render hintBox(x, 'nmt-hint')}{/each}
+			<table class="table-sm table w-auto" id="nmt-table">
+				<thead><tr><th>범주</th><th class="text-right">committed</th><th class="text-right">reserved</th><th class="w-40">전체 committed 중</th></tr></thead>
+				<tbody>
+					{#each sorted as c (c.name)}
+						<tr>
+							<td class="text-sm">{c.name}</td>
+							<td class="text-right tabular-nums">{mib(c.committed)}</td>
+							<td class="text-right tabular-nums">{mib(c.reserved)}</td>
+							<td><progress class="progress progress-primary w-28" value={c.committed} max={n.total.committed}></progress></td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+			<p class="text-base-content/70 text-xs">reserved 는 주소 공간만 잡은 것이라 메모리를 쓰지 않습니다. 컨테이너 메모리에 드는 것은 committed 입니다. 시간에 따라 늘어나는 범주는 <code>jcmd &lt;pid&gt; VM.native_memory baseline</code> 뒤 <code>summary.diff</code> 로 보세요.</p>
 		</div>
 	</section>
 {:else if parseError}

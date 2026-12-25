@@ -1,0 +1,48 @@
+30:
+
+Native Memory Tracking:
+
+Total: reserved=1734MB, committed=223MB
+-                 Java Heap (reserved=256MB, committed=124MB)
+                            (mmap: reserved=256MB, committed=124MB) 
+ 
+-                     Class (reserved=1032MB, committed=5MB)
+                            (classes #663)
+                            (  instance classes #570, array classes #93)
+                            (mmap: reserved=1032MB, committed=5MB) 
+                            (  Metadata:   )
+                            (    reserved=8MB, committed=4MB)
+                            (    used=0MB)
+                            (    free=4MB)
+                            (    waste=0MB =0.00%)
+                            (  Class space:)
+                            (    reserved=1024MB, committed=1MB)
+                            (    used=0MB)
+                            (    free=0MB)
+                            (    waste=0MB =0.00%)
+ 
+-                    Thread (reserved=124MB, committed=6MB)
+                            (thread #62)
+                            (stack: reserved=124MB, committed=6MB)
+ 
+-                      Code (reserved=242MB, committed=7MB)
+                            (mmap: reserved=242MB, committed=7MB) 
+ 
+-                        GC (reserved=1MB, committed=0MB)
+                            (mmap: reserved=1MB, committed=0MB) 
+ 
+-                  Internal (reserved=1MB, committed=1MB)
+                            (malloc=1MB #1257) 
+ 
+-                     Other (reserved=64MB, committed=64MB)
+                            (malloc=64MB #1) 
+ 
+-                    Symbol (reserved=1MB, committed=1MB)
+                            (malloc=1MB #1823) 
+ 
+-        Shared class space (reserved=11MB, committed=11MB)
+                            (mmap: reserved=11MB, committed=11MB) 
+ 
+-               Arena Chunk (reserved=3MB, committed=3MB)
+                            (malloc=3MB) 
+ 

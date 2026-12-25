@@ -30,6 +30,8 @@ cp "$HERE/../showsettings/17-mem1g-cpu1.all.txt" "$T/showsettings-17-mem1g-cpu1.
 cp "$HERE/../jstat/21-Parallel-leak.gcutil.txt" "$T/jstat-21-Parallel-leak.txt"
 # /gclog GC.heap_info 붙여 넣기: JDK 21 Serial 누수 부하 (Old 약 90%)
 cp "$HERE/../heapinfo/21-Serial-leak.txt" "$T/heapinfo-21-Serial-leak.txt"
+# /gclog NMT 붙여 넣기: JDK 21 G1
+cp "$HERE/../nmt/21-G1.summary.txt" "$T/nmt-21-G1.txt"
 # /server-tools 메모리 탭: ubuntu 20.04 의 free -k (단위 글자 없음 → KiB 로 짐작)
 cp "$HERE/../linuxmem/ubuntu-20.04.free-k.txt" "$T/free-ubuntu-20.04-k.txt"
 # /server-tools 디스크 탭: debian 의 df -hT

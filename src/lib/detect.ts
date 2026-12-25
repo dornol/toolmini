@@ -11,6 +11,7 @@ import { isKeytoolText, parseKeytoolText } from './keytooltext.js';
 import { isShowSettings } from './showsettings.js';
 import { isJstat } from './jstat.js';
 import { isHeapInfo } from './heapinfo.js';
+import { isNmt } from './nmt.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -390,6 +391,7 @@ const RULES: Rule[] = [
 		const ul2 = count(lines, /\bGC\(\d+\) (Pause|Concurrent|Garbage Collection)/, 500);
 		if (isJstat(t)) add({ slug: 'gclog', score: 94, reason: 'jstat -gcutil · -gc 출력 (Old 사용률·Full GC·GC 시간 비율)' });
 		else if (isHeapInfo(t)) add({ slug: 'gclog', score: 94, reason: 'jcmd GC.heap_info 출력 (세대별 사용량·최대 힙·Metaspace)' });
+		else if (isNmt(t)) add({ slug: 'gclog', score: 94, reason: 'jcmd VM.native_memory 출력 (힙 밖 메모리: 스레드·Code·GC·direct buffer)' });
 		if (ul + j8 + ul2 >= 2) add({ slug: 'gclog', score: 95, reason: ul ? '-Xlog:gc 통합 로그' : j8 ? 'JDK 8 GC 로그' : 'GC(n) Pause 줄' });
 	},
 	({ t, lines }, add) => {

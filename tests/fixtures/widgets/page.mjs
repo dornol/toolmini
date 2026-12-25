@@ -540,6 +540,19 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /gclog: jcmd VM.native_memory summary → NMT 요약, 알림, 범주 표 (committed 큰 순)
+step = "nmt";
+await page.goto(`${base}/gclog/`);
+await settle();
+await put("#gc-input", fs.readFileSync("nmt-21-G1.txt", "utf8"));
+await page.locator("#nmt").waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.nmt = {
+	meta: await page.locator("#nmt-meta").innerText().catch(() => null),
+	hints: await page.locator(".nmt-hint strong").allInnerTexts(),
+	cats: await page.locator("#nmt-table tbody tr td:first-child").allInnerTexts(),
+	heapinfo: await page.locator("#heapinfo").count()
+};
 // /docker JVM 탭: -XshowSettings:all 출력 → 메모리·CPU·JDK 칸이 채워지고, JVM 이 찍은 최대 힙(247.50M)이 계산과 같다고 (Serial 생존 공간 설명)
 step = "jvmShowSettings";
 await page.goto(`${base}/docker/?tab=jvm`);

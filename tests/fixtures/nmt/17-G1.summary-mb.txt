@@ -1,0 +1,49 @@
+34:
+
+Native Memory Tracking:
+
+(Omitting categories weighting less than 1MB)
+
+Total: reserved=1868MB, committed=276MB
+       malloc: 87MB #6121
+       mmap:   reserved=1781MB, committed=189MB
+
+-                 Java Heap (reserved=256MB, committed=126MB)
+                            (mmap: reserved=256MB, committed=126MB) 
+ 
+-                     Class (reserved=1024MB, committed=0MB)
+                            (classes #624)
+                            (  instance classes #523, array classes #101)
+                            (mmap: reserved=1024MB, committed=0MB) 
+                            (  Metadata:   )
+                            (    reserved=64MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =20.77%)
+                            (  Class space:)
+                            (    reserved=1024MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =90.94%)
+ 
+-                    Thread (reserved=138MB, committed=6MB)
+                            (thread #69)
+                            (stack: reserved=137MB, committed=6MB)
+ 
+-                      Code (reserved=242MB, committed=7MB)
+                            (mmap: reserved=242MB, committed=7MB) 
+ 
+-                        GC (reserved=62MB, committed=57MB)
+                            (malloc=21MB #654) (at peak) 
+                            (mmap: reserved=42MB, committed=37MB) 
+ 
+-                     Other (reserved=64MB, committed=64MB)
+                            (malloc=64MB #1) (at peak) 
+ 
+-                    Symbol (reserved=1MB, committed=1MB)
+                            (malloc=1MB #195) (at peak) 
+ 
+-        Shared class space (reserved=16MB, committed=12MB)
+                            (mmap: reserved=16MB, committed=12MB) 
+ 
+-                 Metaspace (reserved=64MB, committed=0MB)
+                            (mmap: reserved=64MB, committed=0MB) 
+ 

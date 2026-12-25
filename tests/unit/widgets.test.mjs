@@ -7,6 +7,7 @@ import * as HI from '../../src/lib/heapinfo.ts';
 import * as LM from '../../src/lib/linuxmem.ts';
 import * as LD from '../../src/lib/linuxdisk.ts';
 import * as UL from '../../src/lib/ulimit.ts';
+import * as NM from '../../src/lib/nmt.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as SK from '../../src/lib/sshkey.ts';
@@ -147,6 +148,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
 			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
 			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
+		}
+		// /gclog NMT (JDK 21 G1): heap_info 가 아니라 NMT 요약, 알림 제목이 nmt.ts 와 같고 범주가 committed 큰 순
+		{
+			const n = NM.parseNmt(fs.readFileSync(new URL('../fixtures/nmt/21-G1.summary.txt', import.meta.url), 'utf8'));
+			assert.equal(o.nmt.heapinfo, 0, b);
+			assert.match(o.nmt.meta, new RegExp(`^전체 committed .* · 스레드 ${n.threads}개 · 클래스`), b);
+			assert.deepEqual(o.nmt.hints, NM.nmtHints(n).map((x) => x.title), b);
+			assert.deepEqual(o.nmt.cats, [...n.categories].sort((x, y) => y.committed - x.committed).map((c) => c.name), b);
 		}
 		// /docker JVM 탭 -XshowSettings (JDK 17, 1 GiB·1 CPU): 칸이 1024m·1·17 로, 계산 최대 힙 256 MiB 를 JVM 은 247.50M 로 찍어도 같다고
 		assert.deepEqual([o.jvmShowSettings.mem, o.jvmShowSettings.cpu, o.jvmShowSettings.jdk], ['1024m', '1', '17'], b);

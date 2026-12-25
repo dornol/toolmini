@@ -1,0 +1,58 @@
+33:
+
+Native Memory Tracking:
+
+(Omitting categories weighting less than 1MB)
+
+Total: reserved=1863MB, committed=275MB
+       malloc: 88MB #8333
+       mmap:   reserved=1774MB, committed=187MB
+
+-                 Java Heap (reserved=256MB, committed=126MB)
+                            (mmap: reserved=256MB, committed=126MB, at peak) 
+ 
+-                     Class (reserved=1024MB, committed=0MB)
+                            (classes #668)
+                            (  instance classes #563, array classes #105)
+                            (mmap: reserved=1024MB, committed=0MB, at peak) 
+                            (  Metadata:   )
+                            (    reserved=64MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =26.19%)
+                            (  Class space:)
+                            (    reserved=1024MB, committed=0MB)
+                            (    used=0MB)
+                            (    waste=0MB =88.74%)
+ 
+-                    Thread (reserved=136MB, committed=6MB)
+                            (threads #68)
+                            (stack: reserved=135MB, committed=6MB, peak=6MB)
+ 
+-                      Code (reserved=242MB, committed=7MB)
+                            (mmap: reserved=242MB, committed=7MB, at peak) 
+ 
+-                        GC (reserved=58MB, committed=55MB)
+                            (malloc=20MB #1012) (at peak) 
+                            (mmap: reserved=37MB, committed=35MB, at peak) 
+ 
+-                  Compiler (reserved=0MB, committed=0MB)
+                            (arena=0MB #4) (peak=1MB #11)
+ 
+-                  Internal (reserved=1MB, committed=1MB)
+                            (malloc=1MB #1559) (at peak) 
+ 
+-                     Other (reserved=64MB, committed=64MB)
+                            (malloc=64MB #1) (at peak) 
+ 
+-                    Symbol (reserved=1MB, committed=1MB)
+                            (malloc=1MB #82) (at peak) 
+ 
+-        Shared class space (reserved=16MB, committed=13MB, readonly=0MB)
+                            (mmap: reserved=16MB, committed=13MB, peak=13MB) 
+ 
+-               Arena Chunk (reserved=0MB, committed=0MB)
+                            (malloc=0MB #164) (peak=1MB #165) 
+ 
+-                 Metaspace (reserved=64MB, committed=0MB)
+                            (mmap: reserved=64MB, committed=0MB, at peak) 
+ 
