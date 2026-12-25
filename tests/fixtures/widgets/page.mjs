@@ -593,6 +593,17 @@ out.dockerps = {
 	red: (await page.locator("#ps-table tbody tr.text-error td:first-child").allInnerTexts()).sort(),
 	meta: await page.locator("#ps-meta").innerText().catch(() => null)
 };
+// /server-tools 열린 파일 탭: lsof -nP -p → 알림, 프로세스 표, 지운 파일 표
+step = "lsof";
+await page.goto(`${base}/server-tools/?tab=lsof`);
+await settle();
+await put("#lsof-in", fs.readFileSync("lsof-rocky.txt", "utf8"));
+await settle();
+out.lsof = {
+	hints: await page.locator(".lsof-hint strong").allInnerTexts(),
+	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

@@ -15,6 +15,7 @@ import * as SOC from '../../src/lib/sockets.ts';
 import * as OOM from '../../src/lib/oomkill.ts';
 import * as SVC from '../../src/lib/systemctl.ts';
 import * as DPS from '../../src/lib/dockerps.ts';
+import * as LS from '../../src/lib/lsof.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -196,6 +197,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.dockerps.rows.includes('tm-kill137 exited 137 SIGKILL (OOM 아님) 0'), `${b}: ${o.dockerps.rows}`);
 			assert.deepEqual(o.dockerps.red, ['tm-cmd127', 'tm-exit1', 'tm-kill137', 'tm-oom137', 'tm-perm126', 'tm-restarting', 'tm-segv139', 'tm-stop137'], b);
 			assert.equal(o.dockerps.meta, 'docker inspect · 컨테이너 14개 · 문제 10개', b);
+		}
+		// /server-tools 열린 파일 (?tab=lsof, Rocky 9 lsof -nP -p): 알림 제목이 lsof.ts 와 같고, 표는 fd 64·파일 43·소켓 11·파이프 7, 지운 파일 둘
+		{
+			const l = LS.parseLsof(fs.readFileSync(new URL('../fixtures/lsof/rocky-9.lsof-nP.txt', import.meta.url), 'utf8'));
+			const pid = LS.summarize(l)[0].pid;
+			assert.deepEqual(o.lsof.hints, LS.lsofHints(l).map((x) => x.title), b);
+			assert.deepEqual(o.lsof.procs, [`python3 ${pid} 64 43 11 7 1 2 2`], b);
+			assert.deepEqual(o.lsof.deleted, [`/data/big.bin python3 ${pid} 43r 8.0 MiB`, `/data/old.log python3 ${pid} 44r 2.0 MiB`], b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

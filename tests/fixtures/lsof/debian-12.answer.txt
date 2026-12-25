@@ -1,0 +1,7 @@
+deleted 43 8388608 /data/big.bin (deleted)
+deleted 44 2097152 /data/old.log (deleted)
+fds 64
+app.log 40
+sockets 11
+pipes 7
+pid 3119

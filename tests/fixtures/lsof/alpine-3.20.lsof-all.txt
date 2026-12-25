@@ -1,0 +1,99 @@
+COMMAND PID USER  FD   TYPE   DEVICE SIZE/OFF     NODE NAME
+sh        1 root cwd    DIR     0,66     4096  1657638 /
+sh        1 root rtd    DIR     0,66     4096  1657638 /
+sh        1 root txt    REG     0,66   919232  1593646 /bin/busybox
+sh        1 root mem    REG     0,66   723408  1593818 /lib/ld-musl-aarch64.so.1
+sh        1 root   0u   CHR      1,3      0t0        5 /dev/null
+sh        1 root   1w  FIFO     0,16      0t0 34710030 pipe
+sh        1 root   2w  FIFO     0,16      0t0 34710031 pipe
+python3  10 root cwd    DIR     0,66     4096  1657638 /
+python3  10 root rtd    DIR     0,66     4096  1657638 /
+python3  10 root txt    REG     0,66    67168  1835567 /usr/bin/python3.12
+python3  10 root mem    REG     0,66  1184232  1836007 /usr/lib/python3.12/lib-dynload/unicodedata.cpython-312-aarch64-linux-musl.so
+python3  10 root mem    REG     0,66    69432  1835991 /usr/lib/python3.12/lib-dynload/array.cpython-312-aarch64-linux-musl.so
+python3  10 root mem    REG     0,66    68664  1836003 /usr/lib/python3.12/lib-dynload/select.cpython-312-aarch64-linux-musl.so
+python3  10 root mem    REG     0,66    69464  1835997 /usr/lib/python3.12/lib-dynload/math.cpython-312-aarch64-linux-musl.so
+python3  10 root mem    REG     0,66   135520  1835975 /usr/lib/python3.12/lib-dynload/_socket.cpython-312-aarch64-linux-musl.so
+python3  10 root mem    REG     0,66  6476312  1835571 /usr/lib/libpython3.12.so.1.0
+python3  10 root mem    REG     0,66   723408  1593818 /lib/ld-musl-aarch64.so.1
+python3  10 root   0r   CHR      1,3      0t0        5 /dev/null
+python3  10 root   1w   REG     0,66        9  1836999 /tmp/ready
+python3  10 root   2w  FIFO     0,16      0t0 34710031 pipe
+python3  10 root   3w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   4w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   5w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   6w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   7w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   8w   REG    254,1        0  1837000 /data/app.log
+python3  10 root   9w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  10w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  11w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  12w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  13w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  14w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  15w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  16w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  17w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  18w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  19w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  20w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  21w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  22w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  23w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  24w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  25w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  26w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  27w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  28w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  29w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  30w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  31w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  32w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  33w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  34w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  35w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  36w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  37w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  38w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  39w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  40w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  41w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  42w   REG    254,1        0  1837000 /data/app.log
+python3  10 root  43r   REG    254,1  8388608  1837001 /data/big.bin (deleted)
+python3  10 root  44r   REG    254,1  2097152  1837002 /data/old.log (deleted)
+python3  10 root  45u  IPv4 34706993      0t0      TCP 127.0.0.1:18080 (LISTEN)
+python3  10 root  46u  IPv4 34706994      0t0      TCP 127.0.0.1:39248->127.0.0.1:18080 (ESTABLISHED)
+python3  10 root  47u  IPv4 34706995      0t0      TCP 127.0.0.1:18080->127.0.0.1:39248 (ESTABLISHED)
+python3  10 root  48u  IPv4 34706996      0t0      TCP 127.0.0.1:39258->127.0.0.1:18080 (ESTABLISHED)
+python3  10 root  49u  IPv4 34706997      0t0      TCP 127.0.0.1:18080->127.0.0.1:39258 (ESTABLISHED)
+python3  10 root  50u  IPv4 34706998      0t0      TCP 127.0.0.1:39274->127.0.0.1:18080 (ESTABLISHED)
+python3  10 root  51u  IPv4 34706999      0t0      TCP 127.0.0.1:18080->127.0.0.1:39274 (ESTABLISHED)
+python3  10 root  52u  IPv4 34707000      0t0      TCP 127.0.0.1:39276->127.0.0.1:18080 (ESTABLISHED)
+python3  10 root  53u  IPv4 34707001      0t0      TCP 127.0.0.1:18080->127.0.0.1:39276 (ESTABLISHED)
+python3  10 root  54u  IPv4 34707002      0t0      TCP 127.0.0.1:39292->127.0.0.1:18080 (ESTABLISHED)
+python3  10 root  55u  IPv4 34707003      0t0      TCP 127.0.0.1:18080->127.0.0.1:39292 (ESTABLISHED)
+python3  10 root  56r  FIFO     0,16      0t0 34707004 pipe
+python3  10 root  57w  FIFO     0,16      0t0 34707004 pipe
+python3  10 root  58r  FIFO     0,16      0t0 34707005 pipe
+python3  10 root  59w  FIFO     0,16      0t0 34707005 pipe
+python3  10 root  60r  FIFO     0,16      0t0 34707006 pipe
+python3  10 root  61w  FIFO     0,16      0t0 34707006 pipe
+python3  10 root  62r   DIR    254,1     4096  1786993 /data
+python3  10 root  63r   CHR      1,3      0t0        5 /dev/null
+lsof     20 root cwd    DIR     0,66     4096  1657638 /
+lsof     20 root rtd    DIR     0,66     4096  1657638 /
+lsof     20 root txt    REG     0,66   265552  1835460 /usr/bin/lsof
+lsof     20 root mem    REG     0,66   723408  1593818 /lib/ld-musl-aarch64.so.1
+lsof     20 root   0u   CHR      1,3      0t0        5 /dev/null
+lsof     20 root   1w  FIFO     0,16      0t0 34710030 pipe
+lsof     20 root   2w  FIFO     0,16      0t0 34710031 pipe
+lsof     20 root   3r   DIR     0,90        0        1 /proc
+lsof     20 root   4r   DIR     0,90        7 34700069 /proc/20/fd
+lsof     20 root   5w  FIFO     0,16      0t0 34700074 pipe
+lsof     20 root   6r  FIFO     0,16      0t0 34700075 pipe
+lsof     21 root cwd    DIR     0,66     4096  1657638 /
+lsof     21 root rtd    DIR     0,66     4096  1657638 /
+lsof     21 root txt    REG     0,66   265552  1835460 /usr/bin/lsof
+lsof     21 root mem    REG     0,66   723408  1593818 /lib/ld-musl-aarch64.so.1
+lsof     21 root   0r  FIFO     0,16      0t0 34700074 pipe
+lsof     21 root   1w  FIFO     0,16      0t0 34700075 pipe

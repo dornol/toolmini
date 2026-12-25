@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkwNDkzLCJleHAiOjE3OTgxOTQwOTN9.tKVAWbuDl9SdkrkjhL8sI-9xVIT5iWRmR5kU8fvzSqOPVA4JkUtXtOQHV3maGMwhJAQjl5ZxElNaHXIM24x3BQ",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkxNzUwLCJleHAiOjE3OTgxOTUzNTB9.RhqHeMG1EjFPy932hON9PdivMvnKxLX1LS9HPa_Xn9Pbh5a-hqL0Q9pewGkol2QLyWAT2zXp-NwbgaRXR_VsAA",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkwNDk2LCJleHAiOjE3OTgxOTQwOTZ9.SLfr7Vy-4n3UX1kEtc2yJa-ceDvVysQ0CAkesDtAwsjkoqGRR2phRNxRqpL6pMS_jyLBeDDP2t4Z7Qqg9UtpAA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkxNzUzLCJleHAiOjE3OTgxOTUzNTN9.9Hmsq-15f-I0xsbm659ilIlprQH-dh2y_0_7Cgo6kAAR5FsG6pwEF8WCnJ_KDiDIVcYzGpLf6bRDcciwvsYtBA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKBJi6xaSYus\nWgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAlORWwJTkV\nsAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -558,6 +558,19 @@
    "tm-stop137"
   ],
   "meta": "docker inspect · 컨테이너 14개 · 문제 10개"
+ },
+ "lsof": {
+  "hints": [
+   "지웠는데 아직 열려 있는 파일 2개 (10.0 MiB): 디스크가 안 돌아옵니다",
+   "python3 (PID 33): 같은 파일을 40번 열어 두었습니다 (/data/app.log)"
+  ],
+  "procs": [
+   "python3 33 64 43 11 7 1 2 2"
+  ],
+  "deleted": [
+   "/data/big.bin python3 33 43r 8.0 MiB",
+   "/data/old.log python3 33 44r 2.0 MiB"
+  ]
  },
  "iostat": {
   "hints": [
