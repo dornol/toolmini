@@ -2474,15 +2474,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82e44f6a94b5f4f9"
+     "hash": "e69cd802be6e4cea"
     },
     {
      "step": "예시",
-     "hash": "50ec030668d3c57f"
+     "hash": "5f91f3709ff1ea0f"
     },
     {
      "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
-     "hash": "1120ec18ae538049"
+     "hash": "4b2e2112fc5544f8"
     }
    ]
   },

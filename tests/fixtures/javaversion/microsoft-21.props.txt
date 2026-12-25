@@ -1,0 +1,4 @@
+    java.runtime.version = 21.0.13.1+2-LTS
+    java.vendor = Microsoft
+    java.vendor.version = Microsoft-16142595
+    java.version = 21.0.13.1

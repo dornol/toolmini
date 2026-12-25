@@ -1,0 +1,6 @@
+openjdk version "17.0.21.1" 2026-11-17
+IBM Semeru Runtime Open Edition 17.0.21.10 (build 17.0.21.1+2)
+Eclipse OpenJ9 VM 17.0.21.10 (build 17.0.21.1+2-openj9-0.63.1, JRE 17 Linux aarch64-64-Bit Compressed References 20261117_1424 (JIT enabled, AOT enabled)
+OpenJ9   - 08323841f4c
+OMR      - 186491f36
+JCL      - ac09fb89acf based on jdk-17.0.21.1+2)

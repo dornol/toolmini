@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 391,
+     "js": 392,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 222,
+     "src": 223,
      "svelte": 61,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -872,7 +872,7 @@
    },
    "weight": {
     "kb": {
-     "js": 286,
+     "js": 287,
      "css": 190,
      "wasm": 0
     },
@@ -924,7 +924,7 @@
    },
    "weight": {
     "kb": {
-     "js": 509,
+     "js": 510,
      "css": 190,
      "wasm": 0
     },
@@ -1613,7 +1613,7 @@
    },
    "weight": {
     "kb": {
-     "js": 305,
+     "js": 306,
      "css": 190,
      "wasm": 0
     },
@@ -2725,12 +2725,12 @@
    },
    "weight": {
     "kb": {
-     "js": 338,
+     "js": 340,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 171,
+     "src": 173,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -2891,7 +2891,7 @@
    },
    "weight": {
     "kb": {
-     "js": 257,
+     "js": 258,
      "css": 190,
      "wasm": 0
     },
@@ -4401,7 +4401,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 156,
+     "src": 157,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -4770,12 +4770,12 @@
    },
    "weight": {
     "kb": {
-     "js": 261,
+     "js": 262,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 94,
+     "src": 95,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -4941,12 +4941,12 @@
    },
    "weight": {
     "kb": {
-     "js": 349,
+     "js": 351,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 182,
+     "src": 184,
      "svelte": 61,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -4973,15 +4973,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82e44f6a94b5f4f9"
+     "hash": "e69cd802be6e4cea"
     },
     {
      "step": "예시",
-     "hash": "50ec030668d3c57f"
+     "hash": "5f91f3709ff1ea0f"
     },
     {
      "step": "입력 읽기 (제품·한글 이름·좌표·npm·PyPI·못 읽는 줄)",
-     "hash": "1120ec18ae538049"
+     "hash": "4b2e2112fc5544f8"
     }
    ]
   },

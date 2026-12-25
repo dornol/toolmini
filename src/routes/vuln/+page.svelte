@@ -124,6 +124,7 @@
 			<label class="flex flex-col gap-1">
 				{#if compare}<span class="text-sm font-semibold">지금</span>{/if}
 				<textarea
+					id="vuln-in"
 					wrap="off"
 					class="textarea h-40 w-full font-mono text-sm"
 					bind:value={text}
@@ -143,14 +144,14 @@
 			<button class="btn btn-primary btn-sm" onclick={run} disabled={(!parsed.targets.length && !parsed.ids.length) || status === 'loading'}>
 				{#if status === 'loading'}<span class="loading loading-spinner loading-xs"></span>{/if}검사
 			</button>
-			<span class="text-base-content/70 text-sm" aria-live="polite">
+			<span class="text-base-content/70 text-sm" aria-live="polite" id="vuln-status">
 				{#if status === 'loading'}{progress || '시작하는 중'}
 				{:else if parsed.targets.length || parsed.ids.length}
 					{parsed.os ? `${parsed.os.label} 패키지 ${parsed.targets.length - 1}개` : `${V.KIND_LABEL[parsed.kind] ? `${V.KIND_LABEL[parsed.kind]} 에서 ` : ''}${[parsed.targets.length ? `${parsed.targets.length}개` : '', parsed.ids.length ? `취약점 번호 ${parsed.ids.length}개` : ''].filter(Boolean).join(' · ')}`}{#if comparing}{` → 올린 뒤 ${parsedAfter!.targets.length}개 비교`}{/if}
 				{/if}
 			</span>
 		</div>
-		{#each parsed.notes ?? [] as n (n)}<p role="note" class="alert alert-info alert-soft py-2 text-sm">{n}</p>{/each}
+		{#each parsed.notes ?? [] as n (n)}<p role="note" class="alert alert-info alert-soft vuln-parse-note py-2 text-sm">{n}</p>{/each}
 		{#if parsed.errors.length}
 			<ul class="text-warning flex flex-col gap-0.5 text-sm" aria-label="읽지 못한 줄">
 				{#each parsed.errors as e, i (i)}<li>{e.line ? `${e.line}째 줄 ` : ''}<code>{e.input}</code>: {e.error}</li>{/each}

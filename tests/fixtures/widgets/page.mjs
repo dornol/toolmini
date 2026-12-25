@@ -540,6 +540,17 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /vuln: java -version → Java 하나로 읽음 (검사는 누르지 않는다: 바깥에 묻지 않음)
+step = "javaVersion";
+await page.goto(`${base}/vuln/`);
+await settle();
+await put("#vuln-in", fs.readFileSync("javaversion-temurin-8.txt", "utf8"));
+await settle();
+out.javaVersion = {
+	status: (await page.locator("#vuln-status").innerText().catch(() => "")).trim(),
+	notes: await page.locator(".vuln-parse-note").allInnerTexts(),
+	enabled: await page.getByRole("button", { name: "검사", exact: true }).isEnabled()
+};
 // /gclog: jcmd VM.native_memory summary → NMT 요약, 알림, 범주 표 (committed 큰 순)
 step = "nmt";
 await page.goto(`${base}/gclog/`);

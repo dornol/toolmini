@@ -12,6 +12,7 @@ import { isShowSettings } from './showsettings.js';
 import { isJstat } from './jstat.js';
 import { isHeapInfo } from './heapinfo.js';
 import { isNmt } from './nmt.js';
+import { isJavaVersion } from './javaversion.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -605,6 +606,7 @@ const RULES: Rule[] = [
 	({ t, lines, jsonOk, json }, add) => {
 		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 300);
 		const ids = t.match(/\b(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})\b/gi) ?? [];
+		if (isJavaVersion(t)) add({ slug: 'vuln', score: 93, reason: 'java -version 출력 (그 JDK 버전의 취약점·지원 종료)' });
 		if (ids.length && ne.length && ne.every((l) => /^(CVE-\d{4}-\d{4,}|GHSA(-[23456789cfghjmpqrvwx]{4}){3})[\s,]*$/i.test(l))) add({ slug: 'vuln', score: 94, reason: `취약점 번호 ${new Set(ids.map((x) => x.toUpperCase())).size}개 (걸리는 패키지·고쳐진 버전·실제 공격 여부)` });
 		else if (ids.length && t.length < 20000) add({ slug: 'vuln', score: 55, reason: `글 안의 CVE 번호 ${new Set(ids.map((x) => x.toUpperCase())).size}개 찾아보기 (한 줄에 하나씩 넣기)` });
 		if (jsonOk && json && typeof json === 'object') {

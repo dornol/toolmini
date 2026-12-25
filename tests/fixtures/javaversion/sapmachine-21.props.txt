@@ -1,0 +1,4 @@
+    java.runtime.version = 21.0.13.1+2-LTS
+    java.vendor = SAP SE
+    java.vendor.version = SapMachine
+    java.version = 21.0.13.1

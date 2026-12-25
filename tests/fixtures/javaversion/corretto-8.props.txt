@@ -1,0 +1,3 @@
+    java.runtime.version = 1.8.0_514-b01
+    java.vendor = Amazon.com Inc.
+    java.version = 1.8.0_514

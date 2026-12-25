@@ -1,0 +1,3 @@
+    java.runtime.version = 21.0.13.1+5-LTS
+    java.vendor = BellSoft
+    java.version = 21.0.13.1

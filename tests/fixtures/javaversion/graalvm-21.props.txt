@@ -1,0 +1,4 @@
+    java.runtime.version = 21.0.2+13-jvmci-23.1-b30
+    java.vendor = GraalVM Community
+    java.vendor.version = GraalVM CE 21.0.2+13.1
+    java.version = 21.0.2

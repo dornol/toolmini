@@ -1,0 +1,4 @@
+    java.runtime.version = 17.0.21.1+2-LTS
+    java.vendor = Azul Systems, Inc.
+    java.vendor.version = Zulu17.70+201-CA
+    java.version = 17.0.21.1

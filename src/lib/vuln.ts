@@ -9,6 +9,7 @@
  * - api.first.org: CVE 번호 (EPSS)
  * - endoflife.date: 제품 이름 (지원 종료)
  */
+import { parseJavaVersion } from './javaversion';
 import { osPackages, osCompare, isOsEco, type OsInfo } from './vuln-os';
 import { compareVersions, parse as parseTree, analyze } from './deps';
 import { parseEol, type EolInfo, type Release } from './links';
@@ -387,7 +388,7 @@ export type InputError = { line: number; input: string; error: string };
 export type Parsed = {
 	targets: Target[];
 	errors: InputError[];
-	kind: 'lines' | 'tree' | 'npm-lock' | 'os' | FileKind;
+	kind: 'lines' | 'tree' | 'npm-lock' | 'os' | 'java' | FileKind;
 	/** CVE·GHSA 번호 (그 취약점 자체를 찾아본다) */
 	ids: string[];
 	/** 운영체제 패키지 목록이면 그 배포판 */
@@ -395,7 +396,7 @@ export type Parsed = {
 	/** 읽기는 했지만 알아 둘 것 (바이너리 이름이라 일부를 못 찾음 등) */
 	notes?: string[];
 };
-export const KIND_LABEL: Record<Parsed['kind'], string> = { lines: '', tree: '의존성 트리', 'npm-lock': 'package-lock.json', os: '운영체제 패키지 목록', ...FILE_LABEL };
+export const KIND_LABEL: Record<Parsed['kind'], string> = { lines: '', tree: '의존성 트리', 'npm-lock': 'package-lock.json', os: '운영체제 패키지 목록', java: 'java -version', ...FILE_LABEL };
 /** CVE-2021-44228 · GHSA-jfh8-c2jp-5v3q (대소문자 무시, 정규형으로) */
 export function idOf(s: string): string | null {
 	const t = s.trim();
@@ -610,6 +611,16 @@ export function parseInput(text: string): Parsed {
 				}
 			return { ...empty, targets: [...seen.values()], kind: 'tree' };
 		}
+	}
+	// java -version 출력: 그 JDK 하나 (배포판·VM 은 안내로)
+	const jv = parseJavaVersion(t);
+	if (jv) {
+		const java = PRODUCTS.find((p) => p.id === 'java')!;
+		const tg = productTarget(java, jv.version, 1);
+		const more = [jv.vendor && `배포판 ${jv.vendor}`, jv.openj9 && 'VM 이 HotSpot 이 아니라 OpenJ9 라 HotSpot 만의 취약점은 해당하지 않을 수 있습니다'].filter(Boolean).join(', ');
+		if (more) tg.product = { ...tg.product!, note: `${tg.product!.note ? tg.product!.note + '. ' : ''}java -version 에서 읽음: ${more}` };
+		const built = [jv.vm, jv.date && `${jv.date} 빌드`].filter(Boolean).join(', ');
+		return { ...empty, targets: [tg], kind: 'java', notes: [`${jv.vendor ?? 'OpenJDK'} ${jv.version}${jv.lts ? ' LTS' : ''} (${built}): Java ${tg.version} 의 취약점과 지원 종료를 봅니다`] };
 	}
 	const targets: Target[] = [];
 	const errors: InputError[] = [];
