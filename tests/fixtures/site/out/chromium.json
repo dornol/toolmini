@@ -13,14 +13,14 @@
    },
    "weight": {
     "kb": {
-     "js": 480,
+     "js": 485,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 310,
-     "svelte": 61,
+     "src": 315,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -45,7 +45,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "46c14d178bedd04e"
+     "hash": "75f16acf50adfb70"
     }
    ]
   },
@@ -61,7 +61,7 @@
    },
    "weight": {
     "kb": {
-     "js": 305,
+     "js": 306,
      "css": 191,
      "wasm": 0
     },
@@ -633,7 +633,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 104,
+     "src": 105,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -752,7 +752,7 @@
    },
    "weight": {
     "kb": {
-     "js": 264,
+     "js": 265,
      "css": 190,
      "wasm": 0
     },
@@ -872,7 +872,7 @@
    },
    "weight": {
     "kb": {
-     "js": 288,
+     "js": 289,
      "css": 190,
      "wasm": 0
     },
@@ -1015,7 +1015,7 @@
    },
    "weight": {
     "kb": {
-     "js": 278,
+     "js": 279,
      "css": 190,
      "wasm": 0
     },
@@ -1134,7 +1134,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 87,
+     "src": 88,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35,
@@ -1352,7 +1352,7 @@
    },
    "weight": {
     "kb": {
-     "js": 563,
+     "js": 564,
      "css": 193,
      "wasm": 0
     },
@@ -1498,7 +1498,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 131,
+     "src": 132,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -1549,7 +1549,7 @@
    },
    "weight": {
     "kb": {
-     "js": 278,
+     "js": 279,
      "css": 190,
      "wasm": 0
     },
@@ -1617,13 +1617,13 @@
    },
    "weight": {
     "kb": {
-     "js": 307,
+     "js": 308,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 137,
-     "@lucide/svelte": 61,
+     "@lucide/svelte": 62,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -1674,7 +1674,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 139,
+     "src": 140,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -2182,7 +2182,7 @@
    },
    "weight": {
     "kb": {
-     "js": 268,
+     "js": 269,
      "css": 190,
      "wasm": 0
     },
@@ -2609,7 +2609,7 @@
    },
    "weight": {
     "kb": {
-     "js": 287,
+     "js": 288,
      "css": 190,
      "wasm": 0
     },
@@ -2840,7 +2840,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 162,
+     "src": 163,
      "svelte": 62,
      "@lucide/svelte": 60,
      "@noble/curves": 59,
@@ -2948,7 +2948,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 101,
+     "src": 102,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -3004,7 +3004,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 96,
+     "src": 97,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -3166,7 +3166,7 @@
    },
    "weight": {
     "kb": {
-     "js": 252,
+     "js": 253,
      "css": 190,
      "wasm": 0
     },
@@ -3397,7 +3397,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 156,
+     "src": 157,
      "yaml": 95,
      "svelte": 61,
      "@lucide/svelte": 59,
@@ -3503,7 +3503,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 78,
+     "src": 79,
      "svelte": 61,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -3891,7 +3891,7 @@
    },
    "weight": {
     "kb": {
-     "js": 446,
+     "js": 447,
      "css": 190,
      "wasm": 0
     },
@@ -3960,16 +3960,16 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 19
+    "clicked": 20
    },
    "weight": {
     "kb": {
-     "js": 402,
+     "js": 408,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 234,
+     "src": 240,
      "svelte": 62,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -3978,8 +3978,8 @@
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 42,
-    "focusable": 42,
+    "reached": 43,
+    "focusable": 43,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -3996,67 +3996,71 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "22b0c1599aaeff74"
+     "hash": "23abf3b4b8077410"
     },
     {
      "step": "메모리 (free) · 예시",
-     "hash": "6d2d84e6306dfd83"
+     "hash": "df80ded7b44e5a82"
     },
     {
      "step": "디스크 (df) · 예시",
-     "hash": "0c276361ecb57cfb"
+     "hash": "a1da9fdfe259da21"
     },
     {
      "step": "한도 (ulimit) · 예시",
-     "hash": "d645d10f5c98d3c6"
+     "hash": "67728273d1920083"
     },
     {
      "step": "CPU·I/O (vmstat) · 예시",
-     "hash": "9f40ac87264191ef"
+     "hash": "6f7a5600a9ff1d83"
     },
     {
      "step": "프로세스 (top) · 예시",
-     "hash": "18e8280294df197c"
+     "hash": "725b5829ce5bc5cf"
+    },
+    {
+     "step": "프로세스 상세 (/proc/pid/status) · 예시",
+     "hash": "d1a53394b27c9357"
     },
     {
      "step": "디스크 I/O (iostat) · 예시",
-     "hash": "2441f922055c64fa"
+     "hash": "5a208fab33d809bd"
     },
     {
      "step": "소켓 (ss·netstat) · 예시",
-     "hash": "7eecf032130c849f"
+     "hash": "e8ffc3df3006ddde"
     },
     {
      "step": "TCP 통계 (netstat -s) · 예시",
-     "hash": "c838d15bde7a7584"
+     "hash": "db9be3fb9bd0a4bc"
     },
     {
      "step": "커널 설정 (sysctl) · 예시",
-     "hash": "19bfa7dcd8706c91"
+     "hash": "af8ac0da07151655"
     },
     {
      "step": "컨테이너 한도 (cgroup) · 예시",
-     "hash": "08bd4ad2c5197652"
+     "hash": "3ddd3887c782b762"
     },
     {
      "step": "OOM (dmesg) · 예시",
-     "hash": "f953464f505c80a3"
+     "hash": "bb037c2b45407041"
     },
     {
      "step": "서비스 상태 (systemctl) · 예시",
-     "hash": "cbea23db1010631d"
+     "hash": "71b7e3e217f70e56"
     },
     {
      "step": "열린 파일 (lsof) · 예시",
-     "hash": "fddf0566043aecc8"
+     "hash": "618b128228efd7ce"
     },
     {
      "step": "ls -l 권한",
-     "hash": "8adc9e06fbf05b39"
+     "hash": "8b8df795cb3fc0ef"
     },
     {
      "step": "chmod",
-     "hash": "efd8da3ca1355d82"
+     "hash": "243884d01413191b"
     }
    ]
   },
@@ -4072,7 +4076,7 @@
    },
    "weight": {
     "kb": {
-     "js": 466,
+     "js": 467,
      "css": 190,
      "wasm": 0
     },
@@ -4946,7 +4950,7 @@
    },
    "weight": {
     "kb": {
-     "js": 260,
+     "js": 261,
      "css": 190,
      "wasm": 0
     },

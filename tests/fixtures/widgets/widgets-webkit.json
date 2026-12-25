@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEzOTE1LCJleHAiOjE3OTgyMTc1MTV9.gKfK5pDRZp20VVgxOqPpARkGfZjs8jMtLQ8n3en69hZss-qQhiphRccVDEPSTnhjaTXx4lGZvf0Dgt8-XaOpDw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjE1MjEwLCJleHAiOjE3OTgyMTg4MTB9.HmW4ADAX5v91rRivOd13hh2VJ9JdBwk2iNAOu6uM3nG_jhBxTorquI9hUtEpL-XOhQC6YCE9mvCeUhKk7AYlAQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEzOTE4LCJleHAiOjE3OTgyMTc1MTh9.TWctitsqZ7dt7ULeFCkkiebmTOCxwwQ1A2VOiHTmmrCAzwamXakF9eynWLTro6cU8Fyf34gUzx0gPCnP1yzFBQ"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjE1MjE0LCJleHAiOjE3OTgyMTg4MTR9.9Om_Hy37TJTEqaPKr2bqRQRuqwk36fEtfIMr_Su4XTytGc0XhNVMWhnQAZQhHDnzJhWkwqZ7CUiIc3mGySJgDQ"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKANJpfqDSaX\n6gAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKC2ztfKts7X\nygAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -680,6 +680,22 @@
   ],
   "meta": "grep . · 파일 15개"
  },
+ "procstatus": {
+  "hints": [
+   "스레드 513개",
+   "CPU 하나에 묶임 (Cpus_allowed_list 0)"
+  ],
+  "rows": [
+   "프로세스 java · PID 7 · 부모 1",
+   "상태 S (sleeping)",
+   "스레드 513",
+   "상주 메모리 (VmRSS) · 최고 (VmHWM) 334.5 MiB · 342.5 MiB",
+   "익명 (힙·스택·malloc) · 파일 (jar·.so) · 공유 303.9 MiB · 30.5 MiB · 0 B",
+   "스왑 (VmSwap) 0 B",
+   "가상 메모리 (VmSize, 예약 포함) 10.4 GiB",
+   "쓸 수 있는 CPU (Cpus_allowed_list) 0 (1개)"
+  ]
+ },
  "samples": {
   "mem": [
    "컨테이너 안에서 찍었다면 호스트 메모리입니다"
@@ -727,6 +743,10 @@
    "CPU 쓰로틀링 100% (구간 121개 중 121개, 6.7초 멈춤)",
    "CPU 압력 some 13.01% (최근 10초 13.01% · 1분 3.27%)",
    "메모리 한도 없음 (memory.max max)"
+  ],
+  "procstatus": [
+   "스레드 513개",
+   "CPU 하나에 묶임 (Cpus_allowed_list 0)"
   ],
   "oom": [
    "java (PID 48282) 이 컨테이너(cgroup) 메모리 한도로 죽었습니다: RSS 283.9 MiB / 한도 256 MiB",

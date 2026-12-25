@@ -655,10 +655,21 @@ out.cgroup = {
 	meta: await page.locator("#cgroup-meta").innerText()
 };
 
+// /server-tools 프로세스 상세 탭: 스레드 500개 JVM 의 /proc/<pid>/status → 알림, 표
+step = "procstatus";
+await page.goto(`${base}/server-tools/?tab=procstatus`);
+await settle();
+await put("#procstatus-in", fs.readFileSync("procstatus-threads.txt", "utf8"));
+await settle();
+out.procstatus = {
+	hints: await page.locator(".procstatus-hint strong").allInnerTexts(),
+	rows: (await page.locator("#procstatus-table tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
+};
+
 // 진단 탭마다 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
 step = "samples";
 out.samples = {};
-for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "cgroup", "cgroup"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
+for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "tcpstat", "tcp"], ["server-tools", "sysctl", "sysctl"], ["server-tools", "cgroup", "cgroup"], ["server-tools", "procstatus", "procstatus"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
 	await page.goto(`${base}/${path}/?tab=${key}`);
 	await settle();
 	await page.locator(".sample-btn").first().click();

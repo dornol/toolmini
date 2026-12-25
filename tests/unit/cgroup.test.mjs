@@ -2,7 +2,7 @@
 import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { parseCgroup, isCgroup, summarize, cgroupHints, summaryRows, jvmDefaults, fmtBytes, pressures } from '../../src/lib/cgroup.ts';
+import { parseCgroup, isCgroup, summarize, cgroupHints, summaryRows, jvmDefaults, pressures } from '../../src/lib/cgroup.ts';
 import { detect } from '../../src/lib/detect.ts';
 
 const read = (f) => fs.readFileSync(new URL(`../fixtures/cgroup/${f}`, import.meta.url), 'utf8');
@@ -89,7 +89,7 @@ it('표: 항목과 값', () => {
 it('합성: Kubernetes 경로·한도 근처·memory.high·쓰로틀링 경고 문턱·fmtBytes', () => {
 	const k = (f, v) => `/sys/fs/cgroup/kubepods.slice/kubepods-burstable.slice/cri-containerd-abc.scope/${f}:${v}`;
 	const near = parseCgroup([k('memory.max', 1073741824), k('memory.current', 1020054732), k('memory.stat', 'inactive_file 0'), k('memory.stat', 'anon 900000000'), k('pids.max', 100), k('pids.current', 95), k('pids.events', 'max 0')].join('\n'));
-	assert.deepEqual(cgroupHints(near).map((h) => h.title), ['프로세스·스레드 95 / 100', '메모리 95% 사용 (973 MiB / 1 GiB)', 'JVM 기본값: 최대 힙 256 MiB']);
+	assert.deepEqual(cgroupHints(near).map((h) => h.title), ['프로세스·스레드 95 / 100', '메모리 95% 사용 (972.8 MiB / 1 GiB)', 'JVM 기본값: 최대 힙 256 MiB']);
 	assert.match(cgroupHints(near)[1].body, /working set/);
 	const hi = parseCgroup('memory.events:low 0\nmemory.events:high 12\nmemory.events:max 3\nmemory.events:oom 0\nmemory.events:oom_kill 0');
 	assert.deepEqual(cgroupHints(hi).map((h) => h.title), ['메모리 한도에 3번 닿음', 'memory.high 를 12번 넘음']);
@@ -99,7 +99,6 @@ it('합성: Kubernetes 경로·한도 근처·memory.high·쓰로틀링 경고 �
 	// 구간이 적거나 5% 아래는 말하지 않는다
 	assert.equal(cgroupHints(parseCgroup('cpu.stat:nr_periods 5\ncpu.stat:nr_throttled 5\ncpu.max:max 100000')).at(0).title, '눈에 띄는 한도 문제 없음');
 	assert.equal(cgroupHints(parseCgroup('cpu.stat:nr_periods 1000\ncpu.stat:nr_throttled 40\ncpu.max:max 100000'))[0].title, '눈에 띄는 한도 문제 없음');
-	assert.deepEqual([fmtBytes(0), fmtBytes(1023), fmtBytes(1536), fmtBytes(64 << 20), fmtBytes(1073741824 * 1.25)], ['0 B', '1023 B', '1.5 KiB', '64 MiB', '1.3 GiB']);
 });
 
 it('다른 붙여넣기는 cgroup 이 아니다 · 홈 감지는 컨테이너 한도 탭으로', () => {

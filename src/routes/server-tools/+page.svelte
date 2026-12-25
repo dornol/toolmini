@@ -18,6 +18,7 @@
 	import TcpStatTab from './TcpStatTab.svelte';
 	import SysctlTab from './SysctlTab.svelte';
 	import CgroupTab from './CgroupTab.svelte';
+	import ProcStatusTab from './ProcStatusTab.svelte';
 
 	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | Diag;
 	const TABS: [Tab, string][] = [
@@ -30,6 +31,7 @@
 		['limits', '한도 (ulimit)'],
 		['vmstat', 'CPU·I/O (vmstat)'],
 		['top', '프로세스 (top)'],
+		['procstatus', '프로세스 상세 (/proc/pid/status)'],
 		['iostat', '디스크 I/O (iostat)'],
 		['sockets', '소켓 (ss·netstat)'],
 		['tcpstat', 'TCP 통계 (netstat -s)'],
@@ -145,7 +147,7 @@
 	const lrName = $derived((lr.paths.split('/').filter(Boolean).at(-2) ?? 'myapp').replace(/[^\w.-]/g, '') || 'myapp');
 
 	// 붙여 넣기 진단 탭: 탭 이름 → 컴포넌트. 글은 탭마다 diag 에 두어 탭을 오가도 남고, 홈에서 넘겨받으면 거기에 넣고 탭을 연다
-	const DIAG = { mem: MemTab, disk: DiskTab, limits: LimitsTab, vmstat: VmstatTab, top: TopTab, iostat: IostatTab, sockets: SocketsTab, tcpstat: TcpStatTab, sysctl: SysctlTab, cgroup: CgroupTab, oom: OomTab, svc: SvcTab, lsof: LsofTab };
+	const DIAG = { mem: MemTab, disk: DiskTab, limits: LimitsTab, vmstat: VmstatTab, top: TopTab, procstatus: ProcStatusTab, iostat: IostatTab, sockets: SocketsTab, tcpstat: TcpStatTab, sysctl: SysctlTab, cgroup: CgroupTab, oom: OomTab, svc: SvcTab, lsof: LsofTab };
 	type Diag = keyof typeof DIAG;
 	const isDiag = (t: string | undefined): t is Diag => t != null && Object.hasOwn(DIAG, t);
 	const diag = $state(Object.fromEntries(Object.keys(DIAG).map((k) => [k, ''])) as Record<Diag, string>);
@@ -174,7 +176,7 @@
 </script>
 
 <h1 class="page-title">서버 작은 도구</h1>
-<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정. 서버에서 찍은 free·/proc/meminfo·df·ulimit·vmstat·top·iostat·ss(netstat)·netstat -s(nstat)·sysctl·cgroup(/sys/fs/cgroup)·OOM killer 로그·systemctl status·lsof 출력을 붙여 넣으면 메모리·디스크·한도·CPU·프로세스·디스크 I/O·소켓 문제, 죽은 프로세스와 멈춘 서비스의 이유, 파일 누수와 지웠는데 열린 파일을 짚습니다.</p>
+<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정. 서버에서 찍은 free·/proc/meminfo·df·ulimit·vmstat·top·/proc/&lt;pid&gt;/status·iostat·ss(netstat)·netstat -s(nstat)·sysctl·cgroup(/sys/fs/cgroup)·OOM killer 로그·systemctl status·lsof 출력을 붙여 넣으면 메모리·디스크·한도·CPU·프로세스·디스크 I/O·소켓 문제, 죽은 프로세스와 멈춘 서비스의 이유, 파일 누수와 지웠는데 열린 파일을 짚습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}

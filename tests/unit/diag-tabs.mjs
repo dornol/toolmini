@@ -11,6 +11,7 @@ import { parseIostat, iostatHints } from '../../src/lib/iostat.ts';
 import { parseSockets, socketHints, parseSsSummary, summaryHints } from '../../src/lib/sockets.ts';
 import { parseTcpStat, tcpStatHints, keyRows, diffTcpStat } from '../../src/lib/tcpstat.ts';
 import { parseSysctl, sysctlHints, keyRows as sysctlRows, fixConf } from '../../src/lib/sysctl.ts';
+import { parseProcStatus, procStatusHints, statusRows } from '../../src/lib/procstatus.ts';
 import { parseCgroup, cgroupHints, summaryRows } from '../../src/lib/cgroup.ts';
 import { parseOomKill, oomHints } from '../../src/lib/oomkill.ts';
 import { parseSystemctl, systemctlHints } from '../../src/lib/systemctl.ts';
@@ -46,6 +47,7 @@ export const TABS = {
 	},
 	tcpstat: { dir: 'netstat', hints: run(parseTcpStat, tcpStatHints, keyRows, (s) => tcpStatHints(diffTcpStat(s, s), true)) },
 	sysctl: { dir: 'sysctl', hints: run(parseSysctl, sysctlHints, sysctlRows, fixConf) },
+	procstatus: { dir: 'procstatus', hints: run(parseProcStatus, procStatusHints, statusRows) },
 	cgroup: { dir: 'cgroup', hints: run(parseCgroup, cgroupHints, summaryRows) },
 	oom: { dir: 'oomkill', hints: run(parseOomKill, oomHints) },
 	svc: { dir: 'systemctl', hints: run(parseSystemctl, systemctlHints) },

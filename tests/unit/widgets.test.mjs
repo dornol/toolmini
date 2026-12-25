@@ -19,6 +19,7 @@ import * as LS from '../../src/lib/lsof.ts';
 import * as TS from '../../src/lib/tcpstat.ts';
 import * as SC from '../../src/lib/sysctl.ts';
 import * as CG from '../../src/lib/cgroup.ts';
+import * as PST from '../../src/lib/procstatus.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
@@ -248,8 +249,16 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.cgroup.rows.includes('메모리 한도 (memory.max) 1 GiB'), `${b} ${o.cgroup.rows}`);
 			assert.match(o.cgroup.meta, /^grep \. · 파일 \d+개$/, b);
 		}
+		// /server-tools 프로세스 상세 (?tab=procstatus, 스레드 500개 JVM · CPU 하나): 알림이 procstatus.ts 와 같고 표에 스레드 수·CPU 0 (1개)
+		{
+			const p = PST.parseProcStatus(fs.readFileSync(new URL('../fixtures/procstatus/threads.status.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.procstatus.hints, PST.procStatusHints(p).map((x) => x.title), b);
+			assert.equal(o.procstatus.hints.at(-1), 'CPU 하나에 묶임 (Cpus_allowed_list 0)', b);
+			assert.ok(o.procstatus.rows.includes(`스레드 ${p.threads}`), `${b} ${o.procstatus.rows}`);
+			assert.ok(o.procstatus.rows.includes('쓸 수 있는 CPU (Cpus_allowed_list) 0 (1개)'), `${b} ${o.procstatus.rows}`);
+		}
 		// 진단 탭마다 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
-		assert.deepEqual(Object.keys(o.samples).sort(), ['cgroup', 'disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
+		assert.deepEqual(Object.keys(o.samples).sort(), ['cgroup', 'disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'procstatus', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);
 		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
 		assert.deepEqual(o.samples.oom, o.oom.hints, b);
 		assert.deepEqual(o.samples.svc, o.svc.hints, b);

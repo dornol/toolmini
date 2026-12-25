@@ -1,0 +1,3 @@
+answer tasks 513
+answer nproc 1
+answer pid 7

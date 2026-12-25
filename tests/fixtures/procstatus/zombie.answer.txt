@@ -1,0 +1,3 @@
+answer tasks 1
+answer nproc 12
+answer pid 9

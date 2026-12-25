@@ -10,6 +10,7 @@
  *  - cgroup v1 (memory.limit_in_bytes · cpu.cfs_quota_us) 은 읽지 않는다
  */
 import type { Hint } from './gclog';
+import { fmtBytes } from './linuxdisk';
 
 export type Cgroup = { source: 'grep' | 'cpu.stat' | 'memory.events' | 'memory.stat' | 'pressure'; files: Map<string, string | Map<string, string>> };
 
@@ -94,16 +95,6 @@ const key = (c: Cgroup, f: string, k: string) => {
 	return v instanceof Map ? num(v.get(k)) : undefined;
 };
 
-export function fmtBytes(n: number): string {
-	const u = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
-	let i = 0;
-	let x = n;
-	while (x >= 1024 && i < u.length - 1) {
-		x /= 1024;
-		i++;
-	}
-	return `${i ? (x >= 100 || Number.isInteger(x) ? Math.round(x) : x.toFixed(1)) : x} ${u[i]}`;
-}
 const fmt = (n: number) => n.toLocaleString('ko-KR');
 
 export type Summary = {

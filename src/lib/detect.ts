@@ -24,6 +24,7 @@ import { isLsof } from './lsof.js';
 import { isTcpStat } from './tcpstat.js';
 import { isSysctl } from './sysctl.js';
 import { isCgroup } from './cgroup.js';
+import { isProcStatus } from './procstatus.js';
 import { isNginxError } from './nginxerr.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
@@ -483,7 +484,8 @@ const RULES: Rule[] = [
 		if (ls >= 1 && !isLsof(t)) add({ slug: 'server-tools', score: 86, reason: `ls -l 출력 ${ls}줄 (권한 → 8진수·설명)` });
 		else if (/^[-dl]?[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(one) || /^0[0-7]{3}$/.test(one)) add({ slug: 'server-tools', score: 88, reason: '파일 권한 (8진수 ↔ rwx)' });
 		else if (/^\s*(sudo\s+)?chmod\s+(-\w+\s+)*([0-7]{3,4}|[ugoa]*[-+=][rwxXst]*)\s/m.test(t.slice(0, 2000))) add({ slug: 'server-tools', score: 85, reason: 'chmod 명령 (권한 풀이)' });
-		if (isMeminfo(t)) add({ slug: 'server-tools', target: 'mem', score: 92, reason: '/proc/meminfo (쓸 수 있는 메모리·캐시·스왑)', note: '메모리 탭' });
+		if (isProcStatus(t)) add({ slug: 'server-tools', target: 'procstatus', score: 93, reason: '/proc/<pid>/status (스레드 수·RSS 구성·스왑·좀비·CPU 묶임)', note: '프로세스 상세 탭' });
+		else if (isMeminfo(t)) add({ slug: 'server-tools', target: 'mem', score: 92, reason: '/proc/meminfo (쓸 수 있는 메모리·캐시·스왑)', note: '메모리 탭' });
 		else if (isFree(t)) add({ slug: 'server-tools', target: 'mem', score: 92, reason: 'free 출력 (available·buff/cache·스왑 풀이)', note: '메모리 탭' });
 		else if (isDf(t)) add({ slug: 'server-tools', target: 'disk', score: 92, reason: 'df 출력 (찬 디스크·inode 짚기)', note: '디스크 탭' });
 		else if (isLimits(t)) add({ slug: 'server-tools', target: 'limits', score: 92, reason: 'ulimit -a · /proc/<pid>/limits (열린 파일·스레드 한도)', note: '한도 탭' });

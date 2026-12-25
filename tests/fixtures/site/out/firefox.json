@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "46c14d178bedd04e"
+     "hash": "75f16acf50adfb70"
     }
    ]
   },
@@ -1902,72 +1902,76 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 19
+    "clicked": 20
    },
    "outputs": [
     {
      "step": "열기",
-     "hash": "22b0c1599aaeff74"
+     "hash": "23abf3b4b8077410"
     },
     {
      "step": "메모리 (free) · 예시",
-     "hash": "6d2d84e6306dfd83"
+     "hash": "df80ded7b44e5a82"
     },
     {
      "step": "디스크 (df) · 예시",
-     "hash": "0c276361ecb57cfb"
+     "hash": "a1da9fdfe259da21"
     },
     {
      "step": "한도 (ulimit) · 예시",
-     "hash": "d645d10f5c98d3c6"
+     "hash": "67728273d1920083"
     },
     {
      "step": "CPU·I/O (vmstat) · 예시",
-     "hash": "9f40ac87264191ef"
+     "hash": "6f7a5600a9ff1d83"
     },
     {
      "step": "프로세스 (top) · 예시",
-     "hash": "18e8280294df197c"
+     "hash": "725b5829ce5bc5cf"
+    },
+    {
+     "step": "프로세스 상세 (/proc/pid/status) · 예시",
+     "hash": "d1a53394b27c9357"
     },
     {
      "step": "디스크 I/O (iostat) · 예시",
-     "hash": "2441f922055c64fa"
+     "hash": "5a208fab33d809bd"
     },
     {
      "step": "소켓 (ss·netstat) · 예시",
-     "hash": "7eecf032130c849f"
+     "hash": "e8ffc3df3006ddde"
     },
     {
      "step": "TCP 통계 (netstat -s) · 예시",
-     "hash": "c838d15bde7a7584"
+     "hash": "db9be3fb9bd0a4bc"
     },
     {
      "step": "커널 설정 (sysctl) · 예시",
-     "hash": "19bfa7dcd8706c91"
+     "hash": "af8ac0da07151655"
     },
     {
      "step": "컨테이너 한도 (cgroup) · 예시",
-     "hash": "08bd4ad2c5197652"
+     "hash": "3ddd3887c782b762"
     },
     {
      "step": "OOM (dmesg) · 예시",
-     "hash": "f953464f505c80a3"
+     "hash": "bb037c2b45407041"
     },
     {
      "step": "서비스 상태 (systemctl) · 예시",
-     "hash": "cbea23db1010631d"
+     "hash": "71b7e3e217f70e56"
     },
     {
      "step": "열린 파일 (lsof) · 예시",
-     "hash": "fddf0566043aecc8"
+     "hash": "618b128228efd7ce"
     },
     {
      "step": "ls -l 권한",
-     "hash": "8adc9e06fbf05b39"
+     "hash": "8b8df795cb3fc0ef"
     },
     {
      "step": "chmod",
-     "hash": "efd8da3ca1355d82"
+     "hash": "243884d01413191b"
     }
    ]
   },
