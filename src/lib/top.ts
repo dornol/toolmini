@@ -67,13 +67,14 @@ function parseProcps(all: string[]): Top | null {
 	};
 	const ml = L.map((l) => /^(\w+) Mem :\s*([\d.]+) total,\s*([\d.]+) free,\s*([\d.]+) used,\s*([\d.]+) buff\/cache/.exec(l)).find(Boolean);
 	const sl = L.map((l) => /^(\w+) Swap:\s*([\d.]+) total,\s*([\d.]+) free,\s*([\d.]+) used\.\s*([\d.]+) avail Mem/.exec(l)).find(Boolean);
-	const u = ml ? UNIT[ml[1]] : 1;
+	const u = (ml && UNIT[ml[1]]) || 1;
 	const b = (x: string) => Math.round(+x * u);
 	const hi = L.findIndex((l) => /^\s*PID\s+USER\s/.test(l));
 	const cols = hi < 0 ? [] : L[hi].trim().split(/\s+/);
 	const at = (c: string) => cols.indexOf(c);
 	const procs: TopProc[] = [];
-	if (hi >= 0)
+	// 머리 줄이 잘려 S·%CPU 칸이 없으면 표는 읽지 않는다 (없는 칸을 읽으면 상태가 비어 알림이 죽는다)
+	if (hi >= 0 && at('S') >= 0 && at('%CPU') >= 0)
 		for (const l of L.slice(hi + 1)) {
 			const p = l.trim().split(/\s+/);
 			if (p.length < cols.length || !/^\d+$/.test(p[0])) continue;

@@ -101,3 +101,19 @@ it('RES 단위 (-e m·g 로 바꾼 것), 알아보기·홈 감지, 다른 글·�
 	parseTop('top - 07:03:16 up 1 day,  2:51,  0 user,  load average: 0.34, 2.79, 3.50\n' + 'Tasks: ' + '1 '.repeat(1e5));
 	assert.ok(performance.now() - t0 < 300);
 });
+
+it('머리 줄(PID USER …)이 잘려 S·%CPU 칸이 없으면 프로세스 표는 비우고 위쪽 요약은 그대로 (좀비가 있어도 알림이 죽지 않는다)', () => {
+	const t = read('ubuntu-24.04.txt');
+	const cut = t.replace(/^(\s*PID\s+USER\s+PR\s+NI)\s.*$/m, '$1');
+	assert.notEqual(cut, t);
+	const r = parseTop(cut);
+	assert.deepEqual(r.procs, []);
+	assert.deepEqual(r.tasks, parseTop(t).tasks);
+	assert.doesNotThrow(() => topHints({ ...r, tasks: { ...r.tasks, zombie: 1 } }));
+});
+
+it('Mem 줄의 단위를 모르면 바이트로 본다 (NaN 이 아니다)', () => {
+	const r = parseTop(read('ubuntu-24.04.txt').replace(/^MiB Mem :/m, 'XiB Mem :'));
+	assert.ok(Number.isFinite(r.mem.total), String(r.mem.total));
+});
+

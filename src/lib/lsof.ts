@@ -27,7 +27,8 @@ function fromLsof(text: string): Fd[] {
 	for (const raw of text.split(/\r?\n/)) {
 		if (/^COMMAND\s+PID\s/.test(raw)) {
 			cols = [...raw.matchAll(/\S+/g)].map((m) => ({ name: m[0], at: m.index!, end: m.index! + m[0].length }));
-			nameAt = cols.find((c) => c.name === 'NAME')!.at;
+			// 머리 줄이 잘려 NAME 칸이 없으면 이 표는 읽지 않는다
+			nameAt = cols.find((c) => c.name === 'NAME')?.at ?? -1;
 			continue;
 		}
 		if (nameAt < 0 || !raw.trim()) continue;

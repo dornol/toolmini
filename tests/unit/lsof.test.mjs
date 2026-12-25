@@ -140,3 +140,17 @@ it('큰 lsof (모든 프로세스 수만 줄) 도 줄 수에 비례: 3MB 가 1�
 	assert.equal(s[0].fds, 64 * 600);
 });
 
+it('lsof 머리 줄이 잘려 NAME 칸이 없으면 그 표는 읽지 않는다 (예외 없이 빈 결과)', () => {
+	const t = read('debian-12.lsof-nP.txt');
+	const head = t.split('\n')[0];
+	for (const n of [12, 20, head.indexOf('NAME')]) {
+		const l = parseLsof([head.slice(0, n), ...t.split('\n').slice(1)].join('\n'));
+		assert.equal(l.from, 'lsof');
+		assert.deepEqual(l.fds, []);
+		assert.deepEqual(summarize(l), []);
+	}
+	// 온전한 머리 줄이 뒤에 다시 나오면 거기부터 읽는다
+	const again = parseLsof([head.slice(0, 20), 'python3 1 root cwd DIR', t].join('\n'));
+	assert.equal(again.fds.length, parseLsof(t).fds.length);
+});
+
