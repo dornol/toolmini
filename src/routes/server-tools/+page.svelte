@@ -5,11 +5,10 @@
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { saveFile, hiddenNote } from '#lib/download.js';
 	import * as S from '#lib/servertools.js';
-	import * as LM from '#lib/linuxmem.js';
-	import * as LD from '#lib/linuxdisk.js';
-	import * as UL from '#lib/ulimit.js';
-	import * as VM from '#lib/vmstat.js';
-	import type { Hint } from '#lib/gclog.js';
+	import MemTab from './MemTab.svelte';
+	import DiskTab from './DiskTab.svelte';
+	import LimitsTab from './LimitsTab.svelte';
+	import VmstatTab from './VmstatTab.svelte';
 
 	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat';
 	const TABS: [Tab, string][] = [
@@ -127,48 +126,11 @@
 	const lrR = $derived(S.buildLogrotate(lr));
 	const lrName = $derived((lr.paths.split('/').filter(Boolean).at(-2) ?? 'myapp').replace(/[^\w.-]/g, '') || 'myapp');
 
-	// ── 메모리 (free · /proc/meminfo) ──
+	// 붙여 넣기 진단 탭의 글 (홈에서 넘겨받으면 여기에 넣고 탭을 연다)
 	let memText = $state('');
-	let memUnit = $state<LM.Unit | ''>('');
-	const memR = $derived.by(() => {
-		const t = memText.trim();
-		if (!t) return null;
-		const r = LM.isMeminfo(t) ? LM.parseMeminfo(t) : LM.isFree(t) ? LM.parseFree(t, memUnit || undefined) : null;
-		return r ? { r, hints: LM.memHints(r) } : null;
-	});
-	const gib = (n: number | null) => (n === null ? '–' : `${(n / 1024 ** 3).toLocaleString('ko-KR', { maximumFractionDigits: 2 })} GiB`);
-	const share = (n: number | null, t: number) => (n === null ? '' : `${((n / t) * 100).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}%`);
-	const MEM_ALERT = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' } as const;
-
-	// ── 디스크 (df) ──
 	let diskText = $state('');
-	const diskR = $derived.by(() => {
-		const d = diskText.trim() ? LD.parseDf(diskText) : null;
-		return d ? { d, hints: LD.dfHints(d) } : null;
-	});
-	const diskSize = (n: number, inodes: boolean) => (inodes ? n.toLocaleString('ko-KR') : LD.fmtBytes(n));
-
-	// ── 한도 (ulimit -a · -aH · /proc/<pid>/limits) ──
 	let limText = $state('');
-	let limHardText = $state('');
-	const limR = $derived.by(() => {
-		const a = limText.trim() ? UL.parseLimits(limText) : null;
-		if (!a) return null;
-		const h = a.source === 'ulimit' && limHardText.trim() ? UL.parseLimits(limHardText, true) : null;
-		const l = h ? UL.mergeHard(a, h) : a;
-		return { l, hints: UL.limitHints(l), keys: (Object.keys(UL.LABEL) as UL.LimitKey[]).filter((k) => k in l.soft || k in l.hard) };
-	});
-	const limVal = (k: UL.LimitKey, v: number | null | undefined) => (v === undefined ? '' : UL.SIZE_KEYS.has(k) ? UL.fmtSize(v) : v === null ? 'unlimited' : v.toLocaleString('ko-KR'));
-
-	// ── CPU·I/O (vmstat) ──
 	let vmText = $state('');
-	let vmCpus = $state<number | null>(null);
-	const vmR = $derived.by(() => {
-		const v = vmText.trim() ? VM.parseVmstat(vmText) : null;
-		return v ? { v, avg: VM.average(v), n: VM.samples(v).length, hints: VM.vmstatHints(v, vmCpus && vmCpus > 0 ? vmCpus : undefined) } : null;
-	});
-	const VM_SHOW = ['r', 'b', 'si', 'so', 'bi', 'bo', 'in', 'cs', 'us', 'sy', 'id', 'wa', 'st'];
-	const VM_LABEL: Record<string, string> = { r: 'CPU 대기·실행 (r)', b: 'I/O 대기 프로세스 (b)', si: '스왑 읽기 (si)', so: '스왑 쓰기 (so)', bi: '블록 읽기 (bi)', bo: '블록 쓰기 (bo)', in: '인터럽트 (in)', cs: '컨텍스트 전환 (cs)', us: 'user %', sy: 'system %', id: 'idle %', wa: 'I/O wait %', st: 'steal %' };
 
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
@@ -200,13 +162,6 @@
 		}
 	});
 </script>
-
-<!-- 메모리·디스크·한도 탭이 같이 쓰는 알림 상자 (cls: 위젯 시험이 고르는 이름) -->
-{#snippet hintBox(h: Hint, cls: string)}
-	<div role="note" class="alert {MEM_ALERT[h.level]} alert-soft text-sm {cls}">
-		<div class="text-left"><strong class="block">{h.title}</strong><span>{h.body}</span></div>
-	</div>
-{/snippet}
 
 <h1 class="page-title">서버 작은 도구</h1>
 <p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정, free·/proc/meminfo·df·ulimit 풀이.</p>
@@ -336,112 +291,13 @@
 sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			{#each lrR.notes as n (n)}<div class="alert alert-info alert-soft py-2 text-sm">{n}</div>{/each}
 		{:else if tab === 'mem'}
-			<p class="text-base-content/70 text-sm">
-				<code>free -m</code> (-h·-b·-k·-w·-t, busybox 도) 이나 <code>cat /proc/meminfo</code> 를 붙여 넣으면 실제로 쓸 수 있는 메모리(available)와 캐시·스왑을 풀어 봅니다.
-			</p>
-			<textarea id="mem-in" class="textarea h-32 w-full font-mono text-xs" bind:value={memText} spellcheck="false" placeholder={'               total        used        free      shared  buff/cache   available\nMem:            7933        1225        2584           2        4324        6708\nSwap:           1023         148         875'}></textarea>
-			{#if memText.trim() && !memR}<p class="text-base-content/70 text-sm">free 나 /proc/meminfo 출력이 아닙니다 (머리 줄 total used free … 과 Mem: 줄, 또는 MemTotal: … kB).</p>{/if}
-			{#if memR}
-				{const { r, hints } = $derived(memR)}
-				{#if r.guessedUnit}
-					<label class="flex items-center gap-2 text-sm" id="mem-unit-row">
-						<span>단위</span>
-						<select class="select select-sm w-auto" bind:value={memUnit} id="mem-unit">
-							<option value="">짐작: {r.guessedUnit === 'B' ? '바이트 (-b)' : r.guessedUnit === 'K' ? 'KiB (옵션 없음·-k)' : r.guessedUnit === 'M' ? 'MiB (-m)' : 'GiB (-g)'}</option>
-							<option value="B">바이트 (-b)</option>
-							<option value="K">KiB (옵션 없음·-k)</option>
-							<option value="M">MiB (-m)</option>
-							<option value="G">GiB (-g)</option>
-						</select>
-						<span class="text-base-content/70 text-xs">숫자에 단위 글자가 없어 total 크기로 짐작했습니다</span>
-					</label>
-				{/if}
-				<dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" id="mem-tiles">
-					<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">전체</dt><dd class="font-semibold">{gib(r.mem.total)}</dd></div>
-					<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">쓸 수 있음 (available)</dt><dd class="font-semibold">{gib(r.mem.available)} <span class="text-xs font-normal">{share(r.mem.available, r.mem.total)}</span></dd></div>
-					<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">used</dt><dd class="font-semibold">{gib(r.mem.used)}</dd></div>
-					<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">free (아무도 안 씀)</dt><dd class="font-semibold">{gib(r.mem.free)}</dd></div>
-					<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">buff/cache (비울 수 있음)</dt><dd class="font-semibold">{gib(r.mem.buffCache)}</dd></div>
-					{#if r.swap}<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">스왑 사용</dt><dd class="font-semibold">{gib(r.swap.used)} / {gib(r.swap.total)}</dd></div>{/if}
-				</dl>
-				<p class="text-base-content/70 text-xs">used 는 procps-ng 3.3.17 부터 total − available, 그 전(과 busybox)은 total − free − buff/cache 라 같은 기계라도 free 버전마다 다르게 보입니다.</p>
-				{#each hints as x (x.title)}{@render hintBox(x, 'mem-hint')}{/each}
-			{/if}
+			<MemTab bind:text={memText} />
 		{:else if tab === 'disk'}
-			<p class="text-base-content/70 text-sm"><code>df -h</code> (-hT·-i·-P·-B1·옵션 없음, busybox 도) 를 붙여 넣으면 찬 곳을 짚습니다. inode 는 <code>df -i</code>.</p>
-			<textarea id="disk-in" class="textarea h-32 w-full font-mono text-xs" bind:value={diskText} spellcheck="false" placeholder={'Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G   46G  1.5G  97% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm'}></textarea>
-			{#if diskText.trim() && !diskR}<p class="text-base-content/70 text-sm">df 출력이 아닙니다 (머리 줄 Filesystem … Mounted on 이 있어야).</p>{/if}
-			{#if diskR}
-				{const { d, hints } = $derived(diskR)}
-				{#each hints as x (x.title)}{@render hintBox(x, 'disk-hint')}{/each}
-				<div class="overflow-x-auto">
-					<table class="table-sm table" id="disk-table">
-						<thead><tr><th>마운트</th><th>장치</th>{#if d.rows.some((r) => r.type)}<th>종류</th>{/if}<th class="text-right">{d.kind === 'inodes' ? 'inode' : '크기'}</th><th class="text-right">사용</th><th class="text-right">남음</th><th class="w-40">사용률</th></tr></thead>
-						<tbody>
-							{#each d.rows as r, i (i)}
-								<tr class={{ 'opacity-50': LD.pseudo(r) }}>
-									<td class="font-mono text-xs">{r.mount}</td>
-									<td class="font-mono text-xs">{r.fs}</td>
-									{#if d.rows.some((x) => x.type)}<td class="text-xs">{r.type ?? ''}</td>{/if}
-									<td class="text-right tabular-nums">{diskSize(r.size, d.kind === 'inodes')}</td>
-									<td class="text-right tabular-nums">{diskSize(r.used, d.kind === 'inodes')}</td>
-									<td class="text-right tabular-nums">{diskSize(r.avail, d.kind === 'inodes')}</td>
-									<td>
-										{#if r.pct !== null}
-											<div class="flex items-center gap-2"><progress class={['progress w-24', r.pct >= 95 ? 'progress-error' : r.pct >= 90 ? 'progress-warning' : 'progress-success']} value={r.pct} max="100"></progress><span class="text-xs tabular-nums">{r.pct}%</span></div>
-										{/if}
-									</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-				<p class="text-base-content/70 text-xs">흐린 줄은 /proc·/sys 아래라 알림에서 뺐습니다. Use% 는 df 가 찍은 값 (Used / (Used + Avail), GNU 는 올림·busybox 는 반올림).</p>
-			{/if}
+			<DiskTab bind:text={diskText} />
 		{:else if tab === 'limits'}
-			<p class="text-base-content/70 text-sm">
-				<code>ulimit -a</code> (bash·dash·busybox·zsh) 나 서버 프로세스의 <code>cat /proc/&lt;pid&gt;/limits</code> 를 붙여 넣으면 Java 서버에 걸리는 한도를 짚습니다. 실행 중인 프로세스의 실제 한도는 /proc 쪽이 정확합니다 (셸 한도와 systemd·Docker 가 준 한도가 다를 수 있음).
-			</p>
-			<div class="grid gap-3 md:grid-cols-2">
-				<label class="flex flex-col gap-1 text-sm"><span>ulimit -a 또는 /proc/&lt;pid&gt;/limits</span><textarea id="lim-in" class="textarea h-40 w-full font-mono text-xs" bind:value={limText} spellcheck="false" placeholder={'open files                          (-n) 1024\nmax user processes                  (-u) 4096\n...'}></textarea></label>
-				<label class="flex flex-col gap-1 text-sm"><span>ulimit -aH (하드 한도, 있으면)</span><textarea id="lim-hard" class="textarea h-40 w-full font-mono text-xs" bind:value={limHardText} spellcheck="false" disabled={limR?.l.source === 'proc'}></textarea></label>
-			</div>
-			{#if limText.trim() && !limR}<p class="text-base-content/70 text-sm">ulimit -a 나 /proc/&lt;pid&gt;/limits 출력이 아닙니다.</p>{/if}
-			{#if limR}
-				{const { l, hints, keys } = $derived(limR)}
-				{#each hints as x (x.title)}{@render hintBox(x, 'lim-hint')}{/each}
-				<table class="table-sm table w-auto" id="lim-table">
-					<thead><tr><th>한도</th><th class="text-right">소프트</th><th class="text-right">하드</th></tr></thead>
-					<tbody>
-						{#each keys as k (k)}
-							<tr><td>{UL.LABEL[k]}</td><td class="text-right tabular-nums">{limVal(k, l.soft[k])}</td><td class="text-right tabular-nums">{limVal(k, l.hard[k])}</td></tr>
-						{/each}
-					</tbody>
-				</table>
-				<p class="text-base-content/70 text-xs">{l.source === 'proc' ? '/proc/<pid>/limits' : `ulimit (${l.shell ?? '셸 모름'})`} · 크기는 바이트로 바꿔 보입니다 (ulimit 의 blocks 는 bash 만 1024바이트, dash·busybox·zsh 는 512바이트).</p>
-			{/if}
+			<LimitsTab bind:text={limText} />
 		{:else if tab === 'vmstat'}
-			<p class="text-base-content/70 text-sm">
-				<code>vmstat 1 5</code> (-w · -t · -a · -S M 도) 를 붙여 넣으면 CPU 가 모자란지, 스왑·디스크를 기다리는지 짚습니다. 첫 줄은 부팅 뒤 평균이라 빼고 둘째 줄부터 평균합니다.
-			</p>
-			<div class="flex flex-wrap items-end gap-3">
-				<label class="flex grow flex-col gap-1 text-sm"><span>vmstat 출력</span><textarea id="vm-in" class="textarea h-40 w-full font-mono text-xs" bind:value={vmText} spellcheck="false" placeholder={'procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 3613628 674328 2783256    0    0    14    20    0    1  0  0 99  0  0'}></textarea></label>
-				<label class="flex flex-col gap-1 text-sm"><span>CPU 수 (nproc, 있으면)</span><input id="vm-cpus" type="number" min="1" class="input input-sm w-32" bind:value={vmCpus} /></label>
-			</div>
-			{#if vmText.trim() && !vmR}<p class="text-base-content/70 text-sm">vmstat 출력이 아닙니다 (머리 줄 「r b swpd free …」 이 있어야 합니다).</p>{/if}
-			{#if vmR}
-				{const { v, avg, n, hints } = $derived(vmR)}
-				{#each hints as x (x.title)}{@render hintBox(x, 'vm-hint')}{/each}
-				<table class="table-sm table w-auto" id="vm-table">
-					<thead><tr><th>칸</th><th class="text-right">평균</th><th class="text-right">최대</th></tr></thead>
-					<tbody>
-						{#each VM_SHOW as c (c)}
-							<tr><td>{VM_LABEL[c]}</td><td class="text-right tabular-nums">{avg[c].toLocaleString('ko-KR', { maximumFractionDigits: 1 })}</td><td class="text-right tabular-nums">{VM.peak(v, c).toLocaleString('ko-KR')}</td></tr>
-						{/each}
-					</tbody>
-				</table>
-				<p class="text-base-content/70 text-xs" id="vm-meta">{n}줄 평균{v.times.length ? ` · ${v.times[0]} ~ ${v.times[v.times.length - 1]}` : ''} · si·so·bi·bo 는 초당 (si·so 는 KiB, bi·bo 는 블록) · CPU 는 %</p>
-			{/if}
+			<VmstatTab bind:text={vmText} />
 		{/if}
 	</div>
 </section>

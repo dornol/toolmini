@@ -1,5 +1,6 @@
 <script lang="ts">
 	import BigText from '#lib/BigText.svelte';
+	import HintBox from '#lib/HintBox.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
@@ -133,7 +134,6 @@
 	const fmtMs = (ms: number) => (ms >= 1000 ? `${fmt(ms / 1000, 2)}s` : ms >= 1 ? `${fmt(ms, 1)}ms` : `${fmt(ms, 3)}ms`);
 	const fmtDur = (s: number) => (s >= 3600 ? `${fmt(s / 3600, 1)}시간` : s >= 60 ? `${fmt(s / 60, 1)}분` : `${fmt(s, 2)}초`);
 	const fmtT = (t: number) => (t < 60 ? `${fmt(t, 3)}s` : t < 3600 ? `${Math.floor(t / 60)}m ${fmt(t % 60, 1)}s` : `${Math.floor(t / 3600)}h ${Math.floor((t % 3600) / 60)}m`);
-	const ALERT: Record<G.Hint['level'], string> = { error: 'alert-error', warning: 'alert-warning', info: 'alert-info' };
 	const KIND_LABEL: Record<G.PauseKind, string> = { young: 'Young', mixed: 'Mixed', full: 'Full', remark: 'Remark', other: '기타' };
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
@@ -143,15 +143,6 @@
 </script>
 
 <!-- GC 로그·jstat·heap_info 가 같이 쓰는 알림 상자 (cls: 위젯 시험이 고르는 이름) -->
-{#snippet hintBox(h: G.Hint, cls: string)}
-	<div role="note" class="alert {ALERT[h.level]} alert-soft text-sm {cls}">
-		<div class="text-left">
-			<strong class="block">{h.title}</strong>
-			<span>{h.body}</span>
-		</div>
-	</div>
-{/snippet}
-
 <h1 class="page-title">GC 로그 분석</h1>
 <p class="page-lead">
 	Java GC 로그로 멈춤 시간·힙 사용량을 그래프로 보고 Full GC·메모리 누수·큰 객체·할당 대기 같은 문제를 짚습니다. JDK 9+ (<code>-Xlog:gc*</code>)와 JDK 8 (<code>-XX:+PrintGCDetails</code>), G1·Parallel·Serial·CMS·ZGC·Shenandoah 를
@@ -209,7 +200,7 @@
 				{#if sum.oldAfterFull.length}<div class="stat-tile"><dt>Full GC 직후 Old (마지막)</dt><dd>{fmt(sum.oldAfterFull[sum.oldAfterFull.length - 1], 1)}%</dd></div>{/if}
 			</dl>
 			{#each sum.hints as h (h.title)}
-				{@render hintBox(h, 'jstat-hint')}
+				<HintBox hint={h} class="jstat-hint" />
 			{/each}
 			{#if !sum.hints.some((h) => h.level !== 'info')}<div role="note" class="alert alert-success alert-soft text-sm jstat-hint">눈에 띄는 문제가 없습니다.</div>{/if}
 			{#if jstatOld.length}
@@ -243,7 +234,7 @@
 				</table>
 			{/if}
 			{#each hints as x (x.title)}
-				{@render hintBox(x, 'heap-hint')}
+				<HintBox hint={x} class="heap-hint" />
 			{/each}
 		</div>
 	</section>
@@ -255,7 +246,7 @@
 			<p class="text-base-content/70 text-sm" id="nmt-meta">
 				전체 committed {mib(n.total.committed)} · 예약 {mib(n.total.reserved)}{n.threads !== null ? ` · 스레드 ${n.threads}개` : ''}{n.classes !== null ? ` · 클래스 ${n.classes.toLocaleString('ko-KR')}개` : ''}{n.scale === 'MB' ? ' · scale=MB 라 1MB 아래 범주는 빠짐' : ''}
 			</p>
-			{#each hints as x (x.title)}{@render hintBox(x, 'nmt-hint')}{/each}
+			{#each hints as x (x.title)}<HintBox hint={x} class="nmt-hint" />{/each}
 			<table class="table-sm table w-auto" id="nmt-table">
 				<thead><tr><th>범주</th><th class="text-right">committed</th><th class="text-right">reserved</th><th class="w-40">전체 committed 중</th></tr></thead>
 				<tbody>
@@ -297,7 +288,7 @@
 				{#if log.metaspaceMaxMB}<div class="stat-tile"><dt>Metaspace 최대</dt><dd>{fmt(log.metaspaceMaxMB, 1)}MB</dd></div>{/if}
 			</dl>
 			{#each ok.hints as h (h.title)}
-				{@render hintBox(h, '')}
+				<HintBox hint={h} />
 			{:else}
 				<div role="note" class="alert alert-success alert-soft text-sm">눈에 띄는 문제가 없습니다.</div>
 			{/each}
