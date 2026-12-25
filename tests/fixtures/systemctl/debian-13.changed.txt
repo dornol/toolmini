@@ -1,0 +1,13 @@
+Warning: The unit file, source configuration file or drop-ins of changed.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+● changed.service - Demo app (edited, no daemon-reload)
+     Loaded: loaded (/etc/systemd/system/changed.service; static)
+     Active: active (running) since Fri 2026-12-25 08:46:20 UTC; 6s ago
+ Invocation: 7ec287c73bf247fe990a8b87a67d7c33
+   Main PID: 170 (sleep)
+      Tasks: 1 (limit: 9563)
+     Memory: 180K (peak: 1.7M)
+        CPU: 2ms
+     CGroup: /system.slice/changed.service
+             └─170 /bin/sleep 100000
+
+Dec 25 08:46:20 00ebdd791b16 systemd[1]: Started changed.service - Demo app (edited, no daemon-reload).

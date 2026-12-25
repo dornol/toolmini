@@ -13,6 +13,7 @@ import * as TP from '../../src/lib/top.ts';
 import * as IO from '../../src/lib/iostat.ts';
 import * as SOC from '../../src/lib/sockets.ts';
 import * as OOM from '../../src/lib/oomkill.ts';
+import * as SVC from '../../src/lib/systemctl.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -174,6 +175,16 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.equal(o.oom.tasks.length, 1, b);
 			assert.match(o.oom.tasks[0], new RegExp(`^${e.victim.pid} java [\\d.,]+ MiB 0$`), b);
 			assert.match(o.oom.meta, /^Fri Dec 25 [\d:]+ 2026 · CONSTRAINT_MEMCG · 페이지 4KiB/, b);
+		}
+		// /server-tools 서비스 상태 (Ubuntu 24.04, ok·crash 를 한 번에): 알림은 systemctl.ts 와 같고, 표는 두 줄에 실패한 crash 만 붉게
+		{
+			const st = SVC.parseSystemctl(fs.readFileSync(new URL('../fixtures/systemctl/ubuntu-24.04.many.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.svc.hints, SVC.systemctlHints(st).map((x) => x.title), b);
+			assert.equal(o.svc.hints.length, 2, b);
+			assert.equal(o.svc.rows.length, 2, b);
+			assert.match(o.svc.rows[0], new RegExp(`^ok\\.service Demo app \\(runs\\) active \\(running\\) ${st.units[0].mainPid} 돎 \\(sleep\\) static$`), b);
+			assert.match(o.svc.rows[1], new RegExp(`^crash\\.service .* failed · exit-code ${st.units[1].mainPid} exited, status=3 static$`), b);
+			assert.equal(o.svc.failed, 1, b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

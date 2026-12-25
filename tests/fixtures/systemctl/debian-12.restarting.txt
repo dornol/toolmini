@@ -1,0 +1,6 @@
+● restarting.service - Demo app (waits to restart)
+     Loaded: loaded (/etc/systemd/system/restarting.service; static)
+     Active: activating (auto-restart) (Result: exit-code) since Fri 2026-12-25 08:46:12 UTC; 6s ago
+    Process: 107 ExecStart=/bin/sh -c exit 1 (code=exited, status=1/FAILURE)
+   Main PID: 107 (code=exited, status=1/FAILURE)
+        CPU: 571us

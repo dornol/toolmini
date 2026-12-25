@@ -1,0 +1,12 @@
+● disabled.service - Demo app (not enabled)
+     Loaded: loaded (/etc/systemd/system/disabled.service; disabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-25 08:46:20 UTC; 6s ago
+ Invocation: a40c3d3acdf44e38a4db3266f0f572eb
+   Main PID: 165 (sleep)
+      Tasks: 1 (limit: 9563)
+     Memory: 172K (peak: 1.7M)
+        CPU: 2ms
+     CGroup: /system.slice/disabled.service
+             └─165 /bin/sleep 100000
+
+Dec 25 08:46:20 00ebdd791b16 systemd[1]: Started disabled.service - Demo app (not enabled).

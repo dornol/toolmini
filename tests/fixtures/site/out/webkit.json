@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "014728131cf2257f"
+     "hash": "cc61b4f927334fd4"
     }
    ]
   },
@@ -2414,7 +2414,7 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 11
+    "clicked": 13
    },
    "mobile": {
     "over": 0,
@@ -2427,15 +2427,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "44450ed9e818ecf7"
+     "hash": "fa1d73d5cf33cc5d"
     },
     {
      "step": "ls -l 권한",
-     "hash": "f213a180c79182dc"
+     "hash": "b044894945dbb765"
     },
     {
      "step": "chmod",
-     "hash": "f94a9e8d23c9f65e"
+     "hash": "009cee87b348a3bd"
     }
    ]
   },

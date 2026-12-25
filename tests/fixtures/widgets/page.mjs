@@ -568,6 +568,19 @@ out.oom = {
 	tasks: (await page.locator("#oom-tasks tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	meta: await page.locator("#oom-meta").innerText().catch(() => null)
 };
+// /server-tools 서비스 상태 탭: systemctl status 둘 → 알림, 유닛 표
+step = "svc";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "서비스 상태 (systemctl)" }).click();
+await settle();
+await put("#svc-in", fs.readFileSync("svc-many.txt", "utf8"));
+await settle();
+out.svc = {
+	hints: await page.locator(".svc-hint strong").allInnerTexts(),
+	rows: (await page.locator("#svc-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	failed: await page.locator("#svc-table tbody tr.text-error").count()
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

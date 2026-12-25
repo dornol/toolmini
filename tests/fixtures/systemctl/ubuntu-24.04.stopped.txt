@@ -1,0 +1,8 @@
+○ stopped.service - Demo app (stopped)
+     Loaded: loaded (/etc/systemd/system/stopped.service; static)
+     Active: inactive (dead)
+
+Dec 25 08:46:28 0eae1d59690e systemd[1]: Started stopped.service - Demo app (stopped).
+Dec 25 08:46:33 0eae1d59690e systemd[1]: Stopping stopped.service - Demo app (stopped)...
+Dec 25 08:46:33 0eae1d59690e systemd[1]: stopped.service: Deactivated successfully.
+Dec 25 08:46:33 0eae1d59690e systemd[1]: Stopped stopped.service - Demo app (stopped).

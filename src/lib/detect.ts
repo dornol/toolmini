@@ -18,6 +18,7 @@ import { isTop } from './top.js';
 import { isIostat } from './iostat.js';
 import { isSockets, isSsSummary } from './sockets.js';
 import { isOomKill } from './oomkill.js';
+import { isSystemctlStatus } from './systemctl.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -482,6 +483,7 @@ const RULES: Rule[] = [
 		else if (isIostat(t)) add({ slug: 'server-tools', target: 'iostat', score: 92, reason: 'iostat -x 출력 (장치별 응답 시간·처리량·%util)', note: '디스크 I/O 탭' });
 		else if (isSockets(t) || isSsSummary(t)) add({ slug: 'server-tools', target: 'sockets', score: 92, reason: 'ss·netstat·/proc/net/tcp 출력 (CLOSE_WAIT·TIME_WAIT·accept 대기)', note: '소켓 탭' });
 		else if (isOomKill(t)) add({ slug: 'server-tools', target: 'oom', score: 94, reason: '커널 OOM killer 로그 (누가 죽었고 한도가 얼마였나)', note: 'OOM 탭' });
+		else if (isSystemctlStatus(t)) add({ slug: 'server-tools', target: 'svc', score: 94, reason: 'systemctl status 출력 (서비스가 왜 멈췄나)', note: '서비스 상태 탭' });
 		if (/^\[Unit\]\s*$/m.test(t) && /^\[(Service|Install|Timer|Socket)\]\s*$/m.test(t)) add({ slug: 'server-tools', target: 'systemd', score: 55, reason: 'systemd 유닛 (새 서비스 유닛 만들기 도구)', note: 'systemd 탭' });
 		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 200);
 		if (ne.length >= 3 && ne.filter((l) => /^!?[\w.*?/[\]{}~$@\\-]+\/?$/.test(l)).length >= ne.length * 0.9 && ne.filter((l) => /[*]|\/$|^!|^\./.test(l)).length >= Math.max(2, ne.length * 0.4) && !ne.every((l) => /^[\w.-]+$/.test(l)))

@@ -1,0 +1,8 @@
+Result=timeout
+NRestarts=0
+ExecMainCode=2
+ExecMainStatus=15
+MemoryMax=infinity
+ActiveState=failed
+SubState=failed
+UnitFileState=static

@@ -1,0 +1,11 @@
+● enabled.service - Demo app (enabled)
+     Loaded: loaded (/etc/systemd/system/enabled.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-25 08:46:12 UTC; 6s ago
+   Main PID: 120 (sleep)
+      Tasks: 1 (limit: 9563)
+     Memory: 160.0K
+        CPU: 487us
+     CGroup: /system.slice/enabled.service
+             └─120 /bin/sleep 100000
+
+Dec 25 08:46:12 3e937eeda682 systemd[1]: Started enabled.service - Demo app (enabled).

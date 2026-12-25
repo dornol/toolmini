@@ -1,0 +1,11 @@
+× timeout.service - Demo app (never notifies)
+     Loaded: loaded (/etc/systemd/system/timeout.service; static)
+     Active: failed (Result: timeout) since Fri 2026-12-25 08:46:14 UTC; 4s ago
+    Process: 129 ExecStart=/bin/sleep 100000 (code=killed, signal=TERM)
+   Main PID: 129 (code=killed, signal=TERM)
+        CPU: 924us
+
+Dec 25 08:46:12 3e937eeda682 systemd[1]: Starting timeout.service - Demo app (never notifies)...
+Dec 25 08:46:14 3e937eeda682 systemd[1]: timeout.service: start operation timed out. Terminating.
+Dec 25 08:46:14 3e937eeda682 systemd[1]: timeout.service: Failed with result 'timeout'.
+Dec 25 08:46:14 3e937eeda682 systemd[1]: Failed to start timeout.service - Demo app (never notifies).

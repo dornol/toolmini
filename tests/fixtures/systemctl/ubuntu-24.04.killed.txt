@@ -1,0 +1,11 @@
+× killed.service - Demo app (SIGKILL)
+     Loaded: loaded (/etc/systemd/system/killed.service; static)
+     Active: failed (Result: signal) since Fri 2026-12-25 08:46:33 UTC; 1s ago
+   Duration: 5.067s
+    Process: 163 ExecStart=/bin/sleep 100000 (code=killed, signal=KILL)
+   Main PID: 163 (code=killed, signal=KILL)
+        CPU: 2ms
+
+Dec 25 08:46:28 0eae1d59690e systemd[1]: Started killed.service - Demo app (SIGKILL).
+Dec 25 08:46:33 0eae1d59690e systemd[1]: killed.service: Main process exited, code=killed, status=9/KILL
+Dec 25 08:46:33 0eae1d59690e systemd[1]: killed.service: Failed with result 'signal'.

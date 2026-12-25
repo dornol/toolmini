@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg3OTM5LCJleHAiOjE3OTgxOTE1Mzl9.i9NV0g3jKIMlwYwwLuwORtO-2uBh6N5VK9qadriZUCtiV77tbVXMysj18hvlohqkzKegQ-rtLpTX1kX1wsZuDA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg4OTQwLCJleHAiOjE3OTgxOTI1NDB9.SvMwk_ctejmHdusmDEXtZ1dDOqD-f7Vp2JDCu0TyPSnVLu5YQBgxMIaNpayPvlTW15P_N8xo6WIWWb-eTr0qBw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg3OTQyLCJleHAiOjE3OTgxOTE1NDJ9.6EtVBM8-HZat9TwIQMKnUlY2qGcfqFPcI8_R63B9gYmDhpEXOlixNOhb1eROulk_juYvdHgcYAMe6v5l63DSDg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg4OTQ0LCJleHAiOjE3OTgxOTI1NDR9.jlw1J1uaU-fBNez74bvm_kmbhw2AG3uDZsDiPJQoLYPPbT-T7UOW7Z9NYAwlI3bpogF8okR29cPg3F2uzAxDDw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKB34WJjd+Fi\nYwAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKB8jLiZfIy4\nmQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -504,6 +504,17 @@
    "48282 java 283.9 MiB 0"
   ],
   "meta": "Fri Dec 25 08:30:29 2026 · CONSTRAINT_MEMCG · 페이지 4KiB (죽은 프로세스의 RSS 로 셈)"
+ },
+ "svc": {
+  "hints": [
+   "crash.service: 프로그램이 status=3 로 끝나 실패했습니다",
+   "crash.service: 너무 자주 다시 시작해 systemd 가 멈췄습니다 (start limit)"
+  ],
+  "rows": [
+   "ok.service Demo app (runs) active (running) 145 돎 (sleep) static",
+   "crash.service Demo app (exits 3, start limit) failed · exit-code 183 exited, status=3 static"
+  ],
+  "failed": 1
  },
  "iostat": {
   "hints": [

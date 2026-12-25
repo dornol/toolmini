@@ -1,0 +1,13 @@
+× nouser.service - Demo app (missing user)
+     Loaded: loaded (/etc/systemd/system/nouser.service; static)
+     Active: failed (Result: exit-code) since Fri 2026-12-25 08:46:36 UTC; 6s ago
+   Duration: 1ms
+    Process: 89 ExecStart=/bin/sleep 100000 (code=exited, status=217/USER)
+   Main PID: 89 (code=exited, status=217/USER)
+        CPU: 789us
+
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: Started Demo app (missing user).
+Dec 25 08:46:36 0e5abf232d00 systemd[89]: nouser.service: Failed to determine user credentials: No such process
+Dec 25 08:46:36 0e5abf232d00 systemd[89]: nouser.service: Failed at step USER spawning /bin/sleep: No such process
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: nouser.service: Main process exited, code=exited, status=217/USER
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: nouser.service: Failed with result 'exit-code'.

@@ -1,0 +1,12 @@
+× oom.service - Demo app (memory limit)
+     Loaded: loaded (/etc/systemd/system/oom.service; static)
+     Active: failed (Result: oom-kill) since Fri 2026-12-25 08:46:36 UTC; 6s ago
+   Duration: 7ms
+    Process: 83 ExecStart=/bin/sh -c tail /dev/zero (code=killed, signal=KILL)
+   Main PID: 83 (code=killed, signal=KILL)
+        CPU: 6ms
+
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: Started Demo app (memory limit).
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: oom.service: A process of this unit has been killed by the OOM killer.
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: oom.service: Main process exited, code=killed, status=9/KILL
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: oom.service: Failed with result 'oom-kill'.

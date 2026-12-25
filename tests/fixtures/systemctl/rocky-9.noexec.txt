@@ -1,0 +1,13 @@
+× noexec.service - Demo app (missing binary)
+     Loaded: loaded (/etc/systemd/system/noexec.service; static)
+     Active: failed (Result: exit-code) since Fri 2026-12-25 08:46:36 UTC; 6s ago
+   Duration: 676us
+    Process: 87 ExecStart=/opt/demo/bin/missing-app (code=exited, status=203/EXEC)
+   Main PID: 87 (code=exited, status=203/EXEC)
+        CPU: 467us
+
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: Started Demo app (missing binary).
+Dec 25 08:46:36 0e5abf232d00 systemd[87]: noexec.service: Failed to locate executable /opt/demo/bin/missing-app: No such file or directory
+Dec 25 08:46:36 0e5abf232d00 systemd[87]: noexec.service: Failed at step EXEC spawning /opt/demo/bin/missing-app: No such file or directory
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: noexec.service: Main process exited, code=exited, status=203/EXEC
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: noexec.service: Failed with result 'exit-code'.

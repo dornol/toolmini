@@ -1,0 +1,12 @@
+× crash.service - Demo app (exits 3, start limit)
+     Loaded: loaded (/etc/systemd/system/crash.service; static)
+     Active: failed (Result: exit-code) since Fri 2026-12-25 08:46:22 UTC; 4s ago
+   Duration: 16ms
+ Invocation: b8947dda51534435b7af3e8e72ec997e
+    Process: 180 ExecStart=/bin/sh -c echo starting; echo fatal: config missing >&2; exit 3 (code=exited, status=3)
+   Main PID: 180 (code=exited, status=3)
+
+Dec 25 08:46:22 00ebdd791b16 systemd[1]: crash.service: Scheduled restart job, restart counter is at 5.
+Dec 25 08:46:22 00ebdd791b16 systemd[1]: crash.service: Start request repeated too quickly.
+Dec 25 08:46:22 00ebdd791b16 systemd[1]: crash.service: Failed with result 'exit-code'.
+Dec 25 08:46:22 00ebdd791b16 systemd[1]: Failed to start crash.service - Demo app (exits 3, start limit).

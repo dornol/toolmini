@@ -1,0 +1,16 @@
+× term143.service - Demo app (exits 143 on SIGTERM like the JVM)
+     Loaded: loaded (/etc/systemd/system/term143.service; static)
+     Active: failed (Result: exit-code) since Fri 2026-12-25 08:46:25 UTC; 1s ago
+   Duration: 5.073s
+ Invocation: 2ff45b45c3b44f109702023b3c98ba21
+    Process: 167 ExecStart=/bin/sh -c trap "exit 143" TERM; while sleep 1; do :; done (code=exited, status=143)
+   Main PID: 167 (code=exited, status=143)
+   Mem peak: 1.7M
+        CPU: 16ms
+
+Dec 25 08:46:20 00ebdd791b16 systemd[1]: Started term143.service - Demo app (exits 143 on SIGTERM like the JVM).
+Dec 25 08:46:25 00ebdd791b16 systemd[1]: Stopping term143.service - Demo app (exits 143 on SIGTERM like the JVM)...
+Dec 25 08:46:25 00ebdd791b16 sh[167]: Terminated
+Dec 25 08:46:25 00ebdd791b16 systemd[1]: term143.service: Main process exited, code=exited, status=143/n/a
+Dec 25 08:46:25 00ebdd791b16 systemd[1]: term143.service: Failed with result 'exit-code'.
+Dec 25 08:46:25 00ebdd791b16 systemd[1]: Stopped term143.service - Demo app (exits 143 on SIGTERM like the JVM).

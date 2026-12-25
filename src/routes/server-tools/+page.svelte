@@ -13,8 +13,9 @@
 	import IostatTab from './IostatTab.svelte';
 	import SocketsTab from './SocketsTab.svelte';
 	import OomTab from './OomTab.svelte';
+	import SvcTab from './SvcTab.svelte';
 
-	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top' | 'iostat' | 'sockets' | 'oom';
+	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top' | 'iostat' | 'sockets' | 'oom' | 'svc';
 	const TABS: [Tab, string][] = [
 		['chmod', 'chmod 권한'],
 		['gitignore', '.gitignore'],
@@ -27,7 +28,8 @@
 		['top', '프로세스 (top)'],
 		['iostat', '디스크 I/O (iostat)'],
 		['sockets', '소켓 (ss·netstat)'],
-		['oom', 'OOM (dmesg)']
+		['oom', 'OOM (dmesg)'],
+		['svc', '서비스 상태 (systemctl)']
 	];
 	let tab = $state<Tab>('chmod');
 	function setTab(t: Tab) {
@@ -143,6 +145,7 @@
 	let ioText = $state('');
 	let sockText = $state('');
 	let oomText = $state('');
+	let svcText = $state('');
 
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
@@ -173,6 +176,9 @@
 		} else if (h.target === 'oom') {
 			oomText = h.text;
 			setTab('oom');
+		} else if (h.target === 'svc') {
+			svcText = h.text;
+			setTab('svc');
 		} else if (h.target === 'systemd' || /^\[(Unit|Service|Install)\]/m.test(t)) setTab('systemd');
 		else if (h.target === 'gitignore') {
 			giMine = t;
@@ -188,7 +194,7 @@
 </script>
 
 <h1 class="page-title">서버 작은 도구</h1>
-<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정. 서버에서 찍은 free·/proc/meminfo·df·ulimit·vmstat·top·iostat·ss(netstat) 출력을 붙여 넣으면 메모리·디스크·한도·CPU·프로세스·디스크 I/O·소켓 문제를 짚습니다.</p>
+<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정. 서버에서 찍은 free·/proc/meminfo·df·ulimit·vmstat·top·iostat·ss(netstat)·OOM killer 로그·systemctl status 출력을 붙여 넣으면 메모리·디스크·한도·CPU·프로세스·디스크 I/O·소켓 문제, 죽은 프로세스와 멈춘 서비스의 이유를 짚습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
@@ -330,6 +336,8 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			<SocketsTab bind:text={sockText} />
 		{:else if tab === 'oom'}
 			<OomTab bind:text={oomText} />
+		{:else if tab === 'svc'}
+			<SvcTab bind:text={svcText} />
 		{/if}
 	</div>
 </section>

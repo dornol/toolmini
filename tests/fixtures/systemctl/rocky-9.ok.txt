@@ -1,0 +1,11 @@
+● ok.service - Demo app (runs)
+     Loaded: loaded (/etc/systemd/system/ok.service; static)
+     Active: active (running) since Fri 2026-12-25 08:46:36 UTC; 6s ago
+   Main PID: 77 (sleep)
+      Tasks: 1 (limit: 51005)
+     Memory: 276.0K (peak: 464.0K)
+        CPU: 854us
+     CGroup: /system.slice/ok.service
+             └─77 /usr/bin/coreutils --coreutils-prog-shebang=sleep /bin/sleep 100000
+
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: Started Demo app (runs).

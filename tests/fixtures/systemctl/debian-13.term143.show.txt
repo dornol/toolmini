@@ -1,0 +1,8 @@
+Result=exit-code
+NRestarts=0
+ExecMainCode=1
+ExecMainStatus=143
+MemoryMax=infinity
+ActiveState=failed
+SubState=failed
+UnitFileState=static

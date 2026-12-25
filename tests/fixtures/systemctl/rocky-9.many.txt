@@ -1,0 +1,23 @@
+● ok.service - Demo app (runs)
+     Loaded: loaded (/etc/systemd/system/ok.service; static)
+     Active: active (running) since Fri 2026-12-25 08:46:36 UTC; 6s ago
+   Main PID: 77 (sleep)
+      Tasks: 1 (limit: 51005)
+     Memory: 276.0K (peak: 464.0K)
+        CPU: 854us
+     CGroup: /system.slice/ok.service
+             └─77 /usr/bin/coreutils --coreutils-prog-shebang=sleep /bin/sleep 100000
+
+Dec 25 08:46:36 0e5abf232d00 systemd[1]: Started Demo app (runs).
+
+× crash.service - Demo app (exits 3, start limit)
+     Loaded: loaded (/etc/systemd/system/crash.service; static)
+     Active: failed (Result: exit-code) since Fri 2026-12-25 08:46:37 UTC; 5s ago
+   Duration: 1ms
+    Process: 106 ExecStart=/bin/sh -c echo starting; echo fatal: config missing >&2; exit 3 (code=exited, status=3)
+   Main PID: 106 (code=exited, status=3)
+        CPU: 1ms
+
+Dec 25 08:46:37 0e5abf232d00 systemd[1]: crash.service: Start request repeated too quickly.
+Dec 25 08:46:37 0e5abf232d00 systemd[1]: crash.service: Failed with result 'exit-code'.
+Dec 25 08:46:37 0e5abf232d00 systemd[1]: Failed to start Demo app (exits 3, start limit).
