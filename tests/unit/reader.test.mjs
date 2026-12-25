@@ -131,7 +131,7 @@ async function launch(tries = 2) {
 				proc.kill('SIGKILL');
 				await new Promise((r) => proc.once('exit', r));
 			}
-			fs.rmSync(dir, { recursive: true, force: true });
+			fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
 			if (n >= tries) throw new Error(`${e.message} (${n}번 시도, stderr 끝: ${buf.slice(-300).trim() || '없음'})`);
 		}
 	}
@@ -171,7 +171,8 @@ async function chrome() {
 			ws.close();
 			proc.kill();
 			await new Promise((r) => proc.once('exit', r));
-			fs.rmSync(dir, { recursive: true, force: true });
+			// Chrome 이 끝난 뒤에도 보조 프로세스(crashpad 등)가 프로필에 잠깐 더 써서 ENOTEMPTY 가 났다 (전체 시험 부하에서 드물게): 다시 시도
+			fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
 		}
 	};
 }
@@ -191,7 +192,7 @@ async function until(c, expr, ok) {
 async function openBook(c, url, bytes, marker) {
 	await c.send('Page.navigate', { url });
 	// 새 문서인지도 본다: nocsp.html → 실제 페이지로 갈 때 앞 문서도 #pick·foliate-view 가 있어, 새 문서가 자리 잡기 전에 확인하면
-	// 책을 앞 문서에 넘기고 그 글을 읽어 버린다 (전체 시험 부하에서 드물게 2~3초 만에 실패하던 곳으로 의심)
+	// 책을 앞 문서에 넘기고 그 글을 읽어 버릴 수 있다 (드물던 실패의 실제 원인은 이것이 아니라 close() 의 ENOTEMPTY 였다)
 	const ready = `location.href === ${JSON.stringify(url)} && document.readyState === 'complete' && !!document.querySelector('#pick') && !!customElements.get('foliate-view')`;
 	for (let i = 0; i < 150 && !(await c.evaluate(ready).catch(() => false)); i++) await new Promise((r) => setTimeout(r, 100));
 	assert.ok(await c.evaluate(ready), `페이지가 준비되지 않음 (${url}): ${await c.evaluate('location.href + " " + document.readyState').catch((e) => e.message)}`);
