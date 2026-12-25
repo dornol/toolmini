@@ -30,6 +30,8 @@ cp "$HERE/../showsettings/17-mem1g-cpu1.all.txt" "$T/showsettings-17-mem1g-cpu1.
 cp "$HERE/../jstat/21-Parallel-leak.gcutil.txt" "$T/jstat-21-Parallel-leak.txt"
 # /gclog GC.heap_info 붙여 넣기: JDK 21 Serial 누수 부하 (Old 약 90%)
 cp "$HERE/../heapinfo/21-Serial-leak.txt" "$T/heapinfo-21-Serial-leak.txt"
+# /server-tools iostat 붙여 넣기: Ubuntu 24.04 -xz (w_await 105ms)
+cp "$HERE/../iostat/ubuntu-24.04.xz.txt" "$T/iostat-ubuntu.txt"
 # /server-tools top 붙여 넣기: busybox (좀비의 부모 PID)
 cp "$HERE/../top/busybox.2.txt" "$T/top-busybox.txt"
 # /server-tools vmstat 붙여 넣기: Rocky 9

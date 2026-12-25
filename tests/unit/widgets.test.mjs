@@ -10,6 +10,7 @@ import * as UL from '../../src/lib/ulimit.ts';
 import * as NM from '../../src/lib/nmt.ts';
 import * as VS from '../../src/lib/vmstat.ts';
 import * as TP from '../../src/lib/top.ts';
+import * as IO from '../../src/lib/iostat.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -151,6 +152,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
 			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
 			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
+		}
+		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
+		{
+			const s = IO.parseIostat(fs.readFileSync(new URL('../fixtures/iostat/ubuntu-24.04.xz.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.iostat.hints, IO.iostatHints(s).map((x) => x.title), b);
+			assert.match(o.iostat.hints[0], /^vda: 요청 하나에 105/, b);
+			assert.deepEqual(o.iostat.devs, ['vda'], b);
+			assert.match(o.iostat.meta, /^보고 2개 중 마지막 · CPU 12개 · iowait [\d.]+% · steal [\d.]+% · 새 sysstat 칸/, b);
 		}
 		// /server-tools top (busybox, 화면 둘): 알림 제목이 top.ts 와 같고, 표는 %CPU 큰 순, 마지막 화면
 		{

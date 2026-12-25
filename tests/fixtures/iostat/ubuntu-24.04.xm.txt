@@ -1,0 +1,18 @@
+Linux 7.0.14-linuxkit (e4bca46de64b) 	12/25/26 	_aarch64_	(12 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.51    0.00    0.22    0.01    0.00   99.27
+
+Device            r/s     rMB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wMB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dMB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+vda              1.68      0.16     0.22  11.34    0.25    95.04    6.11      0.28     8.51  58.22    0.86    46.93    0.93      4.02     0.00   0.00    0.09  4419.08    2.58    0.12    0.01   0.07
+vdb              0.05      0.00     0.00   0.65    1.19    61.17    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.09
+
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+           0.08    0.00    1.24    7.26    0.00   91.42
+
+Device            r/s     rMB/s   rrqm/s  %rrqm r_await rareq-sz     w/s     wMB/s   wrqm/s  %wrqm w_await wareq-sz     d/s     dMB/s   drqm/s  %drqm d_await dareq-sz     f/s f_await  aqu-sz  %util
+vda              0.00      0.00     0.00   0.00    0.00     0.00 3289.11   1644.55   153.47   4.46    0.11   512.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.37  16.24
+vdb              0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00      0.00     0.00   0.00    0.00     0.00    0.00    0.00    0.00   0.00
+
+

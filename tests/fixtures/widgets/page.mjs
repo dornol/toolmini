@@ -540,6 +540,19 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
+step = "iostat";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "디스크 I/O (iostat)" }).click();
+await settle();
+await put("#io-in", fs.readFileSync("iostat-ubuntu.txt", "utf8"));
+await settle();
+out.iostat = {
+	hints: await page.locator(".io-hint strong").allInnerTexts(),
+	devs: await page.locator("#io-table tbody tr td:first-child").allInnerTexts(),
+	meta: await page.locator("#io-meta").innerText().catch(() => null)
+};
 // /server-tools 프로세스 탭: busybox top → 좀비 알림, 표 (%CPU 큰 순)
 step = "top";
 await page.goto(`${base}/server-tools/`);

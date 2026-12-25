@@ -1,0 +1,2 @@
+sysstat version 12.7.5
+(C) Sebastien Godard (sysstat <at> orange.fr)
