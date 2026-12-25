@@ -124,8 +124,18 @@ function parseJson(t: string): Parsed {
 
 const key = (s: Sample) => s.name + '{' + Object.entries(s.labels).sort().map(([k, v]) => `${k}=${v}`).join(',') + '}';
 
+// 이름별 샘플 색인 (Parsed 마다 한 번): find 를 풀·실행기·메모리 영역마다 부르니 매번 전체를 훑으면 (시리즈 × 샘플) 로 느려진다
+const byName = new WeakMap<Sample[], Map<string, Sample[]>>();
 function find(p: Parsed, name: string, where: Labels = {}): Sample[] {
-	return p.samples.filter((s) => s.name === name && Object.entries(where).every(([k, v]) => s.labels[k] === v));
+	let idx = byName.get(p.samples);
+	if (!idx) {
+		idx = new Map();
+		for (const s of p.samples) pushTo(idx, s.name, s);
+		byName.set(p.samples, idx);
+	}
+	const ws = Object.entries(where);
+	const xs = idx.get(name) ?? [];
+	return ws.length ? xs.filter((s) => ws.every(([k, v]) => s.labels[k] === v)) : xs.slice();
 }
 const one = (p: Parsed, name: string, where: Labels = {}) => find(p, name, where)[0]?.value;
 const sum = (ss: Sample[]) => ss.reduce((a, s) => a + (Number.isFinite(s.value) ? s.value : 0), 0);

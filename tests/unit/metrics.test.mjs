@@ -112,3 +112,26 @@ describe('분석 (실제 앱)', () => {
 		expect(msgs).toMatch(/error mailExecutor: 대기열이 가득/);
 	});
 });
+
+describe('큰 스냅숏', () => {
+	it('인스턴스 200개를 이어 붙인 14만 줄도 1초 안 (풀·실행기·메모리 영역마다 전체를 다시 훑지 않는다), 결과는 하나일 때와 같은 꼴', () => {
+		const one = F('boot3-busy.prom');
+		const lines = one.split('\n');
+		const big = Array.from({ length: 200 }, (_, i) => lines.map((l) => (l.startsWith('#') || !l ? l : l.replace(/^(\w+)\{/, `$1{inst="i${i}",`).replace(/^(\w+) /, `$1{inst="i${i}"} `))).join('\n')).join('\n');
+		const p = parse(big);
+		expect(p.samples.length).toBeGreaterThan(100000);
+		const t = performance.now();
+		const r = analyze(p);
+		expect(performance.now() - t).toBeLessThan(1000);
+		const small = analyze(one);
+		expect(r.memPools.length).toBe(small.memPools.length * 200);
+		expect(r.http.map((h) => h.uri)).toEqual(small.http.map((h) => h.uri));
+		expect(r.http[0].count).toBe(small.http[0].count * 200);
+	});
+
+	it('같은 Parsed 로 두 번 분석해도 같은 결과 (이름 색인을 다시 써도), 이전 스냅숏과 비교도 그대로', () => {
+		const p = parse(F('boot3-busy.prom'));
+		expect(analyze(p)).toEqual(analyze(p));
+		expect(analyze(p, F('boot3-after.prom'))).toEqual(analyze(F('boot3-busy.prom'), F('boot3-after.prom')));
+	});
+});
