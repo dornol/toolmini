@@ -7,7 +7,8 @@
 export function words(s: string): string[] {
 	return s
 		.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-		.replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+		// 대문자 뒤가 「대문자+소문자」면 그 사이에 띄운다. ([A-Z]+)([A-Z][a-z]) 와 같은 결과지만, 소문자가 안 나오는 긴 대문자 줄에서 자리마다 끝까지 훑지 않는다
+		.replace(/([A-Z])(?=[A-Z][a-z])/g, '$1 ')
 		.split(/[^A-Za-z0-9]+/)
 		.filter(Boolean)
 		.map((w) => w.toLowerCase());

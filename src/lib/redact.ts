@@ -83,6 +83,9 @@ const HOST_TLD = /\.(com|net|org|io|co|kr|dev|app|cloud|ai|me|info|biz|xyz|jp|cn
 const NOT_HOST_TLD = /\.(java|kt|class|jar|war|xml|yml|yaml|json|properties|log|txt|md|html?|css|js|ts|py|sh|conf|sql|csv|png|jpe?g|gif|svg|pdf|zip|gz|tar|exe|dll|so|lock|gradle|kts|pem|crt|key|pub|bak|tmp)$/i;
 
 // ── 탐지 ──
+/** 개인 키 숫자 출력 덩어리: 머리 줄 (RSA Private-Key: (2048 bit) · Private-Key: (256 bit, 2 primes) · ED25519 Private-Key:) 다음에 「이름: …」 줄과 들여쓴 16진 줄 */
+const PRIVATE_DUMP_BLOCK = /^(?:RSA |ED25519 |ED448 |X25519 |X448 |DSA |)Private-Key:(?: \(\d+ bit(?:, \d+ primes)?\))?[ \t]*\n(?:(?:[ \t]+[0-9a-fA-F]{2}(?::[0-9a-fA-F]{2})*:?|[A-Za-z][\w -]*:[^\n]*)[ \t]*(?:\n|$))*/gm;
+
 export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'keepDomains'>): Hit[] {
 	const hits: Hit[] = [];
 	const on = (k: Kind) => o.kinds.has(k);
@@ -90,9 +93,39 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 	const each = (re: RegExp, fn: (m: RegExpMatchArray) => void) => {
 		for (const m of text.matchAll(re)) fn(m);
 	};
+	/**
+	 * each 와 같은 결과를, 글 전체가 아니라 anchor(@·://)가 있는 자리 둘레에서만 찾는다. 「\b[문자류]+@」 꼴은 @ 가 없는 긴 낱말에서
+	 * 자리마다 끝까지 훑어 글 길이의 제곱만큼 걸린다 (점·글자 10만 자 한 줄에 2초). 왼쪽은 left 에 드는 글자까지, 오른쪽은 right 가 참인 동안.
+	 * 앞 결과가 끝난 곳보다 앞에서는 시작하지 않아 (matchAll 처럼 겹치지 않음) 결과가 같다. 창 끝 바깥 글자는 \w 가 아니라 끝의 \b 도 같다
+	 */
+	const around = (anchor: string, left: RegExp, right: (c: string) => boolean, re: RegExp, fn: (m: RegExpMatchArray) => void) => {
+		let lastEnd = 0;
+		for (let i = text.indexOf(anchor); i >= 0; i = text.indexOf(anchor, i + anchor.length)) {
+			let l = i;
+			while (l > lastEnd && left.test(text[l - 1])) l--;
+			let r = i + anchor.length;
+			while (r < text.length && right(text[r])) r++;
+			if (r < text.length && text[r] === '@' && anchor !== '@') r++;
+			// 앞 글자 하나를 창에 넣고 그 뒤부터 찾는다: \b 가 앞 글자를 보게 (matchAll 이 lastIndex 에서 이어 찾는 것과 같게)
+			const l0 = l > 0 ? l - 1 : 0;
+			const g = new RegExp(re.source, re.flags);
+			const w = text.slice(l0, r);
+			g.lastIndex = l - l0;
+			for (let m = g.exec(w); m; m = g.exec(w)) {
+				if (!m[0]) g.lastIndex++;
+				m.index += l0;
+				lastEnd = m.index + m[0].length;
+				fn(m);
+			}
+		}
+	};
 
-	if (on('privkey'))
+	if (on('privkey')) {
 		each(/-----BEGIN ((?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----[\s\S]*?-----END \1-----/g, (m) => push('privkey', m.index!, m[0]));
+		// openssl rsa|ec|pkey -text 가 개인 키를 숫자로 풀어 쓴 것: 머리 줄부터 「이름:」 줄·들여쓴 16진 줄이 이어지는 데까지 통째로 (숫자만으로 키를 다시 만들 수 있다).
+		// 개인 값 줄(privateExponent·priv 등)이 있는 것만: 공개 키 출력(openssl pkey -pubin -text)은 둔다
+		each(PRIVATE_DUMP_BLOCK, (m) => /^(?:privateExponent|priv|prime1|private-key|x):/m.test(m[0]) && push('privkey', m.index!, m[0].replace(/\n$/, '')));
+	}
 	if (on('jwt')) each(/\beyJ[\w-]{5,}\.eyJ[\w-]{5,}\.[\w-]*/g, (m) => push('jwt', m.index!, m[0]));
 	if (on('apikey'))
 		each(
@@ -125,7 +158,8 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 				push('password', m.index! + m[0].length - m[4].length - v.length, v, m[2]);
 			}
 		);
-	if (on('urlcred')) each(/\b[a-z][\w+.-]*:\/\/([^\s:@/]+):([^\s@/]+)@/gi, (m) => push('urlcred', m.index! + m[0].length - 1 - m[2].length, m[2]));
+	if (on('urlcred'))
+		around('://', /[\w+.-]/, (c) => !/[\s/@]/.test(c), /\b[a-z][\w+.-]*:\/\/([^\s:@/]+):([^\s@/]+)@/gi, (m) => push('urlcred', m.index! + m[0].length - 1 - m[2].length, m[2]));
 	if (on('rrn')) each(/(?<![\d-])\d{6}-?[1-8]\d{6}(?![\d-])/g, (m) => rrnShape(m[0]) && push('rrn', m.index!, m[0]));
 	if (on('card'))
 		each(/(?<![\d-])(?:\d{4}[ -]?){3}\d{1,7}(?![\d-])/g, (m) => {
@@ -134,7 +168,7 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 		});
 	if (on('phone'))
 		each(/(?<![\d.+-])(?:\+82[ -]?(?:\(0\))?(?:1[016789]|[2-6]\d?)[ -]?\d{3,4}[ -]?\d{4}|01[016789][ -]?\d{3,4}[ -]?\d{4}|0(?:2|[3-6][1-5])-\d{3,4}-\d{4}|1[5-9]\d{2}-\d{4})(?![\d-])/g, (m) => push('phone', m.index!, m[0]));
-	if (on('email')) each(/\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g, (m) => !/@(example\.(com|org|net)|[\w-]+\.example)$/i.test(m[0]) && push('email', m.index!, m[0]));
+	if (on('email')) around('@', /[\w.+-]/, (c) => /[\w.-]/.test(c), /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g, (m) => !/@(example\.(com|org|net)|[\w-]+\.example)$/i.test(m[0]) && push('email', m.index!, m[0]));
 	if (on('ipv4'))
 		each(/(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\d.]|\.\d)/g, (m) => {
 			if (/^(127\.0\.0\.1|0\.0\.0\.0|255\.255\.255\.\d+|192\.0\.2\.\d+|198\.51\.100\.\d+|203\.0\.113\.\d+)$/.test(m[0])) return;
@@ -144,7 +178,9 @@ export function findAll(text: string, o: Pick<Options, 'kinds' | 'custom' | 'kee
 		});
 	if (on('ipv6'))
 		// 끝에 IPv4 가 붙은 꼴(::ffff:10.1.2.3)도 한 주소로 잡는다
-		each(/(?<![\w:.])[0-9a-f:]*:[0-9a-f:]*:[0-9a-f:]*(?:(?<=:)\d{1,3}(?:\.\d{1,3}){3})?(?:%\w+)?(?![\w:]|\.\d)/gi, (m) => {
+		// [0-9a-f:]* 를 세 번 이어 쓰면 콜론 16진 줄(openssl x509 -text 의 공개키·서명 값 등)이 끝에서 맞지 않을 때 쪼개는 방법마다 다시 해 본다 (3만 자에 수 초).
+		// 같은 뜻을 되짚지 않는 꼴로: 콜론이 둘 이상 (앞보기) · 「16진…:」 조각을 모두 가져간 뒤 IPv4 · 아니면 16진·콜론을 끝까지 (둘 다 (?=(…))\N 으로 되짚지 않음)
+		each(/(?<![\w:.])(?=[0-9a-f]*:[0-9a-f]*:)(?:(?=((?:[0-9a-f]*:)+))\1\d{1,3}(?:\.\d{1,3}){3}|(?=([0-9a-f:]+))\2)(?:%\w+)?(?![\w:]|\.\d)/gi, (m) => {
 			const v = m[0].replace(/%\w+$/, '');
 			const norm = ipv6Norm(v);
 			// 값이 있는 칸이 둘 이상 (1::, ::2 같은 것은 빼고)

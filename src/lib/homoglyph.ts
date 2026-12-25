@@ -92,6 +92,35 @@ function checkToken(tok: string, latinContext: boolean): Omit<Hit, 'line' | 'col
 
 export type Report = { hits: Hit[]; scripts: Record<string, number>; punycode: { host: string; unicode: string; hits: Hit[] }[] };
 
+const XN_HOST = /\b(?:[a-z0-9-]+\.)*xn--[a-z0-9-]+(?:\.[a-z0-9-]+)*/gi;
+/**
+ * text.matchAll(XN_HOST) 와 같은 결과. 다만 xn-- 가 든 [a-z0-9.-] 덩어리에서만 찾는다: 결과는 모두 그 글자로만 되어 있고 xn-- 를 품으니
+ * 덩어리를 벗어나지 않는다. 글 전체에 돌리면 xn-- 없는 긴 낱말(점·하이픈 이은 글)에서 자리마다 끝까지 훑어 10만 자에 수 초가 걸렸다.
+ * 덩어리 앞 글자 하나를 같이 넣어 \b 가 그 글자를 보게 한다
+ */
+export function* xnHosts(text: string): Generator<RegExpExecArray> {
+	// 덩어리 찾기도 정규식([a-z0-9.-]*xn--)으로 하면 같은 까닭으로 제곱이라, xn-- 자리에서 양옆으로 손으로 넓힌다
+	// 영문만 낮춘다: toLowerCase 는 İ 같은 글자의 길이를 바꿔 자리가 어긋난다
+	const lower = text.replace(/[A-Z]/g, (c) => c.toLowerCase());
+	const inRun = (c: string) => /[a-z0-9.-]/i.test(c);
+	let end = 0;
+	for (let i = lower.indexOf('xn--'); i >= 0; i = lower.indexOf('xn--', end)) {
+		let l = i;
+		while (l > end && inRun(text[l - 1])) l--;
+		let r = i + 4;
+		while (r < text.length && inRun(text[r])) r++;
+		end = r;
+		const l0 = l > 0 ? l - 1 : 0;
+		const re = new RegExp(XN_HOST.source, 'gi');
+		const w = text.slice(l0, r);
+		re.lastIndex = l - l0;
+		for (let m = re.exec(w); m; m = re.exec(w)) {
+			m.index += l0;
+			yield m;
+		}
+	}
+}
+
 export function analyze(text: string): Report {
 	const scripts: Record<string, number> = {};
 	let latinLetters = 0,
@@ -124,7 +153,7 @@ export function analyze(text: string): Report {
 	}
 	// xn-- 도메인: 풀어서 다시 본다 (IDN 동형 이의어 공격)
 	const punycode: Report['punycode'] = [];
-	for (const m of text.matchAll(/\b(?:[a-z0-9-]+\.)*xn--[a-z0-9-]+(?:\.[a-z0-9-]+)*/gi)) {
+	for (const m of xnHosts(text)) {
 		const host = m[0];
 		let unicode: string;
 		try {

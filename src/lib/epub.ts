@@ -45,7 +45,8 @@ export function normalize(text: string): string[] {
 	return text
 		.replace(/^﻿/, '')
 		.split(/\r\n|\r|\n/)
-		.map((l) => l.replace(/[\s　]+$/u, ''));
+		// 줄 끝 공백(전각 공백 포함)은 trimEnd 로: 지우는 글자가 \s 와 같고, [\s　]+$ 는 공백이 길게 이어진 뒤 글자가 오면 자리마다 끝까지 훑는다
+		.map((l) => l.trimEnd());
 }
 
 function isHeading(line: string, re: RegExp | null, special: boolean): boolean {
