@@ -17,7 +17,8 @@ import { fileKind, readFile, parsePurl, FILE_LABEL, type FileKind, type Entry } 
 /** 운영체제 패키지: Debian:12 · Ubuntu:22.04:LTS · Alpine:v3.19 · Rocky Linux:9 · AlmaLinux:9 (vuln-os.ts) */
 export type OsEcosystem = `${'Debian' | 'Ubuntu' | 'Alpine' | 'Rocky Linux' | 'AlmaLinux'}:${string}`;
 export type Ecosystem = 'Maven' | 'npm' | 'PyPI' | 'Go' | 'crates.io' | 'NuGet' | 'RubyGems' | 'Packagist' | 'Bitnami' | OsEcosystem;
-export type Pkg = { ecosystem: Ecosystem; name: string };
+/** version: 이 패키지만 다른 표기로 묻는다 (Bitnami java 의 Java 8 은 8.0.N 과 1.8.N 두 표기가 섞여 있다) */
+export type Pkg = { ecosystem: Ecosystem; name: string; version?: string };
 
 /** 이름으로 넣는 제품: 같은 코드를 담은 Maven 패키지들과 서버 배포판(Bitnami)을 함께 묻는다 */
 export type Product = {
@@ -437,11 +438,31 @@ export function cleanVersion(v: string, eco: Ecosystem): string {
 	return s;
 }
 
+/**
+ * Java 버전을 OSV(Bitnami java) 표기로: 1.8.0_392·8u392(-b08) → 8.0.392, 21.0.2+13(-LTS) → 21.0.2,
+ * 네 자리 수정판 21.0.13.1 → 21.0.13 (수정판은 그 버전의 취약점을 모두 고친 것이라 세 자리로 물으면 놓치지 않는다)
+ */
+export function javaVersion(v: string): string {
+	const s = v.trim().replace(/^v(?=\d)/, '');
+	const j8 = /^(?:1\.8\.0_|8u)(\d+)(?:-b\d+)?$/i.exec(s);
+	if (j8) return `8.0.${+j8[1]}`;
+	const m = /^(\d+(?:\.\d+){0,2})(?:\.\d+)*(?:[+-][\w.+-]*)?$/.exec(s);
+	return m && +m[1].split('.')[0] >= 9 ? m[1] : s;
+}
+
 function productTarget(p: Product, version: string, line: number): Target {
 	const pkgs: Pkg[] = [...(p.maven ?? []).map((name) => ({ ecosystem: 'Maven' as const, name })), ...(p.npm ?? []).map((name) => ({ ecosystem: 'npm' as const, name }))];
 	if (p.bitnami) pkgs.push({ ecosystem: 'Bitnami', name: p.bitnami });
-	const v = version.replace(/^v(?=\d)/, '');
-	const t: Target = { label: p.label, version: v, pkgs, product: p, line };
+	let v = version.replace(/^v(?=\d)/, '');
+	let product = p;
+	if (p.id === 'java') {
+		const j = javaVersion(v);
+		if (j !== v) product = { ...p, note: `${p.note ? p.note + '. ' : ''}물은 버전: ${j} (입력 ${v})` };
+		v = j;
+		const j8 = /^8\.0\.(\d+)$/.exec(v);
+		if (j8) pkgs.push({ ecosystem: 'Bitnami', name: p.bitnami!, version: `1.8.${j8[1]}` });
+	}
+	const t: Target = { label: p.label, version: v, pkgs, product, line };
 	if (/^\d+(\.\d+)*$/.test(v) && v.split('.').length < (p.parts ?? 3)) t.series = true;
 	return t;
 }
@@ -756,7 +777,20 @@ export function cvss3(vector: string): number | undefined {
 
 const cmp = (a: string, b: string) => compareVersions(a.replace(/^v(?=\d)/, ''), b.replace(/^v(?=\d)/, ''));
 /** 생태계에 맞는 버전 비교: 운영체제 패키지는 dpkg·rpm·apk 규칙, 나머지는 semver 비슷하게 */
-export const cmpFor = (eco?: string) => (eco && osCompare(eco)) || cmp;
+/**
+ * Bitnami 범위는 SEMVER: 「21.0.13-1115-0」 의 꼬리는 프리릴리스라 21.0.13 보다 작다 (OSV 가 고르는 것과 같게).
+ * 그냥 숫자로 이어 보면 21.0.13 < 21.0.13-1115-0 이 되어 이미 고쳐진 21.0.13 을 걸린 것으로 본다
+ */
+export function bitnamiCmp(a: string, b: string): number {
+	const [, ab = a, as] = /^([\d.]+)(?:-(.+))?$/.exec(a) ?? [];
+	const [, bb = b, bs] = /^([\d.]+)(?:-(.+))?$/.exec(b) ?? [];
+	const c = cmp(ab, bb);
+	if (c || as === bs) return c;
+	if (as === undefined) return 1;
+	if (bs === undefined) return -1;
+	return cmp(as.replace(/-/g, '.'), bs.replace(/-/g, '.'));
+}
+export const cmpFor = (eco?: string) => (eco === 'Bitnami' ? bitnamiCmp : (eco && osCompare(eco)) || cmp);
 
 /**
  * 한 범위(OSV ranges[i].events)에서 그 버전이 걸리는지와, 걸리면 그 뒤로 처음 고쳐진 버전.
@@ -796,6 +830,7 @@ export function rangeFix(events: OsvEvent[], version: string, cmp: (a: string, b
 	return { affected: true };
 }
 
+const bitnamiBase = (x: string) => x.replace(/^(\d+(?:\.\d+)*)(?:-\d+)+$/, '$1');
 const samePkg = (a: OsvAffected, p: Pkg) =>
 	a.package?.ecosystem === p.ecosystem && (p.ecosystem === 'PyPI' ? a.package.name.toLowerCase().replace(/[-_.]+/g, '-') === p.name.toLowerCase().replace(/[-_.]+/g, '-') : a.package.name === p.name);
 
@@ -804,19 +839,25 @@ export function fixFor(v: OsvVuln, pkgs: Pkg[], version: string): { affected: bo
 	let affected = false;
 	let fixed: string | undefined;
 	for (const a of v.affected ?? []) {
-		if (!pkgs.some((p) => samePkg(a, p))) continue;
-		const ver = a.package?.ecosystem === 'Bitnami' ? cleanVersion(version, 'Bitnami') : version;
-		let here = (a.versions ?? []).includes(ver);
-		for (const r of a.ranges ?? []) {
-			if (r.type === 'GIT') continue;
-			const f = rangeFix(r.events, ver, cmpFor(a.package?.ecosystem));
-			if (!f.affected) continue;
-			here = true;
-			// Bitnami 는 배포판 빌드 번호를 붙인다 (17.0.21-1115-0 → 17.0.21)
-			const fx = f.fixed && a.package?.ecosystem === 'Bitnami' ? f.fixed.replace(/^(\d+(?:\.\d+)*)(?:-\d+)+$/, '$1') : f.fixed?.replace(/^0:/, ''); // rpm 의 epoch 0 은 보이지 않게
-			if (fx && (!fixed || cmpFor(a.package?.ecosystem)(fx, fixed) < 0)) fixed = fx;
+		const bit = a.package?.ecosystem === 'Bitnami';
+		for (const p of pkgs) {
+			if (!samePkg(a, p)) continue;
+			const own = p.version ?? version;
+			const ver = bit ? cleanVersion(own, 'Bitnami') : own;
+			let here = (a.versions ?? []).includes(ver);
+			for (const r of a.ranges ?? []) {
+				if (r.type === 'GIT') continue;
+				const f = rangeFix(r.events, ver, cmpFor(a.package?.ecosystem));
+				if (!f.affected) continue;
+				here = true;
+				// 다른 표기로 물은 것(Java 8 의 1.8.N)은 고친 버전도 원래 표기로
+				// Bitnami 는 배포판 빌드 번호를 붙인다 (17.0.21-1115-0 → 17.0.21)
+				let fx = bit ? f.fixed && bitnamiBase(f.fixed) : f.fixed?.replace(/^0:/, ''); // rpm 의 epoch 0 은 보이지 않게
+				if (fx && p.version && /^1\.8\.\d+$/.test(fx)) fx = `8.0.${fx.slice(4)}`;
+				if (fx && (!fixed || cmpFor(a.package?.ecosystem)(fx, fixed) < 0)) fixed = fx;
+			}
+			if (here) affected = true;
 		}
-		if (here) affected = true;
 	}
 	return { affected, fixed };
 }
@@ -1210,7 +1251,7 @@ export async function check(
 ): Promise<CheckResult> {
 	const notes: string[] = [];
 	const say = opt.onProgress ?? (() => {});
-	const flat = targets.flatMap((t, ti) => (t.series ? [] : t.pkgs.map((pkg) => ({ ti, pkg, version: t.version }))));
+	const flat = targets.flatMap((t, ti) => (t.series ? [] : t.pkgs.map((pkg) => ({ ti, pkg, version: pkg.version ?? t.version }))));
 	say(`OSV 에 ${targets.length}개 질의 중`);
 	const ids = await queryIds(f, flat, (page, found) => say(`OSV 에 ${targets.length}개 질의 중 · 공지 ${found}건 받음, ${page}쪽째`));
 	let kevP: Promise<Map<string, KevEntry>> | undefined;

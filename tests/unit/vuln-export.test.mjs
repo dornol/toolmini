@@ -119,7 +119,7 @@ it('결과 Markdown: 날짜·알림, 요약 표, 배포판, 전후 비교, 대�
 	assert.match(X.reportMarkdown(os.reports, { date: 'd' }), /\n## Debian 12\n\n- 이 판의 최신 포인트 릴리스: 12\.15\n- 12 \(Bookworm\) 계열은 2026-06-10 에 지원이 끝났습니다/);
 	const pair = await V.checkPair(fakeFetch(), V.parseInput('tomcat 9.0.80').targets, V.parseInput('tomcat 9.0.107').targets, { now: NOW, eol });
 	const cm = X.reportMarkdown(pair.after, { date: 'd', comparison: V.compareReports(pair.before, pair.after) });
-	assert.match(cm, /\n## 올리기 전후: 해결 2 · 새로 생김 0 · 남음 \d+\n- Apache Tomcat: 9\.0\.80 → 9\.0\.107/);
+	assert.match(cm, /\n## 올리기 전후: 해결 3 · 새로 생김 0 · 남음 \d+\n- Apache Tomcat: 9\.0\.80 → 9\.0\.107/);
 	const ids = await V.lookup(fakeFetch(), ['CVE-2099-1001'], { now: NOW });
 	assert.match(X.reportMarkdown([], { date: 'd', ids: ids.reports }), /^# 취약점 검사 결과\n\n- 검사한 날: d\n- 자료: [^\n]+\n\n## CVE-2099-1001 /);
 });
@@ -207,6 +207,6 @@ it('엑셀(xlsx) 쓰기: 글은 글 그대로(2.10·00123·=1+1), 숫자만 숫�
 	assert.deepEqual(cb.tables[2].rows[0], X.COMPARE_COLUMNS);
 	assert.deepEqual(
 		cb.tables[2].rows.slice(1).map((x) => x[3]),
-		['해결', '해결', '남음', '남음', '남음'].slice(0, cb.tables[2].rows.length - 1)
+		['해결', '해결', '해결', '남음', '남음'].slice(0, cb.tables[2].rows.length - 1)
 	);
 });

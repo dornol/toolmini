@@ -160,16 +160,16 @@ it('올리기 전후 비교: 같은 대상·버전은 한 번만 묻고, 대상�
 		c.rows.map((r) => [r.label, `${r.from ?? '-'} → ${r.to ?? '-'} | 해결 ${r.resolved.map((f) => f.key)} | 새로 ${r.added.map((f) => f.key)} | 남음 ${r.kept.map((f) => f.key)}`])
 	);
 	assert.deepEqual(rows, {
-		// 1002 는 Bitnami 빌드(9.0.107-2-0)에서야 고쳐짐, 1003 은 다른 계열(11.0.2)에서만 고쳐짐
-		'Apache Tomcat': '9.0.80 → 9.0.107 | 해결 CVE-2099-1001,CVE-2099-1004 | 새로  | 남음 CVE-2099-1002,CVE-2099-1003',
+		// 1002 는 Bitnami 빌드(9.0.107-2-0)에서 고쳐짐: SEMVER 로 그 꼬리는 프리릴리스라 9.0.107 은 고쳐진 쪽 (OSV 도 그렇게 고른다). 1003 은 다른 계열(11.0.2)에서만 고쳐짐
+		'Apache Tomcat': '9.0.80 → 9.0.107 | 해결 CVE-2099-1001,CVE-2099-1002,CVE-2099-1004 | 새로  | 남음 CVE-2099-1003',
 		'lodash (npm)': '4.17.20 → 4.17.20, 4.17.21 | 해결  | 새로  | 남음 CVE-2099-2001',
 		'org.example:gone': '1.0 → - | 해결  | 새로  | 남음 '
 	});
-	assert.deepEqual([c.resolved, c.added, c.kept], [2, 0, 3]);
+	assert.deepEqual([c.resolved, c.added, c.kept], [3, 0, 2]);
 	// 거꾸로(내리기) 하면 새로 생김
 	const back = V.compareReports(pair.after, pair.before);
-	assert.equal(back.added, 2);
-	assert.match(V.compareText(back), /^## 올리기 전후: 해결 0 · 새로 생김 2 · 남음 3\n- Apache Tomcat: 9\.0\.107 → 9\.0\.80 — 해결 0 · 새로 2 · 남음 2\n {2}- 새로: CVE-2099-1001 \[심각 · KEV\]/);
+	assert.equal(back.added, 3);
+	assert.match(V.compareText(back), /^## 올리기 전후: 해결 0 · 새로 생김 3 · 남음 2\n- Apache Tomcat: 9\.0\.107 → 9\.0\.80 — 해결 0 · 새로 3 · 남음 1\n {2}- 새로: CVE-2099-1001 \[심각 · KEV\]/);
 	// 같은 목록이면 바뀐 것 없음
 	assert.deepEqual(
 		V.compareReports(pair.after, pair.after).rows.filter((r) => r.resolved.length + r.added.length),
