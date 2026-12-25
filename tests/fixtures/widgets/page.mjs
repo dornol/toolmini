@@ -540,6 +540,20 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /server-tools CPU·I/O 탭: vmstat + CPU 수 1 → r 경고, 표
+step = "vmstat";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "CPU·I/O (vmstat)" }).click();
+await settle();
+await put("#vm-in", fs.readFileSync("vmstat-rocky-9.txt", "utf8"));
+await page.locator("#vm-cpus").fill("1");
+await settle();
+out.vmstat = {
+	hints: await page.locator(".vm-hint strong").allInnerTexts(),
+	rows: await page.locator("#vm-table tbody tr td:first-child").allInnerTexts(),
+	meta: await page.locator("#vm-meta").innerText().catch(() => null)
+};
 // /vuln: java -version → Java 하나로 읽음 (검사는 누르지 않는다: 바깥에 묻지 않음)
 step = "javaVersion";
 await page.goto(`${base}/vuln/`);

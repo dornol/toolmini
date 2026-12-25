@@ -8,6 +8,7 @@ import * as LM from '../../src/lib/linuxmem.ts';
 import * as LD from '../../src/lib/linuxdisk.ts';
 import * as UL from '../../src/lib/ulimit.ts';
 import * as NM from '../../src/lib/nmt.ts';
+import * as VS from '../../src/lib/vmstat.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -149,6 +150,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
 			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
 			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
+		}
+		// /server-tools vmstat (Rocky 9, CPU 1개): 알림 제목이 vmstat.ts 와 같고, 표는 13칸, 3줄 평균
+		{
+			const v = VS.parseVmstat(fs.readFileSync(new URL('../fixtures/vmstat/rocky-9.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.vmstat.hints, VS.vmstatHints(v, 1).map((x) => x.title), b);
+			assert.match(o.vmstat.hints[0], /^CPU 를 기다리는 프로세스가/, b);
+			assert.equal(o.vmstat.rows.length, 13, b);
+			assert.match(o.vmstat.meta, /^3줄 평균 · /, b);
 		}
 		// /vuln java -version (Temurin 8): 「java -version 에서 1개」, 안내 줄은 vuln.ts 와 같다
 		{

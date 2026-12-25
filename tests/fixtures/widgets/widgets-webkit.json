@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc5MTM1LCJleHAiOjE3OTgxODI3MzV9.zt1R3OIVF5BtpajQLZPHRnD-qNOF_667d2Sz_0jZ0cC0bFNkoWaXXXP4ZC25b1MeVVugVeMAcVMumqZ0-EteDQ",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgwNTE1LCJleHAiOjE3OTgxODQxMTV9.RxvgVZ-ZIaiCQ8bTbubNih_2yh6WYR8YWI-CdosuwMtXytk5lJJFcnWlagD3Bvri8d-s1og3UUAq3p1bm-0DDA",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc5MTM4LCJleHAiOjE3OTgxODI3Mzh9.Xg5B4FT3J-gTu5oUCvu4iBMGOD0P1U9nzRjbWhWh4KDVRDOIXDPSgE3Trq6iSdvweG6_tZ8toPVRdur56YnECw"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgwNTE5LCJleHAiOjE3OTgxODQxMTl9.JcWSi2Wux6yyNnWea27BsshnlrM3kxDLcr1G95dtudcovlfugzqksMdb28RooPIx_g8KS96FPc_qL2ggnIvUBw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKASoXoiEqF6\nIgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDMcom8zHKJ\nvAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -468,6 +468,28 @@
    "파일 잠금\tunlimited\tunlimited",
    "실시간 우선순위\t0\t0"
   ]
+ },
+ "vmstat": {
+  "hints": [
+   "CPU 를 기다리는 프로세스가 평균 2개 (CPU 1개)",
+   "컨테이너 안에서 찍었다면 CPU·메모리는 호스트 전체 기준입니다"
+  ],
+  "rows": [
+   "CPU 대기·실행 (r)",
+   "I/O 대기 프로세스 (b)",
+   "스왑 읽기 (si)",
+   "스왑 쓰기 (so)",
+   "블록 읽기 (bi)",
+   "블록 쓰기 (bo)",
+   "인터럽트 (in)",
+   "컨텍스트 전환 (cs)",
+   "user %",
+   "system %",
+   "idle %",
+   "I/O wait %",
+   "steal %"
+  ],
+  "meta": "3줄 평균 · si·so·bi·bo 는 초당 (si·so 는 KiB, bi·bo 는 블록) · CPU 는 %"
  },
  "javaVersion": {
   "status": "java -version 에서 1개",
