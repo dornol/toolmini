@@ -14,6 +14,7 @@ import * as IO from '../../src/lib/iostat.ts';
 import * as SOC from '../../src/lib/sockets.ts';
 import * as OOM from '../../src/lib/oomkill.ts';
 import * as SVC from '../../src/lib/systemctl.ts';
+import * as DPS from '../../src/lib/dockerps.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -185,6 +186,16 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.match(o.svc.rows[0], new RegExp(`^ok\\.service Demo app \\(runs\\) active \\(running\\) ${st.units[0].mainPid} 돎 \\(sleep\\) static$`), b);
 			assert.match(o.svc.rows[1], new RegExp(`^crash\\.service .* failed · exit-code ${st.units[1].mainPid} exited, status=3 static$`), b);
 			assert.equal(o.svc.failed, 1, b);
+		}
+		// /docker 컨테이너 상태 (?tab=ps, docker inspect 열넷): 알림 제목이 dockerps.ts 와 같고, OOM 줄은 「OOM」, 붉은 줄은 실패한 것들
+		{
+			const p = DPS.parseDockerPs(fs.readFileSync(new URL('../fixtures/dockerps/inspect.json', import.meta.url), 'utf8'));
+			assert.deepEqual(o.dockerps.hints, DPS.psHints(p).map((x) => x.title), b);
+			assert.equal(o.dockerps.rows.length, 14, b);
+			assert.ok(o.dockerps.rows.includes('tm-oom137 exited 137 OOM 0'), `${b}: ${o.dockerps.rows}`);
+			assert.ok(o.dockerps.rows.includes('tm-kill137 exited 137 SIGKILL (OOM 아님) 0'), `${b}: ${o.dockerps.rows}`);
+			assert.deepEqual(o.dockerps.red, ['tm-cmd127', 'tm-exit1', 'tm-kill137', 'tm-oom137', 'tm-perm126', 'tm-restarting', 'tm-segv139', 'tm-stop137'], b);
+			assert.equal(o.dockerps.meta, 'docker inspect · 컨테이너 14개 · 문제 10개', b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

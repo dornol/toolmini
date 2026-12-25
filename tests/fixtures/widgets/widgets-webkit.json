@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg4OTQwLCJleHAiOjE3OTgxOTI1NDB9.SvMwk_ctejmHdusmDEXtZ1dDOqD-f7Vp2JDCu0TyPSnVLu5YQBgxMIaNpayPvlTW15P_N8xo6WIWWb-eTr0qBw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkwNzI2LCJleHAiOjE3OTgxOTQzMjZ9.M5E42XL6ehGsEW0WhXYjOtq5OGzIvTfOBGZsdd4Rqe2njHONDhjSOSUBGnw5RY2lNqJna1fxwOF-EWNSa2mUCA",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg4OTQ0LCJleHAiOjE3OTgxOTI1NDR9.jlw1J1uaU-fBNez74bvm_kmbhw2AG3uDZsDiPJQoLYPPbT-T7UOW7Z9NYAwlI3bpogF8okR29cPg3F2uzAxDDw"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkwNzMwLCJleHAiOjE3OTgxOTQzMzB9.AwVEShonZOYSxO5PG9h0E7QyVZiAAWK7q0TvpA9ahJbrI70UL4gTZrtyLBl_SEV0Beu4oA19y_KNi3sJHrO2Aw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKB8jLiZfIy4\nmQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAd4TcmHeE3\nJgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -515,6 +515,49 @@
    "crash.service Demo app (exits 3, start limit) failed · exit-code 183 exited, status=3 static"
   ],
   "failed": 1
+ },
+ "dockerps": {
+  "hints": [
+   "tm-created: 만들기만 하고 시작하지 않았습니다 (Created)",
+   "tm-badentry: 시작하지 못했습니다 (Created, 종료 코드 127)",
+   "tm-unhealthy: 돌고 있지만 HEALTHCHECK 가 실패합니다 (unhealthy)",
+   "tm-restarting: 죽고 다시 시작하기를 되풀이합니다 (마지막 종료 코드 3), 7번째",
+   "tm-segv139: SIGSEGV 로 죽었습니다 (139 = 128 + 11)",
+   "tm-stop137: SIGKILL 로 죽었습니다 (137) — OOM 은 아님",
+   "tm-term143: SIGTERM 으로 끝났습니다 (143)",
+   "tm-kill137: SIGKILL 로 죽었습니다 (137) — OOM 은 아님",
+   "tm-oom137: 메모리 한도(16 MiB)를 넘어 OOM killer 가 죽였습니다 (137, OOMKilled)",
+   "tm-perm126: 명령을 실행할 수 없습니다 (126)",
+   "tm-cmd127: 명령을 찾지 못했습니다 (127)",
+   "tm-exit1: 프로그램이 종료 코드 1 로 끝났습니다"
+  ],
+  "rows": [
+   "tm-created created 0 0",
+   "tm-badentry created 127 0",
+   "tm-unhealthy running 0 unhealthy 0",
+   "tm-restarting restarting 3 7",
+   "tm-segv139 exited 139 시그널 11 0",
+   "tm-stop137 exited 137 SIGKILL (OOM 아님) 0",
+   "tm-term143 exited 143 시그널 15 0",
+   "tm-kill137 exited 137 SIGKILL (OOM 아님) 0",
+   "tm-oom137 exited 137 OOM 0",
+   "tm-perm126 exited 126 0",
+   "tm-cmd127 exited 127 0",
+   "tm-exit1 exited 1 0",
+   "tm-exit0 exited 0 0",
+   "tm-running running 0 0"
+  ],
+  "red": [
+   "tm-cmd127",
+   "tm-exit1",
+   "tm-kill137",
+   "tm-oom137",
+   "tm-perm126",
+   "tm-restarting",
+   "tm-segv139",
+   "tm-stop137"
+  ],
+  "meta": "docker inspect · 컨테이너 14개 · 문제 10개"
  },
  "iostat": {
   "hints": [

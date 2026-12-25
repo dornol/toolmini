@@ -19,6 +19,7 @@ import { isIostat } from './iostat.js';
 import { isSockets, isSsSummary } from './sockets.js';
 import { isOomKill } from './oomkill.js';
 import { isSystemctlStatus } from './systemctl.js';
+import { isDockerPs } from './dockerps.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -286,6 +287,7 @@ const RULES: Rule[] = [
 		const s = t.slice(0, 8000);
 		if (/^\s*FROM\s+[\w./:@${}-]+(\s+AS\s+\w+)?\s*$/im.test(s) && /^\s*(RUN|COPY|CMD|ENTRYPOINT|WORKDIR|ADD|ENV|EXPOSE|ARG)\s/im.test(s)) add({ slug: 'docker', target: 'dockerfile', score: 94, reason: 'Dockerfile (FROM·RUN·COPY)', note: 'Dockerfile 점검' });
 		else if (/^\s*(CONTAINER( ID)?|NAME|ID)\s+.*\bMEM USAGE \/ LIMIT\b/m.test(s.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '')) || /^\{.*"MemUsage":".*"(Name|Container)":/m.test(s)) add({ slug: 'docker', target: 'stats', score: 95, reason: 'docker stats 출력 (컨테이너 메모리 사용·한도)', note: 'docker stats 탭' });
+		else if (isDockerPs(s)) add({ slug: 'docker', target: 'ps', score: 95, reason: 'docker ps -a · docker inspect (컨테이너가 왜 죽었나: 종료 코드·OOMKilled·재시작)', note: '컨테이너 상태 탭' });
 		else if (/^TYPE\s+TOTAL\s+ACTIVE\s+SIZE\s+RECLAIMABLE\s*$/m.test(s) || /^Images space usage:\s*$/m.test(s) || /^\{.*"Reclaimable":.*"Type":"Images"/m.test(s)) add({ slug: 'docker', target: 'df', score: 95, reason: 'docker system df 출력 (디스크 정리)', note: '디스크 탭' });
 		else if (isShowSettings(s)) add({ slug: 'docker', target: 'jvm', score: 93, reason: 'java -XshowSettings 출력 (컨테이너 한도·JVM 이 잡은 최대 힙을 계산과 맞추기)', note: 'JVM 메모리 탭' });
 		else if (/^(NAMESPACE\s+)?(POD\s+)?NAME\s+CPU\(cores\)\s+MEMORY\(bytes\)/m.test(s)) add({ slug: 'docker', target: 'stats', score: 93, reason: 'kubectl top pods 출력 (파드 메모리 사용·한도)', note: 'docker stats 탭' });

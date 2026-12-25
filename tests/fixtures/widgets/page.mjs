@@ -581,6 +581,18 @@ out.svc = {
 	rows: (await page.locator("#svc-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	failed: await page.locator("#svc-table tbody tr.text-error").count()
 };
+// /docker 컨테이너 상태 탭: docker inspect 열넷 → 알림, 표 (OOM 줄이 붉음)
+step = "dockerps";
+await page.goto(`${base}/docker/?tab=ps`);
+await settle();
+await put("#ps-in", fs.readFileSync("docker-inspect.json", "utf8"));
+await settle();
+out.dockerps = {
+	hints: await page.locator(".ps-hint strong").allInnerTexts(),
+	rows: (await page.locator("#ps-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	red: (await page.locator("#ps-table tbody tr.text-error td:first-child").allInnerTexts()).sort(),
+	meta: await page.locator("#ps-meta").innerText().catch(() => null)
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

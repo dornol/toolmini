@@ -14,14 +14,16 @@
 	import * as S from '#lib/dockerstats.js';
 	import * as DF from '#lib/dockerdf.js';
 	import TopologyPanel from '#lib/TopologyPanel.svelte';
+	import PsTab from './PsTab.svelte';
 
-	type Tab = 'run' | 'dockerfile' | 'jvm' | 'stats' | 'df' | 'k8s' | 'topology';
+	type Tab = 'run' | 'dockerfile' | 'jvm' | 'stats' | 'df' | 'ps' | 'k8s' | 'topology';
 	const TABS: [Tab, string][] = [
 		['run', 'run ↔ compose'],
 		['dockerfile', 'Dockerfile'],
 		['jvm', 'JVM 메모리'],
 		['stats', 'docker stats'],
 		['df', '디스크 (system df)'],
+		['ps', '컨테이너 상태 (ps·inspect)'],
 		['k8s', 'compose → K8s'],
 		['topology', '구조 그림 · 점검']
 	];
@@ -282,6 +284,7 @@ p1lez064qzsn   source.local   8.19kB    5 seconds ago   2 seconds ago   5       
 wcjazkz44c7f   source.local   4.1kB     5 seconds ago   2 seconds ago   5         false
 b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5         true`;
 	let dfText = $state(DISK_SAMPLE);
+	let psText = $state('');
 	let dfParsed = $derived(dfText.trim() ? DF.parseDf(dfText) : null);
 	let dfa = $derived(dfParsed && (dfParsed.summary.length || dfParsed.images || dfParsed.volumes || dfParsed.containers || dfParsed.cache) ? DF.analyzeDf(dfParsed) : null);
 	const DF_KIND: Record<DF.Kind, string> = { Images: '이미지', Containers: '컨테이너', 'Local Volumes': '볼륨', 'Build Cache': '빌드 캐시' };
@@ -301,7 +304,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('docker', (h) => {
-		if (h.target === 'jvm') { tab = 'jvm'; applySettings(h.text); } else if (h.target === 'df') { tab = 'df'; dfText = h.text; } else if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+		if (h.target === 'jvm') { tab = 'jvm'; applySettings(h.text); } else if (h.target === 'df') { tab = 'df'; dfText = h.text; } else if (h.target === 'ps') { tab = 'ps'; psText = h.text; } else if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
 	});
 </script>
 
@@ -859,6 +862,10 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 				<p class="text-base-content/70 text-xs">Docker 29 의 빈 daemon 에서 이미지·컨테이너·볼륨·빌드 캐시를 만들어 정리 명령을 하나씩 돌려, 내다본 양과 실제로 줄어든 양을 맞춰 봤습니다.</p>
 			{/if}
 		</div>
+	</section>
+{:else if tab === 'ps'}
+	<section class="panel rounded-tl-none">
+		<div class="card-body gap-3"><PsTab bind:text={psText} /></div>
 	</section>
 {:else if tab === 'k8s'}
 	<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">

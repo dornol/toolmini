@@ -1,0 +1,15 @@
+CONTAINER ID   IMAGE         COMMAND                   CREATED          STATUS                         PORTS     NAMES
+968186a08275   alpine:3.20   "true"                    9 seconds ago    Created                                  tm-created
+0d6225031423   alpine:3.20   "/opt/app/missing-bi…"    9 seconds ago    Created                                  tm-badentry
+6d4d5fffd3ec   alpine:3.20   "sleep 100000"            9 seconds ago    Up 8 seconds (unhealthy)                 tm-unhealthy
+c48fd5836650   alpine:3.20   "sh -c 'exit 3'"          9 seconds ago    Restarting (3) 2 seconds ago             tm-restarting
+daf62c4ef05d   alpine:3.20   "sh -c 'sh -c \"kill …"   9 seconds ago    Exited (139) 9 seconds ago               tm-segv139
+d9fb3aab6895   alpine:3.20   "sleep 100000"            10 seconds ago   Exited (137) 3 seconds ago               tm-stop137
+a5a1f77d4d8b   alpine:3.20   "sh -c 'trap \"exit 1…"   10 seconds ago   Exited (143) 4 seconds ago               tm-term143
+c2f72ee3e51d   alpine:3.20   "sleep 100000"            10 seconds ago   Exited (137) 4 seconds ago               tm-kill137
+e41cda8242a9   alpine:3.20   "sh -c 'tail /dev/ze…"    10 seconds ago   Exited (137) 9 seconds ago               tm-oom137
+4c19cc5286cf   alpine:3.20   "sh -c /etc/passwd"       10 seconds ago   Exited (126) 9 seconds ago               tm-perm126
+14b6c49da32d   alpine:3.20   "sh -c nosuch-command"    10 seconds ago   Exited (127) 9 seconds ago               tm-cmd127
+893b9895e5c0   alpine:3.20   "sh -c 'echo \"fatal:…"   10 seconds ago   Exited (1) 9 seconds ago                 tm-exit1
+004879a9e8e0   alpine:3.20   "true"                    10 seconds ago   Exited (0) 9 seconds ago                 tm-exit0
+c606cd374329   alpine:3.20   "sleep 100000"            10 seconds ago   Up 10 seconds                            tm-running

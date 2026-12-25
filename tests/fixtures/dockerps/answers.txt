@@ -1,0 +1,14 @@
+tm-running running 0 false 0
+tm-exit0 exited 0 false 0
+tm-exit1 exited 1 false 0
+tm-cmd127 exited 127 false 0
+tm-perm126 exited 126 false 0
+tm-oom137 exited 137 true 0
+tm-kill137 exited 137 false 0
+tm-term143 exited 143 false 0
+tm-stop137 exited 137 false 0
+tm-segv139 exited 139 false 0
+tm-restarting restarting 3 false 7
+tm-unhealthy running 0 false 0 unhealthy
+tm-badentry created 127 false 0
+tm-created created 0 false 0
