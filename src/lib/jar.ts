@@ -2,6 +2,7 @@
 // Spring Boot 실행 jar·war 의 라이브러리(BOOT-INF/lib·WEB-INF/lib) 목록·버전·라이브러리 사이 중복 클래스, layers.idx.
 
 import { listEntries, readEntry, readText, isZip, type ZipEntry } from './zip';
+import { pushTo } from './utils.js';
 import { javaOfMajor, minJavaForBoot } from './javaver';
 import { knownVuln, compareVersions } from './deps';
 
@@ -335,7 +336,7 @@ export async function analyzeArchive(bytes: Uint8Array, onProgress?: (done: numb
 function duplicates(libs: Lib[], app: string[]): { cls: string; libs: string[] }[] {
 	const where = new Map<string, string[]>();
 	for (const c of app) where.set(c, ['(앱 클래스)']);
-	for (const l of libs) for (const c of l.classes) where.set(c, [...(where.get(c) ?? []), l.file]);
+	for (const l of libs) for (const c of l.classes) pushTo(where, c, l.file);
 	return [...where.entries()].filter(([, ls]) => ls.length > 1).map(([cls, ls]) => ({ cls: cls.replace(/\.class$/, '').replace(/\//g, '.'), libs: ls }));
 }
 
@@ -366,7 +367,7 @@ function finish(r: Report) {
 	const byArt = new Map<string, Lib[]>();
 	for (const l of r.libs) {
 		const k = `${l.group ?? ''}:${l.artifact}`;
-		byArt.set(k, [...(byArt.get(k) ?? []), l]);
+		pushTo(byArt, k, l);
 	}
 	for (const ls of byArt.values()) if (ls.length > 1) f.push({ level: 'error', title: `같은 라이브러리가 두 버전 들어 있습니다: ${ls[0].artifact}`, facts: ls.map((l) => l.path), advice: ['어느 쪽 클래스가 먼저 읽힐지 클래스패스 순서에 달려 NoSuchMethodError 등이 납니다', '빌드에서 한 버전으로 맞추세요 (의존성 트리 분석 도구에서 원인 찾기)'] });
 	// SLF4J 구현 여럿

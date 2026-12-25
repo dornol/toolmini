@@ -7,6 +7,7 @@
  *  - 지운 파일: NAME 끝의 「 (deleted)」, +L1 이면 NLINK 0
  */
 import type { Hint } from './gclog';
+import { pushTo } from './utils.js';
 
 export type Fd = { cmd: string; pid: number; user: string | null; fd: string; type: string; size: number | null; name: string; deleted: boolean };
 export type Lsof = { from: 'lsof' | 'proc'; fds: Fd[] };
@@ -86,7 +87,7 @@ export type ProcSum = { pid: number; cmd: string; fds: number; byType: Record<st
 /** 프로세스마다: 진짜 fd 수, 종류별, 같은 파일을 여러 번, 지웠는데 열린 것 (같은 inode 는 하나로) */
 export function summarize(l: Lsof): ProcSum[] {
 	const by = new Map<number, Fd[]>();
-	for (const f of l.fds) by.set(f.pid, [...(by.get(f.pid) ?? []), f]);
+	for (const f of l.fds) pushTo(by, f.pid, f);
 	return [...by].map(([pid, fs]) => {
 		const real = fs.filter(isRealFd);
 		const byType: Record<string, number> = {};

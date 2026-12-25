@@ -128,3 +128,15 @@ it('알아보기·홈 감지: lsof 다섯·/proc/<pid>/fd 는 열린 파일 탭 
 	assert.deepEqual([detect(ls)[0].slug, detect(ls)[0].target], ['server-tools', undefined]);
 	assert.deepEqual(parseLsof('hello').fds, []);
 });
+
+it('큰 lsof (모든 프로세스 수만 줄) 도 줄 수에 비례: 3MB 가 1초 안 (프로세스마다 배열을 다시 만들면 제곱으로 느려진다)', () => {
+	const b = read('debian-12.lsof-nP.txt').split('\n');
+	const big = [b[0], ...Array.from({ length: 600 }, () => b.slice(1)).flat()].join('\n');
+	assert.ok(big.length > 3e6);
+	const t = performance.now();
+	const s = summarize(parseLsof(big));
+	lsofHints(parseLsof(big));
+	assert.ok(performance.now() - t < 1000, `${performance.now() - t}ms`);
+	assert.equal(s[0].fds, 64 * 600);
+});
+

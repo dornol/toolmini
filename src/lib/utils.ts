@@ -63,3 +63,11 @@ export function minOf(xs: Iterable<number>): number {
 	for (const x of xs) if (x < m) m = x;
 	return m;
 }
+
+/** map 의 k 배열에 v 를 더한다 (없으면 만든다). map.set(k, [...(map.get(k) ?? []), v]) 는 열쇠 하나에 쌓일수록 제곱으로 느려진다 (GC 멈춤 10만 개에 7초) */
+export function pushTo<K, V>(map: Map<K, V[]>, k: K, v: V): void {
+	const xs = map.get(k);
+	if (xs) xs.push(v);
+	else map.set(k, [v]);
+}
+

@@ -1,3 +1,4 @@
+import { pushTo } from './utils.js';
 // 의존성 트리 분석: `gradle dependencies` · `mvn dependency:tree` (-Dverbose 포함) 출력 → 트리, 버전 충돌, 같이 움직여야 할 라이브러리의 버전 어긋남,
 // 함께 있으면 안 되는 라이브러리, 잘 알려진 취약 버전, 두 트리 비교.
 
@@ -364,7 +365,7 @@ function familyFindings(libs: Map<string, Lib>): Finding[] {
 		const by = new Map<string, Lib[]>();
 		for (const l of ms) {
 			const k = f.level === 'minor' ? minorKey(l.version) : l.version;
-			by.set(k, [...(by.get(k) ?? []), l]);
+			pushTo(by, k, l);
 		}
 		if (by.size < 2) continue;
 		const groups = [...by.entries()].sort((a, b) => b[1].length - a[1].length);

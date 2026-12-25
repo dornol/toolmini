@@ -1,3 +1,4 @@
+import { pushTo } from './utils.js';
 // Spring Boot Actuator 메트릭 분석: /actuator/prometheus (Prometheus 텍스트·OpenMetrics) 와 /actuator/metrics JSON 을 읽어
 // HTTP 요청(URI 별 건수·오류·p50/p95/p99), HikariCP 풀, Tomcat 스레드, JVM 메모리·GC·스레드, 로그 레벨 개수를 정리하고
 // 바닥난 자원을 짚는다. 이전 스냅숏을 주면 카운터·히스토그램은 그 사이 증가량으로 계산한다.
@@ -241,7 +242,7 @@ function httpRows(p: Parsed, metric: string, uriKey: 'uri'): HttpRow[] {
 		} else if (suf === '' && s.labels.quantile) {
 			const r = g(s);
 			const q = Number(s.labels.quantile);
-			r.qs.set(q, [...(r.qs.get(q) ?? []), s.value]);
+			pushTo(r.qs, q, s.value);
 		}
 	}
 	const rows: HttpRow[] = [];

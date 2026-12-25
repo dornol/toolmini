@@ -1,3 +1,4 @@
+import { pushTo } from './utils.js';
 // docker stats 출력 읽기: 컨테이너마다 메모리 사용·한도·여유, 합계, 한도 없는 컨테이너, 여러 번 잰 결과의 증가량
 // 받는 형식 (Docker 29 로 직접 찍어 확인, tests/fixtures/docker-stats):
 //   docker stats --no-stream [-a]          CONTAINER ID   NAME   CPU %   MEM USAGE / LIMIT   MEM %   NET I/O   BLOCK I/O   PIDS
@@ -349,7 +350,7 @@ export function analyze(p: Parsed, opt: { host?: number | null } = {}): Analysis
 	for (const s of snaps)
 		for (const r of s.rows) {
 			last.set(r.name, r);
-			if (r.usage != null && !(r.usage === 0 && r.limit === 0)) series.set(r.name, [...(series.get(r.name) ?? []), r.usage]);
+			if (r.usage != null && !(r.usage === 0 && r.limit === 0)) pushTo(series, r.name, r.usage);
 		}
 	const rows = [...last.values()];
 	const live = rows.filter((r) => !(r.usage === 0 && r.limit === 0));

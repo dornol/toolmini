@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { pushTo } from '#lib/utils.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -32,7 +33,7 @@
 	const groups = $derived.by(() => {
 		if (!r?.ok) return [];
 		const m = new Map<string, Change[]>();
-		for (const c of r.changes) if (show[c.sev]) m.set(c.op ?? '(문서)', [...(m.get(c.op ?? '(문서)') ?? []), c]);
+		for (const c of r.changes) if (show[c.sev]) pushTo(m, c.op ?? '(문서)', c);
 		const rank = (xs: Change[]) => (xs.some((x) => x.sev === 'breaking') ? 0 : xs.some((x) => x.sev === 'warning') ? 1 : 2);
 		const order: Record<Severity, number> = { breaking: 0, warning: 1, info: 2 };
 		for (const xs of m.values()) xs.sort((x, y) => order[x.sev] - order[y.sev]);

@@ -2,7 +2,7 @@
  * Java GC 로그 해석: JDK 9+ 통합 로깅(-Xlog:gc*)과 JDK 8(-XX:+PrintGCDetails, -verbose:gc).
  * G1·Parallel·Serial·CMS·ZGC(세대 포함)·Shenandoah. 실제 JDK 8·17·21·25 로그로 만든 규칙이다.
  */
-import { maxOf, minOf } from "./utils";
+import { maxOf, minOf, pushTo } from "./utils";
 
 export type PauseKind = "young" | "mixed" | "full" | "remark" | "other";
 export type Pause = {
@@ -349,7 +349,7 @@ function parseUnified(lines: string[]): GcLog {
     }
     if ((x = RE.toSpace.exec(msg))) {
       const id = Number(x[1]);
-      flagsById.set(id, [...(flagsById.get(id) ?? []), "to-space exhausted"]);
+      pushTo(flagsById, id, "to-space exhausted");
       byId.get(id)?.flags.push("to-space exhausted");
       continue;
     }
@@ -364,7 +364,7 @@ function parseUnified(lines: string[]): GcLog {
     if ((x = RE.humongous.exec(msg))) {
       if (Number(x[2]) > 0) {
         const id = Number(x[1]);
-        flagsById.set(id, [...(flagsById.get(id) ?? []), `humongous ${x[2]}`]);
+        pushTo(flagsById, id, `humongous ${x[2]}`);
       }
       continue;
     }
@@ -746,7 +746,7 @@ export function groups(log: GcLog): Group[] {
   const by = new Map<string, Pause[]>();
   for (const p of log.pauses) {
     const k = `${p.name}|${p.cause ?? ""}`;
-    by.set(k, [...(by.get(k) ?? []), p]);
+    pushTo(by, k, p);
   }
   return [...by.entries()]
     .map(([key, ps]) => ({

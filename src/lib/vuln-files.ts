@@ -1,3 +1,4 @@
+import { pushTo } from './utils.js';
 /**
  * 취약점 검사(vuln.ts)가 읽는 프로젝트 파일: pom.xml, build.gradle(.kts), libs.versions.toml, requirements.txt,
  * go.mod·go.sum, Cargo.lock, yarn.lock(v1·berry), pnpm-lock.yaml, poetry.lock, uv.lock, Pipfile.lock, composer.lock, Gemfile.lock,
@@ -143,7 +144,7 @@ function tomlSections(text: string): Map<string, { line: number; key: string; va
 		const s = /^\[([\w.-]+)\]$/.exec(l);
 		if (s) return void (sec = s[1]);
 		const kv = /^([\w.-]+|"[^"]+")\s*=\s*(.+)$/.exec(l);
-		if (kv && sec) out.set(sec, [...(out.get(sec) ?? []), { line: i + 1, key: kv[1].replace(/"/g, ''), value: kv[2].trim() }]);
+		if (kv && sec) pushTo(out, sec, { line: i + 1, key: kv[1].replace(/"/g, ''), value: kv[2].trim() });
 	});
 	return out;
 }

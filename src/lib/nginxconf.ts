@@ -1,3 +1,4 @@
+import { pushTo } from './utils.js';
 // nginx 설정 읽기: 붙여 넣은 설정(nginx -T)과 요청 URL 로 어느 server·location 이 받는지, rewrite·return·proxy_pass 뒤
 // 백엔드가 받는 주소, 정적 파일 경로를 nginx 의 규칙대로 따라간다. 흔한 설정 실수도 짚는다.
 // 규칙은 nginx 1.31 에 같은 설정을 올려 확인한 결과(tests/fixtures/nginx)에 맞춘다.
@@ -636,7 +637,7 @@ export function lint(m: Model): Lint[] {
 		if (s.listens.some((l) => l.ssl) && !(s.node.children ?? []).some((c) => c.name === 'ssl_certificate') && !(m.http?.children ?? []).some((c) => c.name === 'ssl_certificate')) out.push({ level: 'error', line: s.node.line, msg: `server #${s.index + 1} 이 ssl 로 듣는데 ssl_certificate 가 없습니다.` });
 	}
 	const ports = new Map<number, Server[]>();
-	for (const s of m.servers) for (const l of s.listens) if (l.def) ports.set(l.port, [...(ports.get(l.port) ?? []), s]);
+	for (const s of m.servers) for (const l of s.listens) if (l.def) pushTo(ports, l.port, s);
 	for (const [p, ss] of ports) if (ss.length > 1) out.push({ level: 'error', line: ss[1].node.line, msg: `포트 ${p} 에 default_server 가 ${ss.length}개입니다 (nginx -t: "a duplicate default server").` });
 	return out.sort((a, b) => a.line - b.line);
 }

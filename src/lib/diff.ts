@@ -1,5 +1,6 @@
 /** 텍스트 / JSON diff 모델 (렌더링은 컴포넌트에서) */
 import { diffArrays, diffWordsWithSpace, diffChars, createTwoFilesPatch, parsePatch } from 'diff';
+import { pushTo } from './utils.js';
 
 export type Part = { value: string; changed: boolean };
 export type Cell = { no: number; text: string; parts?: Part[] } | null;
@@ -372,7 +373,7 @@ export function jsonDiff(a: Json, b: Json, ignoreArrayOrder = false): JsonChange
 				// 다중집합 비교: 짝이 없는 원소만 추가/삭제로 보고
 				const key = (v: Json) => JSON.stringify(canonical(v, true));
 				const pool = new Map<string, number[]>();
-				ya.forEach((v, j) => pool.set(key(v), [...(pool.get(key(v)) ?? []), j]));
+				ya.forEach((v, j) => pushTo(pool, key(v), j));
 				const matched = new Set<number>();
 				xa.forEach((v, i) => {
 					const js = pool.get(key(v));

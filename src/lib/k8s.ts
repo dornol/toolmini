@@ -3,6 +3,7 @@
  * kubeconform(공식 스키마)으로 검사하고, k3s 에 실제로 올려 파드가 Ready 가 되는지로 확인했다.
  */
 import { parse as parseYaml } from 'yaml';
+import { pushTo } from './utils.js';
 import { toYaml, type Note } from './docker.js';
 import { shellSplit } from './curl.js';
 
@@ -443,7 +444,7 @@ export function composeToK8s(src: string, opt: K8sOptions = K8S_DEFAULTS): K8sRe
 		const hosts = Array.isArray(s.extra_hosts) ? (s.extra_hosts as string[]).map((h) => h.split(/[:=](?=[^:=]*$)/)) : Object.entries((s.extra_hosts as Obj) ?? {}).map(([k, v]) => [k, String(v)]);
 		if (hosts.length) {
 			const byIp = new Map<string, string[]>();
-			for (const [h, ip] of hosts) byIp.set(ip, [...(byIp.get(ip) ?? []), h]);
+			for (const [h, ip] of hosts) pushTo(byIp, ip, h);
 			pod.hostAliases = [...byIp].map(([ip, hostnames]) => ({ ip, hostnames }));
 		}
 		const dns = [s.dns].flat().filter(Boolean) as string[];
