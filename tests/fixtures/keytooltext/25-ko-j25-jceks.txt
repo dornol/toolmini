@@ -1,0 +1,11 @@
+키 저장소 유형: JCEKS
+키 저장소 제공자: SunJCE
+
+키 저장소에 3개의 항목이 포함되어 있습니다.
+
+ec-key, 2026. 12. 10., PrivateKeyEntry, 
+인증서 지문(SHA-256): 1B:35:D7:67:E9:03:6E:15:8F:58:F9:C4:32:30:3F:AE:8A:F3:C7:CC:53:BE:B6:5E:3A:86:55:F6:5A:4B:77:AC
+server, 2026. 12. 10., PrivateKeyEntry, 
+인증서 지문(SHA-256): 8E:DD:82:57:AA:6E:F7:B8:58:96:78:45:ED:CB:ED:38:11:02:AC:DA:C5:35:C2:DB:25:2E:27:2B:A1:F0:F4:D3
+trusted-ec, 2026. 12. 10., trustedCertEntry, 
+인증서 지문(SHA-256): 1B:35:D7:67:E9:03:6E:15:8F:58:F9:C4:32:30:3F:AE:8A:F3:C7:CC:53:BE:B6:5E:3A:86:55:F6:5A:4B:77:AC

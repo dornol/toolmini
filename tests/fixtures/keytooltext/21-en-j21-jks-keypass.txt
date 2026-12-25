@@ -1,0 +1,7 @@
+Keystore type: JKS
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+server, Dec 10, 2026, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): C3:DB:19:26:15:34:9A:07:73:43:99:7F:13:01:6C:6B:C3:F9:C9:1E:BB:4E:A6:58:A1:1A:41:C6:C3:D8:6C:78

@@ -1,0 +1,36 @@
+Keystore type: PKCS12
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+Alias name: root
+Creation date: Dec 24, 2026
+Entry type: trustedCertEntry
+
+Owner: CN=ec.example.com
+Issuer: CN=ec.example.com
+Serial number: 580e956906da7852
+Valid from: Thu Dec 10 12:10:40 UTC 2026 until: Sat Jan 09 12:10:40 UTC 2027
+Certificate fingerprints:
+	 SHA1: 47:36:B7:43:56:44:38:C6:9C:30:CC:7D:5E:17:19:EE:CA:63:47:09
+	 SHA256: E6:2D:B8:DE:81:78:31:AF:CB:FE:5C:13:B4:FA:63:99:D9:90:94:D3:86:04:FF:E0:8E:82:1A:E5:A9:62:93:74
+Signature algorithm name: SHA384withECDSA
+Subject Public Key Algorithm: 256-bit EC (secp256r1) key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 4A FD 07 D6 0D B3 82 0D   C0 55 94 00 8F B4 70 FE  J........U....p.
+0010: A4 96 F1 5A                                        ...Z
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+

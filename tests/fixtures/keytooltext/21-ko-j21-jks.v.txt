@@ -1,0 +1,106 @@
+키 저장소 유형: JKS
+키 저장소 제공자: SUN
+
+키 저장소에 3개의 항목이 포함되어 있습니다.
+
+별칭 이름: ec-key
+생성 날짜: 2026. 12. 10.
+항목 유형: PrivateKeyEntry
+인증서 체인 길이: 1
+인증서[1]:
+소유자: CN=ec.example.com
+발행자: CN=ec.example.com
+일련 번호: f3080c0e856789d6
+적합한 시작 날짜: Thu Dec 10 12:10:39 UTC 2026 종료 날짜: Sat Jan 09 12:10:39 UTC 2027
+인증서 지문:
+	 SHA1: 2B:1F:70:3F:E8:58:7F:0E:14:57:39:A8:B6:58:B9:B6:78:AB:48:48
+	 SHA256: C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B
+서명 알고리즘 이름: SHA384withECDSA
+주체 공용 키 알고리즘: 256비트 EC (secp256r1) 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 54 51 CE 7C 1F 59 02 3D   B6 2F 85 91 BF AC F3 BE  TQ...Y.=./......
+0010: CE 07 97 90                                        ....
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+
+별칭 이름: server
+생성 날짜: 2026. 12. 10.
+항목 유형: PrivateKeyEntry
+인증서 체인 길이: 1
+인증서[1]:
+소유자: CN=localhost, OU=Dev, O=Example, C=KR
+발행자: CN=localhost, OU=Dev, O=Example, C=KR
+일련 번호: 4bd5093b83d5fa9e
+적합한 시작 날짜: Thu Dec 10 12:10:39 UTC 2026 종료 날짜: Fri Dec 10 12:10:39 UTC 2027
+인증서 지문:
+	 SHA1: F2:FA:B3:99:C9:F0:6E:8F:D2:CF:8A:85:84:44:ED:A1:21:73:B0:A7
+	 SHA256: DD:C0:14:4D:F1:2E:90:EA:91:F0:55:85:8C:2F:D0:B4:47:86:7F:7D:FD:FB:F8:BD:14:CC:17:9D:AE:A5:74:DC
+서명 알고리즘 이름: SHA384withRSA
+주체 공용 키 알고리즘: 2048비트 RSA 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.17 Criticality=false
+SubjectAlternativeName [
+  DNSName: localhost
+  IPAddress: 127.0.0.1
+]
+
+#2: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 03 2B 31 27 37 FD 5E EE   0B 43 16 31 B4 66 17 9C  .+1'7.^..C.1.f..
+0010: 57 E0 87 81                                        W...
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+
+별칭 이름: trusted-ec
+생성 날짜: 2026. 12. 10.
+항목 유형: trustedCertEntry
+
+소유자: CN=ec.example.com
+발행자: CN=ec.example.com
+일련 번호: f3080c0e856789d6
+적합한 시작 날짜: Thu Dec 10 12:10:39 UTC 2026 종료 날짜: Sat Jan 09 12:10:39 UTC 2027
+인증서 지문:
+	 SHA1: 2B:1F:70:3F:E8:58:7F:0E:14:57:39:A8:B6:58:B9:B6:78:AB:48:48
+	 SHA256: C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B
+서명 알고리즘 이름: SHA384withECDSA
+주체 공용 키 알고리즘: 256비트 EC (secp256r1) 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 54 51 CE 7C 1F 59 02 3D   B6 2F 85 91 BF AC F3 BE  TQ...Y.=./......
+0010: CE 07 97 90                                        ....
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+

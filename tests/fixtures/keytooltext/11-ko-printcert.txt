@@ -1,0 +1,69 @@
+인증서[1]:
+소유자: CN=chain.example
+발행자: CN=Test Intermediate
+일련 번호: 17051eea182551304ce5881241ba2f514220bb81
+적합한 시작 날짜: Thu Dec 10 12:10:45 UTC 2026 종료 날짜: Wed Mar 10 12:10:45 UTC 2027
+인증서 지문:
+	 SHA1: 53:A6:47:8E:F9:5A:F6:E0:98:4D:10:94:2E:FD:04:23:2C:9A:6A:3F
+	 SHA256: 9F:94:C6:8B:C6:54:05:7E:C7:69:A4:80:ED:28:99:68:9F:2D:4C:37:D6:AC:14:F9:10:CE:69:16:AE:DC:D3:46
+서명 알고리즘 이름: SHA256withRSA
+주체 공용 키 알고리즘: 256비트 EC (secp256r1) 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.17 Criticality=false
+SubjectAlternativeName [
+  DNSName: chain.example
+]
+
+
+인증서[2]:
+소유자: CN=Test Intermediate
+발행자: CN=Test Root CA
+일련 번호: 6d35245a1c2dc44c0991f503c6035c491f283181
+적합한 시작 날짜: Thu Dec 10 12:10:45 UTC 2026 종료 날짜: Tue Dec 09 12:10:45 UTC 2031
+인증서 지문:
+	 SHA1: AB:85:1A:96:7C:9D:9E:32:C4:9E:5D:C8:5A:61:75:11:3E:5C:65:9C
+	 SHA256: 3A:34:73:1D:F3:1B:B5:1A:D4:F8:95:7F:9B:FA:00:28:52:2E:27:3A:E5:E7:EC:6B:11:86:DE:C2:11:40:C9:DD
+서명 알고리즘 이름: SHA256withRSA
+주체 공용 키 알고리즘: 2048비트 RSA 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.19 Criticality=true
+BasicConstraints:[
+  CA:true
+  PathLen:2147483647
+]
+
+
+인증서[3]:
+소유자: CN=Test Root CA
+발행자: CN=Test Root CA
+일련 번호: 2f4d5b70ddf3885b4b98d6bc103a90d19860846
+적합한 시작 날짜: Thu Dec 10 12:10:45 UTC 2026 종료 날짜: Sun Dec 07 12:10:45 UTC 2036
+인증서 지문:
+	 SHA1: 9E:8E:E9:35:BC:DC:73:5B:9C:A8:FE:8C:39:DC:B8:AD:3E:28:A5:1B
+	 SHA256: BF:DC:EF:79:41:A5:4E:85:E4:4A:DF:C1:CC:AE:B3:DF:04:93:65:F2:52:43:6F:1C:E5:02:FC:16:17:AA:58:4E
+서명 알고리즘 이름: SHA256withRSA
+주체 공용 키 알고리즘: 2048비트 RSA 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.19 Criticality=true
+BasicConstraints:[
+  CA:true
+  PathLen:2147483647
+]
+
+#2: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: BF 02 B4 6D 5E AB 2D 06   E5 5F BC 13 78 34 3E 16  ...m^.-.._..x4>.
+0010: 8B 38 6A 86                                        .8j.
+]
+]
+

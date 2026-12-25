@@ -1,0 +1,37 @@
+Keystore type: PKCS12
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+Alias name: server
+Creation date: Dec 10, 2026
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=legacy
+Issuer: CN=legacy
+Serial number: fae9447309f07400
+Valid from: Thu Dec 10 12:10:44 UTC 2026 until: Wed Mar 10 12:10:44 UTC 2027
+Certificate fingerprints:
+	 SHA1: C7:5D:1F:B0:3E:8E:C9:BF:0A:89:C0:0C:9C:6C:4B:73:8E:6B:22:3C
+	 SHA256: F7:C8:7E:55:C6:57:2A:8E:47:B0:A7:91:75:E7:67:26:52:2A:8B:BF:AB:0C:DF:4B:40:82:01:38:AB:D6:8E:5D
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: BF C2 96 A5 FC 49 B1 85   4E 5F B2 3B 0E C8 EB 8E  .....I..N_.;....
+0010: 2A 8F EA 98                                        *...
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+

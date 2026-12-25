@@ -1,0 +1,106 @@
+Keystore type: jks
+Keystore provider: SUN
+
+Your keystore contains 3 entries
+
+Alias name: ec-key
+Creation date: Dec 10, 2026
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=ec.example.com
+Issuer: CN=ec.example.com
+Serial number: a20152862b3556a0
+Valid from: Thu Dec 10 12:10:36 UTC 2026 until: Sat Jan 09 12:10:36 UTC 2027
+Certificate fingerprints:
+	 SHA1: E2:F7:F2:20:CB:9C:1E:56:B2:DA:50:7A:0C:EC:23:AD:61:A8:5F:1F
+	 SHA256: 48:88:1D:6B:06:85:28:A5:E8:8C:3D:EE:4D:5A:55:AF:2A:C4:2E:FE:12:DE:73:C4:11:88:A7:20:B7:6E:B7:E0
+Signature algorithm name: SHA256withECDSA
+Subject Public Key Algorithm: 256-bit EC (secp256r1) key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 48 86 5A 46 AE 8F 60 21   07 39 E5 D4 B3 22 CA C9  H.ZF..`!.9..."..
+0010: B1 02 0F 85                                        ....
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+
+Alias name: server
+Creation date: Dec 10, 2026
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=localhost, OU=Dev, O=Example, C=KR
+Issuer: CN=localhost, OU=Dev, O=Example, C=KR
+Serial number: a83fc004efe12a17
+Valid from: Thu Dec 10 12:10:36 UTC 2026 until: Fri Dec 10 12:10:36 UTC 2027
+Certificate fingerprints:
+	 SHA1: 19:24:3B:BF:B6:14:47:FE:77:0A:E4:11:24:01:11:14:CA:82:D5:79
+	 SHA256: DE:9F:74:1B:46:41:C2:A2:2A:BA:BB:B2:64:C6:0C:7B:44:81:8C:D2:53:78:F9:F4:2D:9B:5E:47:78:E4:96:69
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.17 Criticality=false
+SubjectAlternativeName [
+  DNSName: localhost
+  IPAddress: 127.0.0.1
+]
+
+#2: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 09 F9 50 11 C5 95 2E 2F   71 B0 8B 7C 5E 24 85 5D  ..P..../q...^$.]
+0010: 79 E8 8D D8                                        y...
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+
+Alias name: trusted-ec
+Creation date: Dec 10, 2026
+Entry type: trustedCertEntry
+
+Owner: CN=ec.example.com
+Issuer: CN=ec.example.com
+Serial number: a20152862b3556a0
+Valid from: Thu Dec 10 12:10:36 UTC 2026 until: Sat Jan 09 12:10:36 UTC 2027
+Certificate fingerprints:
+	 SHA1: E2:F7:F2:20:CB:9C:1E:56:B2:DA:50:7A:0C:EC:23:AD:61:A8:5F:1F
+	 SHA256: 48:88:1D:6B:06:85:28:A5:E8:8C:3D:EE:4D:5A:55:AF:2A:C4:2E:FE:12:DE:73:C4:11:88:A7:20:B7:6E:B7:E0
+Signature algorithm name: SHA256withECDSA
+Subject Public Key Algorithm: 256-bit EC (secp256r1) key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 48 86 5A 46 AE 8F 60 21   07 39 E5 D4 B3 22 CA C9  H.ZF..`!.9..."..
+0010: B1 02 0F 85                                        ....
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+

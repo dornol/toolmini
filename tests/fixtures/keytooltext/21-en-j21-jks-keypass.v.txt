@@ -1,0 +1,37 @@
+Keystore type: JKS
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+Alias name: server
+Creation date: Dec 10, 2026
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=kp
+Issuer: CN=kp
+Serial number: 525c5168d2d5de72
+Valid from: Thu Dec 10 12:10:40 UTC 2026 until: Wed Mar 10 12:10:40 UTC 2027
+Certificate fingerprints:
+	 SHA1: B3:E2:A8:AF:B1:8A:21:5B:C3:16:AD:D7:79:34:FE:B4:84:AB:77:13
+	 SHA256: C3:DB:19:26:15:34:9A:07:73:43:99:7F:13:01:6C:6B:C3:F9:C9:1E:BB:4E:A6:58:A1:1A:41:C6:C3:D8:6C:78
+Signature algorithm name: SHA384withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 34 DF 6C AF E9 D6 36 D8   95 1F F4 FD 2A 07 42 E8  4.l...6.....*.B.
+0010: 92 6F 54 E1                                        .oT.
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+

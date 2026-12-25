@@ -1,0 +1,12 @@
+키 저장소 유형: PKCS12
+키 저장소 제공자: SUN
+
+키 저장소에 4개의 항목이 포함되어 있습니다.
+
+aes-secret, 2026. 12. 10., SecretKeyEntry, 
+ec-key, 2026. 12. 10., PrivateKeyEntry, 
+인증서 지문(SHA-256): AB:58:9A:A0:18:2E:83:44:A2:94:10:A9:9D:8F:A4:7E:F7:6E:0B:0E:31:4A:12:C6:36:72:2D:73:77:C2:1E:C7
+server, 2026. 12. 10., PrivateKeyEntry, 
+인증서 지문(SHA-256): F4:6C:CE:33:75:97:64:28:83:91:A6:98:1D:B2:3C:3D:1F:6F:46:C6:4C:1A:F3:B1:A8:E1:75:61:95:E4:A1:8F
+trusted-ec, 2026. 12. 24., trustedCertEntry, 
+인증서 지문(SHA-256): AB:58:9A:A0:18:2E:83:44:A2:94:10:A9:9D:8F:A4:7E:F7:6E:0B:0E:31:4A:12:C6:36:72:2D:73:77:C2:1E:C7

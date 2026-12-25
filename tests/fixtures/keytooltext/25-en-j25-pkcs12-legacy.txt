@@ -1,0 +1,7 @@
+Keystore type: PKCS12
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+server, Dec 10, 2026, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): F7:C8:7E:55:C6:57:2A:8E:47:B0:A7:91:75:E7:67:26:52:2A:8B:BF:AB:0C:DF:4B:40:82:01:38:AB:D6:8E:5D

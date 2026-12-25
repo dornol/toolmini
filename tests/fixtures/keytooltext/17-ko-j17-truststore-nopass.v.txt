@@ -1,0 +1,36 @@
+키 저장소 유형: PKCS12
+키 저장소 제공자: SUN
+
+키 저장소에 1개의 항목이 포함되어 있습니다.
+
+별칭 이름: root
+생성 날짜: 2026. 12. 24.
+항목 유형: trustedCertEntry
+
+소유자: CN=ec.example.com
+발행자: CN=ec.example.com
+일련 번호: 8f8bff4bd17cd181
+적합한 시작 날짜: Thu Dec 10 12:10:37 UTC 2026 종료 날짜: Sat Jan 09 12:10:37 UTC 2027
+인증서 지문:
+	 SHA1: E1:B9:16:9A:AC:D4:FB:BF:41:4D:29:6B:C9:BA:BE:C0:C8:8E:9F:77
+	 SHA256: 0A:5A:CD:AE:F9:2E:4C:D7:53:5E:42:2B:57:9F:9B:44:9C:DD:C6:83:C7:F4:37:8C:2D:39:B0:F4:70:88:B2:DC
+서명 알고리즘 이름: SHA256withECDSA
+주체 공용 키 알고리즘: 256비트 EC (secp256r1) 키
+버전: 3
+
+확장: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: AF 26 B1 27 68 80 5C 84   6C EF 48 B4 56 30 07 8B  .&.'h.\.l.H.V0..
+0010: CA 69 37 83                                        .i7.
+]
+]
+
+
+
+*******************************************
+*******************************************
+
+
