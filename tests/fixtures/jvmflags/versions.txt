@@ -1,0 +1,5 @@
+8 x86_64 openjdk version "1.8.0_514"
+11 x86_64 openjdk version "11.0.33.1" 2026-11-17
+17 x86_64 openjdk version "17.0.21.1" 2026-11-17
+21 x86_64 openjdk version "21.0.13.1" 2026-11-17 LTS
+25 x86_64 openjdk version "25.0.5.1" 2026-11-17 LTS

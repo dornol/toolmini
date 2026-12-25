@@ -1,0 +1,115 @@
+# JDK 마다 `java <이 줄> -version` 으로 돌려 본다 (make.sh). 한 줄 = 한 옵션(공백으로 나뉜 것은 함께 넘김)
+# 메모리
+-Xmx512m
+-Xms256m
+-Xmn128m
+-Xss1m
+-XX:MaxRAMPercentage=75.0
+-XX:InitialRAMPercentage=50.0
+-XX:MinRAMPercentage=50.0
+-XX:MaxRAM=1g
+-XX:MaxMetaspaceSize=256m
+-XX:MetaspaceSize=128m
+-XX:PermSize=128m
+-XX:MaxPermSize=256m
+-XX:MaxDirectMemorySize=256m
+-XX:ReservedCodeCacheSize=240m
+-XX:CompressedClassSpaceSize=256m
+-XX:+UseCompressedOops
+-XX:NewRatio=2
+-XX:SurvivorRatio=8
+-XX:MaxTenuringThreshold=15
+-XX:+AlwaysPreTouch
+-XX:+UseContainerSupport
+-XX:ActiveProcessorCount=2
+-XX:+UseTransparentHugePages
+# GC 고르기
+-XX:+UseG1GC
+-XX:+UseParallelGC
+-XX:+UseParallelOldGC
+-XX:+UseSerialGC
+-XX:+UseConcMarkSweepGC
+-XX:+UseParNewGC
+-XX:+UseZGC
+-XX:+UseZGC -XX:+ZGenerational
+-XX:+UseShenandoahGC
+-XX:+UseEpsilonGC
+-XX:+UnlockExperimentalVMOptions -XX:+UseEpsilonGC
+# GC 조율
+-XX:MaxGCPauseMillis=200
+-XX:G1HeapRegionSize=4m
+-XX:InitiatingHeapOccupancyPercent=45
+-XX:ParallelGCThreads=4
+-XX:ConcGCThreads=2
+-XX:CMSInitiatingOccupancyFraction=70
+-XX:+UseCMSInitiatingOccupancyOnly
+-XX:+CMSClassUnloadingEnabled
+-XX:+ExplicitGCInvokesConcurrent
+-XX:+DisableExplicitGC
+-XX:+UseStringDeduplication
+-XX:+ParallelRefProcEnabled
+-XX:+ScavengeBeforeFullGC
+# GC 로그
+-verbose:gc
+-XX:+PrintGC
+-XX:+PrintGCDetails
+-XX:+PrintGCDateStamps
+-XX:+PrintGCTimeStamps
+-XX:+PrintTenuringDistribution
+-XX:+PrintGCApplicationStoppedTime
+-XX:+PrintHeapAtGC
+-XX:+PrintAdaptiveSizePolicy
+-Xloggc:/tmp/gc.log
+-XX:+UseGCLogFileRotation
+-XX:NumberOfGCLogFiles=5
+-XX:GCLogFileSize=10m
+-Xlog:gc*:file=/tmp/gc.log:time,uptime,level,tags:filecount=5,filesize=10m
+# 장애 대비
+-XX:+HeapDumpOnOutOfMemoryError
+-XX:HeapDumpPath=/tmp
+-XX:+ExitOnOutOfMemoryError
+-XX:+CrashOnOutOfMemoryError
+-XX:OnOutOfMemoryError=kill
+-XX:ErrorFile=/tmp/hs_err_pid%p.log
+-XX:NativeMemoryTracking=summary
+-XX:+FlightRecorder
+-XX:StartFlightRecording=duration=1s,filename=/tmp/x.jfr
+-XX:-OmitStackTraceInFastThrow
+-XX:+PrintCommandLineFlags
+# JIT · 기타
+-XX:+TieredCompilation
+-XX:TieredStopAtLevel=1
+-XX:+AggressiveOpts
+-XX:+UseBiasedLocking
+-XX:+UseFastAccessorMethods
+-XX:+UseStringCache
+-XX:+OptimizeStringConcat
+-XX:+UseCodeCacheFlushing
+-XX:+UseCompressedClassPointers
+-XX:+UseNUMA
+-XX:+UseAppCDS
+-Xshare:auto
+-Xverify:none
+-noverify
+-Xincgc
+-server
+-client
+-d64
+# 모듈 · 시스템 속성
+--add-opens java.base/java.lang=ALL-UNNAMED
+--add-exports java.base/sun.nio.ch=ALL-UNNAMED
+--illegal-access=permit
+-XX:+EnableDynamicAgentLoading
+-Djava.security.egd=file:/dev/./urandom
+-Dfile.encoding=UTF-8
+-Duser.timezone=Asia/Seoul
+-Djava.net.preferIPv4Stack=true
+# 함께 쓸 때 (앱의 옵션끼리 검사와 맞춘다)
+-XX:+UseG1GC -XX:+UseParallelGC
+-XX:+UseSerialGC -XX:+UseZGC
+-Xms1g -Xmx512m
+-Xmx256m -Xmx1g -XX:+PrintCommandLineFlags
+-Xmx512m -XX:MaxRAMPercentage=75.0 -XX:+PrintCommandLineFlags
+-XX:InitialRAMPercentage=80.0 -XX:MaxRAMPercentage=50.0
+-XX:+UseZGC -XX:+UnlockExperimentalVMOptions
+-XX:+UnlockExperimentalVMOptions -XX:+UseZGC
