@@ -540,6 +540,20 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /server-tools 소켓 탭: ss -tanp → 상태 타일, CLOSE_WAIT 안내, 포트 표
+step = "sockets";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "소켓 (ss·netstat)" }).click();
+await settle();
+await put("#sock-in", fs.readFileSync("sockets-rocky.txt", "utf8"));
+await settle();
+out.sockets = {
+	tiles: await page.locator("#sock-tiles dt").allInnerTexts(),
+	hints: await page.locator(".sock-hint strong").allInnerTexts(),
+	ports: await page.locator("#sock-ports tbody tr td:first-child").allInnerTexts(),
+	meta: await page.locator("#sock-meta").innerText().catch(() => null)
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

@@ -11,6 +11,7 @@ import * as NM from '../../src/lib/nmt.ts';
 import * as VS from '../../src/lib/vmstat.ts';
 import * as TP from '../../src/lib/top.ts';
 import * as IO from '../../src/lib/iostat.ts';
+import * as SOC from '../../src/lib/sockets.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -152,6 +153,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
 			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
 			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
+		}
+		// /server-tools 소켓 (Rocky 9 ss -tanp): 타일은 정해진 순서, 알림 제목이 sockets.ts 와 같고, 포트 8080 이 맨 위
+		{
+			const s = SOC.parseSockets(fs.readFileSync(new URL('../fixtures/sockets/rocky-9.ss-tanp.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.sockets.tiles, ['ESTABLISHED', 'LISTEN', 'CLOSE_WAIT', 'TIME_WAIT', 'FIN_WAIT2'], b);
+			assert.deepEqual(o.sockets.hints, SOC.socketHints(s).map((x) => x.title), b);
+			assert.equal(o.sockets.ports[0], '8080', b);
+			assert.match(o.sockets.meta, new RegExp(`^ss · 연결 ${s.conns.length}개 · `), b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

@@ -1,0 +1,27 @@
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State      
+tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:9090          0.0.0.0:*               LISTEN     
+tcp        0      0 127.0.0.1:8080          127.0.0.1:45576         ESTABLISHED
+tcp        0      0 172.17.0.2:48718        210.117.237.2:443       TIME_WAIT  
+tcp        0      0 172.17.0.2:48728        210.117.237.2:443       TIME_WAIT  
+tcp        0      0 172.17.0.2:48742        210.117.237.2:443       TIME_WAIT  
+tcp        0      0 127.0.0.1:8080          127.0.0.1:45572         ESTABLISHED
+tcp        0      0 127.0.0.1:55372         127.0.0.1:9090          FIN_WAIT2  
+tcp        0      0 127.0.0.1:55380         127.0.0.1:9090          FIN_WAIT2  
+tcp        0      0 127.0.0.1:55394         127.0.0.1:9090          FIN_WAIT2  
+tcp        0      0 127.0.0.1:8080          127.0.0.1:45558         ESTABLISHED
+tcp        1      0 127.0.0.1:9090          127.0.0.1:55394         CLOSE_WAIT 
+tcp        1      0 127.0.0.1:9090          127.0.0.1:55380         CLOSE_WAIT 
+tcp        1      0 127.0.0.1:9090          127.0.0.1:55372         CLOSE_WAIT 
+tcp        0      0 127.0.0.1:8080          127.0.0.1:45598         ESTABLISHED
+tcp        0      0 127.0.0.1:45558         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:45572         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:45576         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:45582         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:45598         127.0.0.1:8080          ESTABLISHED
+tcp        0      0 127.0.0.1:45604         127.0.0.1:8080          TIME_WAIT  
+tcp        0      0 127.0.0.1:45614         127.0.0.1:8080          TIME_WAIT  
+tcp        0      0 127.0.0.1:45618         127.0.0.1:8080          TIME_WAIT  
+tcp        0      0 127.0.0.1:45626         127.0.0.1:8080          TIME_WAIT  
+tcp        0      0 127.0.0.1:8080          127.0.0.1:45582         ESTABLISHED

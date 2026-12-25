@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg0MDY1LCJleHAiOjE3OTgxODc2NjV9.OHk2n0i3TqYFxbfoIFTf18pkN4oGmDKhzCWksYXh-ugmdUcvX9TySQTPVdj_5Hj15PU6947w3dUTVSyfoqdJCw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg1MzQzLCJleHAiOjE3OTgxODg5NDN9.TEQTv75vidvl84VANkqVZgk-l9tPDjMVWZHgf0UWWl4ayQgApEvYgF3_PyUBGxDwRGC4G4FnjNtBtXu30HBjAw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg0MDY4LCJleHAiOjE3OTgxODc2Njh9.zZcNTetC0ajCLTaB0GUw7BR2a1whiO3GlJV6B7O3ZWj3UC2d16Q8geL_RAqNJJerhMnqUvapESrQvViyNoY-Cg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg1MzQ2LCJleHAiOjE3OTgxODg5NDZ9.kTawB58qIRhP91ZOk_pfFdqUSVchKdVTXnCx4JkjC6UsddsXiM_si-0z04Z8naZoP-fqsVqU5ZL51zrtav8TDA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAVS4RuFUuE\nbgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDeqw5g3qsO\nYAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -468,6 +468,27 @@
    "파일 잠금\tunlimited\tunlimited",
    "실시간 우선순위\t0\t0"
   ]
+ },
+ "sockets": {
+  "tiles": [
+   "ESTABLISHED",
+   "LISTEN",
+   "CLOSE_WAIT",
+   "TIME_WAIT",
+   "FIN_WAIT2"
+  ],
+  "hints": [
+   "CLOSE_WAIT 3개: 127.0.0.1:9090 (python3 pid 147) 3개"
+  ],
+  "ports": [
+   "8080",
+   "45558",
+   "45572",
+   "45576",
+   "45582",
+   "45598"
+  ],
+  "meta": "ss · 연결 25개 · 로컬 포트별 ESTABLISHED 는 서버 쪽(들어온 연결)과 클라이언트 쪽(나간 연결의 임시 포트)이 섞여 있습니다"
  },
  "iostat": {
   "hints": [

@@ -1,0 +1,23 @@
+State      Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                          
+LISTEN     0      64         127.0.0.1:8080       0.0.0.0:*     users:(("python3",pid=12,fd=3)) 
+LISTEN     0      64         127.0.0.1:9090       0.0.0.0:*     users:(("python3",pid=12,fd=4)) 
+CLOSE-WAIT 1      0          127.0.0.1:9090     127.0.0.1:55414 users:(("python3",pid=12,fd=18))
+ESTAB      0      0          127.0.0.1:8080     127.0.0.1:45644 users:(("python3",pid=12,fd=8)) 
+ESTAB      0      0          127.0.0.1:8080     127.0.0.1:45660 users:(("python3",pid=12,fd=10))
+CLOSE-WAIT 1      0          127.0.0.1:9090     127.0.0.1:55396 users:(("python3",pid=12,fd=16))
+CLOSE-WAIT 1      0          127.0.0.1:9090     127.0.0.1:55398 users:(("python3",pid=12,fd=17))
+ESTAB      0      0          127.0.0.1:8080     127.0.0.1:45676 users:(("python3",pid=12,fd=14))
+ESTAB      0      0          127.0.0.1:8080     127.0.0.1:45668 users:(("python3",pid=12,fd=12))
+ESTAB      0      0          127.0.0.1:45630    127.0.0.1:8080  users:(("python3",pid=12,fd=5)) 
+ESTAB      0      0          127.0.0.1:45644    127.0.0.1:8080  users:(("python3",pid=12,fd=7)) 
+ESTAB      0      0          127.0.0.1:45660    127.0.0.1:8080  users:(("python3",pid=12,fd=9)) 
+ESTAB      0      0          127.0.0.1:45668    127.0.0.1:8080  users:(("python3",pid=12,fd=11))
+ESTAB      0      0          127.0.0.1:45676    127.0.0.1:8080  users:(("python3",pid=12,fd=13))
+TIME-WAIT  0      0          127.0.0.1:45692    127.0.0.1:8080                                  
+TIME-WAIT  0      0          127.0.0.1:45708    127.0.0.1:8080                                  
+TIME-WAIT  0      0          127.0.0.1:45716    127.0.0.1:8080                                  
+TIME-WAIT  0      0          127.0.0.1:45730    127.0.0.1:8080                                  
+ESTAB      0      0          127.0.0.1:8080     127.0.0.1:45630 users:(("python3",pid=12,fd=6)) 
+FIN-WAIT-2 0      0          127.0.0.1:55396    127.0.0.1:9090                                  
+FIN-WAIT-2 0      0          127.0.0.1:55398    127.0.0.1:9090                                  
+FIN-WAIT-2 0      0          127.0.0.1:55414    127.0.0.1:9090                                  

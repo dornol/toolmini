@@ -11,8 +11,9 @@
 	import VmstatTab from './VmstatTab.svelte';
 	import TopTab from './TopTab.svelte';
 	import IostatTab from './IostatTab.svelte';
+	import SocketsTab from './SocketsTab.svelte';
 
-	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top' | 'iostat';
+	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top' | 'iostat' | 'sockets';
 	const TABS: [Tab, string][] = [
 		['chmod', 'chmod 권한'],
 		['gitignore', '.gitignore'],
@@ -23,7 +24,8 @@
 		['limits', '한도 (ulimit)'],
 		['vmstat', 'CPU·I/O (vmstat)'],
 		['top', '프로세스 (top)'],
-		['iostat', '디스크 I/O (iostat)']
+		['iostat', '디스크 I/O (iostat)'],
+		['sockets', '소켓 (ss·netstat)']
 	];
 	let tab = $state<Tab>('chmod');
 	function setTab(t: Tab) {
@@ -137,6 +139,7 @@
 	let vmText = $state('');
 	let topText = $state('');
 	let ioText = $state('');
+	let sockText = $state('');
 
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
@@ -161,6 +164,9 @@
 		} else if (h.target === 'iostat') {
 			ioText = h.text;
 			setTab('iostat');
+		} else if (h.target === 'sockets') {
+			sockText = h.text;
+			setTab('sockets');
 		} else if (h.target === 'systemd' || /^\[(Unit|Service|Install)\]/m.test(t)) setTab('systemd');
 		else if (h.target === 'gitignore') {
 			giMine = t;
@@ -314,6 +320,8 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			<TopTab bind:text={topText} />
 		{:else if tab === 'iostat'}
 			<IostatTab bind:text={ioText} />
+		{:else if tab === 'sockets'}
+			<SocketsTab bind:text={sockText} />
 		{/if}
 	</div>
 </section>
