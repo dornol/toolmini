@@ -8,6 +8,7 @@
 	import * as LM from '#lib/linuxmem.js';
 	import * as LD from '#lib/linuxdisk.js';
 	import * as UL from '#lib/ulimit.js';
+	import type { Hint } from '#lib/gclog.js';
 
 	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits';
 	const TABS: [Tab, string][] = [
@@ -185,6 +186,13 @@
 	});
 </script>
 
+<!-- 메모리·디스크·한도 탭이 같이 쓰는 알림 상자 (cls: 위젯 시험이 고르는 이름) -->
+{#snippet hintBox(h: Hint, cls: string)}
+	<div role="note" class="alert {MEM_ALERT[h.level]} alert-soft text-sm {cls}">
+		<div class="text-left"><strong class="block">{h.title}</strong><span>{h.body}</span></div>
+	</div>
+{/snippet}
+
 <h1 class="page-title">서버 작은 도구</h1>
 <p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정, free·/proc/meminfo·df·ulimit 풀이.</p>
 
@@ -342,11 +350,7 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 					{#if r.swap}<div class="rounded-box border-base-300 border p-2"><dt class="text-base-content/70 text-xs">스왑 사용</dt><dd class="font-semibold">{gib(r.swap.used)} / {gib(r.swap.total)}</dd></div>{/if}
 				</dl>
 				<p class="text-base-content/70 text-xs">used 는 procps-ng 3.3.17 부터 total − available, 그 전(과 busybox)은 total − free − buff/cache 라 같은 기계라도 free 버전마다 다르게 보입니다.</p>
-				{#each hints as x (x.title)}
-					<div role="note" class="alert {MEM_ALERT[x.level]} alert-soft text-sm mem-hint">
-						<div class="text-left"><strong class="block">{x.title}</strong><span>{x.body}</span></div>
-					</div>
-				{/each}
+				{#each hints as x (x.title)}{@render hintBox(x, 'mem-hint')}{/each}
 			{/if}
 		{:else if tab === 'disk'}
 			<p class="text-base-content/70 text-sm"><code>df -h</code> (-hT·-i·-P·-B1·옵션 없음, busybox 도) 를 붙여 넣으면 찬 곳을 짚습니다. inode 는 <code>df -i</code>.</p>
@@ -354,11 +358,7 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			{#if diskText.trim() && !diskR}<p class="text-base-content/70 text-sm">df 출력이 아닙니다 (머리 줄 Filesystem … Mounted on 이 있어야).</p>{/if}
 			{#if diskR}
 				{const { d, hints } = $derived(diskR)}
-				{#each hints as x (x.title)}
-					<div role="note" class="alert {MEM_ALERT[x.level]} alert-soft text-sm disk-hint">
-						<div class="text-left"><strong class="block">{x.title}</strong><span>{x.body}</span></div>
-					</div>
-				{/each}
+				{#each hints as x (x.title)}{@render hintBox(x, 'disk-hint')}{/each}
 				<div class="overflow-x-auto">
 					<table class="table-sm table" id="disk-table">
 						<thead><tr><th>마운트</th><th>장치</th>{#if d.rows.some((r) => r.type)}<th>종류</th>{/if}<th class="text-right">{d.kind === 'inodes' ? 'inode' : '크기'}</th><th class="text-right">사용</th><th class="text-right">남음</th><th class="w-40">사용률</th></tr></thead>
@@ -394,11 +394,7 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			{#if limText.trim() && !limR}<p class="text-base-content/70 text-sm">ulimit -a 나 /proc/&lt;pid&gt;/limits 출력이 아닙니다.</p>{/if}
 			{#if limR}
 				{const { l, hints, keys } = $derived(limR)}
-				{#each hints as x (x.title)}
-					<div role="note" class="alert {MEM_ALERT[x.level]} alert-soft text-sm lim-hint">
-						<div class="text-left"><strong class="block">{x.title}</strong><span>{x.body}</span></div>
-					</div>
-				{/each}
+				{#each hints as x (x.title)}{@render hintBox(x, 'lim-hint')}{/each}
 				<table class="table-sm table w-auto" id="lim-table">
 					<thead><tr><th>한도</th><th class="text-right">소프트</th><th class="text-right">하드</th></tr></thead>
 					<tbody>

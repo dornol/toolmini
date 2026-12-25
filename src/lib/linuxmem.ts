@@ -6,6 +6,8 @@
  *  - used: procps-ng 3.3.17 부터 total − available (rocky 9 의 3.3.17 로 확인), 3.3.16 이전과 busybox 는 total − free − buff/cache
  */
 
+import type { Hint } from './gclog';
+
 export type Unit = 'B' | 'K' | 'M' | 'G';
 export const UNIT_BYTES: Record<Unit, number> = { B: 1, K: 1024, M: 1024 ** 2, G: 1024 ** 3 };
 export type MemRow = { total: number; used: number | null; free: number | null; shared: number | null; buffers: number | null; cache: number | null; buffCache: number | null; available: number | null };
@@ -125,12 +127,11 @@ export function usedBy(m: MemRow, newFormula: boolean): number | null {
 	return m.free === null || m.buffCache === null ? null : m.total - m.free - m.buffCache;
 }
 
-export type MemHint = { level: 'error' | 'warning' | 'info'; title: string; body: string };
 const g = (n: number) => `${(n / 1024 ** 3).toLocaleString('ko-KR', { maximumFractionDigits: 2 })} GiB`;
 const pc = (a: number, b: number) => `${((a / b) * 100).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}%`;
 
-export function memHints(r: MemReport): MemHint[] {
-	const out: MemHint[] = [];
+export function memHints(r: MemReport): Hint[] {
+	const out: Hint[] = [];
 	const { mem, swap } = r;
 	const avail = mem.available;
 	if (avail !== null) {
