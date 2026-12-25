@@ -2,20 +2,13 @@ import { it } from 'vitest';
 // iostat -x 읽기(iostat.ts)를 지금 찍은 출력으로: tests/fixtures/iostat/make.sh 를 임시 폴더에서 다시 돌려 (sysstat 10.1~12.7)
 // 보고 2개 중 마지막, 처리량 = 요청 수 × 요청 크기, 배포판마다 dd 쓰기가 잡히는지
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { remake } from './remake.mjs';
 import { parseIostat } from '../../src/lib/iostat.ts';
 import { detect } from '../../src/lib/detect.ts';
 
 it('지금 다시 찍은 iostat 24개', () => {
-	const w = fs.mkdtempSync(path.join(os.tmpdir(), 'toolmini-iostat-'));
-	try {
-		fs.copyFileSync(new URL('../fixtures/iostat/make.sh', import.meta.url), path.join(w, 'make.sh'));
-		execFileSync('sh', [path.join(w, 'make.sh')], { stdio: ['ignore', 'pipe', 'pipe'] });
-		const read = (f) => fs.readFileSync(path.join(w, f), 'utf8');
-		const outs = fs.readdirSync(w).filter((f) => f.endsWith('.txt') && !f.endsWith('.ver.txt'));
+	remake('iostat', ['make.sh'], ({ read, list }) => {
+		const outs = list(/./).filter((f) => f.endsWith('.txt') && !f.endsWith('.ver.txt'));
 		assert.equal(outs.length, 24);
 		const wrote = new Set();
 		for (const f of outs) {
@@ -31,7 +24,5 @@ it('지금 다시 찍은 iostat 24개', () => {
 			}
 		}
 		assert.equal(wrote.size, 6, [...wrote].join());
-	} finally {
-		fs.rmSync(w, { recursive: true, force: true });
-	}
+	});
 }, 1800000);
