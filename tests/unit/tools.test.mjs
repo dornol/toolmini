@@ -51,3 +51,12 @@ it('도구마다 README 에 설명이 있다 (/slug 로 적힘): 새 도구를 �
 	const missing = slugs.filter((s) => !new RegExp(`/${s.replace(/[-]/g, '\\-')}(?![\\w-])`).test(readme));
 	assert.deepEqual(missing, []);
 });
+
+it('/server-tools 의 탭마다 그 명령이 도구 검색어·설명에 있다 (탭을 더하고 검색어를 빠뜨리지 않게)', () => {
+	const page = fs.readFileSync(`${root}src/routes/server-tools/+page.svelte`, 'utf8');
+	const labels = [...page.matchAll(/^\t\t\['[\w-]+', '[^']*\(([^)]+)\)'\]/gm)].map((m) => m[1]);
+	assert.ok(labels.length >= 7, labels.join());
+	const entry = /\{ slug: 'server-tools'[^\n]*/.exec(src)[0];
+	const words = labels.flatMap((l) => l.split('·'));
+	assert.deepEqual(words.filter((w) => !entry.toLowerCase().includes(w.toLowerCase())), [], words.join());
+});

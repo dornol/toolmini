@@ -182,7 +182,7 @@
 </script>
 
 <h1 class="page-title">서버 작은 도구</h1>
-<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정, free·/proc/meminfo·df·ulimit 풀이.</p>
+<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정. 서버에서 찍은 free·/proc/meminfo·df·ulimit·vmstat·top·iostat·ss(netstat) 출력을 붙여 넣으면 메모리·디스크·한도·CPU·프로세스·디스크 I/O·소켓 문제를 짚습니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}

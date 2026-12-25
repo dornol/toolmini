@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "5a0e0f2373b54f34"
+     "hash": "014728131cf2257f"
     }
    ]
   },
@@ -1899,15 +1899,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "8d194892b73071cd"
+     "hash": "44450ed9e818ecf7"
     },
     {
      "step": "ls -l 권한",
-     "hash": "db5660388345474a"
+     "hash": "f213a180c79182dc"
     },
     {
      "step": "chmod",
-     "hash": "906ea26b0d18e11d"
+     "hash": "f94a9e8d23c9f65e"
     }
    ]
   },
