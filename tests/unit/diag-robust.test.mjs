@@ -4,6 +4,7 @@ import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { detect } from '../../src/lib/detect.ts';
+import { makeVariants, ODD } from './fuzz.mjs';
 import { memHints, isMeminfo, parseMeminfo, parseFree } from '../../src/lib/linuxmem.ts';
 import { parseDf, dfHints } from '../../src/lib/linuxdisk.ts';
 import { parseLimits, limitHints } from '../../src/lib/ulimit.ts';
@@ -39,20 +40,7 @@ const TABS = {
 const src = fs.readFileSync(new URL('../../src/lib/diag-samples.ts', import.meta.url), 'utf8');
 const SAMPLES = Object.fromEntries([...src.matchAll(/^\t(\w+): \(\) => import\('\.\.\/\.\.\/(tests\/fixtures\/[^?']+)\?raw'\)/gm)].map((m) => [m[1], fs.readFileSync(new URL(`../../${m[2]}`, import.meta.url), 'utf8')]));
 
-// 재현되게 고정 씨앗
-let seed = 12345;
-const rnd = (n) => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) % n);
-function variants(t) {
-	const lines = t.split('\n');
-	const out = ['', ' ', '\n\n', t.slice(0, 1), t.trim()];
-	for (let i = 0; i < 25; i++) out.push(t.slice(0, rnd(t.length + 1)));
-	for (let i = 0; i < 10; i++) out.push(t.slice(rnd(t.length)));
-	for (let i = 0; i < 10; i++) out.push(lines.filter(() => rnd(4) !== 0).join('\n'));
-	for (let i = 0; i < 5; i++) out.push([...lines].sort(() => rnd(3) - 1).join('\n'));
-	for (let i = 0; i < 5; i++) out.push(lines.map((l) => (rnd(5) === 0 ? l.slice(0, rnd(l.length + 1)) : l)).join('\n'));
-	out.push(t.replace(/\n/g, '\r\n'), t.replace(/ +/g, '\t'), t.replace(/\d/g, '9'), t.replace(/\d+/g, ''), t.toUpperCase());
-	return out;
-}
+const variants = makeVariants();
 
 it('예시를 자르고·빼고·섞어도 열두 탭의 파서·알림이 예외를 내지 않는다', () => {
 	for (const [key, text] of Object.entries(SAMPLES))
@@ -74,9 +62,8 @@ it('정답 자료 파일 수백 개를 모두 자르고·빼고·섞어도 그 �
 });
 
 it('다른 탭의 예시를 넣어도 (그리고 이상한 글자도) 예외 없이 끝난다', () => {
-	const odd = ['\u0000\u0001\u0002', '�'.repeat(50), '{"a":', '[[[[', 'x'.repeat(100000), '가나다 라마바\n'.repeat(100), '-'.repeat(500), '\t\t\t\n\t\t'];
 	for (const key of Object.keys(TABS))
-		for (const t of [...Object.values(SAMPLES), ...odd]) assert.doesNotThrow(() => TABS[key](t), `${key} ← ${JSON.stringify(t.slice(0, 60))}`);
+		for (const t of [...Object.values(SAMPLES), ...ODD]) assert.doesNotThrow(() => TABS[key](t), `${key} ← ${JSON.stringify(t.slice(0, 60))}`);
 });
 
 it('홈 감지도 잘린 예시에 예외가 없고, 앞쪽 절반만 붙여도 대부분 같은 탭을 짚는다', () => {

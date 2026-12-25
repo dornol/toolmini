@@ -196,6 +196,8 @@ function parseGradle(lines: string[]): Tree[] {
 			if (!cur) {
 				cur = { name: '(구성 이름 없음)', deps: [], tops: [] };
 				trees.push(cur);
+				// 앞 트리의 깊이 스택을 이어 쓰면 이 트리에 없는 부모를 가리킨다 (구성 이름 줄을 빼고 붙였을 때)
+				stack.length = 0;
 			}
 			const depth = m[1].length / 5;
 			const e = parseGradleEntry(m[3]);

@@ -134,3 +134,20 @@ t('취약 버전·없는 트리', () => {
 	assert.equal(P.parse('hello').trees.length, 0);
 	assert.ok(P.parse(read('gradle-insight-guava.txt')).insight);
 });
+
+it('프로젝트 머리 줄 뒤에 구성 이름 없이 트리 중간부터 붙여도 (깊이 스택을 새로) 앞 트리를 가리키지 않는다', () => {
+	const lines = read('gradle-all.txt').split('\n');
+	const tree = lines.slice(lines.findIndex((l) => l.startsWith('compileClasspath')) + 1).filter((l) => /^[|+\\ ]/.test(l) && l.trim());
+	const deep = tree.findIndex((l) => /^\|    \|    \+--- /.test(l));
+	assert.ok(deep > 0);
+	// 앞 트리는 깊은 줄에서 끝나고 빈 줄 없이 (빈 줄은 스택을 비운다) 프로젝트 머리 줄이 와야 스택에 앞 트리의 id 가 남는다
+	const text = ['compileClasspath', ...tree.slice(0, deep + 1), '-'.repeat(60), "Project ':sub'", '-'.repeat(60), ...tree.slice(deep, deep + 20)].join('\n');
+	const p = P.parse(text);
+	assert.equal(p.trees.length, 2);
+	const [, sub] = p.trees;
+	assert.equal(sub.deps.length, 20);
+	// 부모는 모두 이 트리 안
+	for (const d of sub.deps) if (d.parent !== undefined) assert.ok(d.parent < sub.deps.length && sub.deps[d.parent].children.includes(d.id));
+	assert.ok(sub.tops.length >= 1);
+	assert.doesNotThrow(() => P.analyze(sub, p.tool));
+});

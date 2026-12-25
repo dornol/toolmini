@@ -314,7 +314,8 @@ export function parseVertical(text: string): Record<string, string>[][] {
 	for (const l of text.split(/\r?\n/)) {
 		const h = /^\*+ (\d+)\. row \*+$/.exec(l.trim());
 		if (h) {
-			if (h[1] === '1') sets.push([]);
+			// 1. row 를 빼고 붙여도 (중간 행부터) 묶음 하나로 받는다
+			if (h[1] === '1' || !sets.length) sets.push([]);
 			sets[sets.length - 1].push((cur = {}));
 			continue;
 		}
@@ -377,7 +378,7 @@ function fromRows(sets: Record<string, string>[][], r: LockReport) {
 			r.kinds.push('performance_schema.data_locks');
 			r.engine ??= 'MySQL';
 			for (const l of rows) {
-				const lock: Lock = { kind: l.lock_type === 'TABLE' ? 'table' : 'record', table: `${l.object_schema}.${l.object_name}`, index: NULLISH(l.index_name) ? undefined : l.index_name, mode: l.lock_mode, desc: dataLockMode(l.lock_mode, l.lock_type), key: NULLISH(l.lock_data) ? undefined : l.lock_data, waiting: l.lock_status === 'WAITING', raw: '' };
+				const lock: Lock = { kind: l.lock_type === 'TABLE' ? 'table' : 'record', table: `${l.object_schema}.${l.object_name}`, index: NULLISH(l.index_name) ? undefined : l.index_name, mode: l.lock_mode, desc: dataLockMode(l.lock_mode ?? '', l.lock_type), key: NULLISH(l.lock_data) ? undefined : l.lock_data, waiting: l.lock_status === 'WAITING', raw: '' };
 				r.heldLocks.push({ owner: `trx ${l.engine_transaction_id} (thread ${l.thread_id})`, lock });
 			}
 			continue;

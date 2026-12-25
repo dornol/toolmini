@@ -126,3 +126,24 @@ describe('앱 예외 메시지', () => {
 		expect(looksLikeLocks('SELECT 1')).toBe(false);
 	});
 });
+
+describe('덜 붙인 \\G 출력', () => {
+	it('1. row 를 빼고 중간 행부터 붙여도 묶음 하나로 읽는다', () => {
+		const t = F('mysql-lockwait.txt');
+		const sets = parseVertical(t);
+		const cut = t.slice(t.indexOf('*************************** 2. row'));
+		expect(cut.length).toBeGreaterThan(0);
+		const got = parseVertical(cut);
+		// 첫 묶음만 한 행 줄고 뒤 묶음은 그대로
+		expect(got.length).toBe(sets.length);
+		expect(got[0]).toEqual(sets[0].slice(1));
+		expect(got.slice(1)).toEqual(sets.slice(1));
+	});
+
+	it('data_locks 의 뒤쪽 행에 LOCK_MODE 가 잘려 없어도 분석이 끝난다', () => {
+		const t = F('mysql-lockwait.txt');
+		const cut = t.replace(/^(\*+ 2\. row \*+\n(?:(?!\*+ \d+\. row).*\n)*?)\s*LOCK_MODE: .*\n/m, '$1');
+		expect(cut).not.toBe(t);
+		expect(() => analyze(cut)).not.toThrow();
+	});
+});
