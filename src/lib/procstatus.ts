@@ -96,7 +96,7 @@ export function procStatusHints(p: ProcStatus): Hint[] {
 		h.push({
 			level: th >= 2000 ? 'warning' : 'info',
 			title: `스레드 ${fmt(th)}개`,
-			body: `스레드마다 스택(기본 -Xss 1MiB 예약, 실제로 쓰는 만큼만 RSS)과 PID 하나를 씁니다. 스레드 풀이 끝없이 늘지 않는지 (Tomcat server.tomcat.threads.max 기본 200 · @Async · newCachedThreadPool), 스레드 덤프로 이름별로 세어 보세요. 한도는 ulimit -u · pids.max (한도·컨테이너 한도 탭).${isJava(p) ? ' 기다림이 많은 일이면 JDK 21 가상 스레드도 방법입니다.' : ''}`
+			body: `스레드마다 스택(기본 -Xss 1MiB 예약, 실제로 쓰는 만큼만 RSS)과 PID 하나를 씁니다. 스레드 풀이 끝없이 늘지 않는지 (Tomcat server.tomcat.threads.max 기본 200 · @Async · newCachedThreadPool), 스레드 덤프로 이름별로 세어 보세요. 한도는 ulimit -u · pids.max (한도 탭 · 컨테이너 한도 탭).${isJava(p) ? ' 기다림이 많은 일이면 JDK 21 가상 스레드도 방법입니다.' : ''}`
 		});
 	if (p.cpus === 1 && st !== 'Z')
 		h.push({

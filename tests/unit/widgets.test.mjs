@@ -202,6 +202,8 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.dockerps.rows.includes('tm-kill137 exited 137 SIGKILL (OOM 아님) 0'), `${b}: ${o.dockerps.rows}`);
 			assert.deepEqual(o.dockerps.red, ['tm-cmd127', 'tm-exit1', 'tm-kill137', 'tm-oom137', 'tm-perm126', 'tm-restarting', 'tm-segv139', 'tm-stop137'], b);
 			assert.equal(o.dockerps.meta, 'docker inspect · 컨테이너 14개 · 문제 10개', b);
+			// /docker 에서는 알림의 「OOM 탭」 이 서버 도구 OOM 탭 주소로
+			assert.deepEqual(o.dockerps.tabLinks, ['OOM 탭 → /server-tools/?tab=oom'], b);
 		}
 		// /server-tools 열린 파일 (?tab=lsof, Rocky 9 lsof -nP -p): 알림 제목이 lsof.ts 와 같고, 표는 fd 64·파일 43·소켓 11·파이프 7, 지운 파일 둘
 		{
@@ -256,6 +258,9 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.equal(o.procstatus.hints.at(-1), 'CPU 하나에 묶임 (Cpus_allowed_list 0)', b);
 			assert.ok(o.procstatus.rows.includes(`스레드 ${p.threads}`), `${b} ${o.procstatus.rows}`);
 			assert.ok(o.procstatus.rows.includes('쓸 수 있는 CPU (Cpus_allowed_list) 0 (1개)'), `${b} ${o.procstatus.rows}`);
+			// 알림 본문의 탭 이름은 링크, 누르면 그 탭으로
+			assert.deepEqual(o.procstatus.links, ['한도 탭', '컨테이너 한도 탭'], b);
+			assert.deepEqual(o.procstatus.after, { tab: 'cgroup', cgroupInput: true }, b);
 		}
 		// 진단 탭마다 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
 		assert.deepEqual(Object.keys(o.samples).sort(), ['cgroup', 'disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'procstatus', 'ps', 'sockets', 'svc', 'sysctl', 'tcpstat', 'top', 'vmstat'], b);

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
-	import { onMount } from 'svelte';
+	import { onMount, setContext } from 'svelte';
+	import { TAB_GOTO } from '#lib/tab-links.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { saveFile, hiddenNote } from '#lib/download.js';
@@ -46,6 +47,13 @@
 		tab = t;
 		writeTabUrl(t, 'chmod');
 	}
+	// 알림 본문의 「OOM 탭」 같은 링크는 이 페이지 안에서는 탭만 바꾼다 (HintBox)
+	setContext(TAB_GOTO, (t: string) => {
+		if (TABS.some(([k]) => k === t)) {
+			setTab(t as Tab);
+			scrollTo({ top: 0 });
+		}
+	});
 	onMount(() => {
 		tab = tabFromUrl(TABS.map(([k]) => k)) ?? tab;
 	});

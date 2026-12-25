@@ -591,7 +591,9 @@ out.dockerps = {
 	hints: await page.locator(".ps-hint strong").allInnerTexts(),
 	rows: (await page.locator("#ps-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	red: (await page.locator("#ps-table tbody tr.text-error td:first-child").allInnerTexts()).sort(),
-	meta: await page.locator("#ps-meta").innerText().catch(() => null)
+	meta: await page.locator("#ps-meta").innerText().catch(() => null),
+	// 알림이 말하는 서버 도구 탭은 그 탭 주소로 가는 링크
+	tabLinks: [...new Set(await page.locator(".ps-hint a.tab-link").evaluateAll((as) => as.map((a) => `${a.textContent} → ${new URL(a.href).pathname}${new URL(a.href).search}`)))]
 };
 // /server-tools 열린 파일 탭: lsof -nP -p → 알림, 프로세스 표, 지운 파일 표
 step = "lsof";
@@ -663,8 +665,13 @@ await put("#procstatus-in", fs.readFileSync("procstatus-threads.txt", "utf8"));
 await settle();
 out.procstatus = {
 	hints: await page.locator(".procstatus-hint strong").allInnerTexts(),
-	rows: (await page.locator("#procstatus-table tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
+	rows: (await page.locator("#procstatus-table tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	links: await page.locator(".procstatus-hint a.tab-link").allInnerTexts()
 };
+// 알림의 「컨테이너 한도 탭」 을 누르면 이 페이지 안에서 그 탭으로 (주소의 ?tab 도)
+await page.locator(".procstatus-hint a.tab-link", { hasText: "컨테이너 한도 탭" }).click();
+await settle();
+out.procstatus.after = { tab: new URL(page.url()).searchParams.get("tab"), cgroupInput: await page.locator("#cgroup-in").isVisible() };
 
 // 진단 탭마다 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
 step = "samples";
