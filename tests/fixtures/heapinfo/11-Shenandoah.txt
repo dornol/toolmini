@@ -1,0 +1,13 @@
+207:
+Shenandoah Heap
+ 256M max, 256M soft max, 218M committed, 27495K used
+ 1024 x 256K regions
+Status: not cancelled
+Reserved region:
+ - [0x00000000f0000000, 0x0000000100000000) 
+Collection set:
+ - map (vanilla): 0x000000000000bc00
+ - map (biased):  0x0000000000008000
+
+ Metaspace       used 172K, capacity 4486K, committed 4864K, reserved 1056768K
+  class space    used 5K, capacity 386K, committed 512K, reserved 1048576K

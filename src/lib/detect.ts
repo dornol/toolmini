@@ -9,6 +9,8 @@ import { parseToml } from './toml.js';
 import { isOpensslText, PRIVATE_DUMP } from './x509text.js';
 import { isKeytoolText, parseKeytoolText } from './keytooltext.js';
 import { isShowSettings } from './showsettings.js';
+import { isJstat } from './jstat.js';
+import { isHeapInfo } from './heapinfo.js';
 import { uaLines, isBrowserUA, isToolUA } from './useragent.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
@@ -379,10 +381,12 @@ const RULES: Rule[] = [
 			add({ slug: 'stacktrace', target: 'trace', score: spring ? 70 : 92, reason: `Java 예외 스택 (at … 줄 ${at}개${/^Caused by: /m.test(t) ? ', Caused by' : ''})` });
 		} else if (/^Traceback \(most recent call last\):/m.test(t)) add({ slug: 'stacktrace', target: 'trace', score: 50, reason: 'Python Traceback (Java 중심 도구)' });
 	},
-	({ lines }, add) => {
+	({ t, lines }, add) => {
 		const ul = count(lines, /^\[[^\]]+\](\[[^\]]+\])*\[(info|debug|trace|warning)\s*\]\[gc[\w,]*\s*\]/, 500);
 		const j8 = count(lines, /\[(GC|Full GC) \(|\[GC pause|\[ParNew|\[PSYoungGen|\[CMS-|^\d+\.\d+: \[GC/, 500);
 		const ul2 = count(lines, /\bGC\(\d+\) (Pause|Concurrent|Garbage Collection)/, 500);
+		if (isJstat(t)) add({ slug: 'gclog', score: 94, reason: 'jstat -gcutil · -gc 출력 (Old 사용률·Full GC·GC 시간 비율)' });
+		else if (isHeapInfo(t)) add({ slug: 'gclog', score: 94, reason: 'jcmd GC.heap_info 출력 (세대별 사용량·최대 힙·Metaspace)' });
 		if (ul + j8 + ul2 >= 2) add({ slug: 'gclog', score: 95, reason: ul ? '-Xlog:gc 통합 로그' : j8 ? 'JDK 8 GC 로그' : 'GC(n) Pause 줄' });
 	},
 	({ t, lines }, add) => {

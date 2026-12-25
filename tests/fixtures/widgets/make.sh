@@ -26,6 +26,10 @@ cp "$HERE/../x509text/openssl11/ec-leaf.txt" "$T/x509text-ec-leaf.txt"
 cp "$HERE/../keytooltext/21-ko-j21-jks.v.txt" "$HERE/../keytooltext/25-ko-j25-jks.v.txt" "$T/"
 # /docker JVM 메모리 탭의 -XshowSettings 붙여 넣기: 1 GiB·1 CPU 컨테이너의 JDK 17 출력 (Serial GC)
 cp "$HERE/../showsettings/17-mem1g-cpu1.all.txt" "$T/showsettings-17-mem1g-cpu1.txt"
+# /gclog jstat 붙여 넣기: JDK 21 Parallel 누수 부하의 -gcutil -t
+cp "$HERE/../jstat/21-Parallel-leak.gcutil.txt" "$T/jstat-21-Parallel-leak.txt"
+# /gclog GC.heap_info 붙여 넣기: JDK 21 Serial 누수 부하 (Old 약 90%)
+cp "$HERE/../heapinfo/21-Serial-leak.txt" "$T/heapinfo-21-Serial-leak.txt"
 docker run --rm --ipc=host -v "$T":/w -v "$ROOT/build":/site:ro -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json
   npm i -s --no-audit --no-fund playwright@1.66.1 >/dev/null 2>&1

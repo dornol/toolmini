@@ -1,0 +1,4 @@
+220:
+ ZHeap           used 96M, capacity 130M, max capacity 256M
+ Metaspace       used 131K, committed 320K, reserved 1114112K
+  class space    used 4K, committed 128K, reserved 1048576K

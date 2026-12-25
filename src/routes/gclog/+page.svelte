@@ -4,6 +4,8 @@
 	import DropZone from '#lib/DropZone.svelte';
 	import TimeChart, { type ChartSeries } from '#lib/TimeChart.svelte';
 	import * as G from '#lib/gclog.js';
+	import * as JS from '#lib/jstat.js';
+	import * as HI from '#lib/heapinfo.js';
 
 	const MAX_FILE = 200 * 1024 * 1024;
 	/** 이보다 크면 입력 칸에 넣지 않고 파일로만 다룬다 (textarea 가 느려진다) */
@@ -57,8 +59,26 @@
 
 	const source = $derived(fileText ?? text);
 	type Parsed = { log: G.GcLog; sum: G.Summary; hints: G.Hint[]; groups: G.Group[] } | { error: string };
+	// jstat -gcutil / -gc 출력이면 GC 로그 대신 그것을 읽는다 (jstat.ts)
+	const jstat = $derived.by(() => {
+		if (!source.trim() || source.length > INLINE_LIMIT || !JS.isJstat(source)) return null;
+		const j = JS.parseJstat(source);
+		return j ? { j, sum: JS.summarize(j) } : null;
+	});
+	const jstatOld = $derived.by((): ChartSeries[] => {
+		if (!jstat || !jstat.j.hasTime) return [];
+		return [{ name: 'Old 사용률', slot: 1, mark: 'line', points: jstat.j.rows.map((r) => ({ t: r.Timestamp!, v: JS.oldPct(r) ?? 0 })) }];
+	});
+	// jcmd GC.heap_info 출력 (heapinfo.ts): 한 번 찍은 세대별 사용량
+	const heap = $derived.by(() => {
+		if (jstat || !source.trim() || source.length > INLINE_LIMIT || !HI.isHeapInfo(source)) return null;
+		const h = HI.parseHeapInfo(source);
+		return h ? { h, old: HI.oldGen(h), hints: HI.heapHints(h) } : null;
+	});
+	const mib = (n: number) => `${fmt(n / 1048576, 1)}MiB`;
+	const pctOf = (a: number, b: number | null) => (b ? `${fmt((a / b) * 100, 1)}%` : '');
 	const parsed = $derived.by((): Parsed | null => {
-		if (!source.trim()) return null;
+		if (!source.trim() || jstat || heap) return null;
 		try {
 			const log = G.parseGcLog(source);
 			const sum = G.summarize(log);
@@ -115,6 +135,16 @@
 	});
 </script>
 
+<!-- GC 로그·jstat·heap_info 가 같이 쓰는 알림 상자 (cls: 위젯 시험이 고르는 이름) -->
+{#snippet hintBox(h: G.Hint, cls: string)}
+	<div role="note" class="alert {ALERT[h.level]} alert-soft text-sm {cls}">
+		<div class="text-left">
+			<strong class="block">{h.title}</strong>
+			<span>{h.body}</span>
+		</div>
+	</div>
+{/snippet}
+
 <h1 class="page-title">GC 로그 분석</h1>
 <p class="page-lead">
 	Java GC 로그로 멈춤 시간·힙 사용량을 그래프로 보고 Full GC·메모리 누수·큰 객체·할당 대기 같은 문제를 짚습니다. JDK 9+ (<code>-Xlog:gc*</code>)와 JDK 8 (<code>-XX:+PrintGCDetails</code>), G1·Parallel·Serial·CMS·ZGC·Shenandoah 를
@@ -148,13 +178,69 @@
 			<div class="mt-2 flex flex-col gap-1">
 				<p>JDK 9+ (11·17·21·25): <code>-Xlog:gc*:file=gc.log:time,uptime,level,tags:filecount=5,filesize=20m</code></p>
 				<p>JDK 8: <code>-XX:+PrintGCDetails -XX:+PrintGCDateStamps -Xloggc:gc.log -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=5 -XX:GCLogFileSize=20m</code></p>
+				<p>GC 로그를 못 켰다면 <code>jstat -gcutil -t &lt;pid&gt; 1s 60</code> (또는 <code>-gc</code>) 출력을 붙여 넣어도 Old 사용률·Full GC·GC 시간 비율을 보고, <code>jcmd &lt;pid&gt; GC.heap_info</code> 는 세대별 사용량을 봅니다.</p>
 				<p>멈춘 시간 전체(세이프포인트)도 보려면 JDK 9+ 는 <code>-Xlog:gc*,safepoint:...</code>, JDK 8 은 <code>-XX:+PrintGCApplicationStoppedTime</code>.</p>
 			</div>
 		</details>
 	</div>
 </section>
 
-{#if parseError}
+{#if jstat}
+	{const { j, sum } = $derived(jstat)}
+	<section class="panel" aria-labelledby="jstat-h" id="jstat">
+		<div class="card-body gap-3">
+			<h2 id="jstat-h" class="font-semibold">jstat 요약</h2>
+			<p class="text-base-content/70 text-sm" id="jstat-meta">
+				jstat -{j.kind === 'other' ? 'gc…' : j.kind}{j.hasTime ? ' -t' : ''} · {sum.samples}줄{sum.durationS !== null ? ` · ${fmtDur(sum.durationS)} 동안` : ''} · 값은 잰 순간의 상태라, 멈춤 하나하나의 길이는 GC 로그로 보세요
+			</p>
+			<dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" id="jstat-tiles">
+				<div class="stat-tile"><dt>Young GC</dt><dd>{fmt(sum.young, 0)}번</dd></div>
+				<div class="stat-tile"><dt>Full GC</dt><dd class={{ 'text-error': sum.full > 0 }}>{fmt(sum.full, 0)}번</dd></div>
+				{#if sum.concurrent !== null}<div class="stat-tile"><dt>동시 GC (CGC)</dt><dd>{fmt(sum.concurrent, 0)}번</dd></div>{/if}
+				<div class="stat-tile"><dt>GC 시간</dt><dd>{fmtMs(sum.gcTimeS * 1000)}{sum.gcTimePct !== null ? ` · ${fmt(sum.gcTimePct, 1)}%` : ''}</dd></div>
+				{#if sum.oldLast !== null}<div class="stat-tile"><dt>Old 처음 → 끝</dt><dd class={{ 'text-error': sum.oldLast >= 85 && sum.full > 0 }}>{fmt(sum.oldFirst ?? 0, 1)}% → {fmt(sum.oldLast, 1)}%</dd></div>{/if}
+				{#if sum.oldAfterFull.length}<div class="stat-tile"><dt>Full GC 직후 Old (마지막)</dt><dd>{fmt(sum.oldAfterFull[sum.oldAfterFull.length - 1], 1)}%</dd></div>{/if}
+			</dl>
+			{#each sum.hints as h (h.title)}
+				{@render hintBox(h, 'jstat-hint')}
+			{/each}
+			{#if !sum.hints.some((h) => h.level !== 'info')}<div role="note" class="alert alert-success alert-soft text-sm jstat-hint">눈에 띄는 문제가 없습니다.</div>{/if}
+			{#if jstatOld.length}
+				<TimeChart title="Old 사용률" unit="%" series={jstatOld} ref={{ v: 100, label: '100%' }} />
+				<p class="text-base-content/70 -mt-2 text-xs">Full GC 뒤 바닥이 내려오지 않고 계속 높으면 살아 있는 데이터가 힙을 채운 것입니다.</p>
+			{/if}
+		</div>
+	</section>
+{:else if heap}
+	{const { h, old, hints } = $derived(heap)}
+	<section class="panel" aria-labelledby="heap-h" id="heapinfo">
+		<div class="card-body gap-3">
+			<h2 id="heap-h" class="font-semibold">jcmd GC.heap_info</h2>
+			<p class="text-base-content/70 text-sm" id="heap-meta">{h.gc}{h.regionSize ? ` · 영역 ${mib(h.regionSize)}` : ''} · 한 번 찍은 값</p>
+			<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4" id="heap-tiles">
+				<div class="stat-tile"><dt>사용</dt><dd>{mib(h.used)}{h.max ? ` · ${pctOf(h.used, h.max)}` : ''}</dd></div>
+				<div class="stat-tile"><dt>확보 (committed)</dt><dd>{mib(h.committed)}</dd></div>
+				{#if h.max}<div class="stat-tile"><dt>최대 힙</dt><dd>{mib(h.max)}</dd></div>{/if}
+				{#if old}<div class="stat-tile"><dt>Old</dt><dd>{mib(old.used)}{old.reserved ? ` / ${mib(old.reserved)} · ${pctOf(old.used, old.reserved)}` : ''}</dd></div>{/if}
+				{#if h.metaspace}<div class="stat-tile"><dt>Metaspace</dt><dd>{mib(h.metaspace.used)} / 확보 {mib(h.metaspace.committed)}</dd></div>{/if}
+				{#if h.classSpace}<div class="stat-tile"><dt>Class space</dt><dd>{mib(h.classSpace.used)} / {mib(h.classSpace.reserved)}</dd></div>{/if}
+			</dl>
+			{#if h.gens.length}
+				<table class="table-sm table" id="heap-gens">
+					<thead><tr><th>세대</th><th class="text-right">사용</th><th class="text-right">확보</th><th class="text-right">최대 (예약)</th></tr></thead>
+					<tbody>
+						{#each h.gens as g (g.name)}
+							<tr><td class="font-mono text-xs">{g.name}</td><td class="text-right tabular-nums">{mib(g.used)}</td><td class="text-right tabular-nums">{mib(g.committed)}</td><td class="text-right tabular-nums">{g.reserved ? mib(g.reserved) : ''}</td></tr>
+						{/each}
+					</tbody>
+				</table>
+			{/if}
+			{#each hints as x (x.title)}
+				{@render hintBox(x, 'heap-hint')}
+			{/each}
+		</div>
+	</section>
+{:else if parseError}
 	<div role="alert" class="alert alert-error alert-soft mb-4 text-sm">{parseError}</div>
 {:else if ok}
 	{const { log, sum } = $derived(ok)}
@@ -179,12 +265,7 @@
 				{#if log.metaspaceMaxMB}<div class="stat-tile"><dt>Metaspace 최대</dt><dd>{fmt(log.metaspaceMaxMB, 1)}MB</dd></div>{/if}
 			</dl>
 			{#each ok.hints as h (h.title)}
-				<div role="note" class="alert {ALERT[h.level]} alert-soft text-sm">
-					<div class="text-left">
-						<strong class="block">{h.title}</strong>
-						<span>{h.body}</span>
-					</div>
-				</div>
+				{@render hintBox(h, '')}
 			{:else}
 				<div role="note" class="alert alert-success alert-soft text-sm">눈에 띄는 문제가 없습니다.</div>
 			{/each}

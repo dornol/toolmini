@@ -1,0 +1,3 @@
+531:
+garbage-first heap   total reserved 65536K, committed 65536K, used 62213K [0x00000000fc000000, 0x0000000100000000)
+ region size 1024K, 4 young (4096K), 1 survivors (1024K)

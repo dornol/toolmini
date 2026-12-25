@@ -1,0 +1,4 @@
+318:
+ZHeap            used 150M, capacity 198M, max capacity 256M
+ Cache           48M (1)
+  size classes   32M (1)

@@ -474,6 +474,33 @@ out.keytoolText = {
 await put("#keytool-text", fs.readFileSync("25-ko-j25-jks.v.txt", "utf8"));
 await page.locator(".keytool-notice").first().waitFor({ timeout: 15000 }).catch(() => {});
 out.keytoolText.bug = (await page.locator(".keytool-notice").allInnerTexts()).join(" / ");
+// /gclog: jstat -gcutil -t 출력 → GC 로그 대신 jstat 요약 (횟수 칸, 첫 판정, Old 그래프)
+step = "jstat";
+await page.goto(`${base}/gclog/`);
+await settle();
+await put("#gc-input", fs.readFileSync("jstat-21-Parallel-leak.txt", "utf8"));
+await page.locator("#jstat").waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.jstat = {
+	meta: await page.locator("#jstat-meta").innerText().catch(() => null),
+	tiles: await page.locator("#jstat-tiles .stat-tile").allInnerTexts(),
+	hint: await page.locator(".jstat-hint").first().innerText().catch(() => null),
+	chart: await page.locator("#jstat svg").count(),
+	gcSummary: await page.locator("#sum-h").count()
+};
+// /gclog: jcmd GC.heap_info → 세대별 표, Old 경고
+step = "heapInfo";
+await page.goto(`${base}/gclog/`);
+await settle();
+await put("#gc-input", fs.readFileSync("heapinfo-21-Serial-leak.txt", "utf8"));
+await page.locator("#heapinfo").waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.heapInfo = {
+	meta: await page.locator("#heap-meta").innerText().catch(() => null),
+	gens: await page.locator("#heap-gens tbody tr td:first-child").allInnerTexts(),
+	hint: await page.locator(".heap-hint").first().innerText().catch(() => null),
+	jstat: await page.locator("#jstat").count()
+};
 // /docker JVM 탭: -XshowSettings:all 출력 → 메모리·CPU·JDK 칸이 채워지고, JVM 이 찍은 최대 힙(247.50M)이 계산과 같다고 (Serial 생존 공간 설명)
 step = "jvmShowSettings";
 await page.goto(`${base}/docker/?tab=jvm`);

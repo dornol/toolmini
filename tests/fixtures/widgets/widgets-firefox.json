@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTU3NTY2LCJleHAiOjE3OTgxNjExNjZ9.T1DkTbv90dYcLi-eDs0AKla2QPKerfKISr1rNw4dg5Qe1yvfDO5JLNBb-CWuFrHL6p1Iw1TcAUSm69SvGJ7xAw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTY4MTc4LCJleHAiOjE3OTgxNzE3Nzh9.S-ATgD7I99_pELs27-F5UTw98DDc0rHsYV8y61TvpRy-9TkpE8LkPfj_sd3Iu4ctzedpvl-Hl8gTdgQT1QWGCw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTU3NTY5LCJleHAiOjE3OTgxNjExNjl9.N4RhLkvKoA3vswjY_WHTXtn7Ks1BMXOI6ou9fCPwp25tuaC1SXgywgOg2U1Q6oGWQ2-Xl33rjXznunAyM7S_Bg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTY4MTgxLCJleHAiOjE3OTgxNzE3ODF9.i_9vGZ7TbL1yP3SRnA_ON99vBZ-eE5tzvNzsUxrOrOwaUqQ-0u0fMDWew9FuTWvwBAlqYHI9XZgvA0gPjw-WCg"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKChUY/BoVGP\nwQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKCtDjNRrQ4z\nUQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -391,6 +391,28 @@
   ],
   "notices": 0,
   "bug": "keytool 이 인증서를 찍다가 멈췄습니다 (JDK 25 한국어 메시지의 버그: IllegalFormatConversionException). 영어로 다시 찍으세요: keytool -J-Duser.language=en -list -v … / 항목이 3개라고 했는데 1개만 보입니다: 출력이 잘렸을 수 있습니다."
+ },
+ "jstat": {
+  "meta": "jstat -gcutil -t · 24줄 · 5.8초 동안 · 값은 잰 순간의 상태라, 멈춤 하나하나의 길이는 GC 로그로 보세요",
+  "tiles": [
+   "Young GC\n49번",
+   "Full GC\n130번",
+   "GC 시간\n385ms · 6.6%",
+   "Old 처음 → 끝\n26.5% → 100%",
+   "Full GC 직후 Old (마지막)\n100%"
+  ],
+  "hint": "Full GC 를 130번 해도 Old 가 100% 로 찬 채입니다\nGC 가 지울 수 없는 살아 있는 객체가 힙을 채우고 있습니다 (Full GC 직후 Old 100% → 100% → 100%). 메모리 누수이거나 힙이 작습니다: OutOfMemoryError 가 곧 날 수 있으니 힙 덤프(jcmd <pid> GC.heap_dump)로 무엇이 쌓이는지 보세요.",
+  "chart": 1,
+  "gcSummary": 0
+ },
+ "heapInfo": {
+  "meta": "Serial · 한 번 찍은 값",
+  "gens": [
+   "def new generation",
+   "tenured generation"
+  ],
+  "hint": "Old 가 91.9% 찼습니다 (39.2MiB / 42.7MiB)\nYoung GC 로는 비워지지 않는 영역입니다. 잠시 뒤 다시 찍어도 그대로면 Full GC 직전이거나 누수입니다: jstat -gcutil -t <pid> 1s 60 으로 Full GC 뒤에도 남는지 보세요.",
+  "jstat": 0
  },
  "jvmShowSettings": {
   "mem": "1024m",

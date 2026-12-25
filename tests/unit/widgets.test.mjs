@@ -2,6 +2,8 @@ import { it } from 'vitest';
 // 큰 입력칸(BigText)과 이모지 격자를 Chromium·Firefox·WebKit 에서 실제 키보드 붙여 넣기·끌어 놓기·화살표로 (tests/fixtures/widgets/make.sh, Docker 시험 widgets)
 import assert from 'node:assert/strict';
 import * as KT from '../../src/lib/keytooltext.ts';
+import * as JS from '../../src/lib/jstat.ts';
+import * as HI from '../../src/lib/heapinfo.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as SK from '../../src/lib/sshkey.ts';
@@ -98,6 +100,23 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 		const r = SK.analyzePrivate(ppkDl.text);
 		assert.deepEqual([r.format, r.encrypted, r.comment], ['openssh', false, 'fixture-default']);
 		assert.equal(SK.toOpenSshLine(r.pub).split(' ').slice(0, 2).join(' '), fs.readFileSync(new URL('../fixtures/ppk/default.pub', import.meta.url), 'utf8').trim().split(' ').slice(0, 2).join(' '));
+		// /gclog jstat (JDK 21 Parallel 누수): GC 로그 요약이 아니라 jstat 요약, 횟수·첫 판정은 jstat.ts 와 같고 Old 그래프가 있다
+		{
+			const s = JS.summarize(JS.parseJstat(fs.readFileSync(new URL('../fixtures/jstat/21-Parallel-leak.gcutil.txt', import.meta.url), 'utf8')));
+			assert.equal(o.jstat.gcSummary, 0, b);
+			assert.match(o.jstat.meta, /^jstat -gcutil -t · 24줄 · [\d.]+초 동안/, b);
+			assert.ok(o.jstat.tiles.some((t) => t.replace(/\s+/g, ' ') === `Full GC ${s.full.toLocaleString('ko-KR')}번`), `${b}: ${o.jstat.tiles}`);
+			assert.ok(o.jstat.hint.startsWith(s.hints[0].title), `${b}: ${o.jstat.hint}`);
+			assert.ok(o.jstat.chart >= 1, b);
+		}
+		// /gclog GC.heap_info (JDK 21 Serial 누수): jstat 이 아니라 heap_info 요약, 세대 두 줄, 첫 알림이 heapinfo.ts 의 Old 경고
+		{
+			const h = HI.parseHeapInfo(fs.readFileSync(new URL('../fixtures/heapinfo/21-Serial-leak.txt', import.meta.url), 'utf8'));
+			assert.equal(o.heapInfo.jstat, 0, b);
+			assert.match(o.heapInfo.meta, /^Serial · 한 번 찍은 값$/, b);
+			assert.deepEqual(o.heapInfo.gens, ['def new generation', 'tenured generation'], b);
+			assert.ok(o.heapInfo.hint.startsWith(HI.heapHints(h)[0].title) && /^Old 가 /.test(o.heapInfo.hint), `${b}: ${o.heapInfo.hint}`);
+		}
 		// /docker JVM 탭 -XshowSettings (JDK 17, 1 GiB·1 CPU): 칸이 1024m·1·17 로, 계산 최대 힙 256 MiB 를 JVM 은 247.50M 로 찍어도 같다고
 		assert.deepEqual([o.jvmShowSettings.mem, o.jvmShowSettings.cpu, o.jvmShowSettings.jdk], ['1024m', '1', '17'], b);
 		assert.match(o.jvmShowSettings.read, /메모리 1(\.0)? ?Gi?B · CPU 1 · JDK 17/, b);
