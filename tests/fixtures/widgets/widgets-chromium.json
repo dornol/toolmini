@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjAxMjE5LCJleHAiOjE3OTgyMDQ4MTl9.HycRhzojctGfoD4--eFhPqIB5gUQPobSTjax2l3p4MmDnRicoOb3_ZLlgldAmQEnptvxGkhtTx4OaGFw6cfqBA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjA4NDM3LCJleHAiOjE3OTgyMTIwMzd9.qWs_OtxTULlRCCkO9dUUg26eNNR81i8sWyiMl5DPIAyap1g4BXxVc_Zn4tEmqO_dEvQ9wmJuPtgDu4e1gL1PBQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjAxMjIzLCJleHAiOjE3OTgyMDQ4MjN9.8Pk78ec_v9cIJ2oil72qz0t86VQ3EKm8CN7ZQ7ZMnap3rSwkPKQBJTGriXO8nm9Vfdrd-mM4fQTF_b8s4D8iAg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjA4NDQwLCJleHAiOjE3OTgyMTIwNDB9.ivmrchgSLoUILYoa1uaentuXQCnzV4B5lbB5H64sOYTCEt1UxMrMYfb99MXMkHKNWIf8gz-GKZ8M22MpKN4ECw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD7WFsN+1hb\nDQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKCOP44pjj+O\nKQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -608,6 +608,38 @@
    "2026/12/25 10:18:21 error 413 /upload client intended to send too large body: 10240 bytes"
   ]
  },
+ "tcpstat": {
+  "once": [
+   "accept 대기열 넘침 160번 (버린 SYN 160개)",
+   "재전송 4.4% (보낸 세그먼트 2,997개 중 132개)"
+  ],
+  "diff": [
+   "accept 대기열 넘침 160번 (버린 SYN 160개)",
+   "재전송 79% (보낸 세그먼트 168개 중 132개)"
+  ],
+  "rows": [
+   "TcpActiveOpens 이쪽에서 맺은 연결 30",
+   "TcpPassiveOpens 받은 연결 2",
+   "TcpAttemptFails 맺기 실패 0",
+   "TcpEstabResets 맺은 뒤 RST 로 끊김 4",
+   "TcpInSegs 받은 세그먼트 168",
+   "TcpOutSegs 보낸 세그먼트 36",
+   "TcpRetransSegs 재전송한 세그먼트 132",
+   "TcpOutRsts 보낸 RST 2",
+   "TcpExtListenOverflows accept 대기열 넘침 160",
+   "TcpExtListenDrops LISTEN 에서 버린 SYN 160",
+   "TcpExtSyncookiesSent SYN cookie 보냄 0",
+   "TcpExtTCPSynRetrans SYN 재전송 132",
+   "TcpExtTCPTimeouts 시간 초과 재전송 132",
+   "TcpExtTCPAbortOnClose 읽지 않고 닫아 RST 0",
+   "TcpExtTCPAbortOnData 닫은 뒤 데이터 와서 RST 0",
+   "TcpExtTCPAbortOnTimeout 재전송 끝에 포기 0",
+   "TcpExtPruneCalled 받기 버퍼 정리 0",
+   "UdpRcvbufErrors UDP 받기 버퍼 넘침 0"
+  ],
+  "head": "카운터 뜻 그 사이",
+  "meta": "nstat -az · 카운터 346개 · 이전 스냅숏을 뺀 값 (CurrEstab 은 지금 값)"
+ },
  "samples": {
   "mem": [
    "컨테이너 안에서 찍었다면 호스트 메모리입니다"
@@ -639,6 +671,10 @@
   ],
   "sockets": [
    "CLOSE_WAIT 3개: 127.0.0.1:9090 (python3 pid 147) 3개"
+  ],
+  "tcpstat": [
+   "accept 대기열 넘침 159번 (버린 SYN 159개)",
+   "재전송 14% (보낸 세그먼트 907개 중 131개)"
   ],
   "oom": [
    "java (PID 48282) 이 컨테이너(cgroup) 메모리 한도로 죽었습니다: RSS 283.9 MiB / 한도 256 MiB",

@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "6b87901b6dce4240"
+     "hash": "4c8095012f18895c"
     }
    ]
   },
@@ -2422,7 +2422,7 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 16
+    "clicked": 17
    },
    "mobile": {
     "over": 0,
@@ -2435,55 +2435,59 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "e49065081ccbac2b"
+     "hash": "f81442dce54e3c14"
     },
     {
      "step": "메모리 (free) · 예시",
-     "hash": "3c4ef92a3249691c"
+     "hash": "9ed8bb979d28592a"
     },
     {
      "step": "디스크 (df) · 예시",
-     "hash": "655c377ce9639d21"
+     "hash": "f2c41506573bf259"
     },
     {
      "step": "한도 (ulimit) · 예시",
-     "hash": "2f123694aeb26ae7"
+     "hash": "df79ef96d6a47262"
     },
     {
      "step": "CPU·I/O (vmstat) · 예시",
-     "hash": "cd4d8fb01bc605a1"
+     "hash": "370a5dce2527d3c7"
     },
     {
      "step": "프로세스 (top) · 예시",
-     "hash": "43111a00265003f0"
+     "hash": "f5521977884664f6"
     },
     {
      "step": "디스크 I/O (iostat) · 예시",
-     "hash": "5815c1157e56d5d1"
+     "hash": "b084fc8bc6143d0a"
     },
     {
      "step": "소켓 (ss·netstat) · 예시",
-     "hash": "624152fcb3e8a7b8"
+     "hash": "2c81ce875f61e731"
+    },
+    {
+     "step": "TCP 통계 (netstat -s) · 예시",
+     "hash": "375836b095e92e3e"
     },
     {
      "step": "OOM (dmesg) · 예시",
-     "hash": "f91cb33e95550256"
+     "hash": "39e3fa63e8a82ba2"
     },
     {
      "step": "서비스 상태 (systemctl) · 예시",
-     "hash": "23def819be7a3b35"
+     "hash": "95fe91cfc26a6299"
     },
     {
      "step": "열린 파일 (lsof) · 예시",
-     "hash": "5cd79a52aaed4fe5"
+     "hash": "3f6c9767370d3658"
     },
     {
      "step": "ls -l 권한",
-     "hash": "af0e58cd727f5dc5"
+     "hash": "a8ab2bc6ae9ed9b6"
     },
     {
      "step": "chmod",
-     "hash": "66e605721752e312"
+     "hash": "863dd2a9728ef4f1"
     }
    ]
   },

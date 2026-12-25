@@ -1,0 +1,2 @@
+answer bytes 1048576
+answer loss_percent 20

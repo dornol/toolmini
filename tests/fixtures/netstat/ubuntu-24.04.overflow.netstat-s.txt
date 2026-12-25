@@ -1,0 +1,71 @@
+Ip:
+    Forwarding: 1
+    4412 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    4412 incoming packets delivered
+    2999 requests sent out
+    OutTransmits: 2999
+Icmp:
+    0 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+    0 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+Tcp:
+    34 active connection openings
+    2 passive connection openings
+    0 failed connection attempts
+    4 connection resets received
+    0 connections established
+    4410 segments received
+    2865 segments sent out
+    132 segments retransmitted
+    0 bad segments received
+    4 resets sent
+Udp:
+    2 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    2 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
+TcpExt:
+    2 TCP sockets finished time wait in fast timer
+    4 delayed acks sent
+    160 times the listen queue of a socket overflowed
+    160 SYNs to LISTEN sockets dropped
+    1 packet headers predicted
+    30 acknowledgments not containing data payload received
+    TCPLostRetransmit: 104
+    TCPTimeouts: 132
+    TCPBacklogCoalesce: 2
+    TCPRcvCoalesce: 537
+    TCPSynRetrans: 132
+    TCPOrigDataSent: 28
+    TCPDelivered: 32
+    TcpTimeoutRehash: 132
+IpExt:
+    InOctets: 47730924
+    OutOctets: 165395
+    InNoECTPkts: 4412
+Sctp:
+    0 Current Associations
+    0 Active Associations
+    0 Passive Associations
+    0 Number of Aborteds 
+    0 Number of Graceful Terminations
+    0 Number of Out of Blue packets
+    0 Number of Packets with invalid Checksum
+    0 Number of control chunks sent
+    0 Number of ordered chunks sent
+    0 Number of Unordered chunks sent
+    0 Number of control chunks received
+    0 Number of ordered chunks received
+    0 Number of Unordered chunks received
+    0 Number of messages fragmented
+    0 Number of messages reassembled 
+    0 Number of SCTP packets sent
+    0 Number of SCTP packets received

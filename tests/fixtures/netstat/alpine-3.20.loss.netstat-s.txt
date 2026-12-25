@@ -1,0 +1,85 @@
+Ip:
+    Forwarding: 1
+    1106 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    1106 incoming packets delivered
+    618 requests sent out
+    OutTransmits: 618
+Icmp:
+    0 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+    0 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+Tcp:
+    2 active connection openings
+    1 passive connection openings
+    0 failed connection attempts
+    0 connection resets received
+    0 connections established
+    1104 segments received
+    1233 segments sent out
+    71 segments retransmitted
+    0 bad segments received
+    2 resets sent
+Udp:
+    2 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    2 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
+TcpExt:
+    2 TCP sockets finished time wait in fast timer
+    Quick ack mode was activated 7 times
+    7 packet headers predicted
+    93 acknowledgments not containing data payload received
+    TCPSackRecovery: 6
+    2 congestion windows recovered without slow start after partial ack
+    TCPLostRetransmit: 8
+    1 timeouts in loss state
+    51 fast retransmits
+    7 retransmits in slow start
+    TCPTimeouts: 11
+    TCPLossProbes: 4
+    TCPSackRecoveryFail: 2
+    TCPBacklogCoalesce: 5
+    TCPDSACKOldSent: 7
+    TCPDSACKOfoSent: 1
+    TCPDSACKRecv: 4
+    TCPSpuriousRTOs: 1
+    TCPSackMerged: 7
+    TCPSackShiftFallback: 12
+    TCPRcvCoalesce: 404
+    TCPOFOQueue: 18
+    TCPOFOMerge: 1
+    TCPWantZeroWindowAdv: 9
+    TCPOrigDataSent: 765
+    TCPDelivered: 770
+    TcpTimeoutRehash: 11
+    TCPDSACKRecvSegs: 4
+IpExt:
+    InOctets: 19739734
+    OutOctets: 1184263
+    InNoECTPkts: 1747
+Sctp:
+    0 Current Associations
+    0 Active Associations
+    0 Passive Associations
+    0 Number of Aborteds 
+    0 Number of Graceful Terminations
+    0 Number of Out of Blue packets
+    0 Number of Packets with invalid Checksum
+    0 Number of control chunks sent
+    0 Number of ordered chunks sent
+    0 Number of Unordered chunks sent
+    0 Number of control chunks received
+    0 Number of ordered chunks received
+    0 Number of Unordered chunks received
+    0 Number of messages fragmented
+    0 Number of messages reassembled 
+    0 Number of SCTP packets sent
+    0 Number of SCTP packets received

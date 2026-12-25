@@ -1,0 +1,72 @@
+Ip:
+    Forwarding: 1
+    5884 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    5884 incoming packets delivered
+    2941 requests sent out
+    OutTransmits: 2941
+Icmp:
+    0 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+    0 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+Tcp:
+    7 active connection openings
+    0 passive connection openings
+    0 failed connection attempts
+    0 connection resets received
+    0 connections established
+    5872 segments received
+    2927 segments sent out
+    2 segments retransmitted
+    0 bad segments received
+    0 resets sent
+Udp:
+    12 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    12 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
+TcpExt:
+    6 TCP sockets finished time wait in fast timer
+    5 delayed acks sent
+    Quick ack mode was activated 2 times
+    7 packet headers predicted
+    83 acknowledgments not containing data payload received
+    TCPLostRetransmit: 1
+    TCPTimeouts: 2
+    TCPBacklogCoalesce: 4
+    TCPDSACKOldSent: 2
+    TCPRcvCoalesce: 1560
+    TCPWantZeroWindowAdv: 1
+    TCPSynRetrans: 2
+    TCPOrigDataSent: 83
+    TCPDelivered: 89
+    TcpTimeoutRehash: 2
+IpExt:
+    InOctets: 123044283
+    OutOctets: 164661
+    InNoECTPkts: 5884
+Sctp:
+    0 Current Associations
+    0 Active Associations
+    0 Passive Associations
+    0 Number of Aborteds 
+    0 Number of Graceful Terminations
+    0 Number of Out of Blue packets
+    0 Number of Packets with invalid Checksum
+    0 Number of control chunks sent
+    0 Number of ordered chunks sent
+    0 Number of Unordered chunks sent
+    0 Number of control chunks received
+    0 Number of ordered chunks received
+    0 Number of Unordered chunks received
+    0 Number of messages fragmented
+    0 Number of messages reassembled 
+    0 Number of SCTP packets sent
+    0 Number of SCTP packets received

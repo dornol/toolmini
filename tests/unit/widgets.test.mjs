@@ -16,6 +16,7 @@ import * as OOM from '../../src/lib/oomkill.ts';
 import * as SVC from '../../src/lib/systemctl.ts';
 import * as DPS from '../../src/lib/dockerps.ts';
 import * as LS from '../../src/lib/lsof.ts';
+import * as TS from '../../src/lib/tcpstat.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
@@ -215,8 +216,19 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.nginxerr.rows.some((r) => / error 502 \/pool http:\/\/down_pool\/pool no live upstreams while connecting to upstream$/.test(r)), `${b}: ${o.nginxerr.rows}`);
 			assert.match(o.nginxerr.meta, new RegExp(`^줄 ${evs.length}개 · `), b);
 		}
-		// 진단 탭 열둘의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
-		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'top', 'vmstat'], b);
+		// /server-tools TCP 통계 (?tab=tcpstat, Ubuntu 24.04 overflow 의 nstat): 하나만이면 누적 알림, 이전 칸을 넣으면 그 사이 (tcpstat.ts 와 같은 제목)
+		{
+			const F = (f) => TS.parseTcpStat(fs.readFileSync(new URL(`../fixtures/netstat/ubuntu-24.04.overflow.${f}.txt`, import.meta.url), 'utf8'));
+			const d = TS.diffTcpStat(F('before.nstat'), F('nstat'));
+			assert.deepEqual(o.tcpstat.once, TS.tcpStatHints(F('nstat')).map((x) => x.title), b);
+			assert.deepEqual(o.tcpstat.diff, TS.tcpStatHints(d, true).map((x) => x.title), b);
+			assert.match(o.tcpstat.diff[0], /^accept 대기열 넘침 160번/, b);
+			assert.equal(o.tcpstat.head, '카운터 뜻 그 사이', b);
+			assert.ok(o.tcpstat.rows.includes('TcpExtListenOverflows accept 대기열 넘침 160'), `${b} ${o.tcpstat.rows}`);
+			assert.match(o.tcpstat.meta, /^nstat -az · 카운터 \d+개 · 이전 스냅숏을 뺀 값/, b);
+		}
+		// 진단 탭 열셋의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
+		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'tcpstat', 'top', 'vmstat'], b);
 		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
 		assert.deepEqual(o.samples.oom, o.oom.hints, b);
 		assert.deepEqual(o.samples.svc, o.svc.hints, b);

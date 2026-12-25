@@ -1,0 +1,74 @@
+Ip:
+    Forwarding: 1
+    1543 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    1543 incoming packets delivered
+    909 requests sent out
+    OutTransmits: 909
+Icmp:
+    0 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+    0 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+Tcp:
+    32 active connection openings
+    2 passive connection openings
+    0 failed connection attempts
+    4 connection resets received
+    0 connections established
+    1541 segments received
+    776 segments sent out
+    131 segments retransmitted
+    0 bad segments received
+    2 resets sent
+Udp:
+    2 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    2 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
+TcpExt:
+    2 TCP sockets finished time wait in fast timer
+    1 delayed acks sent
+    Quick ack mode was activated 1 times
+    159 times the listen queue of a socket overflowed
+    159 SYNs to LISTEN sockets dropped
+    0 packet headers predicted
+    31 acknowledgments not containing data payload received
+    2 predicted acknowledgments
+    TCPLostRetransmit: 103
+    TCPTimeouts: 131
+    TCPBacklogCoalesce: 7
+    TCPDSACKOldSent: 1
+    TCPRcvCoalesce: 444
+    TCPSynRetrans: 131
+    TCPOrigDataSent: 31
+    TCPDelivered: 35
+    TcpTimeoutRehash: 131
+IpExt:
+    InOctets: 21727793
+    OutOctets: 54923
+    InNoECTPkts: 1543
+Sctp:
+    0 Current Associations
+    0 Active Associations
+    0 Passive Associations
+    0 Number of Aborteds 
+    0 Number of Graceful Terminations
+    0 Number of Out of Blue packets
+    0 Number of Packets with invalid Checksum
+    0 Number of control chunks sent
+    0 Number of ordered chunks sent
+    0 Number of Unordered chunks sent
+    0 Number of control chunks received
+    0 Number of ordered chunks received
+    0 Number of Unordered chunks received
+    0 Number of messages fragmented
+    0 Number of messages reassembled 
+    0 Number of SCTP packets sent
+    0 Number of SCTP packets received

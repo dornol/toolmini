@@ -1,0 +1,66 @@
+Ip:
+    Forwarding: 1
+    4500 total packets received
+    0 forwarded
+    0 incoming packets discarded
+    4500 incoming packets delivered
+    3085 requests sent out
+    OutTransmits: 3085
+Icmp:
+    0 ICMP messages received
+    0 input ICMP message failed
+    ICMP input histogram:
+    0 ICMP messages sent
+    0 ICMP messages failed
+    ICMP output histogram:
+Tcp:
+    24 active connection openings
+    20 passive connection openings
+    0 failed connection attempts
+    0 connection resets received
+    0 connections established
+    4498 segments received
+    3083 segments sent out
+    0 segments retransmitted
+    0 bad segments received
+    2 resets sent
+Udp:
+    2 packets received
+    0 packets to unknown port received
+    0 packet receive errors
+    2 packets sent
+    0 receive buffer errors
+    0 send buffer errors
+UdpLite:
+TcpExt:
+    24 TCP sockets finished time wait in fast timer
+    5 delayed acks sent
+    0 packet headers predicted
+    90 acknowledgments not containing data payload received
+    20 predicted acknowledgments
+    TCPBacklogCoalesce: 1
+    TCPRcvCoalesce: 396
+    TCPOrigDataSent: 108
+    TCPDelivered: 130
+IpExt:
+    InOctets: 47734648
+    OutOctets: 169015
+    InNoECTPkts: 4500
+Sctp:
+    0 Current Associations
+    0 Active Associations
+    0 Passive Associations
+    0 Number of Aborteds 
+    0 Number of Graceful Terminations
+    0 Number of Out of Blue packets
+    0 Number of Packets with invalid Checksum
+    0 Number of control chunks sent
+    0 Number of ordered chunks sent
+    0 Number of Unordered chunks sent
+    0 Number of control chunks received
+    0 Number of ordered chunks received
+    0 Number of Unordered chunks received
+    0 Number of messages fragmented
+    0 Number of messages reassembled 
+    0 Number of SCTP packets sent
+    0 Number of SCTP packets received
