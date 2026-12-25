@@ -1,0 +1,6 @@
+/proc/pressure/cpu:some avg10=13.02 avg60=5.67 avg300=4.71 total=5849443079
+/proc/pressure/cpu:full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+/proc/pressure/memory:some avg10=0.00 avg60=0.00 avg300=0.00 total=19040062
+/proc/pressure/memory:full avg10=0.00 avg60=0.00 avg300=0.00 total=18888364
+/proc/pressure/io:some avg10=0.00 avg60=0.00 avg300=0.00 total=508336907
+/proc/pressure/io:full avg10=0.00 avg60=0.00 avg300=0.00 total=452576124

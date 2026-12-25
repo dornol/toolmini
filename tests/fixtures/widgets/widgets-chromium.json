@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEyNDUzLCJleHAiOjE3OTgyMTYwNTN9.2qXgPZL1afadki-9BJX9pIWbc8Da0hqFLbR0_pXUbkyljDWNHBsB4Ddh13ksJ0tssapIUbVWoWidvVds9z_zDw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEzNjQwLCJleHAiOjE3OTgyMTcyNDB9.GSlU1U7qLKeh5bLLWoWRFAFvWghZghZfHXV9gQTq-bFxWOAoiv87rrAabas3SIKfh1fHInJh2OLF9yeXKdAgBw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEyNDU2LCJleHAiOjE3OTgyMTYwNTZ9.RfbJjS_LqoaOBGXhJkbCSsoGyaSfI5uGuoZ02pgXoA_jEcguVQ0QuPsAcy_fMa6yfSu54yDZcTNM0QUZ7_nmBw"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjEzNjQzLCJleHAiOjE3OTgyMTcyNDN9.IBrNaRHXRjdzHzWfJQY6K30EctyR8FYS-Gpo8lpDZuGrEJx8w6UB71TU5jgnL1AdOqeMBLtWf482-3g1ObP4BA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKBM1aPMTNWj\nzAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDKX3Zqyl92\nagAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -667,15 +667,18 @@
   ],
   "rows": [
    "CPU 한도 (cpu.max) 1.5개",
-   "쓰로틀링 (cpu.stat) 구간 1개 중 0개 · 0.0초",
+   "쓰로틀링 (cpu.stat) 구간 0개 중 0개 · 0.0초",
    "메모리 한도 (memory.max) 1 GiB",
-   "지금 (memory.current) 5.6 MiB",
-   "working set (current − inactive_file) 5.6 MiB",
-   "최고 (memory.peak) 47.2 MiB",
+   "지금 (memory.current) 4.5 MiB",
+   "working set (current − inactive_file) 3.8 MiB",
+   "최고 (memory.peak) 48.3 MiB",
    "OOM kill · 한도 닿음 (memory.events) 0 · 0",
+   "CPU 압력 (cpu.pressure) 10초·1분·5분 some 0 · 0 · 0% / full 0 · 0 · 0%",
+   "메모리 압력 (memory.pressure) 10초·1분·5분 some 0 · 0 · 0% / full 0 · 0 · 0%",
+   "디스크 I/O 압력 (io.pressure) 10초·1분·5분 some 0 · 0 · 0% / full 0 · 0 · 0%",
    "프로세스·스레드 (pids) 2 / 없음"
   ],
-  "meta": "grep . · 파일 12개"
+  "meta": "grep . · 파일 15개"
  },
  "samples": {
   "mem": [
@@ -721,7 +724,8 @@
    "swappiness 60"
   ],
   "cgroup": [
-   "CPU 쓰로틀링 97% (구간 32개 중 31개, 1.7초 멈춤)",
+   "CPU 쓰로틀링 100% (구간 121개 중 121개, 6.7초 멈춤)",
+   "CPU 압력 some 13.01% (최근 10초 13.01% · 1분 3.27%)",
    "메모리 한도 없음 (memory.max max)"
   ],
   "oom": [

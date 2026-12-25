@@ -1,17 +1,23 @@
 /sys/fs/cgroup/cpu.max:150000 100000
-/sys/fs/cgroup/cpu.stat:usage_usec 65525
-/sys/fs/cgroup/cpu.stat:user_usec 33726
-/sys/fs/cgroup/cpu.stat:system_usec 31799
+/sys/fs/cgroup/cpu.stat:usage_usec 65125
+/sys/fs/cgroup/cpu.stat:user_usec 41349
+/sys/fs/cgroup/cpu.stat:system_usec 23775
 /sys/fs/cgroup/cpu.stat:nice_usec 0
-/sys/fs/cgroup/cpu.stat:nr_periods 1
+/sys/fs/cgroup/cpu.stat:nr_periods 0
 /sys/fs/cgroup/cpu.stat:nr_throttled 0
 /sys/fs/cgroup/cpu.stat:throttled_usec 0
 /sys/fs/cgroup/cpu.stat:nr_bursts 0
 /sys/fs/cgroup/cpu.stat:burst_usec 0
+/sys/fs/cgroup/cpu.pressure:some avg10=0.00 avg60=0.00 avg300=0.00 total=166
+/sys/fs/cgroup/cpu.pressure:full avg10=0.00 avg60=0.00 avg300=0.00 total=159
+/sys/fs/cgroup/memory.pressure:some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+/sys/fs/cgroup/memory.pressure:full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+/sys/fs/cgroup/io.pressure:some avg10=0.00 avg60=0.00 avg300=0.00 total=834
+/sys/fs/cgroup/io.pressure:full avg10=0.00 avg60=0.00 avg300=0.00 total=833
 /sys/fs/cgroup/memory.max:1073741824
 /sys/fs/cgroup/memory.high:max
-/sys/fs/cgroup/memory.current:5832704
-/sys/fs/cgroup/memory.peak:49524736
+/sys/fs/cgroup/memory.current:4698112
+/sys/fs/cgroup/memory.peak:50651136
 /sys/fs/cgroup/memory.events:low 0
 /sys/fs/cgroup/memory.events:high 0
 /sys/fs/cgroup/memory.events:max 0
@@ -20,18 +26,18 @@
 /sys/fs/cgroup/memory.events:oom_group_kill 0
 /sys/fs/cgroup/memory.events:sock_throttled 0
 /sys/fs/cgroup/memory.stat:anon 233472
-/sys/fs/cgroup/memory.stat:file 0
-/sys/fs/cgroup/memory.stat:kernel 1671168
+/sys/fs/cgroup/memory.stat:file 720896
+/sys/fs/cgroup/memory.stat:kernel 1855488
 /sys/fs/cgroup/memory.stat:kernel_stack 32768
-/sys/fs/cgroup/memory.stat:pagetables 897024
+/sys/fs/cgroup/memory.stat:pagetables 1064960
 /sys/fs/cgroup/memory.stat:sec_pagetables 0
-/sys/fs/cgroup/memory.stat:percpu 31640
+/sys/fs/cgroup/memory.stat:percpu 31192
 /sys/fs/cgroup/memory.stat:sock 0
 /sys/fs/cgroup/memory.stat:vmalloc 8192
 /sys/fs/cgroup/memory.stat:shmem 0
 /sys/fs/cgroup/memory.stat:zswap 0
 /sys/fs/cgroup/memory.stat:zswapped 0
-/sys/fs/cgroup/memory.stat:file_mapped 0
+/sys/fs/cgroup/memory.stat:file_mapped 86016
 /sys/fs/cgroup/memory.stat:file_dirty 0
 /sys/fs/cgroup/memory.stat:file_writeback 0
 /sys/fs/cgroup/memory.stat:swapcached 0
@@ -39,13 +45,13 @@
 /sys/fs/cgroup/memory.stat:file_thp 0
 /sys/fs/cgroup/memory.stat:shmem_thp 0
 /sys/fs/cgroup/memory.stat:inactive_anon 0
-/sys/fs/cgroup/memory.stat:active_anon 159744
-/sys/fs/cgroup/memory.stat:inactive_file 0
+/sys/fs/cgroup/memory.stat:active_anon 204800
+/sys/fs/cgroup/memory.stat:inactive_file 720896
 /sys/fs/cgroup/memory.stat:active_file 0
 /sys/fs/cgroup/memory.stat:unevictable 0
-/sys/fs/cgroup/memory.stat:slab_reclaimable 184288
-/sys/fs/cgroup/memory.stat:slab_unreclaimable 484472
-/sys/fs/cgroup/memory.stat:slab 668760
+/sys/fs/cgroup/memory.stat:slab_reclaimable 185816
+/sys/fs/cgroup/memory.stat:slab_unreclaimable 498792
+/sys/fs/cgroup/memory.stat:slab 684608
 /sys/fs/cgroup/memory.stat:workingset_refault_anon 0
 /sys/fs/cgroup/memory.stat:workingset_refault_file 0
 /sys/fs/cgroup/memory.stat:workingset_activate_anon 0
@@ -69,7 +75,7 @@
 /sys/fs/cgroup/memory.stat:pgsteal_direct 0
 /sys/fs/cgroup/memory.stat:pgsteal_khugepaged 0
 /sys/fs/cgroup/memory.stat:pgsteal_proactive 0
-/sys/fs/cgroup/memory.stat:pgfault 6537
+/sys/fs/cgroup/memory.stat:pgfault 6774
 /sys/fs/cgroup/memory.stat:pgmajfault 0
 /sys/fs/cgroup/memory.stat:pgrefill 0
 /sys/fs/cgroup/memory.stat:pgactivate 0

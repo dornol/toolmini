@@ -1,6 +1,6 @@
-usage_usec 78521
-user_usec 43849
-system_usec 34671
+usage_usec 84346
+user_usec 40154
+system_usec 44192
 nice_usec 0
 nr_periods 0
 nr_throttled 0

@@ -5,16 +5,22 @@
  *  - cat 하나 (cpu.stat · memory.events · memory.stat) 는 키로 어느 파일인지 안다
  *  - JVM(Temurin 21) 은 cpu.max 를 올림한 수를 CPU 로 보고 (1.5 → 2), memory.max 의 25% 를 기본 최대 힙으로,
  *    CPU 2개 미만이거나 메모리 1792MB 미만이면 G1 대신 SerialGC 를 고른다 (--memory 1g → SerialGC, 4g · CPU 2 → G1)
+ *  - 압력(PSI): cgroup 의 cpu·memory·io.pressure 와 호스트의 /proc/pressure/<자원> 「some avg10=13.01 avg60=3.27 avg300=0.72 total=2251079」
+ *    (--cpus 0.5 에 바쁜 스레드 셋 12초: avg10 13%, 같은 동안 쓰로틀링으로 멈춘 시간이 total 보다 길다 — 쓰로틀링과는 다른 값)
  *  - cgroup v1 (memory.limit_in_bytes · cpu.cfs_quota_us) 은 읽지 않는다
  */
 import type { Hint } from './gclog';
 
-export type Cgroup = { source: 'grep' | 'cpu.stat' | 'memory.events' | 'memory.stat'; files: Map<string, string | Map<string, string>> };
+export type Cgroup = { source: 'grep' | 'cpu.stat' | 'memory.events' | 'memory.stat' | 'pressure'; files: Map<string, string | Map<string, string>> };
 
 /** 「키 값」 줄이 여럿인 파일 */
 const KEYED = new Set(['cpu.stat', 'memory.events', 'memory.events.local', 'memory.stat', 'pids.events', 'memory.swap.events']);
 const FILE = /^(?:\S*\/)?((?:cpu|memory|pids|cgroup|io|cpuset)\.[a-z_.]+):(.*)$/;
 const KV = /^([a-z_]+) (\S+)$/;
+/** 압력 파일 한 줄: some·full 과 평균들 */
+const PSI = /^(some|full) avg10=([\d.]+) avg60=([\d.]+) avg300=([\d.]+) total=(\d+)$/;
+/** 호스트 전체 /proc/pressure/<자원> 은 「host:<자원>.pressure」 로 담는다 */
+const PROC_PSI = /^\/proc\/pressure\/(cpu|memory|io):(.*)$/;
 
 function bare(lines: string[]): Cgroup['source'] | null {
 	const keys = new Set<string>();
@@ -36,6 +42,11 @@ export function parseCgroup(t: string): Cgroup | null {
 		.filter(Boolean);
 	if (!lines.length) return null;
 	const files = new Map<string, string | Map<string, string>>();
+	// cat /proc/pressure/<자원> 하나 (어느 자원인지는 모름)
+	if (lines.length <= 2 && lines.every((l) => PSI.test(l))) {
+		files.set('pressure', new Map(lines.map((l) => [l.slice(0, 4), l.slice(5)])));
+		return { source: 'pressure', files };
+	}
 	const b = bare(lines);
 	if (b) {
 		files.set(b, new Map(lines.map((l) => KV.exec(l)!.slice(1, 3) as [string, string])));
@@ -43,11 +54,18 @@ export function parseCgroup(t: string): Cgroup | null {
 	}
 	let hit = 0;
 	for (const l of lines) {
-		const m = FILE.exec(l);
+		const pm = PROC_PSI.exec(l);
+		const m = pm ? [l, `host:${pm[1]}.pressure`, pm[2]] : FILE.exec(l);
 		if (!m) continue;
 		hit++;
 		const [, f, v] = m;
-		if (KEYED.has(f)) {
+		if (f.endsWith('.pressure') || f === 'pressure') {
+			const p = PSI.exec(v.trim());
+			if (!p) continue;
+			let map = files.get(f);
+			if (!(map instanceof Map)) files.set(f, (map = new Map()));
+			map.set(p[1], v.trim().slice(5));
+		} else if (KEYED.has(f)) {
 			const kv = KV.exec(v.trim());
 			if (!kv) continue;
 			let map = files.get(f);
@@ -143,6 +161,60 @@ export function summarize(c: Cgroup): Summary {
 	return s;
 }
 
+export type Pressure = { file: string; resource: 'cpu' | 'memory' | 'io' | null; host: boolean; some?: [number, number, number]; full?: [number, number, number] };
+
+/** 압력 파일마다 some·full 의 avg10·avg60·avg300 (%) */
+export function pressures(c: Cgroup): Pressure[] {
+	const out: Pressure[] = [];
+	for (const [f, v] of c.files) {
+		if (!(v instanceof Map) || !(f.endsWith('.pressure') || f === 'pressure')) continue;
+		const r = /^(?:host:)?(cpu|memory|io)\.pressure$/.exec(f);
+		const p: Pressure = { file: f, resource: (r?.[1] as Pressure['resource']) ?? null, host: f.startsWith('host:') };
+		for (const k of ['some', 'full'] as const) {
+			const m = /^avg10=([\d.]+) avg60=([\d.]+) avg300=([\d.]+)/.exec(v.get(k) ?? '');
+			if (m) p[k] = [+m[1], +m[2], +m[3]];
+		}
+		out.push(p);
+	}
+	return out;
+}
+
+const RES = { cpu: 'CPU', memory: '메모리', io: '디스크 I/O' } as const;
+/** [경고, 오류] 문턱 (avg10·avg60 중 큰 값, %). CPU 의 full 은 cgroup 에서만 뜻이 있어 some 으로 본다 */
+const PSI_LIMIT = { cpu: { some: [10, 40] }, memory: { some: [10, 40], full: [1, 5] }, io: { some: [20, 50], full: [10, 30] } } as const;
+const PSI_WHY = {
+	cpu: '돌 준비가 된 작업이 CPU 를 기다린 시간의 비율입니다. CPU 한도(쓰로틀링)나 CPU 수보다 많은 바쁜 스레드 때문 — 응답 시간이 그만큼 늘어납니다.',
+	memory: '메모리를 거둬 오느라(페이지 회수·스왑 읽기) 멈춘 시간의 비율입니다. full 은 모든 작업이 함께 멈춘 시간: 한도나 메모리가 빠듯하다는 뜻이고 곧 OOM 으로 이어지기 쉽습니다.',
+	io: '디스크 I/O 를 기다리느라 멈춘 시간의 비율입니다. 로그를 동기로 많이 쓰거나 스왑·느린 볼륨 때문 — iostat 탭으로 장치를 보세요.'
+};
+
+function psiHints(c: Cgroup): Hint[] {
+	const h: Hint[] = [];
+	for (const p of pressures(c)) {
+		const res = p.resource;
+		if (!res) {
+			const top = Math.max(...[p.some, p.full].filter(Boolean).map((x) => Math.max(x![0], x![1])));
+			if (top >= 10) h.push({ level: 'warning', title: `압력 ${top}% (어느 자원인지 모름)`, body: '/proc/pressure/<cpu|memory|io> 중 하나를 붙인 것 같습니다. grep -H . 으로 파일 이름과 같이 찍으면 자원마다 짚습니다.' });
+			continue;
+		}
+		const lim = PSI_LIMIT[res] as Record<'some' | 'full', readonly [number, number] | undefined>;
+		for (const k of ['full', 'some'] as const) {
+			const v = p[k];
+			const t = lim[k];
+			if (!v || !t) continue;
+			const top = Math.max(v[0], v[1]);
+			if (top < t[0]) continue;
+			h.push({
+				level: top >= t[1] ? 'error' : 'warning',
+				title: `${p.host ? '호스트 전체 ' : ''}${RES[res]} 압력 ${k} ${top}% (최근 10초 ${v[0]}% · 1분 ${v[1]}%)`,
+				body: `${PSI_WHY[res]}${p.host ? ' 이것은 호스트(노드) 전체 값입니다.' : ''}`
+			});
+			break; // full 이 걸렸으면 some 은 따로 말하지 않는다
+		}
+	}
+	return h;
+}
+
 /** JVM 이 이 한도에서 고르는 기본값 (HotSpot 의 컨테이너 인식: Temurin 21 로 확인) */
 export function jvmDefaults(s: Summary): { cpus: number | null; heap: number | null; gc: 'SerialGC' | 'G1GC' | null } {
 	const cpus = s.cpus == null ? null : Math.max(1, Math.ceil(s.cpus));
@@ -182,6 +254,7 @@ export function cgroupHints(c: Cgroup): Hint[] {
 	const used = s.workingSet ?? s.memCurrent;
 	if (s.memMax && used !== undefined && used >= s.memMax * 0.9 && !s.oomKill)
 		h.push({ level: 'warning', title: `메모리 ${Math.round((used / s.memMax) * 100)}% 사용 (${fmtBytes(used)} / ${fmtBytes(s.memMax)})`, body: `${s.workingSet !== undefined ? 'working set(current − inactive_file, Kubernetes 가 축출을 정할 때 보는 값)' : 'memory.current(파일 캐시 포함)'} 이 한도에 가깝습니다. 더 쓰면 OOM kill.` });
+	h.push(...psiHints(c));
 	const j = jvmDefaults(s);
 	if (s.memMax === null) h.push({ level: 'info', title: '메모리 한도 없음 (memory.max max)', body: 'JVM 은 호스트(노드) 메모리를 보고 그 25% 를 기본 최대 힙으로 잡습니다. 노드에 여러 컨테이너가 있으면 서로 모자랄 수 있으니 한도를 주거나 -Xmx 를 정하세요.' });
 	else if (j.heap !== null)
@@ -190,7 +263,7 @@ export function cgroupHints(c: Cgroup): Hint[] {
 			title: `JVM 기본값: 최대 힙 ${fmtBytes(j.heap)}${j.cpus !== null ? ` · CPU ${j.cpus}개 · ${j.gc}` : ''}`,
 			body: `JDK 10 이후 JVM 은 컨테이너 한도를 보고, -Xmx 가 없으면 메모리 한도의 25% 만 힙으로 씁니다 (나머지 75% 는 놀기 쉬움). 힙을 더 쓰려면 -XX:MaxRAMPercentage=75 (→ ${fmtBytes(Math.floor(s.memMax! * 0.75))}).${j.cpus !== null && s.cpus! % 1 ? ` CPU 한도 ${+s.cpus!.toFixed(2)}개는 올려서 ${j.cpus}개로 봅니다.` : ''}${j.gc === 'SerialGC' ? ' CPU 2개 미만이거나 메모리 1792MB 미만이라 G1 대신 SerialGC 를 고릅니다 (한 스레드로 멈추는 GC): 서버라면 -XX:+UseG1GC 를 주거나 한도를 올리세요.' : ''}`
 		});
-	if (!h.length) h.push({ level: 'info', title: '눈에 띄는 한도 문제 없음', body: `읽은 파일 ${c.files.size}개: OOM kill · 메모리 한도 닿음 · CPU 쓰로틀링 · 프로세스 한도에 걸린 것이 없습니다.` });
+	if (!h.length) h.push({ level: 'info', title: '눈에 띄는 한도 문제 없음', body: `읽은 파일 ${c.files.size}개: OOM kill · 메모리 한도 닿음 · CPU 쓰로틀링 · 프로세스 한도 · CPU·메모리·I/O 압력에 걸린 것이 없습니다.` });
 	return h;
 }
 
@@ -206,6 +279,8 @@ export function summaryRows(c: Cgroup): [string, string][] {
 	if (s.workingSet !== undefined) r.push(['working set (current − inactive_file)', fmtBytes(s.workingSet)]);
 	if (s.memPeak !== undefined) r.push(['최고 (memory.peak)', fmtBytes(s.memPeak)]);
 	if (s.oomKill !== undefined) r.push(['OOM kill · 한도 닿음 (memory.events)', `${fmt(s.oomKill)} · ${fmt(s.memMaxHits!)}`]);
+	for (const p of pressures(c))
+		if (p.some) r.push([`${p.host ? '호스트 ' : ''}${p.resource ? RES[p.resource] : ''} 압력 (${p.host ? `/proc/pressure/${p.resource}` : p.file}) 10초·1분·5분`.replace('  ', ' '), `some ${p.some.join(' · ')}%${p.full ? ` / full ${p.full.join(' · ')}%` : ''}`]);
 	if (s.pidsMax !== undefined) r.push(['프로세스·스레드 (pids)', `${s.pidsCurrent !== undefined ? fmt(s.pidsCurrent) : '?'} / ${s.pidsMax === null ? '없음' : fmt(s.pidsMax)}${s.pidsHits ? ` · 막힘 ${fmt(s.pidsHits)}번` : ''}`]);
 	return r;
 }

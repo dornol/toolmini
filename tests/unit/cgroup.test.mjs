@@ -2,7 +2,7 @@
 import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { parseCgroup, isCgroup, summarize, cgroupHints, summaryRows, jvmDefaults, fmtBytes } from '../../src/lib/cgroup.ts';
+import { parseCgroup, isCgroup, summarize, cgroupHints, summaryRows, jvmDefaults, fmtBytes, pressures } from '../../src/lib/cgroup.ts';
 import { detect } from '../../src/lib/detect.ts';
 
 const read = (f) => fs.readFileSync(new URL(`../fixtures/cgroup/${f}`, import.meta.url), 'utf8');
@@ -112,4 +112,38 @@ it('다른 붙여넣기는 cgroup 이 아니다 · 홈 감지는 컨테이너 �
 		const r = detect(t)[0];
 		assert.deepEqual([r?.slug, r?.target], ['server-tools', 'cgroup']);
 	}
+});
+
+it('압력(PSI): 쓰로틀링한 컨테이너는 CPU 압력 경고, 한가한 것은 없음 · 표에 10초·1분·5분', () => {
+	const ps = (c) => cgroupHints(g(c)).filter((h) => h.title.includes('압력'));
+	const t = ps('throttle');
+	assert.equal(t.length, 1, JSON.stringify(t));
+	assert.match(t[0].title, /^CPU 압력 some [\d.]+% \(최근 10초 [\d.]+% · 1분 [\d.]+%\)$/);
+	const v = pressures(g('throttle')).find((p) => p.file === 'cpu.pressure');
+	assert.ok(v.some[0] >= 10 && !v.host, JSON.stringify(v));
+	for (const c of ['clean', 'oom', 'pids', 'nolimit', 'java', 'java-big']) assert.deepEqual(ps(c), [], c);
+	assert.deepEqual(pressures(g('clean')).map((p) => p.resource), ['cpu', 'memory', 'io']);
+	const row = summaryRows(g('throttle')).find(([k]) => k.startsWith('CPU 압력'));
+	assert.match(row[0], /^CPU 압력 \(cpu\.pressure\) 10초·1분·5분$/);
+	assert.match(row[1], /^some [\d.]+ · [\d.]+ · [\d.]+% \/ full /);
+});
+
+it('압력: 호스트 /proc/pressure (grep -H) · cat 하나 · 합성 문턱 (full 이 걸리면 some 은 말하지 않음)', () => {
+	for (const c of ['clean', 'throttle']) {
+		const h = parseCgroup(read(`${c}.proc-pressure.txt`));
+		assert.deepEqual(pressures(h).map((p) => [p.file, p.host]), [['host:cpu.pressure', true], ['host:memory.pressure', true], ['host:io.pressure', true]], c);
+	}
+	const one = parseCgroup('some avg10=55.00 avg60=20.00 avg300=5.00 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0');
+	assert.equal(one.source, 'pressure');
+	assert.equal(cgroupHints(one)[0].title, '압력 55% (어느 자원인지 모름)');
+	const m = parseCgroup('/proc/pressure/memory:some avg10=30.00 avg60=12.00 avg300=1.00 total=9\n/proc/pressure/memory:full avg10=6.50 avg60=2.00 avg300=0.50 total=5\n/proc/pressure/io:some avg10=25.00 avg60=1.00 avg300=0.00 total=1\n/proc/pressure/io:full avg10=0.00 avg60=0.00 avg300=0.00 total=1');
+	const hs = cgroupHints(m);
+	assert.deepEqual(hs.map((h) => [h.level, h.title]), [
+		['error', '호스트 전체 메모리 압력 full 6.5% (최근 10초 6.5% · 1분 2%)'],
+		['warning', '호스트 전체 디스크 I/O 압력 some 25% (최근 10초 25% · 1분 1%)']
+	]);
+	assert.match(hs[0].body, /호스트\(노드\) 전체 값/);
+	// 1분 평균이 문턱이면 걸린다 · 문턱 아래는 조용
+	assert.equal(cgroupHints(parseCgroup('cpu.pressure:some avg10=0.00 avg60=45.00 avg300=9.00 total=1\ncpu.max:max 100000'))[0].level, 'error');
+	assert.equal(cgroupHints(parseCgroup('cpu.pressure:some avg10=9.99 avg60=0.00 avg300=0.00 total=1\ncpu.max:max 100000'))[0].title, '눈에 띄는 한도 문제 없음');
 });

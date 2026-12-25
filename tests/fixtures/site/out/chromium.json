@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 478,
+     "js": 480,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 307,
+     "src": 310,
      "svelte": 61,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -3964,12 +3964,12 @@
    },
    "weight": {
     "kb": {
-     "js": 399,
+     "js": 402,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 231,
+     "src": 234,
      "svelte": 62,
      "@lucide/svelte": 59,
      "@sveltejs/kit": 35
@@ -4036,7 +4036,7 @@
     },
     {
      "step": "컨테이너 한도 (cgroup) · 예시",
-     "hash": "946b6e381c9453fc"
+     "hash": "08bd4ad2c5197652"
     },
     {
      "step": "OOM (dmesg) · 예시",
