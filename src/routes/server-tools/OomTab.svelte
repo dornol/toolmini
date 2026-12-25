@@ -2,6 +2,7 @@
 	// /server-tools OOM 탭: 커널 OOM killer 로그 (dmesg · dmesg -T · journalctl -k, oomkill.ts)
 	import * as O from '#lib/oomkill.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const r = $derived.by(() => {
@@ -15,6 +16,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>dmesg -T | grep -B100 'Killed process'</code> 나 <code>journalctl -k | grep -B100 oom</code> 를 붙여 넣으면 OOM killer 가 누구를, 어떤 한도에서 죽였는지 풀어 봅니다. 컨테이너가 종료 코드 137 로 죽었을 때 보세요.
 </p>
+<SampleButtons bind:text sample="oom" label="커널 로그 (dmesg)" for="oom-in" />
 <textarea
 	id="oom-in"
 	class="textarea h-40 w-full font-mono text-xs"

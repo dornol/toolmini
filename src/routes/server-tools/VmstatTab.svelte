@@ -2,6 +2,7 @@
 	// /server-tools CPU·I/O 탭: vmstat (vmstat.ts)
 	import * as VM from '#lib/vmstat.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	// ── CPU·I/O (vmstat) ──
@@ -17,6 +18,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>vmstat 1 5</code> (-w · -t · -a · -S M 도) 를 붙여 넣으면 CPU 가 모자란지, 스왑·디스크를 기다리는지 짚습니다. 첫 줄은 부팅 뒤 평균이라 빼고 둘째 줄부터 평균합니다.
 </p>
+<SampleButtons bind:text sample="vmstat" for="vm-in" />
 <div class="flex flex-wrap items-end gap-3">
 	<label class="flex grow flex-col gap-1 text-sm"><span>vmstat 출력</span><textarea id="vm-in" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  0      0 3613628 674328 2783256    0    0    14    20    0    1  0  0 99  0  0'}></textarea></label>
 	<label class="flex flex-col gap-1 text-sm"><span>CPU 수 (nproc, 있으면)</span><input id="vm-cpus" type="number" min="1" class="input input-sm w-32" bind:value={vmCpus} /></label>

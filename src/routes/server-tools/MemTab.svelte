@@ -2,6 +2,7 @@
 	// /server-tools 메모리 탭: free · /proc/meminfo (linuxmem.ts)
 	import * as LM from '#lib/linuxmem.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	// ── 메모리 (free · /proc/meminfo) ──
@@ -19,6 +20,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>free -m</code> (-h·-b·-k·-w·-t, busybox 도) 이나 <code>cat /proc/meminfo</code> 를 붙여 넣으면 실제로 쓸 수 있는 메모리(available)와 캐시·스왑을 풀어 봅니다.
 </p>
+<SampleButtons bind:text sample="mem" label="free · /proc/meminfo 출력" for="mem-in" />
 <textarea id="mem-in" class="textarea h-32 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'               total        used        free      shared  buff/cache   available\nMem:            7933        1225        2584           2        4324        6708\nSwap:           1023         148         875'}></textarea>
 {#if text.trim() && !memR}<p class="text-base-content/70 text-sm">free 나 /proc/meminfo 출력이 아닙니다 (머리 줄 total used free … 과 Mem: 줄, 또는 MemTotal: … kB).</p>{/if}
 {#if memR}

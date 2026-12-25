@@ -2,6 +2,7 @@
 	// /server-tools 디스크 I/O 탭: iostat -x (sysstat 10~12, iostat.ts)
 	import * as I from '#lib/iostat.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const r = $derived.by(() => {
@@ -14,6 +15,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>iostat -x 1 3</code> (-k·-m·-z 도, sysstat 10~12) 를 붙여 넣으면 느린 장치를 짚습니다. 첫 보고는 부팅 뒤 평균이라 마지막 보고를 봅니다.
 </p>
+<SampleButtons bind:text sample="iostat" label="iostat -x 출력" for="io-in" />
 <textarea
 	id="io-in"
 	class="textarea h-40 w-full font-mono text-xs"

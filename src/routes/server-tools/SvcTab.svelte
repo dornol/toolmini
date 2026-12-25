@@ -2,6 +2,7 @@
 	// /server-tools 서비스 상태 탭: systemctl status 출력 (systemctl.ts)
 	import * as S from '#lib/systemctl.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const r = $derived.by(() => {
@@ -16,6 +17,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>systemctl status 서비스이름 --no-pager -l</code> 출력을 붙여 넣으면 서비스가 왜 멈췄는지(종료 코드·시그널·OOM·시간 초과·start limit·실행 파일·사용자) 풀어 봅니다. 여러 서비스를 한 번에 붙여도 됩니다.
 </p>
+<SampleButtons bind:text sample="svc" label="systemctl status 출력" for="svc-in" />
 <textarea
 	id="svc-in"
 	class="textarea h-40 w-full font-mono text-xs"

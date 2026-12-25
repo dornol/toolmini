@@ -2,6 +2,7 @@
 	// /server-tools 한도 탭: ulimit -a · -aH · /proc/<pid>/limits (ulimit.ts)
 	import * as UL from '#lib/ulimit.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	// ── 한도 (ulimit -a · -aH · /proc/<pid>/limits) ──
@@ -19,6 +20,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>ulimit -a</code> (bash·dash·busybox·zsh) 나 서버 프로세스의 <code>cat /proc/&lt;pid&gt;/limits</code> 를 붙여 넣으면 Java 서버에 걸리는 한도를 짚습니다. 실행 중인 프로세스의 실제 한도는 /proc 쪽이 정확합니다 (셸 한도와 systemd·Docker 가 준 한도가 다를 수 있음).
 </p>
+<SampleButtons bind:text sample="limits" for="lim-in" />
 <div class="grid gap-3 md:grid-cols-2">
 	<label class="flex flex-col gap-1 text-sm"><span>ulimit -a 또는 /proc/&lt;pid&gt;/limits</span><textarea id="lim-in" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'open files                          (-n) 1024\nmax user processes                  (-u) 4096\n...'}></textarea></label>
 	<label class="flex flex-col gap-1 text-sm"><span>ulimit -aH (하드 한도, 있으면)</span><textarea id="lim-hard" class="textarea h-40 w-full font-mono text-xs" bind:value={limHardText} spellcheck="false" disabled={limR?.l.source === 'proc'}></textarea></label>

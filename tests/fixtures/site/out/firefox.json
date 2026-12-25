@@ -710,6 +710,10 @@
      "hash": "2ae299a4b0811a62"
     },
     {
+     "step": "컨테이너 상태 (ps·inspect) · 예시",
+     "hash": "9f993a778ae93c82"
+    },
+    {
      "step": "compose → K8s · 예시",
      "hash": "70640313a06406d8"
     },
@@ -1581,7 +1585,7 @@
     "external": [],
     "leaks": [],
     "filled": 4,
-    "clicked": 3
+    "clicked": 5
    },
    "outputs": [
     {
@@ -1591,6 +1595,10 @@
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
      "hash": "5861d8b6838cdcea"
+    },
+    {
+     "step": "오류 로그 (error.log) · 예시",
+     "hash": "487fc27b36e629bd"
     },
     {
      "step": "설정 읽기",
@@ -1894,12 +1902,52 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 14
+    "clicked": 16
    },
    "outputs": [
     {
      "step": "열기",
      "hash": "e49065081ccbac2b"
+    },
+    {
+     "step": "메모리 (free) · 예시",
+     "hash": "3c4ef92a3249691c"
+    },
+    {
+     "step": "디스크 (df) · 예시",
+     "hash": "655c377ce9639d21"
+    },
+    {
+     "step": "한도 (ulimit) · 예시",
+     "hash": "2f123694aeb26ae7"
+    },
+    {
+     "step": "CPU·I/O (vmstat) · 예시",
+     "hash": "cd4d8fb01bc605a1"
+    },
+    {
+     "step": "프로세스 (top) · 예시",
+     "hash": "43111a00265003f0"
+    },
+    {
+     "step": "디스크 I/O (iostat) · 예시",
+     "hash": "5815c1157e56d5d1"
+    },
+    {
+     "step": "소켓 (ss·netstat) · 예시",
+     "hash": "624152fcb3e8a7b8"
+    },
+    {
+     "step": "OOM (dmesg) · 예시",
+     "hash": "f91cb33e95550256"
+    },
+    {
+     "step": "서비스 상태 (systemctl) · 예시",
+     "hash": "23def819be7a3b35"
+    },
+    {
+     "step": "열린 파일 (lsof) · 예시",
+     "hash": "5cd79a52aaed4fe5"
     },
     {
      "step": "ls -l 권한",

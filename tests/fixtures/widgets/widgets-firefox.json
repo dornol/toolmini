@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk0MzczLCJleHAiOjE3OTgxOTc5NzN9.eUDoILbKyw733WYDp5xnLWcl5nj_Tl0abKpY2rT3H9sXkpzahNk9mtyanTmj1uJxO9jNBLouL4DdZ8V1LTrdDw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk1NDc5LCJleHAiOjE3OTgxOTkwNzl9.5hteRrZVzs2zupnqMXvoqYpLNyb0rV27Pvtqr8nqVmtL3thpKh-gBB23U6ooCge-aiAi_hUuRDHrT1w50de6Cg",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk0Mzc3LCJleHAiOjE3OTgxOTc5Nzd9.ZEBLutfgfHzdohbXqHjdRCWQZd_BTPVfI1WCoe3KqH4SlcIl4E1ynSIHIHgBEwK61SXSDfbpU6x9G8rdYZe3Bw"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk1NDgyLCJleHAiOjE3OTgxOTkwODJ9.qPlpKNsbD5ShJZ8Pc2N1mfPYyfBb6u5CWNjtGL7dpoxfDtoOMMMdVz_GP8R_n9dF_Ht9zTKjo4t9flWAO1GeBw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD/SRV4/0kV\neAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKA3qcYEN6nG\nBAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -606,6 +606,80 @@
    "2026/12/25 10:18:21 error 500 /spa/x rewrite or internal redirection cycle while internally redirecting to \"/spa/index.html\"",
    "2026/12/25 10:18:21 error 503 /limited limiting requests, excess: 1.000 by zone \"one\"",
    "2026/12/25 10:18:21 error 413 /upload client intended to send too large body: 10240 bytes"
+  ]
+ },
+ "samples": {
+  "mem": [
+   "컨테이너 안에서 찍었다면 호스트 메모리입니다"
+  ],
+  "disk": [
+   "/full 디스크 96% (남은 440 KiB)",
+   "/: Size − Used − Avail = 46 GiB",
+   "컨테이너 안에서 찍은 df 입니다 (/ 가 overlay)"
+  ],
+  "limits": [
+   "열린 파일 한도가 1,024 입니다",
+   "하드 한도도 보세요 (ulimit -aH)",
+   "프로세스·스레드 한도가 512 입니다",
+   "잠금 메모리 한도 64 KiB"
+  ],
+  "vmstat": [
+   "컨테이너 안에서 찍었다면 CPU·메모리는 호스트 전체 기준입니다"
+  ],
+  "top": [
+   "좀비 프로세스 1개",
+   "가장 바쁜 프로세스: yes (PID 137) 100%",
+   "화면이 하나뿐입니다"
+  ],
+  "iostat": [
+   "vda: 요청 하나에 105.55ms (r_await 0 · w_await 105.55)",
+   "vda: %util 93.86",
+   "iowait 24.38%",
+   "컨테이너 안에서 찍었다면 호스트(VM)의 장치입니다"
+  ],
+  "sockets": [
+   "CLOSE_WAIT 3개: 127.0.0.1:9090 (python3 pid 147) 3개"
+  ],
+  "oom": [
+   "java (PID 48282) 이 컨테이너(cgroup) 메모리 한도로 죽었습니다: RSS 283.9 MiB / 한도 256 MiB",
+   "Java 가 컨테이너 한도를 넘었습니다"
+  ],
+  "svc": [
+   "crash.service: 프로그램이 status=3 로 끝나 실패했습니다",
+   "crash.service: 너무 자주 다시 시작해 systemd 가 멈췄습니다 (start limit)"
+  ],
+  "lsof": [
+   "지웠는데 아직 열려 있는 파일 2개 (10.0 MiB): 디스크가 안 돌아옵니다",
+   "python3 (PID 33): 같은 파일을 40번 열어 두었습니다 (/data/app.log)"
+  ],
+  "ps": [
+   "tm-created: 만들기만 하고 시작하지 않았습니다 (Created)",
+   "tm-badentry: 만들기만 하고 시작하지 않았습니다 (Created)",
+   "tm-unhealthy: 돌고 있지만 HEALTHCHECK 가 실패합니다 (unhealthy)",
+   "tm-restarting: 죽고 다시 시작하기를 되풀이합니다 (마지막 종료 코드 3)",
+   "tm-segv139: SIGSEGV 로 죽었습니다 (139 = 128 + 11)",
+   "tm-stop137: SIGKILL 로 죽었습니다 (137)",
+   "tm-term143: SIGTERM 으로 끝났습니다 (143)",
+   "tm-kill137: SIGKILL 로 죽었습니다 (137)",
+   "tm-oom137: SIGKILL 로 죽었습니다 (137)",
+   "tm-perm126: 명령을 실행할 수 없습니다 (126)",
+   "tm-cmd127: 명령을 찾지 못했습니다 (127)",
+   "tm-exit1: 프로그램이 종료 코드 1 로 끝났습니다"
+  ],
+  "errlog": [
+   "백엔드가 연결을 거부 (502) — 3번",
+   "백엔드에 연결하다 시간 초과 (504) — 1번",
+   "백엔드가 제때 답하지 않음 (504) — 1번",
+   "백엔드가 응답 도중 연결을 끊음 (502) — 1번",
+   "백엔드 응답 헤더가 버퍼보다 큼 (502) — 1번",
+   "upstream 의 서버가 모두 죽음으로 표시됨 (502) — 1번",
+   "upstream 서버를 잠시 뺌 (max_fails) — 2번",
+   "요청 본문이 client_max_body_size 보다 큼 (413) — 1번",
+   "파일을 읽을 권한이 없음 (403) — 1번",
+   "없는 파일 (404) — 1번",
+   "폴더에 index 파일이 없음 (403) — 1번",
+   "내부 이동이 끝없이 돎 (500) — 1번",
+   "limit_req 로 요청을 막음 (503) — 1번"
   ]
  },
  "iostat": {

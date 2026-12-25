@@ -2,6 +2,7 @@
 	// /server-tools 소켓 탭: ss -tan(p) · netstat -tan · /proc/net/tcp · ss -s (sockets.ts)
 	import * as S from '#lib/sockets.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const ORDER: S.TcpState[] = ['ESTABLISHED', 'LISTEN', 'CLOSE_WAIT', 'TIME_WAIT', 'FIN_WAIT1', 'FIN_WAIT2', 'SYN_SENT', 'SYN_RECV', 'LAST_ACK', 'CLOSING', 'CLOSE'];
@@ -18,6 +19,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>ss -tanp</code> (또는 <code>netstat -tan</code>, <code>cat /proc/net/tcp</code>, <code>ss -s</code>) 를 붙여 넣으면 연결 상태를 세고 CLOSE_WAIT 누수·TIME_WAIT 폭증·accept 대기를 짚습니다.
 </p>
+<SampleButtons bind:text sample="sockets" label="ss · netstat 출력" for="sock-in" />
 <textarea
 	id="sock-in"
 	class="textarea h-40 w-full font-mono text-xs"

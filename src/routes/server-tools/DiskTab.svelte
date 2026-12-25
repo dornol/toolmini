@@ -2,6 +2,7 @@
 	// /server-tools 디스크 탭: df (linuxdisk.ts)
 	import * as LD from '#lib/linuxdisk.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	// ── 디스크 (df) ──
@@ -13,6 +14,7 @@
 </script>
 
 <p class="text-base-content/70 text-sm"><code>df -h</code> (-hT·-i·-P·-B1·옵션 없음, busybox 도) 를 붙여 넣으면 찬 곳을 짚습니다. inode 는 <code>df -i</code>.</p>
+<SampleButtons bind:text sample="disk" label="df 출력" for="disk-in" />
 <textarea id="disk-in" class="textarea h-32 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1        50G   46G  1.5G  97% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm'}></textarea>
 {#if text.trim() && !diskR}<p class="text-base-content/70 text-sm">df 출력이 아닙니다 (머리 줄 Filesystem … Mounted on 이 있어야).</p>{/if}
 {#if diskR}

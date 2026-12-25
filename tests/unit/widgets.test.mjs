@@ -215,6 +215,12 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.ok(o.nginxerr.rows.some((r) => / error 502 \/pool http:\/\/down_pool\/pool no live upstreams while connecting to upstream$/.test(r)), `${b}: ${o.nginxerr.rows}`);
 			assert.match(o.nginxerr.meta, new RegExp(`^줄 ${evs.length}개 · `), b);
 		}
+		// 진단 탭 열둘의 「예시」 단추: 정답 자료를 불러와 알림이 나온다 (빌드한 사이트에서 tests/fixtures 의 파일이 따로 받는 조각으로 실림)
+		assert.deepEqual(Object.keys(o.samples).sort(), ['disk', 'errlog', 'iostat', 'limits', 'lsof', 'mem', 'oom', 'ps', 'sockets', 'svc', 'top', 'vmstat'], b);
+		for (const [k, hints] of Object.entries(o.samples)) assert.ok(hints.length >= 1, `${b} ${k}: ${hints}`);
+		assert.deepEqual(o.samples.oom, o.oom.hints, b);
+		assert.deepEqual(o.samples.svc, o.svc.hints, b);
+		assert.deepEqual(o.samples.errlog, o.nginxerr.hints, b);
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{
 			const s = IO.parseIostat(fs.readFileSync(new URL('../fixtures/iostat/ubuntu-24.04.xz.txt', import.meta.url), 'utf8'));

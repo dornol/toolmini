@@ -2,6 +2,7 @@
 	// /nginx 오류 로그 탭: error.log · nginx -t (nginxerr.ts)
 	import * as N from '#lib/nginxerr.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const r = $derived.by(() => {
@@ -18,6 +19,7 @@
 		<p class="text-base-content/70 text-sm">
 			<code>tail -n 500 /var/log/nginx/error.log</code>, <code>docker logs nginx</code>, <code>kubectl logs</code>(ingress-nginx), <code>sudo nginx -t</code> 출력을 붙여 넣으세요. access log 의 응답 시간·코드 분석은 Access log 분석 도구가 합니다.
 		</p>
+		<SampleButtons bind:text sample="errlog" label="error.log · nginx -t 출력" for="ngerr-in" />
 		<textarea id="ngerr-in" class="textarea h-48 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'2026/12/25 10:16:34 [error] 27#27: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 10.0.0.5, server: app.example.com, request: "GET /api/users HTTP/1.1", upstream: "http://127.0.0.1:8080/api/users", host: "app.example.com"'}></textarea>
 		{#if text.trim() && !r}<p class="text-base-content/70 text-sm">nginx error.log 줄이 아닙니다 (「2026/12/25 10:16:34 [error] 27#27: …」 꼴이어야 합니다).</p>{/if}
 		{#if r}

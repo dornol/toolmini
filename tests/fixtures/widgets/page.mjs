@@ -616,6 +616,17 @@ out.nginxerr = {
 	meta: await page.locator("#ngerr-meta").innerText().catch(() => null),
 	rows: (await page.locator("#ngerr-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
+// 진단 탭 열둘의 「예시」: 누르면 정답 자료를 불러와(따로 받는 조각) 그 탭의 알림이 나온다
+step = "samples";
+out.samples = {};
+for (const [path, key, hint] of [["server-tools", "mem", "mem"], ["server-tools", "disk", "disk"], ["server-tools", "limits", "lim"], ["server-tools", "vmstat", "vm"], ["server-tools", "top", "top"], ["server-tools", "iostat", "io"], ["server-tools", "sockets", "sock"], ["server-tools", "oom", "oom"], ["server-tools", "svc", "svc"], ["server-tools", "lsof", "lsof"], ["docker", "ps", "ps"], ["nginx", "errlog", "ngerr"]]) {
+	await page.goto(`${base}/${path}/?tab=${key}`);
+	await settle();
+	await page.locator(".sample-btn").first().click();
+	await page.locator(`.${hint}-hint`).first().waitFor({ timeout: 10000 }).catch(() => {});
+	await settle();
+	out.samples[key] = await page.locator(`.${hint}-hint strong`).allInnerTexts();
+}
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

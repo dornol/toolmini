@@ -2,6 +2,7 @@
 	// /server-tools 프로세스 탭: top -b (procps·busybox, top.ts)
 	import * as T from '#lib/top.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	let cpus = $state<number | null>(null);
@@ -16,6 +17,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>top -b -n 2 -d 1</code> (procps·busybox) 을 붙여 넣으면 부하·좀비·바쁜 프로세스·메모리를 짚습니다. 화면이 여럿이면 마지막 화면을 봅니다.
 </p>
+<SampleButtons bind:text sample="top" for="top-in" />
 <div class="flex flex-wrap items-end gap-3">
 	<label class="flex grow flex-col gap-1 text-sm"
 		><span>top -b 출력</span><textarea

@@ -2,6 +2,7 @@
 	// /server-tools 열린 파일 탭: lsof · ls -l /proc/<pid>/fd (lsof.ts)
 	import * as L from '#lib/lsof.js';
 	import HintBox from '#lib/HintBox.svelte';
+	import SampleButtons from '#lib/SampleButtons.svelte';
 	let { text = $bindable('') }: { text?: string } = $props();
 
 	const r = $derived.by(() => {
@@ -16,6 +17,7 @@
 <p class="text-base-content/70 text-sm">
 	<code>lsof -nP -p PID</code>, <code>lsof -nP</code> (모든 프로세스), <code>lsof -a +L1 -p PID</code> (지웠는데 열린 파일), <code>ls -l /proc/PID/fd</code> 를 붙여 넣으면 같은 파일을 여러 번 연 누수와 「df 는 꽉 찼는데 du 는 작다」 의 원인(지웠는데 열린 파일)을 짚습니다.
 </p>
+<SampleButtons bind:text sample="lsof" label="lsof · /proc/PID/fd 출력" for="lsof-in" />
 <textarea id="lsof-in" class="textarea h-40 w-full font-mono text-xs" bind:value={text} spellcheck="false" placeholder={'COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF    NODE NAME\njava    1234 app   43r   REG  254,1  8388608 1835481 /var/log/app/app.log.1 (deleted)'}></textarea>
 {#if text.trim() && !r}<p class="text-base-content/70 text-sm">lsof·/proc/&lt;pid&gt;/fd 출력이 아닙니다 (머리줄 「COMMAND PID USER FD TYPE …」 나 「N -&gt; 대상」 줄이 있어야 합니다).</p>{/if}
 {#if r}
