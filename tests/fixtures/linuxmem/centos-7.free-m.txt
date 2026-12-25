@@ -1,0 +1,3 @@
+              total        used        free      shared  buff/cache   available
+Mem:           7933         975        2582           2        4376        6757
+Swap:          1023         148         875

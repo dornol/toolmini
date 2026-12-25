@@ -1,0 +1,3 @@
+              total        used        free      shared     buffers       cache   available
+Mem:        8124192     1020956     2701604        2176      481808     3919824     6897692
+Swap:       1048572      151832      896740
