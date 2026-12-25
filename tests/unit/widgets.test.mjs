@@ -9,6 +9,7 @@ import * as LD from '../../src/lib/linuxdisk.ts';
 import * as UL from '../../src/lib/ulimit.ts';
 import * as NM from '../../src/lib/nmt.ts';
 import * as VS from '../../src/lib/vmstat.ts';
+import * as TP from '../../src/lib/top.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -150,6 +151,13 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
 			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
 			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
+		}
+		// /server-tools top (busybox, 화면 둘): 알림 제목이 top.ts 와 같고, 표는 %CPU 큰 순, 마지막 화면
+		{
+			const t = TP.parseTop(fs.readFileSync(new URL('../fixtures/top/busybox.2.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.top.hints, TP.topHints(t).map((x) => x.title), b);
+			assert.deepEqual(o.top.pids, [...t.procs].sort((x, y) => y.cpu - x.cpu).map((x) => String(x.pid)), b);
+			assert.equal(o.top.meta, 'busybox top · 화면 2개 중 마지막 · %CPU 큰 순 15개 · %CPU 는 전체 CPU 가 100%', b);
 		}
 		// /server-tools vmstat (Rocky 9, CPU 1개): 알림 제목이 vmstat.ts 와 같고, 표는 13칸, 3줄 평균
 		{

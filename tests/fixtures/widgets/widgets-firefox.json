@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgxNDI4LCJleHAiOjE3OTgxODUwMjh9.Xlfgh7_OX_JD3GOCdn22jKGqUoVRmGvT604vWV6-PwVebSdHAm33YdWl606kOWgT3la_41UgeBYny8i_YABABA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgyNjQxLCJleHAiOjE3OTgxODYyNDF9.iTpw1GM7K-xHp6WdY6d-xsVLmJoFqCeBhOx4JFgIQGFlCBSV_ehR1iD4jjGMhrAks3bPQmpD62H6ubHTFYPUCQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgxNDMxLCJleHAiOjE3OTgxODUwMzF9.PNgStDKDgDfn-wz7ihl1etVtd37mx0iyVB5XKC-JXRAT21Vog87QSoWq4NoPE90DAfgZsWgEh9VB7PCcs6FTBg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTgyNjQ0LCJleHAiOjE3OTgxODYyNDR9.CUxNAr0ZHZblbZFxQh1x8wd15OHGP7vhBelrocx0Fj7MR5njL2B-yGmJD9Psax2KKC3AP_BOvCRAjJG4uog6Cw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKCNb8okjW/K\nJAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKARhF+MEYRf\njAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -468,6 +468,22 @@
    "파일 잠금\tunlimited\tunlimited",
    "실시간 우선순위\t0\t0"
   ]
+ },
+ "top": {
+  "hints": [
+   "좀비 프로세스 1개",
+   "가장 바쁜 프로세스: yes (PID 8) 8%"
+  ],
+  "pids": [
+   "8",
+   "7",
+   "1",
+   "14",
+   "9",
+   "10",
+   "12"
+  ],
+  "meta": "busybox top · 화면 2개 중 마지막 · %CPU 큰 순 15개 · %CPU 는 전체 CPU 가 100%"
  },
  "vmstat": {
   "hints": [

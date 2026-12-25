@@ -1894,20 +1894,20 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 8
+    "clicked": 9
    },
    "outputs": [
     {
      "step": "열기",
-     "hash": "2aee02997eddf48d"
+     "hash": "21844502c7711ab7"
     },
     {
      "step": "ls -l 권한",
-     "hash": "c00bb6dd800e7ef1"
+     "hash": "ba67de384546179b"
     },
     {
      "step": "chmod",
-     "hash": "a974682fc6214eda"
+     "hash": "d9245f0bf343743e"
     }
    ]
   },

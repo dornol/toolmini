@@ -9,8 +9,9 @@
 	import DiskTab from './DiskTab.svelte';
 	import LimitsTab from './LimitsTab.svelte';
 	import VmstatTab from './VmstatTab.svelte';
+	import TopTab from './TopTab.svelte';
 
-	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat';
+	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits' | 'vmstat' | 'top';
 	const TABS: [Tab, string][] = [
 		['chmod', 'chmod 권한'],
 		['gitignore', '.gitignore'],
@@ -19,7 +20,8 @@
 		['mem', '메모리 (free)'],
 		['disk', '디스크 (df)'],
 		['limits', '한도 (ulimit)'],
-		['vmstat', 'CPU·I/O (vmstat)']
+		['vmstat', 'CPU·I/O (vmstat)'],
+		['top', '프로세스 (top)']
 	];
 	let tab = $state<Tab>('chmod');
 	function setTab(t: Tab) {
@@ -131,6 +133,7 @@
 	let diskText = $state('');
 	let limText = $state('');
 	let vmText = $state('');
+	let topText = $state('');
 
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
@@ -149,6 +152,9 @@
 		} else if (h.target === 'vmstat') {
 			vmText = h.text;
 			setTab('vmstat');
+		} else if (h.target === 'top') {
+			topText = h.text;
+			setTab('top');
 		} else if (h.target === 'systemd' || /^\[(Unit|Service|Install)\]/m.test(t)) setTab('systemd');
 		else if (h.target === 'gitignore') {
 			giMine = t;
@@ -298,6 +304,8 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 			<LimitsTab bind:text={limText} />
 		{:else if tab === 'vmstat'}
 			<VmstatTab bind:text={vmText} />
+		{:else if tab === 'top'}
+			<TopTab bind:text={topText} />
 		{/if}
 	</div>
 </section>

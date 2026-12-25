@@ -14,6 +14,7 @@ import { isHeapInfo } from './heapinfo.js';
 import { isNmt } from './nmt.js';
 import { isJavaVersion } from './javaversion.js';
 import { isVmstat } from './vmstat.js';
+import { isTop } from './top.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -474,6 +475,7 @@ const RULES: Rule[] = [
 		else if (isDf(t)) add({ slug: 'server-tools', target: 'disk', score: 92, reason: 'df 출력 (찬 디스크·inode 짚기)', note: '디스크 탭' });
 		else if (isLimits(t)) add({ slug: 'server-tools', target: 'limits', score: 92, reason: 'ulimit -a · /proc/<pid>/limits (열린 파일·스레드 한도)', note: '한도 탭' });
 		else if (isVmstat(t)) add({ slug: 'server-tools', target: 'vmstat', score: 92, reason: 'vmstat 출력 (CPU 대기·스왑 입출력·I/O 대기·steal)', note: 'CPU·I/O 탭' });
+		else if (isTop(t)) add({ slug: 'server-tools', target: 'top', score: 92, reason: 'top -b 출력 (load average·좀비·바쁜 프로세스·메모리)', note: '프로세스 탭' });
 		if (/^\[Unit\]\s*$/m.test(t) && /^\[(Service|Install|Timer|Socket)\]\s*$/m.test(t)) add({ slug: 'server-tools', target: 'systemd', score: 55, reason: 'systemd 유닛 (새 서비스 유닛 만들기 도구)', note: 'systemd 탭' });
 		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 200);
 		if (ne.length >= 3 && ne.filter((l) => /^!?[\w.*?/[\]{}~$@\\-]+\/?$/.test(l)).length >= ne.length * 0.9 && ne.filter((l) => /[*]|\/$|^!|^\./.test(l)).length >= Math.max(2, ne.length * 0.4) && !ne.every((l) => /^[\w.-]+$/.test(l)))

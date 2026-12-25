@@ -1,0 +1,9 @@
+    PID STAT COMMAND
+      1 Ss   sh
+     11 R    yes
+     12 R    yes
+     13 S    sleep
+     14 S    sleep
+     16 Z    sleep
+     19 R    ps
+nproc 12

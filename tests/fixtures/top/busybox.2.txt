@@ -1,0 +1,23 @@
+Mem: 4365088K used, 3759104K free, 2176K shrd, 780956K buff, 1938032K cached
+CPU:  16% usr   0% sys   0% nic  82% idle   0% io   0% irq   0% sirq
+Load average: 0.80 2.56 3.39 3/377 14
+  PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
+    7     1 root     R     1716   0%  10   8% yes
+    8     1 root     R     1716   0%   2   8% yes
+    1     0 root     S     1732   0%  11   0% sh -c { true; } >/dev/null 2>&1     yes >/dev/null & yes >/dev/null &     sh -c 'sleep 0.2 & exec sleep 60' &     sleep 300 & sleep 2     echo '@@@ txt'; top -b -n 1     echo '@@@ 2.txt'; top -b -n 2 -d 1     echo '@@@ ps.txt'; ps -eo pid,stat,comm; echo nproc $(nproc)
+   14     1 root     R     1728   0%   3   0% top -b -n 2 -d 1
+    9     1 root     S     1716   0%   1   0% sleep 60
+   10     1 root     S     1716   0%   6   0% sleep 300
+   12     9 root     Z        0   0%   3   0% [sleep]
+Mem: 4364592K used, 3759600K free, 2176K shrd, 780956K buff, 1938032K cached
+CPU:  16% usr   0% sys   0% nic  82% idle   0% io   0% irq   0% sirq
+Load average: 0.80 2.56 3.39 3/377 14
+  PID  PPID USER     STAT   VSZ %VSZ CPU %CPU COMMAND
+    8     1 root     R     1716   0%   2   8% yes
+    7     1 root     R     1716   0%  10   8% yes
+    1     0 root     S     1732   0%  11   0% sh -c { true; } >/dev/null 2>&1     yes >/dev/null & yes >/dev/null &     sh -c 'sleep 0.2 & exec sleep 60' &     sleep 300 & sleep 2     echo '@@@ txt'; top -b -n 1     echo '@@@ 2.txt'; top -b -n 2 -d 1     echo '@@@ ps.txt'; ps -eo pid,stat,comm; echo nproc $(nproc)
+   14     1 root     R     1728   0%   3   0% top -b -n 2 -d 1
+    9     1 root     S     1716   0%   1   0% sleep 60
+   10     1 root     S     1716   0%   6   0% sleep 300
+   12     9 root     Z        0   0%   3   0% [sleep]
+

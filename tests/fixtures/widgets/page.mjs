@@ -540,6 +540,19 @@ out.ulimit = {
 	hints: await page.locator(".lim-hint strong").allInnerTexts(),
 	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
 };
+// /server-tools 프로세스 탭: busybox top → 좀비 알림, 표 (%CPU 큰 순)
+step = "top";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "프로세스 (top)" }).click();
+await settle();
+await put("#top-in", fs.readFileSync("top-busybox.txt", "utf8"));
+await settle();
+out.top = {
+	hints: await page.locator(".top-hint strong").allInnerTexts(),
+	pids: await page.locator("#top-table tbody tr td:first-child").allInnerTexts(),
+	meta: await page.locator("#top-meta").innerText().catch(() => null)
+};
 // /server-tools CPU·I/O 탭: vmstat + CPU 수 1 → r 경고, 표
 step = "vmstat";
 await page.goto(`${base}/server-tools/`);

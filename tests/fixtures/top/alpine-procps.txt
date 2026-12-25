@@ -1,0 +1,14 @@
+top - 07:03:57 up 40 days,  2:52,  0 user,  load average: 0.69, 2.57, 3.39
+Tasks:   7 total,   3 running,   3 sleeping,   0 stopped,   1 zombie
+%Cpu(s): 16.7 us,  0.8 sy,  0.0 ni, 82.5 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7933.8 total,   3675.4 free,   1178.4 used,   3280.8 buff/cache     
+MiB Swap:   1024.0 total,    877.4 free,    146.6 used.   6755.4 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     12 root      20   0    1716    852    804 R 100.0   0.0   0:02.22 yes
+     11 root      20   0    1716    856    808 R 100.0   0.0   0:02.21 yes
+      1 root      20   0    1732   1196   1132 S   0.0   0.0   0:00.00 sh
+     13 root      20   0    1716    920    872 S   0.0   0.0   0:00.00 sleep
+     14 root      20   0    1716    920    876 S   0.0   0.0   0:00.00 sleep
+     16 root      20   0       0      0      0 Z   0.0   0.0   0:00.00 sleep
+     17 root      20   0    3896   3004   1232 R   0.0   0.0   0:00.00 top
