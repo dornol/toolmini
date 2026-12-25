@@ -1,6 +1,6 @@
 <script lang="ts">
 	import CopyButton from '#lib/CopyButton.svelte';
-	import { saveFile } from '#lib/download.js';
+	import { saveFile, hiddenNote } from '#lib/download.js';
 	import * as H from '#lib/htpasswd.js';
 
 	let { initial = '' }: { initial?: string } = $props();
@@ -71,6 +71,7 @@
 		{#if err}<p class="text-error text-sm" role="alert">{err}</p>{/if}
 		{#if made.length}
 			<div class="flex items-center gap-2 text-sm"><span class="font-semibold">.htpasswd</span><span class="ml-auto"><CopyButton text={file} /></span><button class="btn btn-sm" onclick={() => saveFile(file, '.htpasswd', 'text/plain')}>받기</button></div>
+			{#if hiddenNote('.htpasswd')}<p class="text-base-content/70 text-xs hidden-note">{hiddenNote('.htpasswd')}</p>{/if}
 			<pre class="output text-xs break-all whitespace-pre-wrap" id="ht-file">{file}</pre>
 			{#if made.some((m) => m.generated)}
 				<p class="text-sm">만든 비밀번호 (이 화면을 닫으면 다시 볼 수 없음):</p>

@@ -64,7 +64,7 @@
 	{:else}
 		<div class="flex flex-col gap-1">
 			{#each rows as r, i (i)}
-				{@const miss = missingVars(r.key + ' ' + r.value)}
+				{const miss = $derived(missingVars(r.key + ' ' + r.value))}
 				<div class="flex items-center gap-1">
 					<input type="checkbox" class="checkbox checkbox-xs" bind:checked={r.on} aria-label="{r.key || '빈 줄'} 사용" />
 					<input class="input input-xs min-w-0 flex-[2] font-mono {r.on ? '' : 'opacity-70'}" bind:value={r.key} placeholder={keyPh} aria-label="{label} {i + 1} 이름" spellcheck="false" />

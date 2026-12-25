@@ -125,7 +125,7 @@
 		<h2 id="tun-out-h" class="sr-only">결과</h2>
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
 			{#each [['cmd', '한 번 실행'], ['config', '~/.ssh/config'], ['systemd', 'systemd (계속 유지)'], ['autossh', 'autossh']] as [k, l] (k)}
-				<button role="tab" aria-selected={out === k} class="tab" class:tab-active={out === k} onclick={() => (out = k as typeof out)}>{l}</button>
+				<button role="tab" aria-selected={out === k} class={['tab', { 'tab-active': out === k }]} onclick={() => (out = k as typeof out)}>{l}</button>
 			{/each}
 		</div>
 		{#if out === 'cmd'}
@@ -157,7 +157,7 @@
 			<div class="flex flex-col items-stretch gap-1 lg:flex-row lg:items-center">
 				{#each e.nodes as n, j (j)}
 					{#if j > 0}
-						{@const l = e.links[j - 1]}
+						{const l = $derived(e.links[j - 1])}
 						<div class="flex shrink-0 items-center justify-center gap-1 text-[11px] lg:w-24 lg:flex-col {l.kind === 'ssh' ? 'text-primary font-semibold' : 'text-base-content/60'}">
 							<ArrowDown class="lg:hidden" size={16} /><ArrowRight class="hidden lg:block" size={16} />
 							<span class="text-center">{l.label}</span>

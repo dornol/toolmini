@@ -174,8 +174,8 @@
 				<fieldset class="fieldset py-0">
 					<legend class="fieldset-legend">변형</legend>
 					<div role="tablist" class="tabs tabs-box tabs-sm">
-						<button role="tab" aria-selected={slhVariant === 'f'} class="tab" class:tab-active={slhVariant === 'f'} onclick={() => (slhVariant = 'f')}>f · 빠른 서명</button>
-						<button role="tab" aria-selected={slhVariant === 's'} class="tab" class:tab-active={slhVariant === 's'} onclick={() => (slhVariant = 's')}>s · 작은 서명</button>
+						<button role="tab" aria-selected={slhVariant === 'f'} class={['tab', { 'tab-active': slhVariant === 'f' }]} onclick={() => (slhVariant = 'f')}>f · 빠른 서명</button>
+						<button role="tab" aria-selected={slhVariant === 's'} class={['tab', { 'tab-active': slhVariant === 's' }]} onclick={() => (slhVariant = 's')}>s · 작은 서명</button>
 					</div>
 				</fieldset>
 			{/if}
@@ -213,16 +213,16 @@
 		<div class="card-body">
 			<div class="flex flex-wrap items-center gap-3">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" aria-selected={format === 'pem'} class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
-					<button role="tab" aria-selected={format === 'raw'} class="tab" class:tab-active={format === 'raw'} onclick={() => (format = 'raw')}>Raw</button>
+					<button role="tab" aria-selected={format === 'pem'} class={['tab', { 'tab-active': format === 'pem' }]} onclick={() => (format = 'pem')}>PEM</button>
+					<button role="tab" aria-selected={format === 'raw'} class={['tab', { 'tab-active': format === 'raw' }]} onclick={() => (format = 'raw')}>Raw</button>
 					{#if key.jwk}
-						<button role="tab" aria-selected={format === 'jwk'} class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
+						<button role="tab" aria-selected={format === 'jwk'} class={['tab', { 'tab-active': format === 'jwk' }]} onclick={() => (format = 'jwk')}>JWK</button>
 					{/if}
 				</div>
 				{#if format === 'raw'}
 					<div role="tablist" class="tabs tabs-box tabs-xs">
-						<button role="tab" aria-selected={rawEnc === 'hex'} class="tab" class:tab-active={rawEnc === 'hex'} onclick={() => (rawEnc = 'hex')}>hex</button>
-						<button role="tab" aria-selected={rawEnc === 'base64'} class="tab" class:tab-active={rawEnc === 'base64'} onclick={() => (rawEnc = 'base64')}>base64</button>
+						<button role="tab" aria-selected={rawEnc === 'hex'} class={['tab', { 'tab-active': rawEnc === 'hex' }]} onclick={() => (rawEnc = 'hex')}>hex</button>
+						<button role="tab" aria-selected={rawEnc === 'base64'} class={['tab', { 'tab-active': rawEnc === 'base64' }]} onclick={() => (rawEnc = 'base64')}>base64</button>
 					</div>
 				{:else if format === 'jwk'}
 					<span class="text-base-content/70 text-sm">kty "AKP" — <span class="badge badge-warning badge-soft badge-xs">IETF draft</span> draft-ietf-cose-dilithium</span>

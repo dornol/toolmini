@@ -19,4 +19,8 @@ it('지금 만든 패치가 patch·git apply 로 적용되고 기준이 저장�
 	assert.equal(fs.readFileSync(path.join(out, 'check.tsv'), 'utf8'), fs.readFileSync(new URL('ref/check.tsv', FX), 'utf8'));
 	// 바이트 단위로 같아야 하는 건 우리 사례의 git diff 뿐 (multi.diff 는 매번 같은 내용이라 같이 본다)
 	for (const f of fs.readdirSync(path.join(out, 'gitdiff'))) assert.equal(fs.readFileSync(path.join(out, 'gitdiff', f), 'utf8'), fs.readFileSync(new URL(`ref/gitdiff/${f}`, FX), 'utf8'), f);
+	// git format-patch 도 (날짜를 고정해 해시까지 같다. 끝 서명의 git 버전은 versions.txt 와 함께 움직인다)
+	const fp = fs.readdirSync(path.join(out, 'formatpatch')).sort();
+	assert.deepEqual(fp, fs.readdirSync(new URL('ref/formatpatch/', FX)).sort());
+	for (const f of fp) assert.equal(fs.readFileSync(path.join(out, 'formatpatch', f), 'utf8'), fs.readFileSync(new URL(`ref/formatpatch/${f}`, FX), 'utf8'), f);
 }, 600000);

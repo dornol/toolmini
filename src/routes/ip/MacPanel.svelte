@@ -63,7 +63,7 @@
 				<thead><tr><th>찾은 것</th><th>표준 표기</th><th>제조사</th><th>종류</th></tr></thead>
 				<tbody>
 					{#each many as m, i (i)}
-						{@const inf = M.inspect(m.mac)}
+						{const inf = $derived(M.inspect(m.mac))}
 						<tr><td class="font-mono text-xs">{m.raw}</td><td class="font-mono">{M.macString(m.mac.bytes)}</td><td>{vendor(m.mac.bytes)}</td><td class="text-xs">{inf.kind}{inf.notes[0] ? ` · ${inf.notes[0]}` : ''}</td></tr>
 					{/each}
 				</tbody>

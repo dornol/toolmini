@@ -177,7 +177,7 @@
 			{#if book.tables.length > 1}
 				<div role="tablist" class="tabs tabs-box tabs-xs w-fit">
 					{#each book.tables as t, i (i)}
-						<button role="tab" aria-selected={sheet === i} class="tab" class:tab-active={sheet === i} onclick={() => ((sheet = i), (sort = null))}>{t.name}{t.hidden ? ' (숨김)' : ''}</button>
+						<button role="tab" aria-selected={sheet === i} class={['tab', { 'tab-active': sheet === i }]} onclick={() => ((sheet = i), (sort = null))}>{t.name}{t.hidden ? ' (숨김)' : ''}</button>
 					{/each}
 				</div>
 			{/if}
@@ -215,7 +215,7 @@
 							<tr class={noteCells.has(`${n}`) ? 'bg-warning/10' : ''}>
 								<th class="text-base-content/60 font-mono font-normal">{n}</th>
 								{#each head as _, c (c)}
-									{@const ty = table.types?.[n - 1]?.[c]}
+									{const ty = $derived(table.types?.[n - 1]?.[c])}
 									<td class="max-w-xs truncate font-mono {ty === 'n' ? 'text-right' : ''} {ty === 'f' || ty === 'e' ? 'text-error' : ''} {noteCells.has(`${n}:${c}`) ? 'bg-warning/20' : ''}" title={r[c] ?? ''}>
 										{ty === 'f' ? `=${table.formulas?.[n - 1]?.[c] ?? ''}` : (r[c] ?? '').replace(/\r?\n/g, '↵')}
 									</td>
@@ -235,7 +235,7 @@
 				<h2 id="o-h" class="font-semibold">바꾸기</h2>
 				<div role="tablist" class="tabs tabs-box tabs-sm">
 					{#each [['json', 'JSON'], ['sql', 'SQL INSERT'], ['md', 'Markdown 표'], ['csv', 'CSV'], ['tsv', '엑셀에 붙여넣기 (탭)']] as [k, l] (k)}
-						<button role="tab" aria-selected={fmt === k} class="tab" class:tab-active={fmt === k} onclick={() => (fmt = k as Fmt)}>{l}</button>
+						<button role="tab" aria-selected={fmt === k} class={['tab', { 'tab-active': fmt === k }]} onclick={() => (fmt = k as Fmt)}>{l}</button>
 					{/each}
 				</div>
 			</div>

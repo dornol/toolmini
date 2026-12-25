@@ -6,6 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
+import { stable } from "../fixtures/widgets/stable.mjs";
+
 const FX = new URL("../fixtures/widgets/", import.meta.url).pathname;
 
 it("큰 입력칸·이모지 격자 (Chromium·Firefox·WebKit)", () => {
@@ -14,7 +16,7 @@ it("큰 입력칸·이모지 격자 (Chromium·Firefox·WebKit)", () => {
     execFileSync("sh", [FX + "make.sh", out], { stdio: "ignore" });
     for (const b of ["chromium", "firefox", "webkit"]) {
       const f = `widgets-${b}.json`;
-      assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, f), "utf8")), JSON.parse(fs.readFileSync(FX + f, "utf8")), f);
+      assert.deepEqual(stable(JSON.parse(fs.readFileSync(path.join(out, f), "utf8"))), stable(JSON.parse(fs.readFileSync(FX + f, "utf8"))), f);
     }
   } finally {
     fs.rmSync(out, { recursive: true, force: true });

@@ -135,5 +135,352 @@
    "stale": false
   }
  },
+ "jvmMem": {
+  "sample": [
+   "768m",
+   "1"
+  ],
+  "sampleHeap": "최대 힙 1,024MB -Xmx · 메모리의 133% 처음 힙 12MB 힙 밖에 남는 메모리 없음 메타스페이스 · 스레드 스택 · 코드 캐시 · 다이렉트 버퍼 GC ZGC 옵션으로 고름",
+  "small": [
+   "128m",
+   "최대 힙 64MB 메모리 × MinRAMPercentage (작은 컨테이너) · 메모리의 50% 처음 힙 8MB 힙 밖에 남는 메모리 64MB 메타스페이스 · 스레드 스택 · 코드 캐시 · 다이렉트 버퍼 GC Serial JVM 이 고름 (서버급 아님)",
+   true
+  ],
+  "typed": "최대 힙 1,536MB 메모리 × MaxRAMPercentage · 메모리의 75% 처음 힙 32MB 힙 밖에 남는 메모리 512MB 메타스페이스 · 스레드 스택 · 코드 캐시 · 다이렉트 버퍼 GC G1 JVM 이 고름 (서버급)",
+  "budget": [
+   "합 (다이렉트 버퍼 빼고) 2,175MB 메모리 2,048MB 의 106%",
+   true
+  ],
+  "budget2": "합 (다이렉트 버퍼 빼고) 1,997MB 메모리 2,048MB 의 98%",
+  "k8s": [
+   "4096m",
+   "0.5",
+   "최대 힙 3,072MB -Xmx · 메모리의 75% 처음 힙 64MB 힙 밖에 남는 메모리 1,024MB 메타스페이스 · 스레드 스택 · 코드 캐시 · 다이렉트 버퍼 GC G1 옵션으로 고름"
+  ]
+ },
+ "dockerTab": {
+  "url": "/docker/?tab=jvm",
+  "selected": "JVM 메모리",
+  "paketo": true,
+  "afterClick": "?tab=stats",
+  "first": ""
+ },
+ "urlTabs": {
+  "aes": {
+   "differs": true,
+   "back": ""
+  },
+  "codegen": {
+   "differs": true,
+   "back": ""
+  },
+  "curl": {
+   "differs": true,
+   "back": ""
+  },
+  "diff": {
+   "differs": true,
+   "back": ""
+  },
+  "dmp": {
+   "differs": true,
+   "back": ""
+  },
+  "dns": {
+   "differs": true,
+   "back": ""
+  },
+  "epub": {
+   "differs": true,
+   "back": ""
+  },
+  "http": {
+   "differs": true,
+   "back": ""
+  },
+  "image-edit": {
+   "differs": true,
+   "back": ""
+  },
+  "ip": {
+   "differs": true,
+   "back": ""
+  },
+  "jasypt": {
+   "differs": true,
+   "back": ""
+  },
+  "json": {
+   "differs": true,
+   "back": ""
+  },
+  "jwt": {
+   "differs": true,
+   "back": ""
+  },
+  "nginx": {
+   "differs": true,
+   "back": ""
+  },
+  "password-hash": {
+   "differs": true,
+   "back": ""
+  },
+  "qr": {
+   "differs": true,
+   "back": ""
+  },
+  "spring-config": {
+   "differs": true,
+   "back": ""
+  },
+  "ssh": {
+   "differs": true,
+   "back": ""
+  },
+  "stacktrace": {
+   "differs": true,
+   "back": ""
+  },
+  "text": {
+   "differs": true,
+   "back": ""
+  },
+  "trending": {
+   "differs": true,
+   "back": ""
+  },
+  "url": {
+   "differs": true,
+   "back": ""
+  },
+  "xml": {
+   "differs": true,
+   "back": ""
+  },
+  "bytes": {
+   "differs": true,
+   "back": ""
+  },
+  "hash": {
+   "differs": true,
+   "back": ""
+  },
+  "base64": {
+   "differs": true,
+   "back": ""
+  },
+  "uuid": {
+   "differs": true,
+   "back": ""
+  },
+  "keypair": {
+   "differs": true,
+   "back": ""
+  }
+ },
+ "tabExtras": {
+  "curl": "?tab=verbose",
+  "nginx": "?tab=read",
+  "http": "?tab=cors",
+  "epubIframe": 1,
+  "jsonInput": "[\n  {\n    \"id\": 1,\n    \"status\": \"PAID\",\n    \"price\": 12000,\n    \"qty\": 2,\n    \"customer\": {\n      \"name\": \"김민준\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": [\n      \"new\",\n      \"mobile\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"status\": \"SHIPPED\",\n    \"price\": 35000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"이서연\",\n      \"city\": \"부산광역시\"\n    },\n    \"tags\": [\n      \"vip\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"status\": \"PAID\",\n    \"price\": 8900,\n    \"qty\": 5,\n    \"customer\": {\n      \"name\": \"박지호\",\n      \"city\": \"서울특별시\"\n    },\n    \"tags\": []\n  },\n  {\n    \"id\": 4,\n    \"status\": \"CANCEL\",\n    \"price\": 21000,\n    \"qty\": 1,\n    \"customer\": {\n      \"name\": \"최수아\",\n      \"city\": \"대구광역시\"\n    },\n    \"tags\": [\n      \"mobile\",\n      \"coupon\"\n    ]\n  }\n]"
+ },
+ "keypairLegacy": {
+  "selected": "양자내성 (PQC)",
+  "search": "?tab=pq",
+  "redirect": {
+   "selected": "양자내성 (PQC)",
+   "search": "?tab=pq"
+  }
+ },
+ "jwtEnc": {
+  "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
+  "pwField": true,
+  "wrong": "키 비밀번호가 틀렸습니다",
+  "token": {
+   "parts": 3,
+   "header": {
+    "alg": "ES256",
+    "typ": "JWT"
+   }
+  }
+ },
+ "jwtOpenSsh": {
+  "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTU3NjY2LCJleHAiOjE3OTgxNjEyNjZ9.IVucY9E5SuEXoGFRlmGwFkyFc8OW_p2xA589ehDav3pXHi71K9UG_vkf71NCTHo4DwqddgXYceOsvQX5o9-ZBw",
+  "verifyPub": "✓ 서명 일치",
+  "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
+ },
+ "jwtPpk": {
+  "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTU3NjY5LCJleHAiOjE3OTgxNjEyNjl9.-D5T3kg8puttCuRBiE-d-mgtzvzSsxuUkC0pbmGRK3zAVRyhNwe7hyvINUY1PtPYVBFnltCbv6c8-tVt95K8DA"
+ },
+ "sshEnc": {
+  "pwField": true,
+  "fpBefore": 0,
+  "wrong": "키 비밀번호가 틀렸습니다",
+  "fp": "SHA256:i7E0yFkXWjtJFIiG/imk/IuSpDuhgKsTIRuGmBhMBRc",
+  "format": "PEM (PKCS#8, 암호 걸림 · 풀어서 읽음)"
+ },
+ "sshOpenssh": {
+  "pwField": true,
+  "commentBefore": 0,
+  "wrong": "키 비밀번호가 틀렸습니다",
+  "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
+  "comment": "fixture-ed25519-chacha20-poly1305",
+  "format": "OpenSSH (openssh-key-v1, 암호 걸림 · 풀어서 읽음)"
+ },
+ "keystoreScrypt": {
+  "wrong": "키 비밀번호가 틀렸습니다",
+  "ok": "개인키 항목 \"fixture-p256\" 를 추가했습니다 (인증서 1개)",
+  "alias": "fixture-p256"
+ },
+ "sshPpk": {
+  "pwField": true,
+  "wrong": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
+  "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
+  "download": {
+   "name": "id_ed25519",
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKCpBwfoqQcH\n6AAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+  },
+  "plainOk": 1,
+  "plainPwField": 0,
+  "tampered": 1
+ },
+ "x509Key": {
+  "ok": "✓ PRIVATE KEY 는 #1 fixture-p256 인증서와 짝이 맞습니다",
+  "bad": "✗ PRIVATE KEY 는 넣은 인증서 어느 것과도 짝이 맞지 않습니다. nginx 는 key values mismatch, Tomcat·Spring Boot 는 시작하지 못합니다: 다른 CSR 로 받은 인증서이거나 키를 다시 만든 경우입니다.",
+  "encNoPw": "ENCRYPTED PRIVATE KEY: 암호 걸린 개인 키입니다: 키 비밀번호를 넣으면 짝을 확인합니다",
+  "encOk": "✓ ENCRYPTED PRIVATE KEY 는 #1 fixture-p256 인증서와 짝이 맞습니다",
+  "csr": "✓ PRIVATE KEY 로 만든 CSR: chain.example / ✗ PRIVATE KEY 는 넣은 인증서와 짝이 맞지 않습니다 (CSR 과는 맞음): 이 CSR 로 받은 인증서가 아닙니다.",
+  "certCards": 1
+ },
+ "x509Text": {
+  "cards": 1,
+  "subject": "C=KR, ST=Seoul, O=Fixture Org, OU=Dev, CN=www.test.example",
+  "sans": "DNS:www.test.example, DNS:*.api.test.example, IP:192.0.2.10, IP:2001:db8::1, email:ops@test.example, URI:https://test.example/id",
+  "status": 1,
+  "notice": true,
+  "chain": 0
+ },
+ "keytoolText": {
+  "summary": "JKS · 항목 3개",
+  "rows": [
+   [
+    "ec-key",
+    "PrivateKeyEntry",
+    "CN=ec.example.com",
+    "15일 남음 2027. 01. 09.",
+    "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
+   ],
+   [
+    "server",
+    "PrivateKeyEntry",
+    "CN=localhost, OU=Dev, O=Example, C=KR",
+    "350일 남음 2027. 12. 10.",
+    "DD:C0:14:4D:F1:2E:90:EA:91:F0:55:85:8C:2F:D0:B4:47:86:7F:7D:FD:FB:F8:BD:14:CC:17:9D:AE:A5:74:DC"
+   ],
+   [
+    "trusted-ec",
+    "trustedCertEntry",
+    "CN=ec.example.com",
+    "15일 남음 2027. 01. 09.",
+    "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
+   ]
+  ],
+  "notices": 0,
+  "bug": "keytool 이 인증서를 찍다가 멈췄습니다 (JDK 25 한국어 메시지의 버그: IllegalFormatConversionException). 영어로 다시 찍으세요: keytool -J-Duser.language=en -list -v … / 항목이 3개라고 했는데 1개만 보입니다: 출력이 잘렸을 수 있습니다."
+ },
+ "jvmShowSettings": {
+  "mem": "1024m",
+  "cpu": "1",
+  "jdk": "17",
+  "read": "읽은 값: 메모리 1 GiB · CPU 1 · JDK 17",
+  "cmp": "✓ JVM 이 찍은 최대 힙 247.5 MiB 이 아래 계산(옵션 없이 띄웠을 때)과 같습니다 — Serial GC 는 생존 공간 한 칸을 빼고 찍어 MaxHeapSize 보다 조금 작게 보입니다.",
+  "heap": "256 MiB"
+ },
+ "dlNames": {
+  "logrotate": {
+   "shown": "myapp",
+   "got": "myapp"
+  }
+ },
+ "jwtHeader": [
+  "헤더 키(jwk)로 서명이 맞음: 토큰이 스스로 보증함"
+ ],
+ "jwtDetached": {
+  "note": "내용을 떼어 낸(detached) 토큰입니다: 가운데가 비어 있고, 내용은 따로 전달됩니다 (RFC 7515 부록 F·RFC 7797).",
+  "issues": [
+   "crit: b64",
+   "b64: false (서명 입력에 내용을 그대로 씀)"
+  ],
+  "verify": "내용을 떼어 낸 토큰이라 서명을 확인할 수 없습니다: 따로 받은 내용을 가운데에 넣으세요 (b64:false 면 내용 그대로, 아니면 base64url 로)"
+ },
+ "historyBack": {
+  "curl": {
+   "path": "/curl/",
+   "h1": "curl 변환 · -v 분석"
+  },
+  "jq": {
+   "path": "/json/",
+   "h1": "JSON 포매터 · jq · 스키마"
+  }
+ },
+ "homeKeyToJwt": {
+  "openssh": {
+   "alg": "EdDSA",
+   "search": "?tab=sign"
+  },
+  "pem": {
+   "alg": "RS256",
+   "search": "?tab=sign"
+  }
+ },
+ "hsKeyAsSecret": {
+  "pem": {
+   "error": "HS256 시크릿 칸에 키가 들어 있습니다. 키 글자를 HMAC 비밀로 쓰면 그 키를 아는 누구나 같은 토큰을 만듭니다. 이 키로 서명하려면 알고리즘을 RS256(으)로 바꾸세요",
+   "token": 1
+  },
+  "pub": {
+   "error": "HS256 시크릿 칸에 공개 키가 들어 있습니다. 키 글자를 HMAC 비밀로 쓰면 그 키를 아는 누구나 같은 토큰을 만듭니다. 공개 키로는 서명할 수 없으니 짝인 개인 키를 넣고 알고리즘을 EdDSA(으)로 바꾸세요",
+   "token": 1
+  },
+  "secret": {
+   "error": null,
+   "token": 3
+  }
+ },
+ "sshToJwt": {
+  "pubOnly": 0,
+  "search": "?tab=sign",
+  "alg": "EdDSA",
+  "keyHead": "-----BEGIN OPENSSH PRIVATE KEY-----",
+  "pwField": true
+ },
+ "keypairToJwt": {
+  "ed25519": {
+   "generated": true,
+   "button": 1,
+   "alg": "EdDSA",
+   "header": {
+    "alg": "EdDSA",
+    "kid": true
+   }
+  },
+  "p384": {
+   "generated": true,
+   "button": 1,
+   "alg": "ES384",
+   "header": {
+    "alg": "ES384",
+    "kid": true
+   }
+  },
+  "x25519": {
+   "generated": true,
+   "button": 0
+  }
+ },
  "errors": []
 }

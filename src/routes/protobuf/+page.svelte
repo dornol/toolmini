@@ -164,7 +164,7 @@
 {/if}
 
 {#snippet fieldView(f: Field, src: Uint8Array)}
-	{@const kind = f.wire === 2 ? P.lenKind(f) : null}
+	{const kind = $derived(f.wire === 2 ? P.lenKind(f) : null)}
 	<li role="treeitem" aria-selected={selected?.f === f} class="pb-node">
 		<button class="pb-row w-full rounded px-2 py-1 text-left {selected?.f === f ? 'bg-primary/10' : 'hover:bg-base-200'}" onclick={() => (selected = { f, src })}>
 			<span class="font-mono font-semibold">{f.no}</span>
@@ -173,19 +173,19 @@
 				<span class="ml-2 font-mono text-sm">{fmtNum(f.varint!)}</span>
 				<span class="text-base-content/60 ml-2 text-xs">{varintViews(f.varint!).slice(1).map(([k, v]) => `${k} ${v}`).join(' · ')}</span>
 			{:else if f.wire === 1 || f.wire === 5}
-				{@const views = fixedViews(f)}
+				{const views = $derived(fixedViews(f))}
 				<span class="ml-2 font-mono text-sm">{views[0][1]}</span>
 				<span class="text-base-content/60 ml-2 text-xs">{views.map(([k, v], i) => (i === 0 ? k : `${k} ${v}`)).join(' · ')}</span>
 			{:else if kind === 'string'}
 				<span class="ml-2 text-sm break-all">"{P.asText(f.bytes!) ?? ''}"</span>
 				{#if f.message}<span class="text-base-content/60 ml-2 text-xs">(메시지로도 읽힘)</span>{/if}
 			{:else if kind === 'packed'}
-				{@const vs = P.asPackedVarints(f.bytes!)!}
+				{const vs = $derived(P.asPackedVarints(f.bytes!)!)}
 				<span class="ml-2 font-mono text-sm">[{vs.map((v) => String(P.asInt64(v))).join(', ')}]</span>
 				<span class="text-base-content/60 ml-2 text-xs">sint 로: [{vs.map((v) => String(P.zigzag(v))).join(', ')}]</span>
 			{:else if kind === 'bytes'}
-				{@const fl = floatsOf(f.bytes!, 4)}
-				{@const db = floatsOf(f.bytes!, 8)}
+				{const fl = $derived(floatsOf(f.bytes!, 4))}
+				{const db = $derived(floatsOf(f.bytes!, 8))}
 				<span class="ml-2 font-mono text-xs break-all">{P.toHex(f.bytes!.subarray(0, 64))}{f.bytes!.length > 64 ? ' …' : ''}</span>
 				<span class="text-base-content/60 ml-2 text-xs">{f.bytes!.length}바이트{fl ? ` · packed float 로: ${fl}` : ''}{db ? ` · packed double 로: ${db}` : ''}</span>
 			{:else if kind === 'message'}

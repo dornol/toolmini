@@ -95,7 +95,7 @@
 {#if parseError}
 	<div role="alert" class="alert alert-error alert-soft mb-4 text-sm">{parseError}</div>
 {:else if ok}
-	{@const { h, r } = ok}
+	{const { h, r } = $derived(ok)}
 	<div role="status" class="alert {r.findings[0]?.level === 'error' ? 'alert-error' : 'alert-warning'} alert-soft mb-4 text-base font-semibold break-all">{mk(r.headline)}</div>
 
 	<section class="panel" aria-labelledby="sum-h">
@@ -111,7 +111,7 @@
 				{#if h.elapsedS !== undefined}<div class="stat-tile"><dt>가동 시간</dt><dd>{H.uptimeText(h.elapsedS)}</dd></div>{/if}
 				{#if h.heapMaxMB}<div class="stat-tile"><dt>최대 힙</dt><dd>{h.heapMaxMB.toLocaleString()}MB</dd></div>{/if}
 				{#if h.heap}<div class="stat-tile"><dt>힙 사용 / 확보</dt><dd>{fmtMB(h.heap.usedK)} / {fmtMB(h.heap.totalK)}</dd></div>{/if}
-				{#if h.threads !== undefined}<div class="stat-tile"><dt>Java 스레드</dt><dd class:text-warning={h.threads >= 500}>{h.threads.toLocaleString()}개</dd></div>{/if}
+				{#if h.threads !== undefined}<div class="stat-tile"><dt>Java 스레드</dt><dd class={{ 'text-warning': h.threads >= 500 }}>{h.threads.toLocaleString()}개</dd></div>{/if}
 				{#if h.container?.limitK !== undefined}<div class="stat-tile"><dt>컨테이너 메모리 한도</dt><dd>{fmtMB(h.container.limitK)}{h.container.usageK !== undefined ? ` (사용 ${Math.round((h.container.usageK / h.container.limitK) * 100)}%)` : ''}</dd></div>{/if}
 			</dl>
 			<p class="text-base-content/70 text-sm break-all">
@@ -143,7 +143,7 @@
 						<thead><tr><th class="w-8">#</th><th class="w-24">종류</th><th>위치</th></tr></thead>
 						<tbody>
 							{#each frames as f, i (i)}
-								{@const lk = f.kind === 'C' && f.lib ? H.libKind(f.lib, h.libs.find((p) => p.endsWith(f.lib!))) : undefined}
+								{const lk = $derived(f.kind === 'C' && f.lib ? H.libKind(f.lib, h.libs.find((p) => p.endsWith(f.lib!))) : undefined)}
 								<tr class={f.text === h.problematic?.text ? 'bg-error/10' : ''}>
 									<td class="tabular-nums">{i}</td>
 									<td class="whitespace-nowrap"><span class="badge badge-xs {KIND_BADGE[f.kind]}" title={f.kind}>{H.KIND_LABEL[f.kind]}</span>{#if lk}<span class="badge badge-xs ml-1 {lk === 'third' ? 'badge-warning' : 'badge-ghost'}">{LIB_LABEL[lk]}</span>{/if}</td>

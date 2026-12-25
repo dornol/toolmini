@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
@@ -10,6 +11,7 @@
 	let text = $state('');
 	type Tab = 'exc' | 'msg' | 'trace' | 'log';
 	let tab = $state<Tab>('exc');
+	urlTab(['exc', 'msg', 'trace', 'log'], () => tab, (t) => (tab = t));
 
 	async function loadSample(id: 'BOOT' | 'ECS') {
 		const m = await import('#lib/applog-samples.js');
@@ -139,7 +141,7 @@
 			</div>
 			<div class="stats stats-vertical sm:stats-horizontal bg-base-200 w-full">
 				{#each [['ERROR', 'text-error'], ['WARN', 'text-warning'], ['INFO', 'text-info'], ['DEBUG', ''], ['TRACE', '']] as [lv, cls] (lv)}
-					{@const c = lv === 'ERROR' ? a.counts.ERROR + a.counts.FATAL : a.counts[lv as Level]}
+					{const c = $derived(lv === 'ERROR' ? a.counts.ERROR + a.counts.FATAL : a.counts[lv as Level])}
 					<button class="stat hover:bg-base-300 py-2 text-left" onclick={() => { showLog(lv, []); ids = null; levels = lv === 'ERROR' ? ['ERROR', 'FATAL'] : [lv as Level]; }}>
 						<div class="stat-title text-xs">{lv}{lv === 'ERROR' && a.counts.FATAL ? ` (FATAL ${a.counts.FATAL})` : ''}</div>
 						<div class="stat-value text-2xl {c ? cls : 'text-base-content/60'}">{fmtN(c)}</div>
@@ -153,10 +155,10 @@
 	</section>
 
 	<div role="tablist" class="tabs tabs-lift">
-		<button role="tab" id="tab-exc" class="tab" class:tab-active={tab === 'exc'} aria-selected={tab === 'exc'} onclick={() => (tab = 'exc')}>예외 <span class="badge badge-sm ml-1">{a.exceptions.length}</span></button>
-		<button role="tab" id="tab-msg" class="tab" class:tab-active={tab === 'msg'} aria-selected={tab === 'msg'} onclick={() => (tab = 'msg')}>메시지 유형</button>
-		<button role="tab" id="tab-trace" class="tab" class:tab-active={tab === 'trace'} aria-selected={tab === 'trace'} onclick={() => (tab = 'trace')}>요청 (traceId) <span class="badge badge-sm ml-1">{a.traces.length}</span></button>
-		<button role="tab" id="tab-log" class="tab" class:tab-active={tab === 'log'} aria-selected={tab === 'log'} onclick={() => (tab = 'log')}>로그 보기</button>
+		<button role="tab" id="tab-exc" class={['tab', { 'tab-active': tab === 'exc' }]} aria-selected={tab === 'exc'} onclick={() => (tab = 'exc')}>예외 <span class="badge badge-sm ml-1">{a.exceptions.length}</span></button>
+		<button role="tab" id="tab-msg" class={['tab', { 'tab-active': tab === 'msg' }]} aria-selected={tab === 'msg'} onclick={() => (tab = 'msg')}>메시지 유형</button>
+		<button role="tab" id="tab-trace" class={['tab', { 'tab-active': tab === 'trace' }]} aria-selected={tab === 'trace'} onclick={() => (tab = 'trace')}>요청 (traceId) <span class="badge badge-sm ml-1">{a.traces.length}</span></button>
+		<button role="tab" id="tab-log" class={['tab', { 'tab-active': tab === 'log' }]} aria-selected={tab === 'log'} onclick={() => (tab = 'log')}>로그 보기</button>
 	</div>
 
 	<section class="panel rounded-tl-none" aria-labelledby="tab-{tab}">
@@ -167,7 +169,7 @@
 				{/if}
 				<ul class="flex flex-col gap-3" id="al-exc">
 					{#each a.exceptions as g (g.key)}
-						{@const first = parsed.entries[g.entries[0]]}
+						{const first = $derived(parsed.entries[g.entries[0]])}
 						<li class="border-base-300 rounded-box border p-3">
 							<div class="flex flex-wrap items-start gap-2">
 								<span class="badge {LV_CLS[g.level ?? ''] ?? 'badge-ghost'} badge-sm">{g.level ?? '-'}</span>

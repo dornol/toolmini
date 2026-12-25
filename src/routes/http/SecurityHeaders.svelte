@@ -114,8 +114,8 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<h2 class="card-title text-base">권장 설정</h2>
 				<div class="join ml-auto">
-					<button class="btn btn-sm join-item" class:btn-active={out === 'spring'} onclick={() => (out = 'spring')} id="sh-spring">Spring Security</button>
-					<button class="btn btn-sm join-item" class:btn-active={out === 'nginx'} onclick={() => (out = 'nginx')} id="sh-nginx">nginx</button>
+					<button class={['btn btn-sm join-item', { 'btn-active': out === 'spring' }]} onclick={() => (out = 'spring')} id="sh-spring">Spring Security</button>
+					<button class={['btn btn-sm join-item', { 'btn-active': out === 'nginx' }]} onclick={() => (out = 'nginx')} id="sh-nginx">nginx</button>
 				</div>
 				<CopyButton text={snippet} />
 			</div>

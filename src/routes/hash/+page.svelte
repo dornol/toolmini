@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -9,6 +10,8 @@
 	const hmacAlgos = HMAC_ALGOS;
 
 	let mode = $state<'text' | 'file'>('text');
+
+	urlTab(['text', 'file'], () => mode, (t) => (mode = t));
 	let text = $state('');
 	let file = $state.raw<{ name: string; data: Uint8Array } | null>(null);
 	let format = $state<'hex' | 'HEX' | 'base64'>('hex');
@@ -80,8 +83,8 @@
 <section class="panel">
 	<div class="card-body">
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" aria-selected={mode === 'text'} class="tab" class:tab-active={mode === 'text'} onclick={() => (mode = 'text')}>텍스트</button>
-			<button role="tab" aria-selected={mode === 'file'} class="tab" class:tab-active={mode === 'file'} onclick={() => (mode = 'file')}>파일</button>
+			<button role="tab" aria-selected={mode === 'text'} class={['tab', { 'tab-active': mode === 'text' }]} onclick={() => (mode = 'text')}>텍스트</button>
+			<button role="tab" aria-selected={mode === 'file'} class={['tab', { 'tab-active': mode === 'file' }]} onclick={() => (mode = 'file')}>파일</button>
 		</div>
 
 		{#if mode === 'text'}
@@ -121,9 +124,9 @@
 			{#if busy}<span class="loading loading-dots loading-sm"></span>{/if}
 			<span class="flex-1"></span>
 			<div role="tablist" class="tabs tabs-box tabs-xs">
-				<button role="tab" aria-selected={format === 'hex'} class="tab" class:tab-active={format === 'hex'} onclick={() => (format = 'hex')}>hex</button>
-				<button role="tab" aria-selected={format === 'HEX'} class="tab" class:tab-active={format === 'HEX'} onclick={() => (format = 'HEX')}>HEX</button>
-				<button role="tab" aria-selected={format === 'base64'} class="tab" class:tab-active={format === 'base64'} onclick={() => (format = 'base64')}>base64</button>
+				<button role="tab" aria-selected={format === 'hex'} class={['tab', { 'tab-active': format === 'hex' }]} onclick={() => (format = 'hex')}>hex</button>
+				<button role="tab" aria-selected={format === 'HEX'} class={['tab', { 'tab-active': format === 'HEX' }]} onclick={() => (format = 'HEX')}>HEX</button>
+				<button role="tab" aria-selected={format === 'base64'} class={['tab', { 'tab-active': format === 'base64' }]} onclick={() => (format = 'base64')}>base64</button>
 			</div>
 		</div>
 		<table class="table table-sm">

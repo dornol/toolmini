@@ -194,7 +194,7 @@
 						<thead><tr><th>추가</th><th>CVE</th><th>업체 · 제품</th><th>내용</th><th>조치 기한</th></tr></thead>
 						<tbody>
 							{#each shown.slice(0, limit) as x (x.cve)}
-								{@const m = K.matches(x, watchList)}
+								{const m = $derived(K.matches(x, watchList))}
 								<tr class={m.length ? 'bg-warning/10' : ''}>
 									<td class="whitespace-nowrap tabular-nums">{x.added}{#if isNew(x)}<div><span class="badge badge-xs badge-primary">새</span></div>{/if}</td>
 									<td class="whitespace-nowrap">

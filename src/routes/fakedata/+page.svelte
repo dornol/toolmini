@@ -207,7 +207,7 @@
 			<h2 id="cols-h" class="mb-2 font-semibold">컬럼 <span class="text-base-content/60 text-sm font-normal">{columns.length}개</span></h2>
 			<ul class="flex flex-col gap-2" aria-labelledby="cols-h">
 				{#each columns as c, i (i)}
-					{@const g = F.GEN_BY_ID.get(c.gen)}
+					{const g = $derived(F.GEN_BY_ID.get(c.gen))}
 					<li class="border-base-300 flex flex-wrap items-end gap-2 rounded-box border p-2">
 						<label class="flex flex-col gap-1">
 							<span class="text-base-content/70 text-xs">이름</span>
@@ -283,7 +283,7 @@
 		<h2 id="out-h" class="sr-only">결과</h2>
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
 			{#each OUTS as [v, l] (v)}
-				<button role="tab" aria-selected={out === v} class="tab" class:tab-active={out === v} onclick={() => (out = v)}>{l}</button>
+				<button role="tab" aria-selected={out === v} class={['tab', { 'tab-active': out === v }]} onclick={() => (out = v)}>{l}</button>
 			{/each}
 		</div>
 
@@ -337,7 +337,7 @@
 						{#each preview as row, ri (ri)}
 							<tr>
 								{#each columns as c, i (i)}
-									{@const v = row[c.name]}
+									{const v = $derived(row[c.name])}
 									<td class="max-w-80 truncate {v === null ? 'text-base-content/60 italic' : ''} {typeof v === 'number' ? 'text-right tabular-nums' : ''}" title={cell(v)}>{cell(v)}</td>
 								{/each}
 							</tr>

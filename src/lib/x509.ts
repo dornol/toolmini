@@ -1,4 +1,5 @@
 /** X.509 인증서 · CSR(PKCS#10) · PKCS#7 해석과 서명 검증 (WebCrypto 없이 — http에서도 동작) */
+import { isOpensslText, parseOpensslText, PRIVATE_DUMP, type TextDump } from './x509text.js';
 import { parse, parseAll, content, raw, kids, isCtx, oid, hex, uintBytes, bigint, int, bool, bitString, str, time, Asn1Error, type Node } from './asn1.js';
 import { sha1 as sha1Legacy, md5 } from '@noble/hashes/legacy.js';
 import { sha224, sha256, sha384, sha512 } from '@noble/hashes/sha2.js';
@@ -468,7 +469,9 @@ export function certsFromPkcs7(der: Uint8Array): Uint8Array[] {
 // ── 입력 해석 ──
 
 export type Item = { kind: 'certificate'; cert: Certificate } | { kind: 'csr'; csr: Csr } | { kind: 'error'; label: string; error: string };
-export type Input = { items: Item[]; notices: string[] };
+/** keys: 함께 붙여 넣은 개인 키 (내용은 보여 주지 않고 인증서와 짝인지만 확인한다, 화면이 keystore.ts 로) */
+/** textDumps: PEM 없이 openssl x509|req -text 출력만 넣은 것 (글로 적힌 항목만, x509text.ts) */
+export type Input = { items: Item[]; notices: string[]; keys?: { label: string; der: Uint8Array; legacyEncrypted?: boolean }[]; textDumps?: TextDump[] };
 
 const b64ToBytes = (s: string) => Uint8Array.from(atob(s.replace(/[^A-Za-z0-9+/=]/g, '')), (c) => c.charCodeAt(0));
 
@@ -498,6 +501,7 @@ function one(der: Uint8Array, kind: 'certificate' | 'csr', label: string): Item 
 export function parseInputText(text: string): Input {
 	const items: Item[] = [];
 	const notices: string[] = [];
+	const keys: NonNullable<Input['keys']> = [];
 	const re = /-----BEGIN ([A-Z0-9 ]+)-----([\s\S]*?)-----END \1-----/g;
 	let m: RegExpExecArray | null;
 	let found = false;
@@ -505,7 +509,14 @@ export function parseInputText(text: string): Input {
 		found = true;
 		const label = m[1];
 		if (/PRIVATE KEY/.test(label)) {
-			notices.push('개인 키가 들어 있어 무시했습니다. 개인 키는 다른 곳에 붙여넣지 않는 것이 안전합니다.');
+			// 내용은 보이지 않고 인증서와 짝인지만 본다. OpenSSH 형식은 인증서용 키가 아니다. Proc-Type 헤더가 있으면 옛 OpenSSL 암호(DEK-Info)
+			if (label === 'OPENSSH PRIVATE KEY') notices.push('OpenSSH 개인 키는 인증서와 짝을 맞추지 않습니다. 키 지문은 SSH 도구(/ssh) 키 탭에서 보세요.');
+			else
+				try {
+					keys.push({ label, der: b64ToBytes(m[2].replace(/^[A-Za-z-]+:.*$/gm, '')), legacyEncrypted: /^Proc-Type:\s*4,ENCRYPTED/m.test(m[2]) || undefined });
+				} catch {
+					notices.push(`${label}: Base64가 깨져 있습니다`);
+				}
 			continue;
 		}
 		let der: Uint8Array;
@@ -526,12 +537,23 @@ export function parseInputText(text: string): Input {
 	}
 	if (!found) {
 		const t = text.trim();
-		if (!t) return { items, notices };
+		if (!t) return { items, notices, keys };
+		if (PRIVATE_DUMP.test(t) && /^(?:privateExponent|priv):/m.test(t)) {
+			notices.push('개인 키를 숫자로 풀어 쓴 출력(openssl rsa·ec·pkey -text)입니다. 이 숫자만으로 키를 다시 만들 수 있으니 남에게 보내지 마세요. 보내야 하면 /mask 에서 가린 뒤에.');
+			return { items, notices, keys };
+		}
+		if (isOpensslText(t)) {
+			const textDumps = parseOpensslText(t);
+			notices.push(
+				'openssl -text 출력이라 글로 적힌 항목만 보여 줍니다. 서명 확인·지문·체인 순서·키 짝 맞추기는 PEM 이 있어야 합니다: -noout 을 빼면(openssl x509 -in cert.pem -text) 출력 끝에 PEM 이 붙습니다.'
+			);
+			return { items, notices, keys, textDumps };
+		}
 		if (/^[A-Za-z0-9+/=\s]+$/.test(t) && t.replace(/\s/g, '').length >= 64) items.push(...sniffDer(b64ToBytes(t), 'Base64'));
 		else if (/^[0-9a-fA-F:\s]+$/.test(t) && t.replace(/[\s:]/g, '').length >= 64) items.push(...sniffDer(Uint8Array.from(t.replace(/[\s:]/g, '').match(/../g)!.map((h) => parseInt(h, 16))), 'HEX'));
 		else notices.push('PEM(-----BEGIN CERTIFICATE-----)이나 Base64를 찾지 못했습니다.');
 	}
-	return { items, notices };
+	return { items, notices, keys };
 }
 
 export function parseInputFile(bytes: Uint8Array, name: string): Input {

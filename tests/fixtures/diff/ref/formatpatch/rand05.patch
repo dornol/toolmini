@@ -1,0 +1,116 @@
+From daa630f0847ef234e213b07adf13d04640fdaff7 Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change rand05
+
+---
+ rand05 | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/rand05 b/rand05
+index ba2fd32..1afc9a7 100644
+--- a/rand05
++++ b/rand05
+@@ -1,85 +1,85 @@
+ 포트 gamma
+   = { if
+ 서버 포트 { while user
+   = { if
+-😀
+-  서버 gamma
++= else user
+ ) delta gamma ;
+   2
+   = { if
+ 42 id ( delta 😀 else
+ 0 for gamma id
+     // 주석 name if else id
++for }
+     설정 id alpha else 42
+   else while (
+ 포트 gamma
+     // == == while 1 //
+-if 설정
+   { user
+ user
+   서버 gamma
+-    설정 id alpha else 42
+-  if 포트 while )
++1 gamma == }
++  IF 포트 WHILE )
+   delta gamma ( return user
+   주석
++    "str" "str" ==
+   )
+     ( for
+     설정 id alpha else 42
+ delta { {
+     else
+-    "str" "str" ==
++    } user "str"
+ 주석
+ 설정 user 설정 //
+ user user ) 0 ( id
+ 서버
+   ) == 서버 설정 == 😀
+   1 if == ;
+-  //
++    return } 😀 ) 서버 주석
+     설정 id alpha else 42
+   주석 😀 1 for 😀 user
+     ( for
+     1 } 주석 주석 }
+-    ( for
+ return
+ } 설정 ( beta
+   서버 gamma
+     😀 while while else
+   포트 gamma
+ // == else
+ else 2
+ gamma user
+     return value }
+   id { beta = ; 0
+ name 2 user
+ 😀 if { gamma ( )
+   1 delta 😀
+-  1 설정
++      1   설정  
+     value else )
+   1 ; gamma user gamma
+-  설정 포트
++1 == beta for gamma =
+ == ( return delta gamma while
+   포트 포트 2 delta
+   서버 gamma
+   beta ; 설정 0 주석 )
+-) name alpha user 주석
++    ( beta for if 0 else
++    while ( ;
+   0
+     주석 return 서버 )
+ beta alpha while delta
+     gamma )
+   return id
+     ( for
+ 포트 ; 42 while else alpha
++  = { if
+     if 설정 "str" while
+     user beta gamma
+   ) = "str" return
+ if while while gamma
+   = { if
+   서버 gamma
+   = { if
+     "str" "str" ==
+     id alpha "str" 서버 주석
+-  = { if
+   서버 gamma
+ value
+   value delta while ) alpha
+-value value 2 주석
++value value 2 주석
+\ No newline at end of file
+-- 
+2.47.3
+

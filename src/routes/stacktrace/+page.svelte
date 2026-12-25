@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
@@ -12,6 +13,7 @@
 	const home = resolve('/');
 	type Tab = 'trace' | 'dump';
 	let tab = $state<Tab>('trace');
+	urlTab(['trace', 'dump'], () => tab, (t) => (tab = t));
 
 	// ── 공통 설정 ──
 	let appInput = $state('');
@@ -155,8 +157,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'trace'} class="tab" class:tab-active={tab === 'trace'} onclick={() => (tab = 'trace')}>스택트레이스</button>
-	<button role="tab" aria-selected={tab === 'dump'} class="tab" class:tab-active={tab === 'dump'} onclick={() => (tab = 'dump')}>스레드 덤프</button>
+	<button role="tab" aria-selected={tab === 'trace'} class={['tab', { 'tab-active': tab === 'trace' }]} onclick={() => (tab = 'trace')}>스택트레이스</button>
+	<button role="tab" aria-selected={tab === 'dump'} class={['tab', { 'tab-active': tab === 'dump' }]} onclick={() => (tab = 'dump')}>스레드 덤프</button>
 </div>
 
 {#snippet lockLine(l: J.LockLine)}
@@ -274,7 +276,7 @@
 				<h2 id="groups-h" class="card-title text-base">예외 {traces.length}개 · {groups.length}종류</h2>
 				<ul class="flex flex-col gap-1">
 					{#each groups as g, i (g.signature)}
-						{@const rc = J.rootCause(g.exc)}
+						{const rc = $derived(J.rootCause(g.exc))}
 						<li>
 							<button class="rounded-field flex w-full items-start gap-2 px-2 py-1.5 text-left text-sm {i === selGroup ? 'bg-primary/10' : 'hover:bg-base-200'}" aria-pressed={i === selGroup} onclick={() => (selGroup = i)}>
 								<span class="badge badge-sm {g.count > 1 ? 'badge-primary badge-soft' : 'badge-ghost'} shrink-0">×{g.count}</span>
@@ -292,8 +294,8 @@
 	{/if}
 
 	{#if group}
-		{@const rc = J.rootCause(group.exc)}
-		{@const where = firstApp(J.fullFrames(rc), traceApp) ?? firstApp(J.causeChain(group.exc).flatMap((c) => c.frames), traceApp)}
+		{const rc = $derived(J.rootCause(group.exc))}
+		{const where = $derived(firstApp(J.fullFrames(rc), traceApp) ?? firstApp(J.causeChain(group.exc).flatMap((c) => c.frames), traceApp))}
 		<section class="panel" aria-labelledby="root-h">
 			<div class="card-body gap-2">
 				<div class="flex flex-wrap items-center gap-2">
@@ -392,9 +394,9 @@
 					{#each analysis.cycles as cyc, i (i)}
 						<ol class="flex flex-col gap-1 text-sm">
 							{#each cyc as t, k (t.name)}
-								{@const next = cyc[(k + 1) % cyc.length]}
-								{@const addr = J.waitingFor(t)}
-								{@const f = topFrame(t, dumpApp)}
+								{const next = $derived(cyc[(k + 1) % cyc.length])}
+								{const addr = $derived(J.waitingFor(t))}
+								{const f = $derived(topFrame(t, dumpApp))}
 								<li>
 									<button class="link font-semibold" onclick={() => showThread(t.name)}>{t.name}</button>
 									{#if f}<span class="text-base-content/70 font-mono text-xs break-all"> ({J.shortClass(f.cls)}.{f.method}:{f.line ?? '?'})</span>{/if}
@@ -415,8 +417,8 @@
 		{/if}
 
 		{#if analysis.compare.length}
-			{@const stuck = analysis.compare.filter((c) => c.stuck)}
-			{@const hot = analysis.compare.filter((c) => (c.cpuDeltaMs ?? 0) > 0).sort((a, b) => (b.cpuDeltaMs ?? 0) - (a.cpuDeltaMs ?? 0)).slice(0, 8)}
+			{const stuck = $derived(analysis.compare.filter((c) => c.stuck))}
+			{const hot = $derived(analysis.compare.filter((c) => (c.cpuDeltaMs ?? 0) > 0).sort((a, b) => (b.cpuDeltaMs ?? 0) - (a.cpuDeltaMs ?? 0)).slice(0, 8))}
 			<section class="panel" aria-labelledby="cmp-h">
 				<div class="card-body gap-3">
 					<h2 id="cmp-h" class="card-title text-base">덤프 {dumps.length}개 비교</h2>
@@ -449,7 +451,7 @@
 							<thead><tr><th>락</th><th>쥔 스레드</th><th class="text-right">기다림</th></tr></thead>
 							<tbody>
 								{#each analysis.locks as l (l.addr)}
-									{@const f = l.owner ? topFrame(l.owner, dumpApp) : undefined}
+									{const f = $derived(l.owner ? topFrame(l.owner, dumpApp) : undefined)}
 									<tr>
 										<td class="min-w-36 font-mono text-xs break-all">{J.shortClass(l.cls) || '?'} <span class="text-base-content/70">&lt;{l.addr}&gt;</span></td>
 										<td class="min-w-48 text-sm">
@@ -481,7 +483,7 @@
 					<p class="text-base-content/70 text-xs">상태와 스택이 똑같은 스레드끼리 묶었습니다. 일하는 스레드가 한곳에 많이 몰려 있으면 그곳이 병목입니다.</p>
 					<ul class="flex flex-col gap-1">
 						{#each analysis.same as g (g.key)}
-							{@const f = firstApp(g.frames, dumpApp) ?? g.frames[0]}
+							{const f = $derived(firstApp(g.frames, dumpApp) ?? g.frames[0])}
 							<li>
 								<details class="rounded-field border-base-300 border">
 									<summary class="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm">
@@ -544,7 +546,7 @@
 				</div>
 				<ul class="flex flex-col gap-1">
 					{#each filtered.slice(0, showLimit) as t (t.name + '#' + (t.id ?? '') + t.header)}
-						{@const f = topFrame(t, dumpApp)}
+						{const f = $derived(topFrame(t, dumpApp))}
 						<li>
 							<details class="rounded-field border-base-300 border" open={filtered.length === 1}>
 								<summary class="flex cursor-pointer flex-wrap items-center gap-2 px-3 py-2 text-sm">

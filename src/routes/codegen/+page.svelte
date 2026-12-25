@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -44,6 +45,7 @@ CREATE TABLE \`users\` (
 
 	type Tab = 'json' | 'ddl' | 'erd';
 	let tab = $state<Tab>('json');
+	urlTab(['json', 'ddl', 'erd'], () => tab, (t) => (tab = t));
 
 	// ── JSON → 코드 ──
 	let json = $state(SAMPLE_JSON);
@@ -92,8 +94,6 @@ CREATE TABLE \`users\` (
 		} catch {
 			/* 무시 */
 		}
-		const qt = new URLSearchParams(location.search).get('tab');
-		if (qt === 'ddl' || qt === 'erd') setTab(qt);
 	});
 	$effect(() => {
 		const v = JSON.stringify({ jo: { lang: jo.lang, annotations: jo.annotations, richTypes: jo.richTypes }, eo: $state.snapshot(eo) });
@@ -104,21 +104,14 @@ CREATE TABLE \`users\` (
 		}
 	});
 
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t !== 'json') u.searchParams.set('tab', t);
-		else u.searchParams.delete('tab');
-		history.replaceState(history.state, '', u);
-	}
 
 	onHandoff('codegen', (h) => {
 		if (h.target === 'ddl' || h.target === 'erd') {
 			ddl = h.text;
-			setTab(h.target);
+			tab = h.target;
 		} else {
 			json = h.text;
-			setTab('json');
+			tab = 'json';
 		}
 	});
 </script>
@@ -129,9 +122,9 @@ CREATE TABLE \`users\` (
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-json" aria-selected={tab === 'json'} class="tab" class:tab-active={tab === 'json'} onclick={() => setTab('json')}>JSON → 코드</button>
-	<button role="tab" id="tab-ddl" aria-selected={tab === 'ddl'} class="tab" class:tab-active={tab === 'ddl'} onclick={() => setTab('ddl')}>DDL → JPA Entity</button>
-	<button role="tab" id="tab-erd" aria-selected={tab === 'erd'} class="tab" class:tab-active={tab === 'erd'} onclick={() => setTab('erd')}>DDL → ERD</button>
+	<button role="tab" id="tab-json" aria-selected={tab === 'json'} class={['tab', { 'tab-active': tab === 'json' }]} onclick={() => (tab = 'json')}>JSON → 코드</button>
+	<button role="tab" id="tab-ddl" aria-selected={tab === 'ddl'} class={['tab', { 'tab-active': tab === 'ddl' }]} onclick={() => (tab = 'ddl')}>DDL → JPA Entity</button>
+	<button role="tab" id="tab-erd" aria-selected={tab === 'erd'} class={['tab', { 'tab-active': tab === 'erd' }]} onclick={() => (tab = 'erd')}>DDL → ERD</button>
 </div>
 
 {#if tab === 'json'}
@@ -250,7 +243,7 @@ CREATE TABLE \`users\` (
 						<div class="mb-2 flex flex-wrap items-center gap-2">
 							<div role="tablist" class="tabs tabs-box tabs-sm" aria-label="파일">
 								{#each er.files as f, i (f.name)}
-									<button role="tab" class="tab" class:tab-active={fileIdx === i} aria-selected={fileIdx === i} onclick={() => (fileIdx = i)}>{f.name}</button>
+									<button role="tab" class={['tab', { 'tab-active': fileIdx === i }]} aria-selected={fileIdx === i} onclick={() => (fileIdx = i)}>{f.name}</button>
 								{/each}
 							</div>
 							<div class="ml-auto flex gap-2">

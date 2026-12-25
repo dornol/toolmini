@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -22,6 +23,8 @@
 	} from '#lib/dns.js';
 
 	let tab = $state<'records' | 'email'>('records');
+
+	urlTab(['records', 'email'], () => tab, (t) => (tab = t));
 	let input = $state('');
 	let mode = $state<Resolver | 'both'>('cloudflare');
 	const DEFAULT_TYPES = ['A', 'AAAA', 'CNAME', 'MX', 'NS', 'TXT', 'SOA', 'CAA', 'HTTPS'];
@@ -222,8 +225,8 @@
 </div>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'records'} class="tab" class:tab-active={tab === 'records'} onclick={() => (tab = 'records')}>레코드 조회</button>
-	<button role="tab" aria-selected={tab === 'email'} class="tab" class:tab-active={tab === 'email'} onclick={() => ((tab = 'email'), mode === 'both' && (mode = 'cloudflare'))}>이메일 설정 점검</button>
+	<button role="tab" aria-selected={tab === 'records'} class={['tab', { 'tab-active': tab === 'records' }]} onclick={() => (tab = 'records')}>레코드 조회</button>
+	<button role="tab" aria-selected={tab === 'email'} class={['tab', { 'tab-active': tab === 'email' }]} onclick={() => ((tab = 'email'), mode === 'both' && (mode = 'cloudflare'))}>이메일 설정 점검</button>
 </div>
 
 <section class="panel rounded-tl-none">
@@ -271,7 +274,7 @@
 					</div>
 					<div class="grid gap-3 {mode === 'both' ? 'lg:grid-cols-2' : ''}">
 						{#each resolvers as r (r)}
-							{@const res = row.results[r]}
+							{const res = $derived(row.results[r])}
 							<div class="min-w-0" data-resolver={r}>
 								{#if mode === 'both'}<p class="text-base-content/70 mb-1 text-xs">{RESOLVERS[r].label}</p>{/if}
 								{#if !res}
@@ -279,7 +282,7 @@
 								{:else if isErr(res)}
 									<p class="text-error text-sm">{res.error}</p>
 								{:else}
-									{@const a = answersOf(res, row.type)}
+									{const a = $derived(answersOf(res, row.type))}
 									<div class="mb-1 flex flex-wrap items-center gap-2 text-xs">
 										<span class="badge badge-sm {res.status === 0 ? 'badge-ghost' : 'badge-error badge-soft'} rcode" title={RCODE[res.status]?.desc}>{RCODE[res.status]?.name ?? res.status}</span>
 										{#if res.ad}<span class="badge badge-success badge-soft badge-sm dnssec" title="리졸버가 DNSSEC 서명을 검증했습니다">🔒 DNSSEC</span>{/if}
@@ -294,7 +297,7 @@
 										<table class="table table-xs">
 											<tbody>
 												{#each a.own as rr, i (i)}
-													{@const host = hostOf(rr)}
+													{const host = $derived(hostOf(rr))}
 													<tr>
 														<td class="rr-data font-mono text-sm break-all">
 															{#if host && rr.type !== 'PTR'}
@@ -327,7 +330,7 @@
 {/if}
 
 {#if tab === 'email' && report}
-	{@const r = report}
+	{const r = $derived(report)}
 	<div class="grid gap-3 lg:grid-cols-2" id="email-report">
 		<section class="panel mb-0" data-check="mx">
 			<div class="card-body gap-2 p-4">

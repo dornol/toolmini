@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
-	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { saveFile } from '#lib/download.js';
@@ -31,17 +31,7 @@
 		['fromjson', 'JSON → XML']
 	];
 	let tab = $state<Tab>('format');
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t === 'format') u.searchParams.delete('tab');
-		else u.searchParams.set('tab', t);
-		history.replaceState(history.state, '', u);
-	}
-	onMount(() => {
-		const t = new URLSearchParams(location.search).get('tab');
-		if (TABS.some(([k]) => k === t)) tab = t as Tab;
-	});
+	urlTab(['format', 'json', 'xpath', 'fromjson'], () => tab, (t) => (tab = t));
 
 	let input = $state(SAMPLE);
 	let indent = $state<'2' | '4' | 'tab'>('2');
@@ -93,11 +83,8 @@
 		const t = h.text.trim();
 		if (/^[{[]/.test(t)) {
 			jsonIn = h.text;
-			setTab('fromjson');
-		} else {
-			input = h.text;
-			if (h.target === 'json' || h.target === 'xpath') setTab(h.target);
-		}
+			tab = 'fromjson';
+		} else input = h.text;
 	});
 </script>
 
@@ -108,7 +95,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
-		<button role="tab" id="tab-{k}" class="tab" class:tab-active={tab === k} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
+		<button role="tab" id="tab-{k}" class={['tab', { 'tab-active': tab === k }]} aria-selected={tab === k} onclick={() => (tab = k)}>{label}</button>
 	{/each}
 </div>
 <section class="panel rounded-tl-none" aria-labelledby="tab-{tab}">

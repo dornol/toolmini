@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { untrack } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -10,6 +11,8 @@
 	type BinFmt = 'hex' | 'base64';
 
 	let tab = $state<'raw' | 'openssl'>('raw');
+
+	urlTab(['raw', 'openssl'], () => tab, (t) => (tab = t));
 	let dir = $state<'enc' | 'dec'>('enc');
 
 	const rand = (n: number) => crypto.getRandomValues(new Uint8Array(n));
@@ -190,7 +193,7 @@
 </script>
 
 {#snippet plainView(b: Uint8Array)}
-	{@const text = decodeText(b, 'utf-8')}
+	{const text = $derived(decodeText(b, 'utf-8'))}
 	<fieldset class="fieldset">
 		<legend class="fieldset-legend flex w-full items-center gap-2">
 			<span class="flex-1">평문 {text === null ? '(UTF-8이 아니어서 hex로 표시)' : ''}</span>
@@ -205,8 +208,8 @@
 
 <div class="flex flex-wrap items-end gap-4">
 	<div role="tablist" class="tabs tabs-lift">
-		<button role="tab" aria-selected={tab === 'raw'} class="tab" class:tab-active={tab === 'raw'} onclick={() => (tab = 'raw')}>키 직접 지정</button>
-		<button role="tab" aria-selected={tab === 'openssl'} class="tab" class:tab-active={tab === 'openssl'} onclick={() => (tab = 'openssl')}>비밀번호 (OpenSSL 호환)</button>
+		<button role="tab" aria-selected={tab === 'raw'} class={['tab', { 'tab-active': tab === 'raw' }]} onclick={() => (tab = 'raw')}>키 직접 지정</button>
+		<button role="tab" aria-selected={tab === 'openssl'} class={['tab', { 'tab-active': tab === 'openssl' }]} onclick={() => (tab = 'openssl')}>비밀번호 (OpenSSL 호환)</button>
 	</div>
 	<span class="flex-1"></span>
 	<div class="join mb-1">

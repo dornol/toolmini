@@ -69,7 +69,7 @@ t('HS256·384·512: Node HMAC 과 같음, 짧은 시크릿 경고', () => {
 	assert.deepEqual(J.secretKey('00ff', 'hex').k, new Uint8Array([0, 255]));
 });
 
-t('키 형식: PKCS#8·PKCS#1·SEC1·SPKI·JWK·JWKS 가 같은 키, 공개 키 PEM·JWK 내보내기가 Node 와 같음', () => {
+t('키 형식: PKCS#8·PKCS#1·SEC1·SPKI·JWK·JWKS 가 같은 키, 공개 키 PEM·JWK 내보내기가 Node 와 같음', async () => {
 	const kp = RSA[2048];
 	const a = J.parseKey(pem(kp.privateKey, 'pkcs8')).key;
 	const b = J.parseKey(pem(kp.privateKey, 'pkcs1')).key;
@@ -92,7 +92,10 @@ t('키 형식: PKCS#8·PKCS#1·SEC1·SPKI·JWK·JWKS 가 같은 키, 공개 키 
 	assert.equal(J.parseKey(jwks, 'b').key.crv, 'Ed25519');
 	assert.throws(() => J.parseKey(jwks), /키가 2개 있습니다/);
 	assert.throws(() => J.parseKey(pem(RSA[2048].privateKey, 'pkcs8', 'pem').replace('PRIVATE KEY', 'X').replace('PRIVATE KEY', 'X')), /지원하지 않는 PEM 종류/);
-	assert.throws(() => J.parseKey(kp.privateKey.export({ type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase: 'x' })), /암호화된 개인 키/);
+	// 암호 걸린 PKCS#8 (Node 가 만든 것): 비밀번호 없이는 그렇다고 알리고, 비밀번호로 풀면 같은 키 (openssl 이 만든 20가지는 jwt-enc.test.mjs)
+	const encPem = kp.privateKey.export({ type: 'pkcs8', format: 'pem', cipher: 'aes-256-cbc', passphrase: 'x' });
+	assert.throws(() => J.parseKey(encPem), /키 비밀번호를 넣으세요/);
+	assert.deepEqual(J.parseKey(await J.decryptPrivatePem(encPem, 'x')).key, J.parseKey(kp.privateKey.export({ type: 'pkcs8', format: 'pem' })).key);
 });
 
 t('토큰: encode → Node 로 확인, 잘못 만든 토큰(DER ES 서명·alg none·자른 RSA 서명)', () => {

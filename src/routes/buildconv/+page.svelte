@@ -84,7 +84,7 @@
 					<div class="mb-2 flex flex-wrap items-center gap-2">
 						<div role="tablist" class="tabs tabs-box tabs-sm" aria-label="파일">
 							{#each r.files as f, i (f.name)}
-								<button role="tab" class="tab" class:tab-active={fileIdx === i} aria-selected={fileIdx === i} onclick={() => (fileIdx = i)}>{f.name}</button>
+								<button role="tab" class={['tab', { 'tab-active': fileIdx === i }]} aria-selected={fileIdx === i} onclick={() => (fileIdx = i)}>{f.name}</button>
 							{/each}
 						</div>
 						<div class="ml-auto flex gap-2">

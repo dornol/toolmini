@@ -10,6 +10,22 @@ T=$(mktemp -d)
 trap 'rm -rf "$T" 2>/dev/null || :' EXIT
 (cd "$ROOT" && npx vite build >/dev/null 2>&1)
 cp "$HERE/page.mjs" "$T/"
+# /jwt 헤더 점검: 자기 공개 키를 jwk 헤더에 넣고 그 키로 서명한 토큰 (tests/fixtures/jwtkeys/p256.pem 으로 만든 것)
+cp "$HERE/self-jwk.txt" "$HERE/detached.txt" "$T/"
+# /jwt 의 암호 걸린 개인 키 (OpenSSL 3 이 scrypt 로 암호화한 P-256 키, 비밀번호 test-pass-1)
+cp "$HERE/../jwtkeys/p256-scrypt.pem" "$T/"
+cp "$HERE/../jwtkeys/p256.crt" "$T/"
+cp "$HERE/../jwtkeys/p256.pem" "$HERE/../jwtkeys/rsa.pem" "$T/"
+cp "$HERE/../keystore/leaf.key" "$HERE/../keystore/leaf.csr" "$HERE/../keystore/int.crt" "$T/"
+cp "$HERE/../jwtkeys/ed25519-default.pem" "$T/"
+cp "$HERE/../sshenc/ed25519-chacha20-poly1305.key" "$HERE/../sshenc/ed25519-chacha20-poly1305.pub" "$HERE/../sshenc/rsa-aes256-ctr.pub" "$T/"
+cp "$HERE/../ppk/default.ppk" "$HERE/../ppk/ed25519-v3-plain.ppk" "$T/"
+# /x509 의 openssl -text 출력 읽기 (PEM 없이 -noout 으로 찍은 것, OpenSSL 1.1 의 「C = KR」 꼴)
+cp "$HERE/../x509text/openssl11/ec-leaf.txt" "$T/x509text-ec-leaf.txt"
+# /keystore 의 keytool 출력 읽기: JDK 21 한국어 -list -v, 첫 인증서에서 멈춘 JDK 25 한국어
+cp "$HERE/../keytooltext/21-ko-j21-jks.v.txt" "$HERE/../keytooltext/25-ko-j25-jks.v.txt" "$T/"
+# /docker JVM 메모리 탭의 -XshowSettings 붙여 넣기: 1 GiB·1 CPU 컨테이너의 JDK 17 출력 (Serial GC)
+cp "$HERE/../showsettings/17-mem1g-cpu1.all.txt" "$T/showsettings-17-mem1g-cpu1.txt"
 docker run --rm --ipc=host -v "$T":/w -v "$ROOT/build":/site:ro -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json
   npm i -s --no-audit --no-fund playwright@1.66.1 >/dev/null 2>&1

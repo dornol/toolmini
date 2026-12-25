@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -6,6 +7,8 @@
 	import { textDiff, unifiedPatch, patchSides, jsonDiff, parseJson, canonical, type JsonChange } from '#lib/diff.js';
 
 	let tab = $state<'text' | 'json'>('text');
+
+	urlTab(['text', 'json'], () => tab, (t) => (tab = t));
 
 	// ── 텍스트 ──
 	let left = $state(`server:
@@ -115,8 +118,8 @@ features:
 
 <div class="mb-0 flex items-end">
 	<div role="tablist" class="tabs tabs-lift">
-		<button role="tab" aria-selected={tab === 'text'} class="tab" class:tab-active={tab === 'text'} onclick={() => (tab = 'text')}>텍스트</button>
-		<button role="tab" aria-selected={tab === 'json'} class="tab" class:tab-active={tab === 'json'} onclick={() => (tab = 'json')}>JSON</button>
+		<button role="tab" aria-selected={tab === 'text'} class={['tab', { 'tab-active': tab === 'text' }]} onclick={() => (tab = 'text')}>텍스트</button>
+		<button role="tab" aria-selected={tab === 'json'} class={['tab', { 'tab-active': tab === 'json' }]} onclick={() => (tab = 'json')}>JSON</button>
 	</div>
 </div>
 
@@ -141,12 +144,12 @@ features:
 			</div>
 			<div class="flex flex-wrap items-center gap-4">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" aria-selected={mode === 'split'} class="tab" class:tab-active={mode === 'split'} onclick={() => (mode = 'split')}>나란히</button>
-					<button role="tab" aria-selected={mode === 'unified'} class="tab" class:tab-active={mode === 'unified'} onclick={() => (mode = 'unified')}>통합</button>
+					<button role="tab" aria-selected={mode === 'split'} class={['tab', { 'tab-active': mode === 'split' }]} onclick={() => (mode = 'split')}>나란히</button>
+					<button role="tab" aria-selected={mode === 'unified'} class={['tab', { 'tab-active': mode === 'unified' }]} onclick={() => (mode = 'unified')}>통합</button>
 				</div>
 				<div role="tablist" class="tabs tabs-box tabs-sm" title="바뀐 줄 안에서 강조할 단위">
-					<button role="tab" aria-selected={inline === 'word'} class="tab" class:tab-active={inline === 'word'} onclick={() => (inline = 'word')}>단어</button>
-					<button role="tab" aria-selected={inline === 'char'} class="tab" class:tab-active={inline === 'char'} onclick={() => (inline = 'char')}>글자</button>
+					<button role="tab" aria-selected={inline === 'word'} class={['tab', { 'tab-active': inline === 'word' }]} onclick={() => (inline = 'word')}>단어</button>
+					<button role="tab" aria-selected={inline === 'char'} class={['tab', { 'tab-active': inline === 'char' }]} onclick={() => (inline = 'char')}>글자</button>
 				</div>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreWhitespace} /> 공백 무시</label>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreCase} /> 대소문자 무시</label>
@@ -187,8 +190,8 @@ features:
 			</div>
 			<div class="flex flex-wrap items-center gap-4">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" aria-selected={jView === 'changes'} class="tab" class:tab-active={jView === 'changes'} onclick={() => (jView = 'changes')}>변경 목록</button>
-					<button role="tab" aria-selected={jView === 'text'} class="tab" class:tab-active={jView === 'text'} onclick={() => (jView = 'text')}>정규화 텍스트 비교</button>
+					<button role="tab" aria-selected={jView === 'changes'} class={['tab', { 'tab-active': jView === 'changes' }]} onclick={() => (jView = 'changes')}>변경 목록</button>
+					<button role="tab" aria-selected={jView === 'text'} class={['tab', { 'tab-active': jView === 'text' }]} onclick={() => (jView = 'text')}>정규화 텍스트 비교</button>
 				</div>
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm" bind:checked={ignoreArrayOrder} /> 배열 순서 무시</label>
 				<span class="flex-1"></span>

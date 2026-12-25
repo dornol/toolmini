@@ -1,0 +1,24 @@
+From 7d361a94418decdf9542d8dcc3b253b4e5042760 Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change dash-plus-lines
+
+---
+ dash-plus-lines | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/dash-plus-lines b/dash-plus-lines
+index 1c771dc..3333547 100644
+--- a/dash-plus-lines
++++ b/dash-plus-lines
+@@ -1,5 +1,5 @@
+ -a
+-+b
+++B
+  c
+ --- x
+-+++ y
+++++ z
+-- 
+2.47.3
+

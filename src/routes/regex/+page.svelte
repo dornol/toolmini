@@ -203,9 +203,9 @@ https://example.com/docs?id=42`);
 <section class="panel">
 	<div class="card-body">
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" aria-selected={view === 'matches'} class="tab" class:tab-active={view === 'matches'} onclick={() => (view = 'matches')}>매치 · 그룹</button>
-			<button role="tab" aria-selected={view === 'replace'} class="tab" class:tab-active={view === 'replace'} onclick={() => (view = 'replace')}>치환</button>
-			<button role="tab" aria-selected={view === 'split'} class="tab" class:tab-active={view === 'split'} onclick={() => (view = 'split')}>split</button>
+			<button role="tab" aria-selected={view === 'matches'} class={['tab', { 'tab-active': view === 'matches' }]} onclick={() => (view = 'matches')}>매치 · 그룹</button>
+			<button role="tab" aria-selected={view === 'replace'} class={['tab', { 'tab-active': view === 'replace' }]} onclick={() => (view = 'replace')}>치환</button>
+			<button role="tab" aria-selected={view === 'split'} class={['tab', { 'tab-active': view === 'split' }]} onclick={() => (view = 'split')}>split</button>
 		</div>
 
 		{#if view === 'matches'}

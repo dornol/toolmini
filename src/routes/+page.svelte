@@ -161,7 +161,7 @@
 			{#if cands.length}
 				<ul class="grid gap-2 md:grid-cols-2" aria-label="추천 도구">
 					{#each cands as c, i (`${c.mode ?? 'text'}:${c.slug}#${c.target ?? ''}`)}
-						{@const t = bySlug(c.slug)}
+						{const t = $derived(bySlug(c.slug))}
 						{#if t}
 							<li>
 								<button class="rounded-box border-base-300 hover:border-primary/60 flex w-full items-start gap-3 border p-3 text-left transition-colors {i === 0 ? 'border-primary/50 bg-primary/5' : ''}" data-cand="{c.mode === 'file' ? 'file' : 'text'}:{c.slug}#{c.target ?? ''}" onclick={() => open(c)}>

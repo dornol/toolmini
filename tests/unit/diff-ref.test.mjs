@@ -4,7 +4,8 @@ import { it } from 'vitest';
 // 무시 옵션은 diff -b·-i 의 같다/다르다 판정과 같고, 실제 git diff(-U99999·여러 파일)를 patchSides 가 제대로 읽는다
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { textDiff, patchSides } from '../../src/lib/diff.ts';
+import { textDiff, patchSides, stripPatchSignature } from '../../src/lib/diff.ts';
+import { parsePatch } from 'diff';
 import { CASES } from '../fixtures/diff/gen.mjs';
 
 const REF = new URL('../fixtures/diff/ref/', import.meta.url);
@@ -62,6 +63,47 @@ it('git diff -U99999 를 patchSides 로 읽으면 옛·새 글 전체가 나온�
 		if (r.left !== want(a) || r.right !== want(b) || r.files !== 1 || r.hunks !== 1) diffs.push(id);
 	}
 	assert.deepEqual(diffs, []);
+});
+
+it('git format-patch 출력(메일 머리말·diffstat·끝의 "-- " 서명)도 git diff 와 똑같이 읽는다: diff 9 의 parsePatch 는 서명을 hunk 줄로 세다 오류를 냈다', () => {
+	const bad = [];
+	let n = 0;
+	for (const [id, a, b] of CASES) {
+		const f = new URL(`formatpatch/${id}.patch`, REF);
+		if (!fs.existsSync(f)) continue; // 같은 글이면 커밋할 게 없다
+		n++;
+		const text = fs.readFileSync(f, 'utf8');
+		assert.match(text, /\n-- \n\d+\.\d+/, id);
+		const strip = (s) => s.replace(/\r?\n$/, '');
+		const want = (s) => strip(s.replace(/\r\n?/g, '\n'));
+		try {
+			const r = patchSides(text);
+			if (r.left !== want(a) || r.right !== want(b) || r.files !== 1 || r.hunks !== 1) bad.push(id);
+		} catch (e) {
+			bad.push(`${id}: ${e.message}`);
+		}
+	}
+	assert.ok(n >= 40, `${n}`);
+	assert.deepEqual(bad, []);
+	// 서명만 빼면 diff 9 도 읽는다 = 고친 것이 이 한 가지다
+	const one = fs.readFileSync(new URL('formatpatch/near.patch', REF), 'utf8');
+	assert.throws(() => parsePatch(one), /more lines than expected/);
+	assert.doesNotThrow(() => parsePatch(stripPatchSignature(one)));
+});
+
+it('format-patch 두 개를 이어 붙인 것(가운데에도 서명)과, 내용이 "- " 인 줄을 지워 "-- " 가 생긴 패치 (진짜 줄은 남기고 서명만 뺀다)', () => {
+	const two = patchSides(fs.readFileSync(new URL('formatpatch/two-commits.patch', REF), 'utf8'));
+	// 첫 커밋: 위 multi.diff 와 같은 4파일 (바이너리는 hunk 가 없어 빠짐), 둘째: a.txt 에 한 줄
+	assert.equal(two.files, 5);
+	assert.match(two.right, /=== a\.txt\nkeep\nnew line\nkeep2\nlast$/);
+	const dl = fs.readFileSync(new URL('formatpatch/dash-line.patch', REF), 'utf8');
+	assert.match(dl, /\n-- \ndiff --git/); // 첫 파일: 지운 "- " 줄 바로 뒤가 다음 파일
+	assert.match(dl, /\n-- \n-- \n\d+\.\d+/); // 둘째 파일: 지운 "- " 줄 뒤가 진짜 서명
+	const r = patchSides(dl);
+	assert.equal(r.left, '=== a.md\ntitle\n- \n=== b.md\nlist\nitem\n- ');
+	assert.equal(r.right, '=== a.md\ntitle\n=== b.md\nlist\nitem');
+	// 서명 빼기는 그 두 "-- " 줄을 남긴다
+	assert.equal((stripPatchSignature(dl).match(/^-- $/gm) ?? []).length, 2);
 });
 
 it('여러 파일·이름 바꿈·새 파일·지운 파일·바이너리가 섞인 git diff (hunk 없는 바이너리는 뺌)', () => {

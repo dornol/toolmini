@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -51,6 +52,7 @@
 
 	type Tab = 'one' | 'file';
 	let tab = $state<Tab>('one');
+	urlTab(['one', 'file'], () => tab, (t) => (tab = t));
 
 	// ── 값 하나 (반복 수가 크면 수백 ms 걸리므로 입력이 멈춘 뒤 계산) ──
 	type Result = { value?: string | null; error?: string; busy?: boolean };
@@ -215,8 +217,8 @@
 	<div class="card-body gap-3">
 		<h2 id="work-h" class="sr-only">암호화 · 복호화</h2>
 		<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-			<button role="tab" aria-selected={tab === 'one'} class="tab" class:tab-active={tab === 'one'} onclick={() => (tab = 'one')}>값 하나</button>
-			<button role="tab" aria-selected={tab === 'file'} class="tab" class:tab-active={tab === 'file'} onclick={() => (tab = 'file')}>설정 파일 한꺼번에</button>
+			<button role="tab" aria-selected={tab === 'one'} class={['tab', { 'tab-active': tab === 'one' }]} onclick={() => (tab = 'one')}>값 하나</button>
+			<button role="tab" aria-selected={tab === 'file'} class={['tab', { 'tab-active': tab === 'file' }]} onclick={() => (tab = 'file')}>설정 파일 한꺼번에</button>
 		</div>
 
 		{#if !password}<p role="status" class="text-warning text-sm">위에서 비밀번호를 넣으세요.</p>{/if}

@@ -1,0 +1,21 @@
+From 18bd77e67dc08e717104c261f02ae1016bf9312d Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change backslash-line
+
+---
+ backslash-line | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/backslash-line b/backslash-line
+index dcb5be8..3521240 100644
+--- a/backslash-line
++++ b/backslash-line
+@@ -1,3 +1,3 @@
+ a
+-\ not a marker
++\ changed
+ b
+-- 
+2.47.3
+

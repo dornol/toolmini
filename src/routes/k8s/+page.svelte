@@ -115,7 +115,7 @@
 						<thead><tr><th>파드</th><th>READY</th><th>STATUS</th><th class="text-right">재시작</th><th>뜻</th></tr></thead>
 						<tbody>
 							{#each a.listFindings as x (x.row.n)}
-								{@const has = a.pods.some((p) => p.pod.name === x.row.name)}
+								{const has = $derived(a.pods.some((p) => p.pod.name === x.row.name))}
 								<tr>
 									<td class="font-mono">{#if has}<button class="link link-hover" onclick={() => goPod(x.row.name)}>{x.row.name}</button>{:else}{x.row.name}{/if}</td>
 									<td class="tabular-nums">{x.row.ready}</td>
@@ -135,7 +135,7 @@
 	{/if}
 
 	{#each a.pods as r (r.pod.n)}
-		{@const p = r.pod}
+		{const p = $derived(r.pod)}
 		<section class="panel" id="pod-{p.name}" aria-labelledby="ph-{p.n}">
 			<div class="card-body gap-3">
 				<div class="flex flex-wrap items-baseline gap-2">

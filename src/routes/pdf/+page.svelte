@@ -342,7 +342,7 @@
 			</div>
 			<ol class="grid grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))] gap-3" id="pdf-pages">
 				{#each items as it, i (it.uid)}
-					{@const t = thumbs[`${it.src}:${it.index}`]}
+					{const t = $derived(thumbs[`${it.src}:${it.index}`])}
 					<li
 						class="rounded-box bg-base-100 relative flex flex-col items-center gap-1 border-2 p-2 text-xs transition
 							{sel(it.uid) ? 'border-primary bg-primary/5' : 'border-base-300'} {overUid === it.uid && dragUid !== it.uid ? 'ring-primary ring-2' : ''} {dragUid === it.uid ? 'opacity-40' : ''}"
@@ -400,8 +400,8 @@
 			<div class="border-base-300 rounded-box flex flex-wrap items-center gap-2 border p-3 text-sm">
 				<span class="font-medium">나눠 받기</span>
 				<div role="radiogroup" class="join" aria-label="나누는 방법">
-					<button role="radio" aria-checked={splitMode === 'ranges'} class="btn btn-xs join-item" class:btn-active={splitMode === 'ranges'} onclick={() => (splitMode = 'ranges')}>범위로</button>
-					<button role="radio" aria-checked={splitMode === 'every'} class="btn btn-xs join-item" class:btn-active={splitMode === 'every'} onclick={() => (splitMode = 'every')}>몇 쪽씩</button>
+					<button role="radio" aria-checked={splitMode === 'ranges'} class={['btn btn-xs join-item', { 'btn-active': splitMode === 'ranges' }]} onclick={() => (splitMode = 'ranges')}>범위로</button>
+					<button role="radio" aria-checked={splitMode === 'every'} class={['btn btn-xs join-item', { 'btn-active': splitMode === 'every' }]} onclick={() => (splitMode = 'every')}>몇 쪽씩</button>
 				</div>
 				{#if splitMode === 'ranges'}
 					<input class="input input-sm w-64 font-mono" bind:value={rangeText} placeholder="1-3, 5, 8-끝" aria-label="쪽 범위" />

@@ -74,10 +74,13 @@
 	}
 
 	/** 화면 가까이 온 쪽만 그린다 */
-	function lazy(node: HTMLElement, n: number) {
-		const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && want(n), { rootMargin: '600px 0px' });
-		io.observe(node);
-		return { destroy: () => io.disconnect() };
+	/** 화면 가까이 오면 그 쪽을 그린다 (attachment) */
+	function lazy(n: number) {
+		return (node: HTMLElement) => {
+			const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && want(n), { rootMargin: '600px 0px' });
+			io.observe(node);
+			return () => io.disconnect();
+		};
 	}
 
 	// 파일이 바뀌면 다시 연다
@@ -132,8 +135,8 @@
 		<div class="flex flex-wrap items-center gap-2 text-sm">
 			<span class="text-base-content/70" aria-live="polite">{pages.length}쪽 · 여는 데 {Math.round(openMs)}ms</span>
 			<div class="join ml-auto">
-				<button class="btn btn-xs join-item" class:btn-active={fit} aria-pressed={fit} onclick={() => (fit = true)}>폭 맞춤</button>
-				<button class="btn btn-xs join-item" class:btn-active={!fit} aria-pressed={!fit} onclick={() => (fit = false)}>실제 크기</button>
+				<button class={['btn btn-xs join-item', { 'btn-active': fit }]} aria-pressed={fit} onclick={() => (fit = true)}>폭 맞춤</button>
+				<button class={['btn btn-xs join-item', { 'btn-active': !fit }]} aria-pressed={!fit} onclick={() => (fit = false)}>실제 크기</button>
 			</div>
 			{#if !restricted}
 				<button class="btn btn-xs" onclick={printAll}>인쇄 · PDF로 저장</button>
@@ -145,14 +148,14 @@
 		{#if hasEq}
 			<p class="text-base-content/70 text-xs">수식은 한컴 수식 글꼴(HyhwpEQ)이 설치된 컴퓨터에서만 제대로 보입니다. 없으면 네모로 보일 수 있습니다.</p>
 		{/if}
-		<div id="hwp-pages" class="bg-base-300 rounded-box flex flex-col items-center gap-4 overflow-x-auto p-4" class:select-none={restricted} oncopy={(e) => restricted && e.preventDefault()}>
+		<div id="hwp-pages" class={['bg-base-300 rounded-box flex flex-col items-center gap-4 overflow-x-auto p-4', { 'select-none': restricted }]} oncopy={(e) => restricted && e.preventDefault()}>
 			{#each pages as pg, i (i)}
 				<div
 					class="hwp-page bg-white shadow"
 					style:width={fit ? '100%' : `${pg.width}px`}
 					style:max-width={fit ? `${pg.width}px` : 'none'}
 					style:aspect-ratio="{pg.width} / {pg.height}"
-					use:lazy={i}
+					{@attach lazy(i)}
 					role="group"
 					aria-label="{i + 1}쪽"
 				>

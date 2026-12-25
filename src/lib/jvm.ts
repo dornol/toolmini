@@ -159,7 +159,8 @@ export function paketo(i: PaketoInput): PaketoResult {
 // ── JVM 기본 동작 (HotSpot ergonomics) ──
 
 export type Ergo = {
-	jdk: 17 | 21 | 25;
+	/** 8·11 은 jvmmem.ts(옵션 점검의 컨테이너 힙)가 쓴다: 8 은 서버급이면 Parallel */
+	jdk: 8 | 11 | 17 | 21 | 25;
 	/** 컨테이너 메모리 제한 (null = 제한 없음: 호스트 메모리) */
 	mem: number | null;
 	host: number; // 제한이 없거나 제한이 더 클 때 쓰는 호스트(노드) 메모리
@@ -169,6 +170,8 @@ export type Ergo = {
 	minRamPct?: number | null;
 	initialRamPct?: number | null;
 	gc?: 'auto' | 'G1' | 'Serial' | 'Parallel' | 'Z';
+	/** -XX:MaxRAM: 힙 크기를 셀 때만 메모리를 이만큼으로 본다 (서버급 판단은 실제 메모리) */
+	maxRam?: number | null;
 };
 export type ErgoResult = {
 	phys: number;
@@ -176,6 +179,8 @@ export type ErgoResult = {
 	gc: 'G1' | 'Serial' | 'Parallel' | 'Z';
 	gcReason: string;
 	maxHeap: number;
+	/** 최대 힙이 어디서 왔나: 메모리 × MaxRAMPercentage · 작은 메모리의 MinRAMPercentage · 기본 최대 힙(126MB) · compressed oops 한계 */
+	maxFrom: 'MaxRAMPercentage' | 'MinRAMPercentage' | '기본 최대 힙' | 'compressed oops';
 	initialHeap: number;
 	compressedOops: boolean;
 	notes: string[];
@@ -204,18 +209,20 @@ export function ergonomics(e: Ergo): ErgoResult {
 		gc = e.gc;
 		gcReason = '직접 지정';
 	} else if (server) {
-		gc = 'G1';
-		gcReason = 'CPU 2개 이상, 메모리 1792 MiB 이상이라 G1';
+		gc = e.jdk === 8 ? 'Parallel' : 'G1';
+		gcReason = `CPU 2개 이상, 메모리 1792 MiB 이상이라 ${gc}`;
 	} else {
 		gc = 'Serial';
 		gcReason = cpuCount < 2 ? 'CPU 가 1개라 Serial GC (멈춤이 길 수 있음)' : '메모리가 1792 MiB 미만이라 Serial GC (멈춤이 길 수 있음)';
 	}
 	const maxPct = e.maxRamPct ?? 25;
 	const minPct = e.minRamPct ?? 50;
-	let reasonableMax = Math.floor((phys * maxPct) / 100);
-	const reasonableMin = Math.floor((phys * minPct) / 100);
-	if (reasonableMin < DEFAULT_MAX_HEAP) reasonableMax = reasonableMin; // 메모리가 작으면 MinRAMPercentage
-	else reasonableMax = Math.max(reasonableMax, DEFAULT_MAX_HEAP);
+	const sizing = e.maxRam != null ? Math.min(phys, e.maxRam) : phys;
+	let reasonableMax = Math.floor((sizing * maxPct) / 100);
+	const reasonableMin = Math.floor((sizing * minPct) / 100);
+	let maxFrom: ErgoResult['maxFrom'];
+	if (reasonableMin < DEFAULT_MAX_HEAP) [reasonableMax, maxFrom] = [reasonableMin, 'MinRAMPercentage']; // 메모리가 작으면 MinRAMPercentage
+	else [reasonableMax, maxFrom] = reasonableMax >= DEFAULT_MAX_HEAP ? [reasonableMax, 'MaxRAMPercentage'] : [DEFAULT_MAX_HEAP, '기본 최대 힙'];
 	let compressedOops = gc !== 'Z'; // ZGC 는 compressed oops 를 쓰지 않는다
 	const coop = maxCoopHeap(gc);
 	if (reasonableMax > coop) {
@@ -225,6 +232,7 @@ export function ergonomics(e: Ergo): ErgoResult {
 			compressedOops = false;
 		} else {
 			reasonableMax = coop;
+			maxFrom = 'compressed oops';
 			notes.push(`기본 비율(25%)이면 compressed oops 를 지키려고 힙을 ${fmtMem(coop)} 로 줄입니다`);
 		}
 	}
@@ -238,10 +246,10 @@ export function ergonomics(e: Ergo): ErgoResult {
 	}
 	const maxHeap = alignUp(reasonableMax, align);
 	const initPct = e.initialRamPct ?? 100 / 64;
-	let initialHeap = Math.max(8 * Mi, alignUp(Math.floor((phys * initPct) / 100), 2 * Mi));
+	let initialHeap = Math.max(8 * Mi, alignUp(Math.floor((sizing * initPct) / 100), 2 * Mi));
 	initialHeap = Math.min(initialHeap, maxHeap);
 	if (cpuCount === 1 && gc === 'Serial' && (e.gc ?? 'auto') === 'auto') notes.push('CPU 1개면 GC 스레드·JIT 컴파일러 스레드도 1개라 처음 뜰 때 느립니다');
-	return { phys, cpuCount, gc, gcReason, maxHeap, initialHeap, compressedOops, notes };
+	return { phys, cpuCount, gc, gcReason, maxHeap, maxFrom, initialHeap, compressedOops, notes };
 }
 
 /** 이미지별 JVM 클래스 수 (eclipse-temurin JRE 의 jrt:/ 에서 센 값) */

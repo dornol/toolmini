@@ -1,0 +1,22 @@
+From 19511ac2be646faa66fa45009c342f2268f685ca Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change no-eol-both
+
+---
+ no-eol-both | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/no-eol-both b/no-eol-both
+index 0a207c0..817f660 100644
+--- a/no-eol-both
++++ b/no-eol-both
+@@ -1,2 +1,2 @@
+ a
+-b
+\ No newline at end of file
++c
+\ No newline at end of file
+-- 
+2.47.3
+

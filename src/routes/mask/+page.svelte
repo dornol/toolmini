@@ -117,8 +117,8 @@ at /home/minjun/app/lib/shop.jar`;
 		<div class="flex flex-wrap items-center gap-3">
 			<h2 id="opt-h" class="font-semibold">가릴 것</h2>
 			<div role="radiogroup" aria-label="바꾸는 방식" class="join">
-				<button role="radio" aria-checked={style === 'fake'} class="btn btn-xs join-item" class:btn-active={style === 'fake'} onclick={() => (style = 'fake')} title="user1@example.com, 192.0.2.1, 010-0000-0001 처럼 형식은 그대로">가짜 값</button>
-				<button role="radio" aria-checked={style === 'tag'} class="btn btn-xs join-item" class:btn-active={style === 'tag'} onclick={() => (style = 'tag')} title="[이메일1], [IP1] 처럼 이름표로">이름표</button>
+				<button role="radio" aria-checked={style === 'fake'} class={['btn btn-xs join-item', { 'btn-active': style === 'fake' }]} onclick={() => (style = 'fake')} title="user1@example.com, 192.0.2.1, 010-0000-0001 처럼 형식은 그대로">가짜 값</button>
+				<button role="radio" aria-checked={style === 'tag'} class={['btn btn-xs join-item', { 'btn-active': style === 'tag' }]} onclick={() => (style = 'tag')} title="[이메일1], [IP1] 처럼 이름표로">이름표</button>
 			</div>
 			<button class="btn btn-xs btn-ghost ml-auto" onclick={() => (kinds = defaultKinds())}>기본값</button>
 		</div>

@@ -144,7 +144,8 @@
 	}
 
 	/** 화면에 들어온 카드의 버전 정보만 불러온다 */
-	function whenVisible(node: HTMLElement, product: string) {
+	/** 화면에 들어오면 한 번 버전 정보를 부른다 (attachment) */
+	const whenVisible = (product: string) => (node: HTMLElement) => {
 		const io = new IntersectionObserver(
 			(entries) => {
 				if (entries.some((e) => e.isIntersecting)) {
@@ -155,9 +156,8 @@
 			{ rootMargin: '200px' }
 		);
 		io.observe(node);
-		return { destroy: () => io.disconnect() };
-	}
-
+		return () => io.disconnect();
+	};
 </script>
 
 <h1 class="page-title">개발 링크 모음</h1>
@@ -194,8 +194,8 @@
 </div>
 
 {#snippet versions(product: string)}
-	{@const st = eol[product]}
-	<div class="border-base-300 mt-3 border-t pt-3 text-sm" use:whenVisible={product}>
+	{const st = $derived(eol[product])}
+	<div class="border-base-300 mt-3 border-t pt-3 text-sm" {@attach whenVisible(product)}>
 		{#if !st}
 			<!-- 화면에 들어온 카드만 불러온다: 아직 시작하지 않은 것은 도는 표시 없이 -->
 			<p class="text-base-content/70">버전 정보는 화면에 들어오면 불러옵니다</p>
@@ -207,7 +207,7 @@
 				<button class="btn btn-xs" onclick={() => loadEol(product, true)}>다시 시도</button>
 			</p>
 		{:else}
-			{@const s = L.summarize(st.info)}
+			{const s = $derived(L.summarize(st.info))}
 			{#if s.pick}
 				<p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 					<span class="badge badge-sm {s.pick.lts ? 'badge-primary badge-soft' : 'badge-ghost'}">{s.pick.lts ? 'LTS' : '지원 중'}</span>
@@ -257,7 +257,7 @@
 {/snippet}
 
 {#snippet card(item: LinkItem)}
-	{@const isHidden = !item.custom && hidden.includes(item.id)}
+	{const isHidden = $derived(!item.custom && hidden.includes(item.id))}
 	<article class="card card-border bg-base-100 {isHidden ? 'opacity-60' : ''}">
 		<div class="card-body gap-1 p-4">
 			<div class="flex items-start gap-2">

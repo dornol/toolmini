@@ -99,7 +99,7 @@
 		{#if results.length}
 			<ul bind:this={list} id="palette-list" role="listbox" aria-label="도구와 링크" class="flex-1 overflow-y-auto p-2">
 				{#each results as e, i (e.id)}
-					{@const isRecent = e.kind === 'tool' && !q.trim() && recent.includes(e.t.slug)}
+					{const isRecent = $derived(e.kind === 'tool' && !q.trim() && recent.includes(e.t.slug))}
 					{#if i === firstLink}
 						<li role="presentation" class="text-base-content/70 px-3 pt-3 pb-1 text-xs font-semibold">링크 (새 탭에서 열림)</li>
 					{/if}

@@ -126,7 +126,7 @@
 {#if text.trim() && !a}
 	<div role="alert" class="alert alert-warning alert-soft mb-4 text-sm">curl -v 출력으로 보이지 않습니다. (명령만 붙여 넣었다면 "명령 변환" 탭으로)</div>
 {:else if a}
-	{@const hl = headline(a)}
+	{const hl = $derived(headline(a))}
 	{#if runs.length > 1}
 		<div class="mb-3 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="실행 선택">
 			<span class="text-base-content/70">실행 {runs.length}번이 들어 있습니다:</span>
@@ -152,9 +152,9 @@
 
 			<ol class="flex flex-col" aria-label="요청 흐름">
 				{#each a.exchanges as e, i (e.idx)}
-					{@const cl = connLabel(e.conn)}
-					{@const tls = e.conn?.tls}
-					{@const n = a.exchanges[i + 1]}
+					{const cl = $derived(connLabel(e.conn))}
+					{const tls = $derived(e.conn?.tls)}
+					{const n = $derived(a.exchanges[i + 1])}
 					<li>
 						<div class="rounded-box border-base-300 border border-l-4 {exColor(e.idx)} p-3">
 							<div class="flex flex-wrap items-center gap-2">
@@ -207,7 +207,7 @@
 							</details>
 						</div>
 						{#if n}
-							{@const h = hop(e, n)}
+							{const h = $derived(hop(e, n))}
 							<div class="flex items-center gap-2 py-1 pl-4 text-xs">
 								<ArrowDown size={16} class="text-base-content/60 shrink-0" />
 								<span class="text-base-content/60">{e.status && e.status >= 300 && e.status < 400 ? `${e.status} 따라감` : '다음 요청'}</span>
@@ -217,7 +217,7 @@
 					</li>
 				{/each}
 				{#if a.curlError && (a.pending || !a.exchanges.length || !a.exchanges[a.exchanges.length - 1].status)}
-					{@const pc = connLabel(a.pending?.conn)}
+					{const pc = $derived(connLabel(a.pending?.conn))}
 					{#if a.exchanges.length}<div class="flex items-center gap-2 py-1 pl-4 text-xs"><ArrowDown size={16} class="text-base-content/60" /><span class="text-base-content/60">{a.pending ? '다음 요청' : ''}</span></div>{/if}
 					<li class="rounded-box border-error border border-l-4 border-l-error p-3">
 						<div class="flex flex-wrap items-center gap-2">

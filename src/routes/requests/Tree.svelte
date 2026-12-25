@@ -15,11 +15,11 @@
 <ul class="flex flex-col" role="group">
 	{#each items as it (it.id)}
 		{#if !match || match(it.id)}
-			{@const sel = ws.selected === it.id}
+			{const sel = $derived(ws.selected === it.id)}
 			<li role="treeitem" aria-selected={sel} aria-expanded={it.kind === 'folder' ? ws.open.includes(it.id) || !!match : undefined}>
 				<div class="rounded-field flex items-center gap-1 pr-1 {sel ? 'bg-primary/15' : 'hover:bg-base-200'}" style="padding-left: {depth * 0.75}rem">
 					{#if it.kind === 'folder'}
-						{@const open = ws.open.includes(it.id) || !!match}
+						{const open = $derived(ws.open.includes(it.id) || !!match)}
 						<button class="btn btn-ghost btn-xs btn-square" onclick={() => toggle(it.id)} aria-label={open ? '접기' : '펼치기'}>{#if open}<ChevronDown size={12} />{:else}<ChevronRight size={12} />{/if}</button>
 						<button class="flex min-w-0 flex-1 items-center gap-1 py-1 text-left text-sm" onclick={() => onselect(it.id)}>
 							{#if open}<FolderOpen size={14} class="text-base-content/60 shrink-0" />{:else}<Folder size={14} class="text-base-content/60 shrink-0" />{/if}

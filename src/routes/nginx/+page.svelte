@@ -1,28 +1,19 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as N from '#lib/nginx.js';
 	import Download from '@lucide/svelte/icons/download';
 	import { saveFile } from '#lib/download.js';
-	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import ConfReader from './ConfReader.svelte';
 
 	type Tab = 'make' | 'read';
 	let tab = $state<Tab>('make');
+	urlTab(['make', 'read'], () => tab, (t) => (tab = t));
 	let readText = $state('');
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t === 'make') u.searchParams.delete('tab');
-		else u.searchParams.set('tab', t);
-		history.replaceState(history.state, '', u);
-	}
-	onMount(() => {
-		if (new URLSearchParams(location.search).get('tab') === 'read') tab = 'read';
-	});
 	onHandoff('nginx', (h) => {
 		readText = h.text;
-		setTab('read');
+		tab = 'read';
 	});
 
 	let o = $state<N.NginxOptions>({ ...N.DEFAULTS, domains: [...N.DEFAULTS.domains], upstreams: [...N.DEFAULTS.upstreams] });
@@ -53,8 +44,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-border mb-4">
-	<button role="tab" id="tab-make" class="tab" class:tab-active={tab === 'make'} aria-selected={tab === 'make'} onclick={() => setTab('make')}>만들기</button>
-	<button role="tab" id="tab-read" class="tab" class:tab-active={tab === 'read'} aria-selected={tab === 'read'} onclick={() => setTab('read')}>설정 읽기 · 요청 따라가기</button>
+	<button role="tab" id="tab-make" class={['tab', { 'tab-active': tab === 'make' }]} aria-selected={tab === 'make'} onclick={() => (tab = 'make')}>만들기</button>
+	<button role="tab" id="tab-read" class={['tab', { 'tab-active': tab === 'read' }]} aria-selected={tab === 'read'} onclick={() => (tab = 'read')}>설정 읽기 · 요청 따라가기</button>
 </div>
 
 {#if tab === 'read'}
@@ -158,7 +149,7 @@
 					{#if conf}
 						<div class="ml-auto flex gap-2">
 							<CopyButton text={conf} />
-							<button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((readText = conf), setTab('read'))}>이 설정으로 요청 따라가기</button>
+							<button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((readText = conf), (tab = 'read'))}>이 설정으로 요청 따라가기</button>
 							<button class="btn btn-xs btn-ghost border-base-300" onclick={download}><Download size={14} /> 내려받기</button>
 						</div>
 					{/if}

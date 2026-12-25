@@ -150,7 +150,7 @@
 					<thead><tr><th>User-Agent</th><th>브라우저·도구</th><th>버전</th><th>OS</th><th>기기</th><th>종류</th></tr></thead>
 					<tbody>
 						{#each uaOnly as ua, i (i)}
-							{@const p = UA.parseUA(ua)}
+							{const p = $derived(UA.parseUA(ua))}
 							<tr>
 								<td class="max-w-md font-mono text-xs break-all">{ua}</td>
 								<td>{p.browser}{p.inApp ? ` (${p.inApp} 앱 안)` : ''}</td>
@@ -193,7 +193,7 @@
 			<div class="stats stats-vertical sm:stats-horizontal bg-base-200 w-full">
 				<div class="stat py-2"><div class="stat-title text-xs">요청</div><div class="stat-value text-2xl">{fmtN(a.count)}</div></div>
 				{#each [['2', '2xx', 'text-success'], ['3', '3xx', 'text-info'], ['4', '4xx', 'text-warning'], ['5', '5xx', 'text-error']] as [k, label, cls] (k)}
-					{@const c = a.statusClass[k as '2']}
+					{const c = $derived(a.statusClass[k as '2'])}
 					<div class="stat py-2"><div class="stat-title text-xs">{label}</div><div class="stat-value text-2xl {c ? cls : 'text-base-content/60'}">{fmtN(c)}</div><div class="stat-desc">{((c / a.count) * 100).toFixed(1)}%</div></div>
 				{/each}
 				{#if a.rt}
@@ -415,7 +415,7 @@
 						<thead><tr><th>User-Agent</th><th class="text-right">건수</th></tr></thead>
 						<tbody>
 							{#each a.uas as [ua, c] (ua)}
-								{@const p = UA.parseUA(ua)}
+								{const p = $derived(UA.parseUA(ua))}
 								<tr><td class="text-xs break-all"><span class="badge badge-xs badge-ghost mr-1">{p.browser}{p.major ? ' ' + p.major : ''}{p.kind === 'browser' && p.os !== 'Other' ? ' · ' + p.os : ''}</span><span class="font-mono">{ua}</span></td><td class="text-right tabular-nums">{fmtN(c)}</td></tr>
 							{:else}
 								<tr><td colspan="2" class="text-base-content/60">이 형식에는 User-Agent 가 없습니다.</td></tr>

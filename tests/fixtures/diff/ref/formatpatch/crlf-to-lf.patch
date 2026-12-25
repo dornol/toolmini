@@ -1,0 +1,21 @@
+From 7a79999747aac41ff807af6defdd66836594b07b Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change crlf-to-lf
+
+---
+ crlf-to-lf | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/crlf-to-lf b/crlf-to-lf
+index c30dea8..422c2b7 100644
+--- a/crlf-to-lf
++++ b/crlf-to-lf
+@@ -1,2 +1,2 @@
+-a
+-b
++a
++b
+-- 
+2.47.3
+

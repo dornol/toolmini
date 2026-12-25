@@ -58,8 +58,8 @@
 		<div class="flex flex-wrap items-center gap-2">
 			<h2 id="sshd-h" class="font-semibold">서버 sshd_config</h2>
 			<div role="tablist" class="tabs tabs-box tabs-sm">
-				<button role="tab" aria-selected={mode === 'read'} class="tab" class:tab-active={mode === 'read'} onclick={() => (mode = 'read')}>읽기 · 점검</button>
-				<button role="tab" aria-selected={mode === 'make'} class="tab" class:tab-active={mode === 'make'} onclick={() => (mode = 'make')}>강화 설정 만들기</button>
+				<button role="tab" aria-selected={mode === 'read'} class={['tab', { 'tab-active': mode === 'read' }]} onclick={() => (mode = 'read')}>읽기 · 점검</button>
+				<button role="tab" aria-selected={mode === 'make'} class={['tab', { 'tab-active': mode === 'make' }]} onclick={() => (mode = 'make')}>강화 설정 만들기</button>
 			</div>
 			{#if mode === 'read'}
 				<div class="ml-auto flex flex-wrap gap-1.5">

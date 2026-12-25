@@ -1,0 +1,49 @@
+From be8430a7c748d048cfa351dae0efd9b28afe3608 Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change near
+
+---
+ near | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/near b/near
+index c9c2377..8f444a1 100644
+--- a/near
++++ b/near
+@@ -1,30 +1,30 @@
+ l0
+ l1
+ l2
+ l3
+ l4
+ l5
+ l6
+ l7
+ l8
+ l9
+-l10
++X10
+ l11
+ l12
+ l13
+ l14
+ l15
+-l16
++X16
+ l17
+ l18
+ l19
+ l20
+ l21
+ l22
+ l23
+ l24
+ l25
+ l26
+ l27
+ l28
+ l29
+-- 
+2.47.3
+

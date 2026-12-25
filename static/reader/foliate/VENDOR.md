@@ -10,3 +10,7 @@
   그 기능을 쓸 때만 동적으로 부르므로 없어도 나머지는 동작한다 (PDF 는 `../reader.js` 가 먼저 거른다).
 - 올릴 때: 같은 목록을 새 커밋에서 복사하고 이 파일의 커밋을 바꾼 뒤 `tests/unit/reader.test.mjs` 를 돌린다
   (책 속 스크립트가 CSP 로 막히는지 실제 Chrome 으로 확인).
+- 알려진 오류 (이 커밋과 2026-12 의 main 모두): 장을 처음 띄울 때 `Paginator` 의 ResizeObserver 가 장 문서의 `body` 가 생기기 전에
+  `render()` → `columnize()` → `setStylesImportant(doc.body)` 를 불러 `Cannot destructure property 'style' of 'el' as it is null` 을 낸다
+  (Chromium 에서 홈 → epub 보기 20번 중 4~5번). 바로 다음 그리기에서 맞게 그려져 책은 그대로 보인다. 사본은 고치지 않고,
+  `tests/fixtures/filedrop/check.mjs` 의 `FOLIATE_RESIZE` 가 epub 보기의 이 문구 하나만 봐준다.

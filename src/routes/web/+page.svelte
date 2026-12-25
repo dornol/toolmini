@@ -177,9 +177,6 @@
 		if (h.target === 'favicon') {
 			setTab('favicon');
 			await favLoad([h.file]);
-		} else if (h.target === 'datauri') {
-			setTab('datauri');
-			await uriFiles([h.file]);
 		} else {
 			setTab('svg');
 			await svgFiles([h.file]);
@@ -192,7 +189,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as t (t)}
-		<button role="tab" class="tab" aria-selected={tab === t} class:tab-active={tab === t} onclick={() => setTab(t)}>{TAB_LABEL[t]}</button>
+		<button role="tab" class={['tab', { 'tab-active': tab === t }]} aria-selected={tab === t} onclick={() => setTab(t)}>{TAB_LABEL[t]}</button>
 	{/each}
 </div>
 

@@ -74,7 +74,7 @@
 
 {#snippet sug(label: string, s: C.Rgb | null)}
 	{#if s && bg.ok}
-		{@const h = C.toHex(s)}
+		{const h = $derived(C.toHex(s))}
 		<div class="bg-base-100 rounded-field border-base-300 flex items-center gap-3 border p-2 pr-3" data-suggest={label}>
 			<span class="rounded-field grid h-10 w-16 place-items-center text-sm font-semibold" style:background={bgCss} style:color={h}>가나</span>
 			<span>
@@ -162,7 +162,7 @@
 			<p class="text-base-content/70 text-sm">색상은 그대로 두고 명도만 고르게 나눈 50~950 단계입니다. 누르면 그 색으로 바뀝니다.</p>
 			<div class="grid grid-cols-6 gap-2 sm:grid-cols-11" id="palette">
 				{#each palette as p (p.step)}
-					{@const h = C.toHex(p.color)}
+					{const h = $derived(C.toHex(p.color))}
 					<button class="group text-left" onclick={() => (input = h)} aria-label="{p.step} {h}">
 						<span class="rounded-field border-base-300 block h-12 border" style:background={h}></span>
 						<span class="mt-1 block text-xs font-semibold">{p.step}</span>
@@ -213,7 +213,7 @@
 					<p class="font-mono text-4xl font-bold" id="ratio">{ratioText}<span class="text-base-content/70 text-xl">:1</span></p>
 					<ul class="mt-3 space-y-1.5" id="checks">
 						{#each CHECKS as c (c.key)}
-							{@const ok = ratio >= c.need}
+							{const ok = $derived(ratio >= c.need)}
 							<li class="flex items-center gap-2 text-sm" data-check={c.key}>
 								<span class="badge badge-sm badge-soft w-14 justify-center {ok ? 'badge-success' : 'badge-error'}">{ok ? '통과' : '미달'}</span>
 								<span>{c.label}</span>

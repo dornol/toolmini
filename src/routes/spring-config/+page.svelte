@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { resolve } from '$app/paths';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
-	import { saveFile } from '#lib/download.js';
+	import { saveFile, hiddenNote } from '#lib/download.js';
 	import * as S from '#lib/springconf.js';
 	import * as V from '#lib/springsvc.js';
 	import RedisTab from './RedisTab.svelte';
@@ -28,17 +28,7 @@
 	let mail = $state(V.defaultMail());
 	let ssl = $state(V.defaultSsl());
 	let tab = $state<Tab>('datasource');
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t === 'datasource') u.searchParams.delete('tab');
-		else u.searchParams.set('tab', t);
-		history.replaceState(history.state, '', u);
-	}
-	onMount(() => {
-		const t = new URLSearchParams(location.search).get('tab');
-		if (TABS.some(([k]) => k === t)) tab = t as Tab;
-	});
+	urlTab(['datasource', 'multi', 'redis', 'kafka', 'mail', 'ssl'], () => tab, (t) => (tab = t));
 
 	// ── 공통: Boot 세대·출력 형식 ──
 	let boot = $state<S.BootGen>('3');
@@ -110,10 +100,10 @@
 		const rd = V.parseRedisUrl(h.text.trim());
 		if (h.target === 'redis' && rd) {
 			redis = { ...redis, ...rd.form };
-			setTab('redis');
+			tab = 'redis';
 			return;
 		}
-		setTab('datasource');
+		tab = 'datasource';
 		pasted = h.text;
 		const r = S.readDatasourceText(h.text);
 		if (r.url && S.parseJdbcUrl(r.url).db) applyParsed();
@@ -137,7 +127,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
-		<button role="tab" id="tab-{k}" class="tab" class:tab-active={tab === k} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
+		<button role="tab" id="tab-{k}" class={['tab', { 'tab-active': tab === k }]} aria-selected={tab === k} onclick={() => (tab = k)}>{label}</button>
 	{/each}
 </div>
 <section class="panel rounded-tl-none" aria-labelledby="tab-{tab}">
@@ -229,7 +219,7 @@
 						<summary class="collapse-title text-sm font-medium">JPA · Hibernate</summary>
 						<div class="collapse-content flex flex-col gap-3 text-sm">
 							<label class="flex cursor-pointer items-center gap-2"><input type="checkbox" class="toggle toggle-sm" bind:checked={f.jpa.on} />JPA 설정 넣기 (의존성도 data-jpa 로)</label>
-							<div class="flex flex-wrap items-center gap-4" class:opacity-50={!f.jpa.on}>
+							<div class={['flex flex-wrap items-center gap-4', { 'opacity-50': !f.jpa.on }]}>
 								<label class="flex items-center gap-2">ddl-auto
 									<select class="select select-sm w-32" bind:value={f.jpa.ddlAuto} disabled={!f.jpa.on}>
 										{#each ['none', 'validate', 'update', 'create', 'create-drop'] as v (v)}<option>{v}</option>{/each}
@@ -251,6 +241,7 @@
 						<span class="font-mono text-sm font-medium">{fileNameOf(fmt)}</span>
 						<div class="ml-auto flex gap-2"><CopyButton text={out.text} /><button class="btn btn-sm" onclick={() => saveFile(out.text, fileNameOf(fmt), 'text/plain;charset=utf-8')}>다운로드</button></div>
 					</div>
+					{#if hiddenNote(fileNameOf(fmt))}<p class="text-base-content/70 text-xs hidden-note">{hiddenNote(fileNameOf(fmt))}</p>{/if}
 					<pre id="ds-out" class="output overflow-x-auto text-xs">{out.text}</pre>
 					{#if out.skipped.length}<div class="alert alert-warning alert-soft py-2 text-sm">환경변수로 옮기면 맵 키 이름이 바뀌어(점·대소문자) 뺐습니다. application.yml 에 두세요: <code class="font-mono text-xs">{out.skipped.join(', ')}</code></div>{/if}
 					{#if fmt === 'k8s'}<div class="alert alert-info alert-soft py-2 text-sm">비밀번호는 value 대신 valueFrom.secretKeyRef 로 Secret 에서 읽으세요.</div>{/if}
@@ -323,10 +314,11 @@
 					{#if file}
 						<div class="flex flex-wrap items-center gap-2">
 							<div role="tablist" class="tabs tabs-box tabs-sm">
-								{#each mb.files as x, i (x.name)}<button role="tab" class="tab font-mono" class:tab-active={file === x} aria-selected={file === x} onclick={() => (fileIdx = i)}>{x.name}</button>{/each}
+								{#each mb.files as x, i (x.name)}<button role="tab" class={['tab font-mono', { 'tab-active': file === x }]} aria-selected={file === x} onclick={() => (fileIdx = i)}>{x.name}</button>{/each}
 							</div>
 							<div class="ml-auto flex gap-2"><CopyButton text={file.code} /><button class="btn btn-sm" onclick={() => saveFile(file.code, file.name, 'text/plain;charset=utf-8')}>다운로드</button></div>
 						</div>
+						{#if hiddenNote(file.name)}<p class="text-base-content/70 text-xs hidden-note">{hiddenNote(file.name)}</p>{/if}
 						<pre id="m-code" class="output overflow-x-auto text-xs">{file.code}</pre>
 					{/if}
 				</div>

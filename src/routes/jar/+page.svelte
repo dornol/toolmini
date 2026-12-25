@@ -115,7 +115,7 @@
 {/if}
 
 {#if report}
-	{@const r = report}
+	{const r = $derived(report)}
 	<section class="panel" aria-labelledby="sum-h">
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-baseline gap-2">

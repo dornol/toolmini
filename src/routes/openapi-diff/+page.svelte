@@ -45,10 +45,7 @@
 		info: { label: '참고', badge: 'badge-ghost', desc: '호환되는 변경' }
 	};
 
-	onHandoff('openapi-diff', (h) => {
-		if (h.target === 'after') after = h.text;
-		else before = h.text;
-	});
+	onHandoff('openapi-diff', (h) => (before = h.text));
 </script>
 
 <h1 class="page-title">OpenAPI 비교 (breaking change)</h1>

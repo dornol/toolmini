@@ -63,7 +63,7 @@
 				<h3 class="mt-2 font-medium">되돌린 결과 <span class="text-base-content/60 text-sm font-normal">가능성 높은 순</span></h3>
 				<ol class="flex flex-col gap-3">
 					{#each result.candidates as c, i (c.text)}
-						{@const ex = M.explain(c.steps)}
+						{const ex = $derived(M.explain(c.steps))}
 						<li class="rounded-box border p-3 {i === 0 ? 'border-primary' : 'border-base-300'}">
 							<div class="flex items-start gap-2">
 								<p class="min-w-0 flex-1 text-lg break-all whitespace-pre-wrap" lang="ko">{c.text}</p>

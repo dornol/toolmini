@@ -359,16 +359,16 @@ flowchart LR
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'doc'} class="tab" class:tab-active={tab === 'doc'} onclick={() => setTab('doc')}>문서 → PDF · DOCX</button>
-	<button role="tab" aria-selected={tab === 'mermaid'} class="tab" class:tab-active={tab === 'mermaid'} onclick={() => setTab('mermaid')}>Mermaid 편집기</button>
+	<button role="tab" aria-selected={tab === 'doc'} class={['tab', { 'tab-active': tab === 'doc' }]} onclick={() => setTab('doc')}>문서 → PDF · DOCX</button>
+	<button role="tab" aria-selected={tab === 'mermaid'} class={['tab', { 'tab-active': tab === 'mermaid' }]} onclick={() => setTab('mermaid')}>Mermaid 편집기</button>
 </div>
 
 <!-- 탭을 바꿔도 쓰던 글을 잃지 않도록 숨기기만 한다 -->
-<div class:hidden={tab !== 'mermaid'}>
+<div class={{ hidden: tab !== 'mermaid' }}>
 	<MermaidPanel bind:code={mermaidCode} active={tab === 'mermaid'} oninsert={insertBlock} />
 </div>
 
-<div class:hidden={tab !== 'doc'}>
+<div class={{ hidden: tab !== 'doc' }}>
 <section class="panel rounded-tl-none">
 	<div class="card-body gap-3">
 		<div class="flex flex-wrap items-center gap-2">

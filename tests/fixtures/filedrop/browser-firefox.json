@@ -259,6 +259,7 @@
     "file:image-edit#bg",
     "file:ascii#art",
     "file:pdf#",
+    "file:web#favicon",
     "file:base64#file",
     "file:hash#"
    ],
@@ -277,7 +278,7 @@
     ]
    },
    "file:qr#read": {
-    "path": "/qr/",
+    "path": "/qr/?tab=read",
     "seen": [
      "코드를 찾지 못했습니다"
     ]
@@ -301,7 +302,7 @@
     ]
    },
    "file:hash#": {
-    "path": "/hash/",
+    "path": "/hash/?tab=file",
     "seen": [
      "dot.png (313 B)",
      "f6c9f7d42621e9efb0baf9c90fa0f433bd288324a6c6b87fe69a35d7bc18b7a8"
@@ -319,6 +320,7 @@
     "file:image-edit#bg",
     "file:ascii#art",
     "file:pdf#",
+    "file:web#favicon",
     "file:base64#file",
     "file:hash#"
    ],
@@ -350,8 +352,10 @@
    "note": null,
    "cands": [
     "file:image-edit#edit",
+    "file:web#svg",
     "text:xml#",
-    "file:image-edit#convert"
+    "file:image-edit#convert",
+    "file:web#favicon"
    ],
    "pasted": 129,
    "file:image-edit#edit": {

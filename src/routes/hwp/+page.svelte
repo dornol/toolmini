@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -28,6 +29,7 @@
 	type Tab = 'original' | 'preview' | 'text' | 'markdown' | 'tables' | 'images' | 'info';
 	// 원본 보기 엔진을 한 번 받아 둔 사람은 원본 보기부터
 	let tab = $state<Tab>(typeof localStorage !== 'undefined' && localStorage.getItem('toolmini-rhwp-ready') === '1' ? 'original' : 'preview');
+	urlTab(['original', 'preview', 'text', 'markdown', 'tables', 'images', 'info'], () => tab, (t) => (tab = t));
 	let rawBytes = $state.raw<Uint8Array | null>(null);
 	let fileName = $state('');
 	let fileSize = $state(0);
@@ -94,21 +96,18 @@
 </script>
 
 {#snippet inline(c: Inline)}
-	{#if isBreak(c)}<br />{:else if typeof c === 'object' && 'Text' in c}{@const s = c.Text.style}<span
-			class:font-bold={s?.bold}
-			class:italic={s?.italic}
-			class:underline={s?.underline}
-			class:line-through={s?.strikethrough}>{#if s?.superscript}<sup>{c.Text.text}</sup>{:else if s?.subscript}<sub>{c.Text.text}</sub>{:else}{c.Text.text}{/if}</span
+	{#if isBreak(c)}<br />{:else if typeof c === 'object' && 'Text' in c}{const s = $derived(c.Text.style)}<span
+			class={{ 'font-bold': s?.bold, italic: s?.italic, underline: s?.underline, 'line-through': s?.strikethrough }}>{#if s?.superscript}<sup>{c.Text.text}</sup>{:else if s?.subscript}<sub>{c.Text.text}</sub>{:else}{c.Text.text}{/if}</span
 		>{:else if typeof c === 'object' && 'Link' in c}<a class="link" href={/^https?:/i.test(c.Link.url) ? c.Link.url : undefined} rel="noopener noreferrer" target="_blank">{c.Link.text}</a
-		>{:else if typeof c === 'object' && 'Image' in c}{@const u = imgUrl(c.Image.id)}{#if u}<img src={u} alt={c.Image.alt_text ?? '문서 속 그림'} class="my-1 inline-block max-h-96 max-w-full" />{:else}<span class="badge badge-ghost badge-sm">그림</span>{/if}{:else if typeof c === 'object' && 'Equation' in c}<code
+		>{:else if typeof c === 'object' && 'Image' in c}{const u = $derived(imgUrl(c.Image.id))}{#if u}<img src={u} alt={c.Image.alt_text ?? '문서 속 그림'} class="my-1 inline-block max-h-96 max-w-full" />{:else}<span class="badge badge-ghost badge-sm">그림</span>{/if}{:else if typeof c === 'object' && 'Equation' in c}<code
 			class="bg-base-200 rounded px-1 text-xs"
 			title="수식">{c.Equation.latex ?? c.Equation.script}</code
 		>{:else if typeof c === 'object' && 'Footnote' in c}<sup class="text-base-content/70" title={c.Footnote}>[주]</sup>{/if}
 {/snippet}
 
 {#snippet para(p: Paragraph)}
-	{@const h = p.style?.heading_level ?? 0}
-	<p class="min-h-[1.25em] whitespace-pre-wrap" class:text-lg={h === 1} class:font-semibold={h > 0} style:text-align={align(p.style?.alignment)}>
+	{const h = $derived(p.style?.heading_level ?? 0)}
+	<p class={['min-h-[1.25em] whitespace-pre-wrap', { 'text-lg': h === 1, 'font-semibold': h > 0 }]} style:text-align={align(p.style?.alignment)}>
 		{#each p.content as c, i (i)}{@render inline(c)}{/each}
 	</p>
 {/snippet}
@@ -163,7 +162,7 @@
 			{/if}
 			<div role="tablist" class="tabs tabs-lift" aria-label="보기">
 				{#each [...(isWord ? [] : [['original', '원본 보기']]), ['preview', '간단 보기'], ['text', '텍스트'], ['markdown', 'Markdown'], ['tables', `표 ${dataTables.length}`], ['images', `그림 ${st.images}`], ['info', '문서 정보']] as [k, l] (k)}
-					<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
+					<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => (tab = k as Tab)}>{l}</button>
 				{/each}
 			</div>
 
@@ -182,7 +181,7 @@
 					{/each}
 				</article>
 			{:else if tab === 'text' || tab === 'markdown'}
-				{@const body = tab === 'text' ? parsed.text : parsed.markdown}
+				{const body = $derived(tab === 'text' ? parsed.text : parsed.markdown)}
 				<div class="flex flex-wrap items-center gap-2">
 					<span class="text-base-content/70 text-xs">{tab === 'text' ? '표는 칸마다 한 줄로 풉니다' : '표는 Markdown 표로, 그림은 assets/ 경로로 적습니다'}</span>
 					<div class="ml-auto flex gap-2">
@@ -202,7 +201,7 @@
 					<p class="text-base-content/70 text-sm">꺼낼 표가 없습니다.</p>
 				{/if}
 				{#each dataTables as t, n (t)}
-					{@const grid = tableGrid(t.table, fillMerged)}
+					{const grid = $derived(tableGrid(t.table, fillMerged))}
 					<div class="border-base-300 rounded-box border p-3">
 						<div class="mb-2 flex flex-wrap items-center gap-2">
 							<h3 class="text-sm font-medium">표 {n + 1} <span class="text-base-content/70 font-normal">{t.rows}×{t.cols} · {t.caption}</span></h3>

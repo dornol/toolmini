@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { fileToBitmap } from '#lib/image-convert.js';
 	import { onMount, tick } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -631,30 +632,21 @@
 	/** 편집 / 여러 장 변환 (예전 /image-convert) / 배경 제거 (예전 /bg-remove) */
 	type Tab = 'edit' | 'convert' | 'bg';
 	let tab = $state<Tab>('edit');
+	urlTab(['edit', 'convert', 'bg'], () => tab, (t) => (tab = t));
 	let bgPanel = $state<ReturnType<typeof BgRemovePanel>>();
 	let convertPanel = $state<ReturnType<typeof ImageConvertPanel>>();
 	onFileHandoff('image-edit', async (h) => {
-		if (h.target === 'convert' || h.target === 'bg') setTab(h.target);
+		// 편집(기본)도 탭을 정해 둔다: 다른 탭이 열려 있으면 보이지 않는 편집기에 들어간다
+		tab = h.target === 'convert' || h.target === 'bg' ? h.target : 'edit';
 		await tick();
 		if (h.target === 'convert') convertPanel?.add([h.file]);
 		else if (h.target === 'bg') bgPanel?.load(h.file, h.file.name);
 		else load(h.file, h.file.name);
 	});
-	onMount(() => {
-		const t = new URLSearchParams(location.search).get('tab');
-		if (t === 'convert' || t === 'bg') tab = t;
-	});
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t !== 'edit') u.searchParams.set('tab', t);
-		else u.searchParams.delete('tab');
-		history.replaceState(history.state, '', u);
-	}
 	function editFrom(f: Blob, name: string) {
 		if (!base || !doc.objs.length || confirm('지금 편집 중인 이미지를 이 이미지로 바꿀까요?')) {
 			load(f, name);
-			setTab('edit');
+			tab = 'edit';
 		}
 	}
 	/** 지금 모습(자르기·주석 포함) 그대로 배경 제거 탭으로 */
@@ -662,7 +654,7 @@
 		const blob = await canvasToBlob(output(null));
 		if (!blob || !bgPanel) return;
 		await bgPanel.load(blob, fileName);
-		setTab('bg');
+		tab = 'bg';
 	}
 	let copied = $state(false);
 	async function copyImage() {
@@ -769,19 +761,19 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-edit" aria-selected={tab === 'edit'} class="tab" class:tab-active={tab === 'edit'} onclick={() => setTab('edit')}>편집 · 가리기</button>
-	<button role="tab" id="tab-convert" aria-selected={tab === 'convert'} class="tab" class:tab-active={tab === 'convert'} onclick={() => setTab('convert')}>여러 장 변환 · 크기</button>
-	<button role="tab" id="tab-bg" aria-selected={tab === 'bg'} class="tab" class:tab-active={tab === 'bg'} onclick={() => setTab('bg')}>배경 제거</button>
+	<button role="tab" id="tab-edit" aria-selected={tab === 'edit'} class={['tab', { 'tab-active': tab === 'edit' }]} onclick={() => (tab = 'edit')}>편집 · 가리기</button>
+	<button role="tab" id="tab-convert" aria-selected={tab === 'convert'} class={['tab', { 'tab-active': tab === 'convert' }]} onclick={() => (tab = 'convert')}>여러 장 변환 · 크기</button>
+	<button role="tab" id="tab-bg" aria-selected={tab === 'bg'} class={['tab', { 'tab-active': tab === 'bg' }]} onclick={() => (tab = 'bg')}>배경 제거</button>
 </div>
 
 <!-- 탭을 바꿔도 편집 중인 그림·변환 목록을 잃지 않도록 숨기기만 한다 -->
-<div class:hidden={tab !== 'convert'}>
+<div class={{ hidden: tab !== 'convert' }}>
 	<ImageConvertPanel bind:this={convertPanel} onedit={(f) => editFrom(f, f.name)} />
 </div>
-<div class:hidden={tab !== 'bg'}>
+<div class={{ hidden: tab !== 'bg' }}>
 	<BgRemovePanel bind:this={bgPanel} active={tab === 'bg'} onedit={editFrom} />
 </div>
-<div class:hidden={tab !== 'edit'}>
+<div class={{ hidden: tab !== 'edit' }}>
 
 {#if !base}
 	<section class="panel rounded-tl-none">
@@ -807,7 +799,7 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<div class="flex flex-wrap gap-1" role="toolbar" aria-label="도구">
 					{#each TOOLS as t (t.id)}
-						{@const Icon = t.icon}
+						{const Icon = $derived(t.icon)}
 						<button
 							class="btn btn-sm btn-square relative {tool === t.id ? 'btn-primary' : 'btn-ghost'}"
 							title="{t.label} ({t.key}) — {t.tip}"
@@ -942,11 +934,11 @@
 						></canvas>
 						<svg class="pointer-events-none absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">
 							{#each selected as o (o.id)}
-								{@const b = D.bbox(o)}
+								{const b = $derived(D.bbox(o))}
 								{#if D.LINE_TYPES.has(o.t) && 'a' in o}
 									<line x1={o.a.x} y1={o.a.y} x2={o.b.x} y2={o.b.y} stroke="#3b82f6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
 								{:else if o.t === 'zoom'}
-									{@const zs = D.zoomSrc(o)}
+									{const zs = $derived(D.zoomSrc(o))}
 									{#each [o.r, zs] as q, i (i)}
 										<rect x={q.x} y={q.y} width={q.w} height={q.h} fill="none" stroke="#3b82f6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" />
 									{/each}

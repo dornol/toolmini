@@ -145,7 +145,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => setTab(k)}>{l}</button>
+		<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => setTab(k)}>{l}</button>
 	{/each}
 </div>
 

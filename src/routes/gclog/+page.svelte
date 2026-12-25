@@ -157,7 +157,7 @@
 {#if parseError}
 	<div role="alert" class="alert alert-error alert-soft mb-4 text-sm">{parseError}</div>
 {:else if ok}
-	{@const { log, sum } = ok}
+	{const { log, sum } = $derived(ok)}
 	<section class="panel" aria-labelledby="sum-h">
 		<div class="card-body gap-3">
 			<h2 id="sum-h" class="font-semibold">요약</h2>
@@ -167,10 +167,10 @@
 			<dl class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
 				<div class="stat-tile"><dt>기간</dt><dd>{fmtDur(sum.durationS)}</dd></div>
 				<div class="stat-tile"><dt>GC 멈춤</dt><dd>{fmt(sum.pause.count, 0)}번</dd></div>
-				<div class="stat-tile"><dt>처리량</dt><dd class:text-error={sum.throughput < 90} class:text-warning={sum.throughput >= 90 && sum.throughput < 95}>{fmt(sum.throughput, 2)}%</dd></div>
+				<div class="stat-tile"><dt>처리량</dt><dd class={{ 'text-error': sum.throughput < 90, 'text-warning': sum.throughput >= 90 && sum.throughput < 95 }}>{fmt(sum.throughput, 2)}%</dd></div>
 				<div class="stat-tile"><dt>멈춤 합계</dt><dd>{fmtMs(sum.pause.total)}</dd></div>
 				<div class="stat-tile"><dt>최대 멈춤</dt><dd>{fmtMs(sum.pause.max)}</dd></div>
-				<div class="stat-tile"><dt>Full GC</dt><dd class:text-error={sum.fullCount > 0}>{fmt(sum.fullCount, 0)}번</dd></div>
+				<div class="stat-tile"><dt>Full GC</dt><dd class={{ 'text-error': sum.fullCount > 0 }}>{fmt(sum.fullCount, 0)}번</dd></div>
 				<div class="stat-tile"><dt>멈춤 p50 · p95</dt><dd>{fmtMs(sum.pause.p50)} · {fmtMs(sum.pause.p95)}</dd></div>
 				<div class="stat-tile"><dt>멈춤 p99</dt><dd>{fmtMs(sum.pause.p99)}</dd></div>
 				{#if sum.allocRate !== undefined}<div class="stat-tile"><dt>할당 속도</dt><dd>{fmt(sum.allocRate, 0)}MB/s</dd></div>{/if}

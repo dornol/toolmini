@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { untrack } from 'svelte';
 	import * as T from '#lib/trending.js';
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
@@ -11,6 +12,7 @@
 
 	type Tab = 'github' | 'hf';
 	let tab = $state<Tab>('github');
+	urlTab(['github', 'hf'], () => tab, (t) => (tab = t));
 
 	// ── GitHub ──
 	let period = $state<T.Period>('week');
@@ -82,8 +84,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-github" aria-selected={tab === 'github'} class="tab" class:tab-active={tab === 'github'} onclick={() => (tab = 'github')}>GitHub</button>
-	<button role="tab" id="tab-hf" aria-selected={tab === 'hf'} class="tab" class:tab-active={tab === 'hf'} onclick={() => (tab = 'hf')}>Hugging Face</button>
+	<button role="tab" id="tab-github" aria-selected={tab === 'github'} class={['tab', { 'tab-active': tab === 'github' }]} onclick={() => (tab = 'github')}>GitHub</button>
+	<button role="tab" id="tab-hf" aria-selected={tab === 'hf'} class={['tab', { 'tab-active': tab === 'hf' }]} onclick={() => (tab = 'hf')}>Hugging Face</button>
 </div>
 
 {#if tab === 'github'}

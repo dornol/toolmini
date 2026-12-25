@@ -153,7 +153,7 @@
 {#if text.trim() && !a}
 	<div role="alert" class="alert alert-warning alert-soft mb-4 text-sm">openssl s_client 나 curl -v 출력으로 보이지 않습니다.</div>
 {:else if a}
-	{@const hl = headline(a)}
+	{const hl = $derived(headline(a))}
 	{#if runs.length > 1}
 		<div class="mb-3 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="실행 선택">
 			<span class="text-base-content/70">실행 {runs.length}번이 들어 있습니다:</span>
@@ -186,10 +186,10 @@
 				<h2 id="flow-h" class="font-semibold">연결 단계</h2>
 				<ol class="stage-list">
 					{#each a.stages as s, si (s.id)}
-						{@const st = STATUS[s.status]}
-						{@const ls = linesOf(s.id)}
-						{@const hot = s.status === 'fail' || s.status === 'stopped' || s.status === 'warn'}
-						<li class="stage" class:last={si === a.stages.length - 1}>
+						{const st = $derived(STATUS[s.status])}
+						{const ls = $derived(linesOf(s.id))}
+						{const hot = $derived(s.status === 'fail' || s.status === 'stopped' || s.status === 'warn')}
+						<li class={['stage', { last: si === a.stages.length - 1 }]}>
 							<span class="stage-dot bg-base-100 {st.cls}" aria-hidden="true">
 								{#if s.status === 'ok'}<CircleCheck size={20} />{:else if s.status === 'fail'}<CircleX size={20} />{:else if s.status === 'warn'}<CircleAlert size={20} />{:else if s.status === 'stopped'}<CirclePause size={20} />{:else if s.status === 'skipped'}<CircleMinus size={20} />{:else}<CircleDashed size={20} />{/if}
 							</span>
@@ -225,16 +225,16 @@
 			<div class="card-body gap-2">
 				<h2 id="chain-h" class="font-semibold">서버 인증서 체인</h2>
 				{#if a.chain.length && a.chain.some((c) => c.subject)}
-					{@const an = anchor(a)}
-					{@const sorted = [...a.chain].filter((c) => c.subject).sort((x, y) => y.depth - x.depth)}
+					{const an = $derived(anchor(a))}
+					{const sorted = $derived([...a.chain].filter((c) => c.subject).sort((x, y) => y.depth - x.depth))}
 					<p class="text-base-content/70 text-xs">위가 신뢰의 시작(루트), 아래가 서버 인증서. {a.format === 'curl' ? 'curl 은 서버 인증서만 보여 줍니다.' : a.pem ? '' : '-showcerts 를 붙이면 SAN·키까지 봅니다.'}</p>
 					{#if an.label}
 						<div class="rounded-box border-2 p-2 text-xs {an.cls} {an.dashed ? 'border-dashed' : ''}">{mk(an.label)}</div>
 						<div class="text-base-content/60 flex justify-center" aria-hidden="true"><ArrowUp size={16} /></div>
 					{/if}
 					{#each sorted as c, i (c.depth)}
-						{@const cs = certState(c, a)}
-						{@const san = c.cert ? X.sanNames(c.cert).map((n) => n.value) : []}
+						{const cs = $derived(certState(c, a))}
+						{const san = $derived(c.cert ? X.sanNames(c.cert).map((n) => n.value) : [])}
 						<div class="rounded-box border-base-300 border p-2 text-xs {c.depth === 0 ? 'border-primary' : ''}">
 							<div class="flex flex-wrap items-baseline gap-x-2">
 								<span class="badge badge-xs {c.depth === 0 ? 'badge-primary' : 'badge-ghost'}">{c.depth === 0 ? '서버' : `중간 ${c.depth}`}</span>

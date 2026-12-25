@@ -1,13 +1,12 @@
 <script lang="ts" module>
 	/** 비교용 원본 레이어를 그리는 action */
-	export function drawSource(node: HTMLCanvasElement, img: ImageBitmap) {
-		const draw = (i: ImageBitmap) => {
-			node.width = i.width;
-			node.height = i.height;
-			node.getContext('2d')!.drawImage(i, 0, 0);
+	/** 원본 그림을 canvas 에 (attachment: 그림이 바뀌면 다시 붙어 다시 그린다) */
+	export function drawSource(img: ImageBitmap) {
+		return (node: HTMLCanvasElement) => {
+			node.width = img.width;
+			node.height = img.height;
+			node.getContext('2d')!.drawImage(img, 0, 0);
 		};
-		draw(img);
-		return { update: draw };
 	}
 </script>
 
@@ -345,7 +344,7 @@
 				<canvas bind:this={viewSource} class="block max-h-[70vh] max-w-full {mask ? 'invisible' : ''}"></canvas>
 				{#if mask}
 					<canvas id="result-canvas" bind:this={viewResult} class="absolute inset-0 h-full w-full"></canvas>
-					<canvas class="pointer-events-none absolute inset-0 h-full w-full" style="clip-path: inset(0 0 0 {compare}%)" use:drawSource={source}></canvas>
+					<canvas class="pointer-events-none absolute inset-0 h-full w-full" style="clip-path: inset(0 0 0 {compare}%)" {@attach drawSource(source)}></canvas>
 				{/if}
 			</div>
 		</div>

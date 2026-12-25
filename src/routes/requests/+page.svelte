@@ -325,7 +325,7 @@
 			<div class="max-h-[60vh] overflow-auto lg:max-h-[calc(100vh-18rem)]" role="tree" aria-label="모음">
 				{#each ws.collections as c (c.id)}
 					{#if !match || match(c.id)}
-						{@const open = ws.open.includes(c.id) || !!match}
+						{const open = $derived(ws.open.includes(c.id) || !!match)}
 						<div role="treeitem" aria-selected={ws.selected === c.id} aria-expanded={open}>
 							<div class="rounded-field flex items-center gap-1 pr-1 {ws.selected === c.id ? 'bg-primary/15' : 'hover:bg-base-200'}">
 								<button class="btn btn-ghost btn-xs btn-square" onclick={() => (ws.open = open ? ws.open.filter((x) => x !== c.id) : [...ws.open, c.id])} aria-label={open ? '접기' : '펼치기'}>{#if open}<ChevronDown size={12} />{:else}<ChevronRight size={12} />{/if}</button>
@@ -368,7 +368,7 @@
 					{#if preview && !preview.ok}
 						<div role="alert" class="alert alert-error alert-soft text-sm">{preview.error}</div>
 					{:else if preview?.ok}
-						{@const r = preview.r}
+						{const r = $derived(preview.r)}
 						<div class="bg-base-200 rounded-box p-3 text-sm">
 							<div class="font-semibold">{r.kind}</div>
 							<ul class="mt-1 list-disc pl-5">
@@ -440,7 +440,7 @@
 				</div>
 			</section>
 		{:else if node?.kind === 'collection' || node?.kind === 'folder'}
-			{@const n = node}
+			{const n = $derived(node)}
 			<section class="panel" aria-labelledby="node-h">
 				<div class="card-body gap-3">
 					<h2 id="node-h" class="sr-only">{n.kind === 'collection' ? '모음' : '폴더'} 설정</h2>
@@ -468,7 +468,7 @@
 				</div>
 			</section>
 		{:else if req}
-			{@const r = req}
+			{const r = $derived(req)}
 			<section class="panel" aria-labelledby="req-h">
 				<div class="card-body gap-3">
 					<h2 id="req-h" class="sr-only">요청 편집</h2>
@@ -493,7 +493,7 @@
 
 					<div role="tablist" class="tabs tabs-border tabs-sm">
 						{#each [['query', `쿼리${r.query.filter((x) => x.on).length ? ` ${r.query.filter((x) => x.on).length}` : ''}`], ['headers', `헤더${r.headers.filter((x) => x.on).length ? ` ${r.headers.filter((x) => x.on).length}` : ''}`], ['body', `본문${r.body.mode !== 'none' ? ' ●' : ''}`], ['auth', `인증${r.auth.type !== 'inherit' ? ' ●' : ''}`], ['settings', '설정'], ['desc', '설명']] as [k, l] (k)}
-							<button role="tab" class="tab" class:tab-active={reqTab === k} aria-selected={reqTab === k} onclick={() => (reqTab = k as typeof reqTab)}>{l}</button>
+							<button role="tab" class={['tab', { 'tab-active': reqTab === k }]} aria-selected={reqTab === k} onclick={() => (reqTab = k as typeof reqTab)}>{l}</button>
 						{/each}
 					</div>
 					{#if reqTab === 'query'}
@@ -507,7 +507,7 @@
 							{/each}
 						</div>
 						{#if r.body.mode === 'raw'}
-							{@const b = r.body}
+							{const b = $derived(r.body)}
 							<div class="flex items-center gap-2">
 								<select class="select select-xs w-32" bind:value={b.lang} aria-label="형식">
 									{#each ['json', 'text', 'xml', 'html', 'javascript'] as l (l)}<option value={l}>{l}</option>{/each}
@@ -581,15 +581,15 @@
 		{#if t.auth.type === 'inherit'}
 			<p class="text-base-content/60 text-xs">{eff && path && path[path.length - 1] === t ? (eff.from ? `"${eff.from}"의 ${AUTH_LABEL[eff.auth.type]} 을(를) 씁니다.` : '위에 인증 설정이 없어 인증 없이 보냅니다.') : '부모 폴더·모음의 인증을 씁니다.'}</p>
 		{:else if t.auth.type === 'bearer'}
-			{@const a = t.auth}
+			{const a = $derived(t.auth)}
 			<label class="flex items-center gap-2">토큰 <input class="input input-sm flex-1 font-mono" type={maskOn ? 'password' : 'text'} bind:value={a.token} placeholder={'{{token}}'} aria-label="토큰" autocomplete="off" spellcheck="false" /></label>
 			<p class="text-base-content/60 text-xs"><code>Authorization: Bearer 토큰</code> 헤더로 보냅니다. 토큰은 환경 변수(비밀)로 두고 <code>{'{{token}}'}</code> 로 쓰는 것을 권합니다.</p>
 		{:else if t.auth.type === 'basic'}
-			{@const a = t.auth}
+			{const a = $derived(t.auth)}
 			<label class="flex items-center gap-2">아이디 <input class="input input-sm flex-1 font-mono" bind:value={a.user} aria-label="아이디" autocomplete="off" /></label>
 			<label class="flex items-center gap-2">비밀번호 <input class="input input-sm flex-1 font-mono" type="password" bind:value={a.pass} aria-label="비밀번호" autocomplete="off" /></label>
 		{:else if t.auth.type === 'apikey'}
-			{@const a = t.auth}
+			{const a = $derived(t.auth)}
 			<label class="flex items-center gap-2">이름 <input class="input input-sm flex-1 font-mono" bind:value={a.key} aria-label="키 이름" /></label>
 			<label class="flex items-center gap-2">값 <input class="input input-sm flex-1 font-mono" type={maskOn ? 'password' : 'text'} bind:value={a.value} placeholder={'{{apiKey}}'} aria-label="키 값" autocomplete="off" /></label>
 			<label class="flex items-center gap-2">넣을 곳 <select class="select select-sm w-32" bind:value={a.in} aria-label="넣을 곳"><option value="header">헤더</option><option value="query">쿼리</option></select></label>

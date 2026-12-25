@@ -1,0 +1,275 @@
+From 17fc3b639122b7ec4b24d0ebc57f17cf2e7db33e Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change rand15
+
+---
+ rand15 | 102 ++++++++++++++++++++++++---------------------------------
+ 1 file changed, 43 insertions(+), 59 deletions(-)
+
+diff --git a/rand15 b/rand15
+index 70f60bd..514939a 100644
+--- a/rand15
++++ b/rand15
+@@ -1,215 +1,199 @@
+ 0 ;
+     if ) ; } ==
+ 😀 서버 ; alpha alpha 설정
+-😀 서버 ; alpha alpha 설정
+-  while alpha
++  WHILE ALPHA
+   while alpha
+     gamma
+-  while alpha
++= value // 서버
+     0 0 return for user value
+   gamma for 포트 while id
+   // while
+-delta alpha return 1 ) alpha
+     user else { ; ; for
+ ;
+ ;
+   gamma for 포트 while id
+   // { 0 설정 ; beta
+   0 42 user { (
+   while alpha
+-    else // 2 설정 } 설정
++  ( gamma } value 0
++    ELSE // 2 설정 } 설정
+   서버 value 주석 서버 user return
+   = name delta gamma 주석
+-= gamma delta alpha 😀 beta
++    ; { gamma value 2
+ delta "str" user ( // else
+-;
+     == id if 서버 for
+ 😀 서버 ; alpha alpha 설정
+   } return (
+ ;
+     user else { ; ; for
+ ;
+   포트
+ ) beta 0 ( else for
+     1 설정
+-  == for ; 42 주석
++  == FOR ; 42 주석
+ 주석 설정 ) return
++  😀
+     while "str" { =
+   user else { // 설정 =
+   gamma for 포트 while id
+   { 😀 { beta 1
+ 서버 { while )
+   if
+     return 서버 id
+-;
+     주석 while
+     2 // 😀 42
+ // 42
+     설정
+-name 42 beta beta
+-  😀 value
++NAME 42 BETA BETA
++;
+     1 설정
+-  alpha user 서버
++delta alpha return 1 ) alpha
+ 😀 서버 ; alpha alpha 설정
+-= // 서버 "str" =
++= // 서버 "STR" =
+ delta alpha return 1 ) alpha
+-  while alpha
+     return beta delta
+ == 😀 "str" 서버 user
+ delta ; beta )
+     1 설정
+ 주석 서버 "str" user
+     1 설정
+ 😀 서버 ; alpha alpha 설정
+-  gamma 😀 2 //
+     1 설정
+   while alpha
+ delta alpha return 1 ) alpha
++    = 설정
+ else delta alpha
+-} 😀 == "str" )
+-    } "str"
++} 😀 == "STR" )
+ value =
+   ( gamma } value 0
+-  포트
++  ) )
+ delta alpha return 1 ) alpha
+ ;
+ "str" == value (
+-delta alpha return 1 ) alpha
++delta   alpha   return   1   )   alpha  
+ } } beta = gamma user
+ ) 😀 "str" if delta
+ beta gamma = "str" beta ==
+ user 주석
+     // // else alpha return
+ 😀 서버 ; alpha alpha 설정
+     id 42 ; 1 2
+ 0 = else
+   if == while
+ delta alpha return 1 ) alpha
+     1 ( while { 0 1
+   for 😀 else gamma 서버
+   while alpha
+ } == if )
+   2 😀 alpha else
+ name user } 설정 2
++    0 { {
+     beta = value 서버 주석
+ return beta user 주석
+ 주석 == 😀 gamma
+-user user
+   ( gamma } value 0
+   서버 while
+ delta )
+ return
+-    while 42 포트 gamma 0 //
++    WHILE 42 포트 GAMMA 0 //
+   ( gamma } value 0
+   user )
+   gamma for 포트 while id
+ name 0 (
++    if id
+     설정 포트 user for
+   while alpha
+     } 서버 주석 0
+ ;
+     return id
+ 😀 서버 ; alpha alpha 설정
+-delta alpha return 1 ) alpha
++    return ) ; 0
+     user else { ; ; for
+-) if alpha { 서버
+-delta
+-    if for 0 alpha 42 else
+-  서버 delta beta delta
++for 😀
++  ( gamma } value 0
+     == == if if value
+-  gamma return == 😀 ==
+-  value
++user ; ) 😀 ( else
+   gamma for 포트 while id
+ delta 포트 포트 if
++    name
+ ) return (
+   gamma for 포트 while id
+ delta alpha return 1 ) alpha
+-if =
+ ( 2 return for 서버
+     ==
+     😀 ; value value
+   포트 user 42 user
+ ( ( { name
+   0 { ( { = beta
+   while alpha
+-delta alpha return 1 ) alpha
+   gamma for 포트 while id
+   delta } while name "str" 😀
+   for 서버 2 1 value delta
+     (
+     "str" for 주석
+   ( alpha 42 0
+     "str" 설정 delta 설정
+-  "str" if while
+-    2 42 42
++    == alpha gamma 2 gamma =
++    1 설정
+     { { ;
+-// id
+-  else 서버 2 "str" if 0
++// ID
++      else   서버   2   "str"   if   0  
+     ) 설정 if ;
++beta } 0 서버 2
+   주석 alpha 2 ( name
+-  else =
+     )
+-    // gamma
++😀 서버 ; alpha alpha 설정
+   beta = "str" if
+-    else gamma
+   user { id ; return id
+ 설정 name gamma
+     beta 😀 }
+     return 42 value ;
+-  1
+-    설정 == 2 "str" else 0
+-    1 설정
++;
++    설정 == 2 "STR" ELSE 0
+ 42 42
+   ( gamma } value 0
+   for gamma name
+ 1 설정 주석 0
+-    { while
++  gamma for 포트 while id
+ ;
+ while ) 주석 id else
+-설정 == 42 else
+-😀 서버 ; alpha alpha 설정
++설정   ==   42   else  
++😀   서버   ;   alpha   alpha   설정  
+   name "str" 1
+-  서버 ) ) if
++  beta if 😀 설정 😀
++alpha 😀 { delta 42 1
+   ( gamma } value 0
+     return beta delta
+   ( gamma } value 0
+ 0 beta
+   서버 // 42 서버
+-  while alpha
+ if 설정 주석
+     user else { ; ; for
+-  "str" 서버 user
+ while 0 alpha delta
+ 0 user
+ id return 0 return "str"
+ ; else "str" else 2 =
+-    id 설정
+-    gamma return 2 else value
++    GAMMA RETURN 2 ELSE VALUE
+     user ; 포트 42 "str"
+ ; name
+-    for
+-  name alpha beta 서버
++            for  
+ 😀 서버 ; alpha alpha 설정
+-    42 gamma 설정 =
+-    else }
++    return name 😀 포트 "str"
+ delta if 2 1
+   2 주석 42
+-  gamma
++    id delta alpha 서버
+   delta 2 id name 포트 ;
+   == 0 if name
+   포트 value name (
+ ) { 서버
+     42 ; 주석 포트 for
+   // beta 42 ; 주석
+-    서버 서버 if 포트 1 alpha
+   while alpha
+-    user else { ; ; for
++            user   else   {   ;   ;   for  
+   42 (
+-    name
+   서버
+-  else
++  ELSE
+   id
+     포트 "str" "str" // 😀 //
+-  if while if 설정 서버
+-서버 alpha 2 2 42 ==
++  } id 0 gamma delta 42
+   포트
+-- 
+2.47.3
+

@@ -109,7 +109,7 @@
 				<legend class="fieldset-legend">출력 포맷</legend>
 				<div role="tablist" class="tabs tabs-box tabs-sm">
 					{#each FORMATS.filter((f) => supported.includes(f.mime)) as f (f.mime)}
-						<button role="tab" aria-selected={format === f.mime} class="tab" class:tab-active={format === f.mime} onclick={() => (format = f.mime)}>{f.label}</button>
+						<button role="tab" aria-selected={format === f.mime} class={['tab', { 'tab-active': format === f.mime }]} onclick={() => (format = f.mime)}>{f.label}</button>
 					{/each}
 				</div>
 			</fieldset>

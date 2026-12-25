@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -8,6 +9,7 @@
 	let macText = $state('');
 	const MacPanel = () => import('./MacPanel.svelte');
 	let tab = $state<Tab>('calc');
+	urlTab(['calc', 'contains', 'merge', 'mac'], () => tab, (t) => (tab = t));
 
 	// ── CIDR 계산 ──
 	let input = $state('192.168.10.37/24');
@@ -110,7 +112,6 @@
 	let mergedTotal = $derived(merged.reduce((s, x) => s + (x.v === 4 ? I.size(x) : 0n), 0n));
 
 	onMount(() => {
-		if (new URLSearchParams(location.search).get('tab') === 'mac') tab = 'mac';
 		const q = new URLSearchParams(location.search).get('q');
 		if (q) input = q;
 	});
@@ -126,10 +127,10 @@
 <p class="page-lead">IPv4·IPv6 대역의 범위·넷마스크·주소 수를 계산하고, 서브넷을 나누고, 허용 목록에 IP가 들어가는지 확인합니다. MAC 주소 표기 바꾸기·제조사 찾기도 합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'calc'} class="tab" class:tab-active={tab === 'calc'} onclick={() => (tab = 'calc')}>CIDR 계산</button>
-	<button role="tab" aria-selected={tab === 'contains'} class="tab" class:tab-active={tab === 'contains'} onclick={() => (tab = 'contains')}>포함 확인</button>
-	<button role="tab" aria-selected={tab === 'merge'} class="tab" class:tab-active={tab === 'merge'} onclick={() => (tab = 'merge')}>병합 · 범위 변환</button>
-	<button role="tab" aria-selected={tab === 'mac'} class="tab" class:tab-active={tab === 'mac'} onclick={() => (tab = 'mac')}>MAC</button>
+	<button role="tab" aria-selected={tab === 'calc'} class={['tab', { 'tab-active': tab === 'calc' }]} onclick={() => (tab = 'calc')}>CIDR 계산</button>
+	<button role="tab" aria-selected={tab === 'contains'} class={['tab', { 'tab-active': tab === 'contains' }]} onclick={() => (tab = 'contains')}>포함 확인</button>
+	<button role="tab" aria-selected={tab === 'merge'} class={['tab', { 'tab-active': tab === 'merge' }]} onclick={() => (tab = 'merge')}>병합 · 범위 변환</button>
+	<button role="tab" aria-selected={tab === 'mac'} class={['tab', { 'tab-active': tab === 'mac' }]} onclick={() => (tab = 'mac')}>MAC</button>
 </div>
 
 {#if tab === 'calc'}
@@ -156,7 +157,7 @@
 	</section>
 
 	{#if parsed?.ok}
-		{@const inf = parsed.info}
+		{const inf = $derived(parsed.info)}
 		{#if parsed.hostBits}
 			<div role="status" class="alert alert-soft alert-info mb-4 text-sm" id="host-bits">
 				<span>

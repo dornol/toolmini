@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { resolve } from '$app/paths';
@@ -41,6 +42,8 @@
 	];
 
 	let kind = $state<Kind>('text');
+
+	urlTab(['text', 'int', 'float', 'time', 'bytes'], () => kind, (t) => (kind = t));
 	let endian = $state<Endian>('BE');
 
 	let text = $state('안녕 Hello');
@@ -223,7 +226,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each KINDS as k (k.id)}
-		<button role="tab" aria-selected={kind === k.id} class="tab" class:tab-active={kind === k.id} onclick={() => (kind = k.id)}>{k.label}</button>
+		<button role="tab" aria-selected={kind === k.id} class={['tab', { 'tab-active': kind === k.id }]} onclick={() => (kind = k.id)}>{k.label}</button>
 	{/each}
 </div>
 
@@ -409,7 +412,7 @@
 			<table class="table-sm table" id="rx-table">
 				<tbody>
 					{#each RX_ROWS as [b, label, g] (b)}
-						{@const v = RX.toRadix(rx.value, b)}
+						{const v = $derived(RX.toRadix(rx.value, b))}
 						<tr><th class="w-24">{label}</th><td class="font-mono break-all">{b === 10 ? RX.group(v, 3, ',') : RX.group(v, g)}</td><td class="w-10"><CopyButton text={v} /></td></tr>
 					{/each}
 					<tr>
@@ -424,7 +427,7 @@
 					<thead><tr><th>비트</th><th>부호 없는 값</th><th>부호 있는 값 (2의 보수)</th><th>16진</th></tr></thead>
 					<tbody>
 						{#each [8, 16, 32, 64] as n (n)}
-							{@const t = RX.twosComplement(rx.value, n)}
+							{const t = $derived(RX.twosComplement(rx.value, n))}
 							<tr class={t.fits ? '' : 'text-base-content/70 italic'}>
 								<td>{n}{t.fits ? '' : ' (넘침, 아래 비트만)'}</td>
 								<td class="font-mono">{t.unsigned}</td>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { resolve } from '$app/paths';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -15,6 +16,8 @@
 	];
 
 	let kind = $state<Kind>('v4');
+
+	urlTab(['v4', 'v7', 'ulid', 'nanoid'], () => kind, (t) => ((kind = t), generate()));
 	let count = $state(5);
 	let upper = $state(false);
 	let hyphens = $state(true);
@@ -77,7 +80,7 @@
 		<div class="flex flex-wrap items-center gap-4">
 			<div role="tablist" class="tabs tabs-box tabs-sm">
 				{#each KINDS as k (k.value)}
-					<button role="tab" aria-selected={kind === k.value} class="tab" class:tab-active={kind === k.value} onclick={() => ((kind = k.value), generate())}>{k.label}</button>
+					<button role="tab" aria-selected={kind === k.value} class={['tab', { 'tab-active': kind === k.value }]} onclick={() => ((kind = k.value), generate())}>{k.label}</button>
 				{/each}
 			</div>
 			<span class="text-base-content/70 text-sm">{KINDS.find((k) => k.value === kind)?.desc}</span>

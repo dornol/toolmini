@@ -171,36 +171,30 @@
 						<marker id="arr-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrow-bad" /></marker>
 					</defs>
 					{#each g.edges as e, i (i)}
-						{@const a = byId.get(e.from)}
-						{@const b = byId.get(e.to)}
+						{const a = $derived(byId.get(e.from))}
+						{const b = $derived(byId.get(e.to))}
+						{const on = $derived(edgeOn(e))}
 						{#if a && b}
 							<path
 								d={path(e)}
-								class="edge e-{e.kind}"
-								class:broken={e.broken}
-								class:on={edgeOn(e)}
-								class:dim={near.size > 0 && !edgeOn(e)}
+								class={['edge', `e-${e.kind}`, { broken: e.broken, on, dim: near.size > 0 && !on }]}
 								marker-end={a.x <= b.x ? (e.broken ? 'url(#arr-bad)' : 'url(#arr)') : undefined}
 								marker-start={a.x > b.x ? (e.broken ? 'url(#arr-bad)' : 'url(#arr)') : undefined}
 							><title>{a.label} → {b.label} · {EDGE_NAME[e.kind]}{e.label ? ` · ${e.label}` : ''}{e.broken ? ' · 끊김' : ''}</title></path>
-							{#if e.label && (edgeOn(e) || e.broken)}
-								{@const [mx, my] = mid(e)}
-								<text x={mx} y={my - 4} text-anchor="middle" class="elabel" class:bad={e.broken}>{cut(e.label, 14)}</text>
+							{#if e.label && (on || e.broken)}
+								{const [mx, my] = $derived(mid(e))}
+								<text x={mx} y={my - 4} text-anchor="middle" class={['elabel', { bad: e.broken }]}>{cut(e.label, 14)}</text>
 							{/if}
 						{/if}
 					{/each}
 					{#each L.nodes as n (n.id)}
-						{@const st = STYLE[n.kind]}
-						{@const prob = problemNodes.get(n.id)}
-						{@const subLine = cut((st.tag && n.kind !== 'workload' && !n.sub?.startsWith(st.tag) ? st.tag + ' · ' : '') + (n.sub ?? ''), 29)}
+						{const st = $derived(STYLE[n.kind])}
+						{const prob = $derived(problemNodes.get(n.id))}
+						{const subLine = $derived(cut((st.tag && n.kind !== 'workload' && !n.sub?.startsWith(st.tag) ? st.tag + ' · ' : '') + (n.sub ?? ''), 29))}
 						<!-- 노드 이름은 안의 글자(이름·종류·칩)에서 나온다: aria-label 을 따로 주면 보이는 글자와 어긋난다 -->
+						{const faded = $derived(dim(n.id))}
 						<g
-							class="node {st.cls}"
-							class:missing={n.missing}
-							class:sel={selected === n.id}
-							class:dim={dim(n.id)}
-							class:p-error={prob === 'error'}
-							class:p-warning={prob === 'warning'}
+							class={['node', st.cls, { missing: n.missing, sel: selected === n.id, dim: faded, 'p-error': prob === 'error', 'p-warning': prob === 'warning' }]}
 							transform="translate({n.x},{n.y})"
 							role="button"
 							tabindex="0"
@@ -239,7 +233,7 @@
 					{#if rel.length}
 						<ul class="mt-2 space-y-0.5 text-xs">
 							{#each rel as e, i (i)}
-								<li class:text-error={e.broken}>
+								<li class={{ 'text-error': e.broken }}>
 									{e.from === sel.id ? '→' : '←'}
 									<button class="link font-mono" onclick={() => (selected = e.from === sel.id ? e.to : e.from)}>{byId.get(e.from === sel.id ? e.to : e.from)?.label}</button>
 									<span class="text-base-content/60">{EDGE_NAME[e.kind]}{e.label ? ` · ${e.label}` : ''}</span>{#if e.broken}&nbsp;· 끊김{/if}

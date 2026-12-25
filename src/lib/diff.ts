@@ -290,8 +290,14 @@ export function ownPatch(a: string, b: string, nameA: string, nameB: string, con
  * unified diff(git diff·diff -u) → 왼쪽(옛)·오른쪽(새) 글. 패치에 든 줄만 있으므로 hunk 사이는 `@@ … @@` 줄로,
  * 파일이 여럿이면 `=== 파일 이름` 줄로 양쪽에 똑같이 표시한다. 패치로 읽지 못하면 던진다.
  */
+/**
+ * git format-patch 의 서명("-- " 다음 줄에 git 버전)을 뺀다: diff 9 의 parsePatch 는 이것을 hunk 의 줄로 세다가 오류를 낸다 (10 에서 고쳐짐, jsdiff #729).
+ * 내용이 "- " 인 줄을 지운 진짜 "-- " 줄은 남긴다: 다음 줄이 diff 줄(공백·+·-·@·\\·diff )이거나 끝이면 서명이 아니다. 여러 패치를 이어 붙인 것(가운데 서명)도
+ */
+export const stripPatchSignature = (patch: string) => patch.replace(/^-- \n(?!(?:[ +\-@\\]|diff ))[^\n]+(?:\n|$)/gm, '');
+
 export function patchSides(patch: string): { left: string; right: string; files: number; hunks: number } {
-	const files = parsePatch(patch.replace(/\r\n?/g, '\n')).filter((f) => f.hunks.length);
+	const files = parsePatch(stripPatchSignature(patch.replace(/\r\n?/g, '\n'))).filter((f) => f.hunks.length);
 	if (!files.length) throw new Error('hunk(@@ … @@) 가 없습니다');
 	const L: string[] = [];
 	const R: string[] = [];

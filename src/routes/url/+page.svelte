@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { encode, decode, decodeLayers, parseUrl, parseQuery, buildQuery, buildUrl, ENCODE_MODES, CHARSETS, type Charset, type EncodeMode } from '#lib/url.js';
 
 	let tab = $state<'codec' | 'parse'>('codec');
+
+	urlTab(['codec', 'parse'], () => tab, (t) => (tab = t));
 
 	// ── 인코딩 · 디코딩 ──
 	let dir = $state<'encode' | 'decode'>('encode');
@@ -126,8 +129,8 @@
 <p class="page-lead">퍼센트 인코딩 변환(UTF-8·EUC-KR), URL을 조각내 쿼리 파라미터를 표로 보고 고쳐서 다시 조립합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'codec'} class="tab" class:tab-active={tab === 'codec'} onclick={() => (tab = 'codec')}>인코딩 · 디코딩</button>
-	<button role="tab" aria-selected={tab === 'parse'} class="tab" class:tab-active={tab === 'parse'} onclick={() => (tab = 'parse')}>URL 분석</button>
+	<button role="tab" aria-selected={tab === 'codec'} class={['tab', { 'tab-active': tab === 'codec' }]} onclick={() => (tab = 'codec')}>인코딩 · 디코딩</button>
+	<button role="tab" aria-selected={tab === 'parse'} class={['tab', { 'tab-active': tab === 'parse' }]} onclick={() => (tab = 'parse')}>URL 분석</button>
 </div>
 
 {#if tab === 'codec'}
@@ -236,7 +239,7 @@
 	</section>
 
 	{#if parsed?.ok}
-		{@const p = parsed.parts}
+		{const p = $derived(parsed.parts)}
 		<div class="grid gap-4 xl:grid-cols-2">
 			<section class="panel mb-0">
 				<div class="card-body gap-2 p-4">

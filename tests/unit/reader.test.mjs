@@ -151,6 +151,8 @@ async function chrome() {
 		if (msg.id && pending.has(msg.id)) pending.get(msg.id)(msg), pending.delete(msg.id);
 		if (msg.method === 'Log.entryAdded') logs.push(msg.params.entry.text);
 		if (msg.method === 'Runtime.consoleAPICalled') logs.push(msg.params.args.map((a) => a.value ?? a.description).join(' '));
+		// 잡히지 않은 예외도 (foliate 의 알려진 첫 그리기 오류 등: static/reader/foliate/VENDOR.md). 실패했을 때 무엇이 있었는지 보려고
+		if (msg.method === 'Runtime.exceptionThrown') logs.push(`예외: ${msg.params.exceptionDetails.exception?.description ?? msg.params.exceptionDetails.text}`);
 	});
 	const send = (method, params = {}) => new Promise((r) => (pending.set(++id, r), ws.send(JSON.stringify({ id, method, params }))));
 	const evaluate = async (expression) => {
@@ -174,6 +176,17 @@ async function chrome() {
 	};
 }
 
+/** 조건이 맞을 때까지 페이지 값을 다시 읽는다 (최대 15초). 마지막 값을 돌려준다 */
+async function until(c, expr, ok) {
+	let v;
+	for (let i = 0; i < 150; i++) {
+		v = await c.evaluate(expr);
+		if (ok(v)) return v;
+		await new Promise((r) => setTimeout(r, 100));
+	}
+	return v;
+}
+
 /** 페이지를 열고 epub 바이트를 postMessage 로 넘긴 뒤, 첫 장 글이 보일 때까지 기다린다 */
 async function openBook(c, url, bytes, marker) {
 	await c.send('Page.navigate', { url });
@@ -184,7 +197,8 @@ async function openBook(c, url, bytes, marker) {
 		window.postMessage({ type: 'toolmini-reader-open', file: new File([b], 'book.epub', { type: 'application/epub+zip' }) }, location.origin);
 	})()`);
 	const text = `(() => { const v = document.querySelector('foliate-view'); return (v?.renderer?.getContents?.() ?? []).map((x) => x.doc?.body?.textContent ?? '').join('\\n'); })()`;
-	for (let i = 0; i < 100; i++) {
+	// 15초 (until 과 같게): 전체 시험을 함께 돌리는 부하에서 10초로는 드물게 모자랐다
+	for (let i = 0; i < 150; i++) {
 		const t = await c.evaluate(text);
 		if (t?.includes(marker)) return t;
 		await new Promise((r) => setTimeout(r, 100));
@@ -204,16 +218,20 @@ describe.skipIf(!CHROME)('실제 Chrome', () => {
 			const book = await evilEpub();
 			// 대조군: CSP 가 없으면 심은 스크립트가 돈다 → 이 시험이 실제로 잡아낼 수 있음을 확인
 			await openBook(c, base + 'nocsp.html', book, 'SAFE-TEXT-42');
-			await new Promise((r) => setTimeout(r, 800));
-			const ran = await c.evaluate('window.__pwn ?? null');
-			assert.ok(Array.isArray(ran) && ran.length > 0, `CSP 없이는 스크립트가 돌아야 한다: ${JSON.stringify(ran)}`);
+			// 고정 대기(0.8초)는 전체 시험을 함께 돌릴 때 모자랐다: 심은 스크립트가 돈 흔적이 생길 때까지 (최대 15초)
+			const t0 = Date.now();
+			const ran = await until(c, 'window.__pwn ?? null', (v) => Array.isArray(v) && v.length > 0);
+			const ranAfter = Date.now() - t0;
+			assert.ok(Array.isArray(ran) && ran.length > 0, `CSP 없이는 스크립트가 돌아야 한다: ${JSON.stringify(ran)}. 로그: ${c.logs.slice(-8).join(' | ')}`);
 
 			// 실제 페이지: 글은 보이고 스크립트는 하나도 돌지 않는다
 			c.logs.length = 0;
 			await openBook(c, base, book, 'SAFE-TEXT-42');
-			await new Promise((r) => setTimeout(r, 800));
-			assert.equal(await c.evaluate('window.__pwn ?? null'), null);
-			assert.ok(c.logs.some((l) => /Content Security Policy/i.test(l)), '막힌 기록이 콘솔에 남는다');
+			// 막힌 기록이 콘솔에 남을 때까지 기다린 뒤, 대조군에서 스크립트가 돈 것만큼 더 기다려도 하나도 돌지 않았는지
+			for (let i = 0; i < 150 && !c.logs.some((l) => /Content Security Policy/i.test(l)); i++) await new Promise((r) => setTimeout(r, 100));
+			assert.ok(c.logs.some((l) => /Content Security Policy/i.test(l)), `막힌 기록이 콘솔에 남는다. 로그: ${c.logs.slice(-8).join(' | ')}`);
+			await new Promise((r) => setTimeout(r, Math.max(800, ranAfter * 2)));
+			assert.equal(await c.evaluate('window.__pwn ?? null'), null, `로그: ${c.logs.slice(-8).join(' | ')}`);
 		} finally {
 			await c.close();
 			server.close();

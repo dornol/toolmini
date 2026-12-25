@@ -48,16 +48,11 @@
 	const ratio = (a?: number, b?: number) => (a !== undefined && b ? Math.min(100, (a / b) * 100) : 0);
 	const barCls = (p: number) => (p >= 100 ? 'progress-error' : p >= 80 ? 'progress-warning' : 'progress-success');
 
-	onHandoff('metrics', (h) => {
-		if (h.target === 'prev') {
-			prev = h.text;
-			showPrev = true;
-		} else cur = h.text;
-	});
+	onHandoff('metrics', (h) => (cur = h.text));
 </script>
 
 {#snippet bar(label: string, a: number | undefined, b: number | undefined, text: string)}
-	{@const p = ratio(a, b)}
+	{const p = $derived(ratio(a, b))}
 	<div class="flex flex-col gap-1">
 		<div class="flex justify-between text-xs"><span>{label}</span><span class="font-mono">{text}</span></div>
 		<progress class="progress {barCls(p)} w-full" value={p} max="100" aria-label={label}></progress>

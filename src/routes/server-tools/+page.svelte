@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
-	import { saveFile } from '#lib/download.js';
+	import { saveFile, hiddenNote } from '#lib/download.js';
 	import * as S from '#lib/servertools.js';
 
 	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate';
@@ -142,7 +142,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
-		<button role="tab" id="tab-{k}" class="tab" class:tab-active={tab === k} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
+		<button role="tab" id="tab-{k}" class={['tab', { 'tab-active': tab === k }]} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
 	{/each}
 </div>
 <section class="panel rounded-tl-none" aria-labelledby="tab-{tab}">
@@ -199,6 +199,7 @@
 			<div class="grid gap-4 lg:grid-cols-2">
 				<div class="flex flex-col gap-2">
 					<div class="flex items-center gap-2"><span class="text-sm font-medium">만든 .gitignore</span><div class="ml-auto flex gap-2"><CopyButton text={giText} /><button class="btn btn-sm" onclick={() => saveFile(giText, '.gitignore', 'text/plain;charset=utf-8')}>다운로드</button></div></div>
+					<p class="text-base-content/70 text-xs hidden-note">{hiddenNote('.gitignore')}</p>
 					<pre id="g-out" class="output max-h-96 overflow-auto text-xs">{giText}</pre>
 				</div>
 				<div class="flex flex-col gap-2">

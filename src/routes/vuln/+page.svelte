@@ -213,7 +213,7 @@
 				</div>
 			{/each}
 			{#if comparison}
-				{@const cmp = comparison}
+				{const cmp = $derived(comparison)}
 				<div class="flex flex-col gap-2" id="vuln-compare">
 					<h3 class="font-semibold">올리기 전후: 해결 {cmp.resolved} · 새로 생김 {cmp.added} · 남음 {cmp.kept}</h3>
 					{#if cmp.rows.length}
@@ -222,7 +222,7 @@
 								<thead><tr><th>대상</th><th>지금 → 올린 뒤</th><th class="text-right">해결</th><th class="text-right">새로</th><th class="text-right">남음</th><th>새로 생기는 것·남는 높음 이상</th></tr></thead>
 								<tbody>
 									{#each cmp.rows as row (row.label)}
-										{@const worry = [...row.added.map((f) => ({ f, tag: '새로' })), ...row.kept.filter((f) => f.kev || f.severity === 'critical' || f.severity === 'high').map((f) => ({ f, tag: '남음' }))]}
+										{const worry = $derived([...row.added.map((f) => ({ f, tag: '새로' })), ...row.kept.filter((f) => f.kev || f.severity === 'critical' || f.severity === 'high').map((f) => ({ f, tag: '남음' }))])}
 										<tr>
 											<td class="break-all">{row.label}</td>
 											<td class="font-mono whitespace-nowrap">{row.from ?? '(없음)'} → {row.to ?? '(뺌)'}</td>
@@ -249,7 +249,7 @@
 						<thead><tr><th>대상</th><th>버전</th><th class="text-right">취약점</th><th>등급</th><th>올릴 버전</th></tr></thead>
 						<tbody>
 							{#each withVulns as r, i (i)}
-								{@const c = V.counts(r.findings)}
+								{const c = $derived(V.counts(r.findings))}
 								<tr>
 									<td class="break-all"><a class="link link-hover" href="#t-{i}">{r.target.label}</a></td>
 									<td class="font-mono">{r.target.version}</td>
@@ -319,8 +319,8 @@
 	{/each}
 
 	{#each pkgReports.length > 1 ? withVulns : pkgReports as r, i (i)}
-		{@const c = V.counts(r.findings)}
-		{@const list = shown(r.findings)}
+		{const c = $derived(V.counts(r.findings))}
+		{const list = $derived(shown(r.findings))}
 		<section class="panel" id="t-{i}" aria-labelledby="t-{i}-h">
 			<div class="card-body gap-3">
 				<div class="flex flex-wrap items-baseline gap-2">

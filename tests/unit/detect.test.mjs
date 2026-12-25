@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { detect } from '../../src/lib/detect.ts';
+import * as J from '../../src/lib/jvmflags.ts';
 const F = new URL('../fixtures/', import.meta.url).pathname;
 const files = (dir, re = /./) => fs.readdirSync(F + dir).filter((f) => re.test(f) && fs.statSync(F + dir + '/' + f).isFile()).map((f) => path.join(dir, f));
 const read = (f) => fs.readFileSync(F + f, 'utf8');
@@ -236,6 +237,18 @@ t('감지가 추천하는 도구는 모두 넘겨받는다 (onHandoff·takeHando
 		return !fs.existsSync(f) || !new RegExp(`(onHandoff|takeHandoff)\\('${s}'`).test(fs.readFileSync(f, 'utf8'));
 	});
 	assert.deepEqual(missing, []);
+	// 다른 도구의 「…로 보내기」(sendTo) 도, 홈의 파일 추천(filedetect.ts → sendFileTo) 도 받는 쪽이 있다
+	const all = fs.readdirSync('src', { recursive: true }).filter((f) => /\.(svelte|ts)$/.test(f)).map((f) => fs.readFileSync(path.join('src', f), 'utf8')).join('\n');
+	const sent = [...new Set([...all.matchAll(/sendTo\('([a-z0-9-]+)'/g)].map((m) => m[1]))];
+	assert.ok(sent.length >= 3, sent.join());
+	assert.deepEqual(sent.filter((s) => !new RegExp(`(onHandoff|takeHandoff)\\('${s}'`).test(all)), []);
+	const fsrc = fs.readFileSync(new URL('../../src/lib/filedetect.ts', import.meta.url), 'utf8');
+	const files = [...new Set([...fsrc.matchAll(/add\('([a-z0-9-]+)',/g)].map((m) => m[1]))];
+	assert.ok(files.length >= 10, files.join());
+	assert.deepEqual(files.filter((s) => !new RegExp(`(onFileHandoff|takeFileHandoff)\\('${s}'`).test(all)), []);
+	// 거꾸로: 파일을 받는 쪽은 파일 추천에 있다 (안 오는 받기 코드는 남기지 않는다)
+	const recv = [...new Set([...all.matchAll(/(?:onFileHandoff|takeFileHandoff)\('([a-z0-9-]+)'/g)].map((m) => m[1]))];
+	assert.deepEqual(recv.filter((s) => !files.includes(s)), []);
 });
 
 t('JDBC URL·DATABASE_URL·DataSource 설정 → Spring 설정 도우미', () => {
@@ -493,4 +506,153 @@ t('이모지·MySQL Incorrect string value → 이모지 · 글자 정보', asyn
 	assert.equal(detect("java.sql.SQLException: Incorrect string value: '\\xF0\\x9F\\x98\\x80' for column 'title' at row 1")[0].slug, 'emoji');
 	assert.ok(!detect('그냥 글 😀 이 섞인 문장입니다').some((c) => c.slug === 'emoji' && c.score > 80));
 	assert.ok(!detect('123').some((c) => c.slug === 'emoji'));
+});
+
+t('JVM 실행 옵션 (java 명령·JAVA_OPTS·ENTRYPOINT·K8s env) → JVM 옵션 점검, GC 로그·스택트레이스·한 옵션만은 아님', () => {
+	for (const s of [
+		'java -Xmx2g -XX:+UseG1GC -jar app.jar',
+		'JAVA_OPTS="-Xms1g -Xmx1g -XX:MaxPermSize=256m -XX:+UseConcMarkSweepGC"',
+		'ENTRYPOINT ["java", "-XX:+UseZGC", "-Xmx1g", "-jar", "/app.jar"]',
+		'- name: JAVA_TOOL_OPTIONS\n  value: "-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError"',
+		'-XX:+PrintGCDetails\n-Xloggc:/var/log/gc.log'
+	])
+		assert.equal(detect(s)[0].slug, 'jvm-flags', s);
+	// GC 로그 첫머리의 CommandLine flags 줄이 있어도 GC 로그
+	expectTop(files('gc', /\.log$/), 'gclog');
+	assert.ok(!detect('java -Xmx2g -jar app.jar').some((c) => c.slug === 'jvm-flags'));
+	assert.ok(!detect('[0.004s][info][gc] Using G1\n[0.010s][info][gc] -XX:+UseG1GC -Xmx1g').some((c) => c.slug === 'jvm-flags' && c.score > 50));
+	// Dockerfile·compose·K8s 매니페스트·docker run 전체: 그 도구가 먼저, JVM 옵션 점검은 다음 후보 (4위 안)
+	const cfg = {
+		'docker#dockerfile': 'FROM eclipse-temurin:21-jre\nCOPY app.jar .\nENV JAVA_OPTS="-Xmx512m -XX:+UseG1GC"\nENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "app.jar"]',
+		'docker#compose': 'services:\n  app:\n    image: acme/app:1.0\n    mem_limit: 1g\n    environment:\n      JAVA_OPTS: "-Xmx768m -XX:+UseG1GC"\n    ports:\n      - "8080:8080"',
+		'docker#run': 'docker run -d --memory=1g --cpus=2 -e JAVA_OPTS="-Xmx768m -XX:+UseG1GC" acme/app:1.0'
+	};
+	for (const [want, s] of Object.entries(cfg)) {
+		const d = detect(s);
+		assert.equal(`${d[0].slug}#${d[0].target}`, want, s);
+		assert.ok(d.some((c) => c.slug === 'jvm-flags' && c.score < d[0].score), s);
+	}
+	const k8s = detect('apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: app\nspec:\n  template:\n    spec:\n      containers:\n        - name: app\n          env:\n            - name: JAVA_TOOL_OPTIONS\n              value: "-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError"');
+	assert.notEqual(k8s[0].slug, 'jvm-flags');
+	assert.ok(k8s.some((c) => c.slug === 'jvm-flags'));
+	// 감지 → 페이지: 옵션이 실제로 풀린다
+	assert.equal(J.parseFlags('ENTRYPOINT ["java", "-XX:+UseZGC", "-Xmx1g", "-jar", "/app.jar"]').length, 2);
+});
+
+t('암호 걸린 키·키+인증서 묶음: 읽을 수 있는 도구로만 보낸다 (OpenSSL·ssh-keygen·puttygen 이 만든 키)', () => {
+	// PuTTY .ppk (암호 걸린 것·없는 것)·OpenSSH 암호 키 → /ssh 키 탭 첫째
+	expectTop(files('ppk', /\.ppk$/), 'ssh');
+	expectTop(files('sshenc', /\.key$/), 'ssh');
+	// OpenSSH 키·.ppk: 키스토어는 읽지 못해 후보에 없고, /jwt 서명 탭은 읽으므로 /ssh 다음 후보 (openssh-jwk.ts)
+	for (const f of files('sshenc', /\.key$/)) {
+		const c = detect(read(f));
+		assert.ok(!c.some((x) => x.slug === 'keystore'), `${f} → ${c.map((x) => x.slug)}`);
+		assert.equal(c[0].slug, 'ssh', f);
+		assert.ok(c.some((x) => x.slug === 'jwt' && x.target === 'sign' && /OpenSSH/.test(x.reason)), f);
+	}
+	for (const f of files('ppk', /\.ppk$/)) {
+		const c = detect(read(f));
+		assert.equal(c[0].slug, 'ssh', f);
+		assert.ok(!c.some((x) => x.slug === 'keystore'), f);
+		assert.ok(c.some((x) => x.slug === 'jwt' && x.target === 'sign' && /PuTTY/.test(x.reason)), f);
+	}
+	// 암호 걸린 PKCS#8 → 키스토어 첫째, /ssh·/jwt 서명도 후보 (셋 다 비밀번호로 풀 수 있음)
+	for (const f of files('jwtkeys', /-(default|scrypt|des3|pbe-sha1-3des|aes128-sha1)\.pem$/)) {
+		const c = detect(read(f));
+		assert.equal(c[0].slug, 'keystore', f);
+		assert.ok(c.some((x) => x.slug === 'ssh' && x.target === 'key' && /암호 걸린 PKCS#8/.test(x.reason)), f);
+		assert.ok(c.some((x) => x.slug === 'jwt' && x.target === 'sign'), f);
+	}
+	assert.equal(files('jwtkeys', /-(default|scrypt|des3|pbe-sha1-3des|aes128-sha1)\.pem$/).length, 20);
+	// 개인키(암호 걸린 것도) + 인증서 → X.509 첫째, 키스토어 "PEM 에서 추가" 둘째 (PKCS12·JKS 로 묶기). /ssh 는 아님
+	for (const key of ['p256.pem', 'p256-scrypt.pem']) {
+		const c = detect(read(`jwtkeys/${key}`) + read('jwtkeys/p256.crt'));
+		assert.deepEqual(c.slice(0, 2).map((x) => x.slug), ['x509', 'keystore'], key);
+		assert.equal(c[1].reason, '개인키 + 인증서 (PKCS12·JKS 로 묶기)');
+		assert.ok(!c.some((x) => x.slug === 'ssh'), key);
+	}
+	// 인증서만이면 키스토어로 묶자고 하지 않는다
+	assert.ok(!detect(read('jwtkeys/p256.crt')).some((x) => x.reason === '개인키 + 인증서 (PKCS12·JKS 로 묶기)'));
+});
+
+it('RFC 7797 JWS 도 /jwt 로: 내용을 떼어 낸 "헤더..서명"(PyJWT b64=False 가 만드는 모양)과 b64:false 라 가운데가 내용 그대로인 것. 비슷하지만 아닌 것은 보내지 않는다', () => {
+	const b64u = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+	const sig = 'c2lnbmF0dXJlLWJ5dGVz';
+	const h = b64u({ alg: 'ES256', b64: false, crit: ['b64'] });
+	const top = (x) => detect(x)[0];
+	// tests/fixtures/widgets/detached.txt: jwtkeys/p256.pem 으로 서명한 실제 토큰
+	const real = fs.readFileSync(F + 'widgets/detached.txt', 'utf8').trim();
+	for (const [x, reason] of [
+		[real, /떼어 낸/],
+		[`${h}..${sig}`, /떼어 낸/],
+		[`${b64u({ alg: 'HS256' })}..${sig}`, /떼어 낸/],
+		[`${h}.{"sub":"x","n":1}.${sig}`, /b64:false/],
+		[`${h}.hello world.${sig}`, /b64:false/]
+	]) {
+		assert.equal(top(x).slug, 'jwt', x);
+		assert.match(top(x).reason, reason, x);
+	}
+	// 아닌 것: 헤더가 JSON 이 아님 · alg 없음 · b64 를 안 껐는데 가운데가 base64 아닌 글자 · 여러 줄
+	for (const x of [`eyJub3Rqc29u..${sig}`, `${b64u({ typ: 'JWT' })}..${sig}`, `${b64u({ alg: 'RS256' })}.hello world.${sig}`, `${h}.a\nb.${sig}`])
+		assert.ok(!detect(x).some((c) => /RFC 7797/.test(c.reason ?? '')), x);
+	// 보통 JWT 는 그대로 95점 규칙
+	assert.equal(top(fs.readFileSync(F + 'widgets/self-jwk.txt', 'utf8').trim()).score, 95);
+});
+
+/** 모든 .svelte 에서 fn('slug', …) 호출의 몸통을 괄호 짝으로 잘라 slug 별로 (탭 내용이 #lib 컴포넌트에 있는 경우도) */
+function handoffBodies(fn) {
+	const bodies = {};
+	for (const f of fs.readdirSync('src', { recursive: true }).filter((f) => f.endsWith('.svelte'))) {
+		const t = fs.readFileSync(path.join('src', f), 'utf8');
+		for (const m of t.matchAll(new RegExp(`\\b${fn}\\('([a-z0-9-]+)'`, 'g'))) {
+			let d = 0, j = m.index + fn.length;
+			for (; j < t.length; j++) {
+				if (t[j] === '(') d++;
+				else if (t[j] === ')' && --d === 0) break;
+			}
+			(bodies[m[1]] ??= []).push(t.slice(m.index, j));
+		}
+	}
+	return bodies;
+}
+/** target 을 읽는 몸통이면: 견주어 고르거나 나머지 갈래가 그 탭·모드로 두는가 (target 을 안 읽는 쪽은 한 가지로만 다뤄 늘 맞음) */
+const knowsTarget = (body, target) => !/\.target\b/.test(body) || body.includes(`.target === '${target}'`) || new RegExp(`(= |\\(|: )'${target}'`).test(body);
+
+it('홈 추천이 보내는 target(탭·모드)마다 받는 쪽 onHandoff 가 그 값을 비교한다: 모르면 기본 탭·모드로 열려 엉뚱하게 처리된다 (예: 키를 HS256 시크릿으로)', () => {
+	const src = fs.readFileSync(new URL('../../src/lib/detect.ts', import.meta.url), 'utf8');
+	const pairs = [...new Set([...src.matchAll(/slug: '([a-z0-9-]+)', target: '([a-z0-9-]+)'/g)].map((m) => `${m[1]} ${m[2]}`))].map((p) => p.split(' '));
+	assert.ok(pairs.length > 40, `${pairs.length}`);
+	const bodies = handoffBodies('onHandoff');
+	const missing = [];
+	for (const [slug, target] of pairs) {
+		const body = (bodies[slug] ?? []).join('\n');
+		assert.ok(body, `${slug}: onHandoff 가 없다`);
+		// 예: /diff 는 target 을 안 읽고 늘 patch 로 먼저 읽어 본다, /url 은 codec 아니면 parse, /web 은 setTab('md')
+		if (!knowsTarget(body, target)) missing.push(`${slug}:${target}`);
+	}
+	assert.deepEqual(missing, []);
+	// 거꾸로: 받는 쪽이 견주는 target 은 누군가 보낸다 (홈 추천이든 다른 도구의 handoff 든). 오타면 그 갈래는 영영 안 탄다
+	const sent = new Set();
+	for (const f of fs.readdirSync('src', { recursive: true }).filter((f) => /\.(svelte|ts)$/.test(f))) {
+		const t = fs.readFileSync(path.join('src', f), 'utf8');
+		for (const m of t.matchAll(/slug: '([a-z0-9-]+)',\s*target: '([a-z0-9-]+)'/g)) sent.add(`${m[1]}:${m[2]}`);
+		for (const m of t.matchAll(/sendTo\('([a-z0-9-]+)', [^\n]*?, '([a-z0-9-]+)'\)/g)) sent.add(`${m[1]}:${m[2]}`);
+	}
+	const dead = Object.entries(bodies).flatMap(([slug, bs]) => [...bs.join('\n').matchAll(/\.target === '([a-z0-9-]+)'/g)].map((m) => `${slug}:${m[1]}`).filter((x) => !sent.has(x)));
+	assert.deepEqual([...new Set(dead)], []);
+});
+
+it('홈의 파일 추천(filedetect.ts)이 보내는 target 도 받는 쪽 onFileHandoff 가 안다, 받는 쪽이 견주는 target 은 파일 추천이 보낸다', () => {
+	const fsrc = fs.readFileSync(new URL('../../src/lib/filedetect.ts', import.meta.url), 'utf8');
+	const pairs = [...new Set([...fsrc.matchAll(/add\('([a-z0-9-]+)', \d+, (?:'[^']*'|`[^`]*`), '([a-z0-9-]+)'/g)].map((m) => `${m[1]}:${m[2]}`))];
+	assert.ok(pairs.length >= 10, pairs.join());
+	const bodies = handoffBodies('onFileHandoff');
+	const missing = pairs.filter((p) => {
+		const [slug, target] = p.split(':');
+		const body = (bodies[slug] ?? []).join('\n');
+		return !body || !knowsTarget(body, target);
+	});
+	assert.deepEqual(missing, []);
+	const dead = Object.entries(bodies).flatMap(([slug, bs]) => [...bs.join('\n').matchAll(/\.target === '([a-z0-9-]+)'/g)].map((m) => `${slug}:${m[1]}`)).filter((x) => !pairs.includes(x));
+	assert.deepEqual([...new Set(dead)], []);
 });

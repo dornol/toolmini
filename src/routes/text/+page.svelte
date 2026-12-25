@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -10,6 +11,7 @@
 
 	type Tab = 'case' | 'length' | 'unicode' | 'hangul' | 'escape' | 'list';
 	let tab = $state<Tab>('case');
+	urlTab(['case', 'length', 'unicode', 'hangul', 'escape', 'list'], () => tab, (t) => (tab = t));
 
 	// ── 대소문자 ──
 	let caseInput = $state('userAccountId\nHTTPRequestHandler\nspring.datasource.hikari.maximum-pool-size');
@@ -178,7 +180,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each [['case', '대소문자 형식'], ['length', '길이 · 바이트'], ['unicode', '유니코드 검사'], ['hangul', '한글'], ['escape', '이스케이프'], ['list', '목록 비교 · 정렬']] as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k as Tab)}>{l}</button>
+		<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => (tab = k as Tab)}>{l}</button>
 	{/each}
 </div>
 

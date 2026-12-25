@@ -3,7 +3,7 @@
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/config.js';
-	import { saveFile } from '#lib/download.js';
+	import { saveFile, hiddenNote } from '#lib/download.js';
 
 	const SAMPLE = `spring:
   datasource:
@@ -158,6 +158,7 @@ server:
 					<button class="btn btn-xs btn-ghost border-base-300" onclick={download} disabled={!output.text}>저장</button>
 				</span>
 			</div>
+			{#if hiddenNote(outName[outFmt])}<p class="text-base-content/70 text-xs hidden-note">{hiddenNote(outName[outFmt])}</p>{/if}
 			<pre class="output h-[28rem] overflow-auto" id="cfg-output">{output.text}</pre>
 			{#if outFmt === 'properties'}
 				<label class="label cursor-pointer gap-2 text-sm whitespace-normal">

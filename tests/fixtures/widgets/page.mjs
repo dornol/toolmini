@@ -227,6 +227,383 @@ out.mdDelay.beforeSave = (await frameText()).includes("긴 글 끝-3");
 const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML 저장", exact: true }).click()]);
 const saved = fs.readFileSync(await dl.path(), "utf8");
 out.mdDelay.saved = { last: saved.includes("긴 글 끝-3"), stale: saved.includes("긴 글 끝-2") };
+// /jvm-flags: 붙여 넣은 글의 컨테이너 한도(docker run --memory · K8s limits)를 칸에 채우고, 힙·GC 를 실제 JVM 규칙대로. 칸을 고치면 다시 계산
+step = "jvmMem";
+await tool("jvm-flags");
+const heapText = async () => (await page.locator("#jvm-heap").innerText()).replace(/\s+/g, " ");
+await page.getByRole("button", { name: "예시: Dockerfile" }).click();
+await settle();
+out.jvmMem = { sample: [await page.locator("#jvm-mem").inputValue(), await page.locator("#jvm-cpus").inputValue()], sampleHeap: await heapText() };
+await put("textarea[aria-label='JVM 옵션']", "docker run --memory=128m --cpus=2 -e JAVA_OPTS='-XX:MaxRAMPercentage=75.0' app");
+await settle();
+out.jvmMem.small = [await page.locator("#jvm-mem").inputValue(), await heapText(), (await page.getByRole("list", { name: "컨테이너 메모리 점검" }).innerText()).includes("MaxRAMPercentage 가 듣지 않는다")];
+await page.locator("#jvm-mem").fill("2Gi");
+await settle();
+out.jvmMem.typed = await heapText();
+const budgetTotal = async () => (await page.locator("#jvm-budget tbody tr:last-child").innerText()).replace(/\s+/g, " ");
+out.jvmMem.budget = [await budgetTotal(), (await page.getByRole("list", { name: "컨테이너 메모리 점검" }).innerText()).includes("OOMKilled")];
+await page.locator("#jvm-threads").fill("50");
+await page.locator("#jvm-meta").fill("100");
+await settle();
+out.jvmMem.budget2 = await budgetTotal();
+await put("textarea[aria-label='JVM 옵션']", "resources:\n  limits:\n    memory: 4Gi\n    cpu: 500m\nvalue: \"-XX:+UseG1GC -Xmx3g\"");
+await settle();
+out.jvmMem.k8s = [await page.locator("#jvm-mem").inputValue(), await page.locator("#jvm-cpus").inputValue(), await heapText()];
+// /jvm-flags → /docker?tab=jvm: 링크로 JVM 메모리 탭이 바로 열리고(Paketo 계산이 보임), 탭을 누르면 주소의 ?tab= 이 따라간다
+step = "dockerTab";
+await page.getByRole("link", { name: "Docker · 컨테이너의 JVM 메모리" }).click();
+await page.waitForURL(/\/docker\/?\?tab=jvm$/, { timeout: 10000 }).catch(() => {});
+await settle();
+out.dockerTab = { url: new URL(page.url()).pathname + new URL(page.url()).search, selected: await page.locator("[role=tab][aria-selected=true]").innerText(), paketo: await page.locator("#jvm-paketo").isVisible() };
+await page.getByRole("tab", { name: "docker stats" }).click();
+out.dockerTab.afterClick = new URL(page.url()).search;
+await page.getByRole("tab", { name: "run ↔ compose" }).click();
+out.dockerTab.first = new URL(page.url()).search;
+// ?tab= 로 여는 탭 (url-tab.svelte.ts): 두째 탭 이름으로 열면 처음과 다른 탭이 골라지고, 처음 탭을 누르면 주소에서 ?tab= 이 빠진다
+step = "urlTabs";
+// applog·hwp 도 같은 도우미를 쓰지만 탭이 입력(로그·파일)이 들어온 뒤에만 보여 여기서는 뺀다
+const URL_TABS = { aes: "openssl", codegen: "ddl", curl: "verbose", diff: "json", dmp: "text", dns: "email", epub: "view", http: "headers", "image-edit": "convert", ip: "contains", jasypt: "file", json: "jq", jwt: "sign", nginx: "read", "password-hash": "verify", qr: "barcode", "spring-config": "multi", ssh: "slog", stacktrace: "dump", text: "length", trending: "hf", url: "parse", xml: "json", bytes: "int", hash: "file", base64: "decode", uuid: "v7", keypair: "pq" };
+const selectedTab = () => page.locator("[role=tablist]").first().locator("[role=tab][aria-selected=true]").innerText();
+out.urlTabs = {};
+for (const [slug, key] of Object.entries(URL_TABS)) {
+  await page.goto(`${base}/${slug}/`);
+  await settle();
+  const first = await selectedTab().catch(() => null);
+  await page.goto(`${base}/${slug}/?tab=${key}`);
+  await settle();
+  const opened = await selectedTab().catch(() => null);
+  if (first) await page.locator("[role=tablist]").first().getByRole("tab", { name: first, exact: true }).click();
+  await settle();
+  out.urlTabs[slug] = { differs: !!first && !!opened && first !== opened, back: new URL(page.url()).search };
+}
+// 탭 주소를 urlTab 한 곳에서만 다루게 바꾼 뒤에도: 다른 탭을 누르면 ?tab= 이 적히고, ?tab=view 로 열면 EPUB 뷰어를 만들고,
+// ?tab=jq 로 열면 손대지 않은 예제를 jq 용 예시 데이터로 바꾼다 (/json 의 setTab 이 하던 일)
+step = "tabExtras";
+out.tabExtras = {};
+for (const [slug, name] of [["curl", "curl -v 출력 분석"], ["nginx", "설정 읽기 · 요청 따라가기"], ["http", "CORS 점검"]]) {
+  await page.goto(`${base}/${slug}/`);
+  await settle();
+  await page.locator("[role=tablist]").first().getByRole("tab", { name, exact: true }).click().catch(() => {});
+  await settle();
+  out.tabExtras[slug] = new URL(page.url()).search;
+}
+await page.goto(`${base}/epub/?tab=view`);
+await settle();
+out.tabExtras.epubIframe = await page.locator('iframe[title="EPUB 보기"]').count();
+await page.goto(`${base}/json/?tab=jq`);
+await settle();
+out.tabExtras.jsonInput = await page.locator("#json-input").inputValue().catch(() => null);
+// 예전 주소 /keypair/?type=pq (와 그리로 보내는 /pq-keypair)도 양자내성 탭으로 열고, 주소는 ?tab=pq 로 바꾼다
+step = "keypairLegacy";
+await page.goto(`${base}/keypair/?type=pq`);
+await settle();
+out.keypairLegacy = { selected: await selectedTab(), search: new URL(page.url()).search };
+await page.goto(`${base}/pq-keypair/`);
+await page.waitForURL(/\/keypair\//, { timeout: 10000 }).catch(() => {});
+await settle();
+out.keypairLegacy.redirect = { selected: await selectedTab(), search: new URL(page.url()).search };
+// /jwt 서명: 암호 걸린 개인 키(OpenSSL scrypt)를 넣으면 키 비밀번호 칸이 나오고, 틀리면 알리고, 맞으면 ES256 토큰
+step = "jwtEnc";
+await page.goto(`${base}/jwt/?tab=sign`);
+await settle();
+await page.locator("#sign-alg").selectOption("ES256");
+await put("textarea#sign-key", fs.readFileSync("p256-scrypt.pem", "utf8"));
+await settle();
+out.jwtEnc = { noPw: await page.locator("#sign-error").innerText(), pwField: await page.locator("#sign-key-pw").isVisible() };
+await page.locator("#sign-key-pw").fill("nope");
+await page.waitForFunction(() => /틀렸습니다/.test(document.querySelector("#sign-error")?.textContent ?? ""), null, { timeout: 15000 }).catch(() => {});
+out.jwtEnc.wrong = await page.locator("#sign-error").innerText().catch(() => null);
+await page.locator("#sign-key-pw").fill("test-pass-1");
+await page.locator("#signed-token").waitFor({ timeout: 15000 }).catch(() => {});
+const tok = await page.locator("#signed-token").innerText().catch(() => "");
+out.jwtEnc.token = { parts: tok.split(".").length, header: tok ? JSON.parse(Buffer.from(tok.split(".")[0], "base64url").toString()) : null };
+// /jwt 서명 탭: ssh-keygen 이 만든 암호 걸린 OpenSSH 키(id_ed25519, chacha20-poly1305)로 EdDSA 서명 → 토큰은 widgets.test 가 .pub 의 키로 검증
+step = "jwtOpenSsh";
+await page.locator("#sign-alg").selectOption("EdDSA");
+await put("textarea#sign-key", fs.readFileSync("ed25519-chacha20-poly1305.key", "utf8"));
+await page.locator("#sign-key-pw").waitFor({ timeout: 10000 }).catch(() => {});
+// 앞 단계(jwtEnc)에서 넣은 비밀번호가 남아 있으므로 비운다
+await page.locator("#sign-key-pw").fill("");
+await page.waitForFunction(() => /비밀번호를 넣으세요/.test(document.querySelector("#sign-error")?.textContent ?? ""), null, { timeout: 10000 }).catch(() => {});
+out.jwtOpenSsh = { noPw: await page.locator("#sign-error").innerText().catch(() => null) };
+await page.locator("#sign-key-pw").fill("test-pass-1");
+await page.waitForFunction(() => document.querySelector("#signed-token")?.textContent?.split(".")[0] && JSON.parse(atob(document.querySelector("#signed-token").textContent.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))).alg === "EdDSA", null, { timeout: 20000 }).catch(() => {});
+out.jwtOpenSsh.token = (await page.locator("#signed-token").innerText().catch(() => "")).trim();
+// 디코드 탭에서 그 토큰을 .pub 한 줄로 검증: 맞는 키면 일치, 다른 키(rsa .pub)면 서명 종류가 달라 일치가 아님
+await page.goto(`${base}/jwt/`);
+await settle();
+await put("#tok", out.jwtOpenSsh.token);
+await put("#verify-key", fs.readFileSync("ed25519-chacha20-poly1305.pub", "utf8"));
+await page.waitForFunction(() => /서명 일치|불일치|오류|없습니다/.test(document.querySelector("#verify-result")?.textContent ?? ""), null, { timeout: 10000 }).catch(() => {});
+out.jwtOpenSsh.verifyPub = (await page.locator("#verify-result").innerText().catch(() => "")).trim().split("\n")[0];
+await put("#verify-key", fs.readFileSync("rsa-aes256-ctr.pub", "utf8"));
+await page.waitForTimeout(300);
+out.jwtOpenSsh.verifyOther = (await page.locator("#verify-result").innerText().catch(() => "")).trim().split("\n")[0];
+await page.goto(`${base}/jwt/?tab=sign`);
+await settle();
+// /jwt 서명 탭: PuTTY .ppk (암호 걸린 v3 Argon2id) → 비밀번호 칸, 틀리면 알리고, 맞으면 토큰 (검증은 시험에서 같은 키의 .pub 로)
+step = "jwtPpk";
+await page.locator("#sign-alg").selectOption("EdDSA");
+await put("textarea#sign-key", fs.readFileSync("default.ppk", "utf8"));
+await page.locator("#sign-key-pw").waitFor({ timeout: 10000 }).catch(() => {});
+await page.locator("#sign-key-pw").fill("wrong-pass");
+await page.waitForFunction(() => /틀렸습니다/.test(document.querySelector("#sign-error")?.textContent ?? ""), null, { timeout: 20000 }).catch(() => {});
+out.jwtPpk = { wrongPw: await page.locator("#sign-error").innerText().catch(() => null) };
+await page.locator("#sign-key-pw").fill("test-pass-1");
+await page.waitForFunction(() => (document.querySelector("#signed-token")?.textContent ?? "").split(".").length === 3, null, { timeout: 20000 }).catch(() => {});
+out.jwtPpk.token = (await page.locator("#signed-token").innerText().catch(() => "")).trim();
+await page.locator("#sign-key-pw").fill("");
+await page.goto(`${base}/jwt/?tab=sign`);
+await settle();
+// /ssh 키 탭: 암호 걸린 PKCS#8 (OpenSSL 기본, Ed25519) → 비밀번호 칸, 틀리면 알리고, 맞으면 ssh-keygen 과 같은 지문
+step = "sshEnc";
+await page.goto(`${base}/ssh/?tab=key`);
+await settle();
+await put('textarea[aria-label="SSH 키"]', fs.readFileSync("ed25519-default.pem", "utf8"));
+await settle();
+const fpCell = () => page.locator("#priv-h").locator("xpath=..").locator("tr", { hasText: "지문" }).locator("td");
+out.sshEnc = { pwField: await page.locator("#ssh-key-pw").isVisible(), fpBefore: await fpCell().count() };
+await page.locator("#ssh-key-pw").fill("nope");
+await page.locator("#ssh-key-pw-error").waitFor({ timeout: 15000 }).catch(() => {});
+out.sshEnc.wrong = await page.locator("#ssh-key-pw-error").innerText().catch(() => null);
+await page.locator("#ssh-key-pw").fill("test-pass-1");
+await fpCell().first().waitFor({ timeout: 15000 }).catch(() => {});
+out.sshEnc.fp = ((await fpCell().first().innerText().catch(() => "")).match(/SHA256:\S+/) ?? [null])[0];
+out.sshEnc.format = await page.locator("#priv-h").locator("xpath=..").locator("tr", { hasText: "형식" }).locator("td").innerText().catch(() => null);
+// /ssh 키 탭: 암호 걸린 OpenSSH 키(ssh-keygen, chacha20-poly1305) → 비밀번호 칸, 틀리면 알리고, 맞으면 "맞습니다"와 암호 안의 주석
+step = "sshOpenssh";
+await page.goto(`${base}/ssh/?tab=key`);
+await settle();
+await put('textarea[aria-label="SSH 키"]', fs.readFileSync("ed25519-chacha20-poly1305.key", "utf8"));
+await settle();
+const row = (h) => page.locator("#priv-h").locator("xpath=..").locator("tr", { hasText: h }).locator("td");
+out.sshOpenssh = { pwField: await page.locator("#ssh-key-pw").isVisible(), commentBefore: await row("주석").count() };
+await page.locator("#ssh-key-pw").fill("nope");
+await page.locator("#ssh-key-pw-error").waitFor({ timeout: 15000 }).catch(() => {});
+out.sshOpenssh.wrong = await page.locator("#ssh-key-pw-error").innerText().catch(() => null);
+await page.locator("#ssh-key-pw").fill("test-pass-1");
+await page.locator("#ssh-key-pw-ok").waitFor({ timeout: 15000 }).catch(() => {});
+out.sshOpenssh.ok = await page.locator("#ssh-key-pw-ok").innerText().catch(() => null);
+out.sshOpenssh.comment = await row("주석").innerText().catch(() => null);
+out.sshOpenssh.format = await row("형식").innerText().catch(() => null);
+// /keystore "PEM 에서 추가": OpenSSL scrypt 로 암호를 건 P-256 키 + 짝 맞는 인증서. 틀린 비밀번호는 알리고, 맞으면 항목이 생긴다
+step = "keystoreScrypt";
+await page.goto(`${base}/keystore/`);
+await settle();
+await page.getByRole("tab", { name: "PEM 에서 추가" }).click();
+await put('textarea[placeholder^="-----BEGIN PRIVATE KEY-----"]', fs.readFileSync("p256-scrypt.pem", "utf8") + fs.readFileSync("p256.crt", "utf8"));
+const ksPw = page.locator('label:has-text("키 비밀번호 (암호화된 키만)") input');
+await ksPw.fill("nope");
+await page.getByRole("button", { name: "추가", exact: true }).click();
+await settle();
+out.keystoreScrypt = { wrong: await page.locator('#add-h ~ [role="alert"], section[aria-labelledby="add-h"] [role="alert"]').first().innerText().catch(() => null) };
+await ksPw.fill("test-pass-1");
+await page.getByRole("button", { name: "추가", exact: true }).click();
+await settle();
+out.keystoreScrypt.ok = await page.locator('section[aria-labelledby="add-h"] [role="status"]').first().innerText().catch(() => null);
+out.keystoreScrypt.alias = await page.locator('input[aria-label="1번째 항목 별칭"]').inputValue().catch(() => null);
+// /ssh 키 탭: PuTTY .ppk. 암호 걸린 것(puttygen 기본 Argon2id 8MB)은 비밀번호로 MAC 확인, 암호 없는 것은 주석을 고치면 바로 MAC 오류
+step = "sshPpk";
+await page.goto(`${base}/ssh/?tab=key`);
+await settle();
+await put('textarea[aria-label="SSH 키"]', fs.readFileSync("default.ppk", "utf8"));
+await settle();
+out.sshPpk = { pwField: await page.locator("#ssh-key-pw").isVisible() };
+await page.locator("#ssh-key-pw").fill("nope");
+await page.locator("#ssh-key-pw-error").waitFor({ timeout: 20000 }).catch(() => {});
+out.sshPpk.wrong = await page.locator("#ssh-key-pw-error").innerText().catch(() => null);
+await page.locator("#ssh-key-pw").fill("test-pass-1");
+await page.locator("#ssh-key-pw-ok").waitFor({ timeout: 20000 }).catch(() => {});
+out.sshPpk.ok = await page.locator("#ssh-key-pw-ok").innerText().catch(() => null);
+// 풀린 .ppk → OpenSSH 형식 내려받기: 파일 이름과 내용 (unit 쪽에서 다시 읽어 공개키 비교)
+const ppkDl = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.locator("#ssh-ppk-convert button").click()]).then(([d]) => d).catch(() => null);
+out.sshPpk.download = ppkDl ? { name: ppkDl.suggestedFilename(), text: fs.readFileSync(await ppkDl.path(), "utf8") } : null;
+const plainPpk = fs.readFileSync("ed25519-v3-plain.ppk", "utf8");
+await put('textarea[aria-label="SSH 키"]', plainPpk);
+await page.getByText("Private-MAC 확인: 파일이 온전함").waitFor({ timeout: 15000 }).catch(() => {});
+out.sshPpk.plainOk = await page.getByText("Private-MAC 확인: 파일이 온전함").count();
+out.sshPpk.plainPwField = await page.locator("#ssh-key-pw").count();
+await put('textarea[aria-label="SSH 키"]', plainPpk.replace("Comment: fixture-ed25519-v3-plain", "Comment: edited"));
+await page.getByText("Private-MAC 이 맞지 않음").waitFor({ timeout: 15000 }).catch(() => {});
+out.sshPpk.tampered = await page.getByText("Private-MAC 이 맞지 않음").count();
+// /x509: 인증서와 함께 넣은 개인 키의 짝. 맞는 키 → ✓, 다른 키 → ✗, 암호 걸린 키(scrypt) → 비밀번호를 넣으면 ✓
+step = "x509Key";
+await page.goto(`${base}/x509/`);
+await settle();
+const crt = fs.readFileSync("p256.crt", "utf8");
+const km = async (text, pw) => {
+	await put("#x509-input", text);
+	if (pw !== undefined) await page.locator("#x509-key-pw").fill(pw);
+	await page.waitForFunction(() => /짝이 맞|짝이 맞지 않|비밀번호/.test(document.querySelector("#x509-keymatch")?.innerText ?? ""), null, { timeout: 15000 }).catch(() => {});
+	await settle();
+	return (await page.locator("#x509-keymatch p").allInnerTexts()).join(" / ");
+};
+out.x509Key = {
+	ok: await km(fs.readFileSync("p256.pem", "utf8") + crt),
+	bad: await km(fs.readFileSync("rsa.pem", "utf8") + crt),
+	encNoPw: await km(fs.readFileSync("p256-scrypt.pem", "utf8") + crt)
+};
+out.x509Key.encOk = await km(fs.readFileSync("p256-scrypt.pem", "utf8") + crt, "test-pass-1");
+out.x509Key.csr = await km(fs.readFileSync("leaf.key", "utf8") + fs.readFileSync("leaf.csr", "utf8") + fs.readFileSync("int.crt", "utf8"));
+out.x509Key.certCards = await page.locator("#chain").count();
+// /x509: PEM 없는 openssl x509 -text 출력 → 글로 적힌 항목 카드 + 「PEM 이 있어야」 안내. 인증서 체인 카드는 없음
+step = "x509Text";
+await put("#x509-input", fs.readFileSync("x509text-ec-leaf.txt", "utf8"));
+await page.locator(".text-dump").first().waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.x509Text = {
+	cards: await page.locator(".text-dump").count(),
+	subject: await page.locator(".text-dump .text-subject").innerText().catch(() => null),
+	sans: await page.locator(".text-dump .text-sans").innerText().catch(() => null),
+	status: await page.locator(".text-dump .text-status").count(),
+	notice: (await page.locator(".notice").allInnerTexts()).some((n) => /openssl -text 출력이라/.test(n)),
+	chain: await page.locator("#chain").count()
+};
+// /keystore: keytool -list -v 출력(한국어) → 항목 표 (별칭·종류·주체·만료 배지·지문), JDK 25 한국어의 멈춘 출력 → 영어로 다시 찍으라는 안내
+step = "keytoolText";
+await page.goto(`${base}/keystore/`);
+await settle();
+await put("#keytool-text", fs.readFileSync("21-ko-j21-jks.v.txt", "utf8"));
+await page.locator("#keytool-table tbody tr").first().waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.keytoolText = {
+	summary: await page.locator(".keytool-summary").innerText().catch(() => null),
+	rows: await page.locator("#keytool-table tbody tr").evaluateAll((rs) => rs.map((r) => [...r.querySelectorAll("td")].map((td) => td.innerText.trim()))),
+	notices: await page.locator(".keytool-notice").count()
+};
+await put("#keytool-text", fs.readFileSync("25-ko-j25-jks.v.txt", "utf8"));
+await page.locator(".keytool-notice").first().waitFor({ timeout: 15000 }).catch(() => {});
+out.keytoolText.bug = (await page.locator(".keytool-notice").allInnerTexts()).join(" / ");
+// /docker JVM 탭: -XshowSettings:all 출력 → 메모리·CPU·JDK 칸이 채워지고, JVM 이 찍은 최대 힙(247.50M)이 계산과 같다고 (Serial 생존 공간 설명)
+step = "jvmShowSettings";
+await page.goto(`${base}/docker/?tab=jvm`);
+await settle();
+await page.locator("details:has(#jvm-settings) summary").click();
+await put("#jvm-settings", fs.readFileSync("showsettings-17-mem1g-cpu1.txt", "utf8"));
+await page.locator("#jvm-settings-cmp").waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.jvmShowSettings = {
+	mem: await page.locator("#jvm-mem").inputValue(),
+	cpu: await page.locator("#jvm-cpu").inputValue(),
+	jdk: await page.locator('[aria-label="JDK 버전"] [aria-pressed="true"]').innerText(),
+	read: await page.locator("#jvm-settings-read").innerText().catch(() => null),
+	cmp: await page.locator("#jvm-settings-cmp").innerText().catch(() => null),
+	heap: await page.locator("#ergo-heap").innerText()
+};
+// 확장자 없는 이름 내려받기 (/server-tools logrotate → /etc/logrotate.d/<이름>): text/plain 으로 넘겨도 Chromium 이 .txt 를 붙이지 않는다
+step = "dlNames";
+await page.goto(`${base}/server-tools/?tab=logrotate`);
+await settle();
+const lrShown = (await page.locator("span.font-mono", { hasText: "/etc/logrotate.d/" }).first().innerText()).replace("/etc/logrotate.d/", "");
+const lrDl = await Promise.all([page.waitForEvent("download", { timeout: 15000 }), page.locator("span.font-mono", { hasText: "/etc/logrotate.d/" }).locator("xpath=..").getByRole("button", { name: "다운로드" }).click()]).then(([d]) => d).catch(() => null);
+out.dlNames = { logrotate: { shown: lrShown, got: lrDl?.suggestedFilename() ?? null } };
+// /jwt 헤더 점검: 자기 jwk 로 서명한 토큰 (unit 이 같은 키로 만들어 둔 것) → 검증 키 없이도 오류가 보인다
+step = "jwtHeader";
+await page.goto(`${base}/jwt/`);
+await settle();
+await put("#tok", fs.readFileSync("self-jwk.txt", "utf8").trim());
+await page.locator("#jwt-header-issues").waitFor({ timeout: 10000 }).catch(() => {});
+out.jwtHeader = (await page.locator("#jwt-header-issues li .font-semibold").allInnerTexts().catch(() => []));
+// RFC 7797 떼어 낸 토큰 (헤더..서명): 디코딩 실패가 아니라 안내와 헤더 점검(crit·b64)이 보인다
+step = "jwtDetached";
+await put("#tok", fs.readFileSync("detached.txt", "utf8").trim());
+await page.locator("#jwt-detached-note").waitFor({ timeout: 10000 }).catch(() => {});
+out.jwtDetached = {
+  note: await page.locator("#jwt-detached-note").innerText().catch(() => null),
+  issues: await page.locator("#jwt-header-issues li .font-semibold").allInnerTexts().catch(() => []),
+};
+// 검증 키를 넣어도 "서명 불일치" 가 아니라 "확인할 수 없음"
+await put("#verify-key", fs.readFileSync("p256.pem", "utf8"));
+await page.waitForTimeout(300);
+out.jwtDetached.verify = await page.locator("#verify-result").innerText().catch(() => null);
+// 방문 기록: 탭을 바꾸거나 jq 공유 링크를 만든 뒤 다른 도구로 갔다가 뒤로 오면 그 도구 화면이 다시 보인다
+// (history.replaceState(null, …) 이 SvelteKit 의 기록 정보를 지워 주소만 돌아오고 화면은 남던 버그)
+step = "historyBack";
+const backTo = async (from, act) => {
+  await page.goto(`${base}${from}`);
+  await settle();
+  await act();
+  await page.evaluate((href) => { const a = document.createElement("a"); a.href = href; a.id = "hist-go"; a.textContent = "go"; document.body.append(a); }, `${base}/uuid/`);
+  await page.click("#hist-go");
+  await page.waitForURL(/\/uuid\//);
+  await settle();
+  await page.goBack();
+  await page.waitForFunction((p) => location.pathname.startsWith(p), from.split("?")[0], { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(800);
+  return { path: new URL(page.url()).pathname, h1: await page.locator("h1").first().innerText() };
+};
+out.historyBack = {
+  curl: await backTo("/curl/", () => page.getByRole("tab", { name: "curl -v 출력 분석" }).click()),
+  jq: await backTo("/json/?tab=jq", () => page.getByRole("button", { name: "이 식으로 링크 만들기" }).click()),
+};
+// 홈에 키를 붙여 넣고 JWT 서명 추천을 누르면 키에 맞는 알고리즘으로 열린다 (HS256 그대로면 키 글자를 HMAC 비밀로 써 버린다)
+step = "homeKeyToJwt";
+out.homeKeyToJwt = {};
+for (const [name, file] of [["openssh", "ed25519-chacha20-poly1305.key"], ["pem", "rsa.pem"]]) {
+  await page.goto(`${base}/`);
+  await settle();
+  await page.locator("#home-paste").fill(fs.readFileSync(file, "utf8"));
+  const btn = page.locator('ul[aria-label="추천 도구"] li button', { hasText: "JWT" }).first();
+  await btn.waitFor({ timeout: 10000 }).catch(() => {});
+  await btn.click().catch(() => {});
+  await page.waitForURL(/\/jwt\//, { timeout: 10000 }).catch(() => {});
+  await settle();
+  out.homeKeyToJwt[name] = { alg: await page.locator("#sign-alg").inputValue().catch(() => null), search: new URL(page.url()).search };
+}
+// HS 시크릿 칸에 키를 넣으면 서명하지 않고 키에 맞는 알고리즘을 알린다. 보통 시크릿은 그대로 서명
+step = "hsKeyAsSecret";
+await page.goto(`${base}/jwt/?tab=sign`);
+await settle();
+await page.locator("#sign-alg").selectOption("HS256");
+await settle();
+out.hsKeyAsSecret = {};
+for (const [name, val] of [["pem", fs.readFileSync("rsa.pem", "utf8")], ["pub", fs.readFileSync("ed25519-chacha20-poly1305.pub", "utf8").trim()], ["secret", "a-perfectly-ordinary-but-long-hmac-secret-value"]]) {
+  await page.locator("input#sign-key").fill(val);
+  await page.waitForTimeout(300);
+  out.hsKeyAsSecret[name] = {
+    error: await page.locator("#sign-error").innerText({ timeout: 1000 }).catch(() => null),
+    token: (await page.locator("#signed-token").innerText({ timeout: 1000 }).catch(() => "")).split(".").length,
+  };
+}
+// /ssh 키 탭 → 「이 키로 JWT 서명」: /jwt 서명 탭이 그 키와 맞는 알고리즘으로 열린다 (암호 걸린 키는 비밀번호 칸). 공개키만이면 단추가 없다
+step = "sshToJwt";
+await page.goto(`${base}/ssh/?tab=key`);
+await settle();
+await put('textarea[aria-label="SSH 키"]', fs.readFileSync("ed25519-chacha20-poly1305.pub", "utf8"));
+await settle();
+out.sshToJwt = { pubOnly: await page.locator("#ssh-key-to-jwt").count() };
+await put('textarea[aria-label="SSH 키"]', fs.readFileSync("ed25519-chacha20-poly1305.key", "utf8"));
+await page.locator("#ssh-key-to-jwt").click({ timeout: 10000 }).catch(() => {});
+await page.waitForURL(/\/jwt\//, { timeout: 10000 }).catch(() => {});
+await settle();
+out.sshToJwt.search = new URL(page.url()).search;
+out.sshToJwt.alg = await page.locator("#sign-alg").inputValue().catch(() => null);
+out.sshToJwt.keyHead = ((await page.locator("textarea#sign-key").inputValue().catch(() => "")) || "").split("\n")[0];
+out.sshToJwt.pwField = await page.locator("#sign-key-pw").isVisible().catch(() => false);
+// /keypair → 「이 키로 JWT 서명」: 만든 개인 JWK 째 /jwt 서명 탭으로, 키에 맞는 알고리즘·kid 로 토큰이 나온다. X25519(키 합의 전용)는 단추 없음
+step = "keypairToJwt";
+out.keypairToJwt = {};
+for (const [name, alg, curve] of [["ed25519", "Ed25519"], ["p384", "ECDSA", "P-384"], ["x25519", "X25519"]]) {
+  await page.goto(`${base}/keypair/`);
+  await settle();
+  await page.locator(`input[name="alg"][value="${alg}"]`).check();
+  if (curve) await page.locator("#curve").selectOption(curve);
+  await page.getByRole("button", { name: "키 쌍 생성" }).click();
+  await page.locator('section.panel [role="tablist"]').waitFor({ timeout: 15000 }).catch(() => {});
+  // 키가 실제로 만들어졌는지(결과 형식 탭) 함께: 단추가 없는 것이 생성 실패 때문이 아니게
+  const r = { generated: (await page.locator('section.panel [role="tablist"] button', { hasText: "PEM" }).count()) > 0, button: await page.locator("#keypair-to-jwt").count() };
+  if (r.button) {
+    await page.locator("#keypair-to-jwt").click();
+    await page.waitForURL(/\/jwt\//, { timeout: 10000 }).catch(() => {});
+    await settle();
+    r.alg = await page.locator("#sign-alg").inputValue().catch(() => null);
+    await page.waitForFunction(() => (document.querySelector("#signed-token")?.textContent ?? "").split(".").length === 3, null, { timeout: 10000 }).catch(() => {});
+    const tok = (await page.locator("#signed-token").innerText().catch(() => "")).trim();
+    const h = JSON.parse(Buffer.from(tok.split(".")[0] || "e30", "base64url").toString());
+    r.header = { alg: h.alg, kid: typeof h.kid === "string" && h.kid.length === 43 };
+  }
+  out.keypairToJwt[name] = r;
+}
 step = "errors";
 out.errors = errors;
 fs.writeFileSync(path.join(outDir, `widgets-${which}.json`), JSON.stringify(out, null, 1) + "\n");

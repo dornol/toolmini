@@ -6,6 +6,9 @@ import { findAll, KINDS, type Kind } from './redact.js';
 import { MERMAID_START } from './mermaid.js';
 import { parseRegexLiteral } from './regexlit.js';
 import { parseToml } from './toml.js';
+import { isOpensslText, PRIVATE_DUMP } from './x509text.js';
+import { isKeytoolText, parseKeytoolText } from './keytooltext.js';
+import { isShowSettings } from './showsettings.js';
 import { uaLines, isBrowserUA, isToolUA } from './useragent.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
@@ -45,6 +48,19 @@ type Rule = (c: Ctx, add: (x: Candidate) => void) => void;
 
 const RULES: Rule[] = [
 	// ── 한 줄 값 ──
+	// RFC 7797 JWS: 내용을 떼어 낸 "헤더..서명" 또는 b64:false 라 가운데가 내용 그대로인 것. 헤더가 alg 를 가진 JSON 일 때만
+	({ one }, add) => {
+		const m = /^(eyJ[\w-]{5,})\.(.*)\.([\w-]+)$/.exec(one);
+		if (!m || /^eyJ[\w-]*$/.test(m[2]) || m[2].includes('\n')) return;
+		try {
+			const h = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')));
+			if (typeof h?.alg !== 'string') return;
+			if (m[2] === '') add({ slug: 'jwt', score: 90, reason: '내용을 떼어 낸 JWS (헤더..서명, RFC 7797)' });
+			else if (h.b64 === false) add({ slug: 'jwt', score: 90, reason: 'b64:false JWS (가운데가 내용 그대로, RFC 7797)' });
+		} catch {
+			/* 헤더가 JSON 이 아님 */
+		}
+	},
 	({ one }, add) => {
 		if (/^eyJ[\w-]{5,}\.eyJ[\w-]*\.[\w-]*$/.test(one) || /^(Bearer\s+)?eyJ[\w-]{5,}\.[\w-]+\.[\w-]*$/i.test(one)) {
 			add({ slug: 'jwt', score: 95, reason: 'eyJ 로 시작하는 점 세 조각 (JWT)' });
@@ -183,8 +199,25 @@ const RULES: Rule[] = [
 
 	// ── 인증서·키 ──
 	({ t }, add) => {
+		const cert = /-----BEGIN (CERTIFICATE|TRUSTED CERTIFICATE)-----/.test(t);
 		if (/-----BEGIN (CERTIFICATE|TRUSTED CERTIFICATE|CERTIFICATE REQUEST|NEW CERTIFICATE REQUEST|PKCS7)-----/.test(t)) add({ slug: 'x509', score: 96, reason: 'PEM 인증서·CSR' });
-		else if (/-----BEGIN ((RSA |EC |ENCRYPTED |OPENSSH )?PRIVATE KEY|PUBLIC KEY)-----/.test(t)) {
+		// keytool -list [-v] · -printcert 출력 (영어·한국어): /keystore 의 keytool 출력 읽기
+		if (isKeytoolText(t)) {
+			const k = parseKeytoolText(t);
+			const n = k.entries.length + k.certs.length;
+			if (!n && k.errors.length) add({ slug: 'keystore', target: 'keytool', score: 80, reason: `keytool 오류 출력 (${k.errors[0].slice(0, 60)}) — 원인과 다시 찍는 법` });
+			else if (n) add({ slug: 'keystore', target: 'keytool', score: 93, reason: `keytool ${k.certs.length && !k.entries.length ? '-printcert' : k.verbose ? '-list -v' : '-list'} 출력 (${k.entries.length ? `항목 ${k.entries.length}개` : `인증서 ${k.certs.length}개`}, 만료일·체인 보기)` });
+		}
+		// PEM 없이 openssl x509|req -text 출력만 (-noout): 글로 적힌 항목을 읽는다
+		else if (isOpensslText(t)) add({ slug: 'x509', score: 92, reason: /^Certificate Request:/m.test(t) ? 'openssl req -text 출력 (CSR 내용)' : 'openssl x509 -text 출력 (인증서 내용)', note: 'PEM 이 없으면 서명·지문은 못 봄' });
+		// 개인 키 숫자 출력 (openssl rsa|ec|pkey -text): 남에게 보내지 말 것
+		if (PRIVATE_DUMP.test(t) && /^(?:privateExponent|priv):/m.test(t)) add({ slug: 'mask', score: 90, reason: '개인 키를 숫자로 풀어 쓴 출력 (openssl rsa·ec·pkey -text): 이 숫자로 키를 다시 만들 수 있음, 보내기 전에 가리기' });
+		// 개인키 + 인증서 묶음 (cert.pem + key.pem, 암호 걸린 키 포함): Spring Boot·Tomcat 용 PKCS12·JKS 로 묶는 것이 흔한 일
+		if (cert && /-----BEGIN ((RSA |EC |ENCRYPTED )?PRIVATE KEY)-----/.test(t)) add({ slug: 'keystore', score: 92, reason: '개인키 + 인증서 (PKCS12·JKS 로 묶기)', note: 'PEM 에서 추가' });
+		else if (cert) {
+			/* 인증서만: x509 */
+		} else if (/-----BEGIN ((RSA |EC |ENCRYPTED )?PRIVATE KEY|PUBLIC KEY)-----/.test(t)) {
+			// OpenSSH 형식(-----BEGIN OPENSSH PRIVATE KEY-----)은 키스토어가 읽지 못한다: /ssh 가 먼저, JWT 서명은 둘째로 (아래 규칙)
 			add({ slug: 'keystore', score: 60, reason: 'PEM 키 (키스토어에 넣기)' });
 			add({ slug: 'jwt', target: 'sign', score: 40, reason: 'PEM 키 (JWT 서명·검증)', note: '서명 탭' });
 		}
@@ -194,7 +227,9 @@ const RULES: Rule[] = [
 		const keyLines = count(lines, /^(\S+\s+)?(ssh-(ed25519|rsa|dss)|ecdsa-sha2-nistp\d+|sk-[\w-]+@openssh\.com) AAAA[A-Za-z0-9+/]/, 500);
 		if (/-----BEGIN OPENSSH PRIVATE KEY-----|^PuTTY-User-Key-File-\d+:/m.test(t)) add({ slug: 'ssh', target: 'key', score: 95, reason: /PuTTY/.test(t) ? 'PuTTY .ppk 키' : 'OpenSSH 개인키', note: '키 탭' });
 		else if (/-----BEGIN (RSA|EC) PRIVATE KEY-----/.test(t)) add({ slug: 'ssh', target: 'key', score: 65, reason: 'PEM 개인키 (SSH 키 형식·지문)', note: '키 탭' });
-		else if (/-----BEGIN PRIVATE KEY-----/.test(t)) add({ slug: 'ssh', target: 'key', score: 45, reason: 'PKCS#8 개인키 (SSH 키로 쓰는 경우)', note: '키 탭' });
+		else if (/-----BEGIN (ENCRYPTED )?PRIVATE KEY-----/.test(t) && !/-----BEGIN CERTIFICATE-----/.test(t)) add({ slug: 'ssh', target: 'key', score: 45, reason: /ENCRYPTED/.test(t) ? '암호 걸린 PKCS#8 개인키 (SSH 키로 쓰는 경우, 비밀번호로 풀어 지문)' : 'PKCS#8 개인키 (SSH 키로 쓰는 경우)', note: '키 탭' });
+		// /jwt 서명 탭도 OpenSSH 개인키(id_ed25519·id_ecdsa·id_rsa)와 PuTTY .ppk 로 서명한다 (openssh-jwk.ts)
+		if (/-----BEGIN OPENSSH PRIVATE KEY-----|^PuTTY-User-Key-File-[23]:/m.test(t)) add({ slug: 'jwt', target: 'sign', score: 40, reason: /PuTTY/.test(t) ? 'PuTTY .ppk 키 (JWT 서명)' : 'OpenSSH 개인키 (JWT 서명)', note: '서명 탭' });
 		if (/---- BEGIN SSH2 PUBLIC KEY ----/.test(t)) add({ slug: 'ssh', target: 'key', score: 93, reason: 'SSH2(RFC4716) 공개키', note: '키 탭' });
 		else if (keyLines) add({ slug: 'ssh', target: 'key', score: 94, reason: /^\|1\||^@(cert-authority|revoked)/m.test(t) ? 'known_hosts' : keyLines > 1 ? `SSH 공개키 ${keyLines}줄 (authorized_keys)` : 'SSH 공개키', note: '키 탭' });
 		const cfgKeys = count(lines, /^\s+(HostName|User|Port|IdentityFile|ProxyJump|ProxyCommand|IdentitiesOnly|ForwardAgent|ServerAliveInterval)\s/i, 500);
@@ -239,6 +274,7 @@ const RULES: Rule[] = [
 		if (/^\s*FROM\s+[\w./:@${}-]+(\s+AS\s+\w+)?\s*$/im.test(s) && /^\s*(RUN|COPY|CMD|ENTRYPOINT|WORKDIR|ADD|ENV|EXPOSE|ARG)\s/im.test(s)) add({ slug: 'docker', target: 'dockerfile', score: 94, reason: 'Dockerfile (FROM·RUN·COPY)', note: 'Dockerfile 점검' });
 		else if (/^\s*(CONTAINER( ID)?|NAME|ID)\s+.*\bMEM USAGE \/ LIMIT\b/m.test(s.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '')) || /^\{.*"MemUsage":".*"(Name|Container)":/m.test(s)) add({ slug: 'docker', target: 'stats', score: 95, reason: 'docker stats 출력 (컨테이너 메모리 사용·한도)', note: 'docker stats 탭' });
 		else if (/^TYPE\s+TOTAL\s+ACTIVE\s+SIZE\s+RECLAIMABLE\s*$/m.test(s) || /^Images space usage:\s*$/m.test(s) || /^\{.*"Reclaimable":.*"Type":"Images"/m.test(s)) add({ slug: 'docker', target: 'df', score: 95, reason: 'docker system df 출력 (디스크 정리)', note: '디스크 탭' });
+		else if (isShowSettings(s)) add({ slug: 'docker', target: 'jvm', score: 93, reason: 'java -XshowSettings 출력 (컨테이너 한도·JVM 이 잡은 최대 힙을 계산과 맞추기)', note: 'JVM 메모리 탭' });
 		else if (/^(NAMESPACE\s+)?(POD\s+)?NAME\s+CPU\(cores\)\s+MEMORY\(bytes\)/m.test(s)) add({ slug: 'docker', target: 'stats', score: 93, reason: 'kubectl top pods 출력 (파드 메모리 사용·한도)', note: 'docker stats 탭' });
 		else if (/^\s*(\$\s*)?(sudo\s+)?docker\s+(container\s+)?(run|create)\s/m.test(s)) add({ slug: 'docker', target: 'run', score: 93, reason: 'docker run 명령 (compose 로 바꾸기)' });
 		else if (/^services:\s*$/m.test(s) && /^\s{2,}image:|^\s{2,}build:/m.test(s)) add({ slug: 'docker', target: 'compose', score: 90, reason: 'docker compose 파일 (services:)', note: 'compose → run' });
@@ -388,6 +424,16 @@ const RULES: Rule[] = [
 	({ t, lines }, add) => {
 		if (/^\s*num\s+#instances\s+#bytes\s+class name/m.test(t)) add({ slug: 'heap-histo', score: 97, reason: '힙 히스토그램 (jmap -histo · jcmd GC.class_histogram)' });
 		else if (count(lines, /^\s*\d+:\s+\d+\s+\d+\s+[\w$.[;]+/, 500) >= 5) add({ slug: 'heap-histo', score: 85, reason: '힙 히스토그램 형식의 줄' });
+	},
+	({ t, lines }, add) => {
+		// JVM 실행 옵션 (java … · JAVA_OPTS · ENTRYPOINT): 짧은 글에 -XX:·-Xmx 같은 옵션이 여럿. 긴 로그(GC 로그의 CommandLine flags 줄)는 제 도구로
+		if (lines.length > 40) return;
+		const n = (t.match(/(?:^|[\s"'\[,=])-(?:XX:[+-]?[A-Z]\w+|Xm[xsn]\d+[kmgtKMGT]?\b|Xss\d+[kmKM]?\b|Xloggc:|Xlog:gc|verbose:gc\b)/g) ?? []).length;
+		if (n < 2) return;
+		// 로그 줄(시각으로 시작)은 GC 로그 등 제 도구로. Dockerfile·compose·K8s·docker run 전체는 그 도구가 먼저, JVM 옵션 점검은 다음 후보
+		const log = /^\s*(?:\[?\d{4}-\d\d-\d\dT|\[\d+\.\d+s\])/m.test(t);
+		const config = /^\s*(?:FROM\s+\S|services:|apiVersion:|kind:\s*\w)|^\s*(?:sudo\s+)?(?:docker|podman|nerdctl)\s+(?:run|create)\b|^\s*kubectl\s/m.test(t);
+		add({ slug: 'jvm-flags', score: log ? 40 : config ? 65 : 90, reason: config ? `컨테이너 설정 안의 JVM 옵션 ${n}개` : `JVM 옵션 ${n}개` });
 	},
 	({ t }, add) => {
 		// JVM 크래시 로그 (hs_err_pid*.log)
@@ -562,7 +608,7 @@ const RULES: Rule[] = [
 		else if (/^\[\[package\]\]\s*$/m.test(t) && (/^# This file is automatically @generated by Poetry/m.test(t) || /^python-versions\s*=/m.test(t))) add({ slug: 'vuln', score: 92, reason: 'poetry.lock (Python 패키지 취약점 검사)' });
 		else if (/^\[\[package\]\]\s*$/m.test(t) && /^source\s*=\s*\{\s*registry\s*=/m.test(t)) add({ slug: 'vuln', score: 92, reason: 'uv.lock (Python 패키지 취약점 검사)' });
 		else if (/^GEM\s*$/m.test(t) && /^ {2}specs:\s*$/m.test(t)) add({ slug: 'vuln', score: 92, reason: 'Gemfile.lock (Ruby gem 취약점 검사)' });
-		else if (count(lines, /^[\w.~/-]+\.[\w.~/-]+ v\S+ h1:\S+=\s*$/, 400) >= 2) add({ slug: 'vuln', score: 92, reason: 'go.sum (Go 모듈 취약점 검사)' });
+		else if (count(lines, /^[\w~/-]+(?:\.[\w~/-]+)+ v\S+ h1:\S+=\s*$/, 400) >= 2) add({ slug: 'vuln', score: 92, reason: 'go.sum (Go 모듈 취약점 검사)' });
 		else if (/^\[(libraries|versions)\]\s*$/m.test(t) && /^\[libraries\]\s*$/m.test(t)) add({ slug: 'vuln', score: 85, reason: 'Gradle 버전 카탈로그 (적힌 버전의 취약점 검사)' });
 		// pom.xml·build.gradle.kts 는 변환기·Boot 업그레이드 검사가 먼저, 취약점 검사는 그 뒤로
 		const s0 = t.trimStart();
@@ -579,7 +625,7 @@ const RULES: Rule[] = [
 			add({ slug: 'vuln', score: osRel ? 93 : 88, reason: `설치된 운영체제 패키지 ${Math.max(dpkgL, apkL, rpmL, pairL, apkV)}개 (배포판 보안 공지로 취약점 검사)` });
 		// requirements.txt (== 고정), 이름 + 버전 목록 (tomcat 9.0.80)
 		if (ne.length && ne.every((l) => /^[A-Za-z0-9][\w.-]*(\[[^\]]*\])?\s*==\s*[\w.+!-]+(\s*;.*)?(\s*\\)?$|^--hash=/.test(l))) add({ slug: 'vuln', score: 85, reason: `requirements.txt 고정 버전 ${ne.length}줄 (취약점 검사)` });
-		else if (ne.length && ne.length <= 50 && ne.every((l) => /^[A-Za-z가-힣][\w가-힣 .\-/]{0,30}?(\s*버전)?\s*[:=]?\s+v?\d+(\.\d+)+[\w.+-]*$/.test(l) || /^[\w.-]+\.[\w.-]+:[\w.-]+:v?\d[\w.+-]*$/.test(l) || /^pkg:[a-z]+\/\S+@\S+$/.test(l)))
+		else if (ne.length && ne.length <= 50 && ne.every((l) => /^[A-Za-z가-힣][\w가-힣 .\-/]{0,30}?(\s*버전)?\s*[:=]?\s+v?\d+(\.\d+)+[\w.+-]*$/.test(l) || /^[\w-]+(?:\.[\w-]+)+:[\w.-]+:v?\d[\w.+-]*$/.test(l) || /^pkg:[a-z]+\/\S+@\S+$/.test(l)))
 			add({ slug: 'vuln', score: 60, reason: `이름과 버전 ${ne.length}줄 (그 버전에 걸린 취약점)` });
 	},
 	({ jsonOk, json, t }, add) => {

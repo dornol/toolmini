@@ -143,7 +143,7 @@
 					{#if result && showBoxes}
 						<svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 {source.width} {source.height}" preserveAspectRatio="none" aria-hidden="true">
 							{#each result.lines as l, i (i)}
-								<polygon points={l.quad.map((p) => `${p.x},${p.y}`).join(' ')} class="ocr-box" class:hot={hover === i} />
+								<polygon points={l.quad.map((p) => `${p.x},${p.y}`).join(' ')} class={['ocr-box', { hot: hover === i }]} />
 							{/each}
 						</svg>
 					{/if}

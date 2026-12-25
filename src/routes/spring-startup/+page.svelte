@@ -201,7 +201,7 @@
 								<thead><tr><th>빈</th><th class="text-right">자기</th><th class="text-right">전체</th></tr></thead>
 								<tbody>
 									{#each sortedBeans as b (b.name)}
-										{@const max = sortedBeans[0] ? (beanSort === 'self' ? sortedBeans[0].self : sortedBeans[0].ms) || 1 : 1}
+										{const max = $derived(sortedBeans[0] ? (beanSort === 'self' ? sortedBeans[0].self : sortedBeans[0].ms) || 1 : 1)}
 										<tr>
 											<td class="max-w-0 min-w-0">
 												<div class="truncate font-mono" title={`${b.name}${b.type ? `\n${b.type}` : ''}`}>{b.name}</div>
@@ -235,7 +235,7 @@
 {:else if text.trim() && !a}
 	<div role="alert" class="alert alert-warning alert-soft mb-4 text-sm">Spring Boot 로그로 보이지 않습니다. 시작할 때 나온 출력 전체를 붙여 넣어 주세요.</div>
 {:else if a}
-	{@const hl = headline(a)}
+	{const hl = $derived(headline(a))}
 	{#if runs.length > 1}
 		<div class="mb-3 flex flex-wrap items-center gap-2 text-sm" role="group" aria-label="실행 선택">
 			<span class="text-base-content/70">시작 {runs.length}번이 들어 있습니다:</span>
@@ -266,10 +266,10 @@
 			<h2 id="flow-h" class="font-semibold">시작 단계</h2>
 			<ol class="stage-list">
 				{#each a.stages as s, si (s.id)}
-					{@const st = STATUS[s.status]}
-					{@const def = S.STAGES[si]}
-					{@const hot = s.status === 'fail' || s.status === 'stopped'}
-					<li class="stage" class:last={si === a.stages.length - 1}>
+					{const st = $derived(STATUS[s.status])}
+					{const def = $derived(S.STAGES[si])}
+					{const hot = $derived(s.status === 'fail' || s.status === 'stopped')}
+					<li class={['stage', { last: si === a.stages.length - 1 }]}>
 						<span class="stage-dot bg-base-100 {st.cls}" aria-hidden="true">
 							{#if s.status === 'ok'}<CircleCheck size={20} />{:else if s.status === 'fail'}<CircleX size={20} />{:else if s.status === 'stopped'}<CirclePause size={20} />{:else if s.status === 'none'}<CircleMinus size={20} />{:else}<CircleDashed size={20} />{/if}
 						</span>
@@ -285,7 +285,7 @@
 									<summary class="text-base-content/70 cursor-pointer">근거 로그 {s.lines.length}줄</summary>
 									<div class="bg-base-200 rounded-box mt-1 max-h-60 overflow-auto p-2 font-mono">
 										{#each s.lines as n (n)}
-											{@const l = a.lines[n - 1]}
+											{const l = $derived(a.lines[n - 1])}
 											<button class="log-row" onclick={() => goLine(n)} title="전체 로그에서 보기">
 												<span class="text-base-content/70 w-10 shrink-0 text-right tabular-nums">{n}</span>
 												<span class="break-all whitespace-pre-wrap">{mk(l.msg ?? l.text)}</span>

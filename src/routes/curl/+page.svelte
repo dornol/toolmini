@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as C from '#lib/curl.js';
@@ -9,6 +10,8 @@
 	import { resolve } from '$app/paths';
 
 	let tab = $state<'convert' | 'verbose'>('convert');
+
+	urlTab(['convert', 'verbose'], () => tab, (t) => (tab = t));
 	let vtext = $state('');
 	onMount(() => {
 		if (location.hash === '#verbose') tab = 'verbose';
@@ -23,10 +26,6 @@
 	function saveToRequests() {
 		sessionStorage.setItem('requests-incoming', parsed?.ok ? C.toCurl(parsed.req) : input);
 		goto(resolve('/requests'));
-	}
-	function setTab(t: 'convert' | 'verbose') {
-		tab = t;
-		history.replaceState(null, '', t === 'verbose' ? '#verbose' : location.pathname + location.search);
 	}
 
 	const SAMPLE = `curl 'https://api.example.com/v1/orders?status=paid' \\
@@ -63,7 +62,7 @@
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('curl', (h) => {
-		if (h.target === 'verbose') { vtext = h.text; setTab('verbose'); } else { input = h.text; setTab('convert'); }
+		if (h.target === 'verbose') { vtext = h.text; tab = 'verbose'; } else { input = h.text; tab = 'convert'; }
 	});
 </script>
 
@@ -74,8 +73,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" class="tab" class:tab-active={tab === 'convert'} aria-selected={tab === 'convert'} onclick={() => setTab('convert')}>명령 변환</button>
-	<button role="tab" class="tab" class:tab-active={tab === 'verbose'} aria-selected={tab === 'verbose'} onclick={() => setTab('verbose')}>curl -v 출력 분석</button>
+	<button role="tab" class={['tab', { 'tab-active': tab === 'convert' }]} aria-selected={tab === 'convert'} onclick={() => (tab = 'convert')}>명령 변환</button>
+	<button role="tab" class={['tab', { 'tab-active': tab === 'verbose' }]} aria-selected={tab === 'verbose'} onclick={() => (tab = 'verbose')}>curl -v 출력 분석</button>
 </div>
 
 {#if tab === 'verbose'}
@@ -83,7 +82,7 @@
 {:else}
 {#if looksVerbose}
 	<div role="alert" class="alert alert-info alert-soft mb-3 text-sm">
-		curl -v 출력으로 보입니다. <button class="link" onclick={() => { vtext = input; setTab('verbose'); }}>curl -v 출력 분석 탭에서 보기</button>
+		curl -v 출력으로 보입니다. <button class="link" onclick={() => { vtext = input; tab = 'verbose'; }}>curl -v 출력 분석 탭에서 보기</button>
 	</div>
 {/if}
 <div class="grid gap-4 xl:grid-cols-2">

@@ -123,7 +123,7 @@
 						<span><strong>{errLine ? `${errLine}번째 줄 근처 ` : ''}문법 오류</strong> — {error.split('\n').slice(0, 4).join(' ')}{svg ? ' (아래는 마지막으로 그린 그림)' : ''}</span>
 					</div>
 				{/if}
-				<div class="border-base-300 rounded-box relative h-[50vh] flex-1 overflow-auto border p-4 lg:h-auto lg:min-h-0 {theme === 'dark' && !userInit ? 'bg-[#1f2020]' : 'bg-white'}" id="mmd-view" class:fit>
+				<div class={[['border-base-300 rounded-box relative h-[50vh] flex-1 overflow-auto border p-4 lg:h-auto lg:min-h-0 ', theme === 'dark' && !userInit ? 'bg-[#1f2020]' : 'bg-white'].join(''), { fit }]} id="mmd-view">
 					{#if busy && !svg}<span class="loading loading-spinner loading-sm absolute top-3 right-3"></span>{/if}
 					<!-- mermaid 가 securityLevel 'strict' 로 만든 SVG. 맞추지 않으면 원래 크기(px)로 -->
 					{@html fit || !svg ? svg : sizedSvg(svg).svg}

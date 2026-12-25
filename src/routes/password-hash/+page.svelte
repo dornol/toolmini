@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import { ALGOS, DEFAULT_PARAMS, hashPassword, verifyPassword, detect, type Algo, type Params } from '#lib/crypt.js';
 
 	let tab = $state<'hash' | 'verify' | 'htpasswd'>('hash');
+
+	urlTab(['hash', 'verify', 'htpasswd'], () => tab, (t) => (tab = t));
 	let htText = $state('');
 	const Htpasswd = () => import('./Htpasswd.svelte');
 
@@ -96,9 +99,9 @@
 <p class="page-lead">bcrypt · Argon2 · scrypt · PBKDF2 · Unix crypt($1$ $5$ $6$ $apr1$) 해시를 만들고, 붙여넣은 해시의 형식을 자동으로 알아내 검증합니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'hash'} class="tab" class:tab-active={tab === 'hash'} onclick={() => (tab = 'hash')}>해시 생성</button>
-	<button role="tab" aria-selected={tab === 'verify'} class="tab" class:tab-active={tab === 'verify'} onclick={() => (tab = 'verify')}>검증</button>
-	<button role="tab" aria-selected={tab === 'htpasswd'} class="tab" class:tab-active={tab === 'htpasswd'} onclick={() => (tab = 'htpasswd')}>.htpasswd</button>
+	<button role="tab" aria-selected={tab === 'hash'} class={['tab', { 'tab-active': tab === 'hash' }]} onclick={() => (tab = 'hash')}>해시 생성</button>
+	<button role="tab" aria-selected={tab === 'verify'} class={['tab', { 'tab-active': tab === 'verify' }]} onclick={() => (tab = 'verify')}>검증</button>
+	<button role="tab" aria-selected={tab === 'htpasswd'} class={['tab', { 'tab-active': tab === 'htpasswd' }]} onclick={() => (tab = 'htpasswd')}>.htpasswd</button>
 </div>
 
 {#if tab === 'hash'}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onFileHandoff } from '#lib/handoff.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import * as E from '#lib/epub.js';
@@ -212,31 +213,27 @@ Nobody remembered who lit it first.
 	// ── 보기 탭: static/reader (foliate-js, CSP 로 책 속 스크립트 차단) 를 iframe 으로 ──
 	const READER = asset('reader/index.html');
 	let tab = $state<'make' | 'view'>('make');
+	urlTab(['make', 'view'], () => tab, (t) => (tab = t));
 	/** 보기 탭을 한 번 열면 iframe 을 계속 둔다 (읽던 자리 유지) */
 	let viewerMounted = $state(false);
+	// 보기 탭을 처음 열 때 뷰어를 만든다 (누름·?tab=view·다른 도구에서 넘겨받음 모두): 처음 화면엔 iframe 을 안 띄운다
+	$effect(() => {
+		if (tab === 'view') viewerMounted = true;
+	});
 	let frame = $state<HTMLIFrameElement>();
 	let readerReady = false;
 	let pending: File | null = null;
-	function setTab(t: 'make' | 'view') {
-		tab = t;
-		if (t === 'view') viewerMounted = true;
-		const u = new URL(location.href);
-		if (t === 'view') u.searchParams.set('tab', 'view');
-		else u.searchParams.delete('tab');
-		history.replaceState(history.state, '', u);
-	}
 	function postToReader(file: File) {
 		frame?.contentWindow?.postMessage({ type: 'toolmini-reader-open', file }, location.origin);
 	}
 	/** 만든 책을 보기 탭에서 연다. 뷰어가 아직 준비 전이면 준비 신호를 받고 보낸다 */
 	function openInViewer(file: File) {
-		setTab('view');
+		tab = 'view';
 		if (readerReady) postToReader(file);
 		else pending = file;
 	}
 	onFileHandoff('epub', (h) => openInViewer(h.file));
 	onMount(() => {
-		if (new URLSearchParams(location.search).get('tab') === 'view') setTab('view');
 		const onmsg = (e: MessageEvent) => {
 			if (e.origin !== location.origin || e.source !== frame?.contentWindow || e.data?.type !== 'toolmini-reader-ready') return;
 			readerReady = true;
@@ -264,11 +261,11 @@ Nobody remembered who lit it first.
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-make" aria-selected={tab === 'make'} class="tab" class:tab-active={tab === 'make'} onclick={() => setTab('make')}>만들기 (TXT → EPUB)</button>
-	<button role="tab" id="tab-view" aria-selected={tab === 'view'} class="tab" class:tab-active={tab === 'view'} onclick={() => setTab('view')}>보기</button>
+	<button role="tab" id="tab-make" aria-selected={tab === 'make'} class={['tab', { 'tab-active': tab === 'make' }]} onclick={() => (tab = 'make')}>만들기 (TXT → EPUB)</button>
+	<button role="tab" id="tab-view" aria-selected={tab === 'view'} class={['tab', { 'tab-active': tab === 'view' }]} onclick={() => (tab = 'view')}>보기</button>
 </div>
 
-<div class:hidden={tab !== 'view'}>
+<div class={{ hidden: tab !== 'view' }}>
 	<section class="panel" aria-label="EPUB 보기">
 		<div class="card-body gap-2 p-2">
 			<div class="flex flex-wrap items-center gap-2 px-2 text-sm">
@@ -282,7 +279,7 @@ Nobody remembered who lit it first.
 	</section>
 </div>
 
-<div class:hidden={tab !== 'make'}>
+<div class={{ hidden: tab !== 'make' }}>
 
 <section class="panel" aria-labelledby="in-h">
 	<div class="card-body gap-3">
@@ -305,7 +302,7 @@ Nobody remembered who lit it first.
 					</thead>
 					<tbody>
 						{#each items as it, i (it.id)}
-							{@const a = analyses[i]}
+							{const a = $derived(analyses[i])}
 							<tr class={sel === i ? 'bg-base-200' : ''} onclick={() => sel !== i && select(i)}>
 								<td class="min-w-40"><input class="input input-xs w-full" bind:value={it.title} aria-label="{it.fileName} 제목" /></td>
 								<td class="min-w-28"><input class="input input-xs w-full" bind:value={it.author} aria-label="{it.fileName} 지은이" /></td>

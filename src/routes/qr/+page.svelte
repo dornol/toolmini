@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onFileHandoff } from '#lib/handoff.js';
 	import { onMount } from 'svelte';
 	import DropZone from '#lib/DropZone.svelte';
@@ -24,6 +25,7 @@
 
 	type Tab = 'qr' | 'barcode' | 'read';
 	let tab = $state<Tab>('qr');
+	urlTab(['qr', 'barcode', 'read'], () => tab, (t) => (tab = t));
 
 	const saveSvg = (svg: string, name: string) => saveFile(svg, name, 'image/svg+xml');
 
@@ -273,9 +275,9 @@
 <p class="page-lead">QR 코드와 1D/2D 바코드를 만들고, 이미지 속 코드를 읽습니다. 모두 브라우저 안에서 처리됩니다.</p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'qr'} class="tab" class:tab-active={tab === 'qr'} onclick={() => (tab = 'qr')}>QR 코드</button>
-	<button role="tab" aria-selected={tab === 'barcode'} class="tab" class:tab-active={tab === 'barcode'} onclick={() => (tab = 'barcode')}>바코드</button>
-	<button role="tab" aria-selected={tab === 'read'} class="tab" class:tab-active={tab === 'read'} onclick={() => (tab = 'read')}>읽기</button>
+	<button role="tab" aria-selected={tab === 'qr'} class={['tab', { 'tab-active': tab === 'qr' }]} onclick={() => (tab = 'qr')}>QR 코드</button>
+	<button role="tab" aria-selected={tab === 'barcode'} class={['tab', { 'tab-active': tab === 'barcode' }]} onclick={() => (tab = 'barcode')}>바코드</button>
+	<button role="tab" aria-selected={tab === 'read'} class={['tab', { 'tab-active': tab === 'read' }]} onclick={() => (tab = 'read')}>읽기</button>
 </div>
 
 {#if tab === 'qr'}
@@ -445,7 +447,7 @@
 						{#if imgSize.w && results.length}
 							<svg class="absolute inset-0 h-full w-full" viewBox="0 0 {imgSize.w} {imgSize.h}" preserveAspectRatio="none">
 								{#each results as r, i (i)}
-									{@const p = r.position}
+									{const p = $derived(r.position)}
 									<polygon
 										points="{p.topLeft.x},{p.topLeft.y} {p.topRight.x},{p.topRight.y} {p.bottomRight.x},{p.bottomRight.y} {p.bottomLeft.x},{p.bottomLeft.y}"
 										fill="{COLORS[i % COLORS.length]}33"
@@ -458,7 +460,7 @@
 					</div>
 					<div class="space-y-3">
 						{#each results as r, i (i)}
-							{@const w = parseWifi(r.text)}
+							{const w = $derived(parseWifi(r.text))}
 							<div class="read-result border-base-300 rounded-box border p-3" style="border-left: 4px solid {COLORS[i % COLORS.length]}">
 								<div class="mb-1 flex flex-wrap items-center gap-2">
 									<span class="badge badge-primary badge-soft read-format">{r.format}</span>

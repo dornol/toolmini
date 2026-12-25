@@ -8,10 +8,16 @@ import * as T from '../../src/lib/text.ts';
 import * as K from '../../src/lib/kev.ts';
 import { makeQr, QR_MAX_CHARS } from '../../src/lib/qr.ts';
 
-const time = (f) => {
-	const s = performance.now();
-	const r = f();
-	return [r, performance.now() - s];
+// 세 번 돌려 가장 빠른 시간: 한 번만 재면 여러 시험 파일이 함께 돌 때 GC·다른 작업에 걸린 한 번으로 비교가 뒤집힌다
+const time = (f, n = 3) => {
+	let r;
+	let best = Infinity;
+	for (let i = 0; i < n; i++) {
+		const s = performance.now();
+		r = f();
+		best = Math.min(best, performance.now() - s);
+	}
+	return [r, best];
 };
 // 같은 씨앗이면 같은 수열 (실패를 다시 볼 수 있게)
 function rng(seed) {

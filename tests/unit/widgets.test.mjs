@@ -1,7 +1,12 @@
 import { it } from 'vitest';
 // 큰 입력칸(BigText)과 이모지 격자를 Chromium·Firefox·WebKit 에서 실제 키보드 붙여 넣기·끌어 놓기·화살표로 (tests/fixtures/widgets/make.sh, Docker 시험 widgets)
 import assert from 'node:assert/strict';
+import * as KT from '../../src/lib/keytooltext.ts';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
+import * as SK from '../../src/lib/sshkey.ts';
+import * as JWT from '../../src/lib/jwt.ts';
+import { SAMPLE_JSON as JQ_SAMPLE } from '../../src/lib/jqrun.ts';
 
 const BIG_LEN = 168898; // page.mjs 의 1만 2천 줄 XML
 const SUMMARY = '큰 입력 · 164.9KB · 12,002줄';
@@ -45,6 +50,120 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 		// 2만 글자 넘는 문서: 50ms 뒤엔 아직 예전 미리보기, 0.6초 뒤엔 새 글. 짧은 글은 바로. 저장은 늘 마지막 글
 		assert.deepEqual(o.mdDelay, { chars: o.mdDelay.chars, shortNow: true, longNow: false, longLater: true, beforeSave: false, saved: { last: true, stale: false } });
 		assert.ok(o.mdDelay.chars > 20000);
+		// /jvm-flags 컨테이너 힙: 예시(docker run --memory=768m --cpus=1 + -Xmx1g)는 한도를 칸에 채우고 「힙 밖에 남는 메모리 없음」,
+		// 128MB 에서 MaxRAMPercentage=75 는 듣지 않고 64MB (실제 JVM 과 같음, tests/fixtures/jvmflags/mem.json), 칸에 2Gi 를 치면 1,536MB·G1,
+		// K8s limits(4Gi · 500m)는 4096m · 0.5
+		const h = o.jvmMem;
+		assert.deepEqual(h.sample, ['768m', '1']);
+		assert.match(h.sampleHeap, /최대 힙 1,024MB -Xmx · 메모리의 133% .*힙 밖에 남는 메모리 없음 .*GC ZGC 옵션으로 고름/);
+		assert.equal(h.small[0], '128m');
+		assert.match(h.small[1], /최대 힙 64MB 메모리 × MinRAMPercentage .*GC Serial JVM 이 고름 \(서버급 아님\)/);
+		assert.equal(h.small[2], true);
+		assert.match(h.typed, /최대 힙 1,536MB 메모리 × MaxRAMPercentage · 메모리의 75% 처음 힙 32MB .*512MB .*GC G1 JVM 이 고름 \(서버급\)/);
+		// 예산: 힙 1536 + G1 자료 71 (JDK 21 에서 잰 1g·2g 사이) + 메타스페이스 128 + 코드 캐시 240 + 스택 200 × 1MB = 2175MB > 2048MB → OOMKilled 알림,
+		// 스레드 50 · 메타스페이스 100 으로 고치면 1997MB
+		assert.deepEqual(h.budget, ['합 (다이렉트 버퍼 빼고) 2,175MB 메모리 2,048MB 의 106%', true]);
+		assert.equal(h.budget2, '합 (다이렉트 버퍼 빼고) 1,997MB 메모리 2,048MB 의 98%');
+		assert.deepEqual(h.k8s.slice(0, 2), ['4096m', '0.5']);
+		// /jvm-flags 의 링크 → /docker?tab=jvm 이 JVM 메모리 탭으로 열리고, 탭을 바꾸면 주소도 (첫 탭이면 ?tab= 없음)
+		// ?tab= (url-tab.svelte.ts) 를 쓰는 27쪽 (탭 변수가 mode·kind 인 bytes·hash·base64·uuid 포함): 두째 탭으로 열리고, 처음 탭을 누르면 주소에서 빠진다
+		assert.equal(Object.keys(o.urlTabs).length, 28);
+		for (const [slug, v] of Object.entries(o.urlTabs)) assert.deepEqual(v, { differs: true, back: '' }, slug);
+		assert.deepEqual(o.keypairLegacy, { selected: '양자내성 (PQC)', search: '?tab=pq', redirect: { selected: '양자내성 (PQC)', search: '?tab=pq' } });
+		// /jwt 암호 걸린 개인 키 (OpenSSL scrypt P-256): 비밀번호 칸이 나오고, 틀리면 알리고, 맞으면 ES256 토큰
+		// /jwt 서명 탭의 OpenSSH 키: 비밀번호를 넣기 전엔 안내, 넣으면 EdDSA 토큰. 그 토큰을 ssh-keygen 이 만든 .pub 의 공개 키로 검증
+		assert.equal(o.jwtOpenSsh.noPw, '암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요');
+		// 디코드 탭 검증 칸에 .pub 한 줄: 짝인 키는 일치, RSA .pub 는 EdDSA 토큰에 맞지 않는 키라고 알림
+		assert.deepEqual([o.jwtOpenSsh.verifyPub, o.jwtOpenSsh.verifyOther], ['✓ 서명 일치', 'EdDSA는 Ed25519·Ed448 공개 키로 검증합니다']);
+		{
+			const pubB64 = fs.readFileSync(new URL('../fixtures/sshenc/ed25519-chacha20-poly1305.pub', import.meta.url), 'utf8').split(' ')[1];
+			const x = Buffer.from(pubB64, 'base64').subarray(-32).toString('base64url');
+			const k = JWT.parseKey(JSON.stringify({ kty: 'OKP', crv: 'Ed25519', x })).key;
+			assert.equal(JSON.parse(Buffer.from(o.jwtOpenSsh.token.split('.')[0], 'base64url')).alg, 'EdDSA');
+			assert.ok(JWT.verifyToken(o.jwtOpenSsh.token, k), `${b}: 토큰이 .pub 키로 검증된다`);
+		}
+		assert.deepEqual(o.jwtEnc, { noPw: '암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요', pwField: true, wrong: '키 비밀번호가 틀렸습니다', token: { parts: 3, header: { alg: 'ES256', typ: 'JWT' } } });
+		// /ssh 암호 걸린 PKCS#8 (Ed25519): 풀면 ssh-keygen 이 평문 키에서 낸 지문 (tests/fixtures/jwtkeys/fingerprints.txt)
+		const edFp = fs.readFileSync(new URL('../fixtures/jwtkeys/fingerprints.txt', import.meta.url), 'utf8').match(/^ed25519 \d+ (\S+)/m)[1];
+		assert.deepEqual(o.sshEnc, { pwField: true, fpBefore: 0, wrong: '키 비밀번호가 틀렸습니다', fp: edFp, format: 'PEM (PKCS#8, 암호 걸림 · 풀어서 읽음)' });
+		// /ssh 암호 걸린 OpenSSH 키 (ssh-keygen, chacha20-poly1305): 맞으면 "맞습니다"와 암호 안에 있던 주석
+		assert.deepEqual(o.sshOpenssh, { pwField: true, commentBefore: 0, wrong: '키 비밀번호가 틀렸습니다', ok: '키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)', comment: 'fixture-ed25519-chacha20-poly1305', format: 'OpenSSH (openssh-key-v1, 암호 걸림 · 풀어서 읽음)' });
+		// /keystore "PEM 에서 추가": OpenSSL scrypt 로 암호를 건 P-256 키 + 짝 맞는 인증서 (키와 인증서 짝 확인까지 지나야 추가된다)
+		assert.deepEqual(o.keystoreScrypt, { wrong: '키 비밀번호가 틀렸습니다', ok: '개인키 항목 "fixture-p256" 를 추가했습니다 (인증서 1개)', alias: 'fixture-p256' });
+		// /ssh PuTTY .ppk: 암호 걸린 것(puttygen 기본 Argon2id)은 비밀번호로 MAC 확인, 암호 없는 것은 비밀번호 칸 없이 바로 확인, 주석을 고치면 MAC 오류
+		const { download: ppkDl, ...ppkRest } = o.sshPpk;
+		assert.deepEqual(ppkRest, { pwField: true, wrong: '키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)', ok: '키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)', plainOk: 1, plainPwField: 0, tampered: 1 });
+		// 풀린 .ppk 를 OpenSSH 형식으로 받은 파일: 이름은 확장자 없이 (Chromium 도 .txt 를 붙이지 않음), 다시 읽으면 puttygen 의 공개키·주석
+		assert.equal(ppkDl.name, 'id_ed25519');
+		const r = SK.analyzePrivate(ppkDl.text);
+		assert.deepEqual([r.format, r.encrypted, r.comment], ['openssh', false, 'fixture-default']);
+		assert.equal(SK.toOpenSshLine(r.pub).split(' ').slice(0, 2).join(' '), fs.readFileSync(new URL('../fixtures/ppk/default.pub', import.meta.url), 'utf8').trim().split(' ').slice(0, 2).join(' '));
+		// /docker JVM 탭 -XshowSettings (JDK 17, 1 GiB·1 CPU): 칸이 1024m·1·17 로, 계산 최대 힙 256 MiB 를 JVM 은 247.50M 로 찍어도 같다고
+		assert.deepEqual([o.jvmShowSettings.mem, o.jvmShowSettings.cpu, o.jvmShowSettings.jdk], ['1024m', '1', '17'], b);
+		assert.match(o.jvmShowSettings.read, /메모리 1(\.0)? ?Gi?B · CPU 1 · JDK 17/, b);
+		assert.match(o.jvmShowSettings.cmp, /^✓ JVM 이 찍은 최대 힙 247\.50? MiB 이 아래 계산.*Serial GC 는 생존 공간/, b);
+		assert.match(o.jvmShowSettings.heap, /^256(\.0)? ?MiB$/, b);
+		// /keystore keytool 출력 읽기 (JDK 21 한국어 -list -v): 항목 3개, 만료 배지는 날짜에 따라 바뀌어 꼴만. 지문은 출력의 SHA256 줄
+		{
+			const kt = KT.parseKeytoolText(fs.readFileSync(new URL('../fixtures/keytooltext/21-ko-j21-jks.v.txt', import.meta.url), 'utf8'));
+			// 저장소 유형은 출력 그대로(jks); 화면 글꼴 설정에 따라 대문자로 보일 수 있어 대소문자는 보지 않는다
+			assert.match(o.keytoolText.summary, /^jks · 항목 3개$/i, b);
+			assert.deepEqual(o.keytoolText.rows.map((r) => [r[0], r[1], r[2], r[4]]), kt.entries.map((e) => [e.alias, e.type, e.chain.map((c) => c.owner).join(' ← '), e.chain[0].sha256]), b);
+			for (const r of o.keytoolText.rows) assert.match(r[3], /^(\d+일 남음|만료됨 \(\d+일 지남\)) \d{4}\. \d\d\. \d\d\.$/, b);
+			assert.equal(o.keytoolText.notices, 0, b);
+			assert.match(o.keytoolText.bug, /JDK 25 한국어 메시지의 버그/, b);
+		}
+		// /x509 openssl -text 출력 (PEM 없음): 주체는 「C = KR」(1.1) 을 「C=KR」 로, IPv6 SAN 은 줄인 꼴로. 기간 배지는 날짜에 따라 바뀌어 있는지만
+		assert.deepEqual(o.x509Text, { cards: 1, subject: 'C=KR, ST=Seoul, O=Fixture Org, OU=Dev, CN=www.test.example', sans: 'DNS:www.test.example, DNS:*.api.test.example, IP:192.0.2.10, IP:2001:db8::1, email:ops@test.example, URI:https://test.example/id', status: 1, notice: true, chain: 0 }, b);
+		// /x509 개인 키 짝: 맞는 키 ✓, 다른 키 ✗ (nginx key values mismatch), 암호 걸린 키는 비밀번호를 넣으면 ✓. 키는 인증서 목록에 끼지 않음
+		const mis = '✗ PRIVATE KEY 는 넣은 인증서 어느 것과도 짝이 맞지 않습니다. nginx 는 key values mismatch, Tomcat·Spring Boot 는 시작하지 못합니다: 다른 CSR 로 받은 인증서이거나 키를 다시 만든 경우입니다.';
+		assert.deepEqual(o.x509Key, { ok: '✓ PRIVATE KEY 는 #1 fixture-p256 인증서와 짝이 맞습니다', bad: mis, encNoPw: 'ENCRYPTED PRIVATE KEY: 암호 걸린 개인 키입니다: 키 비밀번호를 넣으면 짝을 확인합니다', encOk: '✓ ENCRYPTED PRIVATE KEY 는 #1 fixture-p256 인증서와 짝이 맞습니다', csr: '✓ PRIVATE KEY 로 만든 CSR: chain.example / ✗ PRIVATE KEY 는 넣은 인증서와 짝이 맞지 않습니다 (CSR 과는 맞음): 이 CSR 로 받은 인증서가 아닙니다.', certCards: 1 });
+		// 확장자 없는 이름 내려받기: 화면에 보인 이름 그대로 (download.ts 가 없으면 Chromium 은 myapp.txt)
+		assert.deepEqual(o.dlNames, { logrotate: { shown: 'myapp', got: 'myapp' } });
+		// /jwt 헤더 점검: 자기 jwk 로 서명한 토큰은 검증 키를 넣지 않아도 "스스로 보증" 오류
+		assert.deepEqual(o.jwtHeader, ['헤더 키(jwk)로 서명이 맞음: 토큰이 스스로 보증함']);
+		// 탭 주소는 urlTab 한 곳에서: 누르면 ?tab= 이 적히고, ?tab=view 는 EPUB 뷰어를 만들고, ?tab=jq 는 예제를 jq 용으로 바꾼다
+		{
+			const { jsonInput, ...rest } = o.tabExtras;
+			assert.deepEqual(rest, { curl: '?tab=verbose', nginx: '?tab=read', http: '?tab=cors', epubIframe: 1 });
+			assert.equal(jsonInput, JQ_SAMPLE);
+		}
+		// HS 시크릿 칸에 키: 서명하지 않고 알림 (공개 키면 짝인 개인 키를). 보통 시크릿은 서명
+		{
+			const H = 'HS256 시크릿 칸에 ';
+			const W = '키가 들어 있습니다. 키 글자를 HMAC 비밀로 쓰면 그 키를 아는 누구나 같은 토큰을 만듭니다. ';
+			assert.deepEqual(o.hsKeyAsSecret, {
+				pem: { error: `${H}${W}이 키로 서명하려면 알고리즘을 RS256(으)로 바꾸세요`, token: 1 },
+				pub: { error: `${H}공개 ${W}공개 키로는 서명할 수 없으니 짝인 개인 키를 넣고 알고리즘을 EdDSA(으)로 바꾸세요`, token: 1 },
+				secret: { error: null, token: 3 }
+			});
+		}
+		// /jwt 서명 탭의 PuTTY .ppk (v3, 암호 있음): 틀린 비밀번호는 알리고, 맞으면 만든 토큰이 같은 키의 .pub 로 검증된다
+		assert.equal(o.jwtPpk.wrongPw, '키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)');
+		{
+			const [h, p, sig] = o.jwtPpk.token.split('.');
+			assert.equal(JSON.parse(Buffer.from(h, 'base64url')).alg, 'EdDSA');
+			const [type, b64] = fs.readFileSync(new URL('../fixtures/ppk/default.pub', import.meta.url), 'utf8').trim().split(/\s+/);
+			assert.equal(type, 'ssh-ed25519');
+			const pub = crypto.createPublicKey({ key: JWT.openSshPublicJwk(type, b64), format: 'jwk' });
+			assert.ok(crypto.verify(null, Buffer.from(`${h}.${p}`), pub, Buffer.from(sig, 'base64url')), 'default.pub 로 검증');
+		}
+		// /ssh 키 탭의 「이 키로 JWT 서명」 → /jwt 서명 탭 (EdDSA, 키, 비밀번호 칸). 공개키만이면 단추 없음
+		assert.deepEqual(o.sshToJwt, { pubOnly: 0, search: '?tab=sign', alg: 'EdDSA', keyHead: '-----BEGIN OPENSSH PRIVATE KEY-----', pwField: true });
+		// /keypair 의 「이 키로 JWT 서명」: Ed25519 → EdDSA, P-384 → ES384, 헤더에 kid(RFC 7638 thumbprint, base64url 43자). X25519 는 단추 없음
+		assert.deepEqual(o.keypairToJwt, {
+			ed25519: { generated: true, button: 1, alg: 'EdDSA', header: { alg: 'EdDSA', kid: true } },
+			p384: { generated: true, button: 1, alg: 'ES384', header: { alg: 'ES384', kid: true } },
+			x25519: { generated: true, button: 0 }
+		});
+		// 홈에 붙여 넣은 키 → JWT 서명 추천: 키에 맞는 알고리즘으로 (기본 HS256 그대로면 키 글자를 HMAC 비밀로 쓴다)
+		assert.deepEqual(o.homeKeyToJwt, { openssh: { alg: 'EdDSA', search: '?tab=sign' }, pem: { alg: 'RS256', search: '?tab=sign' } });
+		// 탭 바꾸기·jq 공유 링크 뒤 다른 도구 → 뒤로: 주소와 화면이 함께 돌아온다
+		assert.deepEqual(o.historyBack, { curl: { path: '/curl/', h1: 'curl 변환 · -v 분석' }, jq: { path: '/json/', h1: 'JSON 포매터 · jq · 스키마' } });
+		// RFC 7797 떼어 낸 토큰: 디코딩 실패 대신 안내와 crit·b64 점검
+		assert.deepEqual(o.jwtDetached, { note: '내용을 떼어 낸(detached) 토큰입니다: 가운데가 비어 있고, 내용은 따로 전달됩니다 (RFC 7515 부록 F·RFC 7797).', issues: ['crit: b64', 'b64: false (서명 입력에 내용을 그대로 씀)'], verify: '내용을 떼어 낸 토큰이라 서명을 확인할 수 없습니다: 따로 받은 내용을 가운데에 넣으세요 (b64:false 면 내용 그대로, 아니면 base64url 로)' });
+		assert.deepEqual(o.dockerTab, { url: '/docker/?tab=jvm', selected: 'JVM 메모리', paketo: true, afterClick: '?tab=stats', first: '' });
+		assert.match(h.k8s[2], /최대 힙 3,072MB -Xmx .*GC G1 옵션으로 고름/);
 		assert.deepEqual(o.emojiMore, { label: '더 보기 (1,683개 남음)', after: 720, label2: '더 보기 (1,203개 남음)', clicks: 4, all: 1923, gone: 0, reset: 240 });
 		assert.equal(o.emojiTabStops, 1);
 		const p = o.emojiPerRow;

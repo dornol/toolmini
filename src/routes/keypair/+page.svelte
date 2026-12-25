@@ -1,9 +1,13 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import { onMount } from 'svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import PqKeyPanel from '#lib/PqKeyPanel.svelte';
 	import { generateKey, isSupported, type KeyAlg, type Curve, type GeneratedKey } from '#lib/keys.js';
 	import { saveFile } from '#lib/download.js';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { sendTo } from '#lib/handoff.js';
 
 	const ALGS: { value: KeyAlg; label: string; desc: string }[] = [
 		{ value: 'Ed25519', label: 'Ed25519', desc: '서명용. SSH·JWT(EdDSA)에 권장. 빠르고 키가 짧음' },
@@ -15,6 +19,8 @@
 	let supported = $state(true);
 	/** 일반(WebCrypto) / 양자내성(PQC) */
 	let type = $state<'classic' | 'pq'>('classic');
+	// 주소: ?tab=pq (다른 도구와 같게). 예전 링크 ?type=pq 도 연다
+	urlTab(['classic', 'pq'], () => type, (t) => (type = t));
 	let alg = $state<KeyAlg>('Ed25519');
 	let rsaBits = $state<2048 | 3072 | 4096>(3072);
 	let curve = $state<Curve>('P-256');
@@ -28,14 +34,15 @@
 
 	onMount(() => {
 		supported = isSupported();
-		if (new URLSearchParams(location.search).get('type') === 'pq') type = 'pq';
+		const u = new URL(location.href);
+		if (u.searchParams.get('type') === 'pq') {
+			u.searchParams.delete('type');
+			history.replaceState(history.state, '', u);
+			type = 'pq';
+		}
 	});
 	function setType(t: 'classic' | 'pq') {
 		type = t;
-		const u = new URL(location.href);
-		if (t === 'pq') u.searchParams.set('type', 'pq');
-		else u.searchParams.delete('type');
-		history.replaceState(history.state, '', u);
 	}
 
 	// 옵션을 바꾸면 이전 결과는 다른 키이므로 지운다
@@ -83,6 +90,11 @@
 
 	// octet-stream: text/plain 이면 확장자 없는 id_rsa 같은 파일명에 브라우저가 .txt를 붙인다
 	const download = (o: Out) => saveFile(o.text, o.filename);
+	/** 서명 키(RSA·ECDSA·Ed25519, X25519 는 키 합의 전용)를 /jwt 서명 탭으로: 개인 JWK 째 (kid = RFC 7638 thumbprint 가 헤더에 들어간다) */
+	const jwtSignable = $derived(!!key && (key.jwk.private.kty === 'RSA' || key.jwk.private.kty === 'EC' || key.jwk.private.crv === 'Ed25519'));
+	function signJwt() {
+		if (key && sendTo('jwt', JSON.stringify(key.jwk.private, null, 2), 'sign')) goto(resolve('/jwt'));
+	}
 </script>
 
 <h1 class="page-title">비대칭키 생성기</h1>
@@ -91,8 +103,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-classic" aria-selected={type === 'classic'} class="tab" class:tab-active={type === 'classic'} onclick={() => setType('classic')}>RSA · ECDSA · Ed25519 · X25519</button>
-	<button role="tab" id="tab-pq" aria-selected={type === 'pq'} class="tab" class:tab-active={type === 'pq'} onclick={() => setType('pq')}>양자내성 (PQC)</button>
+	<button role="tab" id="tab-classic" aria-selected={type === 'classic'} class={['tab', { 'tab-active': type === 'classic' }]} onclick={() => setType('classic')}>RSA · ECDSA · Ed25519 · X25519</button>
+	<button role="tab" id="tab-pq" aria-selected={type === 'pq'} class={['tab', { 'tab-active': type === 'pq' }]} onclick={() => setType('pq')}>양자내성 (PQC)</button>
 </div>
 
 {#if type === 'pq'}
@@ -171,16 +183,17 @@
 			<div class="flex flex-wrap items-center gap-3">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
 					{#if key.ssh}
-						<button role="tab" aria-selected={format === 'ssh'} class="tab" class:tab-active={format === 'ssh'} onclick={() => (format = 'ssh')}>OpenSSH</button>
+						<button role="tab" aria-selected={format === 'ssh'} class={['tab', { 'tab-active': format === 'ssh' }]} onclick={() => (format = 'ssh')}>OpenSSH</button>
 					{/if}
-					<button role="tab" aria-selected={format === 'pem'} class="tab" class:tab-active={format === 'pem'} onclick={() => (format = 'pem')}>PEM</button>
-					<button role="tab" aria-selected={format === 'jwk'} class="tab" class:tab-active={format === 'jwk'} onclick={() => (format = 'jwk')}>JWK</button>
+					<button role="tab" aria-selected={format === 'pem'} class={['tab', { 'tab-active': format === 'pem' }]} onclick={() => (format = 'pem')}>PEM</button>
+					<button role="tab" aria-selected={format === 'jwk'} class={['tab', { 'tab-active': format === 'jwk' }]} onclick={() => (format = 'jwk')}>JWK</button>
 				</div>
 				{#if format === 'ssh' && key.ssh}
 					<span class="text-base-content/70 text-sm">지문 <code class="font-mono text-base-content">{key.ssh.fingerprint}</code></span>
 				{:else if format === 'jwk'}
 					<span class="text-base-content/70 text-sm">kid = RFC 7638 thumbprint</span>
 				{/if}
+				{#if jwtSignable}<button class="btn btn-sm ml-auto" id="keypair-to-jwt" onclick={signJwt}>이 키로 JWT 서명</button>{/if}
 			</div>
 
 			{#each outputs as o (o.filename)}

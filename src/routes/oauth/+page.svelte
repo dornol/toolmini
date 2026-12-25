@@ -158,7 +158,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
-		<button role="tab" id="tab-{k}" class="tab" class:tab-active={tab === k} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
+		<button role="tab" id="tab-{k}" class={['tab', { 'tab-active': tab === k }]} aria-selected={tab === k} onclick={() => setTab(k)}>{label}</button>
 	{/each}
 </div>
 <section class="panel rounded-tl-none" aria-labelledby="tab-{tab}">
@@ -238,7 +238,7 @@
 						</div>
 						<input class="input input-sm grow font-mono" bind:value={tokenEndpoint} placeholder="token_endpoint" aria-label="token_endpoint" spellcheck="false" />
 					</div>
-					{@const curl = O.tokenCurl({ tokenEndpoint: tokenEndpoint || 'TOKEN_ENDPOINT', clientId: clientId || 'CLIENT_ID', redirectUri, code: cbCode, codeVerifier: usePkce ? verifier : undefined, auth: tokenAuth })}
+					{const curl = $derived(O.tokenCurl({ tokenEndpoint: tokenEndpoint || 'TOKEN_ENDPOINT', clientId: clientId || 'CLIENT_ID', redirectUri, code: cbCode, codeVerifier: usePkce ? verifier : undefined, auth: tokenAuth }))}
 					<div class="relative"><pre id="p-curl" class="output overflow-x-auto text-xs">{curl}</pre><div class="absolute top-2 right-2"><CopyButton text={curl} /></div></div>
 					<p class="text-base-content/70 text-xs">client_secret 은 <code>$CLIENT_SECRET</code> 환경 변수로 둡니다. invalid_grant 가 오면 코드가 만료·재사용됐거나 redirect_uri·code_verifier 가 인가 요청 때와 다른 것입니다.</p>
 				{/if}

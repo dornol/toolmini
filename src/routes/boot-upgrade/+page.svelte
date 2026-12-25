@@ -85,7 +85,7 @@
 			<div class="flex flex-wrap items-center gap-1">
 				<div role="tablist" class="tabs tabs-box tabs-sm flex-wrap">
 					{#each files as f, i (i)}
-						<button role="tab" class="tab" class:tab-active={i === active} aria-selected={i === active} onclick={() => (active = i)}>{f.name}</button>
+						<button role="tab" class={['tab', { 'tab-active': i === active }]} aria-selected={i === active} onclick={() => (active = i)}>{f.name}</button>
 					{/each}
 				</div>
 				{#if files.length > 1 && files[active]}<button class="btn btn-ghost btn-xs" aria-label="{files[active].name} 빼기" onclick={() => removeFile(active)}>×</button>{/if}

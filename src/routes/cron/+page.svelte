@@ -161,7 +161,7 @@
 		</div>
 		<div class="flex flex-wrap gap-1 font-mono text-xs">
 			{#each fieldKeys as k, i (k)}
-				{@const raw = expr.trim().split(/\s+/)[i] ?? ''}
+				{const raw = $derived(expr.trim().split(/\s+/)[i] ?? '')}
 				<span class="badge {parsed.ok === false && parsed.field === k ? 'badge-error' : 'badge-ghost'} gap-1" data-field={k}>
 					<span class="text-base-content/70">{FIELD_LABEL[k as keyof typeof FIELD_LABEL]}</span>{expr.trim().startsWith('@') ? '' : raw}
 				</span>
@@ -177,7 +177,7 @@
 		{#if combineNote}<p class="text-warning text-sm" id="combine-note">⚠ {combineNote}</p>{/if}
 		<div class="flex flex-wrap gap-1">
 			{#each PRESETS as p (p.label)}
-				{@const pr = presetFor(p)}
+				{const pr = $derived(presetFor(p))}
 				{#if pr}<button class="btn btn-xs btn-ghost border-base-300" onclick={() => ((expr = pr.expr), dialectSel === 'auto' && (dialectSel = dialect))}>{p.label}</button>{/if}
 			{/each}
 		</div>
@@ -204,7 +204,7 @@
 					<table class="table table-xs" id="runs">
 						<tbody>
 							{#each runs.times as t, i (t)}
-								{@const r = fmtRun(t)}
+								{const r = $derived(fmtRun(t))}
 								<tr>
 									<td class="text-base-content/70 w-6 text-right">{i + 1}</td>
 									<td class="font-mono whitespace-nowrap">{r.date} <span class={r.dow === '토' || r.dow === '일' ? 'text-error' : 'text-base-content/70'}>({r.dow})</span> {r.time}</td>

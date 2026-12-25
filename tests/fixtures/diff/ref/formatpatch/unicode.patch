@@ -1,0 +1,22 @@
+From 5db38a2eade37747ce37d877502b98f27ade6468 Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change unicode
+
+---
+ unicode | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/unicode b/unicode
+index f585902..94ef518 100644
+--- a/unicode
++++ b/unicode
+@@ -1,3 +1,3 @@
+-안녕하세요
++안녕하세요!
+ 😀 emoji
+-naïve
++naïve café
+-- 
+2.47.3
+

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onHandoff, sendTo } from '#lib/handoff.js';
+	import { tabFromUrl, writeTabUrl } from '#lib/tab-url.js';
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import * as B from '#lib/baseimage.js';
@@ -7,6 +9,7 @@
 	import * as D from '#lib/docker.js';
 	import * as F from '#lib/dockerfile.js';
 	import * as J from '#lib/jvm.js';
+	import { isShowSettings, parseShowSettings, shownHeap, sameShown } from '#lib/showsettings.js';
 	import * as K from '#lib/k8s.js';
 	import * as S from '#lib/dockerstats.js';
 	import * as DF from '#lib/dockerdf.js';
@@ -23,6 +26,14 @@
 		['topology', '구조 그림 · 점검']
 	];
 	let tab = $state<Tab>('run');
+	// ?tab=jvm 처럼 주소로 탭을 열 수 있게 (/jvm-flags 의 링크·공유한 링크)
+	function setTab(t: Tab) {
+		tab = t;
+		writeTabUrl(t, 'run');
+	}
+	onMount(() => {
+		tab = tabFromUrl(TABS.map(([k]) => k)) ?? tab;
+	});
 
 	// ── 구조 그림 (compose·K8s 매니페스트) ──
 	let topoText = $state('');
@@ -151,6 +162,17 @@ CMD java -Xmx512m -jar app.jar`;
 	let cpuIn = $state('2');
 	let jdk = $state<17 | 21 | 25>(21);
 	let hostMemIn = $state('16g');
+	// java -XshowSettings 출력: 한도·JDK 를 칸에 채우고, JVM 이 찍은 최대 힙을 계산과 맞춘다 (showsettings.ts)
+	let settingsText = $state('');
+	const shown = $derived(settingsText.trim() && isShowSettings(settingsText) ? parseShowSettings(settingsText) : null);
+	function applySettings(text: string) {
+		settingsText = text;
+		const s = isShowSettings(text) ? parseShowSettings(text) : null;
+		if (!s) return;
+		if (s.memLimit !== undefined) memIn = s.memLimit === null ? '' : `${Math.round(s.memLimit / J.Mi)}m`;
+		if (s.provider) cpuIn = s.cpus === null ? '' : String(s.cpus);
+		if (s.jdk === 17 || s.jdk === 21 || s.jdk === 25) jdk = s.jdk;
+	}
 	let hostCpu = $state(8);
 	let ramPct = $state<number | null>(null);
 	let threads = $state(250);
@@ -279,7 +301,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 
 	// 홈 화면에서 붙여 넣은 글 받기 (handoff.ts)
 	onHandoff('docker', (h) => {
-		if (h.target === 'df') { tab = 'df'; dfText = h.text; } else if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
+		if (h.target === 'jvm') { tab = 'jvm'; applySettings(h.text); } else if (h.target === 'df') { tab = 'df'; dfText = h.text; } else if (h.target === 'stats') { tab = 'stats'; statsIn = h.text; } else if (h.target === 'topology') { tab = 'topology'; topoText = h.text; } else if (h.target === 'dockerfile') { tab = 'dockerfile'; dfMode = 'lint'; dfIn = h.text; } else if (h.target === 'compose') { tab = 'run'; dir = 'toRun'; composeIn = h.text; } else { tab = 'run'; dir = 'toCompose'; runIn = h.text; }
 	});
 </script>
 
@@ -291,7 +313,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => (tab = k)}>{l}</button>
+		<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => setTab(k)}>{l}</button>
 	{/each}
 </div>
 
@@ -330,7 +352,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 					<div class="flex items-center gap-2">
 						<h2 class="font-semibold">{dir === 'toCompose' ? 'compose.yaml' : 'docker 명령'}</h2>
 						{#if dir === 'toCompose'}<button class="btn btn-xs btn-ghost border-base-300 ml-auto" id="run-topo" onclick={() => showTopo(conv.out)}>그림으로 보기</button>{/if}
-						<span class:ml-auto={dir !== 'toCompose'}><CopyButton text={conv.out} /></span>
+						<span class={{ 'ml-auto': dir !== 'toCompose' }}><CopyButton text={conv.out} /></span>
 					</div>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex : 가로 스크롤되는 코드 영역을 키보드로도 스크롤하려면 포커스가 필요하다 -->
 					<pre class="output overflow-x-auto break-normal! whitespace-pre!" id="run-out" tabindex="0" aria-label="변환 결과">{conv.out}</pre>
@@ -490,7 +512,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 									</div>
 									<ul class="divide-base-300 divide-y text-sm">
 										{#each bases as b (b.line)}
-											{@const cmd = B.versionCommand(b)}
+											{const cmd = $derived(B.versionCommand(b))}
 											<li class="py-2" data-image={b.image}>
 												<div class="flex flex-wrap items-center gap-2">
 													<span class="text-base-content/70 font-mono text-xs">{b.line}줄</span>
@@ -552,6 +574,29 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 				</div>
 			</div>
 			{#if memBad}<p class="text-error text-sm" role="alert">메모리는 512m, 1g, 1.5G, 512Mi 처럼 적으세요.</p>{/if}
+			<details class="text-sm" open={!!settingsText}>
+				<summary class="cursor-pointer">컨테이너 안에서 찍은 <code>java -XshowSettings:all -version</code> 출력으로 채우기</summary>
+				<p class="text-base-content/70 mt-1 text-xs">
+					<code>:system</code> 은 cgroup 한도(메모리·CPU), <code>:vm</code> 은 JVM 이 잡은 최대 힙을 찍습니다 (둘을 같이 주면 마지막 것만 나와 <code>:all</code> 이 둘 다). 예: <code>docker exec 컨테이너 java -XshowSettings:all -version</code>
+				</p>
+				<textarea id="jvm-settings" class="textarea mt-1 h-24 w-full font-mono text-xs" value={settingsText} oninput={(e) => applySettings(e.currentTarget.value)} spellcheck="false" placeholder={'VM settings:\n    Max. Heap Size (Estimated): 247.50M\n...\nOperating System Metrics:\n    Memory Limit: 1.00G'}></textarea>
+				{#if settingsText.trim() && !shown}<p class="text-base-content/70 text-xs">-XshowSettings 출력이 아닙니다 (VM settings: · Operating System Metrics: 가 있어야).</p>{/if}
+				{#if shown}
+					<p class="mt-1 text-xs" id="jvm-settings-read">
+						읽은 값: 메모리 {shown.memLimit === undefined ? '(줄 없음: :system 이나 :all 로)' : shown.memLimit === null ? '제한 없음' : J.fmtMem(shown.memLimit)} · CPU {shown.provider ? (shown.cpus ?? `제한 없음 (보이는 CPU ${shown.effectiveCpus})`) : '(줄 없음)'}{shown.jdk ? ` · JDK ${shown.jdk}` : ''}{shown.jdk && ![17, 21, 25].includes(shown.jdk) ? ' (이 계산은 17·21·25 만)' : ''}
+					</p>
+					{#if shown.maxHeapShown !== null}
+						{const want = $derived(shownHeap(ergo.maxHeap, ergo.gc))}
+						{#if sameShown(shown.maxHeapShown, want)}
+							<p class="text-success mt-1" id="jvm-settings-cmp">✓ JVM 이 찍은 최대 힙 {J.fmtMem(shown.maxHeapShown, 2)} 이 아래 계산(옵션 없이 띄웠을 때)과 같습니다{ergo.gc === 'Serial' ? ' — Serial GC 는 생존 공간 한 칸을 빼고 찍어 MaxHeapSize 보다 조금 작게 보입니다' : ''}.</p>
+						{:else}
+							<p class="text-warning mt-1" id="jvm-settings-cmp">
+								JVM 이 찍은 최대 힙 {J.fmtMem(shown.maxHeapShown, 2)}, 아래 계산으로는 {J.fmtMem(want, 2)}: 실행 옵션(-Xmx·-XX:MaxRAMPercentage·JAVA_TOOL_OPTIONS)을 주고 찍었거나{shown.memLimit === null ? ', 메모리 제한이 없어 노드 메모리(위 칸)가 실제와 다를' : ''} 수 있습니다.
+							</p>
+						{/if}
+					{/if}
+				{/if}
+			</details>
 
 			<div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
 				<div class="min-w-0 space-y-3" id="jvm-ergo">
@@ -577,7 +622,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 						<input id="jvm-pct" type="number" min="1" max="100" step="5" class="input input-sm mt-1 ml-2 w-24" placeholder="75" bind:value={ramPct} />
 					</label>
 					{#if ergoPct}
-						{@const left = ergoPct.phys - ergoPct.maxHeap}
+						{const left = $derived(ergoPct.phys - ergoPct.maxHeap)}
 						<p class="text-sm" id="ergo-pct">
 							최대 힙 <span class="font-mono font-semibold">{J.fmtMem(ergoPct.maxHeap)}</span>, 힙 밖에 남는 메모리 <span class="font-mono font-semibold">{J.fmtMem(left)}</span>
 						</p>
@@ -702,7 +747,7 @@ b48m5qe3j7yi   regular        1.9MB     5 seconds ago   2 seconds ago   5       
 						<dt class="text-base-content/70">한도 합계</dt>
 						<dd>{#if stats.host || stats.kind === 'k8s'}<span class="font-mono font-semibold" id="stats-limits">{S.fmt(stats.limitSum)}</span>{' '}<span class="text-base-content/70">({stats.limited}개{stats.noLimit ? `, 한도 없음 ${stats.noLimit}개` : ''})</span>{:else}<span class="text-base-content/70">호스트 메모리를 알아야 셉니다</span>{/if}</dd>
 					</div>
-					<div class:hidden={stats.kind === 'k8s'}>
+					<div class={{ hidden: stats.kind === 'k8s' }}>
 						<dt class="text-base-content/70">호스트 메모리</dt>
 						<dd>{#if stats.host}<span class="font-mono font-semibold" id="stats-hostval">{S.fmt(stats.host.bytes)}</span>{' '}<span class="text-base-content/70">{stats.host.from === 'input' ? '(넣은 값)' : '(한도 없는 컨테이너의 LIMIT)'}</span>{:else}<span class="text-base-content/70">모름</span>{/if}</dd>
 					</div>

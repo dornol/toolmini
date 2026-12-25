@@ -100,7 +100,7 @@
 {#if parseError}
 	<div role="alert" class="alert alert-error alert-soft mb-4 text-sm">{parseError}</div>
 {:else if ok}
-	{@const plan = ok.plan}
+	{const plan = $derived(ok.plan)}
 	<section class="panel" aria-labelledby="sum-h">
 		<div class="card-body gap-3">
 			<div class="flex flex-wrap items-center gap-2">
@@ -153,7 +153,7 @@
 						<thead><tr>{#each plan.table.columns as c (c)}<th>{c}</th>{/each}</tr></thead>
 						<tbody>
 							{#each plan.table.rows as r, i (i)}
-								<tr>{#each plan.table.columns as c (c)}<td class:text-error={(c === 'type' && r[c] === 'ALL') || (c === 'Extra' && /filesort|temporary|join buffer/.test(r[c] ?? ''))}>{r[c]}</td>{/each}</tr>
+								<tr>{#each plan.table.columns as c (c)}<td class={{ 'text-error': (c === 'type' && r[c] === 'ALL') || (c === 'Extra' && /filesort|temporary|join buffer/.test(r[c] ?? '')) }}>{r[c]}</td>{/each}</tr>
 							{/each}
 						</tbody>
 					</table>
@@ -164,9 +164,9 @@
 {/if}
 
 {#snippet nodeView(n: PlanNode, total: number)}
-	{@const mis = misestimate(n)}
-	{@const share = total && n.selfMs !== undefined ? n.selfMs / total : null}
-	{@const level = hintByNode.get(n.id)}
+	{const mis = $derived(misestimate(n))}
+	{const share = $derived(total && n.selfMs !== undefined ? n.selfMs / total : null)}
+	{const level = $derived(hintByNode.get(n.id))}
 	<li role="treeitem" aria-selected={selected === n.id} aria-expanded={n.children.length ? true : undefined} id="node-{n.id}" class="plan-node">
 		<div class="node-row rounded-box border p-2 {selected === n.id ? 'border-primary' : 'border-base-300'}">
 			<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">

@@ -203,7 +203,7 @@
 						<thead><tr><th class="text-right">#</th><th>클래스</th><th class="text-right">객체 수</th><th class="text-right">크기</th><th class="text-right">비율</th></tr></thead>
 						<tbody>
 							{#each topRows as r (r.cls)}
-								{@const k = H.kindOf(r.cls)}
+								{const k = $derived(H.kindOf(r.cls))}
 								<tr>
 									<td class="text-base-content/60 text-right tabular-nums">{r.rank}</td>
 									<td class="max-w-0 min-w-56">

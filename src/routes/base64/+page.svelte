@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff, onFileHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -9,6 +10,8 @@
 	import { saveFile } from '#lib/download.js';
 
 	let mode = $state<'encode' | 'decode'>('encode');
+
+	urlTab(['encode', 'decode'], () => mode, (t) => (mode = t));
 	let input = $state('');
 	let urlSafe = $state(false);
 
@@ -135,8 +138,8 @@
 	<div class="card-body">
 		<div class="flex flex-wrap items-center gap-4">
 			<div role="tablist" class="tabs tabs-box tabs-sm">
-				<button role="tab" aria-selected={mode === 'encode'} class="tab" class:tab-active={mode === 'encode'} onclick={() => (mode = 'encode')}>인코딩</button>
-				<button role="tab" aria-selected={mode === 'decode'} class="tab" class:tab-active={mode === 'decode'} onclick={() => (mode = 'decode')}>디코딩</button>
+				<button role="tab" aria-selected={mode === 'encode'} class={['tab', { 'tab-active': mode === 'encode' }]} onclick={() => (mode = 'encode')}>인코딩</button>
+				<button role="tab" aria-selected={mode === 'decode'} class={['tab', { 'tab-active': mode === 'decode' }]} onclick={() => (mode = 'decode')}>디코딩</button>
 			</div>
 			{#if mode === 'encode'}
 				<label class="label text-sm"><input type="checkbox" class="toggle toggle-sm toggle-primary" bind:checked={urlSafe} /> URL-safe (-_ , 패딩 제거)</label>

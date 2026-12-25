@@ -1,0 +1,19 @@
+From 90dd6bfd9113bd646f898eb5a47781506b44dda4 Mon Sep 17 00:00:00 2001
+From: t <t@example.com>
+Date: Thu, 1 Jan 2026 00:00:00 +0000
+Subject: [PATCH] change text-to-empty
+
+---
+ text-to-empty | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/text-to-empty b/text-to-empty
+index 814f4a4..e69de29 100644
+--- a/text-to-empty
++++ b/text-to-empty
+@@ -1,2 +0,0 @@
+-one
+-two
+-- 
+2.47.3
+

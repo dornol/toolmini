@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "a76c209547491ce3"
+     "hash": "5a0e0f2373b54f34"
     }
    ]
   },
@@ -1221,6 +1221,35 @@
     }
    ]
   },
+  "/jvm-flags": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 1,
+    "clicked": 10
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "2dfc83c666ba3777"
+    },
+    {
+     "step": "예시: JDK 8 시절 Tomcat",
+     "hash": "9fe059d2f9f709d1"
+    },
+    {
+     "step": "예시: Dockerfile",
+     "hash": "813df7ca922fbcaa"
+    },
+    {
+     "step": "예시: 뜨지 않는 조합",
+     "hash": "d1bdc03162d36071"
+    }
+   ]
+  },
   "/jwt": {
    "smoke": {
     "errors": [],
@@ -1384,13 +1413,13 @@
     "missing": [],
     "external": [],
     "leaks": [],
-    "filled": 7,
+    "filled": 8,
     "clicked": 8
    },
    "outputs": [
     {
      "step": "열기",
-     "hash": "99eea93f8f459706"
+     "hash": "275225eac3c21945"
     }
    ]
   },
@@ -1687,7 +1716,7 @@
     },
     {
      "step": ".htpasswd 만들기",
-     "hash": "b845db5672885609"
+     "hash": "a1845551a2984eea"
     },
     {
      "step": "홈에서 넘긴 .htpasswd",
@@ -2054,27 +2083,27 @@
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: OpenSSH 개인키",
-     "hash": "87d0352bf6748ced"
+     "hash": "cf5abe6d8cf57e9d"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: 암호 걸린 키",
-     "hash": "b55ffc07446b68fe"
+     "hash": "4d39ca0dd7751b15"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: PuTTY .ppk",
-     "hash": "ba84dcbeecc2433f"
+     "hash": "0e63c8d5735946fa"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: PEM (PKCS#1)",
-     "hash": "8e00c62256641d78"
+     "hash": "26ddf042d8f18903"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: CRLF·끝 줄바꿈 없음",
-     "hash": "6c8c5a022c68d05e"
+     "hash": "27281cdf94677bb3"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: 짝 안 맞는 .pub",
-     "hash": "940b9ca6432f21d1"
+     "hash": "f43d0c46ee7d3a36"
     },
     {
      "step": "키 · authorized_keys · known_hosts · 예시: 공개키",

@@ -149,7 +149,7 @@
 				{#each categories as cat (cat)}
 					<li class="menu-title mt-2">{cat}</li>
 					{#each tools.filter((t) => t.category === cat) as t (t.slug)}
-						{@const active = current === t.slug}
+						{const active = $derived(current === t.slug)}
 						<li>
 							<a
 								href="{home}{t.slug}/"

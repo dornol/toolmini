@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import * as H from '#lib/http.js';
-	import { onMount } from 'svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import type { CorsMessage } from '#lib/corsdiag.js';
 	import * as M from '#lib/mime.js';
@@ -11,13 +11,7 @@
 	let secText = $state('');
 	const SecurityHeaders = () => import('./SecurityHeaders.svelte');
 	let tab = $state<Tab>('status');
-	function setTab(t: Tab) {
-		tab = t;
-		const u = new URL(location.href);
-		if (t === 'status') u.searchParams.delete('tab');
-		else u.searchParams.set('tab', t);
-		history.replaceState(history.state, '', u);
-	}
+	urlTab(['status', 'headers', 'cors', 'mime', 'security'], () => tab, (t) => (tab = t));
 	// CORS 오류 문구·curl 출력 읽기 (corsdiag.ts 는 curl -v 분석기를 함께 불러와서 CORS 탭에서만 읽는다)
 	let CD = $state<typeof import('#lib/corsdiag.js') | null>(null);
 	$effect(() => {
@@ -44,10 +38,6 @@
 		const filled = Object.keys(p).filter((k) => k !== 'sameHeaders');
 		pasteNotes = [...(filled.length ? [] : ['채울 수 있는 값을 찾지 못했습니다. 콘솔의 빨간 CORS 오류 줄, curl -v 출력, 응답 헤더를 붙여 넣으세요.']), ...f.notes];
 	}
-	onMount(() => {
-		const t = new URLSearchParams(location.search).get('tab');
-		if (t === 'cors' || t === 'headers' || t === 'mime' || t === 'security') tab = t;
-	});
 	onHandoff('http', (h) => {
 		if (h.target === 'security') {
 			tab = 'security';
@@ -209,7 +199,7 @@
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each [['status', '상태 코드'], ['headers', '헤더'], ['cors', 'CORS 점검'], ['security', '보안 헤더'], ['mime', 'MIME 형식']] as [k, l] (k)}
-		<button role="tab" aria-selected={tab === k} class="tab" class:tab-active={tab === k} onclick={() => setTab(k as Tab)}>{l}</button>
+		<button role="tab" aria-selected={tab === k} class={['tab', { 'tab-active': tab === k }]} onclick={() => (tab = k as Tab)}>{l}</button>
 	{/each}
 </div>
 
@@ -232,7 +222,7 @@
 			<p class="text-base-content/70 text-xs" aria-live="polite">{statusList.length}개</p>
 			<ul class="divide-base-300 divide-y" id="status-list">
 				{#each statusList as s (s.code)}
-					{@const ref = H.springRef(s, springV)}
+					{const ref = $derived(H.springRef(s, springV))}
 					<li class="py-3" data-code={s.code}>
 						<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 							<span class="badge {tone(s.code)} {s.code < 200 ? '' : 'badge-soft'} font-mono font-semibold">{s.code}</span>
@@ -314,7 +304,7 @@
 					<thead><tr><th>확장자</th><th>표준</th><th>nginx</th><th>Spring Boot (Tomcat)</th><th>Spring MediaTypeFactory</th><th>설명 · 알림</th></tr></thead>
 					<tbody>
 						{#each mRows as r (r.ext)}
-							{@const notes = M.mimeNotes(r)}
+							{const notes = $derived(M.mimeNotes(r))}
 							<tr>
 								<td class="font-mono font-semibold">.{r.ext}</td>
 								<td class="font-mono text-xs break-all">{r.std}</td>

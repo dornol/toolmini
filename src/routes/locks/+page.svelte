@@ -131,7 +131,7 @@ SELECT locktype, relation::regclass, mode, granted, pid, transactionid FROM pg_l
 							<div class="mt-2 flex flex-col gap-2">
 								{#each t.holds as l, i (i)}<div class="border-success border-l-4 pl-2"><div class="text-success text-xs font-semibold">잡고 있음</div>{@render lockLine(l)}</div>{/each}
 								{#each t.waits as l, i (i)}
-									{@const o = ownerOf(d, t, l)}
+									{const o = $derived(ownerOf(d, t, l))}
 									<div class="border-error border-l-4 pl-2"><div class="text-error text-xs font-semibold">기다림{o ? ` → ${o.id} 가 잡고 있음` : ''}</div>{@render lockLine(l)}</div>
 								{/each}
 							</div>

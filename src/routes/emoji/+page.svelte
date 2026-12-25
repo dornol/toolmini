@@ -88,7 +88,7 @@
 				{#each data?.groups ?? [] as g (g)}<option value={g}>{E.GROUP_KO[g] ?? g}</option>{/each}
 			</select>
 			<div class="join" role="group" aria-label="피부색">
-				{#each E.TONES as t (t.id)}<button class="btn btn-sm join-item" class:btn-active={tone === t.id} onclick={() => (tone = t.id)} title={t.label}>{t.id ? '✋' + t.mod : '✋'}</button>{/each}
+				{#each E.TONES as t (t.id)}<button class={['btn btn-sm join-item', { 'btn-active': tone === t.id }]} onclick={() => (tone = t.id)} title={t.label}>{t.id ? '✋' + t.mod : '✋'}</button>{/each}
 			</div>
 			{#if data}<span class="text-base-content/70 text-xs">{results.length.toLocaleString()}개 · 유니코드 이모지 {data.version} · 이름은 CLDR 한국어</span>{/if}
 		</div>

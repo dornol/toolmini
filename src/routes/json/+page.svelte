@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import BigText from '#lib/BigText.svelte';
 	import { onHandoff } from '#lib/handoff.js';
 	import CopyButton from '#lib/CopyButton.svelte';
@@ -165,20 +166,17 @@
 	/** 포맷·트리 / jq·JSONPath (예전 /jq). 입력은 같이 쓴다 */
 	type Tab = 'format' | 'jq' | 'schema';
 	let tab = $state<Tab>('format');
+	// setTab: ?tab=jq 로 열 때도 손대지 않은 예제를 jq 용 예시로 바꾸도록
+	urlTab(['format', 'jq', 'schema'], () => tab, (t) => setTab(t));
 	onMount(() => {
+		// jq 공유 링크(#jq=…·#path=…): ?tab= 은 urlTab 이 읽는다
 		const h = new URLSearchParams(location.hash.slice(1));
-		const q = new URLSearchParams(location.search).get('tab');
-		if (q === 'jq' || h.has('jq') || h.has('path')) setTab('jq');
-		else if (q === 'schema') setTab('schema');
+		if (h.has('jq') || h.has('path')) setTab('jq');
 	});
 	function setTab(t: Tab) {
 		// 손대지 않은 예제 그대로면 jq 에 맞는 예시 데이터로 바꾼다
 		if (t === 'jq' && input === SAMPLE) input = SAMPLE_JSON;
 		tab = t;
-		const u = new URL(location.href);
-		if (t !== 'format') u.searchParams.set('tab', t);
-		else u.searchParams.delete('tab');
-		history.replaceState(history.state, '', u);
 	}
 </script>
 
@@ -188,20 +186,20 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" id="tab-format" aria-selected={tab === 'format'} class="tab" class:tab-active={tab === 'format'} onclick={() => setTab('format')}>포맷 · 트리</button>
-	<button role="tab" id="tab-jq" aria-selected={tab === 'jq'} class="tab" class:tab-active={tab === 'jq'} onclick={() => setTab('jq')}>jq · JSONPath</button>
-	<button role="tab" id="tab-schema" aria-selected={tab === 'schema'} class="tab" class:tab-active={tab === 'schema'} onclick={() => setTab('schema')}>JSON Schema</button>
+	<button role="tab" id="tab-format" aria-selected={tab === 'format'} class={['tab', { 'tab-active': tab === 'format' }]} onclick={() => setTab('format')}>포맷 · 트리</button>
+	<button role="tab" id="tab-jq" aria-selected={tab === 'jq'} class={['tab', { 'tab-active': tab === 'jq' }]} onclick={() => setTab('jq')}>jq · JSONPath</button>
+	<button role="tab" id="tab-schema" aria-selected={tab === 'schema'} class={['tab', { 'tab-active': tab === 'schema' }]} onclick={() => setTab('schema')}>JSON Schema</button>
 </div>
 
 {#if tab === 'schema'}
 	<SchemaPanel bind:input />
 {/if}
 
-<div class:hidden={tab !== 'jq'}>
+<div class={{ hidden: tab !== 'jq' }}>
 	<JqPanel bind:input active={tab === 'jq'} />
 </div>
 
-<div class:hidden={tab !== 'format'}>
+<div class={{ hidden: tab !== 'format' }}>
 
 <div class="grid gap-4 xl:grid-cols-2">
 	<section class="panel mb-0 rounded-tl-none">
@@ -265,8 +263,8 @@
 		<div class="card-body">
 			<div class="flex flex-wrap items-center gap-2">
 				<div role="tablist" class="tabs tabs-box tabs-sm">
-					<button role="tab" aria-selected={view === 'tree'} class="tab" class:tab-active={view === 'tree'} onclick={() => (view = 'tree')}>트리</button>
-					<button role="tab" aria-selected={view === 'text'} class="tab" class:tab-active={view === 'text'} onclick={() => (view = 'text')}>텍스트</button>
+					<button role="tab" aria-selected={view === 'tree'} class={['tab', { 'tab-active': view === 'tree' }]} onclick={() => (view = 'tree')}>트리</button>
+					<button role="tab" aria-selected={view === 'text'} class={['tab', { 'tab-active': view === 'text' }]} onclick={() => (view = 'text')}>텍스트</button>
 				</div>
 				<span class="flex-1"></span>
 				{#if view === 'tree'}

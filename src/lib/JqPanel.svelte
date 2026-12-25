@@ -71,7 +71,8 @@
 
 	function share() {
 		const h = mode === 'jq' ? `jq=${encodeURIComponent(filter)}` : `path=${encodeURIComponent(path)}`;
-		history.replaceState(null, '', `#${h}`);
+		// history.state 를 그대로: null 로 바꾸면 SvelteKit 의 방문 기록 정보가 지워져 뒤로 가기가 화면을 바꾸지 않는다
+		history.replaceState(history.state, '', `#${h}`);
 		return location.href;
 	}
 	let shareUrl = $state('');
@@ -91,8 +92,8 @@
 		<h2 id="q-h" class="sr-only">식</h2>
 		<div class="flex flex-wrap items-center gap-3">
 			<div role="tablist" class="tabs tabs-box tabs-sm w-fit">
-				<button role="tab" aria-selected={mode === 'jq'} class="tab" class:tab-active={mode === 'jq'} onclick={() => (mode = 'jq')}>jq</button>
-				<button role="tab" aria-selected={mode === 'jsonpath'} class="tab" class:tab-active={mode === 'jsonpath'} onclick={() => (mode = 'jsonpath')}>JSONPath (RFC 9535)</button>
+				<button role="tab" aria-selected={mode === 'jq'} class={['tab', { 'tab-active': mode === 'jq' }]} onclick={() => (mode = 'jq')}>jq</button>
+				<button role="tab" aria-selected={mode === 'jsonpath'} class={['tab', { 'tab-active': mode === 'jsonpath' }]} onclick={() => (mode = 'jsonpath')}>JSONPath (RFC 9535)</button>
 			</div>
 			<span class="text-base-content/70 text-xs">jq 는 WebAssembly 로 빌드한 진짜 jq{jqVersion ? ` (${jqVersion})` : ''}, JSONPath 는 RFC 9535 표준(공식 적합성 시험 753개 통과)</span>
 		</div>

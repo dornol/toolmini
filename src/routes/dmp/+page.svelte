@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { urlTab } from '#lib/url-tab.svelte.js';
 	import DropZone from '#lib/DropZone.svelte';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import FindingList from '#lib/FindingList.svelte';
@@ -10,6 +11,7 @@
 
 	type Tab = 'file' | 'text';
 	let tab = $state<Tab>('file');
+	urlTab(['file', 'text'], () => tab, (t) => (tab = t));
 	let fileName = $state('');
 	let busy = $state(false);
 	let error = $state('');
@@ -143,8 +145,8 @@
 </p>
 
 <div role="tablist" class="tabs tabs-lift">
-	<button role="tab" aria-selected={tab === 'file'} class="tab" class:tab-active={tab === 'file'} onclick={() => (tab = 'file')}>.dmp 파일</button>
-	<button role="tab" aria-selected={tab === 'text'} class="tab" class:tab-active={tab === 'text'} onclick={() => (tab = 'text')}>크래시 기록 (이벤트 뷰어 · WER)</button>
+	<button role="tab" aria-selected={tab === 'file'} class={['tab', { 'tab-active': tab === 'file' }]} onclick={() => (tab = 'file')}>.dmp 파일</button>
+	<button role="tab" aria-selected={tab === 'text'} class={['tab', { 'tab-active': tab === 'text' }]} onclick={() => (tab = 'text')}>크래시 기록 (이벤트 뷰어 · WER)</button>
 </div>
 
 {#if tab === 'file'}
@@ -187,15 +189,15 @@
 	{/if}
 
 	{#if dump && report}
-		{@const d = dump}
-		{@const r = report}
+		{const d = $derived(dump)}
+		{const r = $derived(report)}
 		{#snippet stackTable(list: D.Frame[])}
-			{@const v = D.visibleFrames(list, allScans)}
+			{const v = $derived(D.visibleFrames(list, allScans))}
 			<table class="table-xs table">
 				<thead><tr><th>#</th><th>위치</th><th>근거</th><th>스택 주소</th></tr></thead>
 				<tbody>
 					{#each v.shown as { f, i } (i)}
-						{@const m = D.moduleAt(d, f.addr)}
+						{const m = $derived(D.moduleAt(d, f.addr))}
 						<tr class={f.how === 'scan' ? 'text-base-content/60' : ''}>
 							<td class="tabular-nums">{i}</td>
 							<td class="font-mono break-all">{sym(d, f.addr)}{#if m && m.kind !== 'system' && !m.role}<span class="badge badge-xs badge-primary badge-outline ml-1">{D.KIND_LABEL[m.kind]}</span>{/if}</td>
@@ -241,7 +243,7 @@
 		</section>
 
 		{#if d.exception}
-			{@const e = d.exception}
+			{const e = $derived(d.exception)}
 			<section class="panel" aria-labelledby="ex-h">
 				<div class="card-body gap-3">
 					<h2 id="ex-h" class="font-semibold">예외</h2>
@@ -295,12 +297,12 @@
 					{#if maps.length}
 						<ul class="mt-2 space-y-0.5 text-xs">
 							{#each maps as m (`${m.kind}:${m.name}:${m.guid ?? ''}`)}
-								{@const mod = D.mapModule(d, m)}
+								{const mod = $derived(D.mapModule(d, m))}
 								<li class="flex flex-wrap items-center gap-2">
 									<span class="font-mono">{m.name}.{m.kind === 'pdb' ? 'pdb' : 'map'}</span><span class="text-base-content/60">함수 {m.syms.length.toLocaleString()}개</span>
 									{#if !mod}<span class="badge badge-xs badge-warning">이 덤프에 없는 모듈</span>
 									{:else if m.kind === 'pdb'}
-										{@const pm = D.pdbMatch(mod, m)}
+										{const pm = $derived(D.pdbMatch(mod, m))}
 										{#if pm === 'ok'}<span class="badge badge-xs badge-success">{mod.name} 와 맞음 (GUID+Age)</span>
 										{:else if pm === 'age'}<span class="badge badge-xs badge-warning">{mod.name} 와 GUID 는 같고 Age 가 다름 ({m.age} ≠ 모듈 {mod.pdb?.age}): 다시 링크한 PDB, 이름이 틀릴 수 있음</span>
 										{:else if pm === 'guid'}<span class="badge badge-xs badge-error">다른 빌드: GUID {m.guid} ≠ 모듈 {mod.pdb?.guid}, 이름을 붙이지 않음</span>

@@ -321,14 +321,14 @@
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex : 스크롤되는 트리는 키보드로 스크롤할 수 있어야 한다 -->
 			<div class="bg-base-200 rounded-box max-h-[36rem] overflow-auto p-2 font-mono text-xs" tabindex="0" role="region" aria-label="바뀐 라이브러리 비교">
 				{#snippet node(id: number)}
-					{@const d = tree!.deps[id]}
-					{@const k = P.key(d)}
-					{@const changed = d.requested && d.requested !== d.version && !d.constraint}
-					{@const isOpen = open.has(id) || (onlyProblems && problemPath.has(id))}
+					{const d = $derived(tree!.deps[id])}
+					{const k = $derived(P.key(d))}
+					{const changed = $derived(d.requested && d.requested !== d.version && !d.constraint)}
+					{const isOpen = $derived(open.has(id) || (onlyProblems && problemPath.has(id)))}
 					{#if !onlyProblems || problemPath.has(id)}
 						<div class="tree-row {sel === k ? 'bg-primary/15' : ''}" style="padding-left: {d.depth * 1.1}rem">
 							{#if d.children.length}
-								<button class="chev" class:open={isOpen} onclick={() => toggle(id)} aria-label={isOpen ? '접기' : '펼치기'} aria-expanded={isOpen}><ChevronRight size={12} /></button>
+								<button class={['chev', { open: isOpen }]} onclick={() => toggle(id)} aria-label={isOpen ? '접기' : '펼치기'} aria-expanded={isOpen}><ChevronRight size={12} /></button>
 							{:else}<span class="chev"></span>{/if}
 							<button class="min-w-0 text-left break-all {d.repeated || d.constraint || d.unresolved ? 'text-base-content/60' : ''}" onclick={() => !d.project && pick(k)}>
 								{#if d.project}<span class="text-info">project {d.project}</span>{:else}<span>{d.group}:</span><span class="font-semibold">{d.artifact}</span>{/if}
