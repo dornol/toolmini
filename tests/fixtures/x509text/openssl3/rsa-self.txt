@@ -1,0 +1,77 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            5b:44:4b:9b:33:4a:a8:88:58:79:43:fe:a8:d2:4c:f5:d8:f9:02:cf
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: CN=self.test.example, emailAddress=admin@test.example
+        Validity
+            Not Before: Dec 24 23:12:59 2026 GMT
+            Not After : Jan 23 23:12:59 2027 GMT
+        Subject: CN=self.test.example, emailAddress=admin@test.example
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (3072 bit)
+                Modulus:
+                    00:db:3a:0b:a0:d1:a6:25:e4:e9:56:25:68:e3:41:
+                    87:13:f2:9a:a0:68:0f:46:12:a8:02:23:5b:b2:13:
+                    11:94:da:dc:ad:df:08:14:7e:c4:88:c8:2e:75:bd:
+                    a0:78:b5:d1:2a:f5:53:a2:81:2e:ad:35:fb:93:9e:
+                    76:24:12:ee:8c:6f:7c:9b:5b:71:8f:b7:9b:33:17:
+                    90:ae:e3:01:5c:2d:4e:c0:d5:11:49:47:ee:97:7e:
+                    7b:66:9c:d3:c9:d6:8d:1e:21:3c:5e:da:a5:cf:50:
+                    52:85:f5:56:19:bc:45:f5:b4:37:ae:e8:7a:aa:19:
+                    41:be:e7:2f:4c:ce:ae:ef:29:d7:4a:a4:1e:1d:75:
+                    9d:1e:9b:46:5a:c0:f1:d5:aa:0d:9b:30:a5:7d:f2:
+                    0b:d5:b7:29:dd:53:a9:65:6d:78:15:cc:fb:63:6c:
+                    b3:5f:5a:d8:a0:9f:a3:e8:dd:1b:66:ac:e8:3b:0c:
+                    75:df:8d:d1:aa:8f:41:07:7a:8e:44:28:9f:95:58:
+                    da:9b:66:52:06:6c:a2:74:9c:99:0a:aa:d1:55:f6:
+                    d7:0b:0d:83:d1:42:77:be:57:bc:77:7e:07:09:cc:
+                    89:2b:be:6a:73:b4:97:a4:6a:03:3a:02:9c:7b:41:
+                    f6:f9:b9:24:8d:83:73:80:9a:80:d2:fe:eb:80:08:
+                    2e:18:18:2f:74:01:5e:76:c6:7c:fc:64:e4:73:cf:
+                    04:8d:9a:da:cb:25:29:bd:32:82:a1:a6:68:51:b8:
+                    b2:e1:5f:e7:56:8e:e5:d2:a1:11:7e:56:52:ee:b5:
+                    1c:26:69:be:1a:42:b1:07:e4:75:39:55:f6:d6:41:
+                    56:04:07:be:c7:06:5b:83:5b:bf:aa:70:d3:f0:c8:
+                    3c:46:03:3f:a4:63:36:19:7c:6b:38:fa:00:bf:2c:
+                    10:c8:58:5b:bf:d6:e4:e9:02:bd:7f:13:9f:aa:44:
+                    50:6f:aa:2a:ae:c7:f6:f6:43:e7:41:bb:9d:25:68:
+                    83:60:27:d1:0f:00:92:d5:66:c9
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:www.test.example, DNS:*.api.test.example, IP Address:192.0.2.10, IP Address:2001:DB8:0:0:0:0:0:1, email:ops@test.example, URI:https://test.example/id
+            X509v3 Subject Key Identifier: 
+                9A:8A:E0:9E:2E:24:8E:23:22:54:F3:07:F3:E2:47:DF:5E:CE:EC:16
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        bd:c7:a3:cc:6b:81:ac:c0:a1:53:8b:51:9b:39:a0:a6:2f:cf:
+        5f:06:62:76:ba:37:d3:d2:4d:ff:69:c5:fc:ce:8d:b8:fb:53:
+        83:4c:6b:ec:dc:2d:e9:59:0f:e9:aa:46:d5:07:be:62:81:e3:
+        f1:37:04:73:cb:10:42:8f:8f:f6:17:ee:bd:58:b9:63:cc:10:
+        42:be:52:64:a2:00:76:8d:cc:8c:d8:21:93:11:2e:d7:dc:0c:
+        c9:f1:4c:80:3d:a5:fe:d2:c7:cf:1d:c2:34:75:0f:46:f9:7e:
+        52:d4:c1:03:71:05:1b:10:f2:29:bc:47:72:71:0c:51:09:f9:
+        f6:fa:cd:14:6e:ae:02:bd:21:dd:f9:31:ed:15:c6:8a:db:0b:
+        fd:00:c3:3b:bc:b4:33:0d:1e:3e:c2:bb:af:94:df:7f:7e:18:
+        3e:97:0e:bb:2c:5d:55:c3:82:65:8b:10:ef:36:b7:fa:55:de:
+        cd:ab:eb:2f:82:05:58:62:98:e9:6b:cd:10:3e:32:27:fd:8a:
+        7b:0b:58:23:52:8b:94:39:fc:3d:0a:e7:e4:50:f9:7a:fc:eb:
+        26:ad:80:85:a3:e6:b4:63:3d:c5:28:a9:56:94:44:39:05:be:
+        83:8b:28:de:91:cb:76:5d:59:be:09:c4:d6:5e:8c:92:73:d8:
+        81:12:e1:1f:e9:ec:83:4a:e1:c2:ad:9f:90:6c:52:49:28:1f:
+        52:c5:e0:88:a8:c9:6b:cc:e8:d9:1d:ef:d5:4d:c6:9a:16:fd:
+        fd:bd:da:9f:ec:4b:51:7b:f4:37:1d:ac:9a:41:23:51:23:7a:
+        cf:ba:3d:c4:37:e1:eb:46:de:58:9a:8a:7b:2a:2d:89:d3:d6:
+        a5:34:f5:43:b7:3f:78:f4:07:5e:ec:ae:5f:14:18:3a:b0:13:
+        5f:45:03:74:f5:a8:b5:5f:a9:57:f0:97:1a:f3:be:52:53:e4:
+        88:56:66:ea:9f:a8:a6:87:c0:87:c8:ac:5f:1d:ee:bf:ad:e5:
+        28:35:87:11:f7:d8

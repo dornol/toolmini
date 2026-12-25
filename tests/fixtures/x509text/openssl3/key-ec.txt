@@ -1,0 +1,13 @@
+Private-Key: (256 bit)
+priv:
+    96:2a:d1:f5:97:7c:17:bb:7e:09:af:aa:d0:6c:71:
+    d7:fb:9a:6d:d7:6c:b4:32:27:8b:e0:6c:68:d1:bc:
+    ca:25
+pub:
+    04:d0:12:af:de:a2:cc:65:27:9e:48:7e:5a:af:39:
+    b0:0a:7b:08:a0:c6:08:cb:1d:f0:68:50:5f:ec:d4:
+    31:12:87:f5:e2:7c:d1:f5:66:89:6d:43:4b:95:5b:
+    ee:ef:d4:66:0a:67:f9:60:8b:14:36:a6:7e:92:e2:
+    ac:7a:1b:3e:5a
+ASN1 OID: prime256v1
+NIST CURVE: P-256

@@ -1,0 +1,58 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            34:dd:28:cc:80:eb:6d:a2:dd:e2:2f:6f:41:e7:d4:1a:64:f8:d8:b8
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=KR, O=Fixture CA, CN=Fixture Root CA
+        Validity
+            Not Before: Dec 24 23:12:58 2026 GMT
+            Not After : Dec 21 23:12:58 2036 GMT
+        Subject: C=KR, O=Fixture CA, CN=Fixture Root CA
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:b2:f2:52:85:c0:5b:ed:f9:bb:60:f8:98:92:ea:
+                    54:90:c7:cb:e7:e8:4b:1f:4f:2b:d1:56:a2:0a:d3:
+                    fa:4a:9f:57:e3:e6:e6:3c:64:93:fb:04:1f:b7:f1:
+                    63:2e:72:b7:85:c5:d6:42:2d:81:2c:27:b7:0f:bf:
+                    45:bf:e6:70:7e:1d:b4:ca:70:7a:dc:7c:9a:70:24:
+                    ed:b1:03:3f:ba:02:a2:b2:24:23:4d:29:4f:94:c9:
+                    22:89:0e:cd:85:2b:d3:cc:f5:22:c8:0f:c3:a0:ec:
+                    e7:25:55:a9:b1:62:d9:64:77:13:54:62:fe:76:af:
+                    56:23:74:45:5b:9f:c6:8d:de:28:e5:78:ee:5d:f3:
+                    4b:2d:a2:a8:70:7d:ea:0b:8f:15:46:3f:80:6c:0c:
+                    0f:c8:20:cb:17:57:e7:fb:8c:0a:57:39:70:c6:82:
+                    c9:9e:8b:7e:a8:a3:f5:0c:ab:a0:fa:15:3e:6c:62:
+                    de:b8:90:8b:be:d0:84:67:54:06:10:df:bf:83:90:
+                    84:a5:78:c2:46:ca:e0:fb:a2:06:af:9c:d6:96:6c:
+                    9f:4e:09:ed:1f:f4:e2:a4:2f:c2:98:d1:32:4f:48:
+                    ec:16:85:7e:6e:11:dd:0e:e8:bd:43:74:f1:8d:60:
+                    ab:5c:7f:33:b4:ce:57:58:f7:f4:56:f5:51:58:dc:
+                    3e:d9
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:TRUE, pathlen:0
+            X509v3 Key Usage: critical
+                Certificate Sign, CRL Sign
+            X509v3 Subject Key Identifier: 
+                AF:EB:DB:42:5B:E2:D1:F9:9C:56:12:E0:58:CA:F6:35:BC:96:01:40
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        5e:b3:8e:4b:d1:d6:1c:07:bc:48:23:69:3c:71:b1:3d:d8:8a:
+        0c:99:7e:da:4a:77:9e:ab:3c:5d:b4:3f:8d:25:07:15:8b:d7:
+        b2:fa:09:56:41:bd:9d:f7:63:e7:74:ba:d5:b0:da:08:e4:fb:
+        29:7d:9f:0e:d2:25:c4:e5:15:1a:c4:b8:91:31:0f:98:9e:83:
+        03:86:2f:c5:bf:7a:4e:7e:ae:c1:fa:e7:9f:61:bf:79:a6:9a:
+        19:a5:9e:20:c0:55:af:6a:f3:14:29:19:a1:f8:88:10:93:0d:
+        87:03:b4:32:25:71:dd:cb:b1:e4:d1:9f:d3:4e:46:cf:32:98:
+        d9:77:ff:6e:17:04:46:93:26:6f:db:cd:6d:08:f3:1d:58:ef:
+        6a:bd:11:6c:4e:a3:01:2f:ea:34:67:76:f7:3a:38:67:e4:74:
+        0b:59:dd:33:7c:6b:e1:82:3d:97:b6:de:71:d6:52:3a:5d:57:
+        c0:d1:f3:3b:da:f4:05:04:ab:fe:0a:aa:ef:82:2e:b0:e0:35:
+        35:b3:a6:d9:aa:aa:69:2c:76:18:a6:cc:f3:fe:5f:83:c6:6b:
+        b2:0d:54:fb:d0:aa:82:ee:e5:98:1b:22:f5:13:7c:00:b0:dc:
+        a1:68:01:f6:90:49:84:96:ca:66:f2:ad:68:4c:f0:7f:f3:5f:
+        2e:b5:df:0a

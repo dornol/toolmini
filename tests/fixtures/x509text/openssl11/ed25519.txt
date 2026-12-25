@@ -1,0 +1,37 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            45:43:3e:4f:8d:b6:fa:28:4d:b2:e6:41:28:a4:7c:c8:87:06:e5:9d
+        Signature Algorithm: ED25519
+        Issuer: CN = ed.test.example
+        Validity
+            Not Before: Dec 24 23:13:00 2026 GMT
+            Not After : Jan 23 23:13:00 2027 GMT
+        Subject: CN = ed.test.example
+        Subject Public Key Info:
+            Public Key Algorithm: ED25519
+                ED25519 Public-Key:
+                pub:
+                    cf:bd:e1:23:d9:c5:32:c5:02:eb:52:88:4d:04:04:
+                    bf:43:dd:98:00:fe:a4:f2:48:60:43:49:9c:10:f7:
+                    41:86
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:www.test.example, DNS:*.api.test.example, IP Address:192.0.2.10, IP Address:2001:DB8:0:0:0:0:0:1, email:ops@test.example, URI:https://test.example/id
+            X509v3 Subject Key Identifier: 
+                F3:3C:C9:D2:13:56:E9:20:A7:F0:FF:4D:51:2F:2C:AD:DC:BB:F0:18
+            X509v3 Authority Key Identifier: 
+                keyid:F3:3C:C9:D2:13:56:E9:20:A7:F0:FF:4D:51:2F:2C:AD:DC:BB:F0:18
+
+    Signature Algorithm: ED25519
+         4d:c3:2b:ac:83:bd:57:1f:eb:67:e4:c5:4c:56:6c:87:9a:a9:
+         1b:2f:f4:5d:26:70:03:df:83:a3:df:29:ec:32:9f:77:b4:70:
+         0c:bc:dd:bf:38:32:b2:f5:5d:ee:e0:28:8e:c8:9c:07:62:5e:
+         6f:72:76:ec:eb:cb:f0:0e:a4:0b

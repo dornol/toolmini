@@ -1,0 +1,62 @@
+Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: O = Fixture Org, CN = csr.test.example
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                RSA Public-Key: (3072 bit)
+                Modulus:
+                    00:da:2c:fe:fd:78:30:c1:46:a3:42:78:5f:c6:83:
+                    bb:9a:e0:0c:3b:dd:80:98:a7:b0:9e:26:0a:33:a4:
+                    fb:4f:bc:44:a8:82:98:6d:8c:29:ae:fb:5f:35:59:
+                    6e:60:3d:ea:d7:01:98:34:1d:d7:63:76:36:dd:e9:
+                    35:ce:05:59:a4:c9:88:d6:b4:1c:2a:4b:99:da:70:
+                    2f:25:d2:c7:d8:f7:b8:32:6e:08:41:f8:7f:c6:25:
+                    7e:57:d9:f5:cf:77:56:92:76:7a:4e:e4:91:7c:5a:
+                    e7:55:fa:e5:e8:16:11:6e:c0:b7:35:5b:07:b2:c4:
+                    2d:92:70:69:a1:43:74:4c:2f:e4:df:6c:89:5a:2e:
+                    5a:7d:ac:11:c2:e5:7d:a3:66:4f:2a:14:6c:7c:1c:
+                    5d:d4:71:75:c7:de:01:e3:79:7c:ec:a4:55:a2:f8:
+                    93:e1:67:42:e1:3c:40:02:c0:10:e2:e6:6e:65:06:
+                    f0:f9:a6:61:f6:9a:0c:0f:ae:f4:e2:ed:04:f8:d3:
+                    53:fc:1d:57:a1:36:cb:1e:6d:a9:4f:fc:20:a4:cb:
+                    a9:05:ae:75:7d:ec:16:2c:90:0a:b6:05:4d:ca:08:
+                    22:e1:bf:9b:6c:d5:0f:98:59:64:46:92:98:73:ca:
+                    08:83:60:22:91:12:ed:94:19:bb:bb:89:e2:27:d9:
+                    45:19:dd:57:47:4a:29:90:02:ba:18:cc:78:43:66:
+                    64:84:8e:8c:32:b7:df:ba:52:5c:02:31:dc:4d:f5:
+                    14:94:a8:1a:dd:ab:f5:43:2a:5c:f1:a9:a1:98:b5:
+                    c0:8c:0d:05:75:34:fc:69:20:2b:53:3f:2c:63:ab:
+                    da:d0:02:0c:15:95:e1:3e:49:21:ac:f5:98:cc:68:
+                    dc:c6:92:33:ad:4f:3c:71:ec:27:f7:d2:dd:c1:02:
+                    74:bf:32:87:99:b6:69:05:7e:01:4b:26:d3:2a:db:
+                    5b:12:51:14:04:f1:03:73:09:a9:e6:e3:c0:ae:d8:
+                    43:33:a4:9f:21:f4:1a:9b:a6:51
+                Exponent: 65537 (0x10001)
+        Attributes:
+        Requested Extensions:
+            X509v3 Subject Alternative Name: 
+                DNS:csr.test.example, IP Address:198.51.100.7
+    Signature Algorithm: sha256WithRSAEncryption
+         79:d4:8b:64:05:75:60:fe:76:66:d7:c2:84:4d:e7:f4:f4:3f:
+         d9:b2:47:53:b5:79:ff:c5:bf:96:17:3a:f5:f4:b0:a1:39:1e:
+         44:83:bd:af:65:ac:b6:b7:7e:72:2d:60:85:ee:bf:4d:6d:db:
+         a7:90:0d:f1:bd:5e:6e:2f:09:87:ec:34:93:1c:35:29:d1:8e:
+         37:93:9b:0f:69:37:b8:4e:87:3a:2b:a2:88:03:70:d5:29:e2:
+         19:4c:7c:02:50:18:8d:f5:91:9f:f2:37:c5:2d:61:c7:29:d3:
+         f6:0b:dc:46:6d:ab:30:c6:a1:be:3c:7f:f5:2c:0a:13:09:e0:
+         a9:a1:4d:1d:ba:0e:08:bf:ae:de:bc:c2:21:2e:72:18:ac:3b:
+         7f:bd:51:d8:df:ca:43:9e:ff:8c:03:61:a8:05:13:b3:fb:4a:
+         93:d9:0e:e4:49:a5:87:02:5f:c5:a7:17:15:6f:da:39:a6:33:
+         3a:47:f9:3c:0a:4b:b6:8c:1d:69:69:1d:f6:b6:d5:38:df:be:
+         87:49:68:bc:9f:af:ae:1d:0f:61:b0:44:ec:90:18:4f:44:cf:
+         13:1f:99:ed:16:a8:35:1e:f4:23:70:2c:98:4b:c8:96:8d:31:
+         fd:5c:5d:9b:bf:6e:86:46:24:d1:a7:e0:0c:88:9f:e0:54:c4:
+         2b:52:ec:4b:b5:8d:28:2e:38:a6:02:bf:8b:0e:1d:3f:ad:57:
+         2a:f9:d9:4b:21:68:a6:32:64:91:b0:69:bb:60:bf:fd:e2:04:
+         a7:98:57:82:db:c4:02:89:08:ae:fd:34:c5:a7:97:af:37:54:
+         7b:5f:db:63:1e:c9:98:8c:85:f1:85:01:bf:42:0c:2e:e4:75:
+         82:97:e8:08:ef:c3:49:ac:70:75:e7:42:20:14:f1:d7:5d:40:
+         5c:e8:69:6f:03:19:96:1b:05:10:5c:f3:82:09:1e:55:74:71:
+         98:41:8d:cb:df:34:32:2f:8d:be:63:0f:f2:a4:6a:fe:5e:1a:
+         92:23:52:b3:a2:81

@@ -1,0 +1,51 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 28772997619311 (0x1a2b3c4d5e6f)
+        Signature Algorithm: sha384WithRSAEncryption
+        Issuer: C=KR, O=Fixture CA, CN=Fixture Root CA
+        Validity
+            Not Before: Dec 24 23:12:58 2026 GMT
+            Not After : Mar 24 23:12:58 2027 GMT
+        Subject: C=KR, ST=Seoul, O=Fixture Org, OU=Dev, CN=www.test.example
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:d0:12:af:de:a2:cc:65:27:9e:48:7e:5a:af:39:
+                    b0:0a:7b:08:a0:c6:08:cb:1d:f0:68:50:5f:ec:d4:
+                    31:12:87:f5:e2:7c:d1:f5:66:89:6d:43:4b:95:5b:
+                    ee:ef:d4:66:0a:67:f9:60:8b:14:36:a6:7e:92:e2:
+                    ac:7a:1b:3e:5a
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:www.test.example, DNS:*.api.test.example, IP Address:192.0.2.10, IP Address:2001:DB8:0:0:0:0:0:1, email:ops@test.example, URI:https://test.example/id
+            X509v3 Subject Key Identifier: 
+                93:8F:09:BB:BF:0A:A0:C1:6A:AC:27:E0:5F:9E:05:91:90:64:C4:6A
+            X509v3 Authority Key Identifier: 
+                AF:EB:DB:42:5B:E2:D1:F9:9C:56:12:E0:58:CA:F6:35:BC:96:01:40
+    Signature Algorithm: sha384WithRSAEncryption
+    Signature Value:
+        91:9c:14:48:82:c0:c9:3a:56:f3:4b:9c:7b:ee:27:57:3c:f9:
+        32:74:23:1d:58:28:bb:5c:47:b7:aa:54:86:f0:31:86:c8:9f:
+        ce:5d:d5:78:b0:84:e3:6a:8b:e5:38:64:d9:88:15:85:0f:31:
+        f7:eb:e1:07:3b:db:0a:5b:80:f7:17:f0:4b:2e:db:61:d2:47:
+        aa:02:1c:5c:49:5f:00:46:42:b5:00:4f:1a:1f:63:bd:ee:16:
+        35:3f:8f:c5:7d:86:11:c4:d0:1f:6d:6d:07:1e:55:26:e9:2f:
+        fd:5f:2c:ce:36:b8:b1:fe:4d:8b:b0:64:29:a6:ef:3d:cb:32:
+        69:33:3c:6e:4f:46:15:90:6e:50:4c:0e:7b:2d:30:1d:af:ae:
+        ad:f9:6c:de:08:a0:66:8d:ab:a8:a6:c3:db:92:e4:9a:73:d0:
+        87:7b:d3:81:37:1d:18:84:21:f8:b3:7c:3c:1a:97:06:27:0c:
+        f8:58:20:a3:88:01:27:3c:bd:fe:cb:4c:e3:10:0e:4d:f2:9b:
+        64:21:61:5c:4c:2a:08:0d:64:8e:00:f4:f7:91:62:4f:f0:fe:
+        99:2b:cf:97:1f:63:8e:26:5c:ab:5d:dc:9d:f4:ee:64:0a:81:
+        97:48:5b:80:df:a0:a4:6c:b6:27:08:9d:07:52:56:ca:40:99:
+        7a:1a:46:a2
