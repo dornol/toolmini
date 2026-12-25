@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import * as KT from '../../src/lib/keytooltext.ts';
 import * as JS from '../../src/lib/jstat.ts';
 import * as HI from '../../src/lib/heapinfo.ts';
+import * as LM from '../../src/lib/linuxmem.ts';
+import * as LD from '../../src/lib/linuxdisk.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as SK from '../../src/lib/sshkey.ts';
@@ -116,6 +118,25 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.match(o.heapInfo.meta, /^Serial · 한 번 찍은 값$/, b);
 			assert.deepEqual(o.heapInfo.gens, ['def new generation', 'tenured generation'], b);
 			assert.ok(o.heapInfo.hint.startsWith(HI.heapHints(h)[0].title) && /^Old 가 /.test(o.heapInfo.hint), `${b}: ${o.heapInfo.hint}`);
+		}
+		// /server-tools 메모리 탭 (ubuntu 20.04 free -k): KiB 로 짐작, 전체·available 칸이 linuxmem.ts 와 같고, MiB 를 고르면 전체가 1024배
+		{
+			const r = LM.parseFree(fs.readFileSync(new URL('../fixtures/linuxmem/ubuntu-20.04.free-k.txt', import.meta.url), 'utf8'));
+			const gib = (n) => `${(n / 1024 ** 3).toLocaleString('ko-KR', { maximumFractionDigits: 2 })} GiB`;
+			assert.match(o.freeMem.unit, /^짐작: KiB/, b);
+			const flat = o.freeMem.tiles.map((t) => t.replace(/\s+/g, ' ').trim());
+			assert.ok(flat.includes(`전체 ${gib(r.mem.total)}`), `${b}: ${flat}`);
+			assert.ok(flat.some((t) => t.startsWith(`쓸 수 있음 (available) ${gib(r.mem.available)}`)), `${b}: ${flat}`);
+			assert.deepEqual(o.freeMem.hints, LM.memHints(r).map((x) => x.title), b);
+			assert.equal(o.freeMem.totalAsMiB.replace(/\s+/g, ' ').trim(), `전체 ${gib(r.mem.total * 1024)}`, b);
+		}
+		// /server-tools 디스크 탭 (debian df -hT): 알림 제목·마운트 순서가 linuxdisk.ts 와 같고, /proc 아래 줄만 흐리다
+		{
+			const d = LD.parseDf(fs.readFileSync(new URL('../fixtures/df/debian-bookworm.df-hT.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.df.hints, LD.dfHints(d).map((x) => x.title), b);
+			assert.match(o.df.hints[0], /^\/full 디스크 96%/, b);
+			assert.deepEqual(o.df.mounts, d.rows.map((r) => r.mount), b);
+			assert.equal(o.df.dim, d.rows.filter((r) => LD.pseudo(r)).length, b);
 		}
 		// /docker JVM 탭 -XshowSettings (JDK 17, 1 GiB·1 CPU): 칸이 1024m·1·17 로, 계산 최대 힙 256 MiB 를 JVM 은 247.50M 로 찍어도 같다고
 		assert.deepEqual([o.jvmShowSettings.mem, o.jvmShowSettings.cpu, o.jvmShowSettings.jdk], ['1024m', '1', '17'], b);

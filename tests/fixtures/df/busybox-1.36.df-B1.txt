@@ -1,0 +1,16 @@
+Filesystem           1-blocks       Used Available Use% Mounted on
+overlay              977896124416 144773615616 783372664832  16% /
+tmpfs                 67108864         0  67108864   0% /dev
+shm                   67108864         0  67108864   0% /dev/shm
+tmpfs                 10485760  10035200    450560  96% /full
+tmpfs                 67108864  33554432  33554432  50% /half
+tmpfs                  8388608         0   8388608   0% /inodes
+/dev/vda1            977896124416 144773615616 783372664832  16% /etc/hostname
+/dev/vda1            977896124416 144773615616 783372664832  16% /etc/hosts
+/dev/vda1            977896124416 144773615616 783372664832  16% /etc/resolv.conf
+tmpfs                 67108864         0  67108864   0% /proc/interrupts
+tmpfs                 67108864         0  67108864   0% /proc/kcore
+tmpfs                 67108864         0  67108864   0% /proc/keys
+tmpfs                     4096         0      4096   0% /proc/scsi
+tmpfs                 67108864         0  67108864   0% /proc/timer_list
+tmpfs                     4096         0      4096   0% /sys/firmware

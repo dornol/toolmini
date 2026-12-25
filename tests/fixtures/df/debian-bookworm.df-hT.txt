@@ -1,0 +1,9 @@
+Filesystem     Type     Size  Used Avail Use% Mounted on
+overlay        overlay  911G  135G  730G  16% /
+tmpfs          tmpfs     64M     0   64M   0% /dev
+shm            tmpfs     64M     0   64M   0% /dev/shm
+tmpfs          tmpfs     10M  9.6M  440K  96% /full
+tmpfs          tmpfs     64M   32M   32M  50% /half
+tmpfs          tmpfs    8.0M     0  8.0M   0% /inodes
+/dev/vda1      ext4     911G  135G  730G  16% /etc/hosts
+tmpfs          tmpfs    4.0K     0  4.0K   0% /proc/scsi

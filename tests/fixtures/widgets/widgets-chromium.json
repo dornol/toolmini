@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTY4MDc2LCJleHAiOjE3OTgxNzE2NzZ9.g-dXmhU_TagGmP6w5Cg5bCIqlCS8Xp2sVm2YgP3r_pB_LnCo2In_OQtttSJayeBIWuqsiSiNb_g8oDFwURANAQ",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTczNTYwLCJleHAiOjE3OTgxNzcxNjB9._G9FLDV3ZPVH-kxjddCbo8CMKUn0gDOu3VWBCPRHiehfeFgVA1A2Za4HNy9KPqpd5HZ3ALPGjg2OzViYd3EnAw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTY4MDc5LCJleHAiOjE3OTgxNzE2Nzl9.Apzo4n10wrNlmDIdD0kYHrbzSV0CS5HLLY6umdzkT-PRgRyUDZ5-cVgzbVxAvICTtiFkpOI9371AeueQo2aRAQ"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTczNTYzLCJleHAiOjE3OTgxNzcxNjN9.J96yksFxBvntm5s_Mr2v65PxRBIT9YY52tSOjrEwG5CPwMceKsadQO2SP41bbP_e3DmPEF935nvQytuuhYT7BA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDx+0Ru8ftE\nbgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAGS/UeBkv1\nHgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -413,6 +413,39 @@
   ],
   "hint": "Old 가 91.9% 찼습니다 (39.2MiB / 42.7MiB)\nYoung GC 로는 비워지지 않는 영역입니다. 잠시 뒤 다시 찍어도 그대로면 Full GC 직전이거나 누수입니다: jstat -gcutil -t <pid> 1s 60 으로 Full GC 뒤에도 남는지 보세요.",
   "jstat": 0
+ },
+ "freeMem": {
+  "unit": "짐작: KiB (옵션 없음·-k)",
+  "tiles": [
+   "전체\n7.75 GiB",
+   "쓸 수 있음 (available)\n6.58 GiB 84.9%",
+   "used\n0.97 GiB",
+   "free (아무도 안 씀)\n2.58 GiB",
+   "buff/cache (비울 수 있음)\n4.2 GiB",
+   "스왑 사용\n0.14 GiB / 1 GiB"
+  ],
+  "hints": [
+   "컨테이너 안에서 찍었다면 호스트 메모리입니다"
+  ],
+  "totalAsMiB": "전체\n7,933.78 GiB"
+ },
+ "df": {
+  "hints": [
+   "/full 디스크 96% (남은 440 KiB)",
+   "/: Size − Used − Avail = 46 GiB",
+   "컨테이너 안에서 찍은 df 입니다 (/ 가 overlay)"
+  ],
+  "mounts": [
+   "/",
+   "/dev",
+   "/dev/shm",
+   "/full",
+   "/half",
+   "/inodes",
+   "/etc/hosts",
+   "/proc/scsi"
+  ],
+  "dim": 1
  },
  "jvmShowSettings": {
   "mem": "1024m",

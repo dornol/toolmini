@@ -1,0 +1,9 @@
+Filesystem       Inodes   IUsed    IFree IUse% Mounted on
+overlay        60710912 1753367 58957545    3% /
+tmpfs           1015524      16  1015508    1% /dev
+shm             1015524       1  1015523    1% /dev/shm
+tmpfs           1015524       2  1015522    1% /full
+tmpfs           1015524       2  1015522    1% /half
+tmpfs               200     191        9   96% /inodes
+/dev/vda1      60710912 1753367 58957545    3% /etc/hosts
+tmpfs                 1       1        0  100% /proc/scsi

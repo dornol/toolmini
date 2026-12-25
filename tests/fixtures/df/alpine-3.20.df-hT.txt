@@ -1,0 +1,16 @@
+Filesystem           Type            Size      Used Available Use% Mounted on
+overlay              overlay       910.7G    134.8G    729.6G  16% /
+tmpfs                tmpfs          64.0M         0     64.0M   0% /dev
+shm                  tmpfs          64.0M         0     64.0M   0% /dev/shm
+tmpfs                tmpfs          10.0M      9.6M    440.0K  96% /full
+tmpfs                tmpfs          64.0M     32.0M     32.0M  50% /half
+tmpfs                tmpfs           8.0M         0      8.0M   0% /inodes
+/dev/vda1            ext4          910.7G    134.8G    729.6G  16% /etc/hostname
+/dev/vda1            ext4          910.7G    134.8G    729.6G  16% /etc/hosts
+/dev/vda1            ext4          910.7G    134.8G    729.6G  16% /etc/resolv.conf
+tmpfs                tmpfs          64.0M         0     64.0M   0% /proc/interrupts
+tmpfs                tmpfs          64.0M         0     64.0M   0% /proc/kcore
+tmpfs                tmpfs          64.0M         0     64.0M   0% /proc/keys
+tmpfs                tmpfs           4.0K         0      4.0K   0% /proc/scsi
+tmpfs                tmpfs          64.0M         0     64.0M   0% /proc/timer_list
+tmpfs                tmpfs           4.0K         0      4.0K   0% /sys/firmware

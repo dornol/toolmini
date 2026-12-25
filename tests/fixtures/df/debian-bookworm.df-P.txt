@@ -1,0 +1,9 @@
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+overlay          954976684 141380472 765012380      16% /
+tmpfs                65536         0     65536       0% /dev
+shm                  65536         0     65536       0% /dev/shm
+tmpfs                10240      9800       440      96% /full
+tmpfs                65536     32768     32768      50% /half
+tmpfs                 8192         0      8192       0% /inodes
+/dev/vda1        954976684 141380472 765012380      16% /etc/hosts
+tmpfs                    4         0         4       0% /proc/scsi

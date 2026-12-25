@@ -11,6 +11,8 @@ import { isKeytoolText, parseKeytoolText } from './keytooltext.js';
 import { isShowSettings } from './showsettings.js';
 import { isJstat } from './jstat.js';
 import { isHeapInfo } from './heapinfo.js';
+import { isFree, isMeminfo } from './linuxmem.js';
+import { isDf } from './linuxdisk.js';
 import { uaLines, isBrowserUA, isToolUA } from './useragent.js';
 
 const SENSITIVE = new Set<Kind>(['privkey', 'jwt', 'apikey', 'auth', 'password', 'urlcred', 'rrn', 'card', 'phone', 'email']);
@@ -462,6 +464,9 @@ const RULES: Rule[] = [
 		if (ls >= 1) add({ slug: 'server-tools', score: 86, reason: `ls -l 출력 ${ls}줄 (권한 → 8진수·설명)` });
 		else if (/^[-dl]?[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(one) || /^0[0-7]{3}$/.test(one)) add({ slug: 'server-tools', score: 88, reason: '파일 권한 (8진수 ↔ rwx)' });
 		else if (/^\s*(sudo\s+)?chmod\s+(-\w+\s+)*([0-7]{3,4}|[ugoa]*[-+=][rwxXst]*)\s/m.test(t.slice(0, 2000))) add({ slug: 'server-tools', score: 85, reason: 'chmod 명령 (권한 풀이)' });
+		if (isMeminfo(t)) add({ slug: 'server-tools', target: 'mem', score: 92, reason: '/proc/meminfo (쓸 수 있는 메모리·캐시·스왑)', note: '메모리 탭' });
+		else if (isFree(t)) add({ slug: 'server-tools', target: 'mem', score: 92, reason: 'free 출력 (available·buff/cache·스왑 풀이)', note: '메모리 탭' });
+		else if (isDf(t)) add({ slug: 'server-tools', target: 'disk', score: 92, reason: 'df 출력 (찬 디스크·inode 짚기)', note: '디스크 탭' });
 		if (/^\[Unit\]\s*$/m.test(t) && /^\[(Service|Install|Timer|Socket)\]\s*$/m.test(t)) add({ slug: 'server-tools', target: 'systemd', score: 55, reason: 'systemd 유닛 (새 서비스 유닛 만들기 도구)', note: 'systemd 탭' });
 		const ne = lines.map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).slice(0, 200);
 		if (ne.length >= 3 && ne.filter((l) => /^!?[\w.*?/[\]{}~$@\\-]+\/?$/.test(l)).length >= ne.length * 0.9 && ne.filter((l) => /[*]|\/$|^!|^\./.test(l)).length >= Math.max(2, ne.length * 0.4) && !ne.every((l) => /^[\w.-]+$/.test(l)))

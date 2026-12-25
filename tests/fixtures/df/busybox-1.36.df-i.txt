@@ -1,0 +1,16 @@
+Filesystem              Inodes      Used Available Use% Mounted on
+overlay               60710912   1753368  58957544   3% /
+tmpfs                  1015524        16   1015508   0% /dev
+shm                    1015524         1   1015523   0% /dev/shm
+tmpfs                  1015524         2   1015522   0% /full
+tmpfs                  1015524         2   1015522   0% /half
+tmpfs                      200       191         9  96% /inodes
+/dev/vda1             60710912   1753368  58957544   3% /etc/hostname
+/dev/vda1             60710912   1753368  58957544   3% /etc/hosts
+/dev/vda1             60710912   1753368  58957544   3% /etc/resolv.conf
+tmpfs                  1015524        16   1015508   0% /proc/interrupts
+tmpfs                  1015524        16   1015508   0% /proc/kcore
+tmpfs                  1015524        16   1015508   0% /proc/keys
+tmpfs                        1         1         0 100% /proc/scsi
+tmpfs                  1015524        16   1015508   0% /proc/timer_list
+tmpfs                        1         1         0 100% /sys/firmware
