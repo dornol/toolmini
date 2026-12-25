@@ -6,6 +6,7 @@ import * as JS from '../../src/lib/jstat.ts';
 import * as HI from '../../src/lib/heapinfo.ts';
 import * as LM from '../../src/lib/linuxmem.ts';
 import * as LD from '../../src/lib/linuxdisk.ts';
+import * as UL from '../../src/lib/ulimit.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import * as SK from '../../src/lib/sshkey.ts';
@@ -137,6 +138,15 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.match(o.df.hints[0], /^\/full 디스크 96%/, b);
 			assert.deepEqual(o.df.mounts, d.rows.map((r) => r.mount), b);
 			assert.equal(o.df.dim, d.rows.filter((r) => LD.pseudo(r)).length, b);
+		}
+		// /server-tools 한도 탭 (dash -a + -aH): 알림이 ulimit.ts 와 같고, 열린 파일 줄이 1,024 · 4,096, 코어 줄이 1 MiB · 2 MiB (dash 의 512바이트 blocks)
+		{
+			const rd = (f) => fs.readFileSync(new URL(`../fixtures/ulimit/${f}`, import.meta.url), 'utf8');
+			const l = UL.mergeHard(UL.parseLimits(rd('dash.ulimit-a.txt')), UL.parseLimits(rd('dash.ulimit-aH.txt'), true));
+			assert.deepEqual(o.ulimit.hints, UL.limitHints(l).map((x) => x.title), b);
+			const rows = o.ulimit.rows.map((r) => r.replace(/\s+/g, ' ').trim());
+			assert.ok(rows.includes('열린 파일 (nofile) 1,024 4,096'), `${b}: ${rows}`);
+			assert.ok(rows.includes('코어 덤프 크기 1 MiB 2 MiB'), `${b}: ${rows}`);
 		}
 		// /docker JVM 탭 -XshowSettings (JDK 17, 1 GiB·1 CPU): 칸이 1024m·1·17 로, 계산 최대 힙 256 MiB 를 JVM 은 247.50M 로 찍어도 같다고
 		assert.deepEqual([o.jvmShowSettings.mem, o.jvmShowSettings.cpu, o.jvmShowSettings.jdk], ['1024m', '1', '17'], b);

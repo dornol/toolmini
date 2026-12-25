@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTczNzY4LCJleHAiOjE3OTgxNzczNjh9.nuhPS0RekXo1aj_UvFHs_VwU186qAN7F5w6EXkQlTosHQyOJ8gmdgTQavTt2Qrn8j92JuQtCpqthkwY1HnPqDQ",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc1OTYzLCJleHAiOjE3OTgxNzk1NjN9.-7-QXlcInyuqmZH6YOLlSzJdxiZqj9nZZYHo1t2qj4YeBQOBKp6Y8KO86J6gMVqvN_SA6OfsAcjjzhYsO9OBBA",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTczNzcxLCJleHAiOjE3OTgxNzczNzF9.pzoB99HPsSR0z0uwK9CDs0N0cHcyqKzijqaqdNYTyRpZbpovNZEdc4Eo_SHelnV5ECKjD22BkU9_adwArv3GDg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTc1OTY2LCJleHAiOjE3OTgxNzk1NjZ9.ZxI9opn81r8JUeLiugo0Ltxlst1QoA78BzqhskMva5MyBaLlQjJ9PMPDj9ZdXt9juSPUEATTqRvKfiEp3E5TDw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDf5FNI3+RT\nSAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD3Jd+V9yXf\nlQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -446,6 +446,28 @@
    "/proc/scsi"
   ],
   "dim": 1
+ },
+ "ulimit": {
+  "hints": [
+   "열린 파일 한도가 4,096 입니다 (소프트 1,024 · 하드 4,096)",
+   "Java 는 열린 파일 소프트 한도(1,024)를 하드(4,096)까지 스스로 올립니다",
+   "프로세스·스레드 한도가 512 입니다",
+   "잠금 메모리 한도 64 KiB"
+  ],
+  "rows": [
+   "열린 파일 (nofile)\t1,024\t4,096",
+   "프로세스·스레드 (nproc)\t512\t1,024",
+   "코어 덤프 크기\t1 MiB\t2 MiB",
+   "스택 크기\t8 MiB\tunlimited",
+   "잠금 메모리 (memlock)\t64 KiB\t128 KiB",
+   "주소 공간 (가상 메모리)\tunlimited\tunlimited",
+   "상주 메모리 (rss)\tunlimited\tunlimited",
+   "CPU 시간\tunlimited\tunlimited",
+   "파일 크기\t1 GiB\t2 GiB",
+   "데이터 영역\tunlimited\tunlimited",
+   "파일 잠금\tunlimited\tunlimited",
+   "실시간 우선순위\t0\t0"
+  ]
  },
  "jvmShowSettings": {
   "mem": "1024m",

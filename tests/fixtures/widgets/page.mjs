@@ -528,6 +528,18 @@ out.df = {
 	mounts: await page.locator("#disk-table tbody tr td:first-child").allInnerTexts(),
 	dim: await page.locator("#disk-table tbody tr.opacity-50").count()
 };
+// /server-tools 한도 탭: dash ulimit -a + -aH → 알림 제목, 표의 열린 파일 줄, 하드 칸
+step = "ulimit";
+await page.goto(`${base}/server-tools/?tab=limits`);
+await settle();
+await put("#lim-in", fs.readFileSync("dash.ulimit-a.txt", "utf8"));
+await put("#lim-hard", fs.readFileSync("dash.ulimit-aH.txt", "utf8"));
+await page.locator("#lim-table").waitFor({ timeout: 15000 }).catch(() => {});
+await settle();
+out.ulimit = {
+	hints: await page.locator(".lim-hint strong").allInnerTexts(),
+	rows: await page.locator("#lim-table tbody tr").allInnerTexts()
+};
 // /docker JVM 탭: -XshowSettings:all 출력 → 메모리·CPU·JDK 칸이 채워지고, JVM 이 찍은 최대 힙(247.50M)이 계산과 같다고 (Serial 생존 공간 설명)
 step = "jvmShowSettings";
 await page.goto(`${base}/docker/?tab=jvm`);

@@ -1,0 +1,12 @@
+time(seconds)        unlimited
+file(blocks)         4194304
+data(kbytes)         unlimited
+stack(kbytes)        unlimited
+coredump(blocks)     4096
+memory(kbytes)       unlimited
+locked memory(kbytes) 128
+process              1024
+nofiles              4096
+vmemory(kbytes)      unlimited
+locks                unlimited
+rtprio               0

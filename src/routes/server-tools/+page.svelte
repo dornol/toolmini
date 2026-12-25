@@ -7,15 +7,17 @@
 	import * as S from '#lib/servertools.js';
 	import * as LM from '#lib/linuxmem.js';
 	import * as LD from '#lib/linuxdisk.js';
+	import * as UL from '#lib/ulimit.js';
 
-	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk';
+	type Tab = 'chmod' | 'gitignore' | 'systemd' | 'logrotate' | 'mem' | 'disk' | 'limits';
 	const TABS: [Tab, string][] = [
 		['chmod', 'chmod 권한'],
 		['gitignore', '.gitignore'],
 		['systemd', 'systemd 서비스'],
 		['logrotate', 'logrotate'],
 		['mem', '메모리 (free)'],
-		['disk', '디스크 (df)']
+		['disk', '디스크 (df)'],
+		['limits', '한도 (ulimit)']
 	];
 	let tab = $state<Tab>('chmod');
 	function setTab(t: Tab) {
@@ -143,6 +145,18 @@
 	});
 	const diskSize = (n: number, inodes: boolean) => (inodes ? n.toLocaleString('ko-KR') : LD.fmtBytes(n));
 
+	// ── 한도 (ulimit -a · -aH · /proc/<pid>/limits) ──
+	let limText = $state('');
+	let limHardText = $state('');
+	const limR = $derived.by(() => {
+		const a = limText.trim() ? UL.parseLimits(limText) : null;
+		if (!a) return null;
+		const h = a.source === 'ulimit' && limHardText.trim() ? UL.parseLimits(limHardText, true) : null;
+		const l = h ? UL.mergeHard(a, h) : a;
+		return { l, hints: UL.limitHints(l), keys: (Object.keys(UL.LABEL) as UL.LimitKey[]).filter((k) => k in l.soft || k in l.hard) };
+	});
+	const limVal = (k: UL.LimitKey, v: number | null | undefined) => (v === undefined ? '' : UL.SIZE_KEYS.has(k) ? UL.fmtSize(v) : v === null ? 'unlimited' : v.toLocaleString('ko-KR'));
+
 	onHandoff('server-tools', (h) => {
 		const t = h.text.trim();
 		// ls -l 의 첫 권한 칸, chmod 명령의 8진수·기호 식
@@ -154,6 +168,9 @@
 		} else if (h.target === 'disk') {
 			diskText = h.text;
 			setTab('disk');
+		} else if (h.target === 'limits') {
+			limText = h.text;
+			setTab('limits');
 		} else if (h.target === 'systemd' || /^\[(Unit|Service|Install)\]/m.test(t)) setTab('systemd');
 		else if (h.target === 'gitignore') {
 			giMine = t;
@@ -169,7 +186,7 @@
 </script>
 
 <h1 class="page-title">서버 작은 도구</h1>
-<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정, free·/proc/meminfo·df 풀이.</p>
+<p class="page-lead">chmod 권한 계산(8진수·기호·ls -l, 기호 식 적용은 GNU chmod 와 같은 결과), .gitignore 만들기와 "이 파일이 왜 무시되나" 검사, Spring Boot 용 systemd 서비스 유닛, logrotate 설정, free·/proc/meminfo·df·ulimit 풀이.</p>
 
 <div role="tablist" class="tabs tabs-lift">
 	{#each TABS as [k, label] (k)}
@@ -365,6 +382,32 @@ sudo logrotate -f /etc/logrotate.d/{lrName}   # 지금 한 번 돌리기</pre>
 					</table>
 				</div>
 				<p class="text-base-content/70 text-xs">흐린 줄은 /proc·/sys 아래라 알림에서 뺐습니다. Use% 는 df 가 찍은 값 (Used / (Used + Avail), GNU 는 올림·busybox 는 반올림).</p>
+			{/if}
+		{:else if tab === 'limits'}
+			<p class="text-base-content/70 text-sm">
+				<code>ulimit -a</code> (bash·dash·busybox·zsh) 나 서버 프로세스의 <code>cat /proc/&lt;pid&gt;/limits</code> 를 붙여 넣으면 Java 서버에 걸리는 한도를 짚습니다. 실행 중인 프로세스의 실제 한도는 /proc 쪽이 정확합니다 (셸 한도와 systemd·Docker 가 준 한도가 다를 수 있음).
+			</p>
+			<div class="grid gap-3 md:grid-cols-2">
+				<label class="flex flex-col gap-1 text-sm"><span>ulimit -a 또는 /proc/&lt;pid&gt;/limits</span><textarea id="lim-in" class="textarea h-40 w-full font-mono text-xs" bind:value={limText} spellcheck="false" placeholder={'open files                          (-n) 1024\nmax user processes                  (-u) 4096\n...'}></textarea></label>
+				<label class="flex flex-col gap-1 text-sm"><span>ulimit -aH (하드 한도, 있으면)</span><textarea id="lim-hard" class="textarea h-40 w-full font-mono text-xs" bind:value={limHardText} spellcheck="false" disabled={limR?.l.source === 'proc'}></textarea></label>
+			</div>
+			{#if limText.trim() && !limR}<p class="text-base-content/70 text-sm">ulimit -a 나 /proc/&lt;pid&gt;/limits 출력이 아닙니다.</p>{/if}
+			{#if limR}
+				{const { l, hints, keys } = $derived(limR)}
+				{#each hints as x (x.title)}
+					<div role="note" class="alert {MEM_ALERT[x.level]} alert-soft text-sm lim-hint">
+						<div class="text-left"><strong class="block">{x.title}</strong><span>{x.body}</span></div>
+					</div>
+				{/each}
+				<table class="table-sm table w-auto" id="lim-table">
+					<thead><tr><th>한도</th><th class="text-right">소프트</th><th class="text-right">하드</th></tr></thead>
+					<tbody>
+						{#each keys as k (k)}
+							<tr><td>{UL.LABEL[k]}</td><td class="text-right tabular-nums">{limVal(k, l.soft[k])}</td><td class="text-right tabular-nums">{limVal(k, l.hard[k])}</td></tr>
+						{/each}
+					</tbody>
+				</table>
+				<p class="text-base-content/70 text-xs">{l.source === 'proc' ? '/proc/<pid>/limits' : `ulimit (${l.shell ?? '셸 모름'})`} · 크기는 바이트로 바꿔 보입니다 (ulimit 의 blocks 는 bash 만 1024바이트, dash·busybox·zsh 는 512바이트).</p>
 			{/if}
 		{/if}
 	</div>

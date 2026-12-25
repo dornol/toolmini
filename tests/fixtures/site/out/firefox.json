@@ -452,7 +452,7 @@
     "external": [],
     "leaks": [],
     "filled": 1,
-    "clicked": 20
+    "clicked": 19
    },
    "outputs": [
     {
@@ -1894,20 +1894,20 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 6
+    "clicked": 7
    },
    "outputs": [
     {
      "step": "열기",
-     "hash": "dbd131060dd43845"
+     "hash": "9c184322d23e6445"
     },
     {
      "step": "ls -l 권한",
-     "hash": "99955f55445325db"
+     "hash": "e0249e50f72d7f43"
     },
     {
      "step": "chmod",
-     "hash": "683e8d8b9700ea29"
+     "hash": "57d532057011ac2a"
     }
    ]
   },

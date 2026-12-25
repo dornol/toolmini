@@ -13,12 +13,12 @@
    },
    "weight": {
     "kb": {
-     "js": 383,
+     "js": 388,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 213,
+     "src": 219,
      "svelte": 61,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -3952,16 +3952,16 @@
     "external": [],
     "leaks": [],
     "filled": 3,
-    "clicked": 6
+    "clicked": 7
    },
    "weight": {
     "kb": {
-     "js": 289,
+     "js": 297,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 121,
+     "src": 129,
      "svelte": 62,
      "@lucide/svelte": 58,
      "@sveltejs/kit": 35
@@ -3970,8 +3970,8 @@
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 31,
-    "focusable": 31,
+    "reached": 32,
+    "focusable": 32,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -3988,15 +3988,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "dbd131060dd43845"
+     "hash": "9c184322d23e6445"
     },
     {
      "step": "ls -l 권한",
-     "hash": "99955f55445325db"
+     "hash": "e0249e50f72d7f43"
     },
     {
      "step": "chmod",
-     "hash": "683e8d8b9700ea29"
+     "hash": "57d532057011ac2a"
     }
    ]
   },

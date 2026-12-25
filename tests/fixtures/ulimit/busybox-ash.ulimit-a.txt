@@ -1,0 +1,15 @@
+core file size (blocks)         (-c) 2048
+data seg size (kb)              (-d) unlimited
+scheduling priority             (-e) 0
+file size (blocks)              (-f) 2097152
+pending signals                 (-i) 31878
+max locked memory (kb)          (-l) 64
+max memory size (kb)            (-m) unlimited
+open files                      (-n) 1024
+POSIX message queues (bytes)    (-q) 819200
+real-time priority              (-r) 0
+stack size (kb)                 (-s) 8192
+cpu time (seconds)              (-t) unlimited
+max user processes              (-u) 512
+virtual memory (kb)             (-v) unlimited
+file locks                      (-x) unlimited

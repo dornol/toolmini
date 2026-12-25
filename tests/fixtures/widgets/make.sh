@@ -34,6 +34,8 @@ cp "$HERE/../heapinfo/21-Serial-leak.txt" "$T/heapinfo-21-Serial-leak.txt"
 cp "$HERE/../linuxmem/ubuntu-20.04.free-k.txt" "$T/free-ubuntu-20.04-k.txt"
 # /server-tools 디스크 탭: debian 의 df -hT
 cp "$HERE/../df/debian-bookworm.df-hT.txt" "$T/df-debian-hT.txt"
+# /server-tools 한도 탭: dash 의 ulimit -a 와 -aH
+cp "$HERE/../ulimit/dash.ulimit-a.txt" "$HERE/../ulimit/dash.ulimit-aH.txt" "$T/"
 docker run --rm --ipc=host -v "$T":/w -v "$ROOT/build":/site:ro -v "$OUT":/out -v toolmini-npm:/root/.npm -w /w mcr.microsoft.com/playwright:v1.66.1-noble sh -c '
   printf "{\"type\":\"module\"}" > package.json
   npm i -s --no-audit --no-fund playwright@1.66.1 >/dev/null 2>&1
