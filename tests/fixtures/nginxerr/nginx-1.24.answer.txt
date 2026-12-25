@@ -1,0 +1,14 @@
+/refused 502
+/connect-timeout 504
+/read-timeout 504
+/closed 502
+/bigheader 502
+/pool 502
+/pool 502
+/missing.html 404
+/secret.txt 403
+/dir/ 403
+/spa/x 500
+/limited 200
+/limited 503
+/upload 413

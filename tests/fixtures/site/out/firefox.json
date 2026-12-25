@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "64a62703cc3312a4"
+     "hash": "6b87901b6dce4240"
     }
    ]
   },
@@ -1439,7 +1439,7 @@
     ],
     "leaks": [],
     "filled": 5,
-    "clicked": 5
+    "clicked": 6
    },
    "outputs": [
     {
@@ -1586,15 +1586,15 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "aab09792992679b8"
+     "hash": "e6fbae58dfacb71f"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "cb30d1e59154ccf3"
+     "hash": "5861d8b6838cdcea"
     },
     {
      "step": "설정 읽기",
-     "hash": "5b03f1165d62e622"
+     "hash": "5c63b415432413ed"
     }
    ]
   },

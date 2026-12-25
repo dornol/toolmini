@@ -1,0 +1,28 @@
+2026/12/25 10:18:18 [error] 100#100: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /refused HTTP/1.1", upstream: "http://127.0.0.1:9/refused", host: "localhost"
+2026/12/25 10:18:18 [info] 100#100: *1 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:19 [error] 100#100: *3 upstream timed out (110: Connection timed out) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /connect-timeout HTTP/1.1", upstream: "http://10.255.255.1:81/connect-timeout", host: "localhost"
+2026/12/25 10:18:19 [info] 100#100: *3 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *5 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 127.0.0.1, server: localhost, request: "GET /read-timeout HTTP/1.1", upstream: "http://127.0.0.1:9001/read-timeout", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *5 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *7 upstream prematurely closed connection while reading response header from upstream, client: 127.0.0.1, server: localhost, request: "GET /closed HTTP/1.1", upstream: "http://127.0.0.1:9002/closed", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *7 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *9 upstream sent too big header while reading response header from upstream, client: 127.0.0.1, server: localhost, request: "GET /bigheader HTTP/1.1", upstream: "http://127.0.0.1:9003/bigheader", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *9 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *11 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /pool HTTP/1.1", upstream: "http://127.0.0.1:9/pool", host: "localhost"
+2026/12/25 10:18:20 [warn] 100#100: *11 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /pool HTTP/1.1", upstream: "http://127.0.0.1:9/pool", host: "localhost"
+2026/12/25 10:18:20 [error] 100#100: *11 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /pool HTTP/1.1", upstream: "http://127.0.0.1:10/pool", host: "localhost"
+2026/12/25 10:18:20 [warn] 100#100: *11 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /pool HTTP/1.1", upstream: "http://127.0.0.1:10/pool", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *11 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *14 no live upstreams while connecting to upstream, client: 127.0.0.1, server: localhost, request: "GET /pool HTTP/1.1", upstream: "http://down_pool/pool", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *14 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:20 [error] 100#100: *15 open() "/srv/www/missing.html" failed (2: No such file or directory), client: 127.0.0.1, server: localhost, request: "GET /missing.html HTTP/1.1", host: "localhost"
+2026/12/25 10:18:20 [info] 100#100: *15 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:21 [error] 100#100: *16 open() "/srv/www/secret.txt" failed (13: Permission denied), client: 127.0.0.1, server: localhost, request: "GET /secret.txt HTTP/1.1", host: "localhost"
+2026/12/25 10:18:21 [info] 100#100: *16 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:21 [error] 100#100: *17 directory index of "/srv/www/dir/" is forbidden, client: 127.0.0.1, server: localhost, request: "GET /dir/ HTTP/1.1", host: "localhost"
+2026/12/25 10:18:21 [info] 100#100: *17 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:21 [error] 100#100: *18 rewrite or internal redirection cycle while internally redirecting to "/spa/index.html", client: 127.0.0.1, server: localhost, request: "GET /spa/x HTTP/1.1", host: "localhost"
+2026/12/25 10:18:21 [info] 100#100: *19 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:21 [error] 100#100: *20 limiting requests, excess: 1.000 by zone "one", client: 127.0.0.1, server: localhost, request: "GET /limited HTTP/1.1", host: "localhost"
+2026/12/25 10:18:21 [info] 100#100: *20 client 127.0.0.1 closed keepalive connection
+2026/12/25 10:18:21 [error] 100#100: *21 client intended to send too large body: 10240 bytes, client: 127.0.0.1, server: localhost, request: "POST /upload HTTP/1.1", host: "localhost"

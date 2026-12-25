@@ -36,6 +36,7 @@ cp "$HERE/../oomkill/java-xmx.dmesg-T.txt" "$T/oom-java.txt"
 cp "$HERE/../systemctl/ubuntu-24.04.many.txt" "$T/svc-many.txt"
 cp "$HERE/../dockerps/inspect.json" "$T/docker-inspect.json"
 cp "$HERE/../lsof/rocky-9.lsof-nP.txt" "$T/lsof-rocky.txt"
+cp "$HERE/../nginxerr/nginx-1.28-debian.error.txt" "$T/nginx-error.txt"
 # /server-tools iostat 붙여 넣기: Ubuntu 24.04 -xz (w_await 105ms)
 cp "$HERE/../iostat/ubuntu-24.04.xz.txt" "$T/iostat-ubuntu.txt"
 # /server-tools top 붙여 넣기: busybox (좀비의 부모 PID)

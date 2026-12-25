@@ -1,0 +1,3 @@
+2026/12/25 10:18:03 [emerg] 83#83: unknown directive "proxy_passs" in /etc/nginx/conf.d/app.conf:14
+nginx: [emerg] unknown directive "proxy_passs" in /etc/nginx/conf.d/app.conf:14
+nginx: configuration file /etc/nginx/nginx.conf test failed

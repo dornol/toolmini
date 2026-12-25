@@ -604,6 +604,18 @@ out.lsof = {
 	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
+// /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
+step = "nginxerr";
+await page.goto(`${base}/nginx/?tab=errlog`);
+await settle();
+await put("#ngerr-in", fs.readFileSync("nginx-error.txt", "utf8"));
+await settle();
+await page.locator("#ngerr-table").evaluate((t) => t.closest("details").setAttribute("open", ""));
+out.nginxerr = {
+	hints: await page.locator(".ngerr-hint strong").allInnerTexts(),
+	meta: await page.locator("#ngerr-meta").innerText().catch(() => null),
+	rows: (await page.locator("#ngerr-table tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

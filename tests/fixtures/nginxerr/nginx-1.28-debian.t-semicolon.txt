@@ -1,0 +1,4 @@
+2026/12/25 10:18:22 [warn] 161#161: server name "/srv/www" has suspicious symbols in /etc/nginx/conf.d/app.conf:8
+nginx: [warn] server name "/srv/www" has suspicious symbols in /etc/nginx/conf.d/app.conf:8
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

@@ -1,0 +1,3 @@
+2026/12/25 10:18:22 [emerg] 164#164: host not found in upstream "backend-missing.invalid" in /etc/nginx/conf.d/app.conf:16
+nginx: [emerg] host not found in upstream "backend-missing.invalid" in /etc/nginx/conf.d/app.conf:16
+nginx: configuration file /etc/nginx/nginx.conf test failed

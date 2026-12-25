@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkyOTE4LCJleHAiOjE3OTgxOTY1MTh9.wF6BYQoaIOCsjWBLhmLyUZjDJZtgVTxlG-sfXMmGo_tUqVaJ0fHLGqz1LFPXTcQ8US54qUypS2RUrBDiXdXfAw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk0MzczLCJleHAiOjE3OTgxOTc5NzN9.eUDoILbKyw733WYDp5xnLWcl5nj_Tl0abKpY2rT3H9sXkpzahNk9mtyanTmj1uJxO9jNBLouL4DdZ8V1LTrdDw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTkyOTIxLCJleHAiOjE3OTgxOTY1MjF9.aeFadnszigWNP_lBo53ZTwTeBHfC0Fh0lQ2KJmufx7KcmiLDRuxowXEoHXs_FRvUveKgn9bYFrl0LdXRkAn0DQ"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk0Mzc3LCJleHAiOjE3OTgxOTc5Nzd9.ZEBLutfgfHzdohbXqHjdRCWQZd_BTPVfI1WCoe3KqH4SlcIl4E1ynSIHIHgBEwK61SXSDfbpU6x9G8rdYZe3Bw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDTsk7I07JO\nyAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKD/SRV4/0kV\neAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -570,6 +570,42 @@
   "deleted": [
    "/data/big.bin python3 33 43r 8.0 MiB",
    "/data/old.log python3 33 44r 2.0 MiB"
+  ]
+ },
+ "nginxerr": {
+  "hints": [
+   "백엔드가 연결을 거부 (502) — 3번",
+   "백엔드에 연결하다 시간 초과 (504) — 1번",
+   "백엔드가 제때 답하지 않음 (504) — 1번",
+   "백엔드가 응답 도중 연결을 끊음 (502) — 1번",
+   "백엔드 응답 헤더가 버퍼보다 큼 (502) — 1번",
+   "upstream 의 서버가 모두 죽음으로 표시됨 (502) — 1번",
+   "upstream 서버를 잠시 뺌 (max_fails) — 2번",
+   "요청 본문이 client_max_body_size 보다 큼 (413) — 1번",
+   "파일을 읽을 권한이 없음 (403) — 1번",
+   "없는 파일 (404) — 1번",
+   "폴더에 index 파일이 없음 (403) — 1번",
+   "내부 이동이 끝없이 돎 (500) — 1번",
+   "limit_req 로 요청을 막음 (503) — 1번"
+  ],
+  "meta": "줄 28개 · error 14 · info 12 · warn 2",
+  "rows": [
+   "2026/12/25 10:18:18 error 502 /refused http://127.0.0.1:9/refused connect() failed (111: Connection refused) while connecting to upstream",
+   "2026/12/25 10:18:19 error 504 /connect-timeout http://10.255.255.1:81/connect-timeout upstream timed out (110: Connection timed out) while connecting to upstream",
+   "2026/12/25 10:18:20 error 504 /read-timeout http://127.0.0.1:9001/read-timeout upstream timed out (110: Connection timed out) while reading response header from upstream",
+   "2026/12/25 10:18:20 error 502 /closed http://127.0.0.1:9002/closed upstream prematurely closed connection while reading response header from upstream",
+   "2026/12/25 10:18:20 error 502 /bigheader http://127.0.0.1:9003/bigheader upstream sent too big header while reading response header from upstream",
+   "2026/12/25 10:18:20 error 502 /pool http://127.0.0.1:9/pool connect() failed (111: Connection refused) while connecting to upstream",
+   "2026/12/25 10:18:20 warn /pool http://127.0.0.1:9/pool upstream server temporarily disabled while connecting to upstream",
+   "2026/12/25 10:18:20 error 502 /pool http://127.0.0.1:10/pool connect() failed (111: Connection refused) while connecting to upstream",
+   "2026/12/25 10:18:20 warn /pool http://127.0.0.1:10/pool upstream server temporarily disabled while connecting to upstream",
+   "2026/12/25 10:18:20 error 502 /pool http://down_pool/pool no live upstreams while connecting to upstream",
+   "2026/12/25 10:18:20 error 404 /missing.html open() \"/srv/www/missing.html\" failed (2: No such file or directory)",
+   "2026/12/25 10:18:21 error 403 /secret.txt open() \"/srv/www/secret.txt\" failed (13: Permission denied)",
+   "2026/12/25 10:18:21 error 403 /dir/ directory index of \"/srv/www/dir/\" is forbidden",
+   "2026/12/25 10:18:21 error 500 /spa/x rewrite or internal redirection cycle while internally redirecting to \"/spa/index.html\"",
+   "2026/12/25 10:18:21 error 503 /limited limiting requests, excess: 1.000 by zone \"one\"",
+   "2026/12/25 10:18:21 error 413 /upload client intended to send too large body: 10240 bytes"
   ]
  },
  "iostat": {

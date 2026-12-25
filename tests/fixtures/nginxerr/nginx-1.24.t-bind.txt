@@ -1,0 +1,3 @@
+2026/12/25 10:18:03 [emerg] 99#99: bind() to 0.0.0.0:80 failed (98: Address in use)
+nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address in use)
+2026/12/25 10:18:03 [notice] 99#99: try again to bind() after 500ms

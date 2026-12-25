@@ -16,6 +16,7 @@ import * as OOM from '../../src/lib/oomkill.ts';
 import * as SVC from '../../src/lib/systemctl.ts';
 import * as DPS from '../../src/lib/dockerps.ts';
 import * as LS from '../../src/lib/lsof.ts';
+import * as NGE from '../../src/lib/nginxerr.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -205,6 +206,14 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.deepEqual(o.lsof.hints, LS.lsofHints(l).map((x) => x.title), b);
 			assert.deepEqual(o.lsof.procs, [`python3 ${pid} 64 43 11 7 1 2 2`], b);
 			assert.deepEqual(o.lsof.deleted, [`/data/big.bin python3 ${pid} 43r 8.0 MiB`, `/data/old.log python3 ${pid} 44r 2.0 MiB`], b);
+		}
+		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
+		{
+			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));
+			assert.deepEqual(o.nginxerr.hints, NGE.nginxHints(evs).map((x) => x.title), b);
+			assert.equal(o.nginxerr.rows.length, evs.filter((e) => !['info', 'notice', 'debug'].includes(e.level)).length, b);
+			assert.ok(o.nginxerr.rows.some((r) => / error 502 \/pool http:\/\/down_pool\/pool no live upstreams while connecting to upstream$/.test(r)), `${b}: ${o.nginxerr.rows}`);
+			assert.match(o.nginxerr.meta, new RegExp(`^줄 ${evs.length}개 · `), b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

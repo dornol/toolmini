@@ -21,6 +21,7 @@ import { isOomKill } from './oomkill.js';
 import { isSystemctlStatus } from './systemctl.js';
 import { isDockerPs } from './dockerps.js';
 import { isLsof } from './lsof.js';
+import { isNginxError } from './nginxerr.js';
 import { isFree, isMeminfo } from './linuxmem.js';
 import { isDf } from './linuxdisk.js';
 import { isLimits } from './ulimit.js';
@@ -309,6 +310,7 @@ const RULES: Rule[] = [
 	({ t }, add) => {
 		// nginxconf.ts 의 looksLikeNginx 와 같은 판정
 		if (/^\s*(server|location\s+\S+|http|upstream\s+\S+)\s*\{/m.test(t) && /;\s*$/m.test(t) && /\b(listen|proxy_pass|server_name|root|location)\b/.test(t)) add({ slug: 'nginx', target: 'read', score: 90, reason: 'nginx 설정 (요청이 어느 server·location 으로 가는지, proxy_pass 뒤 주소 따라가기)', note: '설정 읽기 탭' });
+		if (isNginxError(t)) add({ slug: 'nginx', target: 'errlog', score: 95, reason: 'nginx error.log · nginx -t (502·504·413·403 이 왜 났나)', note: '오류 로그 탭' });
 	},
 
 	// ── 메트릭·락·CORS·업그레이드·날짜 패턴 ──

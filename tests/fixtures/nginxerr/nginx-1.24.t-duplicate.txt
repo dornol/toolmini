@@ -1,0 +1,3 @@
+2026/12/25 10:18:03 [emerg] 94#94: duplicate location "/closed" in /etc/nginx/conf.d/app.conf:18
+nginx: [emerg] duplicate location "/closed" in /etc/nginx/conf.d/app.conf:18
+nginx: configuration file /etc/nginx/nginx.conf test failed
