@@ -1,0 +1,5 @@
+OOMKilled true
+ExitCode 137
+Memory 33554432
+MemorySwap 67108864
+Victim tail

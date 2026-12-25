@@ -1,0 +1,6 @@
+OOMKilled false
+ExitCode 1
+Memory 268435456
+MemorySwap 268435456
+Victim java
+java.lang.OutOfMemoryError: Java heap space

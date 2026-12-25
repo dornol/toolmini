@@ -1,0 +1,97 @@
+[3471524.513655] tail invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[3471524.513661] CPU: 0 UID: 0 PID: 47681 Comm: tail Tainted: G           O        7.0.14-linuxkit #1 PREEMPTLAZY 
+[3471524.513663] Tainted: [O]=OOT_MODULE
+[3471524.513664] Call trace:
+[3471524.513665]  show_stack+0x20/0x38 (C)
+[3471524.513669]  dump_stack_lvl+0x60/0x80
+[3471524.513671]  dump_stack+0x18/0x24
+[3471524.513673]  dump_header+0x48/0x190
+[3471524.513674]  oom_kill_process+0x238/0x2c8
+[3471524.513677]  out_of_memory+0xe4/0x390
+[3471524.513678]  mem_cgroup_out_of_memory+0x104/0x120
+[3471524.513680]  try_charge_memcg+0x3a4/0x580
+[3471524.513681]  charge_memcg+0x4c/0xa0
+[3471524.513683]  __mem_cgroup_charge+0x3c/0x90
+[3471524.513685]  __handle_mm_fault+0xc5c/0x1308
+[3471524.513686]  handle_mm_fault+0xe8/0x360
+[3471524.513687]  do_page_fault+0x148/0x740
+[3471524.513688]  do_translation_fault+0x38/0x60
+[3471524.513689]  do_mem_abort+0x48/0xa0
+[3471524.513691]  el0_da+0x34/0xa0
+[3471524.513693]  el0t_64_sync_handler+0xd0/0xe8
+[3471524.513693]  el0t_64_sync+0x198/0x1a0
+[3471524.513694] memory: usage 32768kB, limit 32768kB, failcnt 22
+[3471524.513696] swap: usage 0kB, limit 0kB, failcnt 0
+[3471524.513696] Memory cgroup stats for /docker/bb558252b7eb49157dd35fe069b658fba452078c8a4016955536060da43111ab:
+[3471524.513733] anon 32800768
+[3471524.513736] file 45056
+[3471524.513736] kernel 593920
+[3471524.513737] kernel_stack 16384
+[3471524.513737] pagetables 114688
+[3471524.513738] sec_pagetables 0
+[3471524.513738] percpu 30520
+[3471524.513738] sock 0
+[3471524.513739] vmalloc 8192
+[3471524.513739] shmem 0
+[3471524.513739] zswap 0
+[3471524.513740] zswapped 0
+[3471524.513740] file_mapped 0
+[3471524.513740] file_dirty 0
+[3471524.513741] file_writeback 0
+[3471524.513741] swapcached 0
+[3471524.513741] anon_thp 0
+[3471524.513742] file_thp 0
+[3471524.513742] shmem_thp 0
+[3471524.513742] inactive_anon 31502336
+[3471524.513743] active_anon 1298432
+[3471524.513743] inactive_file 0
+[3471524.513743] active_file 0
+[3471524.513744] unevictable 0
+[3471524.513744] slab_reclaimable 76096
+[3471524.513744] slab_unreclaimable 339312
+[3471524.513745] slab 415408
+[3471524.513745] workingset_refault_anon 0
+[3471524.513745] workingset_refault_file 0
+[3471524.513746] workingset_activate_anon 0
+[3471524.513746] workingset_activate_file 0
+[3471524.513746] workingset_restore_anon 0
+[3471524.513747] workingset_restore_file 0
+[3471524.513747] workingset_nodereclaim 0
+[3471524.513748] pgdemote_kswapd 0
+[3471524.513748] pgdemote_direct 0
+[3471524.513748] pgdemote_khugepaged 0
+[3471524.513749] pgdemote_proactive 0
+[3471524.513749] pgscan 91
+[3471524.513749] pgsteal 88
+[3471524.513750] pswpin 0
+[3471524.513750] pswpout 0
+[3471524.513750] pgscan_kswapd 0
+[3471524.513751] pgscan_direct 91
+[3471524.513751] pgscan_khugepaged 0
+[3471524.513751] pgscan_proactive 0
+[3471524.513752] pgsteal_kswapd 0
+[3471524.513752] pgsteal_direct 88
+[3471524.513752] pgsteal_khugepaged 0
+[3471524.513753] pgsteal_proactive 0
+[3471524.513753] pgfault 9467
+[3471524.513753] pgmajfault 2
+[3471524.513754] pgrefill 0
+[3471524.513754] pgactivate 7
+[3471524.513754] pgdeactivate 0
+[3471524.513755] pglazyfree 0
+[3471524.513755] pglazyfreed 0
+[3471524.513755] swpin_zero 0
+[3471524.513756] swpout_zero 0
+[3471524.513756] zswpin 0
+[3471524.513756] zswpout 0
+[3471524.513756] zswpwb 0
+[3471524.513757] thp_fault_alloc 2
+[3471524.513757] thp_collapse_alloc 0
+[3471524.513757] thp_swpout 0
+[3471524.513758] thp_swpout_fallback 0
+[3471524.513758] Memory cgroup min protection 0kB -- low protection 0kB
+[3471524.513759] Tasks state (memory values in pages):
+[3471524.513760] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[3471524.513763] [  47681]     0 47681     8426     8221     8008      213         0   110592        0             0 tail
+[3471524.513764] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=bb558252b7eb49157dd35fe069b658fba452078c8a4016955536060da43111ab,mems_allowed=0,oom_memcg=/docker/bb558252b7eb49157dd35fe069b658fba452078c8a4016955536060da43111ab,task_memcg=/docker/bb558252b7eb49157dd35fe069b658fba452078c8a4016955536060da43111ab,task=tail,pid=47681,uid=0
+[3471524.513788] Memory cgroup out of memory: Killed process 47681 (tail) total-vm:33704kB, anon-rss:32032kB, file-rss:852kB, shmem-rss:0kB, UID:0 pgtables:108kB oom_score_adj:0

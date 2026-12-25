@@ -1,0 +1,97 @@
+[3471527.272577] java invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[3471527.272582] CPU: 0 UID: 0 PID: 48295 Comm: java Tainted: G           O        7.0.14-linuxkit #1 PREEMPTLAZY 
+[3471527.272584] Tainted: [O]=OOT_MODULE
+[3471527.272585] Call trace:
+[3471527.272585]  show_stack+0x20/0x38 (C)
+[3471527.272589]  dump_stack_lvl+0x60/0x80
+[3471527.272591]  dump_stack+0x18/0x24
+[3471527.272592]  dump_header+0x48/0x190
+[3471527.272593]  oom_kill_process+0x238/0x2c8
+[3471527.272595]  out_of_memory+0xe4/0x390
+[3471527.272596]  mem_cgroup_out_of_memory+0x104/0x120
+[3471527.272598]  try_charge_memcg+0x3a4/0x580
+[3471527.272599]  charge_memcg+0x4c/0xa0
+[3471527.272600]  __mem_cgroup_charge+0x3c/0x90
+[3471527.272602]  __handle_mm_fault+0xc5c/0x1308
+[3471527.272603]  handle_mm_fault+0xe8/0x360
+[3471527.272604]  do_page_fault+0x148/0x740
+[3471527.272605]  do_translation_fault+0x38/0x60
+[3471527.272606]  do_mem_abort+0x48/0xa0
+[3471527.272607]  el0_da+0x34/0xa0
+[3471527.272609]  el0t_64_sync_handler+0xd0/0xe8
+[3471527.272609]  el0t_64_sync+0x198/0x1a0
+[3471527.272610] memory: usage 262144kB, limit 262144kB, failcnt 292
+[3471527.272612] swap: usage 0kB, limit 0kB, failcnt 0
+[3471527.272612] Memory cgroup stats for /docker/79f1e9929ab7eb778c87af6ba0178ced970f4604d056f0aae22982a97c12001f:
+[3471527.272630] anon 266756096
+[3471527.272631] file 20480
+[3471527.272631] kernel 1658880
+[3471527.272631] kernel_stack 212992
+[3471527.272632] pagetables 774144
+[3471527.272632] sec_pagetables 0
+[3471527.272632] percpu 30520
+[3471527.272633] sock 0
+[3471527.272633] vmalloc 8192
+[3471527.272633] shmem 0
+[3471527.272634] zswap 0
+[3471527.272634] zswapped 0
+[3471527.272634] file_mapped 0
+[3471527.272635] file_dirty 0
+[3471527.272635] file_writeback 0
+[3471527.272635] swapcached 0
+[3471527.272636] anon_thp 142606336
+[3471527.272636] file_thp 0
+[3471527.272636] shmem_thp 0
+[3471527.272637] inactive_anon 217976832
+[3471527.272637] active_anon 48730112
+[3471527.272637] inactive_file 0
+[3471527.272638] active_file 8192
+[3471527.272638] unevictable 0
+[3471527.272638] slab_reclaimable 181912
+[3471527.272639] slab_unreclaimable 443008
+[3471527.272639] slab 624920
+[3471527.272639] workingset_refault_anon 0
+[3471527.272640] workingset_refault_file 0
+[3471527.272640] workingset_activate_anon 0
+[3471527.272640] workingset_activate_file 0
+[3471527.272641] workingset_restore_anon 0
+[3471527.272641] workingset_restore_file 0
+[3471527.272641] workingset_nodereclaim 3
+[3471527.272642] pgdemote_kswapd 0
+[3471527.272642] pgdemote_direct 0
+[3471527.272642] pgdemote_khugepaged 0
+[3471527.272643] pgdemote_proactive 0
+[3471527.272643] pgscan 12098
+[3471527.272643] pgsteal 11918
+[3471527.272644] pswpin 0
+[3471527.272644] pswpout 0
+[3471527.272644] pgscan_kswapd 0
+[3471527.272645] pgscan_direct 12098
+[3471527.272645] pgscan_khugepaged 0
+[3471527.272645] pgscan_proactive 0
+[3471527.272645] pgsteal_kswapd 0
+[3471527.272646] pgsteal_direct 11918
+[3471527.272646] pgsteal_khugepaged 0
+[3471527.272646] pgsteal_proactive 0
+[3471527.272647] pgfault 32591
+[3471527.272647] pgmajfault 25
+[3471527.272647] pgrefill 36
+[3471527.272648] pgactivate 104
+[3471527.272648] pgdeactivate 0
+[3471527.272648] pglazyfree 0
+[3471527.272649] pglazyfreed 0
+[3471527.272649] swpin_zero 0
+[3471527.272649] swpout_zero 0
+[3471527.272650] zswpin 0
+[3471527.272650] zswpout 0
+[3471527.272650] zswpwb 0
+[3471527.272651] thp_fault_alloc 73
+[3471527.272651] thp_collapse_alloc 0
+[3471527.272651] thp_swpout 0
+[3471527.272652] thp_swpout_fallback 0
+[3471527.272652] Memory cgroup min protection 0kB -- low protection 0kB
+[3471527.272652] Tasks state (memory values in pages):
+[3471527.272653] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[3471527.272654] [  48282]     0 48282   852756    72677    65126     7551         0   770048        0             0 java
+[3471527.272655] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=79f1e9929ab7eb778c87af6ba0178ced970f4604d056f0aae22982a97c12001f,mems_allowed=0,oom_memcg=/docker/79f1e9929ab7eb778c87af6ba0178ced970f4604d056f0aae22982a97c12001f,task_memcg=/docker/79f1e9929ab7eb778c87af6ba0178ced970f4604d056f0aae22982a97c12001f,task=java,pid=48282,uid=0
+[3471527.272724] Memory cgroup out of memory: Killed process 48282 (java) total-vm:3411024kB, anon-rss:260504kB, file-rss:30204kB, shmem-rss:0kB, UID:0 pgtables:752kB oom_score_adj:0

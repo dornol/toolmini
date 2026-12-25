@@ -12,6 +12,7 @@ import * as VS from '../../src/lib/vmstat.ts';
 import * as TP from '../../src/lib/top.ts';
 import * as IO from '../../src/lib/iostat.ts';
 import * as SOC from '../../src/lib/sockets.ts';
+import * as OOM from '../../src/lib/oomkill.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -161,6 +162,18 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.deepEqual(o.sockets.hints, SOC.socketHints(s).map((x) => x.title), b);
 			assert.equal(o.sockets.ports[0], '8080', b);
 			assert.match(o.sockets.meta, new RegExp(`^ss · 연결 ${s.conns.length}개 · `), b);
+		}
+		// /server-tools OOM (-Xmx1g 인 Java 를 256MiB 한도에서, dmesg -T): 타일·알림 제목이 oomkill.ts 와 같고, 표의 java 줄 RSS 는 페이지 × 4KiB
+		{
+			const ev = OOM.parseOomKill(fs.readFileSync(new URL('../fixtures/oomkill/java-xmx.dmesg-T.txt', import.meta.url), 'utf8'));
+			const e = ev[0];
+			assert.equal(o.oom.tiles[0], `죽은 프로세스 java (PID ${e.victim.pid})`, b);
+			assert.equal(o.oom.tiles[2], '메모리 한도 256 MiB', b);
+			assert.equal(o.oom.tiles.length, 3, b);
+			assert.deepEqual(o.oom.hints, OOM.oomHints(ev).map((x) => x.title), b);
+			assert.equal(o.oom.tasks.length, 1, b);
+			assert.match(o.oom.tasks[0], new RegExp(`^${e.victim.pid} java [\\d.,]+ MiB 0$`), b);
+			assert.match(o.oom.meta, /^Fri Dec 25 [\d:]+ 2026 · CONSTRAINT_MEMCG · 페이지 4KiB/, b);
 		}
 		// /server-tools iostat (Ubuntu -xz): 알림 제목이 iostat.ts 와 같고 (첫째가 w_await 105ms 오류), 장치 vda, 새 칸
 		{

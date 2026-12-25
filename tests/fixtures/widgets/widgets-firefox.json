@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg1MzQzLCJleHAiOjE3OTgxODg5NDN9.TEQTv75vidvl84VANkqVZgk-l9tPDjMVWZHgf0UWWl4ayQgApEvYgF3_PyUBGxDwRGC4G4FnjNtBtXu30HBjAw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg3ODI0LCJleHAiOjE3OTgxOTE0MjR9.BjXQmUItvlNNiYZeQH_shFBmtKDE3Or6gpGZeIt-0E2JZE8T5QSrJDwr8w2eifj9qpiwpyfaoRVkyfrym7pCAQ",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg1MzQ2LCJleHAiOjE3OTgxODg5NDZ9.kTawB58qIRhP91ZOk_pfFdqUSVchKdVTXnCx4JkjC6UsddsXiM_si-0z04Z8naZoP-fqsVqU5ZL51zrtav8TDA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTg3ODI4LCJleHAiOjE3OTgxOTE0Mjh9.ZrCylrRlNOmrU6CCdKnuKEttVzO-aPvtxFIdCLWveReNpzpuPoudPYvACEAeZ1CkeSb3JS-WFPrstmECn4g9Bw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDeqw5g3qsO\nYAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKBBVyTHQVck\nxwAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -489,6 +489,21 @@
    "45598"
   ],
   "meta": "ss · 연결 25개 · 로컬 포트별 ESTABLISHED 는 서버 쪽(들어온 연결)과 클라이언트 쪽(나간 연결의 임시 포트)이 섞여 있습니다"
+ },
+ "oom": {
+  "tiles": [
+   "죽은 프로세스 java (PID 48282)",
+   "그때 RSS 283.9 MiB",
+   "메모리 한도 256 MiB"
+  ],
+  "hints": [
+   "java (PID 48282) 이 컨테이너(cgroup) 메모리 한도로 죽었습니다: RSS 283.9 MiB / 한도 256 MiB",
+   "Java 가 컨테이너 한도를 넘었습니다"
+  ],
+  "tasks": [
+   "48282 java 283.9 MiB 0"
+  ],
+  "meta": "Fri Dec 25 08:30:29 2026 · CONSTRAINT_MEMCG · 페이지 4KiB (죽은 프로세스의 RSS 로 셈)"
  },
  "iostat": {
   "hints": [

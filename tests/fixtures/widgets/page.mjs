@@ -554,6 +554,20 @@ out.sockets = {
 	ports: await page.locator("#sock-ports tbody tr td:first-child").allInnerTexts(),
 	meta: await page.locator("#sock-meta").innerText().catch(() => null)
 };
+// /server-tools OOM 탭: dmesg -T → 죽은 프로세스·한도 타일, 알림, Tasks state 표
+step = "oom";
+await page.goto(`${base}/server-tools/`);
+await settle();
+await page.getByRole("tab", { name: "OOM (dmesg)" }).click();
+await settle();
+await put("#oom-in", fs.readFileSync("oom-java.txt", "utf8"));
+await settle();
+out.oom = {
+	tiles: (await page.locator("#oom-tiles > div").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	hints: await page.locator(".oom-hint strong").allInnerTexts(),
+	tasks: (await page.locator("#oom-tasks tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+	meta: await page.locator("#oom-meta").innerText().catch(() => null)
+};
 // /server-tools 디스크 I/O 탭: iostat -xz → 느린 장치 알림, 표
 step = "iostat";
 await page.goto(`${base}/server-tools/`);

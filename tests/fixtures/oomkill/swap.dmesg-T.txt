@@ -1,0 +1,97 @@
+[Fri Dec 25 08:30:27 2026] tail invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[Fri Dec 25 08:30:27 2026] CPU: 10 UID: 0 PID: 48086 Comm: tail Tainted: G           O        7.0.14-linuxkit #1 PREEMPTLAZY 
+[Fri Dec 25 08:30:27 2026] Tainted: [O]=OOT_MODULE
+[Fri Dec 25 08:30:27 2026] Call trace:
+[Fri Dec 25 08:30:27 2026]  show_stack+0x20/0x38 (C)
+[Fri Dec 25 08:30:27 2026]  dump_stack_lvl+0x60/0x80
+[Fri Dec 25 08:30:27 2026]  dump_stack+0x18/0x24
+[Fri Dec 25 08:30:27 2026]  dump_header+0x48/0x190
+[Fri Dec 25 08:30:27 2026]  oom_kill_process+0x238/0x2c8
+[Fri Dec 25 08:30:27 2026]  out_of_memory+0xe4/0x390
+[Fri Dec 25 08:30:27 2026]  mem_cgroup_out_of_memory+0x104/0x120
+[Fri Dec 25 08:30:27 2026]  try_charge_memcg+0x3a4/0x580
+[Fri Dec 25 08:30:27 2026]  charge_memcg+0x4c/0xa0
+[Fri Dec 25 08:30:27 2026]  __mem_cgroup_charge+0x3c/0x90
+[Fri Dec 25 08:30:27 2026]  __handle_mm_fault+0xc5c/0x1308
+[Fri Dec 25 08:30:27 2026]  handle_mm_fault+0xe8/0x360
+[Fri Dec 25 08:30:27 2026]  do_page_fault+0x148/0x740
+[Fri Dec 25 08:30:27 2026]  do_translation_fault+0x38/0x60
+[Fri Dec 25 08:30:27 2026]  do_mem_abort+0x48/0xa0
+[Fri Dec 25 08:30:27 2026]  el0_da+0x34/0xa0
+[Fri Dec 25 08:30:27 2026]  el0t_64_sync_handler+0xd0/0xe8
+[Fri Dec 25 08:30:27 2026]  el0t_64_sync+0x198/0x1a0
+[Fri Dec 25 08:30:27 2026] memory: usage 32768kB, limit 32768kB, failcnt 171
+[Fri Dec 25 08:30:27 2026] swap: usage 32536kB, limit 32768kB, failcnt 0
+[Fri Dec 25 08:30:27 2026] Memory cgroup stats for /docker/678b001ee25e8887205ebebb1305e8d1b835bb570c3717506ae70b656257a57b:
+[Fri Dec 25 08:30:27 2026] anon 32755712
+[Fri Dec 25 08:30:27 2026] file 114688
+[Fri Dec 25 08:30:27 2026] kernel 659456
+[Fri Dec 25 08:30:27 2026] kernel_stack 16384
+[Fri Dec 25 08:30:27 2026] pagetables 176128
+[Fri Dec 25 08:30:27 2026] sec_pagetables 0
+[Fri Dec 25 08:30:27 2026] percpu 30520
+[Fri Dec 25 08:30:27 2026] sock 0
+[Fri Dec 25 08:30:27 2026] vmalloc 8192
+[Fri Dec 25 08:30:27 2026] shmem 0
+[Fri Dec 25 08:30:27 2026] zswap 0
+[Fri Dec 25 08:30:27 2026] zswapped 0
+[Fri Dec 25 08:30:27 2026] file_mapped 0
+[Fri Dec 25 08:30:27 2026] file_dirty 0
+[Fri Dec 25 08:30:27 2026] file_writeback 0
+[Fri Dec 25 08:30:27 2026] swapcached 20480
+[Fri Dec 25 08:30:27 2026] anon_thp 0
+[Fri Dec 25 08:30:27 2026] file_thp 0
+[Fri Dec 25 08:30:27 2026] shmem_thp 0
+[Fri Dec 25 08:30:27 2026] inactive_anon 17707008
+[Fri Dec 25 08:30:27 2026] active_anon 15069184
+[Fri Dec 25 08:30:27 2026] inactive_file 0
+[Fri Dec 25 08:30:27 2026] active_file 0
+[Fri Dec 25 08:30:27 2026] unevictable 0
+[Fri Dec 25 08:30:27 2026] slab_reclaimable 76768
+[Fri Dec 25 08:30:27 2026] slab_unreclaimable 336400
+[Fri Dec 25 08:30:27 2026] slab 413168
+[Fri Dec 25 08:30:27 2026] workingset_refault_anon 0
+[Fri Dec 25 08:30:27 2026] workingset_refault_file 79
+[Fri Dec 25 08:30:27 2026] workingset_activate_anon 0
+[Fri Dec 25 08:30:27 2026] workingset_activate_file 72
+[Fri Dec 25 08:30:27 2026] workingset_restore_anon 0
+[Fri Dec 25 08:30:27 2026] workingset_restore_file 6
+[Fri Dec 25 08:30:27 2026] workingset_nodereclaim 0
+[Fri Dec 25 08:30:27 2026] pgdemote_kswapd 0
+[Fri Dec 25 08:30:27 2026] pgdemote_direct 0
+[Fri Dec 25 08:30:27 2026] pgdemote_khugepaged 0
+[Fri Dec 25 08:30:27 2026] pgdemote_proactive 0
+[Fri Dec 25 08:30:27 2026] pgscan 12081
+[Fri Dec 25 08:30:27 2026] pgsteal 8180
+[Fri Dec 25 08:30:27 2026] pswpin 0
+[Fri Dec 25 08:30:27 2026] pswpout 6
+[Fri Dec 25 08:30:27 2026] pgscan_kswapd 0
+[Fri Dec 25 08:30:27 2026] pgscan_direct 12081
+[Fri Dec 25 08:30:27 2026] pgscan_khugepaged 0
+[Fri Dec 25 08:30:27 2026] pgscan_proactive 0
+[Fri Dec 25 08:30:27 2026] pgsteal_kswapd 0
+[Fri Dec 25 08:30:27 2026] pgsteal_direct 8180
+[Fri Dec 25 08:30:27 2026] pgsteal_khugepaged 0
+[Fri Dec 25 08:30:27 2026] pgsteal_proactive 0
+[Fri Dec 25 08:30:27 2026] pgfault 17620
+[Fri Dec 25 08:30:27 2026] pgmajfault 1
+[Fri Dec 25 08:30:27 2026] pgrefill 0
+[Fri Dec 25 08:30:27 2026] pgactivate 16
+[Fri Dec 25 08:30:27 2026] pgdeactivate 0
+[Fri Dec 25 08:30:27 2026] pglazyfree 0
+[Fri Dec 25 08:30:27 2026] pglazyfreed 0
+[Fri Dec 25 08:30:27 2026] swpin_zero 0
+[Fri Dec 25 08:30:27 2026] swpout_zero 8129
+[Fri Dec 25 08:30:27 2026] zswpin 0
+[Fri Dec 25 08:30:27 2026] zswpout 0
+[Fri Dec 25 08:30:27 2026] zswpwb 0
+[Fri Dec 25 08:30:27 2026] thp_fault_alloc 2
+[Fri Dec 25 08:30:27 2026] thp_collapse_alloc 0
+[Fri Dec 25 08:30:27 2026] thp_swpout 0
+[Fri Dec 25 08:30:27 2026] thp_swpout_fallback 0
+[Fri Dec 25 08:30:27 2026] Memory cgroup min protection 0kB -- low protection 0kB
+[Fri Dec 25 08:30:27 2026] Tasks state (memory values in pages):
+[Fri Dec 25 08:30:27 2026] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[Fri Dec 25 08:30:27 2026] [  48086]     0 48086    16549     8210     7997      213         0   172032     8134             0 tail
+[Fri Dec 25 08:30:27 2026] oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=678b001ee25e8887205ebebb1305e8d1b835bb570c3717506ae70b656257a57b,mems_allowed=0,oom_memcg=/docker/678b001ee25e8887205ebebb1305e8d1b835bb570c3717506ae70b656257a57b,task_memcg=/docker/678b001ee25e8887205ebebb1305e8d1b835bb570c3717506ae70b656257a57b,task=tail,pid=48086,uid=0
+[Fri Dec 25 08:30:27 2026] Memory cgroup out of memory: Killed process 48086 (tail) total-vm:66196kB, anon-rss:31988kB, file-rss:852kB, shmem-rss:0kB, UID:0 pgtables:168kB oom_score_adj:0
