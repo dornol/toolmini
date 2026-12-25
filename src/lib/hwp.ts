@@ -108,7 +108,7 @@ export function paragraphText(p: Paragraph): string {
 	return p.content.map(inlineText).join('');
 }
 export function cellText(c: Cell): string {
-	return c.content.map(paragraphText).join('\n').replace(/\s+$/u, '');
+	return c.content.map(paragraphText).join('\n').trimEnd();
 }
 
 // ── 표 ──

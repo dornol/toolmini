@@ -72,7 +72,7 @@ export function parseHtpasswd(text: string): HtEntry[] {
 		if (/\s$/.test(hash)) {
 			issues.push('줄 끝에 공백 — 해시의 일부로 읽혀 로그인이 안 됨');
 		}
-		hash = hash.replace(/\s+$/, '');
+		hash = hash.trimEnd();
 		const algo = algoName(hash);
 		if (seen.has(user)) issues.push(`${seen.get(user)}번째 줄과 이름이 같음 — 서버는 앞의 줄만 봄`);
 		else seen.set(user, i + 1);

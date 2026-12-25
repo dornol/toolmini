@@ -263,7 +263,7 @@ class Converter {
 				case 'html': {
 					const h = (t as Tokens.HTML).text;
 					if (/^<br\s*\/?>$/i.test(h.trim())) out.push(new TextRun({ break: 1 }));
-					else this.text(out, decodeEntities(h.replace(/<[^>]*>/g, '')), fmt);
+					else this.text(out, decodeEntities(h.replace(/<[^<>]*>/g, '')), fmt);
 					break;
 				}
 				case 'checkbox':
@@ -361,7 +361,7 @@ class Converter {
 					out.push(await this.table(t as Tokens.Table), new Paragraph({ children: [] }));
 					break;
 				case 'html': {
-					const s = decodeEntities((t as Tokens.HTML).text.replace(/<[^>]*>/g, '')).trim();
+					const s = decodeEntities((t as Tokens.HTML).text.replace(/<[^<>]*>/g, '')).trim();
 					if (s) out.push(this.para([new TextRun(s)], ctx));
 					break;
 				}

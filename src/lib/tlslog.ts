@@ -480,6 +480,8 @@ export function analyze(text: string): Analysis {
 		ms[ORDER.app].warn = true;
 	}
 	// s_client: 인증서 기간을 PEM·v: 줄로 확인 (도구 판정과 별도)
+	// 깊이 0 줄을 빼고 붙이면 chain[1] 만 있는 구멍 난 배열이 된다: 구멍을 메운다 (깊이는 각 항목에)
+	a.chain = a.chain.filter(Boolean);
 	finalize(a, ms);
 	a.findings = diagnose(a);
 	return a;

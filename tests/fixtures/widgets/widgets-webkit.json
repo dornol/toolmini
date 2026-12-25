@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk2ODY0LCJleHAiOjE3OTgyMDA0NjR9.WoFd4Ru3isFgLc3AocJMlJVfVWZTzRrqOlVNAXnaTDyhVP8-QPPeK8BiAHax98v6S4qWMpSrWli1hgyEeaqqDA",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjAxNDgxLCJleHAiOjE3OTgyMDUwODF9.WeiuokPU0sf4Je9trw5H9a8MkSRDZ0Wn6laa7oK3-1N4cH6mVwmq71S1B3plQh_W0Es2EAwMwELRB3gtEGJFBg",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MTk2ODY3LCJleHAiOjE3OTgyMDA0Njd9.VoFsaKGykiptz00YVDo4Mu9gF9T5XLDXgSW9tEAgGstI7jRaeYf9s-vBOZGqSCwbeqct_fYVl0Y5AUwgKQ4kDQ"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjAxNDg1LCJleHAiOjE3OTgyMDUwODV9.8rmQo-RFDwbycOSuKNqWqT_6bTFXdyrKtzWa3xpGRHjo4QXBcj3EQaO9izlF-8wOA-hmUwL_tf7kX0p-4KkQAg"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKBuw74WbsO+\nFgAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKBSN5eVUjeX\nlQAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -371,21 +371,21 @@
     "ec-key",
     "PrivateKeyEntry",
     "CN=ec.example.com",
-    "15일 남음 2027. 01. 09.",
+    "14일 남음 2027. 01. 09.",
     "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
    ],
    [
     "server",
     "PrivateKeyEntry",
     "CN=localhost, OU=Dev, O=Example, C=KR",
-    "350일 남음 2027. 12. 10.",
+    "349일 남음 2027. 12. 10.",
     "DD:C0:14:4D:F1:2E:90:EA:91:F0:55:85:8C:2F:D0:B4:47:86:7F:7D:FD:FB:F8:BD:14:CC:17:9D:AE:A5:74:DC"
    ],
    [
     "trusted-ec",
     "trustedCertEntry",
     "CN=ec.example.com",
-    "15일 남음 2027. 01. 09.",
+    "14일 남음 2027. 01. 09.",
     "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
    ]
   ],

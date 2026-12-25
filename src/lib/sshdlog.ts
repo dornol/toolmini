@@ -95,7 +95,10 @@ const TRAD = /^([A-Z][a-z]{2}\s+\d{1,2}\s\d\d:\d\d:\d\d(?:\.\d+)?)\s+(\S+)\s+(?:
 const GREP_FILE = /^[\w./-]+:(?=\d{4}-\d\d-\d\d[T ]|[A-Z][a-z]{2}\s+\d)/;
 const SSH_PROG = /^(sshd|sshd-session|sshd-auth|unix_chkpwd)$/;
 /** 머리 없는 줄(sshd -D -e, docker logs)도 sshd 메시지로 알아볼 수 있는 것 */
-const KNOWN_MSG = /^(?:(?:error|fatal|debug\d): )?(?:Accepted \S+ for|Failed \S+ for|Invalid user|User \S+ (?:from \S+ )?not allowed|Connection (?:closed|reset) by|Disconnected from|Received disconnect from|Unable to negotiate|banner exchange|ROOT LOGIN REFUSED|Authentication refused|maximum authentication attempts|Disconnecting|drop connection|Server listening on|Bind to port|Cannot bind any address|kex_exchange_identification|Timeout before authentication|refused (?:local|remote) port forward|Received request from|bad ownership or modes|Access denied for user|pam_unix\(sshd:)|.*(?:Bad configuration option|terminating, \d+ bad configuration options|no hostkeys available|Missing privilege separation directory)/;
+const KNOWN_HEAD = /^(?:(?:error|fatal|debug\d): )?(?:Accepted \S+ for|Failed \S+ for|Invalid user|User \S+ (?:from \S+ )?not allowed|Connection (?:closed|reset) by|Disconnected from|Received disconnect from|Unable to negotiate|banner exchange|ROOT LOGIN REFUSED|Authentication refused|maximum authentication attempts|Disconnecting|drop connection|Server listening on|Bind to port|Cannot bind any address|kex_exchange_identification|Timeout before authentication|refused (?:local|remote) port forward|Received request from|bad ownership or modes|Access denied for user|pam_unix\(sshd:)/;
+// 줄 어디에든 있으면 되는 말: 위 정규식에 「.*(?:…)」 로 넣으면 긴 한 줄에서 몇 초 걸린다 (머리 묶음 없이 찾는다)
+const KNOWN_ANYWHERE = /Bad configuration option|terminating, \d+ bad configuration options|no hostkeys available|Missing privilege separation directory/;
+const knownMsg = (s: string) => KNOWN_HEAD.test(s) || KNOWN_ANYWHERE.test(s);
 const IP = String.raw`(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-fA-F]{0,4}(?::[0-9a-fA-F]{0,4}){2,7}(?:%\w+)?)`;
 const CONN_PATTERNS: RegExp[] = [
 	new RegExp(String.raw`\bfrom ${IP} port (\d+)`),
@@ -135,14 +138,14 @@ export function parseLines(text: string): LLine[] {
 				return;
 			}
 			const b = t.replace(/^\s+/, '');
-			out.push({ n: i + 1, text: raw, msg: b, ssh: KNOWN_MSG.test(b) });
+			out.push({ n: i + 1, text: raw, msg: b, ssh: knownMsg(b) });
 		});
 	return out;
 }
 
 export function isSshdLog(text: string): boolean {
 	const ls = parseLines(text.slice(0, 200_000));
-	const ssh = ls.filter((l) => l.ssh && (l.prog ? true : KNOWN_MSG.test(l.msg)));
+	const ssh = ls.filter((l) => l.ssh && (l.prog ? true : knownMsg(l.msg)));
 	return ssh.length >= 1 && ssh.some((l) => l.prog || /\[preauth\]|from \S+ port \d+|Server listening on|Bad configuration option|no hostkeys available|bad configuration options|privilege separation/.test(l.msg));
 }
 

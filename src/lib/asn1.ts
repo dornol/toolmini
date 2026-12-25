@@ -63,8 +63,19 @@ export function parseAll(bytes: Uint8Array): Node {
 	return n;
 }
 
-export const content = (n: Node) => n.bytes.subarray(n.start + n.hlen, n.end);
-export const raw = (n: Node) => n.bytes.subarray(n.start, n.end);
+// 구조가 모자란 DER (kids(n)[2] 가 없음) 은 안내 오류로: 읽는 쪽마다 확인하지 않아도 되게
+const need = (n: Node | undefined): Node => {
+	if (!n) throw new Asn1Error('DER 구조가 모자랍니다 (있어야 할 값이 없음)');
+	return n;
+};
+export const content = (n: Node | undefined) => {
+	const { bytes, start, hlen, end } = need(n);
+	return bytes.subarray(start + hlen, end);
+};
+export const raw = (n: Node | undefined) => {
+	const { bytes, start, end } = need(n);
+	return bytes.subarray(start, end);
+};
 export const kids = (n: Node) => n.children ?? [];
 export const isCtx = (n: Node | undefined, tag: number) => !!n && n.cls === 2 && n.tag === tag;
 
@@ -73,7 +84,7 @@ export const UNIVERSAL: Record<number, string> = {
 	16: 'SEQUENCE', 17: 'SET', 18: 'NumericString', 19: 'PrintableString', 20: 'T61String', 22: 'IA5String', 23: 'UTCTime', 24: 'GeneralizedTime', 26: 'VisibleString', 28: 'UniversalString', 30: 'BMPString'
 };
 
-export function oid(n: Node): string {
+export function oid(n: Node | undefined): string {
 	const c = content(n);
 	if (!c.length) return '';
 	const parts: number[] = [];

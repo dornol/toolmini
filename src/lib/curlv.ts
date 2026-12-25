@@ -192,7 +192,7 @@ export function splitRuns(text: string): string[] {
 }
 
 export function isCurlVerbose(text: string): boolean {
-	return /^(?:\s*[\d.kMG\s:-]*)?\* +(?:Trying|Connected to|Host .* was resolved|Could not resolve)|^> [A-Z]+ \S+ HTTP\/|^curl: \(\d+\)/m.test(text.replace(/\r/g, ''));
+	return /^[\d.kMG\s:-]*\* +(?:Trying|Connected to|Host .* was resolved|Could not resolve)|^> [A-Z]+ \S+ HTTP\/|^curl: \(\d+\)/m.test(text.replace(/\r/g, ''));
 }
 
 export function analyze(text: string): Analysis {
@@ -651,7 +651,8 @@ export function makeMasker(text: string): (s: string) => string {
 	const hosts = new Map<string, string>();
 	const ips = new Map<string, string>();
 	const secrets = new Map<string, string>();
-	const hostRe = /\b((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}))\b/gi;
+	// 이름 중간 (앞 글자가 이름 글자거나 「이름.」 바로 뒤) 에서는 시작하지 않는다: 「*.example.com」 은 되고, a.a.a… 긴 줄에서 자리마다 끝까지 읽지 않는다
+	const hostRe = /(?<![a-z0-9-])(?<![a-z0-9.-]\.)((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}))\b/gi;
 	const keep = /^(?:curl\.se|example\.(?:com|org|net)|[\w.-]+\.(?:pem|key|crt|txt|json|html|sh|conf|log|cnf)|nginx\.conf|x-www-form-urlencoded)$/i;
 	const ipRe = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g;
 	for (const m of text.matchAll(hostRe)) {

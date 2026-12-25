@@ -51,7 +51,7 @@ export function parseSystemctl(text: string): Status {
 	let body = true;
 	const changed = new Set<string>();
 	for (const raw of text.split(/\r?\n/)) {
-		const l = raw.replace(/\s+$/, '');
+		const l = raw.trimEnd();
 		if (l.length > 4000) continue;
 		const ch = CHANGED.exec(l);
 		if (ch) {

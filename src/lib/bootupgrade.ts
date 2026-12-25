@@ -133,7 +133,7 @@ export function yamlLines(text: string): Map<string, number> {
 			stack = [];
 			return;
 		}
-		const line = raw.replace(/\s+#.*$/, '');
+		const line = raw.replace(/(?<!\s)\s+#.*$/, '');
 		if (!line.trim() || /^\s*#/.test(line)) return;
 		let indent = line.search(/\S/);
 		let body = line.slice(indent);

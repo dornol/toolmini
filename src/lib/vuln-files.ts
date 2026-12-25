@@ -110,8 +110,9 @@ export function gradle(text: string): Entry[] {
 		.replace(/\$\{(?:project\.)?extra\["([\w.]+)"\]\}/g, '$${$1}');
 	const out: Entry[] = [];
 	// 변수: val x = "1", def x = '1', ext { x = '1' }, ext.x = '1', extra["x"] = "1", set("x", "1")
+	// (?<!\w): 낱말 중간에서 시작하지 않는다 이름은 100자까지 (아니면 긴 한 줄에서 자리마다 끝까지 읽어 제곱으로 느려진다)
 	const vars = new Map<string, string>();
-	for (const m of src.matchAll(/(?:\b(?:val|var|def)\s+|ext\.|extra\[")?([A-Za-z_][\w.]*)"?\]?\s*=\s*["']([\w.+-]+)["']/g)) vars.set(m[1], m[2]);
+	for (const m of src.matchAll(/(?:\b(?:val|var|def)\s+|ext\.|extra\[")?(?<!\w)([A-Za-z_][\w.]{0,99})"?\]?\s*=\s*["']([\w.+-]+)["']/g)) vars.set(m[1], m[2]);
 	for (const m of src.matchAll(/set\(\s*["']([\w.]+)["']\s*,\s*["']([\w.+-]+)["']\s*\)/g)) vars.set(m[1], m[2]);
 	const resolve = (s: string) => s.replace(/\$\{?(?:project\.|rootProject\.|extra\[")?([A-Za-z_][\w.]*)"?\]?\}?/g, (all, k) => vars.get(k) ?? all);
 	// 플러그인: id("org.springframework.boot") version "3.5.0"
@@ -140,7 +141,7 @@ function tomlSections(text: string): Map<string, { line: number; key: string; va
 	const out = new Map<string, { line: number; key: string; value: string }[]>();
 	let sec = '';
 	text.split(/\r?\n/).forEach((raw, i) => {
-		const l = raw.replace(/\s+#.*$|^#.*$/, '').trim();
+		const l = raw.replace(/(?<!\s)\s+#.*$|^#.*$/, '').trim();
 		const s = /^\[([\w.-]+)\]$/.exec(l);
 		if (s) return void (sec = s[1]);
 		const kv = /^([\w.-]+|"[^"]+")\s*=\s*(.+)$/.exec(l);
@@ -187,10 +188,11 @@ export function requirements(text: string): Entry[] {
 	text.split(/\r?\n/).forEach((raw, i) => {
 		const line = i + 1;
 		const l = raw
-			.replace(/\s+#.*$|^#.*$/, '')
-			.replace(/\s*\\$/, '')
-			.replace(/\s+--hash=\S+/g, '')
-			.replace(/\s*;.*$/, '')
+			// (?<!\s): 공백 덩어리의 첫 자리에서만 시작 (아니면 긴 공백 뒤 글자에서 제곱으로 느려진다)
+			.replace(/(?<!\s)\s+#.*$|^#.*$/, '')
+			.replace(/(?<!\s)\s*\\$/, '')
+			.replace(/(?<!\s)\s+--hash=\S+/g, '')
+			.replace(/(?<!\s)\s*;.*$/, '')
 			.trim();
 		if (!l || l.startsWith('-') || l.startsWith('--')) return;
 		const m = /^([A-Za-z0-9][\w.-]*)(?:\[[^\]]*\])?\s*===?\s*([\w.+!-]+)$/.exec(l);
@@ -212,7 +214,7 @@ export function goMod(text: string): Entry[] {
 		if (/^require\s*\($/.test(l)) return void (inRequire = true);
 		if (inRequire && l === ')') return void (inRequire = false);
 		// go.sum: 모듈 v1.2.3[/go.mod] h1:…  ·  go.mod: require 모듈 v1.2.3
-		const m = /^(?:require\s+)?([\w.~/-]+\.[\w.~/-]+)\s+(v[\w.+-]+?)(?:\/go\.mod)?(?:\s+h1:\S+)?$/.exec(l);
+		const m = /^(?:require\s+)?((?=[\w~/-]*\.)[\w.~/-]*[\w~/-])\s+(v[\w.+-]+?)(?:\/go\.mod)?(?:\s+h1:\S+)?$/.exec(l);
 		if (!m || (!inRequire && !/^require\s/.test(l) && !/\sh1:/.test(raw))) return;
 		const k = `${m[1]}@${m[2]}`;
 		if (seen.has(k)) return;
@@ -452,7 +454,7 @@ export function fileKind(text: string, json: unknown): FileKind | null {
 	if (/^# yarn lockfile v1/m.test(t) || (/^__metadata:/m.test(t) && /^\s+version:/m.test(t))) return 'yarn';
 	if (/^lockfileVersion:/m.test(t) && /^packages:/m.test(t)) return 'pnpm';
 	if (/^\[(libraries|versions|plugins)\]\s*$/m.test(t)) return 'catalog';
-	if (/^module\s+\S+\s*$/m.test(t) || /^[\w.~/-]+\.[\w.~/-]+ v\S+ h1:\S+=\s*$/m.test(t)) return 'go';
+	if (/^module\s+\S+\s*$/m.test(t) || /^(?=[\w~/-]*\.)[\w.~/-]+ v\S+ h1:\S+=\s*$/m.test(t)) return 'go';
 	if (new RegExp(`(^|\\n)\\s*(dependencies|plugins|buildscript)\\s*\\{`).test(t) && new RegExp(`\\b${CONF}\\s*\\(?\\s*["'(]|\\bid\\s*\\(?\\s*["']`).test(t)) return 'gradle';
 	const ls = t.split(/\r?\n/).filter((l) => l.trim() && !/^\s*#/.test(l));
 	if (ls.length && ls.some((l) => /^[A-Za-z0-9][\w.-]*(\[[^\]]*\])?\s*(==|>=|~=)/.test(l)) && ls.every((l) => /^\s*(-|[A-Za-z0-9][\w.-]*(\[[^\]]*\])?\s*([=<>!~]=?|;|$|\\))/.test(l)))

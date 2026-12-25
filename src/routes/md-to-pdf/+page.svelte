@@ -334,7 +334,7 @@ flowchart LR
 	}
 	/** 편집기에서 만든 다이어그램을 문서 끝에 붙이고 문서 탭으로 */
 	function insertBlock(block: string) {
-		source = source.replace(/\s*$/, '') + '\n\n' + block;
+		source = source.trimEnd() + '\n\n' + block;
 		setTab('doc');
 		queueMicrotask(() => {
 			const ta = document.querySelector<HTMLTextAreaElement>('textarea.md-source');

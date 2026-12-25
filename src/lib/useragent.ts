@@ -110,7 +110,7 @@ export function parseUA(raw: string): UaInfo {
 	}
 	if ((m = /Version\/(\d[\w.]*).*Safari/.exec(ua))) return b('Safari', m[1]);
 	// 그 밖: 봇처럼 보이는 이름
-	if ((m = /([A-Za-z][\w-]*(?:bot|spider|crawler))\/?(\d[\w.]*)?/i.exec(ua))) return { browser: m[1], ...ver(m[2]), ...base, device: 'other', kind: 'bot' };
+	if ((m = /(?<![\w-])([A-Za-z][\w-]*(?:bot|spider|crawler))\/?(\d[\w.]*)?/i.exec(ua))) return { browser: m[1], ...ver(m[2]), ...base, device: 'other', kind: 'bot' };
 	return { browser: 'Other', ...base, device, kind: 'unknown' };
 }
 

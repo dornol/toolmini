@@ -73,7 +73,7 @@ export function parseDockerfile(src: string): Parsed {
 		let hadEmpty = false;
 		// 줄 이음
 		for (;;) {
-			const t = cur.replace(/\s+$/, '');
+			const t = cur.trimEnd();
 			if (t.endsWith(escape)) {
 				text += t.slice(0, -1);
 				i++;

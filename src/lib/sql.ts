@@ -301,7 +301,7 @@ export function parseLog(text: string): Stmt[] {
 	let lastMybatis: Stmt | null = null;
 	let lastOrm: Stmt | null = null;
 	for (const r of records(text)) {
-		const t = r.text.replace(/\s+$/, '');
+		const t = r.text.trimEnd();
 		let m: RegExpExecArray | null;
 		if ((m = /Preparing: ?([\s\S]*)$/.exec(t))) {
 			lastMybatis = { sql: m[1].trim(), params: [], source: 'mybatis', line: r.line };

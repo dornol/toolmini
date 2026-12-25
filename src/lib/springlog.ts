@@ -169,6 +169,8 @@ export function parseLines(text: string): Parsed {
 	let format: string | undefined;
 	const lines: Line[] = [];
 	let json = false;
+	// 앞에 레벨 있는 줄이 나왔는지 (줄마다 앞을 다 훑으면 제곱으로 느려진다)
+	let seenLevel = false;
 	for (let i = 0; i < raw.length; i++) {
 		const text = raw[i];
 		const l: Line = { n: i + 1, text };
@@ -192,8 +194,9 @@ export function parseLines(text: string): Parsed {
 				Object.assign(l, j);
 				json = true;
 				format ??= '구조화 로그 (JSON)';
-			} else if (lines.some((p) => p.level)) l.cont = true;
+			} else if (seenLevel) l.cont = true;
 		}
+		if (l.level) seenLevel = true;
 		lines.push(l);
 	}
 	// 구조화 로그는 스택이 메시지 안에 있으므로 줄로 풀어 둔다 (예외 읽기용 텍스트에서만)
@@ -930,6 +933,7 @@ export function looksLikeStartupJson(text: string): boolean {
 
 export function parseStartup(text: string): StartupReport {
 	const j = JSON.parse(text);
+	if (!j || typeof j !== 'object') throw new Error('/actuator/startup 응답(JSON 객체)이 아닙니다');
 	const events: { startupStep: { id: number; parentId?: number; name: string; tags?: { key: string; value: string }[] }; duration?: string; startTime?: string; endTime?: string }[] = j.timeline?.events ?? [];
 	const t0 = j.timeline?.startTime ? Date.parse(j.timeline.startTime) : 0;
 	const steps = new Map<number, StartupStep>();

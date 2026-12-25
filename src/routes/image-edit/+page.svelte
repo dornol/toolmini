@@ -421,7 +421,7 @@
 		const e = editing;
 		if (!e) return;
 		editing = null;
-		const text = e.value.replace(/\s+$/, '');
+		const text = e.value.trimEnd();
 		if (e.id === null) {
 			if (!text) return;
 			const o = { ...newObj('text', e.at, e.at, false), text } as Obj;

@@ -202,11 +202,17 @@ export function esc(s: string): string {
 /** 파일 이름에서 책 제목 짐작: 확장자, 끝의 「1-300화」「완결」「(완)」 같은 꼬리 */
 export function guessTitle(fileName: string): string {
 	let t = fileName.replace(/\.[^.]+$/, '').replace(/_/g, ' ');
-	for (let i = 0; i < 3; i++)
-		t = t
-			.replace(/\s*[([]?\s*(?:완결|완|외전\s*포함|txt)\s*[)\]]?\s*$/iu, '')
-			.replace(/\s*[([]?\s*\d{1,4}\s*[-~]\s*\d{1,4}\s*(?:화|권|편)?\s*[)\]]?\s*$/u, '')
-			.trim();
+	// 꼬리 「(완결)」 「1-100화」 는 끝쪽에만 있다: 정규식은 끝 100글자에만 (\s* 가 겹쳐 공백 덩어리가 길면 몇 분 걸린다)
+	const tail = (re: RegExp) => {
+		const at = Math.max(0, t.length - 100);
+		t = t.slice(0, at) + t.slice(at).replace(re, '');
+	};
+	for (let i = 0; i < 3; i++) {
+		t = t.trim();
+		tail(/\s*[([]?\s*(?:완결|완|외전\s*포함|txt)\s*[)\]]?\s*$/iu);
+		tail(/\s*[([]?\s*\d{1,4}\s*[-~]\s*\d{1,4}\s*(?:화|권|편)?\s*[)\]]?\s*$/u);
+		t = t.trim();
+	}
 	return t || '제목 없음';
 }
 

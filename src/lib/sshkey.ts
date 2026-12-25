@@ -370,7 +370,7 @@ export function analyzePrivate(text: string): PrivReport {
 	const r: PrivReport = { format: 'unknown', formatLabel: '알 수 없음', encrypted: false, problems };
 	// 흔한 붙여 넣기 문제
 	if (/\r\n/.test(text)) problems.push({ level: 'warning', title: '줄바꿈이 CRLF(윈도)', detail: '윈도에서 만든·복사한 키입니다. 오래된 OpenSSH 나 일부 라이브러리(JSch 등)는 "invalid format" 으로 읽지 못합니다.', fix: "dos2unix id_ed25519   # 또는 sed -i 's/\\r$//' id_ed25519" });
-	if (/-----END [A-Z ]+-----$/.test(text.replace(/[ \t]+$/, '')) && !/\n$/.test(text)) problems.push({ level: 'warning', title: '마지막 줄바꿈이 없음', detail: 'OpenSSH 8.x 이하 등은 키 파일 끝에 줄바꿈이 없으면 "Load key …: invalid format" 을 냅니다. 환경 변수·CI 시크릿에서 꺼낸 키에 흔합니다.', fix: 'echo >> id_ed25519   # CI: echo "$SSH_KEY" > key (printf %s 는 줄바꿈이 빠짐)' });
+	if (/-----END [A-Z ]+-----$/.test(text.replace(/(?<![ \t])[ \t]+$/, '')) && !/\n$/.test(text)) problems.push({ level: 'warning', title: '마지막 줄바꿈이 없음', detail: 'OpenSSH 8.x 이하 등은 키 파일 끝에 줄바꿈이 없으면 "Load key …: invalid format" 을 냅니다. 환경 변수·CI 시크릿에서 꺼낸 키에 흔합니다.', fix: 'echo >> id_ed25519   # CI: echo "$SSH_KEY" > key (printf %s 는 줄바꿈이 빠짐)' });
 	if (/^[ \t]+-----BEGIN/m.test(text) || /\n[ \t]+[A-Za-z0-9+/]{20,}/.test(text)) problems.push({ level: 'warning', title: '줄 앞에 공백(들여쓰기)', detail: 'YAML·코드에서 복사하면서 들여쓰기가 들어갔습니다. 키 파일은 줄 앞에 공백이 없어야 합니다.' });
 	if (/-----BEGIN [A-Z ]+-----[^\n\r]+-----END/.test(text)) problems.push({ level: 'error', title: '키가 한 줄로 붙어 있음', detail: '줄바꿈이 공백으로 바뀌었습니다 (환경 변수·웹 폼에 넣었다 꺼낸 경우). BEGIN·END 줄과 본문은 각각 따로 줄이어야 합니다.', fix: '원본 파일을 다시 복사하거나, CI 시크릿은 base64 로 넣고 base64 -d 로 꺼내세요' });
 	const begins = [...text.matchAll(/-----BEGIN ([A-Z0-9 ]+)-----/g)].map((m) => m[1]);

@@ -129,7 +129,8 @@ export type VersionError = { need: number; have?: number; cls?: string; tool: st
 
 /** UnsupportedClassVersionError·"Unsupported class file major version" 같은 메시지 풀이 */
 export function explainVersionError(text: string): VersionError | undefined {
-	let m = /(\S+) has been compiled by a more recent version of the Java Runtime \(class file version ([\d.]+)\), this version of the Java Runtime only recognizes class file versions up to ([\d.]+)/.exec(text);
+	// (?<!\S): 낱말 중간에서 시작하지 않는다 (긴 한 줄에서 자리마다 끝까지 읽으면 제곱으로 느려진다)
+	let m = /(?<!\S)(\S+) has been compiled by a more recent version of the Java Runtime \(class file version ([\d.]+)\), this version of the Java Runtime only recognizes class file versions up to ([\d.]+)/.exec(text);
 	if (m) return { need: parseInt(m[2]), have: parseInt(m[3]), cls: m[1].replace(/\//g, '.'), tool: 'java (실행)' };
 	m = /Unsupported class file major version (\d+)/.exec(text);
 	if (m) return { need: +m[1], tool: 'Gradle·Groovy·ASM 등 바이트코드를 읽는 도구' };

@@ -592,7 +592,7 @@ export function parseJcmdJson(text: string): Dump {
 	} catch {
 		throw new Error('JSON 으로 읽을 수 없습니다');
 	}
-	const td = data.threadDump;
+	const td = data?.threadDump;
 	if (!td || !Array.isArray(td.threadContainers)) throw new Error('jcmd Thread.dump_to_file 형식이 아닙니다 (threadContainers 가 없음)');
 	const dump: Dump = { threads: [], jvmDeadlocks: [], hasOwnable: true, format: 'jcmd-json', time: td.time, jvm: td.runtimeVersion };
 	const owners: [LockLine, string][] = [];
@@ -659,7 +659,7 @@ export function parseActuatorJson(text: string): Dump {
 	} catch {
 		throw new Error('JSON 으로 읽을 수 없습니다');
 	}
-	const list = Array.isArray(data) ? data : data.threads;
+	const list = Array.isArray(data) ? data : data?.threads;
 	if (!Array.isArray(list)) throw new Error('actuator threaddump 형식이 아닙니다 (threads 배열이 없음)');
 	const hex = (n: number) => (n >>> 0).toString(16);
 	const dump: Dump = { threads: [], jvmDeadlocks: [], hasOwnable: true, format: 'actuator-json' };

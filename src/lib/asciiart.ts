@@ -99,7 +99,7 @@ export function banner(text: string, o: BannerOptions = DEFAULT_BANNER): { text:
 	for (const line of text.replace(/\r\n?/g, '\n').split('\n')) {
 		// 빈 줄은 빈 줄 하나로
 		if (!line) {
-			blocks.push(o.prefix.replace(/\s+$/, ''));
+			blocks.push(o.prefix.trimEnd());
 			continue;
 		}
 		const rows = Array.from({ length: FONT_HEIGHT }, () => '');
@@ -113,11 +113,11 @@ export function banner(text: string, o: BannerOptions = DEFAULT_BANNER): { text:
 			const fill = o.fill === 'self' ? (FONT[key] && ch !== ' ' ? key : '?') : o.fill || '#';
 			for (let r = 0; r < FONT_HEIGHT; r++) rows[r] += (i ? ' '.repeat(Math.max(0, o.gap)) : '') + g[r].replace(/#/g, fill);
 		});
-		const trimmed = rows.map((r) => r.replace(/\s+$/, ''));
+		const trimmed = rows.map((r) => r.trimEnd());
 		width = Math.max(width, ...trimmed.map((r) => [...r].length));
-		blocks.push(trimmed.map((r) => (o.prefix + r).replace(/\s+$/, '')).join('\n'));
+		blocks.push(trimmed.map((r) => (o.prefix + r).trimEnd()).join('\n'));
 	}
-	return { text: blocks.join('\n' + o.prefix.replace(/\s+$/, '') + '\n'), unsupported: [...unsupported], width };
+	return { text: blocks.join('\n' + o.prefix.trimEnd() + '\n'), unsupported: [...unsupported], width };
 }
 
 /** 배너를 다시 글자로 읽는다 (fill 이 한 글자이고 gap ≥ 1 일 때). 시험·되읽기용 */
@@ -295,7 +295,7 @@ export function imageToAscii(rgba: Uint8Array | Uint8ClampedArray, w: number, h:
 				line += String.fromCharCode(0x2800 + bits);
 			} else line += rampChar(cells[r * W + c], RAMPS[o.ramp], o.invert);
 		}
-		lines.push(o.ramp === 'braille' ? line : line.replace(/\s+$/, ''));
+		lines.push(o.ramp === 'braille' ? line : line.trimEnd());
 	}
 	return { text: lines.join('\n'), cols, rows, cells };
 }

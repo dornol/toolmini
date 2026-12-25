@@ -151,7 +151,7 @@ export function mergeWatch(cur: string, incoming: string): { text: string; added
 			add.push(t);
 		}
 	}
-	const base = cur.replace(/\s+$/, '');
+	const base = cur.trimEnd();
 	return { text: add.length ? (base ? `${base}\n` : '') + add.join('\n') : cur, added: add.length, dup };
 }
 

@@ -213,7 +213,9 @@ export function parseGitignore(text: string): Rule[] {
 		let s = raw;
 		if (!s || s.startsWith('#')) return;
 		// 끝 공백은 \ 로 감싸지 않으면 지운다
-		s = s.replace(/(?<!\\)\s+$/, '');
+		// 끝 공백은 지우되 \ 로 이스케이프한 공백 하나는 남긴다 (정규식 /(?<!\\)\s+$/ 는 공백 덩어리 뒤 글자가 오면 제곱으로 느려진다)
+		const t = s.trimEnd();
+		s = t.length < s.length && t.endsWith('\\') ? s.slice(0, t.length + 1) : t;
 		if (!s) return;
 		let negate = false;
 		if (s.startsWith('!')) {

@@ -43,7 +43,9 @@ export const ALGORITHMS: AlgDef[] = [
 ];
 
 export function findAlg(name: string): AlgDef {
-	return ALGORITHMS.find((a) => a.name === name)!;
+	const a = ALGORITHMS.find((a) => a.name === name);
+	if (!a) throw new Error(`모르는 알고리즘입니다: ${name} (${ALGORITHMS.map((a) => a.name).join(', ')})`);
+	return a;
 }
 
 export type PqKey = {
