@@ -22,7 +22,7 @@
 
 <h1 class="page-title">Apache 설정 만들기</h1>
 <p class="page-lead">
-	Spring Boot 앞에 둘 Apache httpd 2.4 리버스 프록시 설정(VirtualHost)을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, 여러 백엔드(balancer, 같은 사용자는 같은 서버), SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. Debian·Ubuntu(apache2), RHEL 계열(httpd), Docker 공식 이미지마다 파일 위치·로그 경로·켜야 할 모듈을 맞춥니다. 만든 설정은 httpd 2.4.72·2.4.46, Debian 12, Rocky 9 에서 configtest 와 실제 요청으로 확인한 형태입니다. nginx 는 <a class="link" href={resolve('/nginx')}>nginx 설정 만들기</a>.
+	Spring Boot 앞에 둘 Apache httpd 2.4 리버스 프록시 설정(VirtualHost)을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, 여러 백엔드(balancer, 같은 사용자는 같은 서버), SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. Debian·Ubuntu(apache2), RHEL 계열(httpd), Docker 공식 이미지마다 파일 위치·로그 경로·켜야 할 모듈을 맞춥니다. 만든 설정은 httpd 2.4.72·2.4.46, Debian 12, Rocky 9 에서 configtest 와 실제 요청으로 확인한 형태입니다. nginx·Traefik 은 <a class="link" href={resolve('/nginx')}>nginx 설정 만들기</a>·<a class="link" href={resolve('/traefik')}>Traefik 설정 만들기</a>.
 </p>
 
 <div class="grid gap-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">

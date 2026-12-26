@@ -66,6 +66,6 @@ jobs:
           tests/docker/emoji.test.mjs tests/docker/limits.test.mjs tests/docker/widgets.test.mjs tests/docker/actionlint.test.mjs
           tests/docker/jvmflags.test.mjs tests/docker/bigui.test.mjs tests/docker/gclog-ref.test.mjs tests/docker/imageconv.test.mjs
           tests/docker/imageops.test.mjs tests/docker/jvm-mem.test.mjs tests/docker/mddocx.test.mjs tests/docker/mdpdf.test.mjs
-          tests/docker/pdf-qpdf.test.mjs tests/docker/vuln-os.test.mjs tests/docker/dns.test.mjs tests/docker/nginx.test.mjs tests/docker/apache.test.mjs
+          tests/docker/pdf-qpdf.test.mjs tests/docker/vuln-os.test.mjs tests/docker/dns.test.mjs tests/docker/nginx.test.mjs tests/docker/apache.test.mjs tests/docker/traefik.test.mjs
         env:
           DOCKER_TESTS: 1

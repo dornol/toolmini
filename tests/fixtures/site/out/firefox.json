@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "1167a047cb2b1dc9"
+     "hash": "8dc9af09e113b238"
     }
    ]
   },
@@ -85,7 +85,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "e42d6be774dbf394"
+     "hash": "01ee1004a3b6ba3b"
     }
    ]
   },
@@ -1607,19 +1607,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "712e2c19924018bd"
+     "hash": "5eb1c6f9ee058459"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "cbba6a108ffce857"
+     "hash": "755a2720d6e98f9f"
     },
     {
      "step": "오류 로그 (error.log) · 예시",
-     "hash": "93523485fbc39fdb"
+     "hash": "aa93d975d11739ef"
     },
     {
      "step": "설정 읽기",
-     "hash": "88f93206e804dd86"
+     "hash": "7c6c222201b1935f"
     }
    ]
   },
@@ -2437,6 +2437,23 @@
     {
      "step": "예시: 클라이언트 인증서",
      "hash": "d6d37c50d88dd350"
+    }
+   ]
+  },
+  "/traefik": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 2
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "327b580bc5048683"
     }
    ]
   },

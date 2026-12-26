@@ -1,11 +1,14 @@
 <script lang="ts">
-	// nginx·Apache 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, Apache 는 배치·WebSocket 방식이 더 있다)
+	// nginx·Apache·Traefik 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, Apache·Traefik 은 저마다 몇 개가 더 있다)
 	import type { NginxOptions } from '#lib/nginx.js';
 	import { LAYOUTS, type ApacheOptions, type Layout } from '#lib/apache.js';
+	import type { TraefikOptions } from '#lib/traefik.js';
 
-	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions; server: 'nginx' | 'apache' } = $props();
+	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions | TraefikOptions; server: 'nginx' | 'apache' | 'traefik' } = $props();
 	const ap = $derived(server === 'apache' ? (o as ApacheOptions) : null);
+	const tr = $derived(server === 'traefik' ? (o as TraefikOptions) : null);
 	const label = $derived(server === 'apache' ? 'Apache' : 'nginx');
+	const lbNames = $derived(server === 'nginx' ? ['round robin', 'least_conn', '같은 IP 는 같은 서버 (ip_hash, 세션 유지)'] : server === 'apache' ? ['byrequests', 'bybusyness', '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'] : ['wrr', 'p2c, 3.7 이상', '같은 사용자는 같은 서버 (sticky 쿠키, 세션 유지)']);
 
 	let domainsText = $state(o.domains.join(' '));
 	let upstreamsText = $state(o.upstreams.join('\n'));
@@ -26,6 +29,22 @@
 
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">사이트</legend>
+			{#if tr}
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">설정 방식</span>
+					<select id="tr-provider" class="select select-sm w-full" bind:value={tr.provider}>
+						<option value="docker">Docker 라벨 (compose 의 앱 컨테이너에)</option>
+						<option value="file">파일 (dynamic/*.yml, 다른 기계의 주소도)</option>
+					</select>
+				</label>
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">Traefik 버전 (traefik version)</span>
+					<select id="tr-ver" class="select select-sm w-full" bind:value={tr.modern}>
+						<option value={true}>3.7 이상</option>
+						<option value={false}>3.0 ~ 3.6</option>
+					</select>
+				</label>
+			{/if}
 			{#if ap}
 				<label class="flex flex-col gap-1">
 					<span class="text-sm">서버 (파일 위치·로그·모듈 켜는 법)</span>
@@ -34,7 +53,7 @@
 					</select>
 				</label>
 			{/if}
-			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : '·로그 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : server === 'apache' ? '·로그 이름' : '·라우터·서비스 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1"><span class="text-sm">도메인 (띄어쓰기로 여러 개, 모두 받으려면 _ )</span><input class="input input-sm w-full font-mono" bind:value={domainsText} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1">
 				<span class="text-sm">구성</span>
@@ -43,7 +62,10 @@
 					<option value="spa">프론트엔드(SPA) 정적 파일 + API 만 Spring Boot 로</option>
 				</select>
 			</label>
-			{#if o.mode === 'spa'}
+			{#if o.mode === 'spa' && tr}
+				<label class="flex flex-col gap-1"><span class="text-sm">프론트엔드 웹 서버 (Traefik 은 파일을 직접 주지 못함, host:port)</span><input id="tr-front" class="input input-sm w-full font-mono" bind:value={tr.frontUrl} spellcheck="false" /></label>
+				<label class="flex flex-col gap-1"><span class="text-sm">API 경로</span><input class="input input-sm w-full font-mono" bind:value={o.apiPrefix} spellcheck="false" /></label>
+			{:else if o.mode === 'spa'}
 				<label class="flex flex-col gap-1"><span class="text-sm">빌드 결과 폴더 (index.html 위치)</span><input class="input input-sm w-full font-mono" bind:value={o.root} spellcheck="false" /></label>
 				<label class="flex flex-col gap-1"><span class="text-sm">API 경로</span><input class="input input-sm w-full font-mono" bind:value={o.apiPrefix} spellcheck="false" /></label>
 			{/if}
@@ -52,18 +74,21 @@
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">백엔드 (Spring Boot)</legend>
 			<label class="flex flex-col gap-1">
-				<span class="text-sm">주소 (한 줄에 하나, host:port)</span>
+				<span class="text-sm">{tr?.provider === 'docker' ? '앱 컨테이너 주소 (라벨 방식은 포트만 씀, host:port)' : '주소 (한 줄에 하나, host:port)'}</span>
 				<textarea class="textarea textarea-sm h-20 w-full font-mono" bind:value={upstreamsText} spellcheck="false" placeholder="127.0.0.1:8080&#10;app2:8080 weight=2&#10;app3:8080 backup"></textarea>
 			</label>
 			{#if o.upstreams.length > 1}
 				<label class="flex flex-col gap-1">
 					<span class="text-sm">나누는 방식</span>
 					<select class="select select-sm w-full" bind:value={o.balance}>
-						<option value="round_robin">돌아가며 ({server === 'nginx' ? 'round robin' : 'byrequests'})</option>
-						<option value="least_conn">연결이 적은 쪽 ({server === 'nginx' ? 'least_conn' : 'bybusyness'})</option>
-						<option value="ip_hash">{server === 'nginx' ? '같은 IP 는 같은 서버 (ip_hash, 세션 유지)' : '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'}</option>
+						<option value="round_robin">돌아가며 ({lbNames[0]})</option>
+						<option value="least_conn">연결이 적은 쪽 ({lbNames[1]})</option>
+						<option value="ip_hash">{lbNames[2]}</option>
 					</select>
 				</label>
+				{#if tr?.provider === 'file'}
+					<label class="flex flex-col gap-1"><span class="text-sm">살아 있는지 볼 경로 (healthCheck)</span><input class="input input-sm w-full font-mono" bind:value={tr.healthPath} spellcheck="false" /></label>
+				{/if}
 			{/if}
 		</fieldset>
 
@@ -74,6 +99,9 @@
 				<option value="files">인증서 파일 직접</option>
 				<option value="none">HTTPS 없음 (HTTP 만)</option>
 			</select>
+			{#if o.tls === 'letsencrypt' && tr}
+				<label class="flex flex-col gap-1"><span class="text-sm">Let's Encrypt 계정 메일 (선택)</span><input class="input input-sm w-full font-mono" bind:value={tr.email} spellcheck="false" /></label>
+			{/if}
 			{#if o.tls === 'files'}
 				<label class="flex flex-col gap-1"><span class="text-sm">인증서 (체인 포함 fullchain)</span><input class="input input-sm w-full font-mono" bind:value={o.certPath} spellcheck="false" /></label>
 				<label class="flex flex-col gap-1"><span class="text-sm">개인키</span><input class="input input-sm w-full font-mono" bind:value={o.keyPath} spellcheck="false" /></label>
@@ -98,8 +126,8 @@
 			<legend class="mb-1 text-sm font-medium">요청</legend>
 			<label class="flex items-center gap-2 text-sm">업로드 최대 <input class="input input-sm w-24" type="number" min="0" bind:value={o.maxBodyMB} aria-label="업로드 최대 MB" /> MB</label>
 			<label class="flex items-center gap-2 text-sm">응답 대기 <input class="input input-sm w-24" type="number" min="1" bind:value={o.readTimeoutS} aria-label="응답 대기 초" /> 초</label>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>
-			{#if o.websocket}
+			{#if !tr}<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>{/if}
+			{#if o.websocket && !tr}
 				<label class="flex flex-col gap-1 pl-6"><span class="text-sm">WebSocket 경로 (비우면 모든 경로)</span><input class="input input-sm w-full font-mono" bind:value={o.websocketPath} spellcheck="false" /></label>
 				{#if ap}
 					<label class="flex items-center gap-2 pl-6 text-sm">
@@ -111,18 +139,18 @@
 					</label>
 				{/if}
 			{/if}
-			{#if server === 'nginx'}
+			{#if server !== 'apache'}
 				<label class="flex items-center gap-2 text-sm">IP 마다 초당 <input class="input input-sm w-20" type="number" min="0" bind:value={o.rateLimit} aria-label="초당 요청 제한" /> 건까지 (0 = 제한 없음)</label>
 			{/if}
 		</fieldset>
 
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">그 밖에</legend>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : 'gzip (mod_deflate)'} 압축</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : server === 'apache' ? 'gzip (mod_deflate)' : 'gzip·brotli (compress)'} 압축</label>
 			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.securityHeaders} /> 보안 헤더 (nosniff·X-Frame-Options·Referrer-Policy, 버전 숨김)</label>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> 사이트별 로그 파일</label>
-			<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>
-			{#if o.staticPath}<label class="flex flex-col gap-1"><span class="text-sm">그 파일이 있는 폴더</span><input class="input input-sm w-full font-mono" bind:value={o.staticDir} spellcheck="false" /></label>{/if}
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> {tr ? '접속 로그 (accessLog)' : '사이트별 로그 파일'}</label>
+			{#if !tr}<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>{/if}
+			{#if o.staticPath && !tr}<label class="flex flex-col gap-1"><span class="text-sm">그 파일이 있는 폴더</span><input class="input input-sm w-full font-mono" bind:value={o.staticDir} spellcheck="false" /></label>{/if}
 		</fieldset>
 	</div>
 </section>

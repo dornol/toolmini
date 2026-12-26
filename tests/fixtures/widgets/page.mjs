@@ -623,6 +623,18 @@ await settle();
 await page.selectOption("#ap-ws", { label: "2.4.46 이하 (mod_proxy_wstunnel)" });
 await settle();
 out.apache.rhelOld = { conf: await page.locator("#ap-conf").innerText(), head: await page.locator("#out-h").innerText(), checks: await page.locator(".ap-check").allInnerTexts() };
+// /traefik: 기본값(라벨 방식) 세 파일, 파일 방식·백엔드 둘·least_conn·3.0~3.6 으로 바꾸면 따라 바뀜
+await page.goto(`${base}/traefik/`);
+await settle();
+const trFiles = async () => ({ compose: await page.locator("#tr-compose").innerText(), static: await page.locator("#tr-static").innerText(), dynamic: await page.locator("#tr-dynamic").innerText(), checks: await page.locator(".tr-check").allInnerTexts() });
+out.traefik = { def: await trFiles() };
+await page.selectOption("#tr-provider", "file");
+await page.selectOption("#tr-ver", { label: "3.0 ~ 3.6" });
+await page.locator("textarea").first().fill("app1:8080 weight=2\napp2:8080");
+await settle();
+await page.getByLabel("나누는 방식").selectOption("least_conn");
+await settle();
+out.traefik.file = await trFiles();
 // /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
 step = "nginxerr";
 await page.goto(`${base}/nginx/?tab=errlog`);

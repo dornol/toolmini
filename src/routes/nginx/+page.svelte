@@ -38,7 +38,7 @@
 
 <h1 class="page-title">nginx 설정 만들기 · 읽기</h1>
 <p class="page-lead">
-	<b>만들기</b>: Spring Boot 앞에 둘 nginx 리버스 프록시 설정을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. 만든 설정은 nginx 1.24·1.31 에서 <code>nginx -t</code> 와 실제 요청으로 확인한 형태입니다. Apache httpd 는 <a class="link" href={resolve('/apache')}>Apache 설정 만들기</a>. <b>읽기</b>: 붙여 넣은 설정에서 요청 URL 이 어느 server·location 으로 가는지, rewrite·proxy_pass 뒤 백엔드가 받는 주소와 정적 파일 경로를 nginx 규칙대로 따라가고 흔한 실수를 짚습니다. <b>오류 로그</b>: error.log 나 <code>nginx -t</code> 출력을 붙여 넣으면 502·504·413·403·500 이 왜 났는지(거부·시간 초과·끊김·큰 헤더·본문 크기·권한·내부 이동 순환·요청 제한·설정 오류) 경로·백엔드별로 묶어 짚습니다.
+	<b>만들기</b>: Spring Boot 앞에 둘 nginx 리버스 프록시 설정을 만듭니다. HTTPS·HTTP→HTTPS 이동·HTTP/2·WebSocket·X-Forwarded 헤더·업로드 크기·타임아웃·gzip·보안 헤더, SPA(Vue·React) + API 구성과 Spring 쪽 설정까지. 만든 설정은 nginx 1.24·1.31 에서 <code>nginx -t</code> 와 실제 요청으로 확인한 형태입니다. Apache httpd·Traefik 은 <a class="link" href={resolve('/apache')}>Apache 설정 만들기</a>·<a class="link" href={resolve('/traefik')}>Traefik 설정 만들기</a>. <b>읽기</b>: 붙여 넣은 설정에서 요청 URL 이 어느 server·location 으로 가는지, rewrite·proxy_pass 뒤 백엔드가 받는 주소와 정적 파일 경로를 nginx 규칙대로 따라가고 흔한 실수를 짚습니다. <b>오류 로그</b>: error.log 나 <code>nginx -t</code> 출력을 붙여 넣으면 502·504·413·403·500 이 왜 났는지(거부·시간 초과·끊김·큰 헤더·본문 크기·권한·내부 이동 순환·요청 제한·설정 오류) 경로·백엔드별로 묶어 짚습니다.
 </p>
 
 <div role="tablist" class="tabs tabs-border mb-4">

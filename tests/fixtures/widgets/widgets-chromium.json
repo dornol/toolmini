@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjU5MTQ1LCJleHAiOjE3OTgyNjI3NDV9.HnUPBg4QyTINHCYnOYhLSMIdrQxbnzKEIab6YpDPw0UPY9vThDXxSAv-0bUaKmBygLDGsWk4bGfJEq6EPVTUCw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjYzMzY4LCJleHAiOjE3OTgyNjY5Njh9.F0yOvzEgjREahoa_0bqjeepaoFk6PgZ7U-bLY-r_BG15Ws2-n715H90ZL-4MeUAg6_lLDl9BpygDH5wtO0YwBg",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjU5MTQ4LCJleHAiOjE3OTgyNjI3NDh9.zvFmID2gZz5xXQFEDosX6qiavAVisdVLIu9dRQYXLy3YufyIEQOuQovFThuxlnHA7fEfgaatd_bzCB47ODicBg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjYzMzcxLCJleHAiOjE3OTgyNjY5NzF9.MfsSGfsNtwKkCi7KWxY-XH85kwjd3hapau2spKEKsg1NNr7Rpjl07Oa1rInICFgGWSoylSLv-Xmx7SGWvztuAg"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKCh/5IXof+S\nFwAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKA4VQmnOFUJ\npwAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -588,6 +588,29 @@
    "checks": [
     "인증서 발급: certbot certonly --webroot -w /var/www/certbot -d example.com -d www.example.com (처음엔 443 VirtualHost 를 빼고 80 만으로 띄운 뒤 발급)",
     "HTTP/2 는 prefork MPM 에서 꺼집니다 (PHP mod_php 를 쓰면 흔함). 확인: apachectl -V | grep MPM"
+   ]
+  }
+ },
+ "traefik": {
+  "def": {
+   "compose": "# docker compose up -d   (compose.yml·traefik.yml·dynamic/ 이 같은 폴더에)\nservices:\n  traefik:\n    image: traefik:v3.8\n    restart: unless-stopped\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./traefik.yml:/etc/traefik/traefik.yml:ro\n      - ./dynamic:/etc/traefik/dynamic:ro\n      # 컨테이너 라벨을 읽는다 (읽기 전용이어도 Docker 전체를 볼 수 있으니 이 컨테이너를 밖에 열지 말 것)\n      - /var/run/docker.sock:/var/run/docker.sock:ro\n      - ./letsencrypt:/letsencrypt\n    networks: [web]\n\n  app:\n    image: my-spring-app:latest   # Spring Boot 앱 이미지\n    restart: unless-stopped\n    labels:\n      - \"traefik.enable=true\"\n      - \"traefik.http.routers.app.rule=Host(`example.com`) || Host(`www.example.com`)\"\n      - \"traefik.http.routers.app.entrypoints=websecure\"\n      - \"traefik.http.routers.app.service=app\"\n      - \"traefik.http.routers.app.middlewares=app-headers,app-body,app-compress\"\n      - \"traefik.http.routers.app.tls.certresolver=le\"\n      - \"traefik.http.middlewares.app-headers.headers.contentTypeNosniff=true\"\n      - \"traefik.http.middlewares.app-headers.headers.customFrameOptionsValue=SAMEORIGIN\"\n      - \"traefik.http.middlewares.app-headers.headers.referrerPolicy=strict-origin-when-cross-origin\"\n      - \"traefik.http.middlewares.app-body.buffering.maxRequestBodyBytes=20971520\"\n      - \"traefik.http.middlewares.app-compress.compress=true\"\n      - \"traefik.http.services.app.loadbalancer.server.port=8080\"\n      - \"traefik.http.services.app.loadbalancer.serverstransport=app-transport@file\"\n    networks: [web]\n\nnetworks:\n  web:\n    name: web\n",
+   "static": "# Traefik 3.7 이상 정적 설정: /etc/traefik/traefik.yml (바꾸면 Traefik 을 다시 시작)\n\nentryPoints:\n  web:\n    address: \":80\"\n    http:\n      # http 로 오면 https 로 (Let's Encrypt HTTP 인증 요청은 Traefik 이 먼저 받는다)\n      redirections:\n        entryPoint:\n          to: websecure\n          scheme: https\n          permanent: true\n  websecure:\n    address: \":443\"\n    transport:\n      respondingTimeouts:\n        # 요청 본문까지 받는 데 쓰는 최대 시간 (v3 기본 60초). 느린 업로드가 끊기면 늘린다\n        readTimeout: 60s\n\nproviders:\n  docker:\n    # traefik.enable=true 라벨을 단 컨테이너만\n    exposedByDefault: false\n    network: web\n  file:\n    # TLS·타임아웃·동적 설정 (바꾸면 바로 반영)\n    directory: /etc/traefik/dynamic\n    watch: true\n\ncertificatesResolvers:\n  le:\n    acme:\n      email: admin@example.com\n      # 발급받은 인증서·키 (chmod 600 이어야 한다)\n      storage: /letsencrypt/acme.json\n      httpChallenge:\n        entryPoint: web\n\naccessLog: {}\n\nglobal:\n  # 밑줄·점으로 다른 헤더를 흉내 내는 요청 헤더(X_Forwarded_For 등)를 지운다 (3.7 이상, 안 두면 시작할 때 경고)\n  aliasHeadersStrategy: delete\n  checkNewVersion: false\n  sendAnonymousUsage: false\n",
+   "dynamic": "# Traefik 동적 설정: /etc/traefik/dynamic/app.yml (저장하면 바로 반영)\n\nhttp:\n  serversTransports:\n    app-transport:\n      forwardingTimeouts:\n        dialTimeout: 5s\n        # 백엔드가 응답 헤더를 보내기까지 (넘으면 504). 기본은 제한 없음\n        responseHeaderTimeout: 60s\n\ntls:\n  options:\n    default:\n      minVersion: VersionTLS12\n",
+   "checks": [
+    "Let's Encrypt 는 Traefik 이 직접 받고 갱신합니다. 80 포트가 밖에서 열려 있어야 하고(HTTP 인증), 처음에 mkdir letsencrypt && touch letsencrypt/acme.json && chmod 600 letsencrypt/acme.json 를 해 두세요 (권한이 넓으면 인증서를 쓰지 않습니다).",
+    "업로드가 20MB 를 넘으면 buffering 미들웨어가 413 을 돌려줍니다. 이 미들웨어는 요청 본문을 다 받은 뒤 넘기므로(1MB 넘으면 임시 파일) 업로드가 백엔드로 흘러가는 시점이 늦어집니다."
+   ]
+  },
+  "file": {
+   "compose": "# docker compose up -d   (compose.yml·traefik.yml·dynamic/ 이 같은 폴더에)\nservices:\n  traefik:\n    image: traefik:v3.6\n    restart: unless-stopped\n    ports:\n      - \"80:80\"\n      - \"443:443\"\n    volumes:\n      - ./traefik.yml:/etc/traefik/traefik.yml:ro\n      - ./dynamic:/etc/traefik/dynamic:ro\n      - ./letsencrypt:/letsencrypt\n    networks: [web]\n\nnetworks:\n  web:\n    name: web\n",
+   "static": "# Traefik 3.0~3.6 정적 설정: /etc/traefik/traefik.yml (바꾸면 Traefik 을 다시 시작)\n\nentryPoints:\n  web:\n    address: \":80\"\n    http:\n      # http 로 오면 https 로 (Let's Encrypt HTTP 인증 요청은 Traefik 이 먼저 받는다)\n      redirections:\n        entryPoint:\n          to: websecure\n          scheme: https\n          permanent: true\n  websecure:\n    address: \":443\"\n    transport:\n      respondingTimeouts:\n        # 요청 본문까지 받는 데 쓰는 최대 시간 (v3 기본 60초). 느린 업로드가 끊기면 늘린다\n        readTimeout: 60s\n\nproviders:\n  file:\n    # TLS·타임아웃·동적 설정 (바꾸면 바로 반영)\n    directory: /etc/traefik/dynamic\n    watch: true\n\ncertificatesResolvers:\n  le:\n    acme:\n      email: admin@example.com\n      # 발급받은 인증서·키 (chmod 600 이어야 한다)\n      storage: /letsencrypt/acme.json\n      httpChallenge:\n        entryPoint: web\n\naccessLog: {}\n\nglobal:\n  checkNewVersion: false\n  sendAnonymousUsage: false\n",
+   "dynamic": "# Traefik 동적 설정: /etc/traefik/dynamic/app.yml (저장하면 바로 반영)\n\nhttp:\n  routers:\n    app:\n      rule: \"Host(`example.com`) || Host(`www.example.com`)\"\n      entryPoints: [websecure]\n      service: app\n      middlewares: [app-headers, app-body, app-compress]\n      tls:\n        certResolver: le\n  middlewares:\n    app-headers:\n      headers:\n        contentTypeNosniff: true\n        customFrameOptionsValue: \"SAMEORIGIN\"\n        referrerPolicy: \"strict-origin-when-cross-origin\"\n    app-body:\n      buffering:\n        maxRequestBodyBytes: 20971520\n    app-compress:\n      compress: {}\n  services:\n    app:\n      loadBalancer:\n        # 죽은 서버는 빼고 보낸다 (Spring Actuator 가 없으면 200 을 주는 경로로)\n        healthCheck:\n          path: /actuator/health\n          interval: 10s\n          timeout: 3s\n        servers:\n          - url: \"http://app1:8080\"\n            weight: 2\n          - url: \"http://app2:8080\"\n        serversTransport: app-transport\n  serversTransports:\n    app-transport:\n      forwardingTimeouts:\n        dialTimeout: 5s\n        # 백엔드가 응답 헤더를 보내기까지 (넘으면 504). 기본은 제한 없음\n        responseHeaderTimeout: 60s\n\ntls:\n  options:\n    default:\n      minVersion: VersionTLS12\n",
+   "checks": [
+    "Let's Encrypt 는 Traefik 이 직접 받고 갱신합니다. 80 포트가 밖에서 열려 있어야 하고(HTTP 인증), 처음에 mkdir letsencrypt && touch letsencrypt/acme.json && chmod 600 letsencrypt/acme.json 를 해 두세요 (권한이 넓으면 인증서를 쓰지 않습니다).",
+    "Traefik 3.3 이하는 돌아가며 나누기만 합니다 (strategy: p2c 는 3.4 이상, 모르는 필드가 있으면 라우터가 404). 버전을 확인하세요: traefik version",
+    "여러 백엔드는 /actuator/health 로 10초마다 살아 있는지 봅니다. Spring Actuator(management.endpoints.web.exposure.include=health)가 없으면 200 을 주는 다른 경로로 바꾸세요.",
+    "업로드가 20MB 를 넘으면 buffering 미들웨어가 413 을 돌려줍니다. 이 미들웨어는 요청 본문을 다 받은 뒤 넘기므로(1MB 넘으면 임시 파일) 업로드가 백엔드로 흘러가는 시점이 늦어집니다.",
+    "3.7 이상이면 「3.7 이상」을 고르세요: 밑줄 헤더(X_Forwarded_For)로 Traefik 이 붙이는 헤더를 흉내 내는 요청을 막는 aliasHeadersStrategy 가 들어갑니다."
    ]
   }
  },

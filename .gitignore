@@ -27,6 +27,7 @@ vite.config.ts.timestamp-*
 tests/.cache/
 tests/.nginx-work/
 tests/.apache-work/
+tests/.traefik-work/
 tests/.pdf-work/
 tests/fixtures/spring/app/build/
 tests/fixtures/spring/app/.gradle/

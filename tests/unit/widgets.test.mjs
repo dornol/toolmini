@@ -23,6 +23,7 @@ import * as PST from '../../src/lib/procstatus.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
 import * as NG from '../../src/lib/nginx.ts';
 import * as AP from '../../src/lib/apache.ts';
+import * as TR from '../../src/lib/traefik.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -225,6 +226,12 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 		assert.equal(o.apache.rhelOld.head, '/etc/httpd/conf.d/app.conf', b);
 		assert.deepEqual(o.apache.rhelOld.checks, AP.checks(rhelOld).map((c) => c.text), b);
 		assert.match(o.apache.rhelOld.conf, /RewriteCond %\{HTTP:Upgrade\} =websocket \[NC\]/, b);
+		// /traefik 화면의 세 파일·주의점은 traefik.ts 와 같다
+		for (const [k, opt] of [['def', TR.DEFAULTS], ['file', { ...TR.DEFAULTS, provider: 'file', modern: false, upstreams: ['app1:8080 weight=2', 'app2:8080'], balance: 'least_conn' }]]) {
+			const want = TR.build(opt);
+			for (const f of ['compose', 'static', 'dynamic']) assert.equal(o.traefik[k][f].trim(), want[f].trim(), `${b} traefik ${k} ${f}`);
+			assert.deepEqual(o.traefik[k].checks, TR.checks(opt).map((c) => c.text), `${b} traefik ${k}`);
+		}
 		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
 		{
 			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));
