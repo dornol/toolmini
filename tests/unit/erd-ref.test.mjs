@@ -25,6 +25,10 @@ it('실제 덤프로 만든 ERD 의 관계가 DB 카탈로그의 외래 키와 �
 	}
 });
 
+// 로캘과 상관없는 비교 (코드 단위 순서)
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const byEdge = (a, b) => cmp(a.parent + a.child, b.parent + b.child) || cmp(a.end, b.end);
+
 it('mermaid 가 덤프 2개 × 옵션 4가지 모두 오류 없이 그리고, 그린 선의 기호·모양이 카탈로그와 같다', () => {
 	const rows = fs.readFileSync(new URL('render.tsv', FX), 'utf8').trim().split('\n').map((l) => l.split('\t'));
 	assert.equal(rows.length, 2 * Object.keys(VARIANTS).length);
@@ -35,8 +39,9 @@ it('mermaid 가 덤프 2개 × 옵션 4가지 모두 오류 없이 그리고, �
 		assert.equal(svg.entities, 12, name);
 		const want = FK[db]
 			.map((f) => ({ parent: id(f.parent), child: id(f.child), line: f.identifying ? 'solid' : 'dashed', start: f.required ? 'onlyOne' : 'zeroOrOne', end: f.unique ? 'zeroOrOne' : 'zeroOrMore' }))
-			.sort((a, b) => (a.parent + a.child).localeCompare(b.parent + b.child) || a.end.localeCompare(b.end));
-		assert.deepEqual(svg.edges, want, name);
+			.sort(byEdge);
+		// render.tsv 의 순서는 그린 브라우저의 로캘로 정렬돼 있어 (한국어 로캘이면 한글이 앞) 양쪽을 같은 비교로 다시 정렬한다
+		assert.deepEqual([...svg.edges].sort(byEdge), want, name);
 	}
 });
 

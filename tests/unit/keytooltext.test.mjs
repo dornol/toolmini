@@ -29,10 +29,12 @@ it('fixture: JDK 다섯 버전, 키스토어마다 영어·한국어 -list·-lis
 
 it('-list·-list -v 78개: 별칭·종류·지문, -v 는 체인의 인증서마다 주체·발급자·일련번호·기간·SHA-1·SHA-256·서명·SAN 이 키스토어 파일을 연 값과 같다', () => {
 	let n = 0, certs = 0;
+	const opened = new Map();
 	for (const f of outputs.filter((f) => !/printcert/.test(f) && !truncated(f))) {
 		const [, ks, v] = /^\d+-(?:en|ko)-(.+?)(\.v)?\.txt$/.exec(f);
 		const file = fs.readdirSync(KS).find((x) => x.replace(/\.(ks|p12)$/, '') === ks);
-		const store = K.load(new Uint8Array(fs.readFileSync(new URL(file, KS))), 'changeit');
+		// 같은 키스토어를 영어·한국어 × -list·-list -v 로 네 번 찍었다: 여는 것(PKCS#12 의 키 만들기가 무겁다)은 파일마다 한 번
+		const store = opened.get(file) ?? opened.set(file, K.load(new Uint8Array(fs.readFileSync(new URL(file, KS))), 'changeit')).get(file);
 		const d = parseKeytoolText(read(f));
 		assert.ok(isKeytoolText(read(f)), f);
 		assert.equal(d.verbose, !!v, f);

@@ -83,6 +83,16 @@ export type Watch = {
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '');
 
+/** 정규화한 이름·label → 제품 (PRODUCTS 순서로 먼저 나온 것). 줄마다 PRODUCTS 를 다 훑으면 수만 줄에서 느려 한 번만 만든다 */
+let byName: Map<string, (typeof PRODUCTS)[number]> | undefined;
+function productByName() {
+	if (!byName) {
+		byName = new Map();
+		for (const x of PRODUCTS) for (const n of [...x.names, x.label]) if (!byName.has(norm(n))) byName.set(norm(n), x);
+	}
+	return byName;
+}
+
 /**
  * 한 줄에 하나: "tomcat 9.0.80"·"Fortinet"·"Microsoft Exchange"·"톰캣". 알아듣는 제품(PRODUCTS)이면 그 영문 이름들로도 맞춘다.
  * 세 글자보다 짧은 낱말은 아무 데나 맞으므로 쓰지 않는다
@@ -97,7 +107,7 @@ export function parseWatch(text: string): Watch[] {
 		const terms = new Set<string>();
 		const t = norm(name);
 		if (t.length >= 3) terms.add(t);
-		const p = PRODUCTS.find((x) => x.names.some((n) => norm(n) === t) || norm(x.label) === t);
+		const p = productByName().get(t);
 		if (p) for (const n of [p.label, ...p.names]) if (/^[\x20-\x7e]+$/.test(n) && norm(n).length >= 3 && !/[:-]/.test(n)) terms.add(norm(n));
 		if (terms.size) out.push({ raw, terms: [...terms], version: m[2] });
 	}

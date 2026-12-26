@@ -58,7 +58,8 @@ it('URL 인코딩: 2만 줄(2MB)을 모드 5개로 — 같은 기계에서 예�
 	const [b, oldMs] = time(() => U.ENCODE_MODES.map((m) => oldEncode(LOG, m.id).text));
 	assert.deepEqual(a, b);
 	assert.ok(ms * 2 < oldMs, `새 ${Math.round(ms)}ms, 예전 ${Math.round(oldMs)}ms`);
-});
+	// 예전 코드까지 돌려 비교해서 느린 CI 에서는 25초쯤 걸린다 (기본 30초에 가까움)
+}, 120_000);
 
 it('QR: 7089자(버전 40·L 에 숫자만 넣은 최대)까지는 라이브러리에 맡기고, 넘으면 그래프를 만들기 전에 같은 오류', () => {
 	assert.equal(makeQr('1'.repeat(QR_MAX_CHARS), 'L').version, 40);

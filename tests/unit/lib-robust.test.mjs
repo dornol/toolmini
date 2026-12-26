@@ -69,7 +69,7 @@ it('src/lib 의 문자열 함수 150개 넘게: 정답 자료 변형과 이상�
 // (붙여 넣은 화면이 몇 초 멈춘다). 10만 글자에 함수 하나가 1초 넘으면 실패
 const LONG = [['x', 'x'.repeat(100000)], ['a.', 'a.'.repeat(50000)], ['a ', 'a '.repeat(50000)], ['a-', 'a-'.repeat(50000)], ['1.', '1.'.repeat(50000)], ['(', '('.repeat(100000)], ['a/', 'a/'.repeat(50000)], ['a;', 'a;'.repeat(50000)], ['a=', 'a='.repeat(50000)], ['a:', 'a:'.repeat(50000)], ['"a', '"a'.repeat(50000)], ['공백 뒤 x', ' '.repeat(100000) + 'x'], ['a\\t', 'a\t'.repeat(50000)], ['a\\n', 'a\n'.repeat(50000)], ['{"a":', '{"a":'.repeat(20000)], ['<a ', '<a '.repeat(30000)]];
 
-it('src/lib 의 문자열 함수가 10만 글자 한 줄 (16가지 꼴) 을 1초 안에 끝낸다 (정규식 되짚기로 제곱이 되지 않는다)', async () => {
+it('src/lib 의 문자열 함수가 10만 글자 한 줄 (16가지 꼴) 에 제곱으로 느려지지 않는다 (1초를 넘으면 절반 길이와 견주어 3배 넘게 늘면, 아니면 5초를 넘으면 실패)', async () => {
 	const slow = [];
 	for (const [f, names] of MODS) {
 		// mermaid.ts 는 mermaid 라이브러리의 파서가 느린 것이라 (우리 정규식이 아님) 뺀다
@@ -77,7 +77,7 @@ it('src/lib 의 문자열 함수가 10만 글자 한 줄 (16가지 꼴) 을 1초
 		const M = await import(new URL(f, LIB).href);
 		for (const n of names) {
 			if (typeof M[n] !== 'function') continue;
-			for (const [k, v] of LONG) {
+			const time = async (v) => {
 				const t = performance.now();
 				try {
 					const r = M[n](v);
@@ -85,8 +85,14 @@ it('src/lib 의 문자열 함수가 10만 글자 한 줄 (16가지 꼴) 을 1초
 				} catch {
 					// 안내 오류는 위 시험이 본다
 				}
-				const ms = performance.now() - t;
-				if (ms > 1000) slow.push(`${f}:${n} ${k} ${Math.round(ms)}ms`);
+				return performance.now() - t;
+			};
+			for (const [k, v] of LONG) {
+				const ms = await time(v);
+				if (ms <= 1000) continue;
+				// 느린 기계(CI)에서는 선형인 것도 1초를 넘는다: 절반 길이로 다시 재어 늘어나는 꼴로 가린다 (선형 약 2배, 제곱 약 4배)
+				const half = await time(v.slice(0, v.length / 2));
+				if (ms > 5000 || ms / Math.max(half, 1) > 3) slow.push(`${f}:${n} ${k} ${Math.round(ms)}ms (절반 ${Math.round(half)}ms)`);
 			}
 		}
 	}
