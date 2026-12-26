@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "75f16acf50adfb70"
+     "hash": "1167a047cb2b1dc9"
     }
    ]
   },
@@ -93,6 +93,31 @@
     {
      "step": "openssl 암호문 풀기",
      "hash": "89573aec1d26b2d4"
+    }
+   ]
+  },
+  "/apache": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 4,
+    "clicked": 2
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "e42d6be774dbf394"
     }
    ]
   },
@@ -2014,19 +2039,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "e6fbae58dfacb71f"
+     "hash": "712e2c19924018bd"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "5861d8b6838cdcea"
+     "hash": "cbba6a108ffce857"
     },
     {
      "step": "오류 로그 (error.log) · 예시",
-     "hash": "487fc27b36e629bd"
+     "hash": "93523485fbc39fdb"
     },
     {
      "step": "설정 읽기",
-     "hash": "5c63b415432413ed"
+     "hash": "88f93206e804dd86"
     }
    ]
   },

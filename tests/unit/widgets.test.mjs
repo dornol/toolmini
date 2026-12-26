@@ -21,6 +21,8 @@ import * as SC from '../../src/lib/sysctl.ts';
 import * as CG from '../../src/lib/cgroup.ts';
 import * as PST from '../../src/lib/procstatus.ts';
 import * as NGE from '../../src/lib/nginxerr.ts';
+import * as NG from '../../src/lib/nginx.ts';
+import * as AP from '../../src/lib/apache.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -213,6 +215,16 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.deepEqual(o.lsof.procs, [`python3 ${pid} 64 43 11 7 1 2 2`], b);
 			assert.deepEqual(o.lsof.deleted, [`/data/big.bin python3 ${pid} 43r 8.0 MiB`, `/data/old.log python3 ${pid} 44r 2.0 MiB`], b);
 		}
+		// /nginx 만들기 화면은 nginx.ts 기본값과 같고 백엔드를 둘로 하면 upstream 에 둘, /apache 는 apache.ts 기본값과 같고 RHEL·2.4.46 WebSocket 으로 바꾸면 그 설정
+		assert.equal(o.nginxmake.conf.trim(), NG.build(NG.DEFAULTS).trim(), b);
+		assert.equal(o.nginxmake.multi.trim(), NG.build({ ...NG.DEFAULTS, upstreams: ['app1:8080', 'app2:8080'] }).trim(), b);
+		assert.equal(o.apache.conf.trim(), AP.build(AP.DEFAULTS).trim(), b);
+		assert.equal(o.apache.head, '/etc/apache2/sites-available/app.conf', b);
+		const rhelOld = { ...AP.DEFAULTS, layout: 'rhel', websocket: true, modernWs: false };
+		assert.equal(o.apache.rhelOld.conf.trim(), AP.build(rhelOld).trim(), b);
+		assert.equal(o.apache.rhelOld.head, '/etc/httpd/conf.d/app.conf', b);
+		assert.deepEqual(o.apache.rhelOld.checks, AP.checks(rhelOld).map((c) => c.text), b);
+		assert.match(o.apache.rhelOld.conf, /RewriteCond %\{HTTP:Upgrade\} =websocket \[NC\]/, b);
 		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
 		{
 			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));

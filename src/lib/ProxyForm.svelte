@@ -1,0 +1,128 @@
+<script lang="ts">
+	// nginx·Apache 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, Apache 는 배치·WebSocket 방식이 더 있다)
+	import type { NginxOptions } from '#lib/nginx.js';
+	import { LAYOUTS, type ApacheOptions, type Layout } from '#lib/apache.js';
+
+	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions; server: 'nginx' | 'apache' } = $props();
+	const ap = $derived(server === 'apache' ? (o as ApacheOptions) : null);
+	const label = $derived(server === 'apache' ? 'Apache' : 'nginx');
+
+	let domainsText = $state(o.domains.join(' '));
+	let upstreamsText = $state(o.upstreams.join('\n'));
+	$effect(() => {
+		o.domains = domainsText.split(/[\s,]+/).filter(Boolean);
+	});
+	$effect(() => {
+		o.upstreams = upstreamsText
+			.split('\n')
+			.map((s) => s.trim())
+			.filter(Boolean);
+	});
+</script>
+
+<section class="panel" aria-labelledby="opt-h">
+	<div class="card-body gap-4">
+		<h2 id="opt-h" class="font-semibold">설정</h2>
+
+		<fieldset class="flex min-w-0 flex-col gap-2">
+			<legend class="mb-1 text-sm font-medium">사이트</legend>
+			{#if ap}
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">서버 (파일 위치·로그·모듈 켜는 법)</span>
+					<select id="ap-layout" class="select select-sm w-full" bind:value={ap.layout}>
+						{#each Object.entries(LAYOUTS) as [k, v] (k)}<option value={k as Layout}>{v.label}</option>{/each}
+					</select>
+				</label>
+			{/if}
+			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : '·로그 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1"><span class="text-sm">도메인 (띄어쓰기로 여러 개, 모두 받으려면 _ )</span><input class="input input-sm w-full font-mono" bind:value={domainsText} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1">
+				<span class="text-sm">구성</span>
+				<select class="select select-sm w-full" bind:value={o.mode}>
+					<option value="proxy">전부 Spring Boot 로 넘기기</option>
+					<option value="spa">프론트엔드(SPA) 정적 파일 + API 만 Spring Boot 로</option>
+				</select>
+			</label>
+			{#if o.mode === 'spa'}
+				<label class="flex flex-col gap-1"><span class="text-sm">빌드 결과 폴더 (index.html 위치)</span><input class="input input-sm w-full font-mono" bind:value={o.root} spellcheck="false" /></label>
+				<label class="flex flex-col gap-1"><span class="text-sm">API 경로</span><input class="input input-sm w-full font-mono" bind:value={o.apiPrefix} spellcheck="false" /></label>
+			{/if}
+		</fieldset>
+
+		<fieldset class="flex min-w-0 flex-col gap-2">
+			<legend class="mb-1 text-sm font-medium">백엔드 (Spring Boot)</legend>
+			<label class="flex flex-col gap-1">
+				<span class="text-sm">주소 (한 줄에 하나, host:port)</span>
+				<textarea class="textarea textarea-sm h-20 w-full font-mono" bind:value={upstreamsText} spellcheck="false" placeholder="127.0.0.1:8080&#10;app2:8080 weight=2&#10;app3:8080 backup"></textarea>
+			</label>
+			{#if o.upstreams.length > 1}
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">나누는 방식</span>
+					<select class="select select-sm w-full" bind:value={o.balance}>
+						<option value="round_robin">돌아가며 ({server === 'nginx' ? 'round robin' : 'byrequests'})</option>
+						<option value="least_conn">연결이 적은 쪽 ({server === 'nginx' ? 'least_conn' : 'bybusyness'})</option>
+						<option value="ip_hash">{server === 'nginx' ? '같은 IP 는 같은 서버 (ip_hash, 세션 유지)' : '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'}</option>
+					</select>
+				</label>
+			{/if}
+		</fieldset>
+
+		<fieldset class="flex min-w-0 flex-col gap-2">
+			<legend class="mb-1 text-sm font-medium">HTTPS</legend>
+			<select class="select select-sm w-full" bind:value={o.tls} aria-label="HTTPS 인증서">
+				<option value="letsencrypt">Let's Encrypt (certbot)</option>
+				<option value="files">인증서 파일 직접</option>
+				<option value="none">HTTPS 없음 (HTTP 만)</option>
+			</select>
+			{#if o.tls === 'files'}
+				<label class="flex flex-col gap-1"><span class="text-sm">인증서 (체인 포함 fullchain)</span><input class="input input-sm w-full font-mono" bind:value={o.certPath} spellcheck="false" /></label>
+				<label class="flex flex-col gap-1"><span class="text-sm">개인키</span><input class="input input-sm w-full font-mono" bind:value={o.keyPath} spellcheck="false" /></label>
+			{/if}
+			{#if o.tls !== 'none'}
+				<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.redirectHttp} /> HTTP 로 오면 HTTPS 로 이동 (301)</label>
+				<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.http2} /> HTTP/2</label>
+				{#if o.http2 && server === 'nginx'}
+					<label class="flex items-center gap-2 pl-6 text-sm">
+						nginx 버전
+						<select class="select select-xs w-auto" bind:value={o.modernHttp2} aria-label="nginx 버전">
+							<option value={true}>1.25.1 이상 (http2 on;)</option>
+							<option value={false}>1.25.0 이하 (listen ... http2)</option>
+						</select>
+					</label>
+				{/if}
+				<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.hsts} /> HSTS (브라우저가 https 만 쓰게)</label>
+			{/if}
+		</fieldset>
+
+		<fieldset class="flex min-w-0 flex-col gap-2">
+			<legend class="mb-1 text-sm font-medium">요청</legend>
+			<label class="flex items-center gap-2 text-sm">업로드 최대 <input class="input input-sm w-24" type="number" min="0" bind:value={o.maxBodyMB} aria-label="업로드 최대 MB" /> MB</label>
+			<label class="flex items-center gap-2 text-sm">응답 대기 <input class="input input-sm w-24" type="number" min="1" bind:value={o.readTimeoutS} aria-label="응답 대기 초" /> 초</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>
+			{#if o.websocket}
+				<label class="flex flex-col gap-1 pl-6"><span class="text-sm">WebSocket 경로 (비우면 모든 경로)</span><input class="input input-sm w-full font-mono" bind:value={o.websocketPath} spellcheck="false" /></label>
+				{#if ap}
+					<label class="flex items-center gap-2 pl-6 text-sm">
+						httpd 버전
+						<select id="ap-ws" class="select select-xs w-auto" bind:value={ap.modernWs} aria-label="httpd 버전">
+							<option value={true}>2.4.47 이상 (upgrade=websocket)</option>
+							<option value={false}>2.4.46 이하 (mod_proxy_wstunnel)</option>
+						</select>
+					</label>
+				{/if}
+			{/if}
+			{#if server === 'nginx'}
+				<label class="flex items-center gap-2 text-sm">IP 마다 초당 <input class="input input-sm w-20" type="number" min="0" bind:value={o.rateLimit} aria-label="초당 요청 제한" /> 건까지 (0 = 제한 없음)</label>
+			{/if}
+		</fieldset>
+
+		<fieldset class="flex min-w-0 flex-col gap-2">
+			<legend class="mb-1 text-sm font-medium">그 밖에</legend>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : 'gzip (mod_deflate)'} 압축</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.securityHeaders} /> 보안 헤더 (nosniff·X-Frame-Options·Referrer-Policy, 버전 숨김)</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> 사이트별 로그 파일</label>
+			<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>
+			{#if o.staticPath}<label class="flex flex-col gap-1"><span class="text-sm">그 파일이 있는 폴더</span><input class="input input-sm w-full font-mono" bind:value={o.staticDir} spellcheck="false" /></label>{/if}
+		</fieldset>
+	</div>
+</section>

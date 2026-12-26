@@ -606,6 +606,23 @@ out.lsof = {
 	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
+// /nginx 만들기 (공용 ProxyForm) 와 /apache: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
+step = "proxyform";
+await page.goto(`${base}/nginx/`);
+await settle();
+out.nginxmake = { conf: await page.locator('pre[aria-label="nginx 설정"]').innerText() };
+await page.locator("textarea").first().fill("app1:8080\napp2:8080");
+await settle();
+out.nginxmake.multi = await page.locator('pre[aria-label="nginx 설정"]').innerText();
+await page.goto(`${base}/apache/`);
+await settle();
+out.apache = { conf: await page.locator("#ap-conf").innerText(), head: await page.locator("#out-h").innerText() };
+await page.selectOption("#ap-layout", "rhel");
+await page.getByLabel("WebSocket (STOMP·SockJS)").check();
+await settle();
+await page.selectOption("#ap-ws", { label: "2.4.46 이하 (mod_proxy_wstunnel)" });
+await settle();
+out.apache.rhelOld = { conf: await page.locator("#ap-conf").innerText(), head: await page.locator("#out-h").innerText(), checks: await page.locator(".ap-check").allInnerTexts() };
 // /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
 step = "nginxerr";
 await page.goto(`${base}/nginx/?tab=errlog`);
