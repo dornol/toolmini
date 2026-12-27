@@ -4,7 +4,7 @@ import { it } from 'vitest';
 // 무시 옵션은 diff -b·-i 의 같다/다르다 판정과 같고, 실제 git diff(-U99999·여러 파일)를 patchSides 가 제대로 읽는다
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { textDiff, patchSides, stripPatchSignature } from '../../src/lib/diff.ts';
+import { textDiff, patchSides } from '../../src/lib/diff.ts';
 import { parsePatch } from 'diff';
 import { CASES } from '../fixtures/diff/gen.mjs';
 
@@ -65,7 +65,7 @@ it('git diff -U99999 를 patchSides 로 읽으면 옛·새 글 전체가 나온�
 	assert.deepEqual(diffs, []);
 });
 
-it('git format-patch 출력(메일 머리말·diffstat·끝의 "-- " 서명)도 git diff 와 똑같이 읽는다: diff 9 의 parsePatch 는 서명을 hunk 줄로 세다 오류를 냈다', () => {
+it('git format-patch 출력(메일 머리말·diffstat·끝의 "-- " 서명)도 git diff 와 똑같이 읽는다: diff 9 의 parsePatch 는 서명을 hunk 줄로 세다 오류를 냈고 10 은 건너뛴다', () => {
 	const bad = [];
 	let n = 0;
 	for (const [id, a, b] of CASES) {
@@ -85,13 +85,13 @@ it('git format-patch 출력(메일 머리말·diffstat·끝의 "-- " 서명)도 
 	}
 	assert.ok(n >= 40, `${n}`);
 	assert.deepEqual(bad, []);
-	// 서명만 빼면 diff 9 도 읽는다 = 고친 것이 이 한 가지다
-	const one = fs.readFileSync(new URL('formatpatch/near.patch', REF), 'utf8');
-	assert.throws(() => parsePatch(one), /more lines than expected/);
-	assert.doesNotThrow(() => parsePatch(stripPatchSignature(one)));
+	// diff 10 의 parsePatch 가 서명을 hunk 줄로 세지 않는다 (9 는 "more lines than expected" 로 던졌다)
+	const one = parsePatch(fs.readFileSync(new URL('formatpatch/near.patch', REF), 'utf8'));
+	assert.equal(one.length, 1);
+	assert.ok(one[0].hunks[0].lines.every((l) => l !== '-- ' && !/^.\d+\.\d+/.test(l)), JSON.stringify(one[0].hunks[0].lines));
 });
 
-it('format-patch 두 개를 이어 붙인 것(가운데에도 서명)과, 내용이 "- " 인 줄을 지워 "-- " 가 생긴 패치 (진짜 줄은 남기고 서명만 뺀다)', () => {
+it('format-patch 두 개를 이어 붙인 것(가운데에도 서명)과, 내용이 "- " 인 줄을 지워 "-- " 가 생긴 패치 (진짜 줄은 남기고 서명만 건너뛴다)', () => {
 	const two = patchSides(fs.readFileSync(new URL('formatpatch/two-commits.patch', REF), 'utf8'));
 	// 첫 커밋: 위 multi.diff 와 같은 4파일 (바이너리는 hunk 가 없어 빠짐), 둘째: a.txt 에 한 줄
 	assert.equal(two.files, 5);
@@ -102,8 +102,6 @@ it('format-patch 두 개를 이어 붙인 것(가운데에도 서명)과, 내용
 	const r = patchSides(dl);
 	assert.equal(r.left, '=== a.md\ntitle\n- \n=== b.md\nlist\nitem\n- ');
 	assert.equal(r.right, '=== a.md\ntitle\n=== b.md\nlist\nitem');
-	// 서명 빼기는 그 두 "-- " 줄을 남긴다
-	assert.equal((stripPatchSignature(dl).match(/^-- $/gm) ?? []).length, 2);
 });
 
 it('여러 파일·이름 바꿈·새 파일·지운 파일·바이너리가 섞인 git diff (hunk 없는 바이너리는 뺌)', () => {

@@ -1225,16 +1225,16 @@
    },
    "weight": {
     "kb": {
-     "js": 285,
+     "js": 287,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 89,
+     "src": 88,
      "@lucide/svelte": 61,
      "svelte": 61,
      "@sveltejs/kit": 35,
-     "diff": 25
+     "diff": 29
     }
    },
    "axe-after": [],
