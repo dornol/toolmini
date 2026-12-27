@@ -22,7 +22,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "eb44e48cba308318"
+     "hash": "15ce399293ba9afe"
     }
    ]
   },
@@ -117,7 +117,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "d91015401b904dc7"
+     "hash": "afd0ea1964fb7cfb"
     }
    ]
   },
@@ -470,7 +470,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "d770dcae4de7aef5"
+     "hash": "a142190294772c82"
     }
    ]
   },
@@ -1135,6 +1135,31 @@
     {
      "step": "예시: JDK 8 Parallel",
      "hash": "8edd7ed6fb3560d9"
+    }
+   ]
+  },
+  "/haproxy": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 2
+   },
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a415118769ecf068"
     }
    ]
   },
@@ -2064,19 +2089,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82fa79dfe538e133"
+     "hash": "09d9bae8022daa3e"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "5fd839ae42011834"
+     "hash": "8a9c1b88ebc2d861"
     },
     {
      "step": "오류 로그 (error.log) · 예시",
-     "hash": "bfeb8146e68f1ff5"
+     "hash": "d57b89d9f2f5273d"
     },
     {
      "step": "설정 읽기",
-     "hash": "f8f4cd8697c1f78b"
+     "hash": "f4c5b044cd9bf33a"
     }
    ]
   },
@@ -3086,7 +3111,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "aa999e55756eca64"
+     "hash": "877149bfa7a435f3"
     }
    ]
   },

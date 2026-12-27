@@ -1,18 +1,26 @@
 <script lang="ts">
-	// nginx·Apache·Traefik·Caddy 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, 나머지는 저마다 몇 개가 더 있다)
+	// nginx·Apache·Traefik·Caddy·HAProxy 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, 나머지는 저마다 몇 개가 더 있다)
 	import type { NginxOptions } from '#lib/nginx.js';
 	import { LAYOUTS, type ApacheOptions, type Layout } from '#lib/apache.js';
 	import type { TraefikOptions } from '#lib/traefik.js';
 	import type { CaddyOptions } from '#lib/caddy.js';
+	import { LAYOUTS as HP_LAYOUTS, type HaproxyOptions, type Layout as HpLayout } from '#lib/haproxy.js';
 
-	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions | TraefikOptions | CaddyOptions; server: 'nginx' | 'apache' | 'traefik' | 'caddy' } = $props();
+	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions | TraefikOptions | CaddyOptions | HaproxyOptions; server: 'nginx' | 'apache' | 'traefik' | 'caddy' | 'haproxy' } = $props();
 	const ap = $derived(server === 'apache' ? (o as ApacheOptions) : null);
 	const tr = $derived(server === 'traefik' ? (o as TraefikOptions) : null);
 	const cd = $derived(server === 'caddy' ? (o as CaddyOptions) : null);
-	/** Let's Encrypt 를 스스로 받고 헬스체크 경로를 쓰는 것 (Traefik·Caddy) */
+	const hp = $derived(server === 'haproxy' ? (o as HaproxyOptions) : null);
+	/** Let's Encrypt 를 스스로 받는 것 (Traefik·Caddy) */
 	const auto = $derived(tr ?? cd);
-	const label = $derived(server === 'apache' ? 'Apache' : server === 'caddy' ? 'Caddy' : 'nginx');
-	const lbNames = $derived(server === 'nginx' ? ['round robin', 'least_conn', '같은 IP 는 같은 서버 (ip_hash, 세션 유지)'] : server === 'apache' ? ['byrequests', 'bybusyness', '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'] : server === 'traefik' ? ['wrr', 'p2c, 3.7 이상', '같은 사용자는 같은 서버 (sticky 쿠키, 세션 유지)'] : ['round_robin, weight 가 있으면 weighted_round_robin', 'least_conn', '같은 사용자는 같은 서버 (cookie, 세션 유지)']);
+	/** 헬스체크 경로를 쓰는 것 */
+	const health = $derived(tr?.provider === 'file' ? tr : (cd ?? hp));
+	/** 파일을 직접 주지 못해 SPA 는 프론트엔드 웹 서버로 넘기는 것 */
+	const front = $derived(tr ?? hp);
+	/** WebSocket 을 설정 없이 넘기는 것 */
+	const autoWs = $derived(!!(tr ?? cd ?? hp));
+	const label = $derived(server === 'apache' ? 'Apache' : server === 'caddy' ? 'Caddy' : server === 'haproxy' ? 'HAProxy' : 'nginx');
+	const lbNames = $derived(server === 'nginx' ? ['round robin', 'least_conn', '같은 IP 는 같은 서버 (ip_hash, 세션 유지)'] : server === 'apache' ? ['byrequests', 'bybusyness', '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'] : server === 'traefik' ? ['wrr', 'p2c, 3.7 이상', '같은 사용자는 같은 서버 (sticky 쿠키, 세션 유지)'] : server === 'caddy' ? ['round_robin, weight 가 있으면 weighted_round_robin', 'least_conn', '같은 사용자는 같은 서버 (cookie, 세션 유지)'] : ['roundrobin', 'leastconn', '같은 사용자는 같은 서버 (cookie, 세션 유지)']);
 
 	let domainsText = $state(o.domains.join(' '));
 	let upstreamsText = $state(o.upstreams.join('\n'));
@@ -49,6 +57,14 @@
 					</select>
 				</label>
 			{/if}
+			{#if hp}
+				<label class="flex flex-col gap-1">
+					<span class="text-sm">설치 (파일 위치·로그)</span>
+					<select id="hp-layout" class="select select-sm w-full" bind:value={hp.layout}>
+						{#each Object.entries(HP_LAYOUTS) as [k, v] (k)}<option value={k as HpLayout}>{v.label}</option>{/each}
+					</select>
+				</label>
+			{/if}
 			{#if ap}
 				<label class="flex flex-col gap-1">
 					<span class="text-sm">서버 (파일 위치·로그·모듈 켜는 법)</span>
@@ -57,7 +73,7 @@
 					</select>
 				</label>
 			{/if}
-			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : server === 'apache' || server === 'caddy' ? '·로그 이름' : '·라우터·서비스 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : server === 'apache' || server === 'caddy' ? '·로그 이름' : server === 'haproxy' ? '·backend 이름' : '·라우터·서비스 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1"><span class="text-sm">도메인 (띄어쓰기로 여러 개, 모두 받으려면 _ )</span><input class="input input-sm w-full font-mono" bind:value={domainsText} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1">
 				<span class="text-sm">구성</span>
@@ -66,8 +82,8 @@
 					<option value="spa">프론트엔드(SPA) 정적 파일 + API 만 Spring Boot 로</option>
 				</select>
 			</label>
-			{#if o.mode === 'spa' && tr}
-				<label class="flex flex-col gap-1"><span class="text-sm">프론트엔드 웹 서버 (Traefik 은 파일을 직접 주지 못함, host:port)</span><input id="tr-front" class="input input-sm w-full font-mono" bind:value={tr.frontUrl} spellcheck="false" /></label>
+			{#if o.mode === 'spa' && front}
+				<label class="flex flex-col gap-1"><span class="text-sm">프론트엔드 웹 서버 ({label === 'HAProxy' ? 'HAProxy' : 'Traefik'} 은 파일을 직접 주지 못함, host:port)</span><input id="tr-front" class="input input-sm w-full font-mono" bind:value={front.frontUrl} spellcheck="false" /></label>
 				<label class="flex flex-col gap-1"><span class="text-sm">API 경로</span><input class="input input-sm w-full font-mono" bind:value={o.apiPrefix} spellcheck="false" /></label>
 			{:else if o.mode === 'spa'}
 				<label class="flex flex-col gap-1"><span class="text-sm">빌드 결과 폴더 (index.html 위치)</span><input class="input input-sm w-full font-mono" bind:value={o.root} spellcheck="false" /></label>
@@ -90,8 +106,8 @@
 						<option value="ip_hash">{lbNames[2]}</option>
 					</select>
 				</label>
-				{#if tr?.provider === 'file' || cd}
-					<label class="flex flex-col gap-1"><span class="text-sm">살아 있는지 볼 경로 ({cd ? 'health_uri, 비우면 실패한 요청으로만 판단' : 'healthCheck'})</span><input id="px-health" class="input input-sm w-full font-mono" bind:value={(auto as TraefikOptions | CaddyOptions).healthPath} spellcheck="false" /></label>
+				{#if health}
+					<label class="flex flex-col gap-1"><span class="text-sm">살아 있는지 볼 경로 ({cd ? 'health_uri, 비우면 실패한 요청으로만 판단' : hp ? 'option httpchk, 비우면 TCP 연결만' : 'healthCheck'})</span><input id="px-health" class="input input-sm w-full font-mono" bind:value={health.healthPath} spellcheck="false" /></label>
 				{/if}
 			{/if}
 		</fieldset>
@@ -130,8 +146,8 @@
 			<legend class="mb-1 text-sm font-medium">요청</legend>
 			<label class="flex items-center gap-2 text-sm">업로드 최대 <input class="input input-sm w-24" type="number" min="0" bind:value={o.maxBodyMB} aria-label="업로드 최대 MB" /> MB</label>
 			<label class="flex items-center gap-2 text-sm">응답 대기 <input class="input input-sm w-24" type="number" min="1" bind:value={o.readTimeoutS} aria-label="응답 대기 초" /> 초</label>
-			{#if !auto}<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>{/if}
-			{#if o.websocket && !auto}
+			{#if !autoWs}<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>{/if}
+			{#if o.websocket && !autoWs}
 				<label class="flex flex-col gap-1 pl-6"><span class="text-sm">WebSocket 경로 (비우면 모든 경로)</span><input class="input input-sm w-full font-mono" bind:value={o.websocketPath} spellcheck="false" /></label>
 				{#if ap}
 					<label class="flex items-center gap-2 pl-6 text-sm">
@@ -150,11 +166,11 @@
 
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">그 밖에</legend>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : server === 'apache' ? 'gzip (mod_deflate)' : server === 'caddy' ? 'zstd·gzip (encode)' : 'gzip·brotli (compress)'} 압축</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : server === 'apache' ? 'gzip (mod_deflate)' : server === 'caddy' ? 'zstd·gzip (encode)' : server === 'haproxy' ? 'gzip (compression)' : 'gzip·brotli (compress)'} 압축</label>
 			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.securityHeaders} /> 보안 헤더 (nosniff·X-Frame-Options·Referrer-Policy, 버전 숨김)</label>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> {tr ? '접속 로그 (accessLog)' : '사이트별 로그 파일'}</label>
-			{#if !tr}<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>{/if}
-			{#if o.staticPath && !tr}<label class="flex flex-col gap-1"><span class="text-sm">그 파일이 있는 폴더</span><input class="input input-sm w-full font-mono" bind:value={o.staticDir} spellcheck="false" /></label>{/if}
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> {tr ? '접속 로그 (accessLog)' : hp ? '접속 로그 (option httplog, 끄면 오류만)' : '사이트별 로그 파일'}</label>
+			{#if !front}<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>{/if}
+			{#if o.staticPath && !front}<label class="flex flex-col gap-1"><span class="text-sm">그 파일이 있는 폴더</span><input class="input input-sm w-full font-mono" bind:value={o.staticDir} spellcheck="false" /></label>{/if}
 		</fieldset>
 	</div>
 </section>

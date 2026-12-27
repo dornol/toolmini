@@ -606,7 +606,7 @@ out.lsof = {
 	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
-// /nginx 만들기 (공용 ProxyForm) 와 /apache·/traefik·/caddy: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
+// /nginx 만들기 (공용 ProxyForm) 와 /apache·/traefik·/caddy·/haproxy: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
 step = "proxyform";
 await page.goto(`${base}/nginx/`);
 await settle();
@@ -646,6 +646,18 @@ await page.locator("#px-health").fill("/healthz");
 await page.getByLabel("구성").selectOption("spa");
 await settle();
 out.caddy.multi = await cdOut();
+// /haproxy: 기본값 haproxy.cfg, Docker 배치·초당 제한·SPA 로 바꾸면 따라 바뀜
+await page.goto(`${base}/haproxy/`);
+await settle();
+const hpOut = async () => ({ conf: await page.locator("#hp-conf").innerText(), head: await page.locator("#out-h").innerText(), checks: await page.locator(".hp-check").allInnerTexts() });
+out.haproxy = { def: await hpOut() };
+await page.selectOption("#hp-layout", "docker");
+await page.getByLabel("초당 요청 제한").fill("10");
+await page.getByLabel("구성").selectOption("spa");
+await settle();
+await page.locator("#tr-front").fill("web:80");
+await settle();
+out.haproxy.docker = await hpOut();
 // /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
 step = "nginxerr";
 await page.goto(`${base}/nginx/?tab=errlog`);

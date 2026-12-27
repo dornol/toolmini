@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzUzNDk5LCJleHAiOjE3OTgzNTcwOTl9.Kjid1uBxEXMcS10DqhdzMPE1vHF_6WbCEqRvCONJeNWxhAm42WQxYtmhacaOggCOrME59SkIrP0BQTiFys2iCw",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzU1ODIzLCJleHAiOjE3OTgzNTk0MjN9.HMEwgNa45wZRGP68RKsLgZvYlpPp6Yso8ylSszEkcppxb97B4yzGHwuNyLoQDg--duyNxz-2kOPqPKFr9IYXCw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzUzNTAyLCJleHAiOjE3OTgzNTcxMDJ9.yqiNs3t9H5m7yClP1cFUAHzJ2aYqScY5h7drA8p3qsffLlD5EBKhzYINjxhW_LaiiM0IhXbi5TK1-F1P7RhaCA"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzU1ODI2LCJleHAiOjE3OTgzNTk0MjZ9.k-lWb8bddSfqWvGb363h1wpZJ6ovWpXbopB0r1YZpIVk-2zqNawo8pJYl23qz5LMfl04VORaRXP0Wfife77cDw"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAFyeNABcnj\nQAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKDidmXf4nZl\n3wAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -631,6 +631,26 @@
     "weighted_round_robin 은 Caddy 2.7 이상입니다. 버전 확인: caddy version",
     "헬스체크 /healthz 가 2xx 가 아니면 그 서버로 보내지 않습니다. 모두 떨어지면 503 이 나니 Actuator 를 열었는지 확인하세요.",
     "백엔드가 여럿이면 세션(HttpSession)이 서버마다 따로입니다. Spring Session(Redis)을 쓰거나 「같은 사용자는 같은 서버」를 고르세요."
+   ]
+  }
+ },
+ "haproxy": {
+  "def": {
+   "conf": "# HAProxy 설정: app\n# 넣을 곳: /etc/haproxy/haproxy.cfg (파일 전체) · 확인: haproxy -c -f /etc/haproxy/haproxy.cfg && systemctl reload haproxy\n\nglobal\n    log /dev/log local0\n    chroot /var/lib/haproxy\n    stats socket /run/haproxy/admin.sock mode 660 level admin\n    user haproxy\n    group haproxy\n    daemon\n    # TLS 1.2 이상만\n    ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets\n\ndefaults\n    mode http\n    log global\n    option httplog\n    option dontlognull\n    timeout connect 5s\n    timeout client 30s\n    # 요청 머리를 다 받기까지 (느리게 보내는 공격 막기)\n    timeout http-request 10s\n    # 이 시간 안에 응답이 오지 않으면 504\n    timeout server 60s\n    # WebSocket 처럼 업그레이드된 연결은 이 시간 동안 조용해도 끊지 않음\n    timeout tunnel 1h\n\nfrontend web\n    bind :80\n    # /etc/haproxy/certs/ 의 PEM(인증서 체인 + 개인키 한 파일)을 모두 읽어 SNI 로 고른다\n    bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1\n\n    # X-Forwarded-For 는 option forwardfor 가 붙이고, 밖에서 온 것은 지운다\n    option forwardfor\n    http-request del-header X-Forwarded-For\n    http-request set-header X-Forwarded-Proto https if { ssl_fc }\n    http-request set-header X-Forwarded-Proto http if !{ ssl_fc }\n    http-request set-header X-Forwarded-Host %[req.hdr(host)]\n    http-request set-header X-Forwarded-Port %[dst_port]\n    http-request set-header X-Real-IP %[src]\n\n    # Let's Encrypt 인증: certbot --standalone --http-01-port 8888 이 받는다\n    acl acme path_beg /.well-known/acme-challenge/\n    http-request redirect scheme https code 301 if !{ ssl_fc } !acme\n\n    # 업로드 최대 20MB (Content-Length 로 판단). Spring 의 spring.servlet.multipart.max-request-size 와 맞출 것\n    http-request deny deny_status 413 if { req.hdr_val(content-length) gt 20971520 }\n\n    http-response set-header X-Content-Type-Options nosniff\n    http-response set-header X-Frame-Options SAMEORIGIN\n    http-response set-header Referrer-Policy strict-origin-when-cross-origin\n    http-response del-header Server\n    http-response del-header X-Powered-By\n\n    compression algo gzip\n    compression type text/plain text/css text/html application/json application/javascript text/xml application/xml image/svg+xml\n\n    use_backend acme_challenge if acme\n    default_backend app_backend\n\nbackend app_backend\n    server s1 127.0.0.1:8080\n\nbackend acme_challenge\n    # certbot certonly --standalone --http-01-port 8888 (갱신 때만 뜬다)\n    server certbot 127.0.0.1:8888\n",
+   "head": "/etc/haproxy/haproxy.cfg",
+   "checks": [
+    "인증서 발급: certbot certonly --standalone --http-01-port 8888 -d example.com -d www.example.com --deploy-hook 'cat $RENEWED_LINEAGE/fullchain.pem $RENEWED_LINEAGE/privkey.pem > /etc/haproxy/certs/example.com.pem && systemctl reload haproxy' (처음엔 certs 폴더가 비어 HAProxy 가 뜨지 않으니 bind :443 줄을 빼고 띄워 발급한 뒤 넣으세요)",
+    "업로드는 Content-Length 가 20MB 를 넘으면 413 입니다. 길이를 미리 알리지 않는 chunked 업로드는 지나가므로 Spring 의 max-request-size 도 맞추세요."
+   ]
+  },
+  "docker": {
+   "conf": "# HAProxy 설정: app\n# 넣을 곳: /usr/local/etc/haproxy/haproxy.cfg (파일 전체) · 확인: haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg && docker kill -s HUP <컨테이너>\n\nglobal\n    # 컨테이너는 로그를 표준 출력으로 (docker logs)\n    log stdout format raw local0\n    # TLS 1.2 이상만\n    ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets\n\ndefaults\n    mode http\n    log global\n    option httplog\n    option dontlognull\n    timeout connect 5s\n    timeout client 30s\n    # 요청 머리를 다 받기까지 (느리게 보내는 공격 막기)\n    timeout http-request 10s\n    # 이 시간 안에 응답이 오지 않으면 504\n    timeout server 60s\n    # WebSocket 처럼 업그레이드된 연결은 이 시간 동안 조용해도 끊지 않음\n    timeout tunnel 1h\n\nfrontend web\n    bind :80\n    # /usr/local/etc/haproxy/certs/ 의 PEM(인증서 체인 + 개인키 한 파일)을 모두 읽어 SNI 로 고른다\n    bind :443 ssl crt /usr/local/etc/haproxy/certs/ alpn h2,http/1.1\n\n    # X-Forwarded-For 는 option forwardfor 가 붙이고, 밖에서 온 것은 지운다\n    option forwardfor\n    http-request del-header X-Forwarded-For\n    http-request set-header X-Forwarded-Proto https if { ssl_fc }\n    http-request set-header X-Forwarded-Proto http if !{ ssl_fc }\n    http-request set-header X-Forwarded-Host %[req.hdr(host)]\n    http-request set-header X-Forwarded-Port %[dst_port]\n    http-request set-header X-Real-IP %[src]\n\n    # Let's Encrypt 인증: certbot --standalone --http-01-port 8888 이 받는다\n    acl acme path_beg /.well-known/acme-challenge/\n    http-request redirect scheme https code 301 if !{ ssl_fc } !acme\n\n    # IP 마다 초당 10건을 넘으면 429 (10초 동안 본 IP 만 기억)\n    stick-table type ip size 100k expire 10s store http_req_rate(1s)\n    http-request track-sc0 src\n    http-request deny deny_status 429 if { sc_http_req_rate(0) gt 10 }\n\n    # 업로드 최대 20MB (Content-Length 로 판단). Spring 의 spring.servlet.multipart.max-request-size 와 맞출 것\n    http-request deny deny_status 413 if { req.hdr_val(content-length) gt 20971520 }\n\n    http-response set-header X-Content-Type-Options nosniff\n    http-response set-header X-Frame-Options SAMEORIGIN\n    http-response set-header Referrer-Policy strict-origin-when-cross-origin\n    http-response del-header Server\n    http-response del-header X-Powered-By\n\n    compression algo gzip\n    compression type text/plain text/css text/html application/json application/javascript text/xml application/xml image/svg+xml\n\n    use_backend acme_challenge if acme\n    acl api path_beg /api/\n    use_backend app_backend if api\n    # 나머지(프론트엔드 빌드 결과)는 프론트엔드 웹 서버로\n    default_backend app_front\n\nbackend app_backend\n    server s1 127.0.0.1:8080\n\nbackend app_front\n    server front1 web:80\n\nbackend acme_challenge\n    # certbot certonly --standalone --http-01-port 8888 (갱신 때만 뜬다)\n    server certbot 127.0.0.1:8888\n",
+   "head": "/usr/local/etc/haproxy/haproxy.cfg",
+   "checks": [
+    "인증서 발급: certbot certonly --standalone --http-01-port 8888 -d example.com -d www.example.com --deploy-hook 'cat $RENEWED_LINEAGE/fullchain.pem $RENEWED_LINEAGE/privkey.pem > /usr/local/etc/haproxy/certs/example.com.pem && docker kill -s HUP <컨테이너>' (처음엔 certs 폴더가 비어 HAProxy 가 뜨지 않으니 bind :443 줄을 빼고 띄워 발급한 뒤 넣으세요)",
+    "업로드는 Content-Length 가 20MB 를 넘으면 413 입니다. 길이를 미리 알리지 않는 chunked 업로드는 지나가므로 Spring 의 max-request-size 도 맞추세요.",
+    "HAProxy 는 파일을 직접 주지 못해 프론트엔드 빌드 결과는 web:80 의 웹 서버(nginx·Caddy 등)가 줍니다. 해시 파일 캐시·index.html 로 돌리기는 그쪽에서.",
+    "Docker 안에서 127.0.0.1 은 HAProxy 컨테이너 자신입니다. 같은 compose 의 서비스 이름(app:8080)이나 host.docker.internal 을 쓰세요."
    ]
   }
  },

@@ -25,6 +25,7 @@ import * as NG from '../../src/lib/nginx.ts';
 import * as AP from '../../src/lib/apache.ts';
 import * as TR from '../../src/lib/traefik.ts';
 import * as CD from '../../src/lib/caddy.ts';
+import * as HP from '../../src/lib/haproxy.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -239,6 +240,13 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.deepEqual(o.caddy[k].checks, CD.checks(opt).map((c) => c.text), `${b} caddy ${k}`);
 		}
 		assert.match(o.caddy.multi.conf, /^\t\t\tlb_policy weighted_round_robin 2 1$/m, b);
+		// /haproxy 화면의 haproxy.cfg·제목(배치별 위치)·주의점은 haproxy.ts 와 같다
+		for (const [k, opt, head] of [['def', HP.DEFAULTS, '/etc/haproxy/haproxy.cfg'], ['docker', { ...HP.DEFAULTS, layout: 'docker', rateLimit: 10, mode: 'spa', frontUrl: 'web:80' }, '/usr/local/etc/haproxy/haproxy.cfg']]) {
+			assert.equal(o.haproxy[k].conf.trim(), HP.build(opt).trim(), `${b} haproxy ${k}`);
+			assert.equal(o.haproxy[k].head, head, `${b} haproxy ${k}`);
+			assert.deepEqual(o.haproxy[k].checks, HP.checks(opt).map((c) => c.text), `${b} haproxy ${k}`);
+		}
+		assert.match(o.haproxy.docker.conf, /^backend app_front\n {4}server front1 web:80$/m, b);
 		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
 		{
 			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));

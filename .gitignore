@@ -29,6 +29,7 @@ tests/.nginx-work/
 tests/.apache-work/
 tests/.traefik-work/
 tests/.caddy-work/
+tests/.haproxy-work/
 tests/.pdf-work/
 tests/fixtures/spring/app/build/
 tests/fixtures/spring/app/.gradle/

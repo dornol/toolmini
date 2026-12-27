@@ -19,7 +19,7 @@
 
 <h1 class="page-title">Caddy 설정 만들기</h1>
 <p class="page-lead">
-	Spring Boot 앞에 둘 Caddy 2 리버스 프록시 설정(Caddyfile)을 만듭니다. 도메인만 적으면 Caddy 가 인증서를 받고 갱신하며 HTTP→HTTPS 이동도 스스로 하고, X-Forwarded 헤더와 WebSocket 도 따로 설정 없이 넘깁니다. 여기에 HTTP/2·보안 헤더·HSTS·업로드 크기(413)·응답 대기(504)·zstd·gzip 압축, 여러 백엔드(가중치·연결 적은 쪽·같은 사용자는 같은 서버·예비 서버)와 헬스체크, SPA(Vue·React) + API·정적 경로 구성과 Spring 쪽 설정까지. 만든 설정은 Caddy 2.11·2.8 에서 validate·caddy fmt 와 실제 요청으로, 인증서 발급은 ACME 시험 서버(Pebble)로 확인한 형태입니다. 다른 프록시는 <a class="link" href={resolve('/nginx')}>nginx</a>·<a class="link" href={resolve('/apache')}>Apache</a>·<a class="link" href={resolve('/traefik')}>Traefik</a>.
+	Spring Boot 앞에 둘 Caddy 2 리버스 프록시 설정(Caddyfile)을 만듭니다. 도메인만 적으면 Caddy 가 인증서를 받고 갱신하며 HTTP→HTTPS 이동도 스스로 하고, X-Forwarded 헤더와 WebSocket 도 따로 설정 없이 넘깁니다. 여기에 HTTP/2·보안 헤더·HSTS·업로드 크기(413)·응답 대기(504)·zstd·gzip 압축, 여러 백엔드(가중치·연결 적은 쪽·같은 사용자는 같은 서버·예비 서버)와 헬스체크, SPA(Vue·React) + API·정적 경로 구성과 Spring 쪽 설정까지. 만든 설정은 Caddy 2.11·2.8 에서 validate·caddy fmt 와 실제 요청으로, 인증서 발급은 ACME 시험 서버(Pebble)로 확인한 형태입니다. 다른 프록시는 <a class="link" href={resolve('/nginx')}>nginx</a>·<a class="link" href={resolve('/apache')}>Apache</a>·<a class="link" href={resolve('/traefik')}>Traefik</a>·<a class="link" href={resolve('/haproxy')}>HAProxy</a>.
 </p>
 
 <div class="grid gap-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">

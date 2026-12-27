@@ -13,13 +13,13 @@
    },
    "weight": {
     "kb": {
-     "js": 488,
+     "js": 489,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 316,
-     "@lucide/svelte": 63,
+     "@lucide/svelte": 64,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -27,8 +27,8 @@
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 84,
-    "focusable": 84,
+    "reached": 85,
+    "focusable": 85,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -45,7 +45,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "eb44e48cba308318"
+     "hash": "15ce399293ba9afe"
     }
    ]
   },
@@ -61,14 +61,14 @@
    },
    "weight": {
     "kb": {
-     "js": 308,
+     "js": 310,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 139,
-     "svelte": 61,
+     "src": 140,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -125,14 +125,14 @@
    },
    "weight": {
     "kb": {
-     "js": 336,
+     "js": 338,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 104,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@noble/ciphers": 41,
      "@sveltejs/kit": 35,
      "@noble/hashes": 23
@@ -179,22 +179,22 @@
    },
    "weight": {
     "kb": {
-     "js": 284,
+     "js": 298,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 114,
+     "src": 127,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 25,
-    "focusable": 25,
+    "reached": 26,
+    "focusable": 26,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -211,7 +211,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "d91015401b904dc7"
+     "hash": "afd0ea1964fb7cfb"
     }
    ]
   },
@@ -227,14 +227,14 @@
    },
    "weight": {
     "kb": {
-     "js": 381,
+     "js": 382,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 211,
-     "svelte": 61,
+     "src": 212,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -283,14 +283,14 @@
    },
    "weight": {
     "kb": {
-     "js": 280,
+     "js": 282,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 111,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -347,14 +347,14 @@
    },
    "weight": {
     "kb": {
-     "js": 273,
+     "js": 275,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 104,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -419,13 +419,13 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 378,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 175,
-     "@lucide/svelte": 78,
+     "src": 176,
+     "@lucide/svelte": 79,
      "svelte": 62,
      "@sveltejs/kit": 35
     }
@@ -467,15 +467,15 @@
    },
    "weight": {
     "kb": {
-     "js": 723,
+     "js": 725,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 459,
+     "src": 460,
      "yaml": 94,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -520,14 +520,14 @@
    },
    "weight": {
     "kb": {
-     "js": 291,
+     "js": 292,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 122,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -620,14 +620,14 @@
    },
    "weight": {
     "kb": {
-     "js": 283,
+     "js": 284,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 113,
-     "svelte": 61,
+     "src": 114,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -676,14 +676,14 @@
    },
    "weight": {
     "kb": {
-     "js": 275,
+     "js": 277,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 106,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -740,22 +740,22 @@
    },
    "weight": {
     "kb": {
-     "js": 295,
+     "js": 308,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 125,
+     "src": 138,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 24,
-    "focusable": 24,
+    "reached": 25,
+    "focusable": 25,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -772,7 +772,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "d770dcae4de7aef5"
+     "hash": "a142190294772c82"
     }
    ]
   },
@@ -788,12 +788,12 @@
    },
    "weight": {
     "kb": {
-     "js": 329,
+     "js": 331,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 159,
+     "src": 160,
      "svelte": 62,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -848,12 +848,12 @@
    },
    "weight": {
     "kb": {
-     "js": 268,
+     "js": 269,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 97,
+     "src": 98,
      "@lucide/svelte": 62,
      "svelte": 61,
      "@sveltejs/kit": 35
@@ -908,14 +908,14 @@
    },
    "weight": {
     "kb": {
-     "js": 275,
+     "js": 277,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 106,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -968,14 +968,14 @@
    },
    "weight": {
     "kb": {
-     "js": 291,
+     "js": 293,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 122,
-     "svelte": 61,
+     "src": 123,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1020,13 +1020,13 @@
    },
    "weight": {
     "kb": {
-     "js": 514,
+     "js": 516,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 225,
-     "@lucide/svelte": 64,
+     "src": 226,
+     "@lucide/svelte": 65,
      "svelte": 61,
      "@noble/curves": 58,
      "@sveltejs/kit": 35,
@@ -1111,14 +1111,14 @@
    },
    "weight": {
     "kb": {
-     "js": 282,
+     "js": 283,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 112,
-     "svelte": 61,
+     "src": 113,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1161,14 +1161,14 @@
    },
    "weight": {
     "kb": {
-     "js": 284,
+     "js": 286,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 115,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1225,14 +1225,14 @@
    },
    "weight": {
     "kb": {
-     "js": 283,
+     "js": 285,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 89,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "diff": 25
     }
@@ -1278,14 +1278,14 @@
    },
    "weight": {
     "kb": {
-     "js": 350,
+     "js": 351,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 180,
-     "svelte": 61,
+     "src": 181,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1400,14 +1400,14 @@
    },
    "weight": {
     "kb": {
-     "js": 267,
+     "js": 268,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 97,
-     "svelte": 61,
+     "src": 98,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1448,15 +1448,15 @@
    },
    "weight": {
     "kb": {
-     "js": 567,
+     "js": 569,
      "css": 193,
      "wasm": 0
     },
     "packages": {
      "src": 304,
      "yaml": 94,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1529,14 +1529,14 @@
    },
    "weight": {
     "kb": {
-     "js": 541,
+     "js": 543,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 372,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1589,14 +1589,14 @@
    },
    "weight": {
     "kb": {
-     "js": 302,
+     "js": 304,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 133,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1645,14 +1645,14 @@
    },
    "weight": {
     "kb": {
-     "js": 282,
+     "js": 283,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 112,
-     "svelte": 61,
+     "src": 113,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1713,13 +1713,13 @@
    },
    "weight": {
     "kb": {
-     "js": 310,
+     "js": 312,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 138,
-     "@lucide/svelte": 63,
+     "src": 139,
+     "@lucide/svelte": 64,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -1765,14 +1765,14 @@
    },
    "weight": {
     "kb": {
-     "js": 311,
+     "js": 313,
      "css": 192,
      "wasm": 0
     },
     "packages": {
      "src": 142,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1813,6 +1813,54 @@
     }
    ]
   },
+  "/haproxy": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 3,
+    "clicked": 2
+   },
+   "weight": {
+    "kb": {
+     "js": 298,
+     "css": 190,
+     "wasm": 0
+    },
+    "packages": {
+     "src": 127,
+     "@lucide/svelte": 62,
+     "svelte": 61,
+     "@sveltejs/kit": 35
+    }
+   },
+   "axe-after": [],
+   "axe-light": [],
+   "keyboard": {
+    "reached": 25,
+    "focusable": 25,
+    "missed": [],
+    "trap": null,
+    "noRing": []
+   },
+   "axe-dark": [],
+   "mobile": {
+    "over": 0,
+    "culprits": []
+   },
+   "mobile-after": {
+    "over": 0,
+    "culprits": []
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "a415118769ecf068"
+    }
+   ]
+  },
   "/hash": {
    "smoke": {
     "errors": [],
@@ -1825,15 +1873,15 @@
    },
    "weight": {
     "kb": {
-     "js": 401,
+     "js": 402,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "hash-wasm": 143,
-     "src": 88,
-     "svelte": 61,
+     "src": 89,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1878,14 +1926,14 @@
    },
    "weight": {
     "kb": {
-     "js": 278,
+     "js": 280,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 109,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -1938,14 +1986,14 @@
    },
    "weight": {
     "kb": {
-     "js": 295,
+     "js": 296,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 125,
-     "svelte": 61,
+     "src": 126,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2002,14 +2050,14 @@
    },
    "weight": {
     "kb": {
-     "js": 329,
+     "js": 331,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 160,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2070,14 +2118,14 @@
    },
    "weight": {
     "kb": {
-     "js": 288,
+     "js": 289,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 118,
-     "svelte": 61,
+     "src": 119,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2118,13 +2166,13 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 378,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 175,
-     "@lucide/svelte": 78,
+     "src": 176,
+     "@lucide/svelte": 79,
      "svelte": 62,
      "@sveltejs/kit": 35
     }
@@ -2166,13 +2214,13 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 378,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 175,
-     "@lucide/svelte": 78,
+     "src": 176,
+     "@lucide/svelte": 79,
      "svelte": 62,
      "@sveltejs/kit": 35
     }
@@ -2214,13 +2262,13 @@
    },
    "weight": {
     "kb": {
-     "js": 372,
+     "js": 373,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 187,
-     "@lucide/svelte": 62,
+     "src": 188,
+     "@lucide/svelte": 63,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -2278,14 +2326,14 @@
    },
    "weight": {
     "kb": {
-     "js": 272,
+     "js": 273,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 102,
-     "svelte": 61,
+     "src": 103,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2350,14 +2398,14 @@
    },
    "weight": {
     "kb": {
-     "js": 298,
+     "js": 299,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 128,
-     "svelte": 61,
+     "src": 129,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2402,12 +2450,12 @@
    },
    "weight": {
     "kb": {
-     "js": 476,
+     "js": 478,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 148,
+     "src": 149,
      "@lucide/svelte": 62,
      "svelte": 61,
      "@noble/curves": 58,
@@ -2454,14 +2502,14 @@
    },
    "weight": {
     "kb": {
-     "js": 363,
+     "js": 365,
      "css": 190,
      "wasm": 907
     },
     "packages": {
      "src": 144,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "jq-wasm": 50,
      "@sveltejs/kit": 35
     }
@@ -2519,14 +2567,14 @@
    },
    "weight": {
     "kb": {
-     "js": 313,
+     "js": 314,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 144,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2587,14 +2635,14 @@
    },
    "weight": {
     "kb": {
-     "js": 311,
+     "js": 312,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 141,
-     "svelte": 61,
+     "src": 142,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2647,14 +2695,14 @@
    },
    "weight": {
     "kb": {
-     "js": 361,
+     "js": 362,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 117,
-     "svelte": 61,
+     "src": 118,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@noble/curves": 51,
      "@sveltejs/kit": 35,
      "@noble/hashes": 24
@@ -2705,14 +2753,14 @@
    },
    "weight": {
     "kb": {
-     "js": 291,
+     "js": 292,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 121,
-     "svelte": 61,
+     "src": 122,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2825,14 +2873,14 @@
    },
    "weight": {
     "kb": {
-     "js": 347,
+     "js": 348,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 177,
-     "svelte": 61,
+     "src": 178,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -2877,15 +2925,15 @@
    },
    "weight": {
     "kb": {
-     "js": 356,
+     "js": 358,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 91,
+     "src": 92,
      "@noble/post-quantum": 72,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "@noble/hashes": 24
     }
@@ -2931,13 +2979,13 @@
    },
    "weight": {
     "kb": {
-     "js": 493,
+     "js": 495,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 164,
-     "@lucide/svelte": 62,
+     "@lucide/svelte": 63,
      "svelte": 62,
      "@noble/curves": 58,
      "@noble/hashes": 41,
@@ -2991,12 +3039,12 @@
    },
    "weight": {
     "kb": {
-     "js": 262,
+     "js": 264,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 89,
+     "src": 90,
      "@lucide/svelte": 65,
      "svelte": 61,
      "@sveltejs/kit": 35
@@ -3039,14 +3087,14 @@
    },
    "weight": {
     "kb": {
-     "js": 272,
+     "js": 274,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 103,
-     "svelte": 61,
+     "src": 104,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3095,14 +3143,14 @@
    },
    "weight": {
     "kb": {
-     "js": 267,
+     "js": 269,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 98,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3147,7 +3195,7 @@
    },
    "weight": {
     "kb": {
-     "js": 2723,
+     "js": 2725,
      "css": 190,
      "wasm": 0
     },
@@ -3155,9 +3203,9 @@
      "elkjs": 1365,
      "mermaid": 683,
      "highlight.js": 195,
-     "src": 113,
-     "svelte": 61,
+     "src": 114,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "dompurify": 31,
      "marked": 31,
@@ -3206,14 +3254,14 @@
    },
    "weight": {
     "kb": {
-     "js": 285,
+     "js": 286,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 115,
-     "svelte": 61,
+     "src": 116,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3262,14 +3310,14 @@
    },
    "weight": {
     "kb": {
-     "js": 256,
+     "js": 257,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 86,
-     "svelte": 61,
+     "src": 87,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3326,22 +3374,22 @@
    },
    "weight": {
     "kb": {
-     "js": 332,
+     "js": 345,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 162,
+     "src": 175,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 30,
-    "focusable": 30,
+    "reached": 31,
+    "focusable": 31,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -3358,19 +3406,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82fa79dfe538e133"
+     "hash": "09d9bae8022daa3e"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "5fd839ae42011834"
+     "hash": "8a9c1b88ebc2d861"
     },
     {
      "step": "오류 로그 (error.log) · 예시",
-     "hash": "bfeb8146e68f1ff5"
+     "hash": "d57b89d9f2f5273d"
     },
     {
      "step": "설정 읽기",
-     "hash": "f8f4cd8697c1f78b"
+     "hash": "f4c5b044cd9bf33a"
     }
    ]
   },
@@ -3386,14 +3434,14 @@
    },
    "weight": {
     "kb": {
-     "js": 381,
+     "js": 382,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 137,
-     "svelte": 61,
+     "src": 138,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@noble/curves": 51,
      "@sveltejs/kit": 35,
      "@noble/hashes": 24
@@ -3440,14 +3488,14 @@
    },
    "weight": {
     "kb": {
-     "js": 273,
+     "js": 274,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 89,
-     "svelte": 61,
+     "src": 90,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3488,15 +3536,15 @@
    },
    "weight": {
     "kb": {
-     "js": 422,
+     "js": 423,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 158,
      "yaml": 94,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3541,14 +3589,14 @@
    },
    "weight": {
     "kb": {
-     "js": 281,
+     "js": 283,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 88,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "qrcode": 22
     }
@@ -3594,14 +3642,14 @@
    },
    "weight": {
     "kb": {
-     "js": 249,
+     "js": 251,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 80,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3642,13 +3690,13 @@
    },
    "weight": {
     "kb": {
-     "js": 429,
+     "js": 430,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "hash-wasm": 143,
-     "src": 94,
+     "src": 95,
      "svelte": 62,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35,
@@ -3704,13 +3752,13 @@
    },
    "weight": {
     "kb": {
-     "js": 821,
+     "js": 822,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "@cantoo/pdf-lib": 422,
-     "src": 88,
+     "src": 89,
      "@lucide/svelte": 62,
      "svelte": 61,
      "culori": 54,
@@ -3756,15 +3804,15 @@
    },
    "weight": {
     "kb": {
-     "js": 356,
+     "js": 358,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 91,
+     "src": 92,
      "@noble/post-quantum": 72,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "@noble/hashes": 24
     }
@@ -3806,14 +3854,14 @@
    },
    "weight": {
     "kb": {
-     "js": 260,
+     "js": 261,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 90,
-     "svelte": 61,
+     "src": 91,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3866,14 +3914,14 @@
    },
    "weight": {
     "kb": {
-     "js": 301,
+     "js": 302,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 108,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35,
      "qrcode": 22
     }
@@ -3919,14 +3967,14 @@
    },
    "weight": {
     "kb": {
-     "js": 273,
+     "js": 274,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 104,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -3987,7 +4035,7 @@
    },
    "weight": {
     "kb": {
-     "js": 449,
+     "js": 451,
      "css": 190,
      "wasm": 0
     },
@@ -4060,12 +4108,12 @@
    },
    "weight": {
     "kb": {
-     "js": 412,
+     "js": 414,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 242,
+     "src": 243,
      "svelte": 62,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35
@@ -4172,15 +4220,15 @@
    },
    "weight": {
     "kb": {
-     "js": 469,
+     "js": 471,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 206,
      "yaml": 94,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -4229,12 +4277,12 @@
    },
    "weight": {
     "kb": {
-     "js": 370,
+     "js": 371,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 198,
+     "src": 199,
      "@lucide/svelte": 63,
      "svelte": 61,
      "@sveltejs/kit": 35
@@ -4313,15 +4361,15 @@
    },
    "weight": {
     "kb": {
-     "js": 520,
+     "js": 521,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "sql-formatter": 251,
      "src": 90,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -4370,13 +4418,13 @@
    },
    "weight": {
     "kb": {
-     "js": 567,
+     "js": 568,
      "css": 191,
      "wasm": 0
     },
     "packages": {
      "src": 344,
-     "@lucide/svelte": 64,
+     "@lucide/svelte": 65,
      "svelte": 61,
      "@sveltejs/kit": 35,
      "@noble/curves": 28,
@@ -4556,14 +4604,14 @@
    },
    "weight": {
     "kb": {
-     "js": 329,
+     "js": 330,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 159,
+     "src": 160,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -4620,14 +4668,14 @@
    },
    "weight": {
     "kb": {
-     "js": 310,
+     "js": 311,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 140,
-     "svelte": 61,
+     "src": 141,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -4684,14 +4732,14 @@
    },
    "weight": {
     "kb": {
-     "js": 257,
+     "js": 259,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 88,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -4796,13 +4844,13 @@
    },
    "weight": {
     "kb": {
-     "js": 444,
+     "js": 445,
      "css": 191,
      "wasm": 0
     },
     "packages": {
      "src": 155,
-     "@lucide/svelte": 64,
+     "@lucide/svelte": 65,
      "svelte": 61,
      "@noble/curves": 58,
      "@sveltejs/kit": 35,
@@ -4875,22 +4923,22 @@
    },
    "weight": {
     "kb": {
-     "js": 299,
+     "js": 312,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 129,
+     "src": 142,
+     "@lucide/svelte": 62,
      "svelte": 61,
-     "@lucide/svelte": 61,
      "@sveltejs/kit": 35
     }
    },
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 32,
-    "focusable": 32,
+    "reached": 33,
+    "focusable": 33,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -4907,7 +4955,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "aa999e55756eca64"
+     "hash": "877149bfa7a435f3"
     }
    ]
   },
@@ -4930,13 +4978,13 @@
    },
    "weight": {
     "kb": {
-     "js": 261,
+     "js": 262,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 88,
-     "@lucide/svelte": 64,
+     "src": 89,
+     "@lucide/svelte": 65,
      "svelte": 61,
      "@sveltejs/kit": 35
     }
@@ -4978,14 +5026,14 @@
    },
    "weight": {
     "kb": {
-     "js": 267,
+     "js": 268,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 97,
-     "svelte": 61,
+     "src": 98,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5034,14 +5082,14 @@
    },
    "weight": {
     "kb": {
-     "js": 264,
+     "js": 265,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 94,
-     "svelte": 61,
+     "src": 95,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5094,14 +5142,14 @@
    },
    "weight": {
     "kb": {
-     "js": 264,
+     "js": 265,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 94,
-     "svelte": 61,
+     "src": 95,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5149,14 +5197,14 @@
    },
    "weight": {
     "kb": {
-     "js": 357,
+     "js": 359,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 188,
-     "svelte": 61,
+     "src": 189,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5205,14 +5253,14 @@
    },
    "weight": {
     "kb": {
-     "js": 334,
+     "js": 336,
      "css": 190,
      "wasm": 0
     },
     "packages": {
      "src": 165,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5281,14 +5329,14 @@
    },
    "weight": {
     "kb": {
-     "js": 411,
+     "js": 413,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 126,
-     "svelte": 61,
+     "src": 127,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@noble/curves": 58,
      "@sveltejs/kit": 35,
      "@noble/hashes": 30,
@@ -5344,14 +5392,14 @@
    },
    "weight": {
     "kb": {
-     "js": 272,
+     "js": 273,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 102,
-     "svelte": 61,
+     "src": 103,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },
@@ -5408,15 +5456,15 @@
    },
    "weight": {
     "kb": {
-     "js": 377,
+     "js": 379,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 113,
+     "src": 114,
      "yaml": 94,
-     "svelte": 61,
      "@lucide/svelte": 61,
+     "svelte": 61,
      "@sveltejs/kit": 35
     }
    },

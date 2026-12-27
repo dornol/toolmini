@@ -26,7 +26,7 @@
 
 <h1 class="page-title">Traefik 설정 만들기</h1>
 <p class="page-lead">
-	Spring Boot 앞에 둘 Traefik v3 리버스 프록시 설정을 만듭니다. compose.yml(Docker 라벨 방식은 앱 컨테이너의 labels)·정적 설정 traefik.yml·동적 설정 dynamic/*.yml 세 파일로, HTTPS(Let's Encrypt 는 Traefik 이 직접 발급·갱신)·HTTP→HTTPS 이동·HTTP/2·보안 헤더·HSTS·업로드 크기(413)·IP 마다 초당 요청 제한(429)·응답 대기(504)·압축, 여러 백엔드(weight·p2c·backup 은 failover·같은 사용자는 같은 서버), SPA(프론트엔드 컨테이너) + API 구성과 Spring 쪽 설정까지. X-Forwarded 헤더와 WebSocket 은 Traefik 이 알아서 합니다. 만든 설정은 Traefik 3.8·3.6·3.0 에서 라우터가 모두 켜지는지와 실제 요청으로, Let's Encrypt 는 ACME 시험 서버(Pebble)로 확인한 형태입니다. 다른 프록시는 <a class="link" href={resolve('/nginx')}>nginx</a>·<a class="link" href={resolve('/apache')}>Apache</a>·<a class="link" href={resolve('/caddy')}>Caddy</a>.
+	Spring Boot 앞에 둘 Traefik v3 리버스 프록시 설정을 만듭니다. compose.yml(Docker 라벨 방식은 앱 컨테이너의 labels)·정적 설정 traefik.yml·동적 설정 dynamic/*.yml 세 파일로, HTTPS(Let's Encrypt 는 Traefik 이 직접 발급·갱신)·HTTP→HTTPS 이동·HTTP/2·보안 헤더·HSTS·업로드 크기(413)·IP 마다 초당 요청 제한(429)·응답 대기(504)·압축, 여러 백엔드(weight·p2c·backup 은 failover·같은 사용자는 같은 서버), SPA(프론트엔드 컨테이너) + API 구성과 Spring 쪽 설정까지. X-Forwarded 헤더와 WebSocket 은 Traefik 이 알아서 합니다. 만든 설정은 Traefik 3.8·3.6·3.0 에서 라우터가 모두 켜지는지와 실제 요청으로, Let's Encrypt 는 ACME 시험 서버(Pebble)로 확인한 형태입니다. 다른 프록시는 <a class="link" href={resolve('/nginx')}>nginx</a>·<a class="link" href={resolve('/apache')}>Apache</a>·<a class="link" href={resolve('/caddy')}>Caddy</a>·<a class="link" href={resolve('/haproxy')}>HAProxy</a>.
 </p>
 
 <div class="grid gap-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">

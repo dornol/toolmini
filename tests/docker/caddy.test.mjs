@@ -104,7 +104,7 @@ t('실제 요청: https 이동(308)·HTTP/2·X-Forwarded·보안 헤더·Server 
 	const head = curl('-k', '-D', '-', '-o', '/dev/null', 'https://test.example.com/');
 	for (const h of [/strict-transport-security: max-age=31536000; includeSubDomains/i, /x-content-type-options: nosniff/i, /x-frame-options: SAMEORIGIN/i, /referrer-policy: strict-origin-when-cross-origin/i]) assert.match(head, h);
 	assert.doesNotMatch(head, /^server:/im, head);
-	const up = sh(['run', '--rm', '--network', NET, 'curlimages/curl', 'sh', '-c', 'head -c 1000000 /dev/zero > /tmp/a; head -c 3000000 /dev/zero > /tmp/b; curl -sk -o /dev/null -w "%{http_code} " --data-binary @/tmp/a https://test.example.com/up; curl -sk -o /dev/null -w "%{http_code} " --data-binary @/tmp/b https://test.example.com/up; curl -sk -o /dev/null -w "%{http_code}" -H "Transfer-Encoding: chunked" --data-binary @/tmp/b https://test.example.com/up']);
+	const up = sh(['run', '--rm', '--network', NET, 'curlimages/curl', 'sh', '-c', 'head -c 1000000 /dev/zero > /tmp/a; head -c 3000000 /dev/zero > /tmp/b; curl -sk -o /dev/null -w "%{http_code} " --data-binary @/tmp/a https://test.example.com/up; curl -sk -o /dev/null -w "%{http_code} " --data-binary @/tmp/b https://test.example.com/up; curl -sk --http1.1 -o /dev/null -w "%{http_code}" -H "Transfer-Encoding: chunked" --data-binary @/tmp/b https://test.example.com/up']);
 	assert.equal(up, '200 413 413', '길이를 알려 주든 chunked 든 413');
 	assert.equal(curl('-k', ...ws, 'https://test.example.com/ws/chat'), '101');
 	assert.match(curl('-k', '-D', '-', '-o', '/dev/null', '-H', 'Accept-Encoding: gzip', '-H', `X-Pad: ${'a'.repeat(2000)}`, 'https://test.example.com/'), /^content-encoding: gzip/im);
