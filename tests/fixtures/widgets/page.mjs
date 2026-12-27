@@ -606,7 +606,7 @@ out.lsof = {
 	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
-// /nginx 만들기 (공용 ProxyForm) 와 /apache: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
+// /nginx 만들기 (공용 ProxyForm) 와 /apache·/traefik·/caddy: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
 step = "proxyform";
 await page.goto(`${base}/nginx/`);
 await settle();
@@ -635,6 +635,17 @@ await settle();
 await page.getByLabel("나누는 방식").selectOption("least_conn");
 await settle();
 out.traefik.file = await trFiles();
+// /caddy: 기본값 Caddyfile, 백엔드 둘(weight)·헬스체크 경로·SPA 로 바꾸면 따라 바뀜
+await page.goto(`${base}/caddy/`);
+await settle();
+const cdOut = async () => ({ conf: await page.locator("#cd-conf").innerText(), checks: await page.locator(".cd-check").allInnerTexts() });
+out.caddy = { def: await cdOut() };
+await page.locator("textarea").first().fill("app1:8080 weight=2\napp2:8080");
+await settle();
+await page.locator("#px-health").fill("/healthz");
+await page.getByLabel("구성").selectOption("spa");
+await settle();
+out.caddy.multi = await cdOut();
 // /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
 step = "nginxerr";
 await page.goto(`${base}/nginx/?tab=errlog`);

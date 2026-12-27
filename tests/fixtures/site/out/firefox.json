@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "8dc9af09e113b238"
+     "hash": "eb44e48cba308318"
     }
    ]
   },
@@ -85,7 +85,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "01ee1004a3b6ba3b"
+     "hash": "d91015401b904dc7"
     }
    ]
   },
@@ -350,6 +350,23 @@
     {
      "step": "홈에서 넘긴 0b 정수 → 진법 변환",
      "hash": "9bd2a0b3a5098aee"
+    }
+   ]
+  },
+  "/caddy": {
+   "smoke": {
+    "errors": [],
+    "console": [],
+    "missing": [],
+    "external": [],
+    "leaks": [],
+    "filled": 5,
+    "clicked": 2
+   },
+   "outputs": [
+    {
+     "step": "열기",
+     "hash": "d770dcae4de7aef5"
     }
    ]
   },
@@ -1607,19 +1624,19 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "5eb1c6f9ee058459"
+     "hash": "82fa79dfe538e133"
     },
     {
      "step": "설정 읽기 · 요청 따라가기 · 예시",
-     "hash": "755a2720d6e98f9f"
+     "hash": "5fd839ae42011834"
     },
     {
      "step": "오류 로그 (error.log) · 예시",
-     "hash": "aa93d975d11739ef"
+     "hash": "bfeb8146e68f1ff5"
     },
     {
      "step": "설정 읽기",
-     "hash": "7c6c222201b1935f"
+     "hash": "f8f4cd8697c1f78b"
     }
    ]
   },
@@ -2453,7 +2470,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "327b580bc5048683"
+     "hash": "aa999e55756eca64"
     }
    ]
   },

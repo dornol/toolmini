@@ -308,13 +308,13 @@
  },
  "jwtOpenSsh": {
   "noPw": "암호 걸린 개인 키입니다: 키 비밀번호를 넣으세요",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjYzMzY4LCJleHAiOjE3OTgyNjY5Njh9.F0yOvzEgjREahoa_0bqjeepaoFk6PgZ7U-bLY-r_BG15Ws2-n715H90ZL-4MeUAg6_lLDl9BpygDH5wtO0YwBg",
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzUzNDk5LCJleHAiOjE3OTgzNTcwOTl9.Kjid1uBxEXMcS10DqhdzMPE1vHF_6WbCEqRvCONJeNWxhAm42WQxYtmhacaOggCOrME59SkIrP0BQTiFys2iCw",
   "verifyPub": "✓ 서명 일치",
   "verifyOther": "EdDSA는 Ed25519·Ed448 공개 키로 검증합니다"
  },
  "jwtPpk": {
   "wrongPw": "키 비밀번호가 틀렸습니다 (또는 파일이 바뀌었습니다)",
-  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MjYzMzcxLCJleHAiOjE3OTgyNjY5NzF9.MfsSGfsNtwKkCi7KWxY-XH85kwjd3hapau2spKEKsg1NNr7Rpjl07Oa1rInICFgGWSoylSLv-Xmx7SGWvztuAg"
+  "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEiLCJuYW1lIjoi7ZmN6ri464-ZIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzk4MzUzNTAyLCJleHAiOjE3OTgzNTcxMDJ9.yqiNs3t9H5m7yClP1cFUAHzJ2aYqScY5h7drA8p3qsffLlD5EBKhzYINjxhW_LaiiM0IhXbi5TK1-F1P7RhaCA"
  },
  "sshEnc": {
   "pwField": true,
@@ -342,7 +342,7 @@
   "ok": "키 비밀번호가 맞습니다 (이 브라우저 안에서만 풀었습니다)",
   "download": {
    "name": "id_ed25519",
-   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKA4VQmnOFUJ\npwAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
+   "text": "-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW\nQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSAAAAKAFyeNABcnj\nQAAAAAtzc2gtZWQyNTUxOQAAACAfM55v9q8Wtv2Cn3lnkZ/hEJqb1vLAzInarMbL5A+PSA\nAAAEC2apLUENMTkA0Q8coDIARCiWPHgwll9vUE9xroUQ+tHR8znm/2rxa2/YKfeWeRn+EQ\nmpvW8sDMidqsxsvkD49IAAAAD2ZpeHR1cmUtZGVmYXVsdAECAwQFBgcICQoLDA0O\n-----END OPENSSH PRIVATE KEY-----\n"
   },
   "plainOk": 1,
   "plainPwField": 0,
@@ -371,21 +371,21 @@
     "ec-key",
     "PrivateKeyEntry",
     "CN=ec.example.com",
-    "14일 남음 2027. 01. 09.",
+    "13일 남음 2027. 01. 09.",
     "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
    ],
    [
     "server",
     "PrivateKeyEntry",
     "CN=localhost, OU=Dev, O=Example, C=KR",
-    "349일 남음 2027. 12. 10.",
+    "348일 남음 2027. 12. 10.",
     "DD:C0:14:4D:F1:2E:90:EA:91:F0:55:85:8C:2F:D0:B4:47:86:7F:7D:FD:FB:F8:BD:14:CC:17:9D:AE:A5:74:DC"
    ],
    [
     "trusted-ec",
     "trustedCertEntry",
     "CN=ec.example.com",
-    "14일 남음 2027. 01. 09.",
+    "13일 남음 2027. 01. 09.",
     "C8:0E:DB:80:66:6A:B4:5A:0F:F2:F7:87:5A:48:F8:DA:EA:25:B5:F5:5A:C4:B8:2C:54:D2:79:4A:0A:AC:8F:1B"
    ]
   ],
@@ -611,6 +611,26 @@
     "여러 백엔드는 /actuator/health 로 10초마다 살아 있는지 봅니다. Spring Actuator(management.endpoints.web.exposure.include=health)가 없으면 200 을 주는 다른 경로로 바꾸세요.",
     "업로드가 20MB 를 넘으면 buffering 미들웨어가 413 을 돌려줍니다. 이 미들웨어는 요청 본문을 다 받은 뒤 넘기므로(1MB 넘으면 임시 파일) 업로드가 백엔드로 흘러가는 시점이 늦어집니다.",
     "3.7 이상이면 「3.7 이상」을 고르세요: 밑줄 헤더(X_Forwarded_For)로 Traefik 이 붙이는 헤더를 흉내 내는 요청을 막는 aliasHeadersStrategy 가 들어갑니다."
+   ]
+  }
+ },
+ "caddy": {
+  "def": {
+   "conf": "# Caddy 설정: app\n# 넣을 곳: /etc/caddy/Caddyfile · 확인: caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy\n{\n\t# 인증서 만료·문제 알림을 받을 메일 (Let's Encrypt·ZeroSSL 계정)\n\temail admin@example.com\n}\n\nexample.com, www.example.com {\n\t# 인증서: Caddy 가 Let's Encrypt(안 되면 ZeroSSL)에서 받아 /data 에 두고 스스로 갱신 (80·443 이 밖에서 열려 있어야 함)\n\t# 업로드 최대 크기 (넘으면 413). Spring 의 spring.servlet.multipart.max-request-size 와 맞출 것\n\trequest_body {\n\t\tmax_size 20MiB\n\t}\n\theader {\n\t\tX-Content-Type-Options nosniff\n\t\tX-Frame-Options SAMEORIGIN\n\t\tReferrer-Policy strict-origin-when-cross-origin\n\t\t-Server\n\t}\n\tencode zstd gzip\n\tlog {\n\t\toutput file /var/log/caddy/app.access.log\n\t}\n\n\treverse_proxy 127.0.0.1:8080 {\n\t\t# X-Forwarded-For·Proto·Host 는 Caddy 가 넣는다\n\t\theader_up X-Real-IP {remote_host}\n\t\ttransport http {\n\t\t\tdial_timeout 5s\n\t\t\t# 이 시간 안에 응답이 시작되지 않으면 504\n\t\t\tresponse_header_timeout 60s\n\t\t}\n\t}\n}\n",
+   "checks": [
+    "인증서는 Caddy 가 처음 요청 전에 스스로 받습니다. 도메인의 DNS 가 이 서버를 가리키고 80·443 이 밖에서 열려 있어야 합니다. 발급 상황: journalctl -u caddy -f",
+    "Caddy 는 HTTP/3 도 켭니다. 방화벽·Docker 에서 UDP 443 도 열어야 HTTP/3 로 붙습니다 (안 열어도 HTTP/2 로 동작).",
+    "Caddy 를 Docker 로 띄우면 127.0.0.1 은 Caddy 컨테이너 자신입니다. 같은 compose 의 서비스 이름(app:8080)이나 host.docker.internal 을 쓰세요."
+   ]
+  },
+  "multi": {
+   "conf": "# Caddy 설정: app\n# 넣을 곳: /etc/caddy/Caddyfile · 확인: caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy\n{\n\t# 인증서 만료·문제 알림을 받을 메일 (Let's Encrypt·ZeroSSL 계정)\n\temail admin@example.com\n}\n\nexample.com, www.example.com {\n\t# 인증서: Caddy 가 Let's Encrypt(안 되면 ZeroSSL)에서 받아 /data 에 두고 스스로 갱신 (80·443 이 밖에서 열려 있어야 함)\n\t# 업로드 최대 크기 (넘으면 413). Spring 의 spring.servlet.multipart.max-request-size 와 맞출 것\n\trequest_body {\n\t\tmax_size 20MiB\n\t}\n\theader {\n\t\tX-Content-Type-Options nosniff\n\t\tX-Frame-Options SAMEORIGIN\n\t\tReferrer-Policy strict-origin-when-cross-origin\n\t\t-Server\n\t}\n\tencode zstd gzip\n\tlog {\n\t\toutput file /var/log/caddy/app.access.log\n\t}\n\n\t# API → Spring Boot\n\thandle /api/* {\n\t\treverse_proxy app1:8080 app2:8080 {\n\t\t\tlb_policy weighted_round_robin 2 1\n\t\t\t# 고른 서버가 안 되면 5초 동안 다른 서버로 다시 시도\n\t\t\tlb_try_duration 5s\n\t\t\t# 실패한 서버는 10초 동안 빼 둔다\n\t\t\tfail_duration 10s\n\t\t\t# 10초마다 이 경로가 2xx 인지 본다 (Spring Actuator 가 없으면 지울 것)\n\t\t\thealth_uri /healthz\n\t\t\thealth_interval 10s\n\t\t\thealth_timeout 3s\n\t\t\t# X-Forwarded-For·Proto·Host 는 Caddy 가 넣는다\n\t\t\theader_up X-Real-IP {remote_host}\n\t\t\ttransport http {\n\t\t\t\tdial_timeout 5s\n\t\t\t\t# 이 시간 안에 응답이 시작되지 않으면 504\n\t\t\t\tresponse_header_timeout 60s\n\t\t\t}\n\t\t}\n\t}\n\n\t# 프론트엔드 (Vue·React 빌드 결과)\n\troot * /srv/app\n\t# 파일 이름에 해시가 붙은 빌드 산출물은 오래 캐시\n\t@assets path *.js *.css *.woff *.woff2 *.png *.jpg *.jpeg *.gif *.svg *.ico *.webp\n\thandle @assets {\n\t\theader Cache-Control \"public, max-age=2592000, immutable\"\n\t\tfile_server\n\t}\n\t# 없는 경로는 index.html 로 (새로 배포하면 바로 보이게 캐시하지 않음)\n\thandle {\n\t\theader Cache-Control no-cache\n\t\ttry_files {path} /index.html\n\t\tfile_server\n\t}\n}\n",
+   "checks": [
+    "인증서는 Caddy 가 처음 요청 전에 스스로 받습니다. 도메인의 DNS 가 이 서버를 가리키고 80·443 이 밖에서 열려 있어야 합니다. 발급 상황: journalctl -u caddy -f",
+    "Caddy 는 HTTP/3 도 켭니다. 방화벽·Docker 에서 UDP 443 도 열어야 HTTP/3 로 붙습니다 (안 열어도 HTTP/2 로 동작).",
+    "weighted_round_robin 은 Caddy 2.7 이상입니다. 버전 확인: caddy version",
+    "헬스체크 /healthz 가 2xx 가 아니면 그 서버로 보내지 않습니다. 모두 떨어지면 503 이 나니 Actuator 를 열었는지 확인하세요.",
+    "백엔드가 여럿이면 세션(HttpSession)이 서버마다 따로입니다. Spring Session(Redis)을 쓰거나 「같은 사용자는 같은 서버」를 고르세요."
    ]
   }
  },

@@ -1,14 +1,18 @@
 <script lang="ts">
-	// nginx·Apache·Traefik 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, Apache·Traefik 은 저마다 몇 개가 더 있다)
+	// nginx·Apache·Traefik·Caddy 설정 만들기가 같이 쓰는 입력 폼 (선택지는 NginxOptions, 나머지는 저마다 몇 개가 더 있다)
 	import type { NginxOptions } from '#lib/nginx.js';
 	import { LAYOUTS, type ApacheOptions, type Layout } from '#lib/apache.js';
 	import type { TraefikOptions } from '#lib/traefik.js';
+	import type { CaddyOptions } from '#lib/caddy.js';
 
-	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions | TraefikOptions; server: 'nginx' | 'apache' | 'traefik' } = $props();
+	let { o = $bindable(), server }: { o: NginxOptions | ApacheOptions | TraefikOptions | CaddyOptions; server: 'nginx' | 'apache' | 'traefik' | 'caddy' } = $props();
 	const ap = $derived(server === 'apache' ? (o as ApacheOptions) : null);
 	const tr = $derived(server === 'traefik' ? (o as TraefikOptions) : null);
-	const label = $derived(server === 'apache' ? 'Apache' : 'nginx');
-	const lbNames = $derived(server === 'nginx' ? ['round robin', 'least_conn', '같은 IP 는 같은 서버 (ip_hash, 세션 유지)'] : server === 'apache' ? ['byrequests', 'bybusyness', '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'] : ['wrr', 'p2c, 3.7 이상', '같은 사용자는 같은 서버 (sticky 쿠키, 세션 유지)']);
+	const cd = $derived(server === 'caddy' ? (o as CaddyOptions) : null);
+	/** Let's Encrypt 를 스스로 받고 헬스체크 경로를 쓰는 것 (Traefik·Caddy) */
+	const auto = $derived(tr ?? cd);
+	const label = $derived(server === 'apache' ? 'Apache' : server === 'caddy' ? 'Caddy' : 'nginx');
+	const lbNames = $derived(server === 'nginx' ? ['round robin', 'least_conn', '같은 IP 는 같은 서버 (ip_hash, 세션 유지)'] : server === 'apache' ? ['byrequests', 'bybusyness', '같은 사용자는 같은 서버 (ROUTEID 쿠키, 세션 유지)'] : server === 'traefik' ? ['wrr', 'p2c, 3.7 이상', '같은 사용자는 같은 서버 (sticky 쿠키, 세션 유지)'] : ['round_robin, weight 가 있으면 weighted_round_robin', 'least_conn', '같은 사용자는 같은 서버 (cookie, 세션 유지)']);
 
 	let domainsText = $state(o.domains.join(' '));
 	let upstreamsText = $state(o.upstreams.join('\n'));
@@ -53,7 +57,7 @@
 					</select>
 				</label>
 			{/if}
-			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : server === 'apache' ? '·로그 이름' : '·라우터·서비스 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
+			<label class="flex flex-col gap-1"><span class="text-sm">이름 (파일 이름{server === 'nginx' ? '·upstream 이름' : server === 'apache' || server === 'caddy' ? '·로그 이름' : '·라우터·서비스 이름'})</span><input class="input input-sm w-full font-mono" bind:value={o.name} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1"><span class="text-sm">도메인 (띄어쓰기로 여러 개, 모두 받으려면 _ )</span><input class="input input-sm w-full font-mono" bind:value={domainsText} spellcheck="false" /></label>
 			<label class="flex flex-col gap-1">
 				<span class="text-sm">구성</span>
@@ -86,8 +90,8 @@
 						<option value="ip_hash">{lbNames[2]}</option>
 					</select>
 				</label>
-				{#if tr?.provider === 'file'}
-					<label class="flex flex-col gap-1"><span class="text-sm">살아 있는지 볼 경로 (healthCheck)</span><input class="input input-sm w-full font-mono" bind:value={tr.healthPath} spellcheck="false" /></label>
+				{#if tr?.provider === 'file' || cd}
+					<label class="flex flex-col gap-1"><span class="text-sm">살아 있는지 볼 경로 ({cd ? 'health_uri, 비우면 실패한 요청으로만 판단' : 'healthCheck'})</span><input id="px-health" class="input input-sm w-full font-mono" bind:value={(auto as TraefikOptions | CaddyOptions).healthPath} spellcheck="false" /></label>
 				{/if}
 			{/if}
 		</fieldset>
@@ -95,12 +99,12 @@
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">HTTPS</legend>
 			<select class="select select-sm w-full" bind:value={o.tls} aria-label="HTTPS 인증서">
-				<option value="letsencrypt">Let's Encrypt (certbot)</option>
+				<option value="letsencrypt">Let's Encrypt ({auto ? `${label === 'Caddy' ? 'Caddy' : 'Traefik'} 가 발급·갱신` : 'certbot'})</option>
 				<option value="files">인증서 파일 직접</option>
 				<option value="none">HTTPS 없음 (HTTP 만)</option>
 			</select>
-			{#if o.tls === 'letsencrypt' && tr}
-				<label class="flex flex-col gap-1"><span class="text-sm">Let's Encrypt 계정 메일 (선택)</span><input class="input input-sm w-full font-mono" bind:value={tr.email} spellcheck="false" /></label>
+			{#if o.tls === 'letsencrypt' && auto}
+				<label class="flex flex-col gap-1"><span class="text-sm">Let's Encrypt 계정 메일 (선택)</span><input class="input input-sm w-full font-mono" bind:value={auto.email} spellcheck="false" /></label>
 			{/if}
 			{#if o.tls === 'files'}
 				<label class="flex flex-col gap-1"><span class="text-sm">인증서 (체인 포함 fullchain)</span><input class="input input-sm w-full font-mono" bind:value={o.certPath} spellcheck="false" /></label>
@@ -126,8 +130,8 @@
 			<legend class="mb-1 text-sm font-medium">요청</legend>
 			<label class="flex items-center gap-2 text-sm">업로드 최대 <input class="input input-sm w-24" type="number" min="0" bind:value={o.maxBodyMB} aria-label="업로드 최대 MB" /> MB</label>
 			<label class="flex items-center gap-2 text-sm">응답 대기 <input class="input input-sm w-24" type="number" min="1" bind:value={o.readTimeoutS} aria-label="응답 대기 초" /> 초</label>
-			{#if !tr}<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>{/if}
-			{#if o.websocket && !tr}
+			{#if !auto}<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.websocket} /> WebSocket (STOMP·SockJS)</label>{/if}
+			{#if o.websocket && !auto}
 				<label class="flex flex-col gap-1 pl-6"><span class="text-sm">WebSocket 경로 (비우면 모든 경로)</span><input class="input input-sm w-full font-mono" bind:value={o.websocketPath} spellcheck="false" /></label>
 				{#if ap}
 					<label class="flex items-center gap-2 pl-6 text-sm">
@@ -139,14 +143,14 @@
 					</label>
 				{/if}
 			{/if}
-			{#if server !== 'apache'}
+			{#if server !== 'apache' && server !== 'caddy'}
 				<label class="flex items-center gap-2 text-sm">IP 마다 초당 <input class="input input-sm w-20" type="number" min="0" bind:value={o.rateLimit} aria-label="초당 요청 제한" /> 건까지 (0 = 제한 없음)</label>
 			{/if}
 		</fieldset>
 
 		<fieldset class="flex min-w-0 flex-col gap-2">
 			<legend class="mb-1 text-sm font-medium">그 밖에</legend>
-			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : server === 'apache' ? 'gzip (mod_deflate)' : 'gzip·brotli (compress)'} 압축</label>
+			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.gzip} /> {server === 'nginx' ? 'gzip' : server === 'apache' ? 'gzip (mod_deflate)' : server === 'caddy' ? 'zstd·gzip (encode)' : 'gzip·brotli (compress)'} 압축</label>
 			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.securityHeaders} /> 보안 헤더 (nosniff·X-Frame-Options·Referrer-Policy, 버전 숨김)</label>
 			<label class="label text-sm"><input type="checkbox" class="checkbox checkbox-sm" bind:checked={o.accessLog} /> {tr ? '접속 로그 (accessLog)' : '사이트별 로그 파일'}</label>
 			{#if !tr}<label class="flex flex-col gap-1"><span class="text-sm">{label} 가 바로 줄 정적 파일 경로 (선택, 예: /static/)</span><input class="input input-sm w-full font-mono" bind:value={o.staticPath} spellcheck="false" /></label>{/if}

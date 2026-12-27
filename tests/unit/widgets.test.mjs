@@ -24,6 +24,7 @@ import * as NGE from '../../src/lib/nginxerr.ts';
 import * as NG from '../../src/lib/nginx.ts';
 import * as AP from '../../src/lib/apache.ts';
 import * as TR from '../../src/lib/traefik.ts';
+import * as CD from '../../src/lib/caddy.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -232,6 +233,12 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			for (const f of ['compose', 'static', 'dynamic']) assert.equal(o.traefik[k][f].trim(), want[f].trim(), `${b} traefik ${k} ${f}`);
 			assert.deepEqual(o.traefik[k].checks, TR.checks(opt).map((c) => c.text), `${b} traefik ${k}`);
 		}
+		// /caddy 화면의 Caddyfile·주의점은 caddy.ts 와 같다 (탭 들여쓰기 그대로)
+		for (const [k, opt] of [['def', CD.DEFAULTS], ['multi', { ...CD.DEFAULTS, upstreams: ['app1:8080 weight=2', 'app2:8080'], healthPath: '/healthz', mode: 'spa' }]]) {
+			assert.equal(o.caddy[k].conf.trim(), CD.build(opt).trim(), `${b} caddy ${k}`);
+			assert.deepEqual(o.caddy[k].checks, CD.checks(opt).map((c) => c.text), `${b} caddy ${k}`);
+		}
+		assert.match(o.caddy.multi.conf, /^\t\t\tlb_policy weighted_round_robin 2 1$/m, b);
 		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
 		{
 			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));
