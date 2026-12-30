@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import * as H from '../../src/lib/hwp.ts';
+import { fillHwpxEquations } from '../../src/lib/hwpx-eq.ts';
+import { listEntries, readEntry, readText, writeZip } from '../../src/lib/zip.ts';
 const t = (name, fn) => it(name, fn);
 const FIX = new URL('../fixtures/hwp/', import.meta.url).pathname;
 
@@ -206,9 +208,52 @@ t('jsonText: 문단·표 칸 글, 각주는 [1] 과 끝의 「[1] 내용」, 숨
 	assert.equal(H.paragraphText({ content: [{ Comment: { text: 'x' } }, { Text: { text: 'y' } }] }), 'y', '문단 글(첫 문단·통계)에는 메모를 넣지 않음');
 });
 
-// unhwp 0.29 가 놓치는 것. 고쳐지면 이 시험이 실패하므로 그때 it.fails 를 it 으로 바꾸고 README 의 꺼내기 한계를 고친다
-it.fails('알려진 한계: HWPX 수식이 빠짐 (unhwp 0.29)', () => {
+// unhwp 0.29 는 HWPX 수식을 버린다: hwpx-eq.ts 가 zip 안 XML 에서 채운다. unhwp 가 고치면 첫 시험이 알려 준다
+it.fails('unhwp 0.29 혼자서는 HWPX 수식이 빠짐 (고쳐지면 fillHwpxEquations 를 거둘 때)', () => {
 	assert.match(read('hwpxlib/SimpleEquation.hwpx').text, /sqrt \{3466\}/);
+});
+const SCRIPT = '{"123"} over {123 sqrt {3466}} sum _{34} ^{12}';
+const fill = async (bytes) => fillHwpxEquations(bytes, H.parseWith(g, bytes));
+/** 저장한 HWPX 의 section0.xml 을 고쳐 다시 묶는다 (mimetype 은 처음에 압축 없이) */
+async function variant(f, edit) {
+	const b = new Uint8Array(fs.readFileSync(FIX + f));
+	const files = [];
+	for (const e of listEntries(b)) {
+		const data = e.name === 'Contents/section0.xml' ? edit(await readText(b, e)) : await readEntry(b, e);
+		files.push({ name: e.name, data, store: e.name === 'mimetype' });
+	}
+	return writeZip(files);
+}
+t('HWPX 수식: 수식만 있는 문단 → Equation, 텍스트·Markdown·간단 보기에', async () => {
+	const { parsed, added } = await fill(new Uint8Array(fs.readFileSync(FIX + 'hwpxlib/SimpleEquation.hwpx')));
+	assert.equal(added, 1);
+	assert.deepEqual(parsed.json.sections[0].content[0].Paragraph.content, [{ Equation: { script: SCRIPT, latex: null } }]);
+	assert.equal(parsed.text.trim(), SCRIPT);
+	assert.equal(parsed.markdown, `$${SCRIPT}$\n`);
+});
+t('HWPX 수식: 글 사이·한 문단에 둘·표 칸 안, 수식 없는 문서는 그대로', async () => {
+	const eq = (x) => `<hp:equation id="9" version="Equation Version 60"><hp:script>${x}</hp:script></hp:equation>`;
+	const mid = await variant('hwpxlib/SimpleEquation.hwpx', (x) => x.replace(/(<hp:equation [\s\S]*?<\/hp:equation>)<hp:t\/>/, '<hp:t>넓이는 </hp:t>$1<hp:t> 이고 둘레는 </hp:t>' + eq('2 pi r') + '<hp:t> 이다.</hp:t>'));
+	const a = await fill(mid);
+	assert.equal(a.added, 2);
+	assert.deepEqual(
+		a.parsed.json.sections[0].content[0].Paragraph.content.map((c) => c.Text?.text ?? `[${c.Equation.script}]`),
+		['넓이는 ', `[${SCRIPT}]`, ' 이고 둘레는 ', '[2 pi r]', ' 이다.']
+	);
+	assert.equal(a.parsed.text.trim(), `넓이는 ${SCRIPT} 이고 둘레는 2 pi r 이다.`);
+	// 표 칸 「4」 뒤에 수식
+	const cell = await variant('hwpxlib/SimpleTable.hwpx', (x) => x.replace('<hp:t>4</hp:t>', '<hp:t>4</hp:t>' + eq('x^2')));
+	const b = await fill(cell);
+	assert.equal(b.added, 1);
+	const [tb] = H.collectTables(b.parsed.json);
+	assert.ok(H.tableGrid(tb.table).flat().includes('4x^2'), JSON.stringify(H.tableGrid(tb.table)));
+	for (const f of ['hwpxlib/Table.hwpx', 'hwpxlib/MultiColumn.hwpx', 'hwpxlib/HeaderFooter.hwpx', 'report.hwpx', 'hwplib/merging-cell.hwp']) {
+		const bytes = new Uint8Array(fs.readFileSync(FIX + f));
+		const p = H.parseWith(g, bytes);
+		const r = await fillHwpxEquations(bytes, p);
+		assert.equal(r.added, 0, f);
+		assert.equal(r.parsed, p, f);
+	}
 });
 // 0.25 는 머리말을 본문 글에 섞고 꼬리말은 버렸다. 0.26 부터 둘 다 구역의 header·footer 로 따로 나온다:
 // 간단 보기는 위아래에 흐리게 그리고, 텍스트·Markdown 에는 본문만 (워드 .docx 꺼내기와 같음)

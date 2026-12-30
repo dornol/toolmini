@@ -24,6 +24,7 @@
 		type Table
 	} from '#lib/hwp.js';
 	import { isDocx, readDocx } from '#lib/docx.js';
+	import { fillHwpxEquations } from '#lib/hwpx-eq.js';
 	import { saveFile } from '#lib/download.js';
 
 	type Tab = 'original' | 'preview' | 'text' | 'markdown' | 'tables' | 'images' | 'info';
@@ -60,7 +61,8 @@
 			const bytes = new Uint8Array(await file.arrayBuffer());
 			// 워드(.docx)는 해석기 없이 바로 읽는다
 			const docx = /\.docx$/i.test(file.name) || isDocx(bytes);
-			const p = docx ? await readDocx(bytes) : parseWith(await loadUnhwp(), bytes);
+			// HWPX 수식은 unhwp 가 버려서 zip 안 XML 에서 채운다
+			const p = docx ? await readDocx(bytes) : (await fillHwpxEquations(bytes, parseWith(await loadUnhwp(), bytes))).parsed;
 			// 읽는 사이에 다른 파일을 열었으면 이 결과는 버린다
 			if (my !== seq) return;
 			for (const u of imageUrls.values()) URL.revokeObjectURL(u);

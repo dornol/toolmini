@@ -134,7 +134,7 @@ export async function readDocx(b: Uint8Array): Promise<Parsed> {
 		},
 		sections: [{ index: 0, content, header: await hf('header'), footer: await hf('footer') }]
 	};
-	return { json, text: jsonText(json), markdown: toMarkdown(json), images, lenient: false };
+	return { json, text: jsonText(json), markdown: jsonMarkdown(json), images, lenient: false };
 }
 
 function resolve(dir: string, t: string): string {
@@ -378,6 +378,7 @@ function inlineMd(c: Inline): string {
 	if ('Image' in c) return `![${c.Image.alt_text ?? ''}](assets/${c.Image.id})`;
 	if ('Equation' in c) return `$${c.Equation.latex ?? c.Equation.script}$`;
 	if ('Footnote' in c) return `^[${c.Footnote}]`;
+	if ('Comment' in c) return `[메모: ${mdEsc(c.Comment.text)}]`;
 	return '';
 }
 function paraMd(p: Paragraph): string {
@@ -391,7 +392,8 @@ function paraMd(p: Paragraph): string {
 	s = s.replace(/^(\d+)\. /, '$1\\. ');
 	return s;
 }
-function toMarkdown(j: HwpJson): string {
+/** HwpJson → Markdown (목록은 style.indent_level 이 있는 문단만: 워드 꺼내기가 그렇게 둔다) */
+export function jsonMarkdown(j: HwpJson): string {
 	const out: string[] = [];
 	for (const s of j.sections)
 		for (const b of s.content) {
