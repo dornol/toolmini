@@ -39,11 +39,11 @@ it('우리 설정(하이라이트·mermaid·![[그림]])이 marked 기본 GFM �
 	assert.deepEqual(changed, []);
 });
 
-it('cmark-gfm 과 보이는 결과가 다른 예제는 한 개뿐: <foo\\+@bar.example.com> (역슬래시 든 이메일 autolink)', () => {
+it('cmark-gfm 과 보이는 결과가 다른 예제가 없다 (marked 18.4.4 까지는 614 <foo\\+@bar.example.com>, 역슬래시 든 이메일 autolink 하나가 달랐다)', () => {
 	const plain = new Marked({ gfm: true });
 	const diff = EX.filter((e) => visible(e.cmark) !== visible(plain.parse(e.md))).map((e) => e.n);
 	// 앞뒤 공백·<br> 뒤 줄바꿈·엔티티 표기·<strong> 겹침만 다른 것은 48개 (marked 가 HTML 을 덜 다듬을 뿐 그려지는 모양은 같다)
-	assert.deepEqual(diff, [614]);
+	assert.deepEqual(diff, []);
 	assert.equal(EX.filter((e) => e.cmark !== plain.parse(e.md)).length > 0, true);
 });
 
