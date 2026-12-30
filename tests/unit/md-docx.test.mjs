@@ -101,8 +101,8 @@ it.each([
   ["JPEG 를 PNG 로 바꿔 넣음", (r) => (r.images[2].type = "png")],
   ["mermaid 그림이 하얗게 빔", (r) => (r.images[8].ink = 0)],
   [
-    "canvas 를 더럽혔을 때 다시 그리는 길을 안 지나감",
-    (r) => (r.tainted.taints = 0),
+    "canvas 를 더럽혔을 때 그림이 거부됨",
+    (r) => (r.tainted.taints = 1),
   ],
   ["canvas 를 더럽혔을 때 mermaid 그림이 빠짐", (r) => r.tainted.images.pop()],
   ["웹 주소 그림을 넣음", (r) => r.missing.shift()],

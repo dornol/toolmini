@@ -85,7 +85,8 @@ export function checkMdDocx(dir) {
  * make-browser.sh 결과: 세 브라우저 모두, 그리고 canvas 를 일부러 더럽힌 실행(tainted)에서도
  * - 오류 없이 doc.docx 를 받는다
  * - 올린 PNG·JPEG·GIF 는 그대로, xmlns 없는 SVG 는 2배 PNG(80×40, 문서 속 40×20), WebP 는 PNG, data: 그림도 들어간다
- * - mermaid 예제는 모두 비어 있지 않은 PNG 그림으로 (쪽 폭 657px 보다 넓으면 줄여서). 더럽힌 실행에서는 다시 그리는 길을 지나간다
+ * - mermaid 예제는 모두 비어 있지 않은 PNG 그림으로 (쪽 폭 657px 보다 넓으면 줄여서). mermaid 13 은 글자를 SVG 로만 그려
+ *   foreignObject 를 막는 브라우저(더럽힌 실행)에서도 canvas 가 거부하는 그림이 없다
  * - 웹 주소 그림과 없는 그림은 [그림: …] 자리와 알림
  */
 export const UPLOADED = [
@@ -146,11 +147,8 @@ export function checkBrowsers(dir, examples) {
         at,
       );
     }
-    // 더럽힌 실행은 HTML 글상자 그림을 canvas 가 거부해 다시 그렸다 (그 길이 실제로 쓰였다)
+    // 어느 실행에서도 canvas 가 그림을 거부하지 않았다 (foreignObject 가 든 그림이 없다)
     assert.equal(r.taints, 0, `${b}: 보통 실행에서 canvas 가 거부됨`);
-    assert.ok(
-      r.tainted.taints > 0,
-      `${b}: canvas 를 더럽혀도 다시 그리는 길을 지나가지 않음`,
-    );
+    assert.equal(r.tainted.taints, 0, `${b}: 더럽힌 실행에서 canvas 가 거부됨`);
   }
 }

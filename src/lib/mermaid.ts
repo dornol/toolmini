@@ -20,13 +20,26 @@ export async function renderMermaid(code: string): Promise<{ svg: string } | { e
 	const id = `mmd-${++seq}-${Math.random().toString(36).slice(2, 8)}`;
 	try {
 		const { svg } = await m.render(id, code);
-		return { svg };
+		return { svg: labelSvg(svg) };
 	} catch (e) {
 		return { error: e instanceof Error ? e.message : String(e) };
 	} finally {
 		document.getElementById('d' + id)?.remove();
 		document.getElementById(id)?.remove();
 	}
+}
+
+/**
+ * mermaid 13 은 SVG 에 role="img" 를 붙이지만, accTitle 을 쓰지 않으면 이름(<title>·aria-label)이 없다 (axe svg-img-alt).
+ * 그럴 때만 aria-label 을 붙인다: aria-roledescription(er·flowchart …)으로 「Mermaid er 다이어그램」
+ */
+export function labelSvg(svg: string): string {
+	const head = /<svg\b[^>]*>/.exec(svg);
+	if (!head || !/\srole="img"/.test(head[0]) || /\saria-label(ledby)?=/.test(head[0])) return svg;
+	if (/^\s*<title[\s>]/.test(svg.slice(head.index + head[0].length))) return svg;
+	const kind = /\saria-roledescription="([^"]*)"/.exec(head[0])?.[1];
+	const label = `Mermaid ${kind ? kind + ' ' : ''}다이어그램`;
+	return svg.slice(0, head.index) + head[0].replace(/^<svg\b/, `<svg aria-label="${label}"`) + svg.slice(head.index + head[0].length);
 }
 
 /** 첫 줄에 init 지시문을 붙인다. 사용자가 이미 %%{init 을 썼으면 그대로 둔다 */

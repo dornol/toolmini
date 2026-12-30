@@ -8,7 +8,7 @@
 	import DOMPurify from 'dompurify';
 	import DropZone from '#lib/DropZone.svelte';
 	import { docStyle } from './doc-style';
-	import { renderMermaid, MERMAID_START, EXAMPLES, withInit } from '#lib/mermaid.js';
+	import { renderMermaid, MERMAID_START, EXAMPLES } from '#lib/mermaid.js';
 	import MermaidPanel from '#lib/MermaidPanel.svelte';
 	import { onMount } from 'svelte';
 	import { saveFile } from '#lib/download.js';
@@ -272,16 +272,10 @@ flowchart LR
 					const f = path ? assetByPath.get(path) : undefined;
 					return f ? blobToDocxImage(f, f.name) : null;
 				},
-				// 미리보기에 그린 SVG 를 PNG 로. 글자를 HTML(foreignObject)로 그린 그림을 canvas 가 막는 브라우저면 SVG 글자로 다시 그린다
+				// 미리보기에 그린 SVG 를 PNG 로 (mermaid 13 은 글자를 SVG 로만 그려 canvas 가 더럽혀지지 않는다)
 				async mermaid(code) {
 					const hit = svgCache.get(code) ?? (await renderMermaid(code));
-					if (!('svg' in hit)) return null;
-					try {
-						return await svgToDocxImage(hit.svg);
-					} catch {
-						const plain = await renderMermaid(withInit(code, { htmlLabels: false, flowchart: { htmlLabels: false } }));
-						return 'svg' in plain ? svgToDocxImage(plain.svg) : null;
-					}
+					return 'svg' in hit ? svgToDocxImage(hit.svg) : null;
 				}
 			});
 			saveFile(data as BlobPart, `${filename.trim() || 'document'}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');

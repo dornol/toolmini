@@ -1,7 +1,7 @@
 // 빌드한 사이트의 /md-to-pdf 에서 「DOCX 저장」을 실제 브라우저로: md·PNG·SVG 를 올리고 mermaid 예제를 모두 그린 뒤
 // 받은 docx 를 풀어 그림(종류·픽셀 크기·문서 속 크기·칠해진 비율)과 본문 글을 적는다 → <출력 폴더>/browser-<브라우저>.json
 // JPEG·WebP 는 make-browser.sh 가 Chromium canvas 로 만들어 둔다 (photo.jpg 16×10, pic.webp 10×6).
-// canvas 를 일부러 더럽혀(foreignObject 를 막는 브라우저처럼) mermaid 를 HTML 글상자 없이 다시 그리는 길도 지나가 본다 (tainted)
+// canvas 를 일부러 더럽혀(foreignObject 를 막는 브라우저처럼)도 본다 (tainted): mermaid 13 그림에는 foreignObject 가 없어 거부되는 그림이 없어야
 // node browser.mjs <빌드 폴더> <출력 폴더> <chromium|firefox|webkit>
 import fs from "node:fs";
 import http from "node:http";

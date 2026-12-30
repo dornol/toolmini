@@ -50,11 +50,11 @@
 	function saveSvg() {
 		saveFile(sizedSvg(svg).svg, `${kind}.svg`, 'image/svg+xml');
 	}
-	/** PNG: 캔버스가 오염되지 않게 HTML 글상자(foreignObject) 없이 다시 그린 뒤 2배로 */
+	/** PNG: 지금 코드로 다시 그려(보이는 그림은 오류 전 것일 수 있다) 2배로. mermaid 13 은 글자를 SVG 로만 그려 canvas 가 더럽혀지지 않는다 */
 	async function savePng() {
 		pngBusy = true;
 		try {
-			const r = await renderMermaid(withInit(code, { theme, htmlLabels: false, flowchart: { htmlLabels: false } }));
+			const r = await renderMermaid(source);
 			if (!('svg' in r)) throw new Error(r.error);
 			const s = sizedSvg(r.svg, 2);
 			const img = new Image();

@@ -1,6 +1,6 @@
 // DDL(ddl.ts 가 읽은 테이블) → Mermaid erDiagram. 관계는 외래 키에서: NOT NULL 이면 부모 정확히 하나(||), 아니면 0~1(|o),
 // 외래 키 컬럼이 유일(PK·UNIQUE)하면 1:1(o|), 아니면 1:N(o{). 외래 키가 자식의 PK 에 들어 있으면 식별 관계(실선 --), 아니면 점선(..).
-// 문법은 mermaid 12 erDiagram 의 토큰 규칙에 맞춘다: 이름은 \w, 타입은 공백 없이(괄호·쉼표 허용), 설명은 " 없는 문자열.
+// 문법은 mermaid erDiagram(12·13 모두 그려 봄)의 토큰 규칙에 맞춘다: 이름은 \w, 타입은 공백 없이(괄호·쉼표 허용), 설명은 " 없는 문자열.
 import type { Table } from './ddl';
 
 export type ErdOptions = { columns: 'all' | 'keys' | 'none'; types: boolean; comments: boolean; direction: 'TB' | 'LR' };

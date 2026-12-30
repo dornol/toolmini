@@ -40,7 +40,7 @@ it('mermaid 가 덤프 2개 × 옵션 4가지 모두 오류 없이 그리고, �
 		const want = FK[db]
 			.map((f) => ({ parent: id(f.parent), child: id(f.child), line: f.identifying ? 'solid' : 'dashed', start: f.required ? 'onlyOne' : 'zeroOrOne', end: f.unique ? 'zeroOrOne' : 'zeroOrMore' }))
 			.sort(byEdge);
-		// render.tsv 의 순서는 그린 브라우저의 로캘로 정렬돼 있어 (한국어 로캘이면 한글이 앞) 양쪽을 같은 비교로 다시 정렬한다
+		// render.tsv(svg.mjs)도 코드 포인트 순서지만, 뽑는 쪽이 바뀌어도 같게 양쪽을 같은 비교로 다시 정렬한다
 		assert.deepEqual([...svg.edges].sort(byEdge), want, name);
 	}
 });

@@ -77,17 +77,19 @@ const PACKAGES = {
     "/spring-config",
     "/yaml",
   ],
-  // 예제에 mermaid 그림이 있어 열 때 그린다. mermaid 12 는 기본 배치가 elk 라 elkjs(1.4MB)도 받는다
+  // 예제에 mermaid 그림(flowchart)이 있어 열 때 그린다. mermaid 13 은 쓰는 다이어그램 패키지만 받는다
+  // (12 는 elkjs 1.4MB 까지 받아 첫 로딩 JS 가 2.7MB 였다)
   mermaid: ["/md-to-pdf"],
-  elkjs: ["/md-to-pdf"],
-  roughjs: ["/md-to-pdf"],
-  "d3-shape": ["/md-to-pdf"],
+  "@mermaid-js/core": ["/md-to-pdf"],
+  "@mermaid-js/shared": ["/md-to-pdf"],
+  "@mermaid-js/mermaid-base": ["/md-to-pdf"],
+  "@mermaid-js/diagram-flowchart": ["/md-to-pdf"],
   dompurify: ["/md-to-pdf"],
   marked: ["/md-to-pdf"],
   "highlight.js": ["/md-to-pdf"],
 };
 const COMMON = ["src", "svelte", "@sveltejs/kit", "@lucide/svelte"];
-const JS_KB = { default: 900, "/md-to-pdf": 3200 };
+const JS_KB = { default: 900, "/md-to-pdf": 1300 };
 
 /** routes: 있어야 할 페이지 ('/' 와 '/json' 같은 것) */
 // 세 브라우저의 결과가 달라도 되는 곳 (경로 → [{ step: 단계 이름 정규식, why }])
