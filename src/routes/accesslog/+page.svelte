@@ -21,11 +21,12 @@
 	const SAMPLE_BUTTONS: [string, string][] = [
 		['NGINX', 'nginx (시간 포함)'],
 		['TOMCAT', 'Tomcat·Spring Boot'],
-		['ALB', 'AWS ALB']
+		['ALB', 'AWS ALB'],
+		['ENVOY', 'Envoy']
 	];
 	async function loadSample(id: string) {
 		const m = await import('#lib/accesslog-samples.js');
-		text = m[id as 'NGINX' | 'TOMCAT' | 'ALB'];
+		text = m[id as 'NGINX' | 'TOMCAT' | 'ALB' | 'ENVOY'];
 		format = '';
 		unit = '';
 		statusFilter = null;
@@ -98,7 +99,7 @@
 
 <h1 class="page-title">Access log 분석</h1>
 <p class="page-lead">
-	nginx·Apache·Tomcat(Spring Boot)·AWS ALB 의 access log 를 붙여 넣으면 시간대별 요청·오류 추이, 경로별 응답 시간(p50·p95·p99), 느린 요청, 많이 온 IP 와 스캐너를 보여 주고, 502·504·499 같은 응답이 왜 났는지 짚습니다. <code>/api/orders/1001</code> 같은 경로는 <code>/api/orders/&#123;n&#125;</code> 로 묶습니다. 로그는 브라우저 밖으로 나가지 않습니다.
+	nginx·Apache·Tomcat(Spring Boot)·AWS ALB·Envoy 의 access log 를 붙여 넣으면 시간대별 요청·오류 추이, 경로별 응답 시간(p50·p95·p99), 느린 요청, 많이 온 IP 와 스캐너를 보여 주고, 502·504·499 같은 응답이 왜 났는지 짚습니다. <code>/api/orders/1001</code> 같은 경로는 <code>/api/orders/&#123;n&#125;</code> 로 묶습니다. 로그는 브라우저 밖으로 나가지 않습니다.
 </p>
 
 <section class="panel" aria-labelledby="in-h">
@@ -125,7 +126,7 @@
 			<div class="mt-2 flex flex-col gap-2">
 				<textarea class="textarea h-16 w-full font-mono text-xs" bind:value={format} spellcheck="false" aria-label="로그 형식" placeholder={FORMAT_HINTS[0][1]}></textarea>
 				<p class="text-base-content/70 text-xs">
-					비워 두면 combined·common·ALB·JSON 을 알아서 고릅니다. 읽지 못한 줄이 많으면 nginx.conf 의 <code>log_format</code> 줄이나 <code>server.tomcat.accesslog.pattern</code> 값을 그대로 넣으세요.
+					비워 두면 combined·common·ALB·Envoy·JSON 을 알아서 고릅니다. 읽지 못한 줄이 많으면 nginx.conf 의 <code>log_format</code> 줄이나 <code>server.tomcat.accesslog.pattern</code> 값을 그대로 넣으세요.
 					{#each FORMAT_HINTS as [n, f] (n)}<button class="link link-hover ml-1" onclick={() => (format = f)}>{n} 예</button>{/each}
 				</p>
 			</div>
@@ -136,6 +137,7 @@
 				<p>nginx: 기본 combined 에는 시간이 없습니다. <code>$request_time</code>(전체)·<code>$upstream_response_time</code>(백엔드)을 붙인 log_format 을 쓰세요. 둘의 차이로 백엔드가 느린지 클라이언트가 느린지 가릅니다.</p>
 				<p>Spring Boot 내장 Tomcat: <code>server.tomcat.accesslog.enabled=true</code>, <code>server.tomcat.accesslog.pattern=%h %l %u %t "%r" %s %b %D</code>. <code>%D</code> 는 Tomcat 10.1(Spring Boot 3) 부터 µs, 그 전에는 ms 입니다. <code>%&#123;ms&#125;T</code> 는 언제나 ms 입니다.</p>
 				<p>AWS ALB: S3 에 쌓인 <code>.log.gz</code> 를 풀어 넣으세요. request·target·response processing time 을 더해 응답 시간으로 씁니다.</p>
+				<p>Envoy: 기본 접속 로그 형식에 이미 <code>%DURATION%</code>(ms)이 있습니다. 응답 플래그(UF·UH·UT·DC·NR …)로 실패 이유를 바로 짚고, 응답 코드 0 에 DC 는 499 로 셉니다. <code>docker logs envoy</code> 를 그대로 넣어도 Envoy 자체 로그 줄은 건너뜁니다.</p>
 			</div>
 		</details>
 	</div>

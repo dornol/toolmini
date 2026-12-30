@@ -14,7 +14,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "14215e78f68176a4"
+     "hash": "780aaf39596754a8"
     }
    ]
   },
@@ -31,23 +31,27 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82f40a92ab96df98"
+     "hash": "6de5110ab195332d"
     },
     {
      "step": "예시: nginx (시간 포함)",
-     "hash": "8708f8bed69321c3"
+     "hash": "cf7b1316f2b66609"
     },
     {
      "step": "예시: Tomcat·Spring Boot",
-     "hash": "68abe3500b2598f1"
+     "hash": "95e94671070c1832"
     },
     {
      "step": "예시: AWS ALB",
-     "hash": "c29f63ae90437796"
+     "hash": "4840fdfe0ebf370d"
+    },
+    {
+     "step": "예시: Envoy",
+     "hash": "83b3503727a22f34"
     },
     {
      "step": "User-Agent 만 붙여 넣기 (브라우저·봇·도구)",
-     "hash": "5932905a3879a307"
+     "hash": "94e1d185d8106313"
     }
    ]
   },
@@ -1511,7 +1515,7 @@
     ],
     "leaks": [],
     "filled": 5,
-    "clicked": 5
+    "clicked": 6
    },
    "outputs": [
     {

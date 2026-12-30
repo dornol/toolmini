@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import * as E from '../../src/lib/envoy.ts';
+import * as AL from '../../src/lib/accesslog.ts';
 const D = new URL('../.envoy-work/', import.meta.url).pathname;
 const P = 'toolmini-evtest-';
 const NET = `${P}net`;
@@ -107,6 +108,12 @@ t('실제 요청: https 이동(301)·HTTP/2·X-Forwarded(밖에서 온 것은 �
 		log = logs();
 	}
 	assert.match(log, /"GET \/hello HTTP\/2" 200 /, '접속 로그를 표준 출력에');
+	// /accesslog 가 이 로그를 Envoy 형식으로 다 읽는다
+	const lines = log.split('\n').filter((l) => l.startsWith('[2'));
+	const parsed = AL.parseLog(lines.join('\n'));
+	assert.equal(parsed.format, 'envoy');
+	assert.deepEqual(parsed.skipped.map((i) => lines[i - 1]), []);
+	assert.ok(parsed.recs.some((r) => r.path === '/hello' && r.status === 200 && r.proto === 'HTTP/2'), JSON.stringify(parsed.recs.slice(0, 3)));
 });
 
 t('실제 요청: 응답이 늦으면 504, HTTP/2 끔·이동 끔, 모르는 Host 는 404 (_ 는 모든 Host)', () => {

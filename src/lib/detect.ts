@@ -424,8 +424,12 @@ const RULES: Rule[] = [
 		const clf = ne.filter((l) => /^\S+ \S+ \S+ \[\d{1,2}\/\w{3}\/\d{4}:\d\d:\d\d:\d\d [+-]\d{4}\] "[^"]*" \d{3} /.test(l)).length;
 		const alb = ne.filter((l) => /^(http|https|h2|grpcs|ws|wss) \d{4}-\d\d-\d\dT\S+ \S+ [\d.:a-f]+:\d+ \S+ (-1|[\d.]+) /.test(l)).length;
 		const json = ne.filter((l) => /^\{.*"(status|status_code)"\s*:\s*"?\d{3}.*"(request|uri|path|request_uri|url)"/.test(l) || /^\{.*"(request|uri|path|request_uri)"\s*:.*"(status|status_code)"\s*:\s*"?\d{3}/.test(l)).length;
-		const best = Math.max(clf, alb, json);
-		if (best >= Math.min(2, ne.length) && best / ne.length >= 0.5) add({ slug: 'accesslog', score: 94, reason: alb >= best ? 'AWS ALB access log' : clf >= best ? `access log (combined·common, ${clf}줄)` : 'JSON access log' });
+		// Envoy 기본 형식: [시각] "요청" 코드 플래그 … (docker logs 에 섞인 Envoy 자체 로그 줄은 세지 않음)
+		const self = ne.filter((l) => /^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+\]\[\d+\]\[\w+\]/.test(l)).length;
+		const envoy = ne.filter((l) => /^\[\d{4}-\d\d-\d\dT[^\]]+\] "[^"]*" \d+ \S+ \d+ \d+ (\d+|-) (\d+|-) "/.test(l)).length;
+		const best = Math.max(clf, alb, json, envoy);
+		const all = envoy >= best ? ne.length - self : ne.length;
+		if (best >= Math.min(2, all) && best / all >= 0.5) add({ slug: 'accesslog', score: 94, reason: envoy >= best ? `Envoy access log (${envoy}줄, 응답 플래그)` : alb >= best ? 'AWS ALB access log' : clf >= best ? `access log (combined·common, ${clf}줄)` : 'JSON access log' });
 	},
 
 	({ t, lines }, add) => {

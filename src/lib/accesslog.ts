@@ -1,6 +1,6 @@
-// access log 분석: nginx·Apache(combined·common), Tomcat·Spring Boot(AccessLogValve, %D·%T), AWS ALB, JSON 한 줄 로그,
+// access log 분석: nginx·Apache(combined·common), Tomcat·Spring Boot(AccessLogValve, %D·%T), AWS ALB, Envoy 기본 형식(응답 플래그), JSON 한 줄 로그,
 // 직접 정한 nginx log_format·Tomcat pattern → 요청 수·상태 코드·응답 시간 추이, 경로별 p50/p95/p99, 느린 요청, IP·스캐너, 502·504·499 원인 짚기.
-import { maxOf } from './utils';
+import { maxOf, pushTo } from './utils';
 import { summarize, type UaSummary } from './useragent';
 import { labeler, replacer, ipv4Like } from './masker';
 
@@ -29,9 +29,13 @@ export type Rec = {
 	host?: string;
 	/** ALB error_reason 등 */
 	note?: string;
+	/** Envoy 응답 플래그 (UF·UH·UT·DC …, 여럿이면 쉼표) */
+	flags?: string;
+	/** Envoy: 고른 백엔드 주소 */
+	upstream?: string;
 };
 
-export type FormatId = 'combined' | 'common' | 'alb' | 'json' | 'custom';
+export type FormatId = 'combined' | 'common' | 'alb' | 'envoy' | 'json' | 'custom';
 export type TimeUnit = 's' | 'ms' | 'us';
 export type ParseResult = { recs: Rec[]; format: FormatId; formatLabel: string; skipped: number[]; total: number; rtUnit?: TimeUnit; rtSource?: string };
 
@@ -141,6 +145,51 @@ function parseAlb(line: string, n: number): Rec | undefined {
 	return r;
 }
 
+// ── Envoy 기본 접속 로그 ──
+// [%START_TIME%] "%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%" %RESPONSE_CODE% %RESPONSE_FLAGS% %BYTES_RECEIVED% %BYTES_SENT%
+// %DURATION% %RESP(X-ENVOY-UPSTREAM-SERVICE-TIME)% "%REQ(X-FORWARDED-FOR)%" "%REQ(USER-AGENT)%" "%REQ(X-REQUEST-ID)%" "%REQ(:AUTHORITY)%" "%UPSTREAM_HOST%"
+const ENVOY_SELF = /^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+\]\[\d+\]\[\w+\]/;
+const ENVOY = /^\[(\d{4}-\d\d-\d\dT[^\]]+)\] "(\S+) (\S+) (\S+)" (\d+) (\S+) (\d+) (\d+) (\d+|-) (\d+|-) "([^"]*)" "([^"]*)" "([^"]*)" "([^"]*)" "([^"]*)"/;
+function parseEnvoy(line: string, n: number): Rec | undefined {
+	const m = ENVOY.exec(line);
+	if (!m) return;
+	const dash = (v: string) => (v === '-' || v === '' ? undefined : v);
+	const r: Rec = { n, t: parseAnyTime(m[1]), status: +m[5], bytes: +m[8], ua: dash(m[12]), host: dash(m[14]), upstream: dash(m[15]), flags: dash(m[6]) };
+	splitRequest(r, `${m[2]} ${m[3]}`);
+	r.proto = m[4];
+	r.ip = dash(m[11])?.split(',')[0].trim();
+	r.rt = m[9] === '-' ? undefined : +m[9] / 1000;
+	r.urt = m[10] === '-' ? undefined : +m[10] / 1000;
+	// 응답을 보내기 전에 클라이언트가 끊으면 Envoy 는 응답 코드 0 에 DC 를 적는다: nginx 의 499 와 같은 일이라 499 로 센다
+	if (r.status === 0 && r.flags?.split(',').includes('DC')) {
+		r.status = 499;
+		r.note = '응답 코드 0 (DC)';
+	}
+	return r;
+}
+
+/** Envoy 응답 플래그: 뜻, 흔한 원인, 심각도 */
+export const ENVOY_FLAGS: Record<string, { what: string; causes: string[]; level: 'error' | 'warning' | 'info' }> = {
+	UH: { what: '살아 있는 백엔드가 하나도 없음 (503)', causes: ['백엔드가 모두 죽었거나 헬스체크(health_checks)에 실패했습니다', '이상 감지(outlier_detection)가 연속 오류로 모두 뺐습니다 (base_ejection_time 뒤에 돌아옴)', 'STRICT_DNS 이름을 못 찾아 끝점이 비었습니다 (컨테이너 이름·네트워크 확인)'], level: 'error' },
+	UF: { what: '백엔드에 연결하지 못함 (503)', causes: ['백엔드 프로세스가 꺼졌거나 포트가 틀렸습니다 (connection refused)', '방화벽·보안 그룹이 막았거나 connect_timeout 안에 연결되지 않았습니다', '배포 중 재시작 순간입니다: 백엔드가 여럿이면 retry_policy 의 connect-failure 로 다른 서버에 다시 보냅니다'], level: 'error' },
+	UT: { what: '백엔드가 제한 시간 안에 응답하지 않음 (504)', causes: ['route 의 timeout(기본 15초)에 걸렸습니다: 걸린 시간이 모두 비슷하면 그 값이 제한 시간입니다', '백엔드에서 그 요청이 느립니다 (느린 쿼리·외부 API 대기·스레드 풀 고갈)'], level: 'error' },
+	URX: { what: '다시 시도 횟수를 다 씀', causes: ['retry_policy 의 num_retries 만큼 다시 보냈지만 모두 실패했습니다: 다른 플래그(UF·UT·UC)가 첫 실패 원인입니다'], level: 'error' },
+	UO: { what: '서킷 브레이커에 걸림 (503, 백엔드 쪽 연결·요청 한도 초과)', causes: ['cluster 의 circuit_breakers 기본값(연결 1024, 대기 요청 1024, 동시 요청 1024)을 넘었습니다', '백엔드가 느려 요청이 쌓였습니다'], level: 'error' },
+	UC: { what: '백엔드가 연결을 끊음', causes: ['백엔드의 keep-alive 시간이 Envoy 보다 짧아 다시 쓰려던 연결이 닫혔습니다 (common_http_protocol_options.idle_timeout 을 백엔드보다 짧게)', '백엔드가 응답 도중 죽었습니다'], level: 'error' },
+	UR: { what: '백엔드가 스트림을 리셋함', causes: ['백엔드가 응답 도중 연결을 리셋했습니다 (재시작·메모리 부족·HTTP/2 오류)'], level: 'error' },
+	UPE: { what: '백엔드 응답이 HTTP 규칙에 어긋남', causes: ['백엔드가 HTTP 가 아닌 것을 보냈거나(HTTPS 포트에 평문 등) 잘못된 헤더를 보냈습니다'], level: 'error' },
+	DF: { what: '백엔드 이름을 DNS 에서 찾지 못함', causes: ['STRICT_DNS·LOGICAL_DNS 의 이름이 틀렸거나 DNS 서버가 응답하지 않습니다'], level: 'error' },
+	NC: { what: '라우트가 가리킨 클러스터가 없음', causes: ['route 의 cluster 이름이 clusters 에 없습니다'], level: 'error' },
+	NR: { what: '맞는 라우트가 없음 (404)', causes: ['Host 가 virtual_hosts 의 domains 와 맞지 않습니다 (IP 로 접속, 다른 도메인, 스캐너)', '경로가 어떤 route 의 match 에도 맞지 않습니다'], level: 'info' },
+	DC: { what: '클라이언트가 응답 전에 연결을 끊음 (nginx 499 와 같음)', causes: ['클라이언트(앱·브라우저·다른 서버)의 제한 시간이 서버 처리 시간보다 짧습니다', '사용자가 페이지를 떠났거나 새로고침했습니다'], level: 'warning' },
+	SI: { what: '스트림이 한동안 아무것도 주고받지 않아 끊음 (stream_idle_timeout, 기본 5분)', causes: ['WebSocket·SSE·긴 다운로드가 조용히 오래 있었습니다: route 나 HCM 의 idle_timeout 을 늘리세요'], level: 'warning' },
+	DPE: { what: '클라이언트 요청이 HTTP 규칙에 어긋남', causes: ['잘못된 요청 줄·헤더, HTTPS 포트에 평문 요청, 스캐너'], level: 'info' },
+	LR: { what: 'Envoy 가 스스로 연결을 리셋함', causes: ['Envoy 쪽 제한(헤더 크기·버퍼)에 걸렸습니다'], level: 'warning' },
+	RL: { what: '초당 요청 제한에 걸림 (429)', causes: ['local_ratelimit·ratelimit 필터의 한도를 넘었습니다'], level: 'warning' },
+	DT: { what: '요청·연결이 최대 지속 시간을 넘음', causes: ['max_stream_duration·max_connection_duration 에 걸렸습니다'], level: 'warning' },
+	OM: { what: '과부하 관리자(overload manager)가 거절함', causes: ['Envoy 메모리·연결 수가 과부하 기준을 넘었습니다'], level: 'error' }
+};
+
 // ── JSON 한 줄 ──
 const JSON_KEYS: Record<keyof Rec | 'request' | 'url', string[]> = {
 	t: ['time', '@timestamp', 'timestamp', 'time_iso8601', 'time_local', 'ts', 'date', 'datetime', 'msec', 'start_time'],
@@ -161,7 +210,9 @@ const JSON_KEYS: Record<keyof Rec | 'request' | 'url', string[]> = {
 	n: [],
 	query: ['query', 'args', 'query_string'],
 	proto: ['protocol', 'server_protocol', 'proto'],
-	note: []
+	note: [],
+	flags: [],
+	upstream: []
 };
 function flatten(o: Record<string, unknown>, pre = '', out: Record<string, unknown> = {}) {
 	for (const [k, v] of Object.entries(o)) {
@@ -336,6 +387,7 @@ export function parseLog(text: string, opts: { format?: string; unit?: TimeUnit 
 	let format: FormatId;
 	if (custom) format = 'custom';
 	else if (sample.some((l) => parseAlb(l, 0))) format = 'alb';
+	else if (sample.some((l) => parseEnvoy(l, 0))) format = 'envoy';
 	else if (sample.filter((l) => parseJsonRec(l.trim(), 0)).length > sample.length / 2) format = 'json';
 	else format = sample.some((l) => CLF.exec(l)?.[8] !== undefined) ? 'combined' : 'common';
 	const recs: (Rec & { bare?: string[]; rtD?: number; rtKey?: string })[] = [];
@@ -344,8 +396,10 @@ export function parseLog(text: string, opts: { format?: string; unit?: TimeUnit 
 	for (let i = 0; i < lines.length; i++) {
 		const l = lines[i];
 		if (!l.trim() || l.startsWith('#')) continue;
+		// docker logs envoy 에 섞여 나오는 Envoy 자체 로그 ([2026-12-30 15:37:28.054][1][info][main] …) 는 접속 로그가 아니다
+		if (format === 'envoy' && ENVOY_SELF.test(l)) continue;
 		total++;
-		const r = custom ? parseCustom(custom, l, i + 1) : format === 'alb' ? parseAlb(l, i + 1) : format === 'json' ? parseJsonRec(l.trim(), i + 1) : parseClfLine(l, i + 1);
+		const r = custom ? parseCustom(custom, l, i + 1) : format === 'alb' ? parseAlb(l, i + 1) : format === 'envoy' ? parseEnvoy(l, i + 1) : format === 'json' ? parseJsonRec(l.trim(), i + 1) : parseClfLine(l, i + 1);
 		if (r) recs.push(r);
 		else skipped.push(i + 1);
 	}
@@ -371,10 +425,10 @@ export function parseLog(text: string, opts: { format?: string; unit?: TimeUnit 
 		}
 	} else if (recs.some((r) => r.rt !== undefined)) {
 		rtUnit = 's';
-		rtSource = format === 'alb' ? 'request + target + response processing time' : 'request_time';
+		rtSource = format === 'alb' ? 'request + target + response processing time' : format === 'envoy' ? '%DURATION% (ms)' : 'request_time';
 	}
 	for (const r of recs) delete r.bare, delete r.rtD, delete r.rtKey;
-	const LABEL: Record<FormatId, string> = { combined: 'combined (nginx·Apache 기본)', common: 'common (Tomcat·Spring Boot 기본)', alb: 'AWS ALB', json: 'JSON 한 줄 로그', custom: custom ? `직접 정한 형식 (${custom.kind === 'nginx' ? 'nginx log_format' : 'Tomcat pattern'})` : '' };
+	const LABEL: Record<FormatId, string> = { combined: 'combined (nginx·Apache 기본)', common: 'common (Tomcat·Spring Boot 기본)', alb: 'AWS ALB', envoy: 'Envoy 기본 접속 로그', json: 'JSON 한 줄 로그', custom: custom ? `직접 정한 형식 (${custom.kind === 'nginx' ? 'nginx log_format' : 'Tomcat pattern'})` : '' };
 	return { recs, format, formatLabel: LABEL[format], skipped, total, rtUnit, rtSource };
 }
 
@@ -556,6 +610,27 @@ function findings(a: Analysis, p: ParseResult): Finding[] {
 	const s5 = a.statusClass['5'];
 	if (s5) out.push({ level: s5 / n >= 0.01 ? 'error' : 'warning', title: `5xx 오류 ${s5}건 (${pctStr(s5, n)})`, facts: a.statuses.filter((s) => s.code >= 500).map((s) => `${s.code}: ${s.count}건 — ${s.paths.slice(0, 3).map(([x, c]) => `${x} (${c})`).join(', ')}`), causes: [], checks: [], lines: recs.filter((r) => (r.status ?? 0) >= 500).slice(0, 5).map((r) => r.n) });
 
+	// Envoy: 응답 플래그가 실패 이유를 바로 적는다
+	if (p.format === 'envoy') {
+		const by = new Map<string, Rec[]>();
+		for (const r of recs) for (const f of r.flags?.split(',') ?? []) pushTo(by, f, r);
+		const order = { error: 0, warning: 1, info: 2 };
+		for (const [f, rs] of [...by].sort((x, y) => order[(ENVOY_FLAGS[x[0]]?.level ?? 'info')] - order[(ENVOY_FLAGS[y[0]]?.level ?? 'info')] || y[1].length - x[1].length)) {
+			const d = ENVOY_FLAGS[f];
+			const ups = new Map<string, number>();
+			for (const r of rs) if (r.upstream) ups.set(r.upstream, (ups.get(r.upstream) ?? 0) + 1);
+			const codes = [...new Set(rs.map((r) => (r.note === '응답 코드 0 (DC)' ? 0 : r.status)))].join('·');
+			out.push({
+				level: d?.level ?? 'info',
+				title: `Envoy ${f} ${rs.length}건: ${d?.what ?? '응답 플래그 (Envoy 문서의 access log 응답 플래그 참고)'}`,
+				facts: [`응답 코드 ${codes}`, `경로: ${topPaths(rs).join(', ')}`, ...(ups.size ? [`백엔드: ${[...ups].sort((x, y) => y[1] - x[1]).slice(0, 3).map(([u, c]) => `${u} (${c})`).join(', ')}`] : ['고른 백엔드 없음 (백엔드까지 가지 않음)'])],
+				causes: d?.causes ?? [],
+				checks: f === 'UH' || f === 'UF' || f === 'UO' ? [{ label: '클러스터·끝점 상태 (admin 을 열었다면)', cmd: 'curl -s localhost:9901/clusters | grep -E "health_flags|cx_connect_fail|rq_error"' }] : [],
+				lines: rs.slice(0, 5).map((r) => r.n)
+			});
+		}
+	}
+
 	const r502 = of(502);
 	if (r502.length) {
 		const fast = r502.filter((r) => r.rt !== undefined && r.rt < 0.5).length;
@@ -582,7 +657,8 @@ function findings(a: Analysis, p: ParseResult): Finding[] {
 			facts: [`경로: ${topPaths(r504).join(', ')}`, ...(med !== undefined ? [`걸린 시간 ${same ? '거의 같음' : '중앙값'}: ${fmtS(med)}${same ? ' — 프록시의 제한 시간에 걸린 것' : ''}`] : [])],
 			causes: [
 				...(p.format === 'alb' ? ['ALB: 대상이 idle timeout(기본 60초) 안에 응답하지 않았거나 연결이 끊겼습니다'] : []),
-				...(med !== undefined && Math.abs(med - 60) < 2 ? ['nginx proxy_read_timeout 기본값(60초)에 걸렸습니다'] : med !== undefined && same ? [`프록시 제한 시간(약 ${fmtS(med)})에 걸렸습니다: nginx proxy_read_timeout·ALB idle timeout 을 확인하세요`] : []),
+				...(p.format === 'envoy' && med !== undefined && Math.abs(med - 15) < 1 ? ['Envoy route timeout 기본값(15초)에 걸렸습니다'] : []),
+				...(med !== undefined && Math.abs(med - 60) < 2 ? ['nginx proxy_read_timeout 기본값(60초)에 걸렸습니다'] : med !== undefined && same ? [`프록시 제한 시간(약 ${fmtS(med)})에 걸렸습니다: ${p.format === 'envoy' ? 'Envoy route 의 timeout' : 'nginx proxy_read_timeout·ALB idle timeout'} 을 확인하세요`] : []),
 				'백엔드에서 그 요청이 느립니다 (느린 쿼리·외부 API 대기·스레드 풀 고갈)',
 				'오래 걸리는 작업이면 제한 시간을 늘리기보다 비동기(작업 접수 후 상태 조회)로 바꾸는 것이 낫습니다'
 			],
@@ -596,7 +672,7 @@ function findings(a: Analysis, p: ParseResult): Finding[] {
 		const med = pct(rts, 0.5);
 		out.push({
 			level: 'warning',
-			title: `499 ${r499.length}건: 클라이언트가 응답을 기다리다 먼저 끊음 (nginx)`,
+			title: `499 ${r499.length}건: 클라이언트가 응답을 기다리다 먼저 끊음 (${p.format === 'envoy' ? 'Envoy 는 응답 코드 0 · DC' : 'nginx'})`,
 			facts: [`경로: ${topPaths(r499).join(', ')}`, ...(med !== undefined ? [`끊기까지 중앙값 ${fmtS(med)}`] : [])],
 			causes: ['클라이언트(앱·브라우저·다른 서버)의 제한 시간이 서버 처리 시간보다 짧습니다. 끊기까지 걸린 시간이 비슷하면 그것이 클라이언트 제한 시간입니다', '사용자가 페이지를 떠났거나 새로고침했습니다', '앞단 로드 밸런서의 idle timeout 이 nginx 보다 짧습니다'],
 			checks: [],
@@ -606,7 +682,7 @@ function findings(a: Analysis, p: ParseResult): Finding[] {
 	const r460 = of(460);
 	if (r460.length) out.push({ level: 'warning', title: `460 ${r460.length}건: 클라이언트가 ALB 의 응답 전에 연결을 끊음`, facts: [`경로: ${topPaths(r460).join(', ')}`], causes: ['클라이언트 제한 시간이 대상(백엔드) 처리 시간보다 짧습니다 (nginx 의 499 와 같음)'], checks: [], lines: r460.slice(0, 5).map((r) => r.n) });
 	const r413 = of(413);
-	if (r413.length) out.push({ level: 'warning', title: `413 요청 본문이 너무 큼 ${r413.length}건`, facts: [`경로: ${topPaths(r413).join(', ')}`], causes: ['nginx client_max_body_size(기본 1m)보다 큰 업로드입니다', 'Spring 은 spring.servlet.multipart.max-file-size·max-request-size 도 함께 늘려야 합니다'], checks: [{ label: 'nginx 설정', cmd: 'client_max_body_size 20m;' }], lines: r413.slice(0, 5).map((r) => r.n) });
+	if (r413.length) out.push({ level: 'warning', title: `413 요청 본문이 너무 큼 ${r413.length}건`, facts: [`경로: ${topPaths(r413).join(', ')}`], causes: [p.format === 'envoy' ? 'Envoy buffer 필터의 max_request_bytes 보다 큰 업로드입니다 (필터가 없으면 per_connection_buffer_limit_bytes)' : 'nginx client_max_body_size(기본 1m)보다 큰 업로드입니다', 'Spring 은 spring.servlet.multipart.max-file-size·max-request-size 도 함께 늘려야 합니다'], checks: [p.format === 'envoy' ? { label: 'Envoy buffer 필터', cmd: 'max_request_bytes: 20971520' } : { label: 'nginx 설정', cmd: 'client_max_body_size 20m;' }], lines: r413.slice(0, 5).map((r) => r.n) });
 	const r429 = of(429);
 	if (r429.length) out.push({ level: 'warning', title: `429 요청이 너무 많음 ${r429.length}건`, facts: [`경로: ${topPaths(r429).join(', ')}`, `IP: ${[...new Set(r429.map((r) => r.ip))].slice(0, 5).join(', ')}`], causes: ['초당 요청 제한(limit_req 등)에 걸렸습니다. 정상 사용자라면 burst 를 늘리세요'], checks: [], lines: r429.slice(0, 5).map((r) => r.n) });
 	const s4 = a.statusClass['4'];

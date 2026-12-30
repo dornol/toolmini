@@ -18,7 +18,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 318,
+     "src": 319,
      "@lucide/svelte": 65,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -45,7 +45,7 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "14215e78f68176a4"
+     "hash": "780aaf39596754a8"
     }
    ]
   },
@@ -61,12 +61,12 @@
    },
    "weight": {
     "kb": {
-     "js": 311,
+     "js": 318,
      "css": 191,
      "wasm": 0
     },
     "packages": {
-     "src": 140,
+     "src": 147,
      "@lucide/svelte": 62,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -75,8 +75,8 @@
    "axe-after": [],
    "axe-light": [],
    "keyboard": {
-    "reached": 7,
-    "focusable": 7,
+    "reached": 8,
+    "focusable": 8,
     "missed": [],
     "trap": null,
     "noRing": []
@@ -93,23 +93,27 @@
    "outputs": [
     {
      "step": "열기",
-     "hash": "82f40a92ab96df98"
+     "hash": "6de5110ab195332d"
     },
     {
      "step": "예시: nginx (시간 포함)",
-     "hash": "8708f8bed69321c3"
+     "hash": "cf7b1316f2b66609"
     },
     {
      "step": "예시: Tomcat·Spring Boot",
-     "hash": "68abe3500b2598f1"
+     "hash": "95e94671070c1832"
     },
     {
      "step": "예시: AWS ALB",
-     "hash": "c29f63ae90437796"
+     "hash": "4840fdfe0ebf370d"
+    },
+    {
+     "step": "예시: Envoy",
+     "hash": "83b3503727a22f34"
     },
     {
      "step": "User-Agent 만 붙여 넣기 (브라우저·봇·도구)",
-     "hash": "5932905a3879a307"
+     "hash": "94e1d185d8106313"
     }
    ]
   },
@@ -625,7 +629,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 114,
+     "src": 115,
      "@lucide/svelte": 62,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -788,12 +792,12 @@
    },
    "weight": {
     "kb": {
-     "js": 333,
+     "js": 334,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 161,
+     "src": 162,
      "svelte": 62,
      "@lucide/svelte": 62,
      "@sveltejs/kit": 35
@@ -848,7 +852,7 @@
    },
    "weight": {
     "kb": {
-     "js": 270,
+     "js": 271,
      "css": 190,
      "wasm": 0
     },
@@ -2446,7 +2450,7 @@
    },
    "weight": {
     "kb": {
-     "js": 300,
+     "js": 301,
      "css": 190,
      "wasm": 0
     },
@@ -2503,7 +2507,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 149,
+     "src": 150,
      "@lucide/svelte": 63,
      "svelte": 62,
      "@noble/curves": 58,
@@ -2688,7 +2692,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 142,
+     "src": 143,
      "@lucide/svelte": 62,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -2743,7 +2747,7 @@
    },
    "weight": {
     "kb": {
-     "js": 363,
+     "js": 364,
      "css": 190,
      "wasm": 0
     },
@@ -2921,7 +2925,7 @@
    },
    "weight": {
     "kb": {
-     "js": 349,
+     "js": 350,
      "css": 190,
      "wasm": 0
     },
@@ -3250,7 +3254,7 @@
     "packages": {
      "@mermaid-js/core": 276,
      "highlight.js": 198,
-     "src": 105,
+     "src": 106,
      "@mermaid-js/shared": 85,
      "@lucide/svelte": 62,
      "svelte": 62,
@@ -3536,7 +3540,7 @@
    },
    "weight": {
     "kb": {
-     "js": 275,
+     "js": 276,
      "css": 190,
      "wasm": 0
     },
@@ -3806,7 +3810,7 @@
     },
     "packages": {
      "@cantoo/pdf-lib": 422,
-     "src": 89,
+     "src": 90,
      "@lucide/svelte": 63,
      "svelte": 62,
      "culori": 54,
@@ -4721,7 +4725,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 141,
+     "src": 142,
      "@lucide/svelte": 62,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -4892,7 +4896,7 @@
    },
    "weight": {
     "kb": {
-     "js": 446,
+     "js": 447,
      "css": 191,
      "wasm": 0
     },
@@ -5135,7 +5139,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 95,
+     "src": 96,
      "@lucide/svelte": 62,
      "svelte": 62,
      "@sveltejs/kit": 35
@@ -5440,7 +5444,7 @@
    },
    "weight": {
     "kb": {
-     "js": 274,
+     "js": 275,
      "css": 190,
      "wasm": 0
     },
@@ -5509,7 +5513,7 @@
      "wasm": 0
     },
     "packages": {
-     "src": 114,
+     "src": 115,
      "yaml": 94,
      "@lucide/svelte": 62,
      "svelte": 62,

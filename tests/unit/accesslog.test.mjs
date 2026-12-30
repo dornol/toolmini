@@ -1,6 +1,7 @@
 import { it } from 'vitest';
 // accesslog.ts 단위 테스트. 고정 자료: ../fixtures/accesslog/make.sh 가 nginx(리버스 프록시 → echo·응답 없는 백엔드·없는 백엔드)로
-// 만든 combined·timed·JSON 로그, spring/make.sh 의 Tomcat(Spring Boot 3.5, %D) 로그, make-alb.py 가 만든 ALB 합성 로그
+// 만든 combined·timed·JSON 로그, spring/make.sh 의 Tomcat(Spring Boot 3.5, %D) 로그, make-alb.py 가 만든 ALB 합성 로그,
+// make-envoy.sh 가 envoy.ts 의 설정으로 실제 Envoy 1.39 를 띄워 만든 기본 접속 로그
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as A from '../../src/lib/accesslog.ts';
@@ -80,6 +81,46 @@ t('Tomcat %D: Spring Boot 3(Tomcat 10.1) 은 µs 로 보고, pattern 을 넣어�
 	assert.equal(c.a.rt.max, a.rt.max);
 	const ms = run('tomcat-D.log', { unit: 'ms' });
 	assert.equal(ms.a.rt.max, a.rt.max * 1000);
+});
+
+t('Envoy 기본 접속 로그: 시간(ms)·XFF 의 클라이언트 IP·고른 백엔드, 응답 플래그마다 뜻과 원인, 0 DC 는 499', async () => {
+	const { p, a } = run('envoy.log');
+	assert.equal(p.format, 'envoy');
+	assert.equal(p.formatLabel, 'Envoy 기본 접속 로그');
+	assert.deepEqual([p.recs.length, p.skipped.length, p.rtUnit, p.rtSource], [26, 0, 's', '%DURATION% (ms)']);
+	const ut = p.recs.find((r) => r.flags === 'UT');
+	assert.deepEqual([ut.status, ut.ip, ut.upstream, ut.host, ut.method, ut.proto], [504, '198.51.100.10', '198.51.100.22:8080', 'shop.example.com', 'GET', 'HTTP/1.1']);
+	assert.ok(ut.rt >= 2 && ut.rt < 2.1, '제한 시간 2초');
+	assert.equal(p.recs[0].t, Date.parse(read('envoy.log').slice(1, 25)), '[%START_TIME%] 는 UTC ISO');
+	const dc = p.recs.filter((r) => r.flags === 'DC');
+	assert.deepEqual(dc.map((r) => [r.status, r.note]), [[499, '응답 코드 0 (DC)'], [499, '응답 코드 0 (DC)']]);
+	const statuses = Object.fromEntries(a.statuses.map((s) => [s.code, s.count]));
+	assert.deepEqual(statuses, { 200: 13, 404: 1, 413: 1, 499: 2, 503: 5, 504: 4 });
+	const f = (flag) => a.findings.find((x) => x.title.startsWith(`Envoy ${flag} `));
+	assert.match(f('UH').title, /^Envoy UH 3건: 살아 있는 백엔드가 하나도 없음/);
+	assert.equal(f('UH').level, 'error');
+	assert.match(f('UH').facts.join(), /고른 백엔드 없음/);
+	assert.match(f('UF').facts.join(), /백엔드: 198\.51\.100\.23:8080 \(2\)/);
+	assert.match(f('UT').causes.join(), /route 의 timeout\(기본 15초\)/);
+	assert.match(f('DC').facts.join(), /응답 코드 0/);
+	assert.equal(f('NR').level, 'info');
+	assert.deepEqual(
+		a.findings.filter((x) => x.title.startsWith('Envoy')).map((x) => x.title.split(' ')[1]),
+		['UT', 'UH', 'UF', 'DC', 'NR'],
+		'오류 → 경고 → 참고, 같은 수준이면 많은 것부터'
+	);
+	assert.match(titles(a), /499 2건: 클라이언트가 응답을 기다리다 먼저 끊음 \(Envoy 는 응답 코드 0 · DC\)/);
+	assert.match(a.findings.find((x) => x.title.startsWith('504')).causes.join(), /Envoy route 의 timeout/);
+	assert.match(a.findings.find((x) => x.title.startsWith('413')).causes.join(), /max_request_bytes/);
+	// 페이지의 예시 버튼은 이 고정 자료 그대로
+	const S = await import('../../src/lib/accesslog-samples.ts');
+	assert.equal(S.ENVOY, read('envoy.log').trimEnd());
+	// docker logs 에 섞인 Envoy 자체 로그는 건너뛰되 읽지 못한 줄로 세지 않는다
+	const mixed = A.parseLog(`[2026-12-30 15:37:28.054][1][info][main] [source/server/server.cc:467] initializing epoch 0\n${read('envoy.log')}[2026-12-30 15:40:00.000][1][warning][main] [source/server/server.cc:900] caught SIGTERM\n`);
+	assert.deepEqual([mixed.format, mixed.recs.length, mixed.total, mixed.skipped.length], ['envoy', 26, 26, 0]);
+	// 처음 보는 플래그·여러 플래그도 읽는다
+	const odd = A.analyze(A.parseLog('[2026-12-30T15:34:34.642Z] "GET /x HTTP/2" 503 UF,URX 0 91 12 - "-" "-" "id" "a.example.com" "10.0.0.1:8080"\n[2026-12-30T15:34:35.000Z] "GET /y HTTP/2" 200 ZZ 0 5 1 1 "-" "-" "id" "a.example.com" "10.0.0.1:8080"'));
+	assert.deepEqual(odd.findings.filter((x) => x.title.startsWith('Envoy')).map((x) => x.title.split(':')[0]), ['Envoy UF 1건', 'Envoy URX 1건', 'Envoy ZZ 1건']);
 });
 
 t('AWS ALB: 처리 시간 합, error_reason, 460', () => {
