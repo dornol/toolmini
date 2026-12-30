@@ -236,6 +236,17 @@ export const EXAMPLES: { name: string; code: string }[] = [
     "src/test/"
     "build.gradle.kts"
     "Dockerfile"`
+	},
+	{
+		name: '겹치는 범위 (venn)',
+		code: `venn-beta
+  title "필요한 기술"
+  set FE["프론트엔드"]
+  set BE["백엔드"]
+  set OPS["운영"]
+  union FE,BE["풀스택"]
+  union BE,OPS["DevOps"]
+  union FE,BE,OPS["전부"]`
 	}
 ];
 

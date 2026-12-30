@@ -17,7 +17,7 @@ const renderError = (code) => {
 };
 
 it('예제 다이어그램은 모두 글자를 SVG 로만 그린다 (foreignObject 없음: canvas 가 더럽혀지지 않아 PNG·DOCX 로 다시 그리는 길이 없다)', () => {
-	assert.equal(EXAMPLES.length, 12);
+	assert.equal(EXAMPLES.length, 13);
 	for (const e of EXAMPLES) {
 		// 붙여 넣으면 mermaid 로 알아보고(홈 화면 추천), 텍스트로 그릴 수 있다
 		assert.match(e.code, MERMAID_START, e.name);

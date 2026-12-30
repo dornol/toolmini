@@ -217,6 +217,18 @@
     270
    ],
    "ink": 0.076
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1600,
+    "h": 904
+   },
+   "doc": [
+    657,
+    371
+   ],
+   "ink": 0.182
   }
  ],
  "headings": [
@@ -232,7 +244,8 @@
   "Heading2 Git 브랜치 (gitGraph)",
   "Heading2 칸반 (kanban)",
   "Heading2 원인 분석 (ishikawa)",
-  "Heading2 폴더 구조 (treeView)"
+  "Heading2 폴더 구조 (treeView)",
+  "Heading2 겹치는 범위 (venn)"
  ],
  "missing": [
   "원격",
@@ -460,6 +473,18 @@
      270
     ],
     "ink": 0.076
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1600,
+     "h": 904
+    },
+    "doc": [
+     657,
+     371
+    ],
+    "ink": 0.182
    }
   ],
   "headings": [
@@ -475,7 +500,8 @@
    "Heading2 Git 브랜치 (gitGraph)",
    "Heading2 칸반 (kanban)",
    "Heading2 원인 분석 (ishikawa)",
-   "Heading2 폴더 구조 (treeView)"
+   "Heading2 폴더 구조 (treeView)",
+   "Heading2 겹치는 범위 (venn)"
   ],
   "missing": [
    "원격",
