@@ -26,6 +26,7 @@ import * as AP from '../../src/lib/apache.ts';
 import * as TR from '../../src/lib/traefik.ts';
 import * as CD from '../../src/lib/caddy.ts';
 import * as HP from '../../src/lib/haproxy.ts';
+import * as EV from '../../src/lib/envoy.ts';
 import * as V from '../../src/lib/vuln.ts';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -247,6 +248,13 @@ for (const b of ['chromium', 'firefox', 'webkit'])
 			assert.deepEqual(o.haproxy[k].checks, HP.checks(opt).map((c) => c.text), `${b} haproxy ${k}`);
 		}
 		assert.match(o.haproxy.docker.conf, /^backend app_front\n {4}server front1 web:80$/m, b);
+		// /envoy 화면의 envoy.yaml·주의점·실행 명령은 envoy.ts 와 같다
+		for (const [k, opt] of [['def', EV.DEFAULTS], ['multi', { ...EV.DEFAULTS, upstreams: ['app1:8080 weight=2', 'app2:8080'], balance: 'ip_hash', healthPath: '/healthz', mode: 'spa', frontUrl: 'web:80', tls: 'none' }]]) {
+			assert.equal(o.envoy[k].conf.trim(), EV.build(opt).trim(), `${b} envoy ${k}`);
+			assert.deepEqual(o.envoy[k].checks, EV.checks(opt).map((c) => c.text), `${b} envoy ${k}`);
+			assert.ok(o.envoy[k].run.includes(EV.runCommand(opt)), `${b} envoy ${k} run`);
+		}
+		assert.match(o.envoy.multi.conf, /^ {4}lb_policy: RING_HASH$/m, b);
 		// /nginx 오류 로그 (?tab=errlog, 1.28 debian): 알림 제목이 nginxerr.ts 와 같고, 표는 info·notice 를 뺀 줄, /pool 의 「모두 죽음」 은 502
 		{
 			const evs = NGE.parseNginxError(fs.readFileSync(new URL('../fixtures/nginxerr/nginx-1.28-debian.error.txt', import.meta.url), 'utf8'));

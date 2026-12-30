@@ -606,7 +606,7 @@ out.lsof = {
 	procs: (await page.locator("#lsof-procs tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
 	deleted: (await page.locator("#lsof-deleted tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim())
 };
-// /nginx 만들기 (공용 ProxyForm) 와 /apache·/traefik·/caddy·/haproxy: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
+// /nginx 만들기 (공용 ProxyForm) 와 /apache·/traefik·/caddy·/haproxy·/envoy: 기본값 설정, 배치·WebSocket 방식을 바꾸면 따라 바뀜
 step = "proxyform";
 await page.goto(`${base}/nginx/`);
 await settle();
@@ -658,6 +658,21 @@ await settle();
 await page.locator("#tr-front").fill("web:80");
 await settle();
 out.haproxy.docker = await hpOut();
+// /envoy: 기본값 envoy.yaml·실행 명령, 백엔드 둘(weight)·같은 사용자는 같은 서버·SPA·HTTPS 없음으로 바꾸면 따라 바뀜
+await page.goto(`${base}/envoy/`);
+await settle();
+const evOut = async () => ({ conf: await page.locator("#ev-conf").innerText(), checks: await page.locator(".ev-check").allInnerTexts(), run: await page.locator("#ev-run").textContent() });
+out.envoy = { def: await evOut() };
+await page.locator("textarea").first().fill("app1:8080 weight=2\napp2:8080");
+await settle();
+await page.getByLabel("나누는 방식").selectOption("ip_hash");
+await page.locator("#px-health").fill("/healthz");
+await page.getByLabel("구성").selectOption("spa");
+await settle();
+await page.locator("#tr-front").fill("web:80");
+await page.getByLabel("HTTPS 인증서").selectOption("none");
+await settle();
+out.envoy.multi = await evOut();
 // /nginx 오류 로그 탭: error.log → 종류별 알림, 줄 표
 step = "nginxerr";
 await page.goto(`${base}/nginx/?tab=errlog`);
