@@ -181,6 +181,42 @@
     181
    ],
    "ink": 0.061
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 1256,
+    "h": 276
+   },
+   "doc": [
+    628,
+    138
+   ],
+   "ink": 0.088
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 836,
+    "h": 1160
+   },
+   "doc": [
+    418,
+    580
+   ],
+   "ink": 0.037
+  },
+  {
+   "type": "png",
+   "px": {
+    "w": 362,
+    "h": 540
+   },
+   "doc": [
+    181,
+    270
+   ],
+   "ink": 0.076
   }
  ],
  "headings": [
@@ -193,7 +229,10 @@
   "Heading2 일정 (gantt)",
   "Heading2 파이 (pie)",
   "Heading2 마인드맵 (mindmap)",
-  "Heading2 Git 브랜치 (gitGraph)"
+  "Heading2 Git 브랜치 (gitGraph)",
+  "Heading2 칸반 (kanban)",
+  "Heading2 원인 분석 (ishikawa)",
+  "Heading2 폴더 구조 (treeView)"
  ],
  "missing": [
   "원격",
@@ -385,6 +424,42 @@
      181
     ],
     "ink": 0.061
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 1256,
+     "h": 276
+    },
+    "doc": [
+     628,
+     138
+    ],
+    "ink": 0.088
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 836,
+     "h": 1160
+    },
+    "doc": [
+     418,
+     580
+    ],
+    "ink": 0.037
+   },
+   {
+    "type": "png",
+    "px": {
+     "w": 362,
+     "h": 540
+    },
+    "doc": [
+     181,
+     270
+    ],
+    "ink": 0.076
    }
   ],
   "headings": [
@@ -397,7 +472,10 @@
    "Heading2 일정 (gantt)",
    "Heading2 파이 (pie)",
    "Heading2 마인드맵 (mindmap)",
-   "Heading2 Git 브랜치 (gitGraph)"
+   "Heading2 Git 브랜치 (gitGraph)",
+   "Heading2 칸반 (kanban)",
+   "Heading2 원인 분석 (ishikawa)",
+   "Heading2 폴더 구조 (treeView)"
   ],
   "missing": [
    "원격",

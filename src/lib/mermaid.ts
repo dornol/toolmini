@@ -197,8 +197,47 @@ export const EXAMPLES: { name: string; code: string }[] = [
   checkout main
   merge feature
   commit`
+	},
+	{
+		name: '칸반 (kanban)',
+		code: `kanban
+  todo[할 일]
+    t1[로그인 API 설계]@{ assigned: "민수", priority: "High" }
+    t2[주문 목록 화면]
+  doing[진행 중]
+    t3[결제 연동]@{ ticket: "PAY-12", priority: "Very High" }
+  done[완료]
+    t4[회원 가입]`
+	},
+	{
+		name: '원인 분석 (ishikawa)',
+		code: `ishikawa
+  배포 후 응답 지연
+    코드
+      N+1 쿼리
+      캐시 미적용
+    인프라
+      커넥션 풀 부족
+      GC 정지
+    데이터
+      인덱스 누락
+    운영
+      트래픽 급증`
+	},
+	{
+		name: '폴더 구조 (treeView)',
+		code: `treeView-beta
+  "my-app/"
+    "src/main/"
+      "kotlin/"
+        "OrderService.kt"
+      "resources/"
+        "application.yml"
+    "src/test/"
+    "build.gradle.kts"
+    "Dockerfile"`
 	}
 ];
 
 /** 글의 첫 줄이 mermaid 다이어그램 선언인가 */
-export const MERMAID_START = /^\s*(?:%%\{[\s\S]*?\}%%\s*)?(?:---\n[\s\S]*?\n---\s*\n)?\s*(flowchart\s+(TB|TD|BT|RL|LR)\b|graph\s+(TB|TD|BT|RL|LR)\b|sequenceDiagram\b|classDiagram\b|stateDiagram(-v2)?\b|erDiagram\b|gantt\b|pie\b|journey\b|mindmap\b|gitGraph\b|timeline\b|quadrantChart\b|xychart-beta\b|sankey-beta\b|block-beta\b|C4Context\b|requirementDiagram\b|architecture-beta\b|kanban\b|packet-beta\b)/;
+export const MERMAID_START = /^\s*(?:%%\{[\s\S]*?\}%%\s*)?(?:---\n[\s\S]*?\n---\s*\n)?\s*(flowchart\s+(TB|TD|BT|RL|LR)\b|graph\s+(TB|TD|BT|RL|LR)\b|sequenceDiagram\b|classDiagram\b|stateDiagram(-v2)?\b|erDiagram\b|gantt\b|pie\b|journey\b|mindmap\b|gitGraph\b|timeline\b|quadrantChart\b|xychart-beta\b|sankey-beta\b|block-beta\b|C4Context\b|requirementDiagram\b|architecture-beta\b|kanban\b|packet-beta\b|ishikawa(-beta)?\b|treeView-beta\b|venn-beta\b)/;

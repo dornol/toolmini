@@ -1,7 +1,25 @@
 {
  "version": "161.0.8219.4",
- "status": "다이어그램 9개",
+ "status": "다이어그램 12개",
  "diagrams": [
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
+  {
+   "svg": true,
+   "error": false,
+   "wide": true,
+   "text": true
+  },
   {
    "svg": true,
    "error": false,
@@ -77,11 +95,11 @@
  "saved": {
   "dataImages": 2,
   "blob": false,
-  "svgs": 9
+  "svgs": 12
  },
  "savedTitle": "doc",
  "pdf": {
-  "pages": 8,
+  "pages": 10,
   "pngImage": true,
   "svgVector": true
  },

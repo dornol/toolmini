@@ -2,7 +2,8 @@ import { it } from 'vitest';
 // mermaid 13 의 render 명령(node_modules/.bin/mermaid, 브라우저 없이 같은 렌더러)으로 실제 SVG 를 그려 본다
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { EXAMPLES, labelSvg, errorLine, withInit } from '../../src/lib/mermaid.ts';
+import { EXAMPLES, labelSvg, errorLine, withInit, MERMAID_START } from '../../src/lib/mermaid.ts';
+import { detect } from '../../src/lib/detect.ts';
 
 const BIN = new URL('../../node_modules/.bin/mermaid', import.meta.url).pathname;
 const render = (code) => execFileSync(BIN, ['render', '-', '--format', 'svg'], { input: code, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] });
@@ -16,8 +17,12 @@ const renderError = (code) => {
 };
 
 it('예제 다이어그램은 모두 글자를 SVG 로만 그린다 (foreignObject 없음: canvas 가 더럽혀지지 않아 PNG·DOCX 로 다시 그리는 길이 없다)', () => {
-	assert.ok(EXAMPLES.length >= 9);
+	assert.equal(EXAMPLES.length, 12);
 	for (const e of EXAMPLES) {
+		// 붙여 넣으면 mermaid 로 알아보고(홈 화면 추천), 텍스트로 그릴 수 있다
+		assert.match(e.code, MERMAID_START, e.name);
+		assert.equal(detect(e.code + '\n')[0].target, 'mermaid', e.name);
+		assert.ok(render(e.code).length > 500, e.name);
 		const svg = render(withInit(e.code, { theme: 'dark' }));
 		assert.match(svg, /^<svg\b[^>]*role="img"/, e.name);
 		assert.doesNotMatch(svg, /<foreignObject/i, e.name);
