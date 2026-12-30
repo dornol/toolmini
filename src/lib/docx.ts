@@ -4,7 +4,7 @@
  */
 import { isZip, listEntries, readText, readEntry, type ZipEntry } from './zip.js';
 import type { HwpJson, Parsed, Paragraph, Inline, Block, Table, Row, Cell, TextStyle, HwpImage } from './hwp.js';
-import { paragraphText, tableGrid, toMarkdownTable } from './hwp.js';
+import { paragraphText, tableGrid, toMarkdownTable, jsonText } from './hwp.js';
 
 import { parseXml, els, child, children, find, textIn, type El } from './xml.js';
 export { parseXml, type El };
@@ -134,7 +134,7 @@ export async function readDocx(b: Uint8Array): Promise<Parsed> {
 		},
 		sections: [{ index: 0, content, header: await hf('header'), footer: await hf('footer') }]
 	};
-	return { json, text: toText(json), markdown: toMarkdown(json), images, lenient: false };
+	return { json, text: jsonText(json), markdown: toMarkdown(json), images, lenient: false };
 }
 
 function resolve(dir: string, t: string): string {
@@ -358,16 +358,6 @@ function tableParas(t: Table): Paragraph[] {
 }
 
 // ── 텍스트·Markdown ──
-function toText(j: HwpJson): string {
-	const out: string[] = [];
-	for (const s of j.sections)
-		for (const b of s.content) {
-			if ('Paragraph' in b) out.push(paragraphText(b.Paragraph));
-			else for (const r of b.Table.rows) for (const c of r.cells) out.push(c.content.map(paragraphText).join('\n'));
-		}
-	return out.join('\n') + '\n';
-}
-
 const mdEsc = (s: string) => s.replace(/([\\`*_[\]<>])/g, '\\$1');
 function inlineMd(c: Inline): string {
 	if (c === 'LineBreak' || (typeof c === 'object' && 'LineBreak' in c)) return '  \n';

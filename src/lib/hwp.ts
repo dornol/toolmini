@@ -4,7 +4,7 @@
  * wasm(약 2.2MB, gzip 0.9MB)은 처음 쓸 때만 받는다.
  */
 
-// ── unhwp JSON 모양 (unhwp 0.25 의 model 을 serde 로 내보낸 것) ──
+// ── unhwp JSON 모양 (unhwp 0.29 의 model 을 serde 로 내보낸 것) ──
 import { maxOf } from './utils';
 export type TextStyle = { bold?: boolean; italic?: boolean; underline?: boolean; strikethrough?: boolean; superscript?: boolean; subscript?: boolean; color?: string | null; font_size?: number | null };
 export type Inline =
@@ -14,6 +14,7 @@ export type Inline =
 	| { Image: { id: string; alt_text?: string | null; width?: number | null; height?: number | null } }
 	| { Equation: { script: string; latex?: string | null } }
 	| { Footnote: string }
+	| { Comment: { text: string; author?: string | null } }
 	| { Link: { text: string; url: string } };
 export type ParaStyle = { heading_level?: number; alignment?: string; indent_level?: number };
 export type Paragraph = { style?: ParaStyle; content: Inline[] };
@@ -75,7 +76,9 @@ export function parseWith(g: Pick<Glue, 'parse' | 'parseWithOptions' | 'ParseOpt
 			i.free();
 			return r;
 		});
-		return { json: JSON.parse(doc.toJson()), text: doc.toText(), markdown: doc.toMarkdown(), images, lenient };
+		const json: HwpJson = JSON.parse(doc.toJson());
+		// 텍스트는 JSON 에서 직접 (unhwp 의 toText 는 각주를 Markdown 꼴 [^1-1] 로 넣는다). Markdown 은 unhwp 것 ([^n] 각주는 GFM 문법)
+		return { json, text: jsonText(json), markdown: doc.toMarkdown(), images, lenient };
 	} finally {
 		doc.free();
 	}
@@ -103,6 +106,28 @@ export function inlineText(c: Inline): string {
 	if ('Equation' in c) return c.Equation.latex ?? c.Equation.script;
 	if ('Footnote' in c) return '';
 	return '';
+}
+
+/**
+ * 본문 글 (텍스트 탭·받기): 문단마다 한 줄, 표는 칸마다. 머리말·꼬리말은 넣지 않는다 (간단 보기에만).
+ * 각주·미주는 그 자리에 [1] 을 두고 끝에 「[1] 내용」으로, 숨은 설명(메모)은 그 자리에 [메모: 내용]
+ */
+export function jsonText(j: HwpJson): string {
+	const notes: string[] = [];
+	const inline = (c: Inline): string => {
+		if (typeof c === 'object' && 'Footnote' in c) return `[${notes.push(c.Footnote.trim())}]`;
+		if (typeof c === 'object' && 'Comment' in c) return `[메모: ${c.Comment.text.trim()}]`;
+		return inlineText(c);
+	};
+	const para = (p: Paragraph) => p.content.map(inline).join('');
+	const out: string[] = [];
+	for (const s of j.sections)
+		for (const b of s.content) {
+			if ('Paragraph' in b) out.push(para(b.Paragraph));
+			else for (const r of b.Table.rows) for (const c of r.cells) out.push(c.content.map(para).join('\n'));
+		}
+	if (notes.length) out.push('', ...notes.map((n, i) => `[${i + 1}] ${n}`));
+	return out.join('\n') + '\n';
 }
 export function paragraphText(p: Paragraph): string {
 	return p.content.map(inlineText).join('');
@@ -183,7 +208,14 @@ export function isRestricted(p: Pick<Parsed, 'json'>): boolean {
 
 // ── 통계 ──
 export function stats(p: Parsed) {
-	const chars = [...p.text.replace(/\s/g, '')].length;
+	// 글자 수: 본문·표 칸·각주·메모의 글 ([1]·[메모: ] 같은 표시는 세지 않는다. 머리말·꼬리말은 빼고)
+	let text = '';
+	const add = (q: Paragraph) => {
+		for (const c of q.content)
+			text += typeof c === 'object' && 'Footnote' in c ? c.Footnote : typeof c === 'object' && 'Comment' in c ? c.Comment.text : inlineText(c);
+	};
+	for (const s of p.json.sections) for (const b of s.content) ('Paragraph' in b ? [b.Paragraph] : b.Table.rows.flatMap((r) => r.cells.flatMap((c) => c.content))).forEach(add);
+	const chars = [...text.replace(/\s/g, '')].length;
 	// 서식 문서는 내용 대부분이 표 칸 안에 있어서, 칸 안 문단도 센다
 	let paragraphs = 0;
 	const count = (p: Paragraph) => void (paragraphText(p).trim() && paragraphs++);

@@ -169,7 +169,7 @@ t('HWPX 병합 표: 2×2 · 1×2 병합', () => {
 
 t('HWPX 성적표: 표 앞 제목, 6×4 표, CSV', () => {
 	const p = read('hwpxlib/Table.hwpx');
-	assert.ok(p.text.startsWith('C반 기말고사'));
+	assert.ok(p.text.trimStart().startsWith('C반 기말고사'));
 	const [tb] = H.collectTables(p.json);
 	assert.equal(tb.caption, '이름');
 	assert.equal(H.toDelimited(H.tableGrid(tb.table)), '이름,국어,영어,수학\r\n개똥이,89,65,78\r\n칠득이,77,77,77\r\n팔푼이,88,88,88\r\n육손이,66,66,66\r\n합계,,,');
@@ -183,15 +183,40 @@ t('HWPX 다단 · 변경 추적 · 빈 문서', () => {
 	assert.deepEqual([blank.text.trim(), H.stats(blank).tables, blank.images.length], ['', 0, 0]);
 });
 
-// unhwp 0.25 가 놓치는 것. 고쳐지면 이 시험이 실패하므로 그때 it.fails 를 it 으로 바꾸고 화면 안내를 고친다
-it.fails('알려진 한계: HWPX 수식이 빠짐 (unhwp 0.25)', () => {
+t('jsonText: 문단·표 칸 글, 각주는 [1] 과 끝의 「[1] 내용」, 숨은 설명은 [메모: …], 머리말·꼬리말은 빼고', () => {
+	const j = {
+		metadata: {},
+		sections: [
+			{
+				index: 0,
+				header: [P('머리')],
+				footer: [P('꼬리')],
+				content: [
+					{ Paragraph: { content: [{ Text: { text: '본문' } }, { Footnote: ' 첫 각주 ' }, { Text: { text: ' 이어' } }, { Footnote: '둘째' }] } },
+					{ Table: { rows: [{ cells: [C('가'), C('나\n다')] }] } },
+					{ Paragraph: { content: [{ Comment: { text: '숨은 말', author: null } }, 'LineBreak', { Text: { text: '끝' } }] } }
+				]
+			}
+		]
+	};
+	assert.equal(H.jsonText(j), '본문[1] 이어[2]\n가\n나\n다\n[메모: 숨은 말]\n끝\n\n[1] 첫 각주\n[2] 둘째\n');
+	assert.equal(H.jsonText({ metadata: {}, sections: [] }), '\n');
+	// 글자 수는 표시([1]·[메모: ])·머리말·꼬리말 빼고: 본문 첫각주 이어 둘째 가 나 다 숨은 말 끝
+	assert.equal(H.stats({ json: j, text: H.jsonText(j), markdown: '', images: [], lenient: false }).chars, 16);
+	assert.equal(H.paragraphText({ content: [{ Comment: { text: 'x' } }, { Text: { text: 'y' } }] }), 'y', '문단 글(첫 문단·통계)에는 메모를 넣지 않음');
+});
+
+// unhwp 0.29 가 놓치는 것. 고쳐지면 이 시험이 실패하므로 그때 it.fails 를 it 으로 바꾸고 README 의 꺼내기 한계를 고친다
+it.fails('알려진 한계: HWPX 수식이 빠짐 (unhwp 0.29)', () => {
 	assert.match(read('hwpxlib/SimpleEquation.hwpx').text, /sqrt \{3466\}/);
 });
-it.fails('알려진 한계: HWPX 꼬리말이 빠짐 (unhwp 0.25)', () => {
+// 0.25 는 머리말을 본문 글에 섞고 꼬리말은 버렸다. 0.26 부터 둘 다 구역의 header·footer 로 따로 나온다:
+// 간단 보기는 위아래에 흐리게 그리고, 텍스트·Markdown 에는 본문만 (워드 .docx 꺼내기와 같음)
+t('HWPX 머리말·꼬리말은 구역의 header·footer 로, 본문 글에는 섞이지 않음', () => {
 	const p = read('hwpxlib/HeaderFooter.hwpx');
-	assert.match(p.text + JSON.stringify(p.json.sections.map((s) => s.footer)), /꼬리말/);
-});
-// unhwp 0.26 은 머리말 글을 아예 버린다(본문에도 header 에도 없음): 그래서 0.25 에 둔다. 올릴 때 이 시험이 먼저 알려 준다
-t('HWPX 머리말 글은 본문에 섞여 나옴', () => {
-	assert.equal(read('hwpxlib/HeaderFooter.hwpx').text.trim(), '머리말 테스트');
+	const [s] = p.json.sections;
+	assert.deepEqual([s.header.map(H.paragraphText), s.footer.map(H.paragraphText)], [['머리말 테스트'], ['꼬리말']]);
+	assert.equal(p.text.trim(), '');
+	assert.equal(p.markdown.trim(), '');
+	assert.equal(H.stats(p).paragraphs, 0);
 });

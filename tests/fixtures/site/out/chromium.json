@@ -2118,12 +2118,12 @@
    },
    "weight": {
     "kb": {
-     "js": 289,
+     "js": 290,
      "css": 190,
      "wasm": 0
     },
     "packages": {
-     "src": 119,
+     "src": 120,
      "svelte": 62,
      "@lucide/svelte": 61,
      "@sveltejs/kit": 35

@@ -102,7 +102,8 @@
 		>{:else if typeof c === 'object' && 'Image' in c}{const u = $derived(imgUrl(c.Image.id))}{#if u}<img src={u} alt={c.Image.alt_text ?? '문서 속 그림'} class="my-1 inline-block max-h-96 max-w-full" />{:else}<span class="badge badge-ghost badge-sm">그림</span>{/if}{:else if typeof c === 'object' && 'Equation' in c}<code
 			class="bg-base-200 rounded px-1 text-xs"
 			title="수식">{c.Equation.latex ?? c.Equation.script}</code
-		>{:else if typeof c === 'object' && 'Footnote' in c}<sup class="text-base-content/70" title={c.Footnote}>[주]</sup>{/if}
+		>{:else if typeof c === 'object' && 'Footnote' in c}<sup class="text-base-content/70" title={c.Footnote}>[주]</sup
+		>{:else if typeof c === 'object' && 'Comment' in c}<span class="hwp-memo text-base-content/70 text-xs" title="숨은 설명">[메모: {c.Comment.text}]</span>{/if}
 {/snippet}
 
 {#snippet para(p: Paragraph)}

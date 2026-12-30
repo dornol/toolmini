@@ -60,7 +60,11 @@ it('표: 3×3 (칸 안 두 줄), 빈 1×2 표', () => {
 	assert.equal(H.toMarkdownTable(H.tableGrid(ts[0].table)).split('\n')[0], '| ABC<br>123 | DEF | GHI |');
 });
 
-it('각주·미주: 미주 글이 본문에 이어 나옴', () => assert.equal(flat(P.notes.text), 'sssd'));
+it('각주·미주: 미주는 각주 노드로, 텍스트는 그 자리 [1] 과 끝의 「[1] 내용」 (unhwp 0.25 는 본문에 이어 붙였다)', () => {
+	assert.deepEqual(P.notes.json.sections[0].content.flatMap((b) => b.Paragraph?.content ?? []).filter((c) => c.Footnote), [{ Footnote: 'sssd' }]);
+	assert.equal(flat(P.notes.text), '[1] [1] sssd');
+	assert.match(P.notes.markdown, /\[\^1-1\]: sssd/);
+});
 
 it('수식 (HWP): 수식 스크립트를 글로', () => {
 	assert.equal(flat(P.equation.text), '수식 A(a+b) ^{2} =a ^{2} +2ab+b ^{2}');
@@ -76,16 +80,20 @@ it('그림: 그림 참조 4개가 같은 그림 파일(PNG)을 가리킴', () =>
 	for (const id of refs) assert.equal(H.findImage(P.picture.images, id)?.mimeType, 'image/png', id);
 });
 
-it('머리글·꼬리글 문서: 본문 번호 매기기 (가. 나. … 1) …) 그대로', () => {
+it('머리글·꼬리글 문서: 머리글은 구역 header 로, 본문 번호 매기기 (1. 가. 나. … 1) …) 그대로', () => {
+	// unhwp 0.25 는 머리글(개요1)을 본문 둘째 줄에 섞고, 개요 번호(1.)는 빼먹었다
+	assert.deepEqual(P.headfoot.json.sections[0].header.map(H.paragraphText), ['개요1']);
 	const lines = P.headfoot.text.split('\n');
-	assert.deepEqual(lines.slice(0, 4), ['aaa', '개요1', '가. 2233', '나. 596687']);
+	assert.deepEqual(lines.slice(0, 4), ['1. aaa', '가. 2233', '나. 596687', '다. 4567']);
 	assert.ok(lines.includes('1) 55567888') && lines.includes('① 888887774444'));
 });
 
 it('글상자·누름틀·숨은설명·구버전 문서', () => {
 	assert.equal(flat(P.textbox.text), '그림 ABC 123 ABC');
 	assert.ok(flat(P.field.text).includes('테스트 누름틀ABCD 1234567') && flat(P.field.text).includes('여러줄 문자열1 여러줄 문자열2 여러줄 문자열3'));
-	assert.equal(flat(P.hidden.text), '우리는 우리다. 그것은 그것이다.');
+	// 숨은 설명은 Comment 노드 (unhwp 0.25 는 본문 문단으로 냈다)
+	assert.deepEqual(P.hidden.json.sections[0].content.flatMap((b) => b.Paragraph?.content ?? []), [{ Comment: { text: '우리는 우리다. 그것은 그것이다.', author: null } }]);
+	assert.equal(flat(P.hidden.text), '[메모: 우리는 우리다. 그것은 그것이다.]');
 	assert.equal(P.old.json.metadata.format_version, '5.0.2.2');
 	assert.ok(flat(P.old.text).startsWith('테스트 누름틀 ABCD 1234567'));
 	assert.equal(P.old.images[0].mimeType, 'image/jpeg');
