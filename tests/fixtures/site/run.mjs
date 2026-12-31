@@ -394,14 +394,28 @@ async function outputs(route) {
         const t = (await b.innerText().catch(() => "")).trim();
         if (!/^예시/.test(t) || (await b.isDisabled().catch(() => true)))
           continue;
-        await b
+        const label = `${tab ? tab + " · " : ""}${t}`;
+        // 느린 CI 의 Firefox 에서 앞 예시(/heap-histo 3개 비교)를 그리는 동안 다음 예시 클릭이 3초를 넘겨
+        // 조용히 넘어가고, 앞 예시 화면을 결과로 적어 "결과가 다르다"로 나온 적이 있다 (2026-12-31 run 52890655305).
+        // 화면이 멈춘 뒤 한 번 더 누르고, 그래도 안 되면 클릭 실패로 적는다
+        const err = await b
           .click({ timeout: 3000 })
-          .catch(
-            (e) =>
-              process.env.DEBUG_HYD &&
-              console.log("CLICKFAIL", which, route, t, cut(e.message, 2000)),
-          );
-        await take(`${tab ? tab + " · " : ""}${t}`);
+          .then(() => null)
+          .catch(async () => {
+            await settled(page);
+            return b
+              .click({ timeout: 10000 })
+              .then(() => null)
+              .catch((e) => e);
+          });
+        if (err) {
+          res.push({
+            step: label,
+            text: `(시나리오 실패) 예시 버튼 누르기: ${cut(err.message, 200)}`,
+          });
+          continue;
+        }
+        await take(label);
       }
     }
     for (const step of SCENARIOS[route] ?? []) {
